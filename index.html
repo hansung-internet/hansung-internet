@@ -2576,6 +2576,42 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .share-bar{animation:none !important}
 }
 
+/* ---------- 약정만료 임박 목록 ---------- */
+.expiry-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.expiry-item{
+  display:grid;gap:4px;padding:11px 12px;border-radius:13px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.expiry-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.expiry-top b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.expiry-dday{
+  font-family:var(--font-num);font-size:11.5px;font-weight:800;letter-spacing:-.02em;
+  padding:3px 8px;border-radius:999px;background:var(--surface-soft);color:var(--muted);border:1px solid var(--line);
+}
+.expiry-dday[data-tone="soon"]{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 36%,transparent)}
+.expiry-dday[data-tone="hot"]{background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--brand-strong);border-color:color-mix(in srgb,var(--brand) 55%,transparent)}
+.expiry-dday[data-tone="over"]{background:#FDECEC;color:#C43C3C;border-color:#F3C7C7}
+.expiry-prod{font-size:10.6px;font-weight:800;letter-spacing:-.01em;color:var(--muted);padding:3px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line)}
+.expiry-meta{margin:0;font-size:11.8px;line-height:1.6;color:var(--muted)}
+@media (prefers-color-scheme: dark){
+  .expiry-dday[data-tone="over"]{background:#3A1D1D;color:#FF9C9C;border-color:#5A2A2A}
+}
+
+/* ---------- 재약정 안내 문자 ---------- */
+.renewal-card{max-width:420px}
+.renewal-facts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.renewal-facts span{
+  font-size:10.6px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);
+  padding:4px 9px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);
+}
+.renewal-card textarea{min-height:132px;resize:vertical;line-height:1.65}
+.renewal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.renewal-actions .btn{flex:1 1 160px;min-height:46px;font-size:13.5px}
+.expiry-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.expiry-sent{font-size:10.4px;font-weight:800;color:#12805C;background:rgba(18,128,92,.10);border:1px solid rgba(18,128,92,.28);padding:3px 8px;border-radius:999px}
+.expiry-item{cursor:pointer}
+.expiry-item:hover{border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+
 </style>
 </head>
 <body id="top">
@@ -3514,6 +3550,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">영업자 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
         <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 단가표</button>
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
+        <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
       </div>
 
@@ -3545,6 +3582,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           </div>
           <p class="admin-note" id="adminLeadIoMsg">내보낸 파일은 그대로 백업용으로 보관하고, 다른 기기에서 불러오면 접수 내역이 합쳐집니다.</p>
         </div>
+      </div>
+
+      <!-- 1b) 약정만료 임박 (7개월 전) -->
+      <div class="admin-pane" id="adminPaneExpiry" hidden>
+        <p class="admin-desc">
+          개통일 + 약정년수로 만기일을 계산해 <b>만기 7개월 전(214일)</b>부터 목록에 올립니다.
+          상품별로 골라 재약정·추가 영업 대상으로 쓰세요. 개통일과 약정년수는 아래
+          <b>접수·정산 감독</b> 탭의 각 접수 건에서 직접 고칠 수 있습니다.
+        </p>
+        <div class="lead-filter-row">
+          <span class="lead-filter-label">상품</span>
+          <div class="lead-filter" id="expiryProductFilter" role="group" aria-label="상품별 약정만료 필터"></div>
+        </div>
+        <p class="admin-note" id="expirySummary"></p>
+        <div class="expiry-list" id="expiryList"></div>
       </div>
 
       <!-- 2) partners -->
@@ -3972,6 +4024,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     </form>
     <p class="modal-foot" id="consultDone" hidden>상담 신청이 완료되었습니다. 담당자가 확인 후 빠르게 연락드리겠습니다!</p>
     <p class="modal-foot">입력하신 연락처는 상담 안내 목적으로만 사용합니다.</p>
+  </div>
+</div>
+
+<!-- ===== 재약정 안내 문자 (관리자) ===== -->
+<div class="modal" id="renewalSmsModal" hidden>
+  <div class="modal-back" data-renewal-close></div>
+  <div class="modal-card renewal-card" role="dialog" aria-modal="true" aria-labelledby="renewalSmsTitle">
+    <button type="button" class="modal-x" data-renewal-close aria-label="닫기">×</button>
+    <p class="modal-kicker">재약정 안내 문자</p>
+    <h2 id="renewalSmsTitle">만기 고객에게 보낼 문자를 확인하세요</h2>
+    <p class="modal-desc" id="renewalSmsWho"></p>
+    <div class="renewal-facts" id="renewalSmsFacts"></div>
+    <label class="lead-field"><span>문자 내용 (자유롭게 수정)</span><textarea id="renewalSmsBody" rows="7" spellcheck="false"></textarea></label>
+    <label class="lead-field"><span>받는 번호</span><input type="tel" id="renewalSmsPhone" inputmode="tel" placeholder="010-0000-0000"></label>
+    <p class="admin-note" id="renewalSmsMsg" role="alert"></p>
+    <div class="renewal-actions">
+      <a class="btn btn-primary" id="renewalSmsSend" href="sms:">문자 앱으로 열기 · 발송</a>
+      <button type="button" class="btn btn-outline" data-renewal-close>닫기</button>
+    </div>
+    <p class="modal-foot">문자 앱이 내용이 채워진 채로 열립니다. 실제 발송은 문자 앱에서 확인 버튼을 눌러야 하고, 완전 자동 발송은 서버 문자 API 연동 후 가능합니다.</p>
   </div>
 </div>
 
@@ -7308,6 +7380,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if (LEADS[i].id === id) {
         LEADS[i].status = status;
         stampSettledAt(LEADS[i], status);
+        stampInstalledAt(LEADS[i], status);
         persistLeads();
         renderStaff();
         renderSettledTicker();
@@ -7448,6 +7521,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       taxAdjust: split.taxAdjust,
       payout: split.payout,
       contract: (q.kind === "renew") ? "renew" : "new",
+      term: Math.round(num(q.term)) >= 1 ? Math.round(num(q.term)) : 3,
+      contractYears: Math.round(num(q.term)) >= 1 ? Math.round(num(q.term)) : 3,
+      installedAt: "",
       productGroup: (q.kind === "soho" || q.lgBiz) ? "biz" : "multi",
       status: "pending"
     };
@@ -8472,6 +8548,375 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }
   }
 
+  /* ============================================================
+     약정 만기 관리 — 개통일 + 약정년수 → 만기일, 만기 7개월 전 알림
+     ============================================================ */
+  var EXPIRY_WINDOW_DAYS = 214; /* 만기 7개월 전(약 214일) */
+  var EXPIRY_FILTER = "all";
+  var EXPIRY_PRODUCTS = [
+    { key: "all", label: "전체" },
+    { key: "home", label: "홈 다회선(원룸·빌라)" },
+    { key: "biz", label: "기업 다회선(숙박)" },
+    { key: "soho", label: "소호·오피스" },
+    { key: "renew", label: "LG 재약정" },
+    { key: "etc", label: "기타" }
+  ];
+
+  function ymdOf(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function todayYmd() { return ymdOf(new Date()); }
+
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s == null ? "" : s).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+    var d = new Date(y, mo - 1, da);
+    if (isNaN(d.getTime()) || d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+    return d;
+  }
+
+  function padYmd(s) {
+    var d = parseYmd(s);
+    return d ? ymdOf(d) : "";
+  }
+
+  function ymdPlusYears(s, years) {
+    var d = parseYmd(s);
+    var y = Math.round(num(years));
+    if (!d || !(y >= 1 && y <= 10)) return "";
+    return ymdOf(new Date(d.getFullYear() + y, d.getMonth(), d.getDate()));
+  }
+
+  function ymdDiffDays(fromYmd, toYmd) {
+    var a = parseYmd(fromYmd), b = parseYmd(toYmd);
+    if (!a || !b) return null;
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  function isActiveCustomer(lead) {
+    var s = String((lead && lead.status) || "").trim();
+    return s === "opened" || s === "settled" || s === "개통완료" || s === "정산완료";
+  }
+
+  /* 개통일이 비어 있으면 개통완료·정산완료로 바뀌는 시점에 오늘 날짜로 채운다 */
+  function stampInstalledAt(lead, status) {
+    if (!lead) return null;
+    var s = String(status == null ? "" : status).trim();
+    var active = (s === "opened" || s === "settled" || s === "개통완료" || s === "정산완료");
+    if (active && !lead.installedAt) lead.installedAt = todayYmd();
+    return lead;
+  }
+
+  function leadInstalledAtOf(lead) {
+    var v = String((lead && lead.installedAt) || "").trim();
+    return padYmd(v);
+  }
+
+  /* 약정년수: 직접 저장값 → 접수 당시 약정 → 견적 문구 → 기본 3년 */
+  function leadContractYears(lead) {
+    var y = Math.round(num(lead && lead.contractYears));
+    if (y >= 1 && y <= 10) return y;
+    var t = Math.round(num(lead && lead.term));
+    if (t >= 1 && t <= 10) return t;
+    var d = String((lead && lead.detail) || "") + " " + String((lead && lead.quoteSummary) || "") + " " + String((lead && lead.memo) || "");
+    var m = /([1-9])\s*년/.exec(d);
+    if (m) return Number(m[1]);
+    return 3;
+  }
+
+  function leadExpiryInfo(lead) {
+    var installedAt = leadInstalledAtOf(lead);
+    var years = leadContractYears(lead);
+    var expiryAt = installedAt ? ymdPlusYears(installedAt, years) : "";
+    var daysLeft = expiryAt ? ymdDiffDays(todayYmd(), expiryAt) : null;
+    var label = "-";
+    if (daysLeft != null) {
+      if (daysLeft < 0) label = "만료 " + Math.abs(daysLeft) + "일 지남";
+      else if (daysLeft === 0) label = "오늘 만기";
+      else label = "D-" + daysLeft;
+    }
+    return {
+      installedAt: installedAt,
+      years: years,
+      expiryAt: expiryAt,
+      daysLeft: daysLeft,
+      target: daysLeft != null && daysLeft <= EXPIRY_WINDOW_DAYS,
+      expired: daysLeft != null && daysLeft < 0,
+      label: label
+    };
+  }
+
+  /* 상품 구분 (필터용) */
+  function expiryProductOf(lead) {
+    if (!lead) return "etc";
+    if (String(lead.contract || "") === "renew") return "renew";
+    var d = String(lead.detail || "") + " " + String(lead.quoteSummary || "");
+    if (/원룸|빌라/.test(d)) return "home";
+    if (/모텔|호텔|펜션|리조트|숙박|고시원|오피스텔/.test(d)) return "biz";
+    if (/소호|사무실|공장|매장|상가|기업|법인/.test(d)) return "soho";
+    if (lead.productGroup === "biz") return "biz";
+    if (lead.productGroup === "multi") return "home";
+    if (lead.leadType === "consult" || lead.leadType === "referral") return "etc";
+    return "etc";
+  }
+
+  function expiryProductLabel(key) {
+    for (var i = 0; i < EXPIRY_PRODUCTS.length; i++) if (EXPIRY_PRODUCTS[i].key === key) return EXPIRY_PRODUCTS[i].label;
+    return "기타";
+  }
+
+  /* 만기 7개월 전(214일) 이내 · 이미 지난 건 포함. 상품 필터 적용 */
+  function expiryLeadRows(productKey) {
+    var all = loadLeads();
+    var rows = [];
+    for (var i = 0; i < all.length; i++) {
+      var l = all[i];
+      if (!l || !isActiveCustomer(l)) continue;
+      var info = leadExpiryInfo(l);
+      if (!info.installedAt || !info.expiryAt) continue;
+      if (info.daysLeft > EXPIRY_WINDOW_DAYS) continue;
+      var prod = expiryProductOf(l);
+      if (productKey && productKey !== "all" && prod !== productKey) continue;
+      rows.push({ lead: l, info: info, product: prod });
+    }
+    rows.sort(function (a, b) { return a.info.daysLeft - b.info.daysLeft; });
+    return rows;
+  }
+
+  function expiryDdayTone(info) {
+    if (!info || info.daysLeft == null) return "none";
+    if (info.daysLeft < 0) return "over";
+    if (info.daysLeft <= 60) return "hot";
+    return "soon";
+  }
+
+  function renderExpiry() {
+    var listBox = $("expiryList");
+    var filterBox = $("expiryProductFilter");
+    if (!listBox) return 0;
+    var all = expiryLeadRows("all");
+    var counts = { all: all.length }, i;
+    for (i = 0; i < EXPIRY_PRODUCTS.length; i++) counts[EXPIRY_PRODUCTS[i].key] = 0;
+    for (i = 0; i < all.length; i++) counts[all[i].product] = (counts[all[i].product] || 0) + 1;
+    if (EXPIRY_FILTER !== "all" && !counts[EXPIRY_FILTER]) EXPIRY_FILTER = "all";
+
+    if (filterBox) {
+      var fh = "";
+      for (i = 0; i < EXPIRY_PRODUCTS.length; i++) {
+        var p = EXPIRY_PRODUCTS[i];
+        fh += '<button type="button" class="chip" data-expiry-filter="' + p.key + '" aria-pressed="' +
+          (EXPIRY_FILTER === p.key ? "true" : "false") + '">' + esc(p.label) + " " + (counts[p.key] || 0) + "</button>";
+      }
+      filterBox.innerHTML = fh;
+      Array.prototype.forEach.call(filterBox.querySelectorAll("[data-expiry-filter]"), function (b) {
+        b.addEventListener("click", function () {
+          EXPIRY_FILTER = b.getAttribute("data-expiry-filter");
+          renderExpiry();
+        });
+      });
+    }
+
+    var rows = expiryLeadRows(EXPIRY_FILTER);
+    var summary = $("expirySummary");
+    if (summary) {
+      var urgent = 0;
+      for (i = 0; i < all.length; i++) if (all[i].info.daysLeft <= 60) urgent++;
+      summary.textContent = all.length
+        ? "만기 7개월 전(214일) 이내 고객 " + all.length + "명 · 60일 이내 " + urgent + "명 · 상품 필터: " + expiryProductLabel(EXPIRY_FILTER)
+        : "아직 만기 7개월 전에 들어온 고객이 없습니다. 개통완료로 바꾸면 개통일이 자동 기록되고, 그 날짜 + 약정년수로 만기일이 계산됩니다.";
+    }
+    var badge = $("adminExpiryCount");
+    if (badge) badge.textContent = all.length ? String(all.length) : "";
+
+    if (!rows.length) {
+      listBox.innerHTML = '<p class="lead-empty">' + (all.length
+        ? "선택한 상품의 만기 임박 고객이 없습니다."
+        : "만기 7개월 전 이내 고객이 없습니다.") + "</p>";
+      return 0;
+    }
+    var rowsHtml = rows.map(function (r) {
+      var l = r.lead, info = r.info;
+      var tone = expiryDdayTone(info);
+      return '<div class="expiry-item" data-expiry-row="' + esc(l.id) + '" data-expiry-product="' + r.product + '">' +
+        '<div class="expiry-top">' +
+          '<span class="expiry-dday" data-tone="' + tone + '">' + esc(info.label) + "</span>" +
+          "<b>" + esc(l.customerName || "(고객명 없음)") + "</b>" +
+          '<span class="expiry-prod">' + esc(expiryProductLabel(r.product)) + "</span>" +
+          (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : (l.carrier ? '<span class="expiry-prod">' + esc(l.carrier) + "</span>" : "")) +
+        "</div>" +
+        '<p class="expiry-meta">개통 ' + esc(info.installedAt) + " · 약정 " + info.years + "년 → 만기 " + esc(info.expiryAt) + "</p>" +
+        '<p class="expiry-meta">' + esc(l.customerPhone || "연락처 없음") + (l.detail ? " · " + esc(l.detail) : "") + (l.address ? " · " + esc(l.address) : "") + "</p>" +
+        '<div class="expiry-actions">' +
+          '<button type="button" class="lb-apply" data-renewal-open="' + esc(l.id) + '">재약정 안내 문자</button>' +
+          (l.renewalSmsSentAt ? '<span class="expiry-sent">발송 ' + esc(l.renewalSmsSentAt) + "</span>" : "") +
+        "</div>" +
+      "</div>";
+    }).join("");
+    listBox.innerHTML = rowsHtml;
+    Array.prototype.forEach.call(listBox.querySelectorAll("[data-renewal-open]"), function (b) {
+      b.addEventListener("click", function () {
+        openRenewalSms(b.getAttribute("data-renewal-open"));
+      });
+    });
+    Array.prototype.forEach.call(listBox.querySelectorAll("[data-expiry-row]"), function (item) {
+      item.addEventListener("click", function () {
+        openRenewalSms(item.getAttribute("data-expiry-row"));
+      });
+    });
+    return rows.length;
+  }
+
+  /* ---------- 재약정 안내 문자 ---------- */
+  var RENEWAL_SMS_ID = "";
+
+  function renewalProductText(lead) {
+    var prod = expiryProductOf(lead);
+    var label = prod === "home" ? "다회선(원룸·빌라)"
+      : prod === "biz" ? "다회선(숙박·기업)"
+        : prod === "soho" ? "소호·기업 인터넷"
+          : prod === "renew" ? "LG 다회선 재약정"
+            : "인터넷";
+    var rooms = Math.round(num(lead && lead.rooms));
+    if (rooms > 1 && (prod === "home" || prod === "biz")) label += " " + rooms + "실";
+    return label;
+  }
+
+  function renewalMonthsLeft(info) {
+    if (!info || info.daysLeft == null) return 0;
+    if (info.daysLeft <= 0) return 0;
+    return Math.max(1, Math.ceil(info.daysLeft / 30.4));
+  }
+
+  function renewalSmsBodyFor(lead) {
+    var info = leadExpiryInfo(lead);
+    var name = String((lead && lead.customerName) || "").trim() || "고객";
+    var carrier = String((lead && lead.carrier) || "").trim() || "인터넷";
+    var prod = renewalProductText(lead);
+    var phone = (CONFIG.company && CONFIG.company.phone) || "1833-8859";
+    var months = renewalMonthsLeft(info);
+    var body;
+    if (info.daysLeft != null && info.daysLeft < 0) {
+      body = "[" + ((CONFIG.company && CONFIG.company.name) || "한성정보통신") + "] " + name + "님, 이용 중인 " + carrier + " " + prod +
+        " 약정이 " + info.expiryAt + "에 만료되었습니다. 재약정·통신사 이동 시 최대 지원금 혜택을 안내드리오니 편하실 때 " + phone + "로 연락 주세요!";
+    } else {
+      body = "[" + ((CONFIG.company && CONFIG.company.name) || "한성정보통신") + "] " + name + "님, 이용 중인 " + carrier + " " + prod +
+        " 약정 만료가 약 " + months + "개월(" + info.expiryAt + ") 앞으로 다가왔습니다. 재약정·통신사 이동 시 최대 지원금 혜택 안내드리오니 편하실 때 " + phone + "로 연락 주세요!";
+    }
+    return body;
+  }
+
+  function renewalSmsHref(phone, body) {
+    var digits = String(phone || "").replace(/[^0-9+]/g, "");
+    return "sms:" + digits + "?body=" + encodeURIComponent(String(body || ""));
+  }
+
+  function leadById(id) {
+    for (var i = 0; i < LEADS.length; i++) if (LEADS[i].id === id) return LEADS[i];
+    return null;
+  }
+
+  function openRenewalSms(id) {
+    var lead = leadById(id);
+    if (!lead) { toast("접수 건을 찾지 못했습니다"); return false; }
+    RENEWAL_SMS_ID = id;
+    var info = leadExpiryInfo(lead);
+    var body = renewalSmsBodyFor(lead);
+    var phone = String(lead.customerPhone || "");
+    if ($("renewalSmsWho")) $("renewalSmsWho").textContent = (lead.customerName || "고객") + " · " + (lead.carrier || "통신사 미정") + " · " + phone;
+    if ($("renewalSmsFacts")) {
+      $("renewalSmsFacts").innerHTML =
+        "<span>개통 " + esc(info.installedAt) + "</span>" +
+        "<span>약정 " + info.years + "년</span>" +
+        "<span>만기 " + esc(info.expiryAt) + "</span>" +
+        "<span>" + esc(info.label) + "</span>";
+    }
+    if ($("renewalSmsBody")) $("renewalSmsBody").value = body;
+    if ($("renewalSmsPhone")) $("renewalSmsPhone").value = phone;
+    if ($("renewalSmsMsg")) $("renewalSmsMsg").textContent = lead.renewalSmsSentAt ? "이미 안내 문자를 보낸 고객입니다 (" + lead.renewalSmsSentAt + ")" : "";
+    syncRenewalSmsHref();
+    if ($("renewalSmsModal")) $("renewalSmsModal").hidden = false;
+    document.body.classList.add("modal-open");
+    return true;
+  }
+
+  function syncRenewalSmsHref() {
+    var a = $("renewalSmsSend");
+    if (!a) return "";
+    var href = renewalSmsHref($("renewalSmsPhone") ? $("renewalSmsPhone").value : "", $("renewalSmsBody") ? $("renewalSmsBody").value : "");
+    a.setAttribute("href", href);
+    return href;
+  }
+
+  function closeRenewalSms() {
+    if ($("renewalSmsModal")) $("renewalSmsModal").hidden = true;
+    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+  }
+
+  function markRenewalSmsSent(id) {
+    var lead = leadById(id);
+    if (!lead) return false;
+    lead.renewalSmsSentAt = stampNow();
+    persistLeads();
+    renderAdminLeads();
+    renderExpiry();
+    toast((lead.customerName || "고객") + "님 재약정 안내 문자를 보낸 것으로 표시했습니다");
+    return true;
+  }
+
+  function wireRenewalSms() {
+    if ($("renewalSmsBody")) $("renewalSmsBody").addEventListener("input", function () { syncRenewalSmsHref(); });
+    if ($("renewalSmsPhone")) $("renewalSmsPhone").addEventListener("input", function () { syncRenewalSmsHref(); });
+    if ($("renewalSmsSend")) {
+      $("renewalSmsSend").addEventListener("click", function () {
+        if (!RENEWAL_SMS_ID) return;
+        var digits = String($("renewalSmsPhone") ? $("renewalSmsPhone").value : "").replace(/[^0-9]/g, "");
+        if (digits.length < 9) {
+          if ($("renewalSmsMsg")) $("renewalSmsMsg").textContent = "받는 번호를 정확히 입력해 주세요.";
+          if (typeof event !== "undefined" && event && event.preventDefault) event.preventDefault();
+          return;
+        }
+        markRenewalSmsSent(RENEWAL_SMS_ID);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-renewal-close]"), function (b) {
+      b.addEventListener("click", function () { closeRenewalSms(); });
+    });
+  }
+
+  function setLeadInstalledAt(id, ymd) {
+    var v = String(ymd == null ? "" : ymd).trim();
+    if (v && !parseYmd(v)) { toast("개통일은 YYYY-MM-DD 형식으로 입력하세요"); return false; }
+    for (var i = 0; i < LEADS.length; i++) {
+      if (LEADS[i].id === id) {
+        LEADS[i].installedAt = v ? padYmd(v) : "";
+        persistLeads();
+        renderAdminLeads();
+        renderSettledTicker();
+        toast(v ? "개통일을 " + LEADS[i].installedAt + "로 저장했습니다" : "개통일을 지웠습니다");
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function setLeadContractYears(id, years) {
+    var y = Math.round(num(years));
+    if (!(y >= 1 && y <= 10)) { toast("약정년수는 1~10년 사이로 입력하세요"); return false; }
+    for (var i = 0; i < LEADS.length; i++) {
+      if (LEADS[i].id === id) {
+        LEADS[i].contractYears = y;
+        persistLeads();
+        renderAdminLeads();
+        toast("약정년수를 " + y + "년으로 저장했습니다");
+        return true;
+      }
+    }
+    return false;
+  }
+
   function renderAdminLeads() {
     renderAdminLeadFilters();
     if ($("adminPayoutNote")) {
@@ -8505,6 +8950,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
         '<div class="lead-admin">' + btns +
+          '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
+          '<label class="lb-num"><span>약정년수</span><input type="number" min="1" max="10" step="1" data-al-years="' + esc(l.id) + '" value="' + leadContractYears(l) + '" aria-label="약정년수 수정"><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
           '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
           '<label class="lb-num"><span>고객 지원금</span><input type="number" min="0" step="10000" data-al-customer-fee="' + esc(l.id) + '" value="' + leadCustomerFee(l) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
           '<label class="lb-num"><span>실지급 정산금</span><input type="number" min="0" step="10000" data-al-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
@@ -8515,6 +8962,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-set]"), function (b) {
       b.addEventListener("click", function () {
         setLeadStatus(b.getAttribute("data-al-id"), b.getAttribute("data-al-set"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-installed-apply]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-al-installed-apply");
+        var inp = box.querySelector('[data-al-installed="' + id + '"]');
+        setLeadInstalledAt(id, inp ? inp.value : "");
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-years-apply]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-al-years-apply");
+        var inp = box.querySelector('[data-al-years="' + id + '"]');
+        setLeadContractYears(id, inp ? inp.value : "");
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-apply]"), function (b) {
@@ -8538,6 +8999,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         setLeadCustomerFee(id, inp ? num(inp.value) : 0);
       });
     });
+    renderExpiry();
   }
 
   function setLeadStatus(id, status) {
@@ -8545,6 +9007,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if (LEADS[i].id === id) {
         LEADS[i].status = status;
         stampSettledAt(LEADS[i], status);
+        stampInstalledAt(LEADS[i], status);
         persistLeads();
         renderStaff();
         renderAdminLeads();
@@ -8624,14 +9087,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function leadsCsv(list) {
     var head = ["id", "접수일시", "영업자", "소속", "코드", "고객명", "연락처", "주소", "통신사", "견적", "월요금", "설치비",
-      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "정산방식", "실입금액", "상태", "메모"];
+      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "정산방식", "실입금액", "상태", "개통일", "약정년수", "만기일", "만기7개월전대상", "메모"];
     var rows = [head];
     list.forEach(function (l) {
       rows.push([l.id, l.at, l.agentName, l.agentOrg, l.agentCode, l.customerName, l.customerPhone, l.address,
         l.carrier, l.detail, l.monthly, l.install == null ? "" : l.install,
         leadBase(l), leadHandlingText(l), leadHqDeductOf(l),
         (l.construction === "requested" ? "구내공사 요청" : "없음"), leadConstructionOf(l),
-        leadCustomerFee(l), l.fee, taxModeLabel(l.taxType), payoutOfLead(l), statusLabel(l.status), l.memo]);
+        leadCustomerFee(l), l.fee, taxModeLabel(l.taxType), payoutOfLead(l), statusLabel(l.status),
+        leadInstalledAtOf(l), leadContractYears(l), leadExpiryInfo(l).expiryAt,
+        (isActiveCustomer(l) && leadExpiryInfo(l).target ? "대상" : "해당없음"), l.memo]);
     });
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
   }
@@ -8678,6 +9143,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var taxType = taxModeOf(taxRaw);
     var payoutRaw = (raw.payout != null && raw.payout !== "") ? Math.max(0, Math.round(num(raw.payout))) : null;
     var payout = payoutRaw != null ? payoutRaw : payoutFor(fee, taxType);
+    var instRaw = String(raw.installedAt || raw.installed_at || raw["개통일"] || "").trim();
+    var installedAt = parseYmd(instRaw) ? padYmd(instRaw) : "";
+    var yearsRaw = Math.round(num(raw.contractYears != null ? raw.contractYears
+      : (raw.contract_years != null ? raw.contract_years : (raw.term != null ? raw.term : raw["약정년수"]))));
+    var contractYears = (yearsRaw >= 1 && yearsRaw <= 10) ? yearsRaw : 0;
     return {
       id: String(raw.id || newLeadId()),
       at: String(raw.at || stampNow()),
@@ -8713,6 +9183,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       taxAdjust: payout - fee,
       payout: payout,
       status: status,
+      contract: (String(raw.contract || "").trim() === "renew" || String(raw.detail || raw.quote || "").indexOf("재약정") >= 0) ? "renew" : "new",
+      installedAt: installedAt,
+      contractYears: contractYears,
+      renewalSmsSentAt: String(raw.renewalSmsSentAt || raw.renewal_sms_sent_at || raw["재약정문자"] || "").trim(),
+      term: contractYears,
       /* 지급(정산) 처리 시각 — 12시간 롤링 티커 기준값. 모르는 값은 0으로 둔다 */
       settledAt: (raw.settledAt != null && num(raw.settledAt) > 0) ? Math.round(num(raw.settledAt)) : 0
     };
@@ -8748,7 +9223,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             customerFee: r[H["고객지원금"]], fee: r[H["실지급정산금"]],
             taxType: (H["정산방식"] != null ? r[H["정산방식"]] : ""),
             payout: (H["실입금액"] != null ? r[H["실입금액"]] : ""),
-            status: r[H["상태"]], memo: r[H["메모"]]
+            status: r[H["상태"]],
+            installedAt: (H["개통일"] != null ? r[H["개통일"]] : ""),
+            contractYears: (H["약정년수"] != null ? r[H["약정년수"]] : ""),
+            memo: r[H["메모"]]
           };
         }
         return {
@@ -9576,12 +10054,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     });
     var map = {
       leads: $("adminPaneLeads"), partners: $("adminPanePartners"),
+      expiry: $("adminPaneExpiry"),
       multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy")
     };
     Object.keys(map).forEach(function (k) {
       if (map[k]) map[k].hidden = (k !== name);
     });
     if (name === "leads") renderAdminLeads();
+    if (name === "expiry") renderExpiry();
     if (name === "partners") { renderPartners(); updateAdminBadge(); }
   }
 
@@ -10758,6 +11238,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   renderSettledTicker();
   wireAiAssistant();
   wireSupportTrend();
+  wireRenewalSms();
 
   /* 상담 시간대가 바뀌면 버튼도 따라 바뀌도록 1분마다 확인 (테스트 환경 제외) */
   if (typeof setInterval === "function") {
@@ -10784,6 +11265,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       leadPlaceLabel: leadPlaceLabel,
       stampSettledAt: stampSettledAt,
       askAiAssistant: askAiAssistant,
+      leadExpiryInfo: leadExpiryInfo,
+      leadInstalledAtOf: leadInstalledAtOf,
+      leadContractYears: leadContractYears,
+      expiryProductOf: expiryProductOf,
+      expiryLeadRows: expiryLeadRows,
+      renderExpiry: renderExpiry,
+      setLeadInstalledAt: setLeadInstalledAt,
+      setLeadContractYears: setLeadContractYears,
+      expiryWindowDays: EXPIRY_WINDOW_DAYS,
+      renewalSmsBodyFor: renewalSmsBodyFor,
+      renewalSmsHref: renewalSmsHref,
+      openRenewalSms: openRenewalSms,
+      closeRenewalSms: closeRenewalSms,
+      markRenewalSmsSent: markRenewalSmsSent,
+      getRenewalSmsId: function () { return RENEWAL_SMS_ID; },
       renderSupportTrend: renderSupportTrend,
       renderCarrierShare: renderCarrierShare,
       trendSeries: TREND_SERIES,
