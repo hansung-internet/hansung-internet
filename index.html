@@ -2264,6 +2264,318 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .trust-credit-txt b{color:#FFD98A}
   .trust-credit-txt span{color:#C8A76B}
 }
+
+/* ============================================================
+   실제 지급완료 12시간 롤링 티커 (#settledTicker)
+   정산완료(지급완료) 처리된 실제 접수만 12시간 동안 흐릅니다.
+   ============================================================ */
+.live-ticker{
+  position:relative;overflow:hidden;isolation:isolate;
+  color:#D8E1F0;
+  background:linear-gradient(90deg,#0A1020 0%,#16203A 46%,#0C1224 100%);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 36px -30px rgba(2,6,23,.95);
+}
+.live-ticker[hidden]{display:none}
+.live-ticker::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(380px 80px at 8% 0%,rgba(255,90,44,.22),transparent 72%),
+    radial-gradient(420px 90px at 92% 130%,rgba(14,165,233,.16),transparent 74%);
+}
+.lt-in{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:38px;min-width:0}
+.lt-tag{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#FFE1D3;white-space:nowrap}
+.lt-dot{width:7px;height:7px;border-radius:50%;background:#FF5A2C;box-shadow:0 0 0 3px rgba(255,90,44,.16),0 0 10px 2px rgba(255,90,44,.55);animation:ltPing 2.6s ease-out infinite}
+@keyframes ltPing{
+  0%,100%{box-shadow:0 0 0 3px rgba(255,90,44,.18),0 0 8px 1px rgba(255,90,44,.5)}
+  55%{box-shadow:0 0 0 6px rgba(255,90,44,.04),0 0 12px 3px rgba(255,120,80,.85)}
+}
+.lt-window{color:#93A2BC;font-weight:700;letter-spacing:0;white-space:nowrap}
+.lt-window::before{content:"·";margin-right:6px;color:#4C5B75}
+.lt-view{
+  position:relative;flex:1 1 auto;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 32px),transparent);
+}
+.lt-track{display:flex;flex-wrap:nowrap;align-items:center;width:max-content;animation:ltMarquee var(--lt-dur,42s) linear infinite;will-change:transform}
+.live-ticker:hover .lt-track,.live-ticker:focus-within .lt-track{animation-play-state:paused}
+.lt-half{display:flex;flex-wrap:nowrap;align-items:center;flex:0 0 auto}
+.lt-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:600;color:#C3CFE3;letter-spacing:-.01em}
+.lt-item::after{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,140,100,.42);margin:0 22px}
+.lt-chk{width:12px;height:12px;flex:0 0 auto;fill:none;stroke:#4ADE9B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(74,222,155,.45))}
+.lt-place{color:#FFFFFF;font-weight:800}
+.lt-sep{color:#4E5D77}
+.lt-cust b{color:#FFC7B1;font-weight:800}
+.lt-carrier{color:#E7EEFA;font-weight:800}
+.lt-done{font-style:normal;font-weight:800;color:#7FE7BC}
+@keyframes ltMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+@media (max-width:760px){
+  .lt-in{height:34px;gap:9px}
+  .lt-tag{font-size:10.5px;gap:6px}
+  .lt-dot{width:6px;height:6px}
+  .lt-item{font-size:11.5px}
+  .lt-item::after{margin:0 15px}
+  .lt-window{font-size:10px}
+}
+@media (max-width:520px){
+  .lt-window{display:none}
+  .lt-item{font-size:11px}
+}
+@media (prefers-reduced-motion: reduce){
+  .live-ticker .lt-in{height:auto;padding:7px 0}
+  .lt-track{animation:none !important;transform:none !important;width:auto;max-width:100%}
+  .lt-half{flex-wrap:wrap;justify-content:center;row-gap:3px}
+  .lt-half[aria-hidden="true"]{display:none}
+}
+/* ============================================================
+   한성 AI 비서 (플로팅) — 실제 단가표 기반 대화형 안내
+   ============================================================ */
+.aiw{
+  position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:66;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+}
+.aiw-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:11px 17px 11px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);color:#fff;
+  background:linear-gradient(135deg,#FF6B3D,#E5461A 62%,#C93A0E);
+  box-shadow:0 20px 38px -20px rgba(255,90,44,.95),0 0 0 1px rgba(255,255,255,.07) inset;
+  font-size:13px;font-weight:800;letter-spacing:-.02em;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.aiw-btn:hover{transform:translateY(-2px);box-shadow:0 26px 44px -22px rgba(255,90,44,1),0 0 0 1px rgba(255,255,255,.1) inset}
+.aiw-btn-ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.20);flex:0 0 auto}
+.aiw-btn-ico .ic{width:15px;height:15px;stroke-width:2.2}
+.aiw-panel{
+  width:min(388px,calc(100vw - 24px));max-height:min(72vh,620px);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:20px;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 46px 92px -36px rgba(2,6,23,.62),0 1px 0 rgba(255,255,255,.06) inset;
+}
+.aiw-panel[hidden]{display:none}
+.aiw-head{
+  display:flex;align-items:center;gap:10px;padding:12px 13px;
+  background:linear-gradient(135deg,#101A2E,#1D2A45 52%,#12203A);
+  color:#F1F6FF;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.aiw-ava{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#FF7A4D,#D63E14);
+  box-shadow:0 10px 20px -12px rgba(255,90,44,.95),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.aiw-ava .ic{width:18px;height:18px;stroke-width:2}
+.aiw-head-txt{flex:1 1 auto;min-width:0}
+.aiw-head-txt b{display:block;font-size:13.4px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiw-head-txt small{display:block;margin-top:1px;font-size:10.4px;color:#9FB0C9;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aiw-close{
+  flex:0 0 auto;width:28px;height:28px;border:0;border-radius:9px;cursor:pointer;
+  background:rgba(255,255,255,.10);color:#DCE6F5;font-size:14px;line-height:1;display:grid;place-items:center;
+}
+.aiw-close:hover{background:rgba(255,255,255,.2)}
+.aiw-log{
+  flex:1 1 auto;min-height:150px;overflow-y:auto;padding:14px 13px 10px;
+  display:flex;flex-direction:column;gap:9px;background:var(--surface-soft);
+}
+.aiw-msg{display:flex;flex-direction:column;gap:6px;max-width:100%}
+.aiw-msg.is-user{align-items:flex-end}
+.aiw-msg.is-bot{align-items:flex-start}
+.aiw-bubble{
+  margin:0;max-width:90%;padding:10px 12px;border-radius:14px;
+  font-size:12.8px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+  box-shadow:0 10px 22px -20px rgba(15,23,42,.75);
+}
+.aiw-msg.is-user .aiw-bubble{
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong));
+  border-color:transparent;color:#fff;font-weight:700;border-bottom-right-radius:5px;
+}
+.aiw-msg.is-bot .aiw-bubble{border-bottom-left-radius:5px}
+.aiw-acts{display:flex;flex-wrap:wrap;gap:6px;max-width:94%}
+.aiw-act{
+  border:1px solid color-mix(in srgb,var(--brand) 46%,transparent);
+  background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);
+  font-size:11.4px;font-weight:800;letter-spacing:-.02em;padding:8px 11px;border-radius:10px;cursor:pointer;
+}
+.aiw-act:hover{background:color-mix(in srgb,var(--brand) 18%,transparent)}
+.aiw-act.is-ghost{border-color:var(--line);background:var(--surface);color:var(--ink-2)}
+.aiw-act.is-ghost:hover{background:var(--surface-soft);border-color:color-mix(in srgb,var(--brand) 40%,transparent);color:var(--brand)}
+.aiw-chips{
+  display:flex;gap:6px;overflow-x:auto;min-width:0;padding:9px 12px;
+  border-top:1px solid var(--line);background:var(--surface);scrollbar-width:none;
+}
+.aiw-chips::-webkit-scrollbar{display:none}
+.aiw-chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);
+  font-size:11px;font-weight:700;letter-spacing:-.02em;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.aiw-chip:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent);color:var(--brand);background:var(--brand-soft)}
+.aiw-form{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.aiw-form input{
+  flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--surface-soft);
+  border-radius:11px;padding:10px 12px;font-size:12.8px;color:var(--ink);font-family:inherit;
+}
+.aiw-form input:focus{outline:none;border-color:color-mix(in srgb,var(--brand) 55%,transparent);background:var(--surface)}
+.aiw-send{
+  flex:0 0 auto;width:38px;height:38px;border:0;border-radius:11px;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-strong));box-shadow:0 12px 24px -14px rgba(255,90,44,.9);
+}
+.aiw-send .ic{width:17px;height:17px;stroke-width:2.2}
+.aiw-foot{margin:0;padding:0 13px 10px;font-size:10px;line-height:1.5;color:var(--muted);background:var(--surface)}
+@media (min-width:900px){
+  .aiw{bottom:24px}
+}
+@media (max-width:520px){
+  .aiw{right:12px;left:12px;align-items:flex-end}
+  .aiw-panel{width:100%}
+  .aiw-btn{padding:10px 15px 10px 10px;font-size:12.5px}
+}
+@media print{
+  .aiw{display:none !important}
+}
+
+/* ============================================================
+   월별 혜택 지수 추이 — 애니메이션 추이 차트 (#supportChartSection)
+   ============================================================ */
+.trend-sec{background:var(--bg)}
+.trend-card{
+  position:relative;overflow:hidden;isolation:isolate;border-radius:24px;
+  padding:22px 22px 18px;
+  color:#E6EDF9;
+  background:radial-gradient(900px 420px at 12% -10%,rgba(230,0,126,.26),transparent 62%),
+             radial-gradient(760px 380px at 88% 0%,rgba(14,165,233,.22),transparent 64%),
+             radial-gradient(700px 460px at 60% 120%,rgba(255,90,44,.20),transparent 66%),
+             linear-gradient(160deg,#0B1220,#111C31 54%,#0A101C);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 44px 88px -48px rgba(2,6,23,.85),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.trend-card::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 34%,transparent 64%,rgba(255,255,255,.04));
+}
+.trend-head{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px}
+.trend-title{flex:1 1 260px;min-width:0}
+.trend-title b{display:block;font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.trend-title span{display:block;margin-top:4px;font-size:11.8px;line-height:1.6;color:#9FB0C9}
+.trend-flag{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 10px;border-radius:999px;
+  font-size:10.4px;font-weight:800;letter-spacing:.01em;color:#FFD8C8;
+  background:linear-gradient(90deg,rgba(255,90,44,.28),rgba(230,0,126,.20));
+  border:1px solid rgba(255,140,100,.42);
+}
+.trend-flag i{width:6px;height:6px;border-radius:50%;background:#FF8A5C;box-shadow:0 0 8px 2px rgba(255,120,80,.7);animation:trendPing 2.8s ease-out infinite}
+@keyframes trendPing{0%,100%{opacity:.55}50%{opacity:1}}
+.trend-tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.trend-tab{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  padding:7px 12px;border-radius:999px;font-size:11.4px;font-weight:800;letter-spacing:-.02em;
+  color:#A9B8CF;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  transition:background-color .18s,color .18s,border-color .18s;
+}
+.trend-tab i{width:7px;height:7px;border-radius:50%;background:var(--tc,#94A3B8);box-shadow:0 0 8px 1px color-mix(in srgb,var(--tc,#94A3B8) 80%,transparent)}
+.trend-tab:hover{color:#fff;background:rgba(255,255,255,.10)}
+.trend-tab[aria-pressed="true"]{
+  color:#fff;border-color:color-mix(in srgb,var(--tc,#FF5A2C) 55%,transparent);
+  background:color-mix(in srgb,var(--tc,#FF5A2C) 22%,rgba(255,255,255,.04));
+  box-shadow:0 10px 22px -16px rgba(0,0,0,.9);
+}
+.trend-plot{position:relative;z-index:1;margin-top:12px}
+.trend-svg{display:block;width:100%;height:auto;overflow:visible}
+.trend-grid{stroke:rgba(255,255,255,.09);stroke-width:1}
+.trend-grid.base{stroke:rgba(255,255,255,.18)}
+.trend-ylab{fill:#7D8CA6;font-size:10px;font-weight:700;font-family:var(--font-num)}
+.trend-xlab{fill:#7D8CA6;font-size:10px;font-weight:700}
+.trend-line{
+  fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1400;stroke-dashoffset:1400;
+  animation:trendDraw 1.5s cubic-bezier(.22,.61,.24,1) forwards;
+}
+@keyframes trendDraw{to{stroke-dashoffset:0}}
+.trend-area{opacity:0;animation:trendAreaIn .9s ease-out .45s forwards}
+@keyframes trendAreaIn{to{opacity:1}}
+.trend-dot{stroke:#0B1220;stroke-width:2}
+.trend-live{animation:trendLive 2.4s ease-out infinite}
+@keyframes trendLive{0%,100%{opacity:.35;r:6}55%{opacity:.05;r:12}}
+.trend-cross{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:4 4;opacity:0}
+.trend-cross.on{opacity:1}
+.trend-tip{
+  position:absolute;top:6px;left:0;transform:translateX(-50%);
+  min-width:132px;padding:8px 10px;border-radius:11px;pointer-events:none;
+  background:rgba(8,14,26,.92);border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 18px 34px -20px rgba(0,0,0,.95);
+  font-size:11px;line-height:1.55;color:#DCE6F5;white-space:nowrap;z-index:2;
+}
+.trend-tip[hidden]{display:none}
+.trend-tip b{display:block;font-size:11.4px;color:#fff;margin-bottom:2px}
+.trend-tip span{display:flex;align-items:center;gap:5px;font-weight:700}
+.trend-tip i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.trend-months{position:relative;z-index:1;display:flex;gap:4px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.trend-months::-webkit-scrollbar{display:none}
+.trend-m{
+  flex:1 0 auto;min-width:34px;cursor:pointer;padding:5px 0;border-radius:8px;
+  font-size:10.6px;font-weight:800;color:#8A99B4;background:transparent;border:1px solid transparent;
+}
+.trend-m:hover{color:#fff;background:rgba(255,255,255,.07)}
+.trend-m[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18)}
+.trend-legend{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.trend-legend span{display:inline-flex;align-items:center;gap:6px;font-size:10.8px;font-weight:700;color:#A9B8CF}
+.trend-legend i{width:8px;height:8px;border-radius:50%}
+.trend-note{position:relative;z-index:1;margin:12px 0 0;font-size:10.4px;line-height:1.6;color:#7D8CA6}
+@media (max-width:620px){
+  .trend-card{padding:16px 14px 14px;border-radius:20px}
+  .trend-title b{font-size:15px}
+  .trend-title span{font-size:10.8px}
+  .trend-tab{padding:6px 10px;font-size:10.6px}
+  .trend-tip{font-size:10.4px;min-width:118px}
+}
+@media (prefers-reduced-motion: reduce){
+  .trend-line{animation:none !important;stroke-dashoffset:0 !important}
+  .trend-area{animation:none !important;opacity:1 !important}
+  .trend-live{animation:none !important;opacity:.5}
+  .trend-flag i{animation:none !important}
+}
+@media print{
+  #supportChartSection{display:none !important}
+}
+
+/* ============================================================
+   지표 대시보드 — 2열(데스크톱) / 1열(모바일)
+   ============================================================ */
+.trend-grid2{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px;min-width:0}
+@media (min-width:980px){
+  .trend-grid2{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:18px;align-items:stretch}
+}
+.share-card{display:flex;flex-direction:column}
+.share-body{position:relative;z-index:1;display:flex;align-items:center;gap:16px;margin-top:16px;min-width:0}
+.share-donut{position:relative;flex:0 0 132px;width:132px;height:132px}
+.share-donut svg{display:block;width:100%;height:100%}
+.share-arc{animation:shareGrow 1.15s cubic-bezier(.22,.61,.24,1) both}
+@keyframes shareGrow{from{stroke-dasharray:0 339.3}}
+.share-big{fill:#FFFFFF;font-size:17px;font-weight:800;font-family:var(--font-num)}
+.share-sub{fill:#9FB0C9;font-size:8.4px;font-weight:700}
+.share-rows{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px}
+.share-row{min-width:0}
+.share-row-top{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.share-name{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.6px;font-weight:800;letter-spacing:-.02em;color:#E6EDF9}
+.share-name i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.share-name em{font-style:normal;font-weight:700;font-size:10px;color:#8A99B4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.share-pct{font-family:var(--font-num);font-size:12.4px;font-weight:800;color:#fff;flex:0 0 auto}
+.share-track{margin-top:5px;height:7px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+.share-bar{display:block;height:100%;width:var(--w,0);border-radius:99px;animation:shareBar 1.15s cubic-bezier(.22,.61,.24,1) both;box-shadow:0 0 12px -2px rgba(255,255,255,.25)}
+@keyframes shareBar{from{width:0}}
+.share-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.share-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:-.01em;color:#C8D4E6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.share-tag i{width:6px;height:6px;border-radius:50%}
+@media (max-width:620px){
+  .share-body{gap:12px}
+  .share-donut{flex:0 0 108px;width:108px;height:108px}
+  .share-name{font-size:11px}
+  .share-name em{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .share-arc{animation:none !important}
+  .share-bar{animation:none !important}
+}
+
 </style>
 </head>
 <body id="top">
@@ -2274,6 +2586,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     <path d="M6.4 3.4h2.3l1.7 4.2-2.1 1.5a13 13 0 0 0 6.6 6.6l1.5-2.1 4.2 1.7v2.3a2.2 2.2 0 0 1-2.4 2.2A17.7 17.7 0 0 1 4.2 5.8 2.2 2.2 0 0 1 6.4 3.4Z"/>
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.6 4.6L19.5 6.6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24">
+    <path d="M11.4 3.2l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z"/>
+    <path d="M18.7 15.1l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/>
+  </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5 18.5 12 13 17.5"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24">
     <path d="M5 21V7.2L12 3l7 4.2V21M2.8 21h18.4M9 10.2h2M13 10.2h2M9 14h2M13 14h2M9 17.8h2M13 17.8h2"/>
@@ -2348,6 +2664,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     </div>
   </div>
 </header>
+
+<!-- ===== 실제 지급완료 12시간 롤링 티커 (실제 정산·지급완료 건만 · 0건이면 숨김) ===== -->
+<div class="live-ticker" id="settledTicker" hidden aria-label="실제 지급완료 최근 12시간">
+  <div class="wrap lt-in">
+    <span class="lt-tag"><i class="lt-dot" aria-hidden="true"></i>실제 지급완료<span class="lt-window">최근 12시간</span></span>
+    <div class="lt-view">
+      <div class="lt-track" id="settledTrack"></div>
+    </div>
+  </div>
+</div>
 
 <main>
 
@@ -2560,6 +2886,85 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 
+<!-- ===== 월별 혜택 지수·통신사 선호 지표 ===== -->
+<section class="section trend-sec" id="supportChartSection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">월별 혜택·선호 지표</p>
+      <h2 class="sec-title">지원금 흐름과<br>고객 선호를 함께 봅니다</h2>
+      <p class="sec-desc">
+        통신사별 혜택 흐름과 상담·비교 비중을 한 화면에 정리했습니다.
+        지수는 참고용 시뮬레이션이며, 실제 지원금은 규모와 시점에 따라 상담으로 확정됩니다.
+      </p>
+    </div>
+
+    <div class="trend-grid2">
+      <div class="trend-card reveal" id="supportTrendCard">
+        <div class="trend-head">
+          <div class="trend-title">
+            <b>월별 통신사 지원금·혜택 지수 추이</b>
+            <span>최근 12개월 흐름 참고 · 실제 지원금은 규모·시점별 상담 확정</span>
+          </div>
+          <span class="trend-flag"><i aria-hidden="true"></i>12개월 시뮬레이션</span>
+        </div>
+        <div class="trend-tabs" role="group" aria-label="통신사 선택">
+          <button type="button" class="trend-tab" data-trend-carrier="all" aria-pressed="true" style="--tc:#FF5A2C"><i aria-hidden="true" style="background:#FF5A2C"></i>전체 3사</button>
+          <button type="button" class="trend-tab" data-trend-carrier="lg" aria-pressed="false" style="--tc:#E6007E"><i aria-hidden="true" style="background:#E6007E"></i>LG U+</button>
+          <button type="button" class="trend-tab" data-trend-carrier="sk" aria-pressed="false" style="--tc:#FF5A2C"><i aria-hidden="true" style="background:#FF5A2C"></i>SK</button>
+          <button type="button" class="trend-tab" data-trend-carrier="kt" aria-pressed="false" style="--tc:#0EA5E9"><i aria-hidden="true" style="background:#0EA5E9"></i>KT</button>
+        </div>
+        <div class="trend-plot" id="supportTrendPlot">
+          <svg class="trend-svg" id="supportTrendSvg" viewBox="0 0 720 250" role="img" aria-label="월별 통신사 지원금·혜택 지수 추이 차트"></svg>
+          <div class="trend-tip" id="supportTrendTip" hidden></div>
+        </div>
+        <div class="trend-months" role="group" aria-label="월 선택">
+          <button type="button" class="trend-m" data-trend-month="0" aria-pressed="false">1월</button>
+          <button type="button" class="trend-m" data-trend-month="1" aria-pressed="false">2월</button>
+          <button type="button" class="trend-m" data-trend-month="2" aria-pressed="false">3월</button>
+          <button type="button" class="trend-m" data-trend-month="3" aria-pressed="false">4월</button>
+          <button type="button" class="trend-m" data-trend-month="4" aria-pressed="false">5월</button>
+          <button type="button" class="trend-m" data-trend-month="5" aria-pressed="false">6월</button>
+          <button type="button" class="trend-m" data-trend-month="6" aria-pressed="false">7월</button>
+          <button type="button" class="trend-m" data-trend-month="7" aria-pressed="false">8월</button>
+          <button type="button" class="trend-m" data-trend-month="8" aria-pressed="false">9월</button>
+          <button type="button" class="trend-m" data-trend-month="9" aria-pressed="false">10월</button>
+          <button type="button" class="trend-m" data-trend-month="10" aria-pressed="false">11월</button>
+          <button type="button" class="trend-m" data-trend-month="11" aria-pressed="true">12월</button>
+        </div>
+        <div class="trend-legend" id="supportTrendLegend">
+          <span><i aria-hidden="true" style="background:#E6007E"></i>LG U+</span>
+          <span><i aria-hidden="true" style="background:#FF5A2C"></i>SK브로드밴드</span>
+          <span><i aria-hidden="true" style="background:#0EA5E9"></i>KT</span>
+        </div>
+        <p class="trend-note">월별 혜택 지수 참고 추이 (12개월 시뮬레이션) · 고객 이름·접수 정보는 표시하지 않습니다.</p>
+      </div>
+
+      <div class="trend-card share-card reveal" id="carrierShareCard">
+        <div class="trend-head">
+          <div class="trend-title">
+            <b>고객들이 주로 신청하는 통신사</b>
+            <span>업종·규모별 선호·비교 비중 참고 지표</span>
+          </div>
+          <span class="trend-flag"><i aria-hidden="true"></i>3사 비교</span>
+        </div>
+        <div class="share-body">
+          <div class="share-donut">
+            <svg id="carrierShareChart" viewBox="0 0 140 140" role="img" aria-label="통신사별 선호·비교 비중 도넛 차트"></svg>
+          </div>
+          <div class="share-rows" id="carrierShareRows"></div>
+        </div>
+        <div class="share-tags">
+          <span class="share-tag"><i aria-hidden="true" style="background:#E6007E"></i>LG U+ · 다회선·원룸 강세</span>
+          <span class="share-tag"><i aria-hidden="true" style="background:#FF5A2C"></i>SK · 가성비 최저가</span>
+          <span class="share-tag"><i aria-hidden="true" style="background:#0EA5E9"></i>KT · 기업·안정성</span>
+        </div>
+        <p class="trend-note" id="carrierShareNote">업종·규모별 선호·비교 비중 참고 지표 · 실제 지원금·요금은 조건별 상담으로 확정됩니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ===== strengths ===== -->
 <section class="section" id="strength">
   <div class="wrap">
@@ -2669,8 +3074,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             <div class="q-block">
               <div class="q-label">건물 유형 <span class="hint">하나를 선택하세요</span></div>
               <div class="seg" role="group" aria-label="건물 유형">
-                <button type="button" data-type="rent" aria-pressed="false">원룸·빌라</button>
-                <button type="button" data-type="stay" aria-pressed="true">호텔·모텔·펜션</button>
+                <button type="button" data-type="rent" aria-pressed="true">원룸·빌라</button>
+                <button type="button" data-type="stay" aria-pressed="false">호텔·모텔·펜션</button>
                 <button type="button" data-type="gosiwon" aria-pressed="false">고시원·오피스텔</button>
               </div>
               <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 홈 다회선</b>, <b>모텔·호텔·펜션·고시원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다.</p>
@@ -3365,6 +3770,31 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     <span data-consult-call-label-short>1833-8859</span>
   </a>
   <button type="button" class="btn btn-primary" data-consult-open hidden>상담 신청</button>
+</div>
+
+<!-- ===== 한성 AI 비서 (플로팅 · 실제 단가표 기반) ===== -->
+<div class="aiw" id="aiAssistant">
+  <button type="button" class="aiw-btn" id="aiAssistantBtn" aria-expanded="false" aria-controls="aiAssistantPanel">
+    <span class="aiw-btn-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+    <span>한성 AI 비서</span>
+  </button>
+  <section class="aiw-panel" id="aiAssistantPanel" hidden aria-label="한성정보통신 AI 상담 비서">
+    <div class="aiw-head">
+      <span class="aiw-ava" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+      <div class="aiw-head-txt">
+        <b>한성정보통신 AI 상담 비서</b>
+        <small>즉시 견적 · 상품 안내 · 실제 단가표 기준</small>
+      </div>
+      <button type="button" class="aiw-close" id="aiAssistantClose" aria-label="AI 비서 닫기">×</button>
+    </div>
+    <div class="aiw-log" id="aiAssistantLog" role="log" aria-live="polite"></div>
+    <div class="aiw-chips" id="aiAssistantChips"></div>
+    <form class="aiw-form" id="aiAssistantForm" autocomplete="off">
+      <input type="text" id="aiAssistantInput" placeholder="예) 원룸 15실 500M 얼마?" aria-label="AI 비서에게 질문">
+      <button type="submit" class="aiw-send" aria-label="보내기"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </form>
+    <p class="aiw-foot">실제 단가표로 자동 계산 · 최종 확정은 1833-8859</p>
+  </section>
 </div>
 
 <div class="modal" id="pinModal" hidden>
@@ -4571,7 +5001,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "stay", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3", contract: "new" };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3", contract: "new" };
 
   var TYPE_LABEL = {
     rent: "원룸·빌라",
@@ -6035,6 +6465,120 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     try { window.localStorage.setItem(LEAD_KEY, JSON.stringify(LEADS)); return true; } catch (e) { return false; }
   }
 
+  /* ============================================================
+     실제 지급완료 12시간 롤링 티커 — 실제 정산·지급완료 건만
+     (가짜 접수·가짜 이름은 절대 만들지 않습니다. 0건이면 통째로 숨김)
+     ============================================================ */
+  var SETTLED_TICKER_MS = 12 * 60 * 60 * 1000;
+  var SETTLED_STATUSES = { "정산완료": 1, "지급완료": 1, "settled": 1, "paid": 1 };
+
+  function isSettledStatus(status) {
+    var s = String(status == null ? "" : status).trim();
+    return SETTLED_STATUSES[s] === 1;
+  }
+
+  /* 정산완료로 바뀌면 지급 처리 시각을 남기고, 다른 상태로 바뀌면 지운다 */
+  function stampSettledAt(lead, status) {
+    if (!lead) return null;
+    if (isSettledStatus(status)) {
+      if (!lead.settledAt) lead.settledAt = Date.now();
+    } else if (lead.settledAt) {
+      try { delete lead.settledAt; } catch (e) { lead.settledAt = 0; }
+    }
+    return lead;
+  }
+
+  /* 고객명 마스킹: 성(상호 첫 글자)만 남기고 나머지는 가린다 — 예: 김** */
+  function maskName(name) {
+    var s = String(name == null ? "" : name).replace(/\s+/g, "");
+    if (!s) return "고객";
+    return s.charAt(0) + "**";
+  }
+
+  var REGION_TRIM = /(특별자치시|특별자치도|특별시|광역시|자치시|자치도|시|도)$/;
+  var REGION_SHORT = { "충청남": "충남", "충청북": "충북", "전라남": "전남", "전라북": "전북", "경상남": "경남", "경상북": "경북", "제주특별자치": "제주" };
+  var PLACE_WORDS = ["고시원", "오피스텔", "기숙사", "모텔", "호텔", "펜션", "리조트", "원룸", "빌라", "사무실", "공장", "매장", "식당", "카페"];
+
+  /* 지역(주소 첫 토큰) 또는 건물 유형 — 주소가 없을 때만 유형으로 대체 */
+  function leadPlaceLabel(lead) {
+    var addr = String((lead && lead.address) || "").replace(/\s+/g, " ").trim();
+    if (addr) {
+      var first = addr.split(" ")[0];
+      var short = first.replace(REGION_TRIM, "");
+      if (short && short.length >= 2) return REGION_SHORT[short] || short;
+    }
+    var hay = String((lead && lead.detail) || "") + " " + String((lead && lead.memo) || "");
+    for (var i = 0; i < PLACE_WORDS.length; i++) {
+      if (hay.indexOf(PLACE_WORDS[i]) >= 0) return PLACE_WORDS[i];
+    }
+    return (lead && lead.productGroup === "biz") ? "기업" : "다회선";
+  }
+
+  /* 12시간 안에 지급완료된 실제 접수만 (최신순) */
+  function settledTickerLeads() {
+    var all = loadLeads();
+    var now = Date.now();
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var l = all[i];
+      if (!l || !isSettledStatus(l.status)) continue;
+      var at = Math.round(num(l.settledAt));
+      if (!at) continue;
+      var age = now - at;
+      if (age > SETTLED_TICKER_MS) continue;
+      if (age < -5 * 60 * 1000) continue;
+      out.push({ lead: l, at: at });
+    }
+    out.sort(function (a, b) { return b.at - a.at; });
+    return out;
+  }
+
+  function settledItemHtml(lead) {
+    return '<span class="lt-item">' +
+      '<svg class="lt-chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>' +
+      '<b class="lt-place">' + esc(leadPlaceLabel(lead)) + '</b>' +
+      '<span class="lt-sep" aria-hidden="true">·</span>' +
+      '<span class="lt-cust"><b>' + esc(maskName(lead.customerName)) + '</b> 고객님</span>' +
+      '<span class="lt-sep" aria-hidden="true">·</span>' +
+      '<span class="lt-carrier">' + esc(String(lead.carrier || "인터넷")) + '</span> 개통·사은품 <em class="lt-done">지급완료</em>' +
+    '</span>';
+  }
+
+  function renderSettledTicker() {
+    var box = $("settledTicker");
+    var track = $("settledTrack");
+    if (!box || !track) return 0;
+    var rows = settledTickerLeads();
+    if (!rows.length) {
+      track.innerHTML = "";
+      track.removeAttribute("data-sig");
+      track.removeAttribute("data-items");
+      box.hidden = true;
+      box.setAttribute("data-count", "0");
+      return 0;
+    }
+    box.hidden = false;
+    box.setAttribute("data-count", String(rows.length));
+    var sig = "";
+    for (var s = 0; s < rows.length; s++) sig += String(rows[s].lead.id) + "@" + rows[s].at + "|";
+    if (track.getAttribute("data-sig") === sig) return rows.length;
+    var base = "";
+    for (var i = 0; i < rows.length; i++) base += settledItemHtml(rows[i].lead);
+    /* 끊김 없는 루프를 위해 같은 묶음을 두 벌(좌/우)로 두고, 한 건뿐일 때도 화면이 비지 않게 반복 */
+    var repeat = Math.max(1, Math.ceil(3 / rows.length));
+    var half = "";
+    for (var r = 0; r < repeat; r++) half += base;
+    var perHalf = rows.length * repeat;
+    var dur = Math.max(24, Math.min(96, perHalf * 7));
+    track.innerHTML =
+      '<div class="lt-half">' + half + '</div>' +
+      '<div class="lt-half" aria-hidden="true">' + half + '</div>';
+    track.setAttribute("data-sig", sig);
+    track.setAttribute("data-items", String(rows.length));
+    if (track.style && track.style.setProperty) track.style.setProperty("--lt-dur", dur + "s");
+    return rows.length;
+  }
+
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   function stampNow() {
@@ -6763,8 +7307,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     for (var i = 0; i < LEADS.length; i++) {
       if (LEADS[i].id === id) {
         LEADS[i].status = status;
+        stampSettledAt(LEADS[i], status);
         persistLeads();
         renderStaff();
+        renderSettledTicker();
         toast("상태를 " + statusLabel(status) + "로 변경했습니다");
         return;
       }
@@ -6910,6 +7456,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     LEAD_FILTER = "all";
     LEAD_GROUP_FILTER = "all";
     renderStaff();
+    renderSettledTicker();
     toast("접수 저장 완료 · 정산 현황에 반영했습니다");
     sendNetlify(lead);
     resetLeadCustomer();
@@ -7997,9 +8544,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     for (var i = 0; i < LEADS.length; i++) {
       if (LEADS[i].id === id) {
         LEADS[i].status = status;
+        stampSettledAt(LEADS[i], status);
         persistLeads();
         renderStaff();
         renderAdminLeads();
+        renderSettledTicker();
         toast("상태를 " + statusLabel(status) + "로 변경했습니다");
         return;
       }
@@ -8163,7 +8712,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       taxLabel: TAX_MODE_LABEL[taxType],
       taxAdjust: payout - fee,
       payout: payout,
-      status: status
+      status: status,
+      /* 지급(정산) 처리 시각 — 12시간 롤링 티커 기준값. 모르는 값은 0으로 둔다 */
+      settledAt: (raw.settledAt != null && num(raw.settledAt) > 0) ? Math.round(num(raw.settledAt)) : 0
     };
   }
 
@@ -8220,6 +8771,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     LEAD_FILTER = "all";
     renderStaff();
     renderAdminLeads();
+    renderSettledTicker();
     return { ok: true, msg: "접수 " + added + "건 추가 · " + updated + "건 갱신했습니다.", added: added, updated: updated };
   }
 
@@ -9107,6 +9659,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     renderRepSelf();
     renderRepSelect();
     updateAdminBadge();
+    renderSettledTicker();
   }
 
   /* ---------- admin wiring ---------- */
@@ -9432,6 +9985,768 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("adminVisitBadge")) $("adminVisitBadge").textContent = "오늘 방문 " + n + "명";
   }
 
+  /* ============================================================
+     한성 AI 비서 — 실제 단가표 기반 대화형 규칙 엔진
+     · 숫자는 calcMulti()/sohoData()로만 계산해서 계산기와 절대 어긋나지 않습니다.
+     · 가짜 접수·가짜 후기는 만들지 않습니다.
+     · 서버 LLM을 붙일 때는 AI_ENDPOINT만 채우고 aiBuildAnswer에서 넘기면 됩니다.
+     ============================================================ */
+  var AI_ENDPOINT = ""; /* 예: "https://api.example.com/ai" — 비어 있으면 내장 규칙 엔진 */
+  var AI_CTX = { type: null, rooms: null, lines: null, speed: null, term: null, carrier: null };
+  var AI_GREETED = false;
+  var AI_CHIPS = [
+    "원룸·빌라 요금 계산",
+    "모텔·호텔·펜션 안내",
+    "사무실·공장 소호 견적",
+    "LG 재약정 문의",
+    "SK UHD3 vs UHD4 차이",
+    "1833-8859 상담 연결"
+  ];
+  var AI_CARRIER_LABEL = { lg: "LG U+", sk: "SK브로드밴드", kt: "KT" };
+
+  function aiNorm(q) {
+    return String(q == null ? "" : q).replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  /* 문장에서 조건만 뽑아낸다 (없는 항목은 null → 이전 대화 맥락을 그대로 사용) */
+  function aiContextFromQuery(query) {
+    var t = aiNorm(query);
+    var c = { type: null, rooms: null, lines: null, speed: null, term: null, carrier: null };
+    if (/고시원|오피스텔|기숙사|원룸텔/.test(t)) c.type = "gosiwon";
+    else if (/호텔|모텔|펜션|리조트|숙박|게스트하우스|여관/.test(t)) c.type = "stay";
+    else if (/원룸|빌라|투룸|쓰리룸|오피스텔?.*원룸/.test(t)) c.type = "rent";
+    if (!c.type && /사무실|공장|매장|상가|소호|법인|사업장|회사|창고/.test(t)) c.type = "soho";
+    var m = /(\d{1,3})\s*(?:개)?\s*(?:실|호실|객실|룸|세대)/.exec(t);
+    if (m) c.rooms = clampN(m[1]);
+    var lm = /(\d{1,2})\s*(?:개)?\s*(?:회선|라인)/.exec(t);
+    if (lm) c.lines = Math.max(1, Math.min(20, Math.round(num(lm[1]))));
+    if (/(?:^|\s)1\s*g(?:bps)?(?:\s|$)|1기가|기가급/.test(t)) c.speed = "1G";
+    else if (/500\s*(?:m|메가)/.test(t)) c.speed = "500M";
+    else if (/100\s*(?:m|메가)/.test(t)) c.speed = "100M";
+    if (/5\s*년|오년|60개월/.test(t)) c.term = 5;
+    else if (/3\s*년|삼년|36개월/.test(t)) c.term = 3;
+    if (/(?:^|[^a-z])lg(?:\s*u\+?)?(?:[^a-z]|$)|엘지|유플러스/.test(t)) c.carrier = "lg";
+    else if (/(?:^|[^a-z])sk(?:[^a-z]|$)|에스케이|브로드밴드/.test(t)) c.carrier = "sk";
+    else if (/(?:^|[^a-z])kt(?:[^a-z]|$)|케이티/.test(t)) c.carrier = "kt";
+    /* "원룸 15" 처럼 단위 없이 숫자만 말한 경우 */
+    if (!c.rooms && !c.lines && c.type && c.type !== "soho") {
+      var bare = /(?:^|\s)(\d{1,3})(?:\s*(?:인|정도|짜리)|$)/.exec(t);
+      if (bare && num(bare[1]) >= 1 && num(bare[1]) <= 80) c.rooms = clampN(bare[1]);
+    }
+    return c;
+  }
+
+  function aiMergeContext(upd) {
+    if (upd.type) AI_CTX.type = upd.type;
+    if (upd.rooms) AI_CTX.rooms = upd.rooms;
+    if (upd.lines) AI_CTX.lines = upd.lines;
+    if (upd.speed) AI_CTX.speed = upd.speed;
+    if (upd.term) AI_CTX.term = upd.term;
+    if (upd.carrier) AI_CTX.carrier = upd.carrier;
+    return AI_CTX;
+  }
+
+  function aiResetContext() {
+    AI_CTX = { type: null, rooms: null, lines: null, speed: null, term: null, carrier: null };
+    return AI_CTX;
+  }
+
+  /* 현재 대화 맥락으로 계산할 조건 (기본값: 원룸·빌라 12실 500M 3년) */
+  function aiCond() {
+    var c = { type: AI_CTX.type, rooms: AI_CTX.rooms, lines: AI_CTX.lines, speed: AI_CTX.speed, term: AI_CTX.term };
+    if (!c.type) c.type = "rent";
+    if (c.type !== "soho" && !c.rooms) c.rooms = 12;
+    if (!c.speed) c.speed = "500M";
+    if (!c.term) c.term = 3;
+    return c;
+  }
+
+  function aiCondLabel(c) {
+    if (!c) return "";
+    var rooms = (c.rooms != null) ? c.rooms : ((c.n != null) ? c.n : 12);
+    if (c.type === "soho") return "사무실·공장 소호 " + (c.lines || 1) + "회선";
+    return (TYPE_LABEL[c.type] || "다회선") + " " + rooms + "실 · " + (c.speed || "500M") + " · " + (c.term || 3) + "년";
+  }
+
+  /* 계산기 상태를 건드리지 않고 실제 단가표로만 계산 */
+  function aiMultiQuote(c) {
+    var keep = { type: MULTI.type, n: MULTI.n, speed: MULTI.speed, term: MULTI.term, contract: MULTI.contract };
+    MULTI.contract = "new";
+    MULTI.type = (c.type && c.type !== "soho") ? c.type : keep.type;
+    MULTI.n = clampN(num(c.rooms) || keep.n);
+    MULTI.speed = c.speed || keep.speed;
+    MULTI.term = (Number(c.term) === 5) ? 5 : ((Number(c.term) === 3) ? 3 : keep.term);
+    var out = { res: calcMulti(), type: MULTI.type, n: MULTI.n, speed: MULTI.speed, term: MULTI.term };
+    MULTI.type = keep.type; MULTI.n = keep.n; MULTI.speed = keep.speed; MULTI.term = keep.term; MULTI.contract = keep.contract;
+    return out;
+  }
+
+  function aiSohoQuote(c) {
+    var keepQty = SOHO.inetQty;
+    var qty = Math.max(1, Math.min(20, Math.round(num(c.lines) || num(c.rooms) || keepQty || 1)));
+    SOHO.inetQty = qty;
+    var d = sohoData();
+    SOHO.inetQty = keepQty;
+    return { d: d, qty: qty };
+  }
+
+  function aiActions(tab, c, topic) {
+    var base = {
+      tab: tab || "multi",
+      btype: (c && c.type && c.type !== "soho") ? c.type : "",
+      rooms: (c && c.rooms != null) ? String(c.rooms) : "",
+      lines: (c && c.lines != null) ? String(c.lines) : "",
+      speed: (c && c.speed) ? c.speed : "",
+      term: (c && c.term != null) ? String(c.term) : "",
+      topic: topic || ""
+    };
+    var calc = { act: "calc", label: "이 조건으로 계산기 열기" };
+    var consult = { act: "consult", label: "이 조건으로 상담 신청하기" };
+    var k;
+    for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) { calc[k] = base[k]; consult[k] = base[k]; }
+    return [calc, consult];
+  }
+
+  /* 상담만 연결하는 버튼 (현재 대화 맥락 그대로) */
+  function aiConsultAction(topic) {
+    var c = aiCond();
+    var tab = (c.type === "soho") ? "soho" : "multi";
+    var t = (topic != null) ? topic : (c.type === "soho" ? "soho" : c.type);
+    return aiActions(tab, c, t)[1];
+  }
+
+  function aiPriceLine(r) {
+    var tag = "";
+    if (r.key === "lg") tag = r.lgBiz ? " · 기업 다회선(보증보험 필수)" : " · 홈 다회선(원룸 전용)";
+    return r.name + " " + won(r.monthly) + " (객실당 " + won(r.perRoom) + ")" + tag;
+  }
+
+  function aiQuoteAnswer(c, focusCarrier, extraNote) {
+    var q = aiMultiQuote(c);
+    var lines = [];
+    lines.push(aiCondLabel(q) + " 기준 월 요금(VAT 포함)이에요.");
+    var cheapest = q.res[0];
+    for (var i = 0; i < q.res.length; i++) {
+      if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
+      lines.push("· " + aiPriceLine(q.res[i]));
+    }
+    if (focusCarrier) {
+      for (var j = 0; j < q.res.length; j++) {
+        if (q.res[j].key === focusCarrier) lines.push("문의하신 " + q.res[j].name + "는 월 " + won(q.res[j].monthly) + "입니다.");
+      }
+    }
+    lines.push("가장 저렴한 곳은 " + cheapest.name + " " + won(cheapest.monthly) + "이에요.");
+    var inst = [];
+    for (var k = 0; k < q.res.length; k++) {
+      if (q.res[k].install > 0) inst.push(q.res[k].name + " " + won(q.res[k].install));
+    }
+    lines.push("설치비는 LG U+ 무상(공사비 포함)" + (inst.length ? ", " + inst.join(", ") : "") + "입니다.");
+    if (q.type !== "rent") {
+      lines.push("원룸 외 모텔·호텔·펜션 등은 LG U+ 기업 다회선으로만 진행되고 보증보험이 필수예요.");
+    }
+    if (extraNote) lines.push(extraNote);
+    return {
+      ok: true, kind: "quote", text: lines.join("\n"),
+      condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
+      actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
+    };
+  }
+
+  function aiSohoAnswer(c) {
+    var q = aiSohoQuote(c);
+    var d = q.d;
+    var lines = ["사무실·공장 소호/기업 인터넷 " + q.qty + "회선 기준이에요. (3년 약정 · VAT 포함)"];
+    for (var i = 0; i < d.rows.length; i++) {
+      lines.push("· " + d.rows[i].name + " " + d.rows[i].qty + " × " + won(d.rows[i].unit) + " = " + won(d.rows[i].qty * d.rows[i].unit));
+    }
+    lines.push("월 합계 " + won(d.total) + " (공급가 " + won(d.supply) + " + VAT)");
+    lines.push("설치비 " + won(d.install) + " · 기업은 보증보험 발급이 필요해요.");
+    return {
+      ok: true, kind: "quote", text: lines.join("\n"),
+      condition: { type: "soho", lines: q.qty },
+      actions: aiActions("soho", { type: "soho", lines: q.qty }, "soho")
+    };
+  }
+
+  function aiPhoneLine() {
+    var w = consultWindowLabel();
+    return w + " 상담 가능 · " + (isConsultOpen() ? "지금 전화 주시면 바로 안내해 드려요." : "지금은 상담 시간이 아니지만, 남겨 주시면 다음 상담 시간에 먼저 연락드릴게요.");
+  }
+
+  function aiContactAnswer() {
+    return {
+      ok: true, kind: "contact",
+      text: "대표번호 1833-8859 로 연락 주시면 바로 도와드려요.\n" + aiPhoneLine() + "\n아래 버튼으로 상담을 남겨 주셔도 담당자가 확인하고 연락드립니다.",
+      actions: [aiConsultAction()]
+    };
+  }
+
+  function aiGreetingAnswer() {
+    var hint = AI_CTX.type
+      ? "지금은 " + aiCondLabel(aiCond()) + " 조건으로 보고 있어요. " + (AI_CTX.type === "soho" ? "회선 수나 다른 조건을 바꿔 보실래요?" : "실수나 약정을 바꿔 보실래요?")
+      : "원룸·모텔·사무실 중 어떤 건물인지, 몇 실(회선) 정도인지 편하게 말씀해 주시면 바로 계산해 드릴게요. 예) \"원룸 15실 500M\"";
+    return { ok: true, kind: "greeting", text: "안녕하세요, 한성정보통신 AI 상담 비서예요 😊\n" + hint, actions: [] };
+  }
+
+  function aiStbAnswer() {
+    var c = aiCond();
+    if (c.type === "soho") {
+      return {
+        ok: true, kind: "info",
+        text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(num(CONFIG.soho.stb)) + "(VAT 별도)이에요. OTT 앱도 사용할 수 있습니다.\n" +
+          "다회선 쪽은 SK 셋탑을 UHD3(임대료 0원·OTT 불가)와 UHD4(실당 1,000원·OTT 가능) 중에 고르실 수 있어요.",
+        actions: aiActions("soho", { type: "soho", lines: c.lines }, "soho")
+      };
+    }
+    var q = aiMultiQuote(c);
+    var sk = null;
+    for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "sk") sk = q.res[i];
+    return {
+      ok: true, kind: "info",
+      text: "SK 셋탑은 두 가지예요.\n· UHD3: 임대료 0원 · OTT 앱 불가 (기본)\n· UHD4: 실당 1,000원(VAT 별도) · 넷플릭스·웨이브 같은 OTT 사용 가능\n" +
+        aiCondLabel(q) + " 기준으로 UHD4로 바꾸면 월 " + won(Math.round(num((CONFIG.multi.sk || {}).stb4) * q.n * 1.1)) + " 정도가 더 붙어요." +
+        (sk ? "\n현재 UHD3 기준 SK 월 요금은 " + won(sk.monthly) + "입니다." : ""),
+      condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
+      actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
+    };
+  }
+
+  function aiRenewAnswer() {
+    return {
+      ok: true, kind: "info",
+      text: "재약정은 LG U+ 다회선만 가능하고 SK·KT는 재약정을 취급하지 않아요.\n재약정 요금과 지원금은 기존 약정·잔여 기간에 따라 달라서 별도 상담으로 안내드립니다.\n남은 약정과 위약금까지 같이 확인해 드리니 편하게 문의 주세요.",
+      actions: [aiActions("multi", { type: "rent", rooms: AI_CTX.rooms || 12, speed: "500M", term: 3 }, "renew")[1]]
+    };
+  }
+
+  function aiPenaltyAnswer() {
+    return {
+      ok: true, kind: "info",
+      text: "약정 기간 안에 해지하시면 위약금과 할인 반환금이 청구될 수 있어요.\n기존 통신사에 남은 약정이 있으면 그 위약금까지 함께 계산해서, 새로 가입하는 게 유리한지 비교해 드립니다.\n기존 약정 종류와 남은 기간만 알려 주시면 바로 따져 볼게요.",
+      actions: [aiConsultAction()]
+    };
+  }
+
+  function aiInstallTimeAnswer() {
+    return {
+      ok: true, kind: "info",
+      text: "보통 상담 확정 후 1~3영업일 안에 설치 기사님이 방문해요. 전국 설치라 지역과 기사 배정에 따라 조금 달라질 수 있어요.\n주말·야간 설치도 일정에 따라 조정 가능하니, 원하시는 날짜를 말씀해 주시면 맞춰서 안내드릴게요.",
+      actions: [aiConsultAction()]
+    };
+  }
+
+  function aiAreaAnswer(query) {
+    var t = aiNorm(query);
+    var place = "전국";
+    var m = /(서울|경기|인천|천안|아산|부산|대구|대전|광주|울산|제주|세종|충남|충북|전남|전북|경남|경북|강원)/.exec(t);
+    if (m) place = m[1];
+    return {
+      ok: true, kind: "info",
+      text: place + "도 설치 가능해요. 한성정보통신은 전국 다회선·기업 인터넷을 설치하고 있어서 지역 때문에 안 되는 경우는 거의 없습니다.\n" + place + " 기준으로 실수만 알려 주시면 요금을 계산해 드리고, 설치 일정은 상담 때 맞춰 드릴게요.",
+      actions: [aiConsultAction()]
+    };
+  }
+
+  function aiPartnerAnswer() {
+    return {
+      ok: true, kind: "info",
+      text: "영업자 등록과 수수료 정산은 본사(1833-8859)에서 안내드려요.\n페이지 안의 '영업자 회원가입'으로 신청서를 올려 주시면 확인 후 연락드리고, 승인되면 영업자 모드에서 접수·정산 현황을 관리하실 수 있습니다.",
+      actions: [aiConsultAction("")]
+    };
+  }
+
+  function aiSupportAnswer(query) {
+    var t = aiNorm(query);
+    var empathy = /비싸|부담|고민|망설/.test(t) ? "요금이 부담되실 수 있어요. " : "";
+    var c = aiCond();
+    var body;
+    if (c.type === "soho") {
+      var sq = aiSohoQuote(c);
+      return {
+        ok: true, kind: "info",
+        text: empathy + "사무실·공장 소호 " + sq.qty + "회선 기준 월 합계는 " + won(sq.d.total) + "(VAT 포함)이에요.\n" +
+          "고객 지원금(사은품)은 조건에 따라 달라져서, 정확한 금액은 상담에서 확정해 드려요.",
+        actions: aiActions("soho", { type: "soho", lines: sq.qty }, "soho")
+      };
+    }
+    var q = aiMultiQuote(c);
+    var cheapest = q.res[0];
+    for (var i = 0; i < q.res.length; i++) if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
+    return {
+      ok: true, kind: "info",
+      text: empathy + "고객 지원금(현금·상품권)은 통신사·약정·실수에 따라 달라져서 화면에 고정 금액으로 적어 두지 않았어요.\n" +
+        aiCondLabel(q) + " 기준 월 요금은 " + cheapest.name + " " + won(cheapest.monthly) + "부터이고, 여기에 지원금까지 얹으면 실제 부담은 더 내려갑니다.\n" +
+        "정확한 지원금은 상담에서 조건 확인 후 확정해 드릴게요.",
+      condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
+      actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
+    };
+  }
+
+  function aiFallbackAnswer(query) {
+    var t = aiNorm(query);
+    var one = "";
+    if (/추천|뭐가 좋|어떤 게|어느 게|골라/.test(t)) one = "용도에 따라 달라요. 원룸·빌라는 LG U+ 홈 다회선이 유리하고, 모텔·호텔·펜션은 LG 기업 다회선 또는 SK·KT 비교를 해 드려요. ";
+    return {
+      ok: true, kind: "fallback",
+      text: one + "혹시 건물 종류(원룸 / 모텔·호텔·펜션 / 사무실)나 몇 실 정도인지 편하게 말씀해 주실래요? 바로 계산해 드릴게요 😊",
+      actions: []
+    };
+  }
+
+  function aiBuildAnswer(query) {
+    var t = aiNorm(query);
+    var upd = aiContextFromQuery(query);
+    aiMergeContext(upd);
+
+    var asksGreeting = /^(안녕|안뇽|하이|헬로|hello|hi|반가|반갑)/.test(t) || /반가워|반갑습니다|처음 뵙/.test(t);
+    var asksThanks = /고마워|고맙|감사|땡큐/.test(t);
+    var asksStb = /uhd|셋탑|셋톱|ott/.test(t);
+    var asksRenew = /재약정/.test(t);
+    var asksPenalty = /위약금|해지|중도/.test(t);
+    var asksPartner = /영업자|수수료|정산|추천인|소개비/.test(t);
+    var asksTime = /언제|며칠|얼마나 걸|기사|설치 ?일정|주말/.test(t);
+    var asksInstallFee = /설치비|설치 ?비용/.test(t);
+    var asksPrice = /얼마|요금|가격|비용|견적|계산|한\s*달|월요금|부담/.test(t);
+    var asksSupport = /지원금|사은품|할인|비싸|고민|현금/.test(t);
+    var asksArea = /서울|경기|인천|천안|아산|부산|대구|대전|광주|울산|제주|세종|충남|충북|전남|전북|경남|경북|강원|지방|전국|출장|설치 ?가능/.test(t);
+    var asksConsult = /상담|전화|연락|문의|번호/.test(t);
+    var hasCond = !!(upd.type || upd.rooms || upd.lines || upd.speed || upd.term);
+    var focus = upd.carrier ? AI_CTX.carrier : "";
+
+    if (asksThanks && !hasCond) {
+      return { ok: true, kind: "thanks", text: "도움이 되었다니 다행이에요 😊 더 궁금한 점 있으면 언제든 말씀해 주세요.", actions: [] };
+    }
+    if (asksGreeting && !hasCond && !asksPrice && !asksStb && !asksRenew) return aiGreetingAnswer();
+    if (asksStb) return aiStbAnswer();
+    if (asksRenew) return aiRenewAnswer();
+    if (asksPenalty) return aiPenaltyAnswer();
+    if (asksPartner) return aiPartnerAnswer();
+
+    var tab = (AI_CTX.type === "soho") ? "soho" : "multi";
+    if (asksTime && !hasCond && !asksPrice && !asksInstallFee) return aiInstallTimeAnswer();
+    if (asksArea && !hasCond && !asksPrice) return aiAreaAnswer(query);
+
+    if (tab === "soho") {
+      if (hasCond || asksPrice || asksInstallFee || asksSupport) {
+        var sohoRes = aiSohoAnswer(aiCond());
+        if (asksSupport) return aiSupportAnswer(query);
+        return sohoRes;
+      }
+    } else if (hasCond || asksPrice || asksInstallFee || asksSupport) {
+      if (asksSupport && !hasCond) return aiSupportAnswer(query);
+      var note = "";
+      if (asksInstallFee) note = "설치비는 위 금액이 1회성이고, LG U+는 공사비 포함 무상입니다.";
+      return aiQuoteAnswer(aiCond(), focus, note);
+    }
+
+    if (asksConsult) return aiContactAnswer();
+    return aiFallbackAnswer(query);
+  }
+
+  /* ---------- 채팅 UI ---------- */
+  function aiPush(role, text, actions) {
+    var log = $("aiAssistantLog");
+    if (!log) return null;
+    var wrap = document.createElement("div");
+    wrap.className = "aiw-msg " + (role === "user" ? "is-user" : "is-bot");
+    var bubble = document.createElement("p");
+    bubble.className = "aiw-bubble";
+    bubble.innerHTML = esc(text).replace(/\n/g, "<br>");
+    wrap.appendChild(bubble);
+    if (actions && actions.length) {
+      var box = document.createElement("div");
+      box.className = "aiw-acts";
+      for (var i = 0; i < actions.length; i++) {
+        (function (a) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "aiw-act" + (a.act === "consult" ? " is-ghost" : "");
+          b.setAttribute("data-ai-act", a.act);
+          if (a.tab) b.setAttribute("data-ai-tab", a.tab);
+          if (a.btype) b.setAttribute("data-ai-btype", a.btype);
+          if (a.rooms) b.setAttribute("data-ai-rooms", a.rooms);
+          if (a.lines) b.setAttribute("data-ai-lines", a.lines);
+          if (a.speed) b.setAttribute("data-ai-speed", a.speed);
+          if (a.term) b.setAttribute("data-ai-term", a.term);
+          if (a.topic) b.setAttribute("data-ai-topic", a.topic);
+          b.textContent = a.label;
+          b.addEventListener("click", function () {
+            if (a.act === "consult") aiConsultFromButton(b);
+            else aiApplyFromButton(b);
+          });
+          box.appendChild(b);
+        })(actions[i]);
+      }
+      wrap.appendChild(box);
+    }
+    log.appendChild(wrap);
+    while (log.children.length > 60 && log.children[0]) log.removeChild(log.children[0]);
+    try { log.scrollTop = log.scrollHeight || 9999; } catch (e) {}
+    return wrap;
+  }
+
+  /* 대화 한 번 = 사용자 말풍선 + 비서 답변 (테스트/향후 LLM 연동용 공개 API) */
+  function askAiAssistant(query) {
+    var q = String(query == null ? "" : query).trim();
+    if (!q) return { ok: false, kind: "empty", text: "궁금한 점을 편하게 말씀해 주세요.", actions: [] };
+    aiPush("user", q, null);
+    var answer = null;
+    try {
+      answer = aiBuildAnswer(q);
+    } catch (e) {
+      answer = { ok: false, kind: "error", text: "잠시 계산이 꼬였어요. 1833-8859로 연락 주시면 바로 안내드릴게요.", actions: [] };
+    }
+    aiPush("bot", answer.text, answer.actions || null);
+    return answer;
+  }
+
+  function aiScrollCalculator() {
+    var target = $("calculator") || $("calcShell");
+    if (target && typeof target.scrollIntoView === "function") {
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { target.scrollIntoView(); }
+    }
+  }
+
+  function aiApplyCondition(btn, closeAfter) {
+    var tab = btn.getAttribute("data-ai-tab") || "multi";
+    var btype = btn.getAttribute("data-ai-btype");
+    var rooms = num(btn.getAttribute("data-ai-rooms"));
+    var lines = num(btn.getAttribute("data-ai-lines"));
+    var speed = btn.getAttribute("data-ai-speed");
+    var term = num(btn.getAttribute("data-ai-term"));
+    if (tab === "soho" || btype === "soho") {
+      SOHO.inetQty = Math.max(1, Math.min(20, Math.round(lines || SOHO.inetQty || 1)));
+      selectTab("soho");
+      renderSoho();
+    } else {
+      MULTI.contract = "new";
+      if (btype) MULTI.type = btype;
+      if (rooms) MULTI.n = clampN(rooms);
+      if (speed) MULTI.speed = speed;
+      if (term === 5 || term === 3) MULTI.term = term;
+      selectTab("multi");
+      renderMulti(true);
+    }
+    syncPresetChips("");
+    aiScrollCalculator();
+    if (closeAfter) aiCloseAssistant();
+    toast("AI 비서가 조건을 계산기에 적용했어요");
+    return true;
+  }
+
+  function aiApplyFromButton(btn) {
+    return aiApplyCondition(btn, true);
+  }
+
+  function aiConsultFromButton(btn) {
+    aiApplyCondition(btn, true);
+    openConsult();
+    var topic = btn.getAttribute("data-ai-topic");
+    if (topic) setConsultTopic(topic);
+    if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
+    return true;
+  }
+
+  function renderAiChips() {
+    var box = $("aiAssistantChips");
+    if (!box) return;
+    box.innerHTML = "";
+    for (var i = 0; i < AI_CHIPS.length; i++) {
+      (function (label) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "aiw-chip";
+        b.setAttribute("data-ai-chip", label);
+        b.textContent = label;
+        b.addEventListener("click", function () { askAiAssistant(label); });
+        box.appendChild(b);
+      })(AI_CHIPS[i]);
+    }
+  }
+
+  function aiGreet() {
+    if (AI_GREETED) return;
+    AI_GREETED = true;
+    aiPush("bot",
+      "안녕하세요, 한성정보통신 AI 상담 비서예요 😊\n" +
+      "원룸·모텔·사무실 어느 쪽인지, 몇 실(회선) 정도인지 알려주시면 실제 단가표로 3사 월 요금을 바로 계산해 드려요.\n" +
+      "예) \"원룸 15실 500M 얼마?\" · \"호텔 25실\" · \"사무실 4회선\"",
+      null);
+  }
+
+  function aiHasPanel() { return !!($("aiAssistantPanel") && $("aiAssistantBtn")); }
+
+  function aiOpenAssistant() {
+    if (!aiHasPanel()) return false;
+    $("aiAssistantPanel").hidden = false;
+    $("aiAssistantBtn").setAttribute("aria-expanded", "true");
+    aiGreet();
+    if ($("aiAssistantInput")) { try { $("aiAssistantInput").focus(); } catch (e) {} }
+    return true;
+  }
+
+  function aiCloseAssistant() {
+    if (!aiHasPanel()) return false;
+    $("aiAssistantPanel").hidden = true;
+    $("aiAssistantBtn").setAttribute("aria-expanded", "false");
+    return true;
+  }
+
+  function aiToggleAssistant() {
+    if (!aiHasPanel()) return false;
+    if ($("aiAssistantPanel").hidden) return aiOpenAssistant();
+    return aiCloseAssistant();
+  }
+
+  function aiSubmit() {
+    var input = $("aiAssistantInput");
+    if (!input) return null;
+    var q = String(input.value || "").trim();
+    if (!q) return null;
+    input.value = "";
+    return askAiAssistant(q);
+  }
+
+  function wireAiAssistant() {
+    if (!aiHasPanel()) return;
+    renderAiChips();
+    $("aiAssistantBtn").addEventListener("click", function () { aiToggleAssistant(); });
+    if ($("aiAssistantClose")) $("aiAssistantClose").addEventListener("click", function () { aiCloseAssistant(); });
+    if ($("aiAssistantForm")) {
+      $("aiAssistantForm").addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        aiSubmit();
+      });
+    }
+    if ($("aiAssistantInput")) {
+      $("aiAssistantInput").addEventListener("keydown", function (e) {
+        if (e && e.key === "Enter") {
+          if (e.preventDefault) e.preventDefault();
+          aiSubmit();
+        }
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e && e.key === "Escape" && aiHasPanel() && $("aiAssistantPanel").hidden === false) aiCloseAssistant();
+    });
+  }
+
+  /* ============================================================
+     월별 혜택 지수 추이 · 통신사 선호 비중 (애니메이션 지표 차트)
+     · 월별 지수는 12개월 시뮬레이션(참고용)입니다. 가짜 고객 이름은 쓰지 않습니다.
+     · 선호 비중은 실제 접수 3건 이상이면 그 분포를, 아니면 참고 지표를 씁니다.
+     ============================================================ */
+  var TREND_MONTHS = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"];
+  var TREND_SERIES = {
+    lg: { label: "LG U+", color: "#E6007E", values: [62, 64, 61, 68, 72, 70, 75, 78, 74, 80, 84, 88] },
+    sk: { label: "SK브로드밴드", color: "#FF5A2C", values: [58, 60, 57, 63, 66, 69, 67, 72, 76, 74, 79, 83] },
+    kt: { label: "KT", color: "#0EA5E9", values: [64, 62, 66, 64, 70, 68, 73, 71, 77, 79, 76, 81] }
+  };
+  var TREND_KEYS = ["lg", "sk", "kt"];
+  var TREND_CARRIER = "all";
+  var TREND_MONTH = 11;
+  var TREND_W = 720, TREND_H = 250, TREND_PL = 42, TREND_PR = 18, TREND_PT = 16, TREND_PB = 30;
+
+  function trendVisibleKeys() {
+    return TREND_CARRIER === "all" ? TREND_KEYS : [TREND_CARRIER];
+  }
+
+  function trendX(i) {
+    return TREND_PL + (TREND_W - TREND_PL - TREND_PR) * (i / (TREND_MONTHS.length - 1));
+  }
+
+  function trendY(v) {
+    return TREND_PT + (1 - v / 100) * (TREND_H - TREND_PT - TREND_PB);
+  }
+
+  function trendPoints(values) {
+    var pts = [];
+    for (var i = 0; i < values.length; i++) pts.push([trendX(i), trendY(values[i])]);
+    return pts;
+  }
+
+  /* 부드러운 곡선(Catmull-Rom → 3차 베지어) */
+  function trendLinePath(pts) {
+    if (!pts.length) return "";
+    var d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i === 0 ? 0 : i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += "C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1) +
+        " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+    }
+    return d;
+  }
+
+  function trendSvgHtml() {
+    var baseY = TREND_H - TREND_PB;
+    var html = "<defs>";
+    for (var d = 0; d < TREND_KEYS.length; d++) {
+      var key = TREND_KEYS[d], col = TREND_SERIES[key].color;
+      html += '<linearGradient id="trendArea-' + key + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + col + '" stop-opacity="0.38"/>' +
+        '<stop offset="100%" stop-color="' + col + '" stop-opacity="0"/>' +
+      "</linearGradient>";
+    }
+    html += "</defs>";
+    for (var v = 0; v <= 100; v += 25) {
+      var gy = trendY(v);
+      html += '<line class="trend-grid' + (v === 0 ? " base" : "") + '" x1="' + TREND_PL + '" y1="' + gy.toFixed(1) +
+        '" x2="' + (TREND_W - TREND_PR) + '" y2="' + gy.toFixed(1) + '"/>';
+      html += '<text class="trend-ylab" x="' + (TREND_PL - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + v + "</text>";
+    }
+    for (var m = 0; m < TREND_MONTHS.length; m++) {
+      html += '<text class="trend-xlab" x="' + trendX(m).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">' + (m + 1) + "</text>";
+    }
+    var cx = trendX(TREND_MONTH);
+    html += '<line class="trend-cross on" id="trendCross" x1="' + cx.toFixed(1) + '" y1="' + TREND_PT +
+      '" x2="' + cx.toFixed(1) + '" y2="' + baseY + '"/>';
+    var keys = trendVisibleKeys();
+    for (var s = 0; s < keys.length; s++) {
+      var k = keys[s], se = TREND_SERIES[k];
+      var pts = trendPoints(se.values);
+      var line = trendLinePath(pts);
+      var last = pts[pts.length - 1];
+      html += '<path class="trend-area" d="' + line + "L" + last[0].toFixed(1) + "," + baseY +
+        "L" + pts[0][0].toFixed(1) + "," + baseY + 'Z" fill="url(#trendArea-' + k + ')"/>';
+      html += '<path class="trend-line" data-trend-line="' + k + '" d="' + line + '" stroke="' + se.color + '"/>';
+      for (var p = 0; p < pts.length; p++) {
+        html += '<circle class="trend-dot" cx="' + pts[p][0].toFixed(1) + '" cy="' + pts[p][1].toFixed(1) + '" r="2.6" fill="' + se.color + '"/>';
+      }
+      html += '<circle class="trend-live" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="6" fill="none" stroke="' + se.color + '" stroke-width="2"/>';
+      html += '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4" fill="' + se.color + '"/>';
+    }
+    return html;
+  }
+
+  function renderTrendTip() {
+    var tip = $("supportTrendTip");
+    if (!tip) return;
+    var keys = trendVisibleKeys();
+    var html = "<b>" + TREND_MONTHS[TREND_MONTH] + " 혜택 지수</b>";
+    for (var i = 0; i < keys.length; i++) {
+      var se = TREND_SERIES[keys[i]];
+      html += '<span><i style="background:' + se.color + '"></i>' + se.label + " " + se.values[TREND_MONTH] + "</span>";
+    }
+    tip.innerHTML = html;
+    tip.hidden = false;
+    var pct = (trendX(TREND_MONTH) / TREND_W) * 100;
+    if (pct < 16) pct = 16;
+    if (pct > 84) pct = 84;
+    if (tip.style) tip.style.left = pct.toFixed(2) + "%";
+  }
+
+  function renderSupportTrend() {
+    var svg = $("supportTrendSvg");
+    if (!svg) return 0;
+    svg.innerHTML = trendSvgHtml();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-trend-carrier") === TREND_CARRIER ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-trend-month]"), function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-trend-month")) === TREND_MONTH ? "true" : "false");
+    });
+    renderTrendTip();
+    return trendVisibleKeys().length;
+  }
+
+  /* ---------- 통신사 선호·비교 비중 ---------- */
+  var SHARE_BASE = [
+    { key: "lg", label: "LG U+", tag: "다회선·원룸 강세", color: "#E6007E", pct: 42 },
+    { key: "sk", label: "SK브로드밴드", tag: "가성비 최저가", color: "#FF5A2C", pct: 34 },
+    { key: "kt", label: "KT", tag: "기업·안정성", color: "#0EA5E9", pct: 24 }
+  ];
+
+  function carrierShareRows() {
+    var counts = { lg: 0, sk: 0, kt: 0 }, total = 0;
+    var all = loadLeads();
+    for (var i = 0; i < all.length; i++) {
+      var k = carrierKeyOf(all[i] && all[i].carrier);
+      if (k && counts[k] != null) { counts[k]++; total++; }
+    }
+    var rows = [], j;
+    if (total >= 3) {
+      for (j = 0; j < SHARE_BASE.length; j++) {
+        var b = SHARE_BASE[j];
+        rows.push({ key: b.key, label: b.label, tag: b.tag, color: b.color, n: counts[b.key], pct: Math.round((counts[b.key] / total) * 100) });
+      }
+      var sum = 0;
+      for (j = 0; j < rows.length; j++) sum += rows[j].pct;
+      rows[0].pct += (100 - sum);
+      return { rows: rows, real: true, total: total };
+    }
+    for (j = 0; j < SHARE_BASE.length; j++) {
+      rows.push({ key: SHARE_BASE[j].key, label: SHARE_BASE[j].label, tag: SHARE_BASE[j].tag, color: SHARE_BASE[j].color, n: 0, pct: SHARE_BASE[j].pct });
+    }
+    return { rows: rows, real: false, total: 0 };
+  }
+
+  function renderCarrierShare() {
+    var svg = $("carrierShareChart");
+    if (!svg) return null;
+    var data = carrierShareRows();
+    var C = 2 * Math.PI * 54;
+    var off = 0;
+    var html = '<g transform="rotate(-90 70 70)">';
+    html += '<circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16"/>';
+    for (var i = 0; i < data.rows.length; i++) {
+      var row = data.rows[i];
+      var len = (row.pct / 100) * C;
+      html += '<circle class="share-arc" data-share-arc="' + row.key + '" cx="70" cy="70" r="54" fill="none" stroke="' + row.color +
+        '" stroke-width="16" stroke-dasharray="' + len.toFixed(2) + " " + C.toFixed(2) +
+        '" stroke-dashoffset="' + (-off).toFixed(2) + '" style="--len:' + len.toFixed(2) + ';--off:' + (-off).toFixed(2) + '"/>';
+      off += len;
+    }
+    html += "</g>";
+    var top = data.rows[0];
+    for (var t = 1; t < data.rows.length; t++) if (data.rows[t].pct > top.pct) top = data.rows[t];
+    html += '<text class="share-big" x="70" y="66" text-anchor="middle">' + top.pct + "%</text>";
+    html += '<text class="share-sub" x="70" y="80" text-anchor="middle">' + esc(top.label) + "</text>";
+    svg.innerHTML = html;
+
+    var rowsBox = $("carrierShareRows");
+    if (rowsBox) {
+      var rowsHtml = "";
+      for (var r = 0; r < data.rows.length; r++) {
+        var rw = data.rows[r];
+        rowsHtml += '<div class="share-row" data-share-row="' + rw.key + '">' +
+          '<div class="share-row-top">' +
+            '<span class="share-name"><i style="background:' + rw.color + '"></i>' + esc(rw.label) + "<em>" + esc(rw.tag) + "</em></span>" +
+            '<b class="share-pct">' + rw.pct + "%</b>" +
+          "</div>" +
+          '<div class="share-track"><span class="share-bar" style="--w:' + rw.pct + "%;background:" + rw.color + '"></span></div>' +
+        "</div>";
+      }
+      rowsBox.innerHTML = rowsHtml;
+    }
+    var note = $("carrierShareNote");
+    if (note) {
+      note.textContent = data.real
+        ? "저장된 실제 접수 " + data.total + "건의 통신사 분포입니다 · 업종·규모별 선호·비교 비중 참고 지표"
+        : "업종·규모별 선호·비교 비중 참고 지표 · 실제 지원금·요금은 조건별 상담으로 확정됩니다.";
+    }
+    return data;
+  }
+
+  function wireSupportTrend() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
+      b.addEventListener("click", function () {
+        TREND_CARRIER = b.getAttribute("data-trend-carrier");
+        renderSupportTrend();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-trend-month]"), function (b) {
+      b.addEventListener("click", function () {
+        TREND_MONTH = Number(b.getAttribute("data-trend-month"));
+        if (isNaN(TREND_MONTH) || TREND_MONTH < 0 || TREND_MONTH > 11) TREND_MONTH = 11;
+        renderSupportTrend();
+      });
+    });
+    renderSupportTrend();
+    renderCarrierShare();
+  }
+
   applyCompanyName();
   renderVisit();
   renderQuick();
@@ -9440,6 +10755,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   selectAdminTab("leads");
   setMode(initialMode);
   openModeFromUrl();
+  renderSettledTicker();
+  wireAiAssistant();
+  wireSupportTrend();
 
   /* 상담 시간대가 바뀌면 버튼도 따라 바뀌도록 1분마다 확인 (테스트 환경 제외) */
   if (typeof setInterval === "function") {
@@ -9458,6 +10776,29 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       openPin: openPin,
       getPartners: function () { return PARTNERS; },
       getLeads: function () { return LEADS; },
+      setLeadStatus: setLeadStatus,
+      renderSettledTicker: renderSettledTicker,
+      settledTickerLeads: settledTickerLeads,
+      settledTickerWindowMs: SETTLED_TICKER_MS,
+      maskName: maskName,
+      leadPlaceLabel: leadPlaceLabel,
+      stampSettledAt: stampSettledAt,
+      askAiAssistant: askAiAssistant,
+      renderSupportTrend: renderSupportTrend,
+      renderCarrierShare: renderCarrierShare,
+      trendSeries: TREND_SERIES,
+      carrierShareRows: carrierShareRows,
+      getTrendState: function () { return { carrier: TREND_CARRIER, month: TREND_MONTH }; },
+      aiBuildAnswer: aiBuildAnswer,
+      aiParseCondition: aiContextFromQuery,
+      aiContextFromQuery: aiContextFromQuery,
+      aiResetContext: aiResetContext,
+      getAiContext: function () { return AI_CTX; },
+      aiCond: aiCond,
+      openAiAssistant: aiOpenAssistant,
+      closeAiAssistant: aiCloseAssistant,
+      toggleAiAssistant: aiToggleAssistant,
+      aiChips: AI_CHIPS,
       getActiveRep: function () { return ACTIVE_REP; },
       addPartner: addPartner,
       setPartnerStatus: setPartnerStatus,
