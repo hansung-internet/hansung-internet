@@ -709,7 +709,7 @@ input[type="range"]::-moz-range-thumb{
 .calc-actions{display:grid;gap:8px;margin-top:14px}
 .calc-actions .btn{width:100%}
 .consult-actions .btn-solid,.consult-actions .btn-primary{font-size:15.5px;padding:15px 18px;border-radius:14px}
-.consult-actions.is-closed [data-consult-open]{order:-1}
+[data-consult-actions].is-closed [data-consult-open]{order:-1}
 .consult-note{
   display:flex;align-items:flex-start;gap:7px;margin-top:9px;
   font-size:11.2px;line-height:1.6;color:var(--muted);
@@ -1859,11 +1859,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         원룸·모텔·호텔·펜션·고시원의 다회선 인터넷·TV부터 공장·사무실의 기업용 회선까지.
         전 통신사 요금과 조건을 한 번에 비교해 전국 어디든 설치해 드립니다.
       </p>
-      <div class="hero-cta">
-        <a class="btn btn-light" href="tel:1833-8859">
+      <div class="hero-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
+        <a class="btn btn-light" href="tel:1833-8859" data-consult-call data-label-closed="1833-8859 전화 (상담시간 외)">
           <svg class="ic" aria-hidden="true" style="color:#FF5A2C;stroke-width:2"><use href="#i-phone"/></svg>
-          1833-8859 전화 상담
+          <span data-consult-call-label>1833-8859 전화 상담</span>
         </a>
+        <button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>
         <a class="btn btn-ghost" href="#quote">
           요금 계산하기
           <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-arrow"/></svg>
@@ -2780,15 +2781,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 </footer>
 
 <!-- ===== mobile call bar ===== -->
-<div class="callbar">
+<div class="callbar" data-consult-actions data-consult-swap="1" data-primary-class="btn btn-primary" data-secondary-class="btn btn-outline">
   <div class="callbar-txt">
     <b>무료 견적 상담</b>
     <span>전 통신사 비교 · 전국 설치</span>
   </div>
-  <a class="btn btn-primary" href="tel:1833-8859">
+  <a class="btn btn-primary" href="tel:1833-8859" data-consult-call>
     <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
-    1833-8859
+    <span data-consult-call-label-short>1833-8859</span>
   </a>
+  <button type="button" class="btn btn-primary" data-consult-open hidden>상담 신청</button>
 </div>
 
 <div class="modal" id="pinModal" hidden>
@@ -3489,17 +3491,29 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
     var win = consultWindowLabel();
     Array.prototype.forEach.call(document.querySelectorAll("[data-consult-actions]"), function (box) {
+      var P = box.getAttribute("data-primary-class") || "btn btn-solid";
+      var S = box.getAttribute("data-secondary-class") || "btn btn-outline";
+      var swap = box.getAttribute("data-consult-swap") === "1";
       var call = box.querySelector("[data-consult-call]");
       var callLabel = box.querySelector("[data-consult-call-label]");
+      var shortLabel = box.querySelector("[data-consult-call-label-short]");
       var ask = box.querySelector("[data-consult-open]");
       if (call) {
         call.setAttribute("href", phoneHref());
-        call.className = "btn " + (open ? "btn-solid" : "btn-outline");
+        call.className = open ? P : S;
+        call.hidden = swap && !open;
       }
-      if (callLabel) callLabel.textContent = open ? phone + " 전화 상담" : phone + " 전화 연결 (상담시간 외)";
+      if (callLabel) {
+        var closedLabel = call && call.getAttribute("data-label-closed");
+        callLabel.textContent = open ? phone + " 전화 상담" : (closedLabel || phone + " 전화 연결 (상담시간 외)");
+      }
+      if (shortLabel) shortLabel.textContent = phone;
       if (ask) {
-        ask.className = "btn " + (open ? "btn-outline" : "btn-solid");
-        ask.textContent = open ? "상담 신청하기" : "상담 신청하기 (" + consultStartLabel() + " 이후 연락)";
+        ask.className = open ? S : P;
+        ask.textContent = swap
+          ? "상담 신청"
+          : (open ? "상담 신청하기" : "상담 신청하기 (" + consultStartLabel() + " 이후 연락)");
+        ask.hidden = swap ? open : false;
       }
       box.classList.toggle("is-closed", !open);
     });
@@ -5213,7 +5227,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           }).join("") +
         "</div>" +
         '<div class="ai-compare">' + compare + "</div>" +
-        '<div class="ai-cta consult-actions" data-consult-actions>' +
+        '<div class="ai-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">' +
           '<a class="btn btn-light" href="tel:' + esc(CONFIG.company.phone) + '" data-consult-call>' +
             '<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-phone"/></svg>' +
             '<span data-consult-call-label>' + esc(CONFIG.company.phone) + " 전화 연결</span></a>" +
