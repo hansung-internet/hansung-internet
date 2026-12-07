@@ -1880,6 +1880,285 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .reveal{opacity:1;transform:none}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ============================================================
+   AURORA GLASS 2026.12 — 발광 히어로 · 글래스 KPI 스트립 · 섹션 폴리시
+   ============================================================ */
+
+/* ---------- 히어로 : 딥 미드나이트 위 다층 오로라 ---------- */
+.hero{
+  background:radial-gradient(1200px 760px at 50% -22%, #0A1122 0%, #070B14 54%, #05070F 100%);
+  padding:48px 0 92px;
+}
+.hero::after{
+  background:
+    radial-gradient(720px 500px at 80% -8%, rgba(255,90,44,.38), transparent 62%),
+    radial-gradient(600px 470px at 104% 44%, rgba(230,0,126,.34), transparent 64%),
+    radial-gradient(760px 560px at 58% 114%, rgba(14,165,233,.32), transparent 66%),
+    radial-gradient(520px 420px at -8% 28%, rgba(99,102,241,.30), transparent 66%),
+    radial-gradient(560px 400px at 26% -14%, rgba(14,165,233,.26), transparent 66%),
+    radial-gradient(500px 380px at 4% 94%, rgba(230,0,126,.24), transparent 68%),
+    radial-gradient(460px 360px at 60% 62%, rgba(99,102,241,.22), transparent 68%);
+  filter:saturate(1.06);
+}
+.hero-aurora{
+  background:
+    radial-gradient(400px 330px at 20% 48%, rgba(255,90,44,.30), transparent 64%),
+    radial-gradient(340px 300px at 6% 84%, rgba(230,0,126,.22), transparent 66%),
+    radial-gradient(430px 350px at 76% 44%, rgba(14,165,233,.24), transparent 64%),
+    radial-gradient(330px 290px at 66% 8%, rgba(99,102,241,.24), transparent 66%);
+  filter:blur(22px);
+}
+.hero::before{opacity:.72;background-size:26px 26px, 78px 78px, 78px 78px}
+.hero-copy{position:relative}
+.hero-copy::before{
+  content:"";position:absolute;z-index:-1;left:-12%;top:-14%;width:120%;height:112%;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 36% 36%, rgba(255,90,44,.28), transparent 72%),
+    radial-gradient(closest-side at 20% 84%, rgba(230,0,126,.16), transparent 74%),
+    radial-gradient(closest-side at 78% 22%, rgba(99,102,241,.18), transparent 76%);
+  filter:blur(34px);
+}
+/* 아이브로우 : 크리스프 글래스 필 */
+.eyebrow{
+  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.22);color:#EAF1FC;
+  font-size:11px;font-weight:800;letter-spacing:.11em;padding:8px 15px 8px 12px;border-radius:999px;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 12px 28px -20px rgba(2,6,23,.95), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.eyebrow .dot{background:#FF7A4D;box-shadow:0 0 0 4px rgba(255,90,44,.16),0 0 12px 2px rgba(255,90,44,.8)}
+/* 제목 : 화이트→살구→코랄→시안 오로라 그라디언트 */
+.hero h1{color:#F4F7FF;text-shadow:0 14px 44px rgba(2,6,23,.6)}
+.hero h1 em{
+  color:#FFE7DC;
+  background-image:linear-gradient(104deg,#FFFFFF 4%,#FFD2C2 34%,#FF6B3D 66%,#7DD3FC 100%);
+  background-size:190% 100%;background-position:0% 50%;
+  animation:auroraText 14s ease-in-out infinite alternate;
+  padding-bottom:.06em;
+}
+@keyframes auroraText{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1 em{
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 10px 26px rgba(255,90,44,.30)) drop-shadow(0 0 34px rgba(125,211,252,.18));
+  }
+}
+.hero-sub{color:#BAC6D9}
+/* 신뢰 칩 : 글래스 */
+.fact{
+  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.17);color:#D9E1EF;
+  font-size:12.5px;padding:8px 13px 8px 11px;
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -18px rgba(2,6,23,.95);
+  transition:border-color .2s ease, transform .2s ease;
+}
+.fact:hover{border-color:rgba(255,150,110,.42);transform:translateY(-1px)}
+.fact .ic{
+  width:17px;height:17px;padding:3px;border-radius:50%;color:#FFB29A;stroke-width:3.2;
+  background:rgba(255,90,44,.16);box-shadow:inset 0 0 0 1px rgba(255,140,100,.24);
+}
+
+/* ---------- CTA : 코랄 그라디언트 · 글래스 보조 ---------- */
+.hero-cta{display:grid;gap:13px;margin-top:30px;max-width:560px}
+.hero-cta-main{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.hero-cta .btn{
+  width:100%;min-width:0;font-size:15.5px;padding:15px 18px;border-radius:14px;line-height:1.35;
+  white-space:normal;word-break:keep-all;text-align:center;
+}
+@media (min-width:560px){
+  .hero-cta-main{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+}
+.hero-cta .btn-light{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#FF6B3D 0%,#FF4D1A 100%);
+  border-color:rgba(255,178,146,.5);color:#fff;
+  text-shadow:0 1px 0 rgba(150,38,6,.35);
+  box-shadow:0 14px 34px -8px rgba(255,90,44,.55), inset 0 1px 0 rgba(255,255,255,.32), 0 0 0 1px rgba(255,120,70,.18);
+}
+.hero-cta .btn-light::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 52%);
+}
+.hero-cta .btn-light:hover{
+  background:linear-gradient(135deg,#FF7F53 0%,#FF5A24 100%);transform:translateY(-2px);
+  box-shadow:0 20px 44px -10px rgba(255,90,44,.65), inset 0 1px 0 rgba(255,255,255,.4), 0 0 0 1px rgba(255,140,90,.28);
+}
+.hero-cta .btn-light .ic{color:#fff !important;stroke-width:2.2}
+.hero-cta .btn-light::after,.hero-cta .btn-ghost::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.60) 50%,rgba(255,255,255,.26) 58%,transparent 100%);
+  transform:translateX(-160%) skewX(-16deg);
+  animation:shimmerSweep 5.6s ease-in-out infinite;
+}
+.hero-cta .btn-ghost{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  border-color:rgba(255,255,255,.2);color:#EEF3FC;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 12px 28px -24px rgba(2,6,23,.95);
+}
+.hero-cta .btn-ghost::after{animation-delay:1.6s;width:32%;opacity:.55}
+.hero-cta .btn-ghost:hover{
+  background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.07));
+  border-color:rgba(255,255,255,.34);transform:translateY(-1px);
+}
+.hero-calc-link{
+  justify-self:start;display:inline-flex;align-items:center;gap:8px;
+  color:#C7D4E8;font-size:14px;font-weight:700;letter-spacing:-.01em;text-decoration:none;
+  padding:3px 2px;transition:color .2s ease;
+}
+.hero-calc-link::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,#FF6B3D,#7DD3FC)}
+.hero-calc-link .ic{width:15px;height:15px;transition:transform .2s ease}
+.hero-calc-link:hover{color:#FFFFFF}
+.hero-calc-link:hover .ic{transform:translateX(3px)}
+
+/* ---------- 히어로를 잇는 KPI 신뢰 스트립 ---------- */
+.trust-strip{position:relative;z-index:3;margin-top:-54px;padding:0 0 4px}
+.trust-card{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;
+  border-radius:22px;background:#E3EAF4;border:1px solid rgba(15,23,42,.07);
+  box-shadow:0 2px 6px rgba(15,23,42,.05), 0 40px 80px -54px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.6) inset;
+}
+.trust-item{
+  display:flex;align-items:center;gap:12px;padding:19px 18px;
+  background:linear-gradient(180deg,#FFFFFF,#FBFDFF);
+  transition:background-color .2s ease;
+}
+.trust-item:hover{background:linear-gradient(180deg,#FFFFFF,#FFF7F2)}
+.trust-ic{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  color:#E5461A;background:linear-gradient(160deg,#FFF4EE,#FFE4D6);
+  box-shadow:inset 0 0 0 1px rgba(255,90,44,.16), 0 10px 20px -14px rgba(255,90,44,.65);
+}
+.trust-ic .ic{width:19px;height:19px;stroke-width:2.1}
+.trust-item:nth-child(2) .trust-ic{color:#0E7FB8;background:linear-gradient(160deg,#EDF9FF,#DCF1FF);box-shadow:inset 0 0 0 1px rgba(14,165,233,.18),0 10px 20px -14px rgba(14,165,233,.55)}
+.trust-item:nth-child(3) .trust-ic{color:#6D5AE6;background:linear-gradient(160deg,#F2F0FF,#E6E1FF);box-shadow:inset 0 0 0 1px rgba(99,102,241,.18),0 10px 20px -14px rgba(99,102,241,.55)}
+.trust-item:nth-child(4) .trust-ic{color:#B5255F;background:linear-gradient(160deg,#FFF0F6,#FFE1EE);box-shadow:inset 0 0 0 1px rgba(230,0,126,.16),0 10px 20px -14px rgba(230,0,126,.5)}
+.trust-txt{min-width:0;display:block;line-height:1.3}
+.trust-txt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.025em;color:#0F172A}
+.trust-txt span{display:block;margin-top:3px;font-size:11.5px;font-weight:600;color:#64748B}
+@media (min-width:780px){
+  .trust-card{grid-template-columns:repeat(4,1fr)}
+  .trust-item{padding:21px 20px;gap:13px}
+  .trust-txt b{font-size:14.5px}
+}
+
+/* ---------- 섹션 폴리시 ---------- */
+.card.svc{
+  border-radius:22px;border:1px solid rgba(15,23,42,.08);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 100%);
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 20px 44px -34px rgba(15,23,42,.45);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card.svc:hover{
+  transform:translateY(-4px);border-color:rgba(255,90,44,.28);
+  box-shadow:0 2px 6px rgba(15,23,42,.05), 0 34px 64px -38px rgba(15,23,42,.42), 0 0 0 1px rgba(255,90,44,.07);
+}
+.svc-badge{
+  width:52px;height:52px;border-radius:16px;color:#E5461A;
+  background:linear-gradient(160deg,#FFF5EF,#FFE5D8);
+  box-shadow:inset 0 0 0 1px rgba(255,90,44,.16), 0 12px 24px -16px rgba(255,90,44,.7);
+}
+.svc-badge.warm{color:#A9700A;background:linear-gradient(160deg,#FFFBEC,#FFEFCB);box-shadow:inset 0 0 0 1px rgba(214,160,25,.24), 0 12px 24px -16px rgba(200,140,20,.6)}
+.svc-kicker{letter-spacing:.11em}
+.svc-list li{color:var(--ink-2)}
+.svc-list .ic{color:#E5461A}
+.svc::before{opacity:.95}
+@media (prefers-color-scheme: dark){
+  .card.svc{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  .svc-badge{color:#FFA183;background:linear-gradient(160deg,#33211A,#2A1B16);box-shadow:inset 0 0 0 1px rgba(255,122,77,.2)}
+  .svc-badge.warm{color:#FFD166;background:linear-gradient(160deg,#2E2618,#26200F);box-shadow:inset 0 0 0 1px rgba(255,209,102,.2)}
+  .svc-list .ic{color:#FF9B78}
+}
+
+/* 통신사 · 비교 카드 */
+.carrier{
+  border-radius:14px;border:1px solid rgba(15,23,42,.08);padding:12px 17px;
+  background:linear-gradient(180deg,#FFFFFF,#FBFDFF);
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 26px -22px rgba(15,23,42,.45);
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.carrier:hover{transform:translateY(-2px);border-color:rgba(255,90,44,.32);color:#0F172A;box-shadow:0 14px 28px -22px rgba(255,90,44,.6)}
+.carrier .spark{width:7px;height:7px;background:linear-gradient(135deg,#FF7A4D,#E5461A);box-shadow:0 0 0 3px rgba(255,90,44,.14)}
+.carrier.more .spark{background:var(--muted);box-shadow:none}
+.cmp{
+  border-radius:16px;border:1px solid rgba(15,23,42,.08);padding:18px;
+  background:linear-gradient(180deg,#FFFFFF,#FBFDFF);
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 16px 34px -28px rgba(15,23,42,.45);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.cmp:hover{transform:translateY(-3px);border-color:rgba(255,90,44,.22);box-shadow:0 24px 46px -32px rgba(15,23,42,.45)}
+.cmp .ic{
+  width:20px;height:20px;padding:10px;box-sizing:content-box;border-radius:13px;
+  color:#E5461A;background:linear-gradient(160deg,#FFF4EE,#FFE5D8);
+  box-shadow:inset 0 0 0 1px rgba(255,90,44,.15);
+}
+@media (prefers-color-scheme: dark){
+  .carrier,.cmp{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line)}
+  .carrier:hover{color:#fff}
+  .cmp .ic{color:#FFA183;background:linear-gradient(160deg,#33211A,#2A1B16);box-shadow:inset 0 0 0 1px rgba(255,122,77,.18)}
+}
+
+/* 진행 절차 */
+.step{
+  border-radius:18px;border:1px solid rgba(15,23,42,.08);
+  background:linear-gradient(180deg,#FFFFFF,#FBFDFF);
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 18px 38px -32px rgba(15,23,42,.45);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.step:hover{transform:translateY(-3px);border-color:rgba(255,90,44,.26);box-shadow:0 26px 50px -34px rgba(15,23,42,.45)}
+.step-num{
+  color:#fff;border:0;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(145deg,#FF7A4D,#EE4413);
+  box-shadow:0 10px 22px -13px rgba(238,68,19,.95), inset 0 1px 0 rgba(255,255,255,.35);
+}
+@media (prefers-color-scheme: dark){
+  .step{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line)}
+  .step-num{background:linear-gradient(145deg,#FF7A4D,#E5461A)}
+  .trust-item{background:linear-gradient(180deg,#131E31,#111A2B)}
+  .trust-item:hover{background:linear-gradient(180deg,#16233A,#131E31)}
+  .trust-card{background:#24324A;border-color:rgba(255,255,255,.07)}
+  .trust-txt b{color:#F3F5F9}
+  .trust-txt span{color:#95A2B8}
+  .trust-ic{background:linear-gradient(160deg,#33211A,#2A1B16);color:#FFA183;box-shadow:inset 0 0 0 1px rgba(255,122,77,.2)}
+  .trust-item:nth-child(2) .trust-ic{background:linear-gradient(160deg,#12283A,#0F2030);color:#7DD3FC;box-shadow:inset 0 0 0 1px rgba(14,165,233,.22)}
+  .trust-item:nth-child(3) .trust-ic{background:linear-gradient(160deg,#221F3D,#1B1934);color:#A5B4FC;box-shadow:inset 0 0 0 1px rgba(99,102,241,.24)}
+  .trust-item:nth-child(4) .trust-ic{background:linear-gradient(160deg,#33172A,#2A1222);color:#F9A8D4;box-shadow:inset 0 0 0 1px rgba(230,0,126,.22)}
+}
+
+/* ---------- 와이드 : 히어로 여백 · 카드 글로우 ---------- */
+@media (min-width:900px){
+  .hero{padding:70px 0 104px}
+  .hero-art::before{
+    background:radial-gradient(closest-side, rgba(255,90,44,.28), rgba(230,0,126,.16) 48%, rgba(14,165,233,.16) 70%, transparent 84%);
+    filter:blur(26px);
+  }
+}
+
+/* ---------- 모바일 헤더 : 회사명·방문 pill 잘림 방지 ---------- */
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  .topbar-in{gap:8px}
+  .brand{gap:8px}
+  .brand-mark{width:32px;height:32px;border-radius:10px}
+  .brand-mark .ic{width:18px;height:18px}
+  .brand-txt strong{font-size:16.5px;letter-spacing:-.045em}
+  .visit-pill{padding:5px 8px;gap:4px;font-size:10px}
+  .visit-pill b{font-size:11.5px}
+  .visit-pill .vdot{width:6px;height:6px;box-shadow:0 0 0 2px rgba(52,211,153,.22)}
+  .topbar-call{padding:9px 11px;font-size:12.5px;border-radius:11px;gap:5px;letter-spacing:-.01em}
+  .topbar-call .ic{width:13px !important;height:13px !important}
+  .hero{padding:36px 0 84px}
+  .hero-cta{margin-top:24px}
+  .trust-strip{margin-top:-46px}
+  .trust-item{padding:16px 14px;gap:10px}
+  .trust-ic{width:34px;height:34px;border-radius:11px}
+  .trust-ic .ic{width:16px;height:16px}
+  .trust-txt b{font-size:12.5px;letter-spacing:-.03em}
+  .trust-txt span{font-size:10.5px}
+}
 </style>
 </head>
 <body id="top">
@@ -1975,14 +2254,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         전 통신사 요금과 조건을 한 번에 비교해 전국 어디든 설치해 드립니다.
       </p>
       <div class="hero-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
-        <a class="btn btn-light" href="tel:1833-8859" data-consult-call data-label-closed="1833-8859 전화 (상담시간 외)">
-          <svg class="ic" aria-hidden="true" style="color:#FF5A2C;stroke-width:2"><use href="#i-phone"/></svg>
-          <span data-consult-call-label>1833-8859 전화 상담</span>
-        </a>
-        <button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>
-        <a class="btn btn-ghost" href="#quote">
+        <div class="hero-cta-main">
+          <a class="btn btn-light" href="tel:1833-8859" data-consult-call data-label-closed="1833-8859 전화 (상담시간 외)">
+            <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+            <span data-consult-call-label>1833-8859 전화 상담</span>
+          </a>
+          <button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>
+        </div>
+        <a class="hero-calc-link" href="#quote">
           요금 계산하기
-          <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-arrow"/></svg>
+          <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </div>
       <ul class="hero-facts">
@@ -2029,6 +2310,30 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== KPI 신뢰 스트립 : 오로라 히어로와 본문을 잇는 글래스 카드 ===== -->
+<section class="trust-strip" aria-label="한성정보통신 안내 요약">
+  <div class="wrap">
+    <ul class="trust-card reveal">
+      <li class="trust-item">
+        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-compare"/></svg></span>
+        <span class="trust-txt"><b>전 통신사 3사 비교</b><span>KT · SK · LG U+ 한 번에</span></span>
+      </li>
+      <li class="trust-item">
+        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+        <span class="trust-txt"><b>전국 당일/익일 상담</b><span>지방 사업장도 함께</span></span>
+      </li>
+      <li class="trust-item">
+        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span>
+        <span class="trust-txt"><b>다회선·기업·소호 전문</b><span>객실·사무실 맞춤 설계</span></span>
+      </li>
+      <li class="trust-item">
+        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
+        <span class="trust-txt"><b>무료 맞춤 견적</b><span>30초면 충분합니다</span></span>
+      </li>
+    </ul>
   </div>
 </section>
 
