@@ -1074,6 +1074,8 @@ body.modal-open{overflow:hidden}
 .res-card[data-carrier] .res-name::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px var(--c-soft)}
 .res-card:not(.best)[data-carrier] .res-name{color:var(--c)}
 .res-card.best[data-carrier] .res-name{color:var(--c-bright)}
+.res-tier{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--c-soft);color:var(--c);border:1px solid var(--c-line);white-space:nowrap}
+.res-card.best .res-tier{color:var(--c-bright);background:rgba(255,255,255,.08)}
 
 /* carrier pills / chips */
 .chip[data-carrier]{border-color:var(--c-line);background:var(--c-soft);color:var(--c)}
@@ -1758,11 +1760,19 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             </div>
 
             <div class="q-block">
-              <div class="q-label">TV 등급 <span class="hint">KT는 라이트 기준</span></div>
+              <div class="q-label">TV 등급 <span class="hint">LG 실속형·기본형 / SK·KT 라이트 기준</span></div>
               <div class="seg" role="group" aria-label="TV 등급">
                 <button type="button" data-grade="value" aria-pressed="true">실속·베이직</button>
                 <button type="button" data-grade="basic" aria-pressed="false">기본·라이트</button>
                 <button type="button" data-grade="premium" aria-pressed="false">프리미엄</button>
+              </div>
+            </div>
+
+            <div class="q-block">
+              <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 선택 시</span></div>
+              <div class="chips" role="group" aria-label="SK 셋탑">
+                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="true">UHD3 · OTT 불가 · 0원</button>
+                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,000원/실</button>
               </div>
             </div>
           </div>
@@ -2443,6 +2453,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         inet: { "100M": 30000, "500M": 35000, "1G": 35000 },
         tv: { value: [9000, 6000], basic: [12000, 7000], premium: [12000, 7000] },
         wifi: { "100M": 0, "500M": 500, "1G": 500 },
+        stb4: 1000,
         install: { perLine: 17600, base: 4400 }
       },
       kt: {
@@ -2682,7 +2693,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "stay", n: 12, speed: "500M", term: 3, grade: "value" };
+  var MULTI = { type: "stay", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3" };
 
   var TYPE_LABEL = {
     rent: "원룸·빌라",
@@ -2694,6 +2705,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     basic: "기본·라이트",
     premium: "프리미엄"
   };
+  var LG_GRADE_LABEL = { value: "실속형", basic: "기본형", premium: "프리미엄" };
+  var SK_GRADE_LABEL = { value: "실속", basic: "라이트", premium: "프리미엄" };
   var CARRIER_NAME = { lg: "LG U+", sk: "SK브로드밴드", kt: "KT" };
 
   /* per-carrier quick state for the staff panel */
@@ -2763,7 +2776,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       supply: lgSupply,
       monthly: Math.round(lgSupply * 1.1),
       install: 0,
-      parts: "인터넷 " + L + "회선 · TV " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상",
+      parts: "인터넷 " + L + "회선 · TV " + LG_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상",
       notes: [
         t + "년 약정 · 공사비·설치비 무상",
         "4K4 셋탑 기본 포함 · 실당 +2,000원 (VAT 별도)",
@@ -2774,18 +2787,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     /* ---- SK브로드밴드 (26년 10월 기준, 3년) ---- */
     var skWifiUnit = num(C.sk.wifi[MULTI.speed]);
     var skPair = C.sk.tv[MULTI.grade];
-    var skSupply = num(C.sk.inet[MULTI.speed]) * L + num(skPair[0]) + num(skPair[1]) * (n - 1) + skWifiUnit * n;
+    var skStb4 = (MULTI.skStb === "uhd4") ? num(C.sk.stb4) * n : 0;
+    var skSupply = num(C.sk.inet[MULTI.speed]) * L + num(skPair[0]) + num(skPair[1]) * (n - 1) + skWifiUnit * n + skStb4;
     var skNotes = ["26년 10월 기준 · 3년(36개월) 약정"];
     if (MULTI.speed === "1G") skNotes.push("1G는 500M 기준으로 산정");
     if (MULTI.grade === "premium") skNotes.push("프리미엄은 라이트(스탠다드) 기준");
     skNotes.push(skWifiUnit === 0 ? "Wi-Fi 100M 무료" : "Wi-Fi 1대당 500원");
+    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 · +1,000원/실 (VAT 별도)" : "셋탑 UHD3 · OTT 불가 · 임대료 0원");
     res.push({
       key: "sk",
       name: "SK브로드밴드",
       supply: skSupply,
       monthly: Math.round(skSupply * 1.1),
       install: n * num(C.sk.install.perLine) + num(C.sk.install.base),
-      parts: "인터넷 " + L + "회선 · TV " + n + "대 · Wi-Fi " + n + "대",
+      parts: "인터넷 " + L + "회선 · TV " + SK_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "UHD4" : "UHD3") + " " + n + "대 · Wi-Fi " + n + "대",
       notes: skNotes
     });
 
@@ -2806,7 +2821,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       monthly: Math.round(ktSupply * 1.1),
       install: Math.round((num(kt.install.inet) + Math.max(0, L - 1) * num(kt.install.inetAdd) +
         L * num(kt.install.tvMain) + (n - L) * num(kt.install.tvAdd)) * 1.1),
-      parts: "인터넷 " + L + "회선 · TV " + n + "대 · 셋탑 " + n + "대",
+      parts: "인터넷 " + L + "회선 · TV 라이트 " + n + "대 · 셋탑 HD " + n + "대",
       notes: ktNotes
     });
 
@@ -2973,6 +2988,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return lines.join("\n");
   }
 
+  function tvTierLabel(key) {
+    if (key === "lg") return LG_GRADE_LABEL[MULTI.grade] + " (LG U+)";
+    if (key === "sk") return SK_GRADE_LABEL[MULTI.grade] + " (SK)";
+    return "라이트 (KT)";
+  }
+
+  function stbText(key) {
+    if (key === "lg") return "4K4 셋탑 " + MULTI.n + "대 · +2,000원/실 (VAT 별도)";
+    if (key === "sk") return MULTI.skStb === "uhd4"
+      ? "UHD4 셋탑 " + MULTI.n + "대 · OTT 가능 · +1,000원/실 (VAT 별도)"
+      : "UHD3 셋탑 " + MULTI.n + "대 · OTT 불가 · 임대료 0원";
+    return "HD 셋탑 " + MULTI.n + "대";
+  }
+
   function renderMulti(writeNum) {
     var res = calcMulti();
     var min = Math.min.apply(null, res.map(function (r) { return r.monthly; }));
@@ -2982,12 +3011,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       var best = (r.monthly === min);
       return '<article class="res-card' + (best ? " best" : "") + '" data-carrier="' + r.key + '">' +
         '<div class="res-top"><h3 class="res-name">' + esc(r.name) + "</h3>" +
+          (r.key === "lg" ? '<span class="res-tier">' + esc(LG_GRADE_LABEL[MULTI.grade]) + '</span>' : "") +
           (best ? '<span class="res-badge">최저가</span>' : "") +
         "</div>" +
         '<p class="res-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
         '<p class="res-sub">VAT 별도 ' + fmt(r.supply) + "원 · 객실당 " + fmt(r.perRoom) + "원(VAT 포함)</p>" +
         '<dl class="res-rows">' +
           "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
+          "<div><dt>TV 등급</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
+          "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key)) + "</dd></div>" +
           "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install)) + "</dd></div>" +
           '<div><dt>지원금</dt><dd><a class="res-link" href="tel:' + esc(CONFIG.company.phone) + '">최대 지원금 별도 상담</a></dd></div>' +
         "</dl>" +
@@ -3015,6 +3047,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     setPressed("[data-speed]", "data-speed", MULTI.speed);
     setPressed("[data-term]", "data-term", MULTI.term);
     setPressed("[data-grade]", "data-grade", MULTI.grade);
+    setPressed("[data-skstb]", "data-skstb", MULTI.skStb);
 
     $("liveMulti").textContent = MULTI.n + "실 기준 " + res.map(function (r) {
       return r.name + " " + won(r.monthly);
@@ -3045,6 +3078,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   Array.prototype.forEach.call(document.querySelectorAll("[data-grade]"), function (b) {
     b.addEventListener("click", function () {
       MULTI.grade = b.getAttribute("data-grade");
+      renderMulti(true);
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-skstb]"), function (b) {
+    b.addEventListener("click", function () {
+      MULTI.skStb = b.getAttribute("data-skstb");
       renderMulti(true);
     });
   });
@@ -4524,6 +4564,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         ["multi.sk.tv.value.0", "실속 · 주회선"], ["multi.sk.tv.value.1", "실속 · 부회선"],
         ["multi.sk.tv.basic.0", "라이트 · 주회선"], ["multi.sk.tv.basic.1", "라이트 · 부회선"],
         ["multi.sk.tv.premium.0", "프리미엄 · 주회선"], ["multi.sk.tv.premium.1", "프리미엄 · 부회선"],
+        ["multi.sk.stb4", "UHD4 셋탑 (실당 · VAT 별도)"],
         ["multi.sk.install.perLine", "설치비 · 회선당"], ["multi.sk.install.base", "설치비 · 기본"]
       ]
     },
