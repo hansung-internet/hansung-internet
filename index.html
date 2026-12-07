@@ -3247,6 +3247,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   function setContract(v) {
     MULTI.contract = (v === "renew") ? "renew" : "new";
     if (MULTI.contract === "renew" && LEAD_CARRIER !== "lg") LEAD_CARRIER = "lg";
+    if (MULTI.contract === "renew" && $("paneMulti") && $("paneMulti").hidden) selectTab("multi");
     syncContractChips();
     renderMulti(true);
     if (isStaff()) syncLeadQuote();
