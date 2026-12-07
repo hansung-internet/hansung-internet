@@ -2425,7 +2425,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <div class="signup-grid">
           <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
           <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701"></label>
+          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701 / 19830701"></label>
           <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="부동산 중개 · 보험설계사"></label>
           <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 충남 천안 · 서울 강남 · 경기 수원"></label>
         </div>
@@ -2453,7 +2453,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <p class="doc-note">정산·본인확인·법적 증빙용 · 주민등록번호 뒷자리는 가린 사진을 올려 주세요.</p>
           <div class="doc-actions">
             <label class="doc-btn" for="doc-idCard">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
+            <input type="file" class="doc-input" tabindex="-1" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
             <button type="button" class="doc-clear" id="doc-idCardClear" hidden>삭제</button>
           </div>
           <img class="doc-thumb" id="doc-idCardThumb" alt="신분증 사본 미리보기" hidden>
@@ -2463,7 +2463,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <p class="doc-note">정산금 입금 계좌 확인용 · 은행명·예금주·계좌번호가 보이게 촬영하세요.</p>
           <div class="doc-actions">
             <label class="doc-btn" for="doc-bankbook">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
+            <input type="file" class="doc-input" tabindex="-1" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
             <button type="button" class="doc-clear" id="doc-bankbookClear" hidden>삭제</button>
           </div>
           <img class="doc-thumb" id="doc-bankbookThumb" alt="정산 통장 사본 미리보기" hidden>
@@ -2473,7 +2473,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <p class="doc-note">선택 · 자동이체 등록·문제 발생 시 법적 확인용으로 함께 보관합니다.</p>
           <div class="doc-actions">
             <label class="doc-btn" for="doc-autoTransferCard">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" id="doc-autoTransferCard" accept="image/*" aria-label="자동이체 통장 / 카드 사본 사진">
+            <input type="file" class="doc-input" tabindex="-1" id="doc-autoTransferCard" accept="image/*" aria-label="자동이체 통장 / 카드 사본 사진">
             <button type="button" class="doc-clear" id="doc-autoTransferCardClear" hidden>삭제</button>
           </div>
           <img class="doc-thumb" id="doc-autoTransferCardThumb" alt="자동이체 통장 / 카드 사본 미리보기" hidden>
@@ -4661,12 +4661,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       y = Number(m1[1]); m = Number(m1[2]); d = Number(m1[3]);
     } else {
       var r = digits(s);
-      if (r.length !== 6) return "";
-      var yy = Number(r.slice(0, 2));
-      var nowYY = 26;
-      try { nowYY = new Date().getFullYear() % 100; } catch (e) { nowYY = 26; }
-      y = yy <= nowYY ? 2000 + yy : 1900 + yy;
-      m = Number(r.slice(2, 4)); d = Number(r.slice(4, 6));
+      if (r.length === 8) {
+        y = Number(r.slice(0, 4)); m = Number(r.slice(4, 6)); d = Number(r.slice(6, 8));
+      } else if (r.length === 6) {
+        var yy = Number(r.slice(0, 2));
+        var nowYY = 26;
+        try { nowYY = new Date().getFullYear() % 100; } catch (e) { nowYY = 26; }
+        y = yy <= nowYY ? 2000 + yy : 1900 + yy;
+        m = Number(r.slice(2, 4)); d = Number(r.slice(4, 6));
+      } else {
+        return "";
+      }
     }
     if (!(m >= 1 && m <= 12)) return "";
     if (!(d >= 1 && d <= daysInMonth(y, m))) return "";
@@ -4727,7 +4732,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
     if (name.length < 2) return fail("이름(실명)을 2자 이상 입력하세요.", "applyName");
     if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
-    if (!birth) return fail("생년월일을 YYYY-MM-DD 또는 주민번호 앞 6자리(YYMMDD)로 입력하세요.", "applyBirth");
+    if (!birth) return fail("생년월일을 YYYY-MM-DD · YYYYMMDD · 주민번호 앞 6자리(YYMMDD) 중 하나로 입력하세요.", "applyBirth");
     if (findBannedPartner(phone, name, birth)) {
       return fail("추방 이력이 확인되어 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
     }
