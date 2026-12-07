@@ -1104,6 +1104,7 @@ body.modal-open{overflow:hidden}
 .policy-send-list{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
 .policy-send-item{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;font-size:10.6px;background:var(--surface)}
 .policy-send-item input{accent-color:#E6007E}
+.lead-referral{display:inline-block;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:#EAF2FF;color:#1D4ED8;border:1px solid #BFD4FF;margin-right:4px}
 .lead-group{font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
 .lead-group.multi{background:#EAF2FF;color:#1D4ED8;border:1px solid #BFD4FF}
 .lead-group.biz{background:#FFF0F7;color:#AD005E;border:1px solid #F9C5DF}
@@ -2513,6 +2514,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         조건 먼저 정리하기
         <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-arrow"/></svg>
       </a>
+      <button type="button" class="btn btn-ghost" id="refOpen">고객 소개하고 정산받기</button>
     </div>
     <div class="contact-meta">
       <span>전국 설치</span>
@@ -2552,6 +2554,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         </button>
       </div>
       <button type="button" class="f-signup" id="modeSignup">영업자 회원가입</button>
+      <button type="button" class="f-signup" id="refOpenFooter">고객 소개하고 정산받기</button>
       <span class="f-mode-note">PIN 전용</span>
     </div>
   </div>
@@ -2605,6 +2608,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701 / 19830701"></label>
           <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="부동산 중개 · 보험설계사"></label>
           <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 충남 천안 · 서울 강남 · 경기 수원"></label>
+          <label class="lead-field wide"><span>추천인 (소개한 영업자 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
         </div>
         <datalist id="orgSuggest">
           <option value="부동산 중개"></option>
@@ -2685,6 +2689,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <button type="button" class="btn btn-outline" data-doc-close>닫기</button>
     </div>
     <p class="modal-foot">개인정보가 담긴 서류입니다. 승인·정산 확인 목적 외에는 저장·공유하지 마세요.</p>
+  </div>
+</div>
+
+<div class="modal" id="referralModal" hidden>
+  <div class="modal-back" data-ref-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+    <button type="button" class="modal-x" data-ref-close aria-label="닫기">×</button>
+    <p class="modal-kicker">고객 소개</p>
+    <h2 id="refTitle">고객 소개하고 정산받기</h2>
+    <p class="modal-desc">가입·서류 없이 10초면 끝납니다. 소개만 해 주시면 본사에서 상담·개통까지 진행하고, 개통 후 소개 수수료 정산을 안내드립니다.</p>
+    <form id="refForm" novalidate>
+      <label class="lead-field"><span>소개자 이름 *</span><input type="text" id="refName" autocomplete="name" placeholder="김OO"></label>
+      <label class="lead-field"><span>소개자 연락처 *</span><input type="tel" id="refPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="lead-field"><span>고객 / 건물 연락처 *</span><input type="tel" id="refTargetPhone" inputmode="tel" placeholder="010-0000-0000"></label>
+      <label class="lead-field"><span>고객명 · 건물유형 · 지역 (선택)</span><input type="text" id="refNote" placeholder="예: 한빛모텔 · 모텔 · 천안"></label>
+      <p class="pin-err" id="refErr" role="alert"></p>
+      <button type="submit" class="btn btn-solid">고객 소개 접수</button>
+    </form>
+    <p class="admin-note" id="refAccountNote">정산 계좌는 개통 확정 후 안내받습니다. 지금 입력하지 않아도 됩니다.</p>
+    <p class="modal-foot" id="refDone" hidden>고객 소개가 접수되었습니다. 본사 상담·개통 완료 후 소개 수수료 정산 안내를 드립니다.</p>
   </div>
 </div>
 
@@ -4804,6 +4828,112 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     });
   }
 
+  function leadReferrerLine(l) {
+    if (l && l.leadType === "referral") {
+      return '<b class="lead-referral">고객소개</b> 소개자: ' + esc(l.referrerName || l.agentName || "") +
+        (l.referrerPhone ? " (" + esc(l.referrerPhone) + ")" : "") +
+        (l.referrerAccount ? " · 계좌 " + esc(l.referrerAccount) : "");
+    }
+    return "영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+      (l.agentCode ? " · 코드 " + esc(l.agentCode) : "");
+  }
+
+  /* ============================================================
+     간편 고객 소개 접수 — 로그인·서류 없이 3개 항목만
+     ============================================================ */
+  function openReferral() {
+    if ($("refForm")) $("refForm").hidden = false;
+    if ($("refDone")) $("refDone").hidden = true;
+    if ($("refErr")) $("refErr").textContent = "";
+    if ($("refTargetPhone")) $("refTargetPhone").value = "";
+    if ($("refNote")) $("refNote").value = "";
+    if ($("referralModal")) $("referralModal").hidden = false;
+    document.body.classList.add("modal-open");
+    var f = $("refName") && !$("refName").value ? $("refName") : $("refPhone");
+    if (f) { try { f.focus(); } catch (e) {} }
+  }
+
+  function closeReferral() {
+    if ($("referralModal")) $("referralModal").hidden = true;
+    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+  }
+
+  function loosePhone(v) {
+    var d = digits(v);
+    if (d.length < 9 || d.length > 11) return "";
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d;
+  }
+
+  function referralGroupOf(note) {
+    var t = String(note || "");
+    if (/(모텔|호텔|펜션|고시원|오피스텔|상가|사무실|공장|매장|빌딩)/.test(t)) return "biz";
+    return "multi";
+  }
+
+  function submitReferral() {
+    var name = $("refName") ? String($("refName").value).trim() : "";
+    var phone = normalizePhone($("refPhone") ? $("refPhone").value : "");
+    var target = loosePhone($("refTargetPhone") ? $("refTargetPhone").value : "");
+    var note = $("refNote") ? String($("refNote").value).trim() : "";
+    var err = $("refErr");
+    function fail(msg, id) {
+      if (err) err.textContent = msg;
+      if (id && $(id)) { try { $(id).focus(); } catch (e) {} }
+      return { ok: false, msg: msg };
+    }
+    if (name.length < 2) return fail("소개자 이름을 입력하세요.", "refName");
+    if (!phone) return fail("소개자 연락처(휴대폰)를 정확히 입력하세요.", "refPhone");
+    if (!target) return fail("고객/건물 연락처를 정확히 입력하세요.", "refTargetPhone");
+    var lead = {
+      id: newLeadId(),
+      at: stampNow(),
+      leadType: "referral",
+      agentName: name,
+      agentOrg: "고객소개",
+      agentCode: "",
+      agentId: "",
+      referrerName: name,
+      referrerPhone: phone,
+      referrerAccount: "",
+      referrerNote: note,
+      customerName: note || "소개 고객",
+      customerPhone: target,
+      address: "",
+      memo: note,
+      carrier: "",
+      detail: "고객 소개" + (note ? " · " + note : ""),
+      monthly: 0,
+      install: null,
+      rooms: 1,
+      fee: 0,
+      baseFee: 0,
+      hqDeduct: 0,
+      hqRate: 0,
+      handling: "direct",
+      handlingLabel: LEAD_HANDLING_LABEL.direct,
+      construction: "none",
+      constructionFee: 0,
+      customerFee: 0,
+      netFee: 0,
+      contract: "new",
+      productGroup: referralGroupOf(note),
+      status: "pending"
+    };
+    LEADS.unshift(lead);
+    persistLeads();
+    LEAD_FILTER = "all";
+    LEAD_GROUP_FILTER = "all";
+    renderStaff();
+    if (MODE === "admin") renderAdminLeads();
+    if ($("refForm")) $("refForm").hidden = true;
+    if ($("refDone")) $("refDone").hidden = false;
+    if (err) err.textContent = "";
+    toast("고객 소개가 접수되었습니다 · 본사 상담 후 안내");
+    return { ok: true, lead: lead };
+  }
+
   function leadGroupOf(l) {
     if (!l) return "multi";
     if (l.productGroup === "biz" || l.productGroup === "multi") return l.productGroup;
@@ -5024,7 +5154,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · 영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
@@ -5349,6 +5479,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       org: String(data.org || "").trim(),
       phone: phone,
       code: code,
+      referrer: String(data.referrer || "").trim(),
       status: data.status || "pending",
       birth: String(data.birth || "").trim(),
       area: String(data.area || "").trim(),
@@ -5797,7 +5928,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function resetSignupForm(clearMsg) {
-    ["applyName", "applyPhone", "applyBirth", "applyOrg", "applyArea", "applyBank", "applyAccount", "applyHolder", "applyCode"].forEach(function (id) {
+    ["applyName", "applyPhone", "applyBirth", "applyOrg", "applyArea", "applyReferrer", "applyBank", "applyAccount", "applyHolder", "applyCode"].forEach(function (id) {
       if ($(id)) $(id).value = "";
     });
     if ($("applyAgree")) $("applyAgree").checked = false;
@@ -5929,6 +6060,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (dupHit) return fail("⚠ " + docReuseText(dupHit) + ". 도용·재사용 방지를 위해 신청할 수 없습니다.", "doc-" + (dupHit.kind || "idCard"));
     if (!agreed) return fail("개인정보 수집·이용 및 정산 규정에 동의해야 신청할 수 있습니다.", "applyAgree");
 
+    var referrer = signupValue("applyReferrer").trim();
     var docs = {
       idCard: clone(SIGNUP_DOCS.idCard),
       bankbook: clone(SIGNUP_DOCS.bankbook),
@@ -5937,6 +6069,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var res = addPartner({
       name: name, phone: phone, org: org, birth: birth, area: area,
       bank: bank, account: account, holder: holder, code: code,
+      referrer: referrer,
       docs: docs, agreedAt: stampNow()
     });
     if (!res.ok) {
@@ -6182,8 +6315,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · 영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
-          (l.agentCode ? " · 코드 " + esc(l.agentCode) : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
@@ -7080,6 +7212,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ["생년월일", p.birth || "미입력"],
       ["소속/업종", p.org || "미입력"],
       ["활동지역", p.area || "미입력"],
+      ["추천인", p.referrer || "미입력"],
       ["정산계좌", account],
       ["접속코드", String(p.code || "")],
       ["신청일시", p.at || ""]
@@ -7251,6 +7384,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           org: String(p.org || "").trim(),
           phone: String(p.phone || "").trim(),
           code: String(p.code || nextPartnerCode()),
+          referrer: String(p.referrer || "").trim(),
           status: P_STATUS[p.status] ? p.status : "pending",
           birth: String(p.birth || "").trim(),
           area: String(p.area || "").trim(),
@@ -7441,6 +7575,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("modeSignup")) {
       $("modeSignup").addEventListener("click", openSignupGate);
     }
+    ["refOpen", "refOpenFooter"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("click", openReferral);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ref-close]"), function (b) {
+      b.addEventListener("click", closeReferral);
+    });
+    if ($("refForm")) {
+      $("refForm").addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        submitReferral();
+      });
+    }
     if ($("modeStaff")) {
       $("modeStaff").addEventListener("click", function () {
         if (isStaff()) { setMode("customer"); toast("고객 화면으로 돌아왔습니다"); }
@@ -7499,6 +7645,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }
     document.addEventListener("keydown", function (e) {
       if (e && e.key === "Escape" && $("pinModal") && !$("pinModal").hidden) closePin();
+      if (e && e.key === "Escape" && $("referralModal") && $("referralModal").hidden === false) closeReferral();
     });
   }
 
@@ -7671,6 +7818,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       policyMonthLabel: policyMonthLabel,
       policySentMap: policySentMap,
       leadGroupOf: leadGroupOf,
+      openReferral: openReferral,
+      closeReferral: closeReferral,
+      submitReferral: submitReferral,
+      loosePhone: loosePhone,
+      leadReferrerLine: leadReferrerLine,
       renderVisit: renderVisit,
       visitTodayKey: visitTodayKey,
       loadVisits: loadVisits
