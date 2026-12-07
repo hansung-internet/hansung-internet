@@ -2766,6 +2766,7 @@ body.mode-agency .topbar-call{display:none}
    AI 홍보 영상 (15초) — 히어로 아래 글래스 프레임
    ============================================================ */
 .promo-sec{position:relative;background:#070B14;color:#EAF0FA;padding:34px 0 40px;overflow:hidden}
+.promo-sec[hidden]{display:none !important}
 .promo-sec::after{content:"";position:absolute;inset:-30% -10% auto;height:150%;pointer-events:none;background:radial-gradient(620px 380px at 82% 10%, rgba(230,0,126,.28), transparent 66%),radial-gradient(560px 340px at 12% 90%, rgba(14,165,233,.22), transparent 68%)}
 .promo-in{position:relative;z-index:1;display:grid;gap:20px;align-items:center}
 @media (min-width:900px){ .promo-in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px} }
@@ -13211,6 +13212,11 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       v.addEventListener("timeupdate", function () { syncPromoSub(); });
       v.addEventListener("loadedmetadata", function () { syncPromoSub(); });
       v.addEventListener("play", function () { syncPromoSub(); });
+      /* 영상 파일을 불을 수 없는 환경(오프라인 미니앱 등)에서는 섹션을 숨겨 빈 프레임을 남기지 않습니다 */
+      v.addEventListener("error", function () {
+        var sec = $("promo");
+        if (sec) sec.hidden = true;
+      });
     }
     syncPromoSub();
     syncPromoSound();
