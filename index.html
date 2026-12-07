@@ -5862,6 +5862,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   function statusLabel(s) {
     return LEAD_STATUS_LABEL[s] || "접수대기";
   }
+
+  /* 상담 신청 건은 고객이 보던 견적 요약을 함께 보여 준다 */
+  function leadQuoteSummaryLine(l) {
+    if (!l || l.leadType !== "consult") return "";
+    var q = String(l.quoteSummary || "").trim();
+    return q ? "<br>신청 견적: " + esc(q) : "";
+  }
   var LEAD_STATUS_LABEL = {
     pending: "접수대기", consulting: "상담중", opened: "개통완료", settled: "정산완료", clawback: "환수", hold: "보류", cancelled: "취소"
   };
@@ -5893,7 +5900,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           '<span class="when">' + esc(l.at) + "</span></div>" +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
-          "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
+          "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
@@ -7061,7 +7068,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           '<span class="when">' + esc(l.at) + "</span></div>" +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
-          "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
+          "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
