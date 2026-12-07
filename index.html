@@ -1063,23 +1063,28 @@ body.modal-open{overflow:hidden}
     --kt:#5AB0EB; --kt-soft:rgba(2,132,199,.2); --kt-line:rgba(191,219,254,.36);
   }
 }
-[data-carrier="lg"]{--c:var(--lg);--c-soft:var(--lg-soft);--c-line:var(--lg-line);--c-bright:#FF5CAE}
-[data-carrier="sk"]{--c:var(--sk);--c-soft:var(--sk-soft);--c-line:var(--sk-line);--c-bright:#FF934D}
-[data-carrier="kt"]{--c:var(--kt);--c-soft:var(--kt-soft);--c-line:var(--kt-line);--c-bright:#5AB0EB}
+[data-carrier="lg"]{--c:var(--lg);--c-soft:var(--lg-soft);--c-line:var(--lg-line);--c-bright:#FF5CAE;--c-ink:#AD005E}
+[data-carrier="sk"]{--c:var(--sk);--c-soft:var(--sk-soft);--c-line:var(--sk-line);--c-bright:#FF934D;--c-ink:#BC3F00}
+[data-carrier="kt"]{--c:var(--kt);--c-soft:var(--kt-soft);--c-line:var(--kt-line);--c-bright:#5AB0EB;--c-ink:#0369A1}
+@media (prefers-color-scheme: dark){
+  [data-carrier="lg"]{--c-ink:#FF5CAE}
+  [data-carrier="sk"]{--c-ink:#FF934D}
+  [data-carrier="kt"]{--c-ink:#5AB0EB}
+}
 .c-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0;flex:0 0 auto}
-.c-carrier{color:var(--c);font-weight:800}
+.c-carrier{color:var(--c-ink);font-weight:800}
 
 /* comparison cards */
 .res-card[data-carrier]{border-top:3px solid var(--c)}
 .res-card[data-carrier] .res-name::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px var(--c-soft)}
-.res-card:not(.best)[data-carrier] .res-name{color:var(--c)}
+.res-card:not(.best)[data-carrier] .res-name{color:var(--c-ink)}
 .res-card.best[data-carrier] .res-name{color:var(--c-bright)}
 .res-tier{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--c-soft);color:var(--c);border:1px solid var(--c-line);white-space:nowrap}
 .res-card.best .res-tier{color:var(--c-bright);background:rgba(255,255,255,.08)}
 
 /* carrier pills / chips */
-.chip[data-carrier]{border-color:var(--c-line);background:var(--c-soft);color:var(--c)}
-.chip[data-carrier]:hover{color:var(--c);border-color:var(--c)}
+.chip[data-carrier]{border-color:var(--c-line);background:var(--c-soft);color:var(--c-ink)}
+.chip[data-carrier]:hover{color:var(--c-ink);border-color:var(--c)}
 .chip[data-carrier][aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
 
 /* sales panels inside comparison cards */
@@ -1087,7 +1092,7 @@ body.modal-open{overflow:hidden}
 .sales-panel[data-sales] .sp-head{color:var(--c)}
 .sales-panel[data-sales] .sp-kakao{background:var(--c)}
 .sales-panel[data-sales] .sp-kakao:hover{background:var(--c);filter:brightness(.92)}
-.res-card.best .sales-panel[data-sales]{background:color-mix(in srgb,var(--c) 24%,transparent);border-color:var(--c-line)}
+.res-card.best .sales-panel[data-sales]{background:rgba(255,255,255,.055);border-color:var(--c-line)}
 .res-card.best .sales-panel[data-sales] .sp-head{color:var(--c-bright)}
 
 /* AI quick quote */
@@ -1098,7 +1103,7 @@ body.modal-open{overflow:hidden}
 
 /* admin rate-table groups */
 .admin-group[data-carrier]{border-left:3px solid var(--c)}
-.admin-group[data-carrier] summary{color:var(--c)}
+.admin-group[data-carrier] summary{color:var(--c-ink)}
 .admin-group[data-carrier] summary::after{color:var(--c)}
 
 /* lead rows carrier tag */
