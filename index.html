@@ -1932,12 +1932,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .hero h1{color:#F4F7FF;text-shadow:0 14px 44px rgba(2,6,23,.6)}
 .hero h1 em{
   color:#FFE7DC;
-  background-image:linear-gradient(104deg,#FFFFFF 4%,#FFD2C2 34%,#FF6B3D 66%,#7DD3FC 100%);
-  background-size:190% 100%;background-position:0% 50%;
-  animation:auroraText 14s ease-in-out infinite alternate;
+  background-image:linear-gradient(98deg,#FFFFFF 0%,#FFD2C2 28%,#FF6B3D 66%,#7DD3FC 100%);
+  background-size:100% 100%;background-repeat:no-repeat;
   padding-bottom:.06em;
 }
-@keyframes auroraText{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .hero h1 em{
     color:transparent;-webkit-text-fill-color:transparent;
@@ -1987,10 +1985,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 }
 .hero-cta .btn-light .ic{color:#fff !important;stroke-width:2.2}
 .hero-cta .btn-light::after,.hero-cta .btn-ghost::after{
-  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:38%;pointer-events:none;
-  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.26) 42%,rgba(255,255,255,.60) 50%,rgba(255,255,255,.26) 58%,transparent 100%);
-  transform:translateX(-160%) skewX(-16deg);
-  animation:shimmerSweep 5.6s ease-in-out infinite;
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.16) 58%,transparent 100%);
+  transform:translateX(-190%) skewX(-16deg);
+  animation:shimmerSweep 6.4s ease-in-out infinite;
 }
 .hero-cta .btn-ghost{
   position:relative;overflow:hidden;
@@ -1999,7 +1997,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 12px 28px -24px rgba(2,6,23,.95);
 }
-.hero-cta .btn-ghost::after{animation-delay:1.6s;width:32%;opacity:.55}
+.hero-cta .btn-ghost::after{animation-delay:1.6s;width:26%;opacity:.4}
 .hero-cta .btn-ghost:hover{
   background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.07));
   border-color:rgba(255,255,255,.34);transform:translateY(-1px);
@@ -2135,6 +2133,25 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     background:radial-gradient(closest-side, rgba(255,90,44,.28), rgba(230,0,126,.16) 48%, rgba(14,165,233,.16) 70%, transparent 84%);
     filter:blur(26px);
   }
+}
+
+/* ---------- 정산 방식 : 세금계산서 발행 / 3.3% 원천징수 공제 ---------- */
+.tax-chips .chip{font-size:11.5px;padding:8px 12px;border-radius:11px;text-align:left}
+.tax-chips .chip[aria-pressed="true"]{border-color:color-mix(in srgb,var(--brand) 46%,var(--line));background:var(--brand-soft);color:var(--brand-strong)}
+.lead-tax{
+  display:inline-block;padding:2px 7px;border-radius:6px;vertical-align:1px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  border:1px solid rgba(15,23,42,.12);background:#F1F5F9;color:#475569;
+}
+.lead-tax.tax_invoice{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8}
+.lead-tax.withholding_33{background:#FFF7ED;border-color:#FED7AA;color:#B45309}
+.lead-fee-split .net.payout b{color:#0E7C4A;font-size:15px}
+.lead-fee-split .tax-payout-note{border-top:1px dashed var(--surface-line);padding-top:7px}
+@media (prefers-color-scheme: dark){
+  .lead-tax{background:#1E293B;border-color:#334155;color:#CBD5E1}
+  .lead-tax.tax_invoice{background:#132A4A;border-color:#1E40AF;color:#93C5FD}
+  .lead-tax.withholding_33{background:#33210F;border-color:#7C4A12;color:#FDBA74}
+  .lead-fee-split .net.payout b{color:#6EE7B7}
 }
 
 /* ---------- 모바일 헤더 : 회사명·방문 pill 잘림 방지 ---------- */
@@ -2842,13 +2859,22 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           </div>
           <label class="lead-field"><span>기준 수수료 (원 · VAT 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
           <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="number" id="leadCustomerFee" name="customer_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="0"></label>
+          <div class="lead-field wide"><span>정산 방식</span>
+            <div class="chips tax-chips" id="leadTaxChips" role="group" aria-label="정산 방식">
+              <button type="button" class="chip" data-lead-tax="withholding_33" aria-pressed="true">3.3% 공제</button>
+              <button type="button" class="chip" data-lead-tax="tax_invoice" aria-pressed="false">세금계산서 발행</button>
+            </div>
+            <p class="lead-fee-note" id="leadTaxNote">3.3% 원천징수 공제 (개인·프리랜서) · 실입금 = 지급액 × 0.967</p>
+          </div>
           <div class="lead-fee-split wide" id="leadFeeSplit">
             <div><span>기준 수수료 (VAT 별도)</span><b id="leadBaseOut">0원</b></div>
             <div id="leadHqRow"><span id="leadHqLabel">본사 대면 차감 (-2만/실)</span><b id="leadHqOut">0원</b></div>
             <div id="leadConstructionRow"><span>구내공사비 차감</span><b id="leadConstructionOut">0원</b></div>
             <div><span>고객 지원금(고객 수수료)</span><b id="leadCustomerOut">0원</b></div>
             <div class="net"><span>실제 영업자 지급액</span><b id="leadNetOut">0원</b></div>
+            <div class="net payout"><span id="leadTaxPayoutLabel">최종 실입금액 (3.3% 공제)</span><b id="leadPayoutOut">0원</b></div>
           </div>
+          <p class="lead-fee-note wide" id="leadPayoutNote">3.3% 공제(-0원) → 실입금 0원</p>
           <p class="lead-fee-note wide" id="leadCustomerWarn" data-tone="warn" hidden>고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요)</p>
           <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
           <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
@@ -2863,6 +2889,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <input type="hidden" id="leadHandlingField" name="handling" value="direct">
           <input type="hidden" id="leadHqDeductField" name="hq_deduct" value="0">
           <input type="hidden" id="leadConstructionField" name="construction" value="none">
+          <input type="hidden" id="leadTaxField" name="tax_type" value="withholding_33">
+          <input type="hidden" id="leadPayoutField" name="payout" value="0">
           <input type="hidden" id="leadStatusField" name="status" value="pending">
           <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">접수 저장</button>
         </form>
@@ -3273,6 +3301,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <label class="lead-field"><span>계좌번호 *</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
           <label class="lead-field"><span>예금주 *</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
           <label class="lead-field"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상"></label>
+        </div>
+        <div class="lead-field wide" style="margin-top:8px"><span>정산 방식 *</span>
+          <div class="chips tax-chips" id="applyTaxChips" role="group" aria-label="정산 방식">
+            <button type="button" class="chip" data-apply-tax="withholding_33" aria-pressed="true">3.3% 원천징수 공제 (개인·프리랜서)</button>
+            <button type="button" class="chip" data-apply-tax="tax_invoice" aria-pressed="false">세금계산서 발행 (+10% VAT, 사업자)</button>
+          </div>
+          <p class="lead-fee-note" id="applyTaxNote">3.3% 원천징수 공제 · 실입금 = 지급액 × 0.967 (개인·프리랜서)</p>
         </div>
 
         <p class="signup-sec">3. 증빙 서류 사진</p>
@@ -5901,6 +5936,56 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   var LEAD_HANDLING_LABEL = { direct: "직접계약", hq_visit: "본사대면" };
   var LEAD_HANDLING_FULL = { direct: "영업자 직접 계약", hq_visit: "본사 대면 계약 요청 (조인)" };
 
+  /* ============================================================
+     정산 방식 — 세금계산서 발행(+10% VAT) vs 3.3% 원천징수 공제
+     · 실제 영업자 지급액(fee, VAT 별도)을 기준으로
+       withholding_33 : fee × 0.967 (3.3% 공제 후 실입금)
+       tax_invoice    : fee × 1.1   (공급가 + VAT 10%)
+     ============================================================ */
+  var LEAD_TAX = "withholding_33";
+  var TAX_MODE_LABEL = { withholding_33: "3.3%공제", tax_invoice: "계산서(+10%)" };
+  var TAX_MODE_FULL = { withholding_33: "3.3% 원천징수 공제", tax_invoice: "세금계산서 발행 (+10% VAT)" };
+  var TAX_MODES = ["withholding_33", "tax_invoice"];
+
+  function taxModeOf(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (/invoice|계산서/i.test(s)) return "tax_invoice";
+    return "withholding_33";
+  }
+  function taxModeLabel(v) { return TAX_MODE_LABEL[taxModeOf(v)]; }
+  function taxModeFull(v) { return TAX_MODE_FULL[taxModeOf(v)]; }
+  function taxRateOf(v) { return taxModeOf(v) === "tax_invoice" ? 1.1 : 0.967; }
+  function payoutFor(net, taxType) {
+    var n = Math.max(0, Math.round(num(net)));
+    return Math.round(n * taxRateOf(taxType));
+  }
+  function taxAdjustFor(net, taxType) {
+    return payoutFor(net, taxType) - Math.max(0, Math.round(num(net)));
+  }
+  function payoutOfLead(l) {
+    if (!l) return 0;
+    if (l.payout != null && l.payout !== "") return Math.max(0, Math.round(num(l.payout)));
+    return payoutFor(l.fee, l.taxType);
+  }
+  function taxModeOfLead(l) { return taxModeOf(l && l.taxType); }
+
+  function syncTaxChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-tax]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-tax") === LEAD_TAX ? "true" : "false");
+    });
+    if ($("leadTaxNote")) {
+      $("leadTaxNote").textContent = LEAD_TAX === "tax_invoice"
+        ? "세금계산서 발행 (사업자) · 실입금 = 지급액 × 1.1 (VAT 10% 가산)"
+        : "3.3% 원천징수 공제 (개인·프리랜서) · 실입금 = 지급액 × 0.967";
+    }
+  }
+
+  function setLeadTax(v) {
+    LEAD_TAX = taxModeOf(v);
+    syncTaxChips();
+    syncLeadQuote();
+  }
+
   function hqVisitRate() {
     var v = (CONFIG.sales || {}).hqVisitDeductPerRoom;
     return Math.max(0, Math.round(num(v == null ? 20000 : v)));
@@ -5931,9 +6016,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var payable = Math.max(0, base - hq);
     var net = Math.max(0, payable - build - cf);
     var claim = cf + build;
+    var payout = payoutFor(net, LEAD_TAX);
     return {
       base: base, hq: hq, construction: build, customerFee: cf, net: net,
-      over: claim > payable, diff: Math.max(0, claim - payable)
+      over: claim > payable, diff: Math.max(0, claim - payable),
+      taxType: LEAD_TAX, payout: payout, taxAdjust: payout - net
     };
   }
 
@@ -5946,6 +6033,24 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("leadConstructionOut")) $("leadConstructionOut").textContent = s.construction > 0 ? "-" + won(s.construction) : "0원";
     if ($("leadCustomerOut")) $("leadCustomerOut").textContent = won(s.customerFee);
     if ($("leadNetOut")) $("leadNetOut").textContent = won(s.net);
+    var taxType = taxModeOf(s.taxType || LEAD_TAX);
+    var payout = (s.payout == null) ? payoutFor(s.net, taxType) : Math.max(0, Math.round(num(s.payout)));
+    var adjust = payout - Math.max(0, Math.round(num(s.net)));
+    if ($("leadPayoutOut")) $("leadPayoutOut").textContent = won(payout);
+    if ($("leadTaxPayoutLabel")) {
+      $("leadTaxPayoutLabel").textContent = taxType === "tax_invoice"
+        ? "최종 실입금액 (계산서 · +10% VAT)"
+        : "최종 실입금액 (3.3% 공제)";
+    }
+    if ($("leadPayoutNote")) {
+      $("leadPayoutNote").textContent = s.net <= 0
+        ? "정산 지급액 0원 · 실입금 0원 (" + taxModeLabel(taxType) + ")"
+        : (taxType === "tax_invoice"
+          ? "세금계산서 발행(+10% VAT) → 실입금 " + won(payout) + "원"
+          : "3.3% 공제(" + (adjust < 0 ? "-" : "+") + fmt(Math.abs(adjust)) + "원) → 실입금 " + won(payout) + "원");
+    }
+    if ($("leadTaxField")) $("leadTaxField").value = taxType;
+    if ($("leadPayoutField")) $("leadPayoutField").value = String(payout);
     if ($("leadHqLabel")) $("leadHqLabel").textContent = "본사 대면 차감 (-" + fmt(hqVisitRate()) + "/실)";
     if ($("leadHqRow")) $("leadHqRow").hidden = (LEAD_HANDLING !== "hq_visit");
     if ($("leadConstructionRow")) $("leadConstructionRow").hidden = (LEAD_CONSTRUCTION !== "requested");
@@ -6021,6 +6126,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         "<br>월 요금·지원금 <b>별도 문의 (1833-8859)</b>" +
         "<br>기준 수수료 <b>0원</b> · 고객 지원금 <b>0원</b>" +
         "<br>실지급 정산금 <b>0원</b> (재약정 · VAT 별도)" +
+        "<br>최종 실입금 <b>0원</b> (" + esc(taxModeFull(LEAD_TAX)) + ")" +
         '<br><span class="lead-fee-warn">LG 다회선 재약정 · 별도 문의</span>';
       if ($("leadFeeNotice")) {
         $("leadFeeNotice").textContent = "LG 다회선 재약정 · 별도 문의 (1833-8859) · SK브로드밴드·KT는 재약정 미취급";
@@ -6058,6 +6164,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       (split.construction > 0 ? " · 구내공사비 <b>-" + fmt(split.construction) + "원</b>" : "") +
       " · 고객 지원금 <b>" + fmt(split.customerFee) + "원</b>" +
       "<br>실지급 정산금 <b>" + fmt(split.net) + "원</b> (VAT 별도)" +
+      "<br>최종 실입금 <b>" + fmt(split.payout) + "원</b> · " + esc(TAX_MODE_FULL[split.taxType]) +
+      (split.net > 0 ? " (" + (split.taxAdjust < 0 ? "-" : "+") + fmt(Math.abs(split.taxAdjust)) + "원)" : "") +
       "<br>" + handlingHtml +
       (split.over ? '<br><span class="lead-fee-warn">' + (split.hq > 0 || split.construction > 0 ? "차감 합계(본사 대면 · 구내공사 · 고객 지원금)" : "고객 지원금") + "이 기준 수수료를 초과합니다 (본사 확인 필요)</span>" : "") +
       (note ? '<br><span class="lead-fee-warn">' + esc(note) + "</span>" : "");
@@ -6167,6 +6275,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       constructionFee: 0,
       customerFee: 0,
       netFee: 0,
+      taxType: LEAD_TAX,
+      taxLabel: TAX_MODE_LABEL[LEAD_TAX],
+      taxAdjust: 0,
+      payout: 0,
       contract: "new",
       productGroup: referralGroupOf(note),
       status: "pending"
@@ -6284,6 +6396,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       (build > 0 ? " · 구내공사 차감 <span class=\"lead-fee\">-" + won(build) + "</span>" : "");
   }
 
+  /* 정산 방식 배지 · 실입금 라인 (영업자 보드 · 관리자 감독 공통) */
+  function leadTaxBadge(l) {
+    var mode = taxModeOfLead(l);
+    return '<b class="lead-tax ' + mode + '">' + esc(taxModeLabel(mode)) + "</b>";
+  }
+
+  function leadPayoutLine(l) {
+    var payout = payoutOfLead(l);
+    var adjust = payout - Math.max(0, Math.round(num(l && l.fee)));
+    return "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l && l.fee) + "</span>" +
+      "<br>최종 실입금 <span class=\"lead-fee\">" + won(payout) + "</span> " + leadTaxBadge(l) +
+      (adjust !== 0 ? " <span class=\"lead-tax-note\">(" + (adjust < 0 ? "-" : "+") + fmt(Math.abs(adjust)) + "원)</span>" : "");
+  }
+
   function sumFee(list, onlySettled) {
     return list.reduce(function (a, l) {
       if (onlySettled && l.status !== "settled") return a;
@@ -6326,6 +6452,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }, 0);
   }
 
+  /* 최종 실입금(정산 방식 반영) 합계 — 환수·취소 제외 */
+  function sumPayout(list, onlySettled) {
+    return list.reduce(function (a, l) {
+      if (onlySettled && l.status !== "settled") return a;
+      if (!onlySettled && (l.status === "clawback" || l.status === "cancelled")) return a;
+      return a + payoutOfLead(l);
+    }, 0);
+  }
+
   function statsCardsHtml(list) {
     var pending = 0, opened = 0, settled = 0, claw = 0;
     list.forEach(function (l) {
@@ -6350,6 +6485,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var multiCount = list.filter(function (l) { return leadGroupOf(l) === "multi"; }).length;
     cards.push(["다회선 상품", multiCount + "건", false]);
     cards.push(["기업 상품", (list.length - multiCount) + "건", false]);
+    cards.push(["최종 실입금 합계 (정산 방식 반영)", won(sumPayout(list, false)), true]);
     return cards.map(function (c) {
       return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
     }).join("");
@@ -6416,7 +6552,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
-          "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
+          leadPayoutLine(l) +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" + adminHtml +
       "</div>";
@@ -6460,6 +6596,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         l.baseFee = base;
         l.fee = net;
         l.netFee = net;
+        l.payout = payoutFor(net, l.taxType);
+        l.taxAdjust = l.payout - net;
         if (base > 0) l.customerFee = Math.max(0, base - leadHqDeductOf(l) - leadConstructionOf(l) - net);
         persistLeads();
         renderStaff();
@@ -6490,6 +6628,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     lines.push("· 계약 진행: " + LEAD_HANDLING_FULL[LEAD_HANDLING] + (split.hq > 0 ? " (본사 대면 차감 -" + won(split.hq) + ")" : ""));
     lines.push("· 구내공사: " + (LEAD_CONSTRUCTION === "requested" ? "요청 · 공사비 차감 -" + won(split.construction) : "없음"));
     lines.push("· 기준 수수료: " + won(split.base) + " / 고객 지원금: " + won(split.customerFee) + " / 실지급 정산금: " + won(split.net));
+    lines.push("· 정산 방식: " + TAX_MODE_FULL[split.taxType] + " / 최종 실입금: " + won(split.payout));
     if (memo) lines.push("· 메모: " + memo);
     lines.push("본사 " + CONFIG.company.phone);
     return lines.join("\n");
@@ -6504,8 +6643,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     LEAD_FEE_TOUCHED = false;
     LEAD_HANDLING = "direct";
     LEAD_CONSTRUCTION = "none";
+    LEAD_TAX = ACTIVE_REP && ACTIVE_REP.taxType ? taxModeOf(ACTIVE_REP.taxType) : "withholding_33";
     syncHandlingChips();
     syncConstructionChips();
+    syncTaxChips();
     syncLeadQuote();
   }
 
@@ -6521,6 +6662,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if ($("leadBaseFeeField")) $("leadBaseFeeField").value = String(lead.baseFee);
       if ($("leadNetFeeField")) $("leadNetFeeField").value = String(lead.fee);
       if ($("leadQuoteField")) $("leadQuoteField").value = lead.carrier + " · " + lead.detail;
+      if ($("leadTaxField")) $("leadTaxField").value = lead.taxType;
+      if ($("leadPayoutField")) $("leadPayoutField").value = String(lead.payout);
       f.submit();
     } catch (e) {}
   }
@@ -6570,6 +6713,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       constructionFee: split.construction,
       customerFee: split.customerFee,
       netFee: split.net,
+      taxType: split.taxType,
+      taxLabel: TAX_MODE_LABEL[split.taxType],
+      taxAdjust: split.taxAdjust,
+      payout: split.payout,
       contract: (q.kind === "renew") ? "renew" : "new",
       productGroup: (q.kind === "soho" || q.lgBiz) ? "biz" : "multi",
       status: "pending"
@@ -6652,6 +6799,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-construction]"), function (b) {
       b.addEventListener("click", function () {
         setLeadConstruction(b.getAttribute("data-lead-construction"));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-tax]"), function (b) {
+      b.addEventListener("click", function () {
+        setLeadTax(b.getAttribute("data-lead-tax"));
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
@@ -6748,6 +6900,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       holder: String(data.holder || "").trim(),
       docs: data.docs || null,
       agreedAt: String(data.agreedAt || ""),
+      taxType: taxModeOf(data.taxType),
       memo: String(data.memo || "").trim(),
       feeMemo: "",
       reason: "",
@@ -6810,9 +6963,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     } else {
       ACTIVE_REP = {
         id: partner.id, name: partner.name, org: partner.org, code: partner.code,
-        status: partner.status, reason: partner.reason || ""
+        status: partner.status, reason: partner.reason || "",
+        taxType: taxModeOf(partner.taxType)
       };
       try { window.sessionStorage.setItem(REP_KEY, partner.id); } catch (e) {}
+      LEAD_TAX = taxModeOf(partner.taxType);
+      syncTaxChips();
       if (partner.status === "active") {
         if ($("leadAgentName") && !$("leadAgentName").value) $("leadAgentName").value = partner.name;
         if ($("leadAgentOrg") && !$("leadAgentOrg").value) $("leadAgentOrg").value = partner.org || "";
@@ -6835,7 +6991,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (!id) return;
     var p = partnerById(id);
     if (p) {
-      ACTIVE_REP = { id: p.id, name: p.name, org: p.org, code: p.code, status: p.status, reason: p.reason || "" };
+      ACTIVE_REP = {
+        id: p.id, name: p.name, org: p.org, code: p.code, status: p.status, reason: p.reason || "",
+        taxType: taxModeOf(p.taxType)
+      };
+      LEAD_TAX = taxModeOf(p.taxType);
+      syncTaxChips();
     }
   }
 
@@ -6875,7 +7036,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }
     box.innerHTML = '<div class="rep-self-top"><b>' + esc(p.name) + '</b><span class="p-status ' + esc(p.status) + '">' +
       esc(partnerStatusLabel(p.status)) + '</span></div>' +
-      '<p class="rep-self-note">' + esc(p.org || "소속 미입력") + ' · 개인 코드 ' + esc(p.code) + '<br>' +
+      '<p class="rep-self-note">' + esc(p.org || "소속 미입력") + ' · 개인 코드 ' + esc(p.code) +
+      '<br>정산 방식 ' + esc(taxModeFull(p.taxType)) + '<br>' +
       (p.status === "active" ? "접수·정산이 가능합니다." : esc(repBlockMessage())) + '</p>';
   }
 
@@ -6902,6 +7064,23 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   var DOC_MAX_BYTES = 20 * 1024 * 1024;
   var SIGNUP_DOCS = {};
   var DOC_VIEW = null;
+  var SIGNUP_TAX = "withholding_33";
+
+  function syncSignupTaxChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-apply-tax]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-apply-tax") === SIGNUP_TAX ? "true" : "false");
+    });
+    if ($("applyTaxNote")) {
+      $("applyTaxNote").textContent = SIGNUP_TAX === "tax_invoice"
+        ? "세금계산서 발행 (사업자) · 매월 공급가 + VAT 10% 발행 · 실입금 = 지급액 × 1.1"
+        : "3.3% 원천징수 공제 · 실입금 = 지급액 × 0.967 (개인·프리랜서)";
+    }
+  }
+
+  function setSignupTax(v) {
+    SIGNUP_TAX = taxModeOf(v);
+    syncSignupTaxChips();
+  }
 
   function docKindByKey(k) {
     for (var i = 0; i < DOC_KINDS.length; i++) if (DOC_KINDS[i].key === k) return DOC_KINDS[i];
@@ -7193,6 +7372,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if ($(id)) $(id).value = "";
     });
     if ($("applyAgree")) $("applyAgree").checked = false;
+    SIGNUP_TAX = "withholding_33";
+    syncSignupTaxChips();
     DOC_KINDS.forEach(function (def) {
       delete SIGNUP_DOCS[def.key];
       var input = $("doc-" + def.key);
@@ -7330,7 +7511,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var res = addPartner({
       name: name, phone: phone, org: org, birth: birth, area: area,
       bank: bank, account: account, holder: holder, code: code,
-      referrer: referrer,
+      referrer: referrer, taxType: SIGNUP_TAX,
       docs: docs, agreedAt: stampNow()
     });
     if (!res.ok) {
@@ -7471,6 +7652,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         submitSignup();
       });
     }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-apply-tax]"), function (b) {
+      b.addEventListener("click", function () {
+        setSignupTax(b.getAttribute("data-apply-tax"));
+      });
+    });
     DOC_KINDS.forEach(function (def) {
       var input = $("doc-" + def.key);
       if (input) {
@@ -7584,7 +7770,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
-          "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
+          leadPayoutLine(l) +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
         '<div class="lead-admin">' + btns +
@@ -7644,6 +7830,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         LEADS[i].baseFee = base;
         LEADS[i].fee = net;
         LEADS[i].netFee = net;
+        LEADS[i].payout = payoutFor(net, LEADS[i].taxType);
+        LEADS[i].taxAdjust = LEADS[i].payout - net;
         if (base > 0) LEADS[i].customerFee = Math.max(0, base - leadHqDeductOf(LEADS[i]) - leadConstructionOf(LEADS[i]) - net);
         persistLeads();
         renderStaff();
@@ -7663,6 +7851,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         LEADS[i].customerFee = c;
         LEADS[i].fee = Math.max(0, b - leadHqDeductOf(LEADS[i]) - leadConstructionOf(LEADS[i]) - c);
         LEADS[i].netFee = LEADS[i].fee;
+        LEADS[i].payout = payoutFor(LEADS[i].fee, LEADS[i].taxType);
+        LEADS[i].taxAdjust = LEADS[i].payout - LEADS[i].fee;
         persistLeads();
         renderStaff();
         renderAdminLeads();
@@ -7680,6 +7870,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         LEADS[i].construction = v > 0 ? "requested" : LEADS[i].construction;
         LEADS[i].fee = Math.max(0, leadBase(LEADS[i]) - leadHqDeductOf(LEADS[i]) - v - leadCustomerFee(LEADS[i]));
         LEADS[i].netFee = LEADS[i].fee;
+        LEADS[i].payout = payoutFor(LEADS[i].fee, LEADS[i].taxType);
+        LEADS[i].taxAdjust = LEADS[i].payout - LEADS[i].fee;
         persistLeads();
         renderStaff();
         renderAdminLeads();
@@ -7699,14 +7891,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function leadsCsv(list) {
     var head = ["id", "접수일시", "영업자", "소속", "코드", "고객명", "연락처", "주소", "통신사", "견적", "월요금", "설치비",
-      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "상태", "메모"];
+      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "정산방식", "실입금액", "상태", "메모"];
     var rows = [head];
     list.forEach(function (l) {
       rows.push([l.id, l.at, l.agentName, l.agentOrg, l.agentCode, l.customerName, l.customerPhone, l.address,
         l.carrier, l.detail, l.monthly, l.install == null ? "" : l.install,
         leadBase(l), leadHandlingText(l), leadHqDeductOf(l),
         (l.construction === "requested" ? "구내공사 요청" : "없음"), leadConstructionOf(l),
-        leadCustomerFee(l), l.fee, statusLabel(l.status), l.memo]);
+        leadCustomerFee(l), l.fee, taxModeLabel(l.taxType), payoutOfLead(l), statusLabel(l.status), l.memo]);
     });
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
   }
@@ -7749,6 +7941,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ? Math.max(0, Math.round(num(raw.baseFee)))
       : (rawNet != null ? Math.max(0, Math.round(rawNet + customerFee + constructionFee + hqDeduct)) : 0);
     var fee = rawNet != null ? Math.max(0, Math.round(rawNet)) : Math.max(0, baseFee - hqDeduct - constructionFee - customerFee);
+    var taxRaw = String(raw.taxType != null ? raw.taxType : (raw.tax_type || raw.taxLabel || raw["정산방식"] || "")).trim();
+    var taxType = taxModeOf(taxRaw);
+    var payoutRaw = (raw.payout != null && raw.payout !== "") ? Math.max(0, Math.round(num(raw.payout))) : null;
+    var payout = payoutRaw != null ? payoutRaw : payoutFor(fee, taxType);
     return {
       id: String(raw.id || newLeadId()),
       at: String(raw.at || stampNow()),
@@ -7779,6 +7975,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       constructionFee: constructionFee,
       customerFee: customerFee,
       netFee: fee,
+      taxType: taxType,
+      taxLabel: TAX_MODE_LABEL[taxType],
+      taxAdjust: payout - fee,
+      payout: payout,
       status: status
     };
   }
@@ -7811,6 +8011,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             construction: (H["구내공사"] != null ? r[H["구내공사"]] : ""),
             constructionFee: (H["구내공사비"] != null ? r[H["구내공사비"]] : ""),
             customerFee: r[H["고객지원금"]], fee: r[H["실지급정산금"]],
+            taxType: (H["정산방식"] != null ? r[H["정산방식"]] : ""),
+            payout: (H["실입금액"] != null ? r[H["실입금액"]] : ""),
             status: r[H["상태"]], memo: r[H["메모"]]
           };
         }
@@ -8502,6 +8704,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ["활동지역", p.area || "미입력"],
       ["추천인", p.referrer || "미입력"],
       ["정산계좌", account],
+      ["정산 방식", taxModeFull(p.taxType) + (taxModeOf(p.taxType) === "tax_invoice" ? " · 실입금 = 지급액 × 1.1" : " · 실입금 = 지급액 × 0.967")],
       ["접속코드", String(p.code || "")],
       ["신청일시", p.at || ""]
     ];
@@ -9101,6 +9304,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       setLeadHandling: setLeadHandling,
       setLeadConstruction: setLeadConstruction,
       setLeadConstructionFee: setLeadConstructionFee,
+      payoutFor: payoutFor,
+      taxAdjustFor: taxAdjustFor,
+      taxModeOf: taxModeOf,
+      taxModeLabel: taxModeLabel,
+      payoutOfLead: payoutOfLead,
+      sumPayout: sumPayout,
+      leadsCsv: leadsCsv,
+      getLeadTax: function () { return LEAD_TAX; },
+      setLeadTax: setLeadTax,
+      getSignupTax: function () { return SIGNUP_TAX; },
+      setSignupTax: setSignupTax,
       quoteGate: quoteGate,
       migrateConfig: migrateConfig,
       policyText: policyText,
