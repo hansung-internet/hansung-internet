@@ -963,6 +963,8 @@ body.modal-open{overflow:hidden}
 .admin-field.col input{width:100%;text-align:left;margin-top:4px;background:var(--surface-soft);border-radius:6px;padding:6px 7px;font-family:var(--font-body)}
 .admin-field input[type="text"],.admin-field input[type="tel"],.admin-field input[type="password"]{width:132px;text-align:right;font-family:var(--font-body);letter-spacing:0;background:var(--surface-soft);border-radius:6px;padding:5px 7px}
 .admin-field input[type="password"]{letter-spacing:.18em}
+.admin-field.wide input[type="text"]{width:100%;margin-top:5px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;text-align:left;letter-spacing:0}
+.admin-field.wide input[type="text"]:focus{outline:2px solid color-mix(in srgb,var(--brand) 30%,transparent);outline-offset:1px}
 .admin-note{font-size:10.4px;line-height:1.6;color:var(--muted);margin-top:7px}
 .admin-note b{color:var(--ink-2)}
 .admin-note[data-tone="warn"]{color:#A15C00}
@@ -4609,8 +4611,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     {
       pane: "policy", title: "상호 · 대표번호 · 기본 안내",
       fields: [
-        ["company.name", "상호명", "", "text"],
-        ["company.phone", "대표 상담번호", "", "text"],
+        ["company.name", "상호명", "", "line"],
+        ["company.phone", "대표 상담번호", "", "line"],
         ["company.notice", "기본 안내 문구", "", "text"],
         ["company.sohoNotice", "소호 견적 안내 문구", "", "text"]
       ]
@@ -4627,8 +4629,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function adminFieldHtml(path, label, type) {
     var v = getPath(CONFIG, path);
+    if (type === "line") {
+      return '<label class="admin-field wide"><span>' + esc(label) + '</span><input type="text" data-cfg="' + path + '" data-cfg-kind="text" value="' +
+        esc(v == null ? "" : v) + '"></label>';
+    }
     if (type === "text") {
-      return '<label class="admin-field wide"><span>' + esc(label) + '</span><textarea data-cfg="' + path + '" spellcheck="false">' +
+      return '<label class="admin-field wide"><span>' + esc(label) + '</span><textarea data-cfg="' + path + '" data-cfg-kind="text" spellcheck="false">' +
         esc(v == null ? "" : v) + "</textarea></label>";
     }
     return '<label class="admin-field"><span>' + esc(label) + '</span><input type="number" inputmode="numeric" min="0" step="' +
@@ -4760,7 +4766,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (!$("adminForm")) return;
     Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg]"), function (el) {
       var path = el.getAttribute("data-cfg");
-      if (el.tagName === "TEXTAREA") setPath(CONFIG, path, el.value);
+      if (el.tagName === "TEXTAREA" || el.getAttribute("data-cfg-kind") === "text") setPath(CONFIG, path, el.value);
       else setPath(CONFIG, path, Math.max(0, Math.round(num(el.value))));
     });
     if ($("lockPublicCalc")) setPath(CONFIG, "policy.lockPublicCalc", !!$("lockPublicCalc").checked);
@@ -4905,12 +4911,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         } else if (act === "ban") {
           setPartnerStatus(id, "banned", reason || "관리자 차단");
           toast(p.name + " 영업자를 추방했습니다");
-        } else if (act === "savememo" || act === "savefee") {
+        } else if (act === "savememo") {
           p.reason = reason;
           if (feeEl) p.feeMemo = String(feeEl.value).trim();
           persistPartners();
           renderPartners();
-          toast("영업자 메모를 저장했습니다");
+          toast("영업자 사유·메모를 저장했습니다");
+        } else if (act === "savefee") {
+          if (feeEl) p.feeMemo = String(feeEl.value).trim();
+          persistPartners();
+          renderPartners();
+          toast("개별 수수료 메모를 저장했습니다");
         } else if (act === "delete") {
           if (b.getAttribute("data-armed") !== "1") {
             b.setAttribute("data-armed", "1");
