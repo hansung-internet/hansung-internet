@@ -2139,6 +2139,44 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 }
 
+/* ---------- 인기 견적 프리셋 ---------- */
+#calculator{display:block;scroll-margin-top:88px}
+.preset-strip{
+  display:grid;gap:11px;margin:0 0 14px;padding:15px 18px 14px;border-radius:18px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFDFF 100%);
+  border:1px solid rgba(15,23,42,.08);
+  box-shadow:0 1px 2px rgba(15,23,42,.04), 0 18px 40px -34px rgba(15,23,42,.45);
+}
+.preset-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.preset-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:#0F172A}
+.preset-kicker .pdot{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#FF7A4D,#E5461A);box-shadow:0 0 0 3px rgba(255,90,44,.14)}
+.preset-sub{font-size:11.5px;font-weight:600;color:#64748B}
+.preset-row{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:none;-ms-overflow-style:none}
+.preset-row::-webkit-scrollbar{display:none}
+.preset{
+  display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;
+  padding:8px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(15,23,42,.1);background:#FFFFFF;
+  font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:#0F172A;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,background-color .18s ease;
+}
+.preset b{font-weight:800}
+.preset span{font-size:10.5px;font-weight:800;color:#94A3B8;padding-left:8px;border-left:1px solid rgba(15,23,42,.1);white-space:nowrap}
+.preset:hover{transform:translateY(-1px);border-color:rgba(255,90,44,.4);color:#E5461A;box-shadow:0 12px 24px -20px rgba(255,90,44,.9)}
+.preset[aria-pressed="true"]{
+  background:linear-gradient(135deg,#FF6B3D,#FF4D1A);border-color:transparent;color:#fff;
+  box-shadow:0 12px 26px -14px rgba(255,90,44,.8), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.preset[aria-pressed="true"] span{color:rgba(255,255,255,.82);border-left-color:rgba(255,255,255,.36)}
+@media (prefers-color-scheme: dark){
+  .preset-strip{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  .preset-kicker{color:#F3F5F9}
+  .preset-sub{color:#95A2B8}
+  .preset{background:#182540;border-color:#2A3A55;color:#E8EEF9}
+  .preset span{color:#94A3B8;border-left-color:#2A3A55}
+  .preset[aria-pressed="true"]{background:linear-gradient(135deg,#FF6B3D,#FF4D1A);color:#fff}
+}
+
 /* ---------- 정산 방식 : 세금계산서 발행 / 3.3% 원천징수 공제 ---------- */
 .tax-chips .chip{font-size:11.5px;padding:8px 12px;border-radius:11px;text-align:left}
 .tax-chips .chip[aria-pressed="true"]{border-color:color-mix(in srgb,var(--brand) 46%,var(--line));background:var(--brand-soft);color:var(--brand-strong)}
@@ -2578,6 +2616,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     <noscript>
       <p class="calc-note">요금 계산기는 브라우저 스크립트가 켜져 있어야 동작합니다. 계산 없이 바로 상담받으시려면 <a href="tel:1833-8859"><b>1833-8859</b></a>로 전화 주세요.</p>
     </noscript>
+
+    <span id="calculator" aria-hidden="true"></span>
+    <div class="preset-strip" id="presetStrip">
+      <div class="preset-head">
+        <p class="preset-kicker"><span class="pdot" aria-hidden="true"></span>자주 비교하는 인기 조합</p>
+        <span class="preset-sub">클릭하면 바로 계산됩니다</span>
+      </div>
+      <div class="preset-row" role="group" aria-label="인기 견적 조합">
+        <button type="button" class="preset" data-preset-key="rent12" aria-pressed="false"><b>원룸·빌라 12실</b><span>500M</span></button>
+        <button type="button" class="preset" data-preset-key="hotel30" aria-pressed="false"><b>모텔·호텔 30실</b><span>기업 다회선</span></button>
+        <button type="button" class="preset" data-preset-key="gosi20" aria-pressed="false"><b>고시원·오피스텔 20실</b><span>500M</span></button>
+        <button type="button" class="preset" data-preset-key="office5" aria-pressed="false"><b>사무실·매장 5회선</b><span>소호/기업</span></button>
+        <button type="button" class="preset" data-preset-key="pension15" aria-pressed="false"><b>펜션 15실</b><span>3사 비교</span></button>
+      </div>
+    </div>
 
     <div class="calc-shell reveal" id="calcShell">
       <div class="calc-tabs" role="tablist" aria-label="견적 종류 선택">
@@ -5048,6 +5101,72 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     });
     lines.push("대표번호: " + CONFIG.company.phone);
     return lines.join("\n");
+  }
+
+  /* ============================================================
+     인기 견적 프리셋 — 클릭하면 탭·조건을 채우고 바로 계산
+     ============================================================ */
+  var QUOTE_PRESETS = {
+    rent12:   { tab: "multi", type: "rent",    rooms: 12, speed: "500M" },
+    hotel30:  { tab: "multi", type: "stay",    rooms: 30, speed: "500M" },
+    gosi20:   { tab: "multi", type: "gosiwon", rooms: 20, speed: "500M" },
+    office5:  { tab: "soho", inetQty: 5 },
+    pension15:{ tab: "multi", type: "stay",    rooms: 15, speed: "500M" }
+  };
+  var PRESET_LABEL = {
+    rent12: "원룸·빌라 12실 · 500M",
+    hotel30: "모텔·호텔 30실 · 기업 다회선",
+    gosi20: "고시원·오피스텔 20실 · 500M",
+    office5: "사무실·매장 5회선 · 소호/기업",
+    pension15: "펜션 15실 · 3사 비교"
+  };
+
+  function syncPresetChips(key) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset-key]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-preset-key") === key ? "true" : "false");
+    });
+  }
+
+  function applyQuotePreset(key) {
+    var p = QUOTE_PRESETS[key];
+    if (!p) return false;
+    if (p.tab === "multi") {
+      MULTI.contract = "new";
+      MULTI.type = p.type;
+      MULTI.n = clampN(p.rooms);
+      MULTI.speed = p.speed || "500M";
+      MULTI.term = 3;
+      MULTI.grade = "value";
+      MULTI.skStb = "uhd3";
+    } else if (p.tab === "soho") {
+      SOHO.inet = 0;
+      SOHO.inetQty = Math.max(1, Math.min(20, Math.round(num(p.inetQty) || 1)));
+      var tvOff = -1;
+      for (var i = 0; i < ((CONFIG.soho || {}).tv || []).length; i++) {
+        if (CONFIG.soho.tv[i] && CONFIG.soho.tv[i].off) { tvOff = i; break; }
+      }
+      if (tvOff >= 0) { SOHO.tv = tvOff; SOHO.tvMain = 0; SOHO.tvSub = 0; }
+      SOHO.wifiQty = 0;
+      SOHO.phoneQty = 0;
+      SOHO.faxQty = 0;
+      SOHO.webfaxQty = 0;
+      SOHO.cctvQty = 0;
+    }
+    selectTab(p.tab);
+    if (p.tab === "multi") renderMulti(true); else renderSoho();
+    syncPresetChips(key);
+    var target = $("calculator") || $("calcShell");
+    if (target && typeof target.scrollIntoView === "function") {
+      try { target.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { target.scrollIntoView(); }
+    }
+    toast(PRESET_LABEL[key] + " 조건으로 계산했습니다");
+    return true;
+  }
+
+  function wireQuotePresets() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset-key]"), function (b) {
+      b.addEventListener("click", function () { applyQuotePreset(b.getAttribute("data-preset-key")); });
+    });
   }
 
   /* ============================================================
@@ -9267,6 +9386,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   wireGate();
   batchRenderDocSlots();
   wireQuote();
+  wireQuotePresets();
   restoreActiveRep();
   applyPhone();
   /* ============================================================
@@ -9371,6 +9491,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       payoutOfLead: payoutOfLead,
       sumPayout: sumPayout,
       leadsCsv: leadsCsv,
+      applyQuotePreset: applyQuotePreset,
+      quotePresets: QUOTE_PRESETS,
       getLeadTax: function () { return LEAD_TAX; },
       setLeadTax: setLeadTax,
       getSignupTax: function () { return SIGNUP_TAX; },
