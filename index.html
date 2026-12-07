@@ -2618,7 +2618,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .expiry-item:hover{border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
 
 /* ============================================================
-   상부점(원청) 정산 관리 — 관리자 7번째 탭
+   파트너 정산 관리 — 관리자 7번째 탭
    ============================================================ */
 .up-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .up-kpi{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
@@ -2704,7 +2704,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 #invoicePrintSheet{display:none}
 
 /* ============================================================
-   파트너(상부점) 전용 보드
+   파트너 전용 보드
    ============================================================ */
 .agency-board{display:none;padding:26px 0 40px;background:var(--bg)}
 body.mode-agency .agency-board{display:block}
@@ -3100,7 +3100,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   </div>
 </div>
 
-<!-- ===== 파트너(상부점) 전용 보드 ===== -->
+<!-- ===== 파트너 전용 보드 ===== -->
 <section class="agency-board" id="partnerBoard" hidden aria-label="파트너 전용 보드">
   <div class="wrap">
     <div class="ag-head">
@@ -3238,7 +3238,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 </section>
 
 <!-- ===== AI 홍보 영상 (15초) ===== -->
-<section class="promo-sec" id="promo" aria-label="한성정보통신 15초 홍보 영상">
+<section class="promo-sec" id="promo" aria-label="한성정보통신 12초 홍보 영상">
   <div class="wrap promo-in">
     <div class="promo-copy">
       <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 12초 안내</p>
@@ -4014,7 +4014,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 단가표</button>
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
         <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">상부점 관리 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
+        <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
       </div>
 
@@ -4063,24 +4063,24 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         <div class="expiry-list" id="expiryList"></div>
       </div>
 
-      <!-- 1c) 상부점(원청) 정산 관리 · 세금계산서 준비 -->
+      <!-- 1c) 파트너 정산 관리 · 세금계산서 준비 -->
       <div class="admin-pane" id="adminPaneUpstream" hidden>
         <p class="admin-desc">
-          계약을 넣어 주는 <b>상부점(원청)</b>을 등록하고, 접수 건마다 <b>상부점 · 받을 정산금 · 입금 상태</b>를 기록합니다.
-          상부점 × 상품별로 접수·완료·받을 금액·미수금을 한 표에서 보고, <b>거래명세표 · 홈택스용 계산서 CSV</b>까지 준비합니다.
-          접수 건의 상부점·정산금은 <b>접수·정산 감독</b> 탭에서도 고칠 수 있습니다.
+          계약을 넣어 주는 <b>파트너</b>을 등록하고, 접수 건마다 <b>파트너 · 받을 정산금 · 입금 상태</b>를 기록합니다.
+          파트너 × 상품별로 접수·완료·받을 금액·미수금을 한 표에서 보고, <b>거래명세표 · 홈택스용 계산서 CSV</b>까지 준비합니다.
+          접수 건의 파트너·정산금은 <b>접수·정산 감독</b> 탭에서도 고칠 수 있습니다.
         </p>
         <div class="up-kpi" id="upstreamStats"></div>
         <p class="admin-note" id="upstreamNote"></p>
         <div class="up-tools">
           <button type="button" class="admin-io-btn" id="upstreamInvoiceCsv">🧾 홈택스·팝빌용 계산서 CSV</button>
-          <button type="button" class="admin-io-btn" id="upstreamSettleCsv">상부점 정산 CSV</button>
-          <button type="button" class="admin-io-btn" id="upstreamAddOpen">상부점 추가</button>
+          <button type="button" class="admin-io-btn" id="upstreamSettleCsv">파트너 정산 CSV</button>
+          <button type="button" class="admin-io-btn" id="upstreamAddOpen">파트너 추가</button>
         </div>
         <details class="admin-group" id="upstreamAddGroup">
-          <summary>상부점 등록 (상호·연락처·사업자·계산서 정보)</summary>
+          <summary>파트너 등록 (상호·연락처·사업자·계산서 정보)</summary>
           <div class="admin-grid">
-            <label class="admin-field col"><span>상부점명 *</span><input type="text" id="upAddName" placeholder="예: OO텔레콤 총판"></label>
+            <label class="admin-field col"><span>파트너명 *</span><input type="text" id="upAddName" placeholder="예: OO텔레콤 총판"></label>
             <label class="admin-field col"><span>주 취급 통신사</span><input type="text" id="upAddCarrier" placeholder="예: LG U+"></label>
             <label class="admin-field col"><span>담당 연락처</span><input type="tel" id="upAddContact" placeholder="010-0000-0000"></label>
             <label class="admin-field col"><span>사업자번호</span><input type="text" id="upAddBizNo" placeholder="000-00-00000"></label>
@@ -4089,14 +4089,14 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             <label class="admin-field col"><span>계산서 수신 이메일</span><input type="email" id="upAddEmail" placeholder="tax@example.com"></label>
             <label class="admin-field col"><span>메모</span><input type="text" id="upAddMemo" placeholder="정산 주기·담당자 등"></label>
           </div>
-          <div class="admin-actions"><button type="button" class="btn btn-solid" id="upAddSave">상부점 등록</button></div>
+          <div class="admin-actions"><button type="button" class="btn btn-solid" id="upAddSave">파트너 등록</button></div>
           <p class="admin-note" id="upAddMsg"></p>
         </details>
 
-        <p class="admin-desc" style="margin-top:14px"><b>상부점 × 상품 집계</b> — 접수·완료·받을 정산금·입금완료·미수금</p>
+        <p class="admin-desc" style="margin-top:14px"><b>파트너 × 상품 집계</b> — 접수·완료·받을 정산금·입금완료·미수금</p>
         <div class="up-scroll"><div class="up-table" id="upstreamTable"></div></div>
 
-        <p class="admin-desc" style="margin-top:16px"><b>상부점 목록 · 사업자·계산서 정보</b></p>
+        <p class="admin-desc" style="margin-top:16px"><b>파트너 목록 · 사업자·계산서 정보</b></p>
         <div class="up-list" id="upstreamList"></div>
 
         <p class="admin-note">
@@ -4314,7 +4314,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         </button>
       </div>
       <button type="button" class="f-signup" id="modeSignup">영업자 회원가입</button>
-      <button type="button" class="f-signup" id="modePartnerAgency">파트너(상부점) 입장</button>
+      <button type="button" class="f-signup" id="modePartnerAgency">파트너 입장</button>
       <button type="button" class="f-signup" id="refOpenFooter">고객 소개하고 정산받기</button>
       <span class="f-mode-note">PIN 전용</span>
     </div>
@@ -4392,13 +4392,13 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         <button type="submit" class="btn btn-solid">영업자모드 입장</button>
       </form>
       <button type="button" class="rep-apply-link" id="repApplyOpen">처음이신가요? 신규 영업자 회원가입</button>
-      <button type="button" class="rep-apply-link" id="agencyGateOpen">파트너(상부점) 담당자이신가요? 파트너 전용 입장</button>
+      <button type="button" class="rep-apply-link" id="agencyGateOpen">파트너(정산·개통 확인) 전용 입장</button>
       <p class="modal-foot">승인된 개인 접속코드만 입장할 수 있습니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
       <form id="agencyForm" novalidate>
-        <label class="lead-field" style="margin-top:12px"><span>파트너(상부점) 선택</span>
+        <label class="lead-field" style="margin-top:12px"><span>파트너 선택</span>
           <select id="agencyPickSelect"></select></label>
         <label class="lead-field" style="margin-top:8px"><span>파트너 PIN (4자리)</span>
           <input type="password" id="agencyPin" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="파트너 PIN"></label>
@@ -5055,12 +5055,12 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     if ($("pinKicker")) $("pinKicker").textContent = admin ? "관리자 전용" : (agency ? "파트너 전용" : "영업자 모드");
     if ($("pinTitle")) $("pinTitle").textContent = admin
       ? "관리자 모드 전환"
-      : (agency ? "파트너(상부점) 모드 입장"
+      : (agency ? "파트너 모드 입장"
         : (GATE_TAB === "signup" ? "신규 영업자 회원가입" : "영업자 모드 입장"));
     if ($("pinDesc")) $("pinDesc").textContent = admin
       ? "관리자 PIN 4자리를 입력하세요. 총괄 관리 콘솔이 열립니다."
       : (agency
-        ? "관리자가 등록한 파트너(상부점)를 고르고 파트너 PIN을 입력하세요. 배정된 접수 건과 정산서를 바로 확인할 수 있습니다."
+        ? "관리자가 등록한 파트너를 고르고 파트너 PIN을 입력하세요. 배정된 접수 건과 정산서를 바로 확인할 수 있습니다."
         : (GATE_TAB === "signup"
           ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
           : "관리자가 승인한 개인 접속코드를 입력하세요. 공용 영업자 코드는 관리자가 허용한 경우에만 사용할 수 있습니다."));
@@ -9563,7 +9563,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
           '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
           '<label class="lb-num"><span>고객 지원금</span><input type="number" min="0" step="10000" data-al-customer-fee="' + esc(l.id) + '" value="' + leadCustomerFee(l) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
           '<label class="lb-num"><span>실지급 정산금</span><input type="number" min="0" step="10000" data-al-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
-          '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너(상부점) 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
+          '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
           '<label class="lb-num"><span>본사 기준 금액</span><input type="number" min="0" step="10000" data-al-expected="' + esc(l.id) + '" value="' + expectedPartnerFeeOf(l) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
           '<label class="lb-num"><span>파트너 정산금</span><input type="number" min="0" step="10000" data-al-upstream-fee="' + esc(l.id) + '" value="' + upstreamFeeOf(l) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
           '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
@@ -10746,10 +10746,10 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   /* ============================================================
-     상부점(원청) 정산 관리 · 세금계산서 준비
-     · 상부점 목록(이름·통신사·연락처·사업자·계산서 이메일)을 저장합니다.
-     · 접수 건마다 상부점 · 받을 정산금 · 입금 상태를 기록합니다.
-     · 상부점 × 상품 집계, 미수금, 거래명세표, 홈택스·팝빌용 CSV.
+     파트너 정산 관리 · 세금계산서 준비
+     · 파트너 목록(이름·통신사·연락처·사업자·계산서 이메일)을 저장합니다.
+     · 접수 건마다 파트너 · 받을 정산금 · 입금 상태를 기록합니다.
+     · 파트너 × 상품 집계, 미수금, 거래명세표, 홈택스·팝빌용 CSV.
      ============================================================ */
   var UPSTREAM_KEY = "hansung.quote.upstream.v1";
   var TAXINFO_KEY = "hansung.quote.taxinfo.v1";
@@ -10803,7 +10803,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   function addUpstream(o) {
     o = o || {};
     var name = String(o.name || "").trim();
-    if (name.length < 1) return { ok: false, msg: "상부점명을 입력해 주세요." };
+    if (name.length < 1) return { ok: false, msg: "파트너명을 입력해 주세요." };
     var u = {
       id: newUpstreamId(), name: name,
       carrier: String(o.carrier || "").trim(),
@@ -10816,16 +10816,16 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
     updateAdminBadge();
-    return { ok: true, msg: "상부점 " + name + "을(를) 등록했습니다.", id: u.id };
+    return { ok: true, msg: "파트너 " + name + "을(를) 등록했습니다.", id: u.id };
   }
 
   function updateUpstream(id, o) {
     var u = upstreamById(id);
-    if (!u) return { ok: false, msg: "상부점을 찾지 못했습니다." };
+    if (!u) return { ok: false, msg: "파트너를 찾지 못했습니다." };
     o = o || {};
     if (o.name != null) {
       var name = String(o.name).trim();
-      if (!name) return { ok: false, msg: "상부점명은 비울 수 없습니다." };
+      if (!name) return { ok: false, msg: "파트너명은 비울 수 없습니다." };
       u.name = name;
     }
     if (o.carrier != null) u.carrier = String(o.carrier).trim();
@@ -10834,12 +10834,12 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistUpstreams();
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
-    return { ok: true, msg: "상부점 정보를 저장했습니다." };
+    return { ok: true, msg: "파트너 정보를 저장했습니다." };
   }
 
   function removeUpstream(id) {
     var u = upstreamById(id);
-    if (!u) return { ok: false, msg: "상부점을 찾지 못했습니다." };
+    if (!u) return { ok: false, msg: "파트너를 찾지 못했습니다." };
     UPSTREAMS = UPSTREAMS.filter(function (x) { return x.id !== u.id; });
     LEADS.forEach(function (l) { if (String(l.upstreamId || "") === u.id) l.upstreamId = ""; });
     persistUpstreams();
@@ -10848,10 +10848,10 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistTaxInfo();
     renderUpstream();
     renderAdminLeads();
-    return { ok: true, msg: "상부점 " + u.name + "을(를) 삭제했습니다. 접수의 상부점 지정도 해제됩니다." };
+    return { ok: true, msg: "파트너 " + u.name + "을(를) 삭제했습니다. 접수의 파트너 지정도 해제됩니다." };
   }
 
-  /* ---------- 접수 건 ↔ 상부점 ---------- */
+  /* ---------- 접수 건 ↔ 파트너 ---------- */
   function upstreamLabelOf(l) {
     if (!l) return "";
     var u = upstreamById(l.upstreamId);
@@ -10877,7 +10877,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistLeads();
     renderAdminLeads();
     renderUpstream();
-    toast(u ? "상부점을 " + u.name + "으로 지정했습니다" : "상부점 지정을 해제했습니다");
+    toast(u ? "파트너를 " + u.name + "으로 지정했습니다" : "파트너 지정을 해제했습니다");
     return { ok: true, upstreamId: l.upstreamId };
   }
 
@@ -10888,7 +10888,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistLeads();
     renderAdminLeads();
     renderUpstream();
-    toast("상부점 정산금을 " + won(l.upstreamFee) + "으로 저장했습니다");
+    toast("파트너 정산금을 " + won(l.upstreamFee) + "으로 저장했습니다");
     return { ok: true, upstreamFee: l.upstreamFee };
   }
 
@@ -10900,14 +10900,14 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistLeads();
     renderAdminLeads();
     renderUpstream();
-    toast(paid ? "상부점 입금완료로 표시했습니다 (" + l.upstreamPaidAt + ")" : "상부점 입금을 미입금으로 되돌렸습니다");
+    toast(paid ? "파트너 입금완료로 표시했습니다 (" + l.upstreamPaidAt + ")" : "파트너 입금을 미입금으로 되돌렸습니다");
     return { ok: true, upstreamPaid: l.upstreamPaid, upstreamPaidAt: l.upstreamPaidAt };
   }
 
   function upstreamProductOf(l) { return expiryProductOf(l); }
   function upstreamProductLabel(key) { return expiryProductLabel(key); }
 
-  /* ---------- 상부점 × 상품 집계 ---------- */
+  /* ---------- 파트너 × 상품 집계 ---------- */
   function upstreamRows() {
     var map = {}, rows = [];
     LEADS.forEach(function (l) {
@@ -10963,7 +10963,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   function upstreamCsv() {
-    var head = ["상부점", "통신사", "상품", "접수건수", "완료건수", "받을정산금", "입금완료액", "미수금", "입금상태"];
+    var head = ["파트너", "통신사", "상품", "접수건수", "완료건수", "받을정산금", "입금완료액", "미수금", "입금상태"];
     var rows = [head];
     upstreamRows().forEach(function (r) {
       rows.push([r.upstreamName, r.carrier, upstreamProductLabel(r.product), r.total, r.done, r.due, r.paid, r.left,
@@ -11130,7 +11130,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   function openInvoice(kind, id) {
     var model = invoiceModel(kind, id);
     INV_TARGET = { kind: model.kind, id: model.id };
-    if ($("invTitle")) $("invTitle").textContent = (model.kind === "partner" ? "영업자" : "상부점") + " 거래명세표";
+    if ($("invTitle")) $("invTitle").textContent = (model.kind === "partner" ? "영업자" : "파트너") + " 거래명세표";
     if ($("invSub")) $("invSub").textContent = (invoiceTargetName(model.kind, model.id) || "거래처") + " · " + model.count + "건 · 합계 " + won(model.total) + " (VAT 포함)";
     if ($("invBody")) $("invBody").innerHTML = invoiceSheetHtml(model);
     if ($("invoiceModal")) $("invoiceModal").hidden = false;
@@ -11187,7 +11187,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       String(co.bizNo || "163-75-00390"), String(co.name || "한성정보통신"), String(co.ceo || ""),
       info.bizNo, info.bizName || invoiceTargetName(kind, id), info.ceo, info.email,
       model.supply, model.vat, model.total,
-      (kind === "partner" ? "영업자 정산 수수료" : "상부점 정산 수수료"),
+      (kind === "partner" ? "영업자 정산 수수료" : "파트너 정산 수수료"),
       invoiceIssuedOf(kind, id) ? "발행" : "미발행"
     ];
   }
@@ -11211,7 +11211,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
   }
 
-  /* ---------- 상부점 탭 렌더 ---------- */
+  /* ---------- 파트너 탭 렌더 ---------- */
   function upFieldHtml(id, key, label, value, kind) {
     return '<label><span>' + esc(label) + '</span><input type="' + (kind === "email" ? "email" : (kind === "tel" ? "tel" : "text")) +
       '" data-up-field="' + esc(key) + '" data-up-id="' + esc(id) + '" value="' + esc(value || "") + '"></label>';
@@ -11222,7 +11222,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var stats = $("upstreamStats");
     if (stats) {
       var cards = [
-        ["총 접수 (상부점 지정)", s.total + "건", false],
+        ["총 접수 (파트너 지정)", s.total + "건", false],
         ["개통완료", s.done + "건", false],
         ["총 받을 정산금", won(s.due), true],
         ["입금완료 금액", won(s.paid), false],
@@ -11233,15 +11233,15 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       }).join("");
     }
     if ($("upstreamNote")) {
-      $("upstreamNote").textContent = "전체 접수 " + LEADS.length + "건 중 상부점 지정 " + s.assigned + "건 · 미지정 " + s.unassigned +
-        "건 · 등록된 상부점 " + UPSTREAMS.length + "곳. 접수 건의 상부점·받을 금액·입금 상태는 [접수·정산 감독] 탭에서 고칠 수 있습니다.";
+      $("upstreamNote").textContent = "전체 접수 " + LEADS.length + "건 중 파트너 지정 " + s.assigned + "건 · 미지정 " + s.unassigned +
+        "건 · 등록된 파트너 " + UPSTREAMS.length + "곳. 접수 건의 파트너·받을 금액·입금 상태는 [접수·정산 감독] 탭에서 고칠 수 있습니다.";
     }
     if ($("adminUpstreamCount")) $("adminUpstreamCount").textContent = UPSTREAMS.length ? String(UPSTREAMS.length) : "";
 
     var tbl = $("upstreamTable");
     if (tbl) {
       var rows = upstreamRows();
-      var head = '<div class="up-row head"><span>상부점</span><span>통신사</span><span>상품</span><span>접수</span><span>완료</span><span>받을 정산금</span><span>입금완료</span><span>미수금</span><span>처리</span></div>';
+      var head = '<div class="up-row head"><span>파트너</span><span>통신사</span><span>상품</span><span>접수</span><span>완료</span><span>받을 정산금</span><span>입금완료</span><span>미수금</span><span>처리</span></div>';
       tbl.innerHTML = head + (rows.length ? rows.map(function (r) {
         return '<div class="up-row" data-up-row="' + esc(r.key) + '">' +
           "<span><b>" + esc(r.upstreamName) + "</b>" +
@@ -11256,7 +11256,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
           '<span class="up-left">' + fmt(r.left) + "</span>" +
           '<span><button type="button" class="up-btn pay" data-up-pay="' + esc(r.key) + '">' + (r.left > 0 ? "입금처리" : "입금완료") + "</button></span>" +
         "</div>";
-      }).join("") : '<div class="up-empty">상부점이 지정된 접수 건이 없습니다. 접수 건에서 상부점을 고르거나 아래에서 상부점을 등록하세요.</div>');
+      }).join("") : '<div class="up-empty">파트너가 지정된 접수 건이 없습니다. 접수 건에서 파트너를 고르거나 아래에서 파트너를 등록하세요.</div>');
     }
 
     var list = $("upstreamList");
@@ -11270,7 +11270,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             (u.carrier ? '<span class="up-tag">' + esc(u.carrier) + "</span>" : "") +
             '<span class="up-sum">접수 ' + t.total + "건 · 완료 " + t.done + "건 · 받을 " + won(t.due) + " · 미수 " + won(t.left) + " · " + esc(invoiceStatusLabel("upstream", u.id)) + "</span></div>" +
           '<div class="up-fields">' +
-            upFieldHtml(u.id, "name", "상부점명", u.name) +
+            upFieldHtml(u.id, "name", "파트너명", u.name) +
             upFieldHtml(u.id, "carrier", "통신사", u.carrier) +
             upFieldHtml(u.id, "contact", "담당 연락처", u.contact, "tel") +
             upFieldHtml(u.id, "memo", "메모", u.memo) +
@@ -11286,7 +11286,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             "</div>" +
           "</div>" +
         "</div>";
-      }).join("") : '<p class="up-empty">등록된 상부점이 없습니다. 위 [상부점 추가]에서 등록하세요.</p>';
+      }).join("") : '<p class="up-empty">등록된 파트너가 없습니다. 위 [파트너 추가]에서 등록하세요.</p>';
     }
     wireUpstream();
   }
@@ -11340,7 +11340,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     persistLeads();
     renderAdminLeads();
     renderUpstream();
-    toast(n ? "상부점 입금처리 " + n + "건 · " + won(row.left) + "을 입금완료로 표시했습니다" : "이미 모두 입금완료입니다");
+    toast(n ? "파트너 입금처리 " + n + "건 · " + won(row.left) + "을 입금완료로 표시했습니다" : "이미 모두 입금완료입니다");
     return { ok: true, count: n };
   }
 
@@ -11372,7 +11372,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       $("upstreamSettleCsv").addEventListener("click", function () {
         var text = upstreamCsv();
         downloadTextFile("hansung-upstream-" + stampNow().replace(/[^0-9]/g, "") + ".csv", text, "text/csv");
-        toast("상부점 정산 CSV를 내보냈습니다");
+        toast("파트너 정산 CSV를 내보냈습니다");
       });
     }
     if ($("upstreamInvoiceCsv")) {
@@ -11503,7 +11503,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   /* ============================================================
-     파트너(상부점) 전용 모드 — 개통완료 직접 체크 · 정산서 업로드
+     파트너 전용 모드 — 개통완료 직접 체크 · 정산서 업로드
      ============================================================ */
   var AGENCY_ID_KEY = "hansung.quote.agency.v1";
   var ACTIVE_AGENCY = "";
@@ -11691,7 +11691,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var ag = currentAgency();
     if (!ag) {
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
-      if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너(상부점)가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
+      if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
       if ($("partnerKpi")) $("partnerKpi").innerHTML = "";
       return;
     }
@@ -13372,7 +13372,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       easyOpenConsult: easyOpenConsult,
       carrierRank: CARRIER_RANK,
       lgPickLine: LG_PICK_LINE,
-      /* 파트너(상부점) 정산 · 세금계산서 */
+      /* 파트너 정산 · 세금계산서 */
       getUpstreams: function () { return UPSTREAMS; },
       loadUpstreams: loadUpstreams,
       addUpstream: addUpstream,
@@ -13403,7 +13403,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       getInvoiceTarget: function () { return INV_TARGET; },
       settleContactDigits: settleContactDigits,
       settleContactLabel: settleContactLabel,
-      /* 파트너(상부점) 모드 */
+      /* 파트너 모드 */
       isAgency: isAgency,
       setActiveAgency: setActiveAgency,
       getAgency: function () { return currentAgency(); },
