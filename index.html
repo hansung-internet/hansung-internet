@@ -282,11 +282,12 @@ ul,ol{padding:0;list-style:none}
 .visit-pill .vdot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.24);animation:vping 2.8s ease-out infinite}
 @keyframes vping{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.24)}55%{box-shadow:0 0 0 6px rgba(52,211,153,.05)}}
 @media (max-width:620px){
-  .visit-pill{padding:6px 9px;gap:5px}
+  .visit-pill{padding:6px 9px;gap:5px;font-size:10.5px}
   .visit-pill .visit-label{display:none}
-  .visit-pill .visit-unit{display:none}
+  .visit-label-short{display:inline}
   .brand-txt small{display:none}
 }
+.visit-label-short{display:none}
 .fact{
   display:inline-flex;align-items:center;gap:7px;
   font-size:13px;font-weight:600;color:#D2D5DB;
@@ -1761,7 +1762,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <a href="#faq">자주 묻는 질문</a>
     </nav>
     <span class="visit-pill" id="visitBadge" title="오늘 이 브라우저에서 확인한 방문 수">
-      <span class="vdot" aria-hidden="true"></span><span class="visit-label">오늘 방문</span> <b id="visitCount">1</b><span class="visit-unit">명</span>
+      <span class="vdot" aria-hidden="true"></span><span class="visit-label">오늘 방문</span><span class="visit-label-short">방문</span> <b id="visitCount">1</b><span class="visit-unit">명</span>
     </span>
     <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
       <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
