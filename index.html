@@ -2780,6 +2780,9 @@ body.mode-agency .topbar-call{display:none}
   .easy-toggle:hover{border-color:#FF9C7A;color:var(--brand-strong)}
   .easy-toggle:active{transform:translateY(1px)}
   .easy-toggle .et-ic{font-size:15px;line-height:1}
+  .easy-toggle .et-lbl-on,.easy-toggle .et-lbl-on-sm{display:none}
+  .easy-toggle[aria-pressed="true"] .et-lbl-off{display:none}
+  .easy-toggle[aria-pressed="true"] .et-lbl-on{display:inline}
   .easy-toggle[aria-pressed="true"]{
     background:linear-gradient(135deg,#FFF1EA,#FFDFD0);border-color:#FF8A5C;color:#A8320C;
     box-shadow:0 10px 24px -16px rgba(229,70,26,.85);
@@ -2787,6 +2790,13 @@ body.mode-agency .topbar-call{display:none}
   @media (max-width:640px){
     .easy-toggle{min-height:36px;padding:6px 9px;font-size:11.5px;gap:4px}
     .easy-toggle .et-ic{font-size:13px}
+    .easy-toggle[aria-pressed="true"] .et-lbl-on{display:none}
+    .easy-toggle[aria-pressed="true"] .et-lbl-on-sm{display:inline}
+    /* 모바일 헤더는 상호·큰글씨·전화만 — 방문 배지는 접어서 한성정보통신이 잘리지 않게 */
+    .visit-pill{display:none}
+    body.easy-mode .brand-txt strong{font-size:18px}
+    body.easy-mode .topbar-call{font-size:12.5px;padding:8px 11px;min-height:36px}
+    body.easy-mode .topbar-in{gap:8px}
   }
   @media (prefers-color-scheme:dark){
     .easy-toggle{background:var(--surface-soft);border-color:var(--surface-line);color:var(--ink-2)}
@@ -3037,7 +3047,7 @@ body.mode-agency .topbar-call{display:none}
       <span class="vdot" aria-hidden="true"></span><span class="visit-label">오늘 방문</span><span class="visit-label-short">방문</span> <b id="visitCount">1</b><span class="visit-unit">명</span>
     </span>
     <button type="button" class="easy-toggle" id="easyModeToggle" aria-pressed="false" aria-controls="easyAssistBar" aria-label="큰글씨·쉬운보기 모드 켜기">
-      <span class="et-ic" aria-hidden="true">🔍</span><span data-easy-label>큰글씨</span>
+      <span class="et-ic" aria-hidden="true">🔍</span><span class="et-lbl et-lbl-off">큰글씨</span><span class="et-lbl et-lbl-on">큰글씨 켜짐</span><span class="et-lbl et-lbl-on-sm">켜짐</span>
     </button>
     <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
       <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
@@ -13053,8 +13063,6 @@ body.mode-agency .topbar-call{display:none}
     if (btn) {
       btn.setAttribute("aria-pressed", EASY_ON ? "true" : "false");
       btn.setAttribute("aria-label", EASY_ON ? "큰글씨·쉬운보기 모드 끄기" : "큰글씨·쉬운보기 모드 켜기");
-      var lab = btn.querySelector("[data-easy-label]");
-      if (lab) lab.textContent = EASY_ON ? "큰글씨 켜짐" : "큰글씨";
     }
     if ($("easyAssistBar")) $("easyAssistBar").hidden = !EASY_ON;
     if ($("easyConsultNote")) $("easyConsultNote").hidden = !EASY_ON;
