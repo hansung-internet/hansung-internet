@@ -1046,9 +1046,20 @@ body.modal-open{overflow:hidden}
 .lead-badge.consulting{background:#EEE9FF;color:#5231B8;border:1px solid #D4C8FF}
 .lead-badge.hold{background:#FFF7E0;color:#8A5A00;border:1px solid #F0D79A}
 .lead-badge.cancelled{background:var(--surface-soft);color:var(--muted);border:1px solid var(--line)}
+.lead-badge.clawback{background:#FDECEC;color:#A32626;border:1px solid #F2BFBF}
+.lead-renew{display:inline-block;padding:1px 5px;border-radius:5px;background:#FFF3E0;color:#A15C00;border:1px solid #FFE0B2;font-size:9.2px;font-weight:800}
+.res-card.renew .res-price b{font-size:19px}
+.res-card.off{opacity:.72}
+.res-card.off .res-name{color:var(--muted)}
+.res-badge.off{background:var(--surface-soft);color:var(--muted);border:1px solid var(--line);font-weight:800}
+.contract-note{margin-top:7px;padding:8px 9px;border-radius:9px;background:var(--surface-soft);border:1px solid var(--line);font-size:10.4px;line-height:1.55;color:var(--muted)}
+.contract-note[hidden]{display:none}
+.contract-note b{color:var(--ink-2)}
+.lead-badge.suspended{background:#FFF7E0;color:#8A5A00;border:1px solid #F0D79A}
 @media (prefers-color-scheme: dark){
   .lead-badge.consulting{background:#241C40;color:#C6B8FF;border-color:#3B2E63}
   .lead-badge.hold{background:#3A3115;color:#F0D18A;border-color:#5C4A1C}
+  .lead-badge.clawback{background:#3B1A1A;color:#F3A9A9;border-color:#5E2A2A}
 }
 /* ---------- carrier brand colours (LG magenta · SK orange · KT blue) ---------- */
 :root{
@@ -1146,6 +1157,61 @@ body.modal-open{overflow:hidden}
 .modal-foot{margin-top:9px;text-align:center;font-size:10.2px;line-height:1.6;color:var(--muted)}
 .modal.shake .modal-card{animation:pinShake .32s ease}
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+
+/* ---------- 영업자 게이트 : 로그인 / 회원가입 / 증빙서류 ---------- */
+.modal-card.wide{max-width:486px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
+.gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px;padding:4px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line)}
+.gate-tabs[hidden]{display:none}
+.gate-tabs button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:11.2px;font-weight:800;color:var(--muted);cursor:pointer;letter-spacing:-.02em}
+.gate-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 9px -5px rgba(0,0,0,.55)}
+.gate-view[hidden]{display:none}
+.gate-view form{margin:0}
+.signup-sec{margin-top:13px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--brand)}
+.signup-sec:first-child{margin-top:8px;border-top:0;padding-top:0}
+.signup-grid{display:grid;gap:7px;margin-top:8px}
+@media (min-width:520px){.signup-grid{grid-template-columns:1fr 1fr}}
+.signup-grid .wide{grid-column:1/-1}
+.signup-hint{margin-top:6px;font-size:10px;line-height:1.55;color:var(--muted)}
+.gate-agree{display:flex;gap:8px;align-items:flex-start;margin-top:11px;padding:10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line);cursor:pointer}
+.gate-agree input{width:19px;height:19px;flex:0 0 auto;margin-top:1px;accent-color:var(--brand)}
+.gate-agree span{font-size:10px;line-height:1.6;color:var(--muted)}
+.gate-agree b{display:block;font-size:10.8px;color:var(--ink-2);margin-bottom:2px}
+.doc-grid{display:grid;gap:8px;margin-top:8px}
+.doc-field{padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line)}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.doc-head b{font-size:11px;color:var(--ink-2)}
+.doc-head .req{font-size:9px;font-weight:800;color:var(--brand);margin-left:3px}
+.doc-note{margin-top:3px;font-size:9.6px;line-height:1.5;color:var(--muted)}
+.doc-actions{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap}
+.doc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-size:10.6px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.doc-btn:hover{border-color:var(--brand);color:var(--brand)}
+.doc-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.doc-clear{min-height:32px;padding:6px 10px;border-radius:9px;border:1px solid #E4B4B4;background:transparent;font-size:10.4px;font-weight:800;color:#C43C3C;cursor:pointer}
+.doc-thumb{margin-top:8px;width:100%;max-width:190px;height:auto;max-height:150px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.doc-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;border:1px solid #BFE8CE;background:#E9F8EF;color:#0F7A3E;font-size:9.2px;font-weight:800;white-space:nowrap}
+.doc-badge.miss{border-color:var(--line);background:var(--surface);color:var(--muted)}
+button.doc-badge{cursor:pointer;font-family:inherit}
+button.doc-badge.miss{cursor:default}
+@media (prefers-color-scheme:dark){
+  .doc-badge{background:#14311F;color:#9DE0B5;border-color:#245233}
+  .doc-badge.miss{background:var(--surface);color:var(--muted);border-color:var(--line)}
+}
+.partner-info{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin-top:6px;font-size:10.4px;line-height:1.6}
+.partner-info dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.partner-info dd{color:var(--ink-2);word-break:break-all}
+.partner-doc-line{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.partner-thumbs{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.partner-thumb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:transparent;cursor:pointer}
+.partner-thumb img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft)}
+.partner-thumb span{font-size:8.6px;font-weight:700;color:var(--muted)}
+.docview-card{max-width:min(680px,94vw);max-height:92vh;overflow-y:auto}
+.docview-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:10px;background:var(--surface-soft)}
+.docview-bar{display:flex;gap:8px;margin-top:10px}
+.docview-bar .btn{margin-top:0}
+@media (max-width:639px){
+  .doc-btn,.doc-clear{min-height:38px;font-size:11px}
+  .gate-tabs button{min-height:40px}
+}
 
 /* ---------- 견적왕 quick quote ---------- */
 .calc-tabs{grid-template-columns:repeat(3,1fr)}
@@ -1724,6 +1790,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <div class="calc-grid">
           <div class="calc-col">
             <div class="q-block">
+              <div class="q-label">가입 구분 <span class="hint">재약정은 LG U+ 다회선만</span></div>
+              <div class="seg two" role="group" aria-label="가입 구분">
+                <button type="button" data-contract="new" aria-pressed="true">신규 가입</button>
+                <button type="button" data-contract="renew" aria-pressed="false">재약정 (LG만)</button>
+              </div>
+              <p class="contract-note" id="contractNote" hidden>LG U+ 다회선 재약정은 <b>별도 문의(1833-8859)</b> · SK브로드밴드·KT는 재약정 미취급</p>
+            </div>
+
+            <div class="q-block">
               <div class="q-label">건물 유형 <span class="hint">하나를 선택하세요</span></div>
               <div class="seg" role="group" aria-label="건물 유형">
                 <button type="button" data-type="rent" aria-pressed="false">원룸·빌라</button>
@@ -1985,6 +2060,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <label class="lead-field"><span>고객명 / 상호 *</span><input type="text" id="leadCustomerName" name="customer_name" placeholder="OO모텔 / 김OO"></label>
           <label class="lead-field"><span>고객 연락처 *</span><input type="tel" id="leadCustomerPhone" name="customer_phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
           <label class="lead-field wide"><span>설치 주소</span><input type="text" id="leadAddress" name="address" autocomplete="street-address" placeholder="시·도 / 건물명·호수"></label>
+          <div class="lead-field wide"><span>가입 구분</span>
+            <div class="chips" id="leadContractChips" role="group" aria-label="가입 구분">
+              <button type="button" class="chip" data-lead-contract="new" aria-pressed="true">신규 가입</button>
+              <button type="button" class="chip" data-lead-contract="renew" aria-pressed="false">재약정 (LG U+만)</button>
+            </div>
+            <p class="lead-fee-note" id="leadContractNote" hidden>재약정은 LG U+ 다회선만 · SK브로드밴드·KT는 재약정 미취급 (본사 별도 문의)</p>
+          </div>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
             <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
               <button type="button" class="chip" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true">LG U+</button>
@@ -1994,6 +2076,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           </div>
           <label class="lead-field"><span>예상 정산 수수료 (원 · VAT 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
           <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
+          <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
           <input type="hidden" id="leadQuoteField" name="quote" value="">
@@ -2041,17 +2124,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             <span class="rep-code-row"><input type="text" id="repCodeInput" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="개인 코드"><button type="button" class="btn btn-outline" id="repCodeApply">코드로 연결</button></span>
           </label>
         </div>
-        <details class="admin-group" id="repApplyGroup">
-          <summary>영업자 등록 신청</summary>
-          <div class="admin-grid">
-            <label class="admin-field col"><span>이름 *</span><input type="text" id="repApplyName" autocomplete="name" placeholder="김OO"></label>
-            <label class="admin-field col"><span>소속</span><input type="text" id="repApplyOrg" autocomplete="organization" placeholder="OO부동산 / OO보험"></label>
-            <label class="admin-field col"><span>연락처 *</span><input type="tel" id="repApplyPhone" inputmode="tel" placeholder="010-0000-0000"></label>
-            <label class="admin-field col"><span>희망 코드 4자리</span><input type="text" id="repApplyCode" inputmode="numeric" maxlength="4" placeholder="미입력 시 자동 발급"></label>
-          </div>
-          <div class="admin-actions"><button type="button" class="btn btn-solid" id="repApplySave">등록 신청</button></div>
-          <p class="admin-note" id="repApplyMsg"></p>
-        </details>
+        <div class="rep-join">
+          <p class="admin-note">아직 계정이 없으신가요? 신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 개인 접속코드로 입장할 수 있습니다.</p>
+          <button type="button" class="btn btn-solid" id="repJoinBtn">영업자 회원가입 (신상정보 · 서류 등록)</button>
+        </div>
       </div>
     </section>
 
@@ -2086,6 +2162,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           </div>
         </div>
         <p class="admin-note" id="adminPayoutNote"></p>
+        <p class="admin-note" id="adminClawbackNote"></p>
         <div class="lead-stats" id="adminLeadStats"></div>
         <div class="lead-list" id="adminLeadList"></div>
         <div class="admin-io">
@@ -2317,36 +2394,119 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
 <div class="modal" id="pinModal" hidden>
   <div class="modal-back" data-pin-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-card" id="pinCard" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
     <button type="button" class="modal-x" data-pin-close aria-label="닫기">×</button>
-    <p class="modal-kicker">직원 전용</p>
-    <h2 id="pinTitle">모드 전환</h2>
-    <p class="modal-desc" id="pinDesc">영업자·관리자 PIN 4자리를 입력하세요.</p>
-    <form id="pinForm" novalidate>
-      <div class="pin-field">
-        <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-label="PIN 4자리">
-      </div>
-      <p class="pin-err" id="pinErr" role="alert"></p>
-      <button type="submit" class="btn btn-solid">확인</button>
-    </form>
-    <button type="button" class="rep-apply-link" id="repApplyOpen">처음이신가요? 영업자 등록 신청</button>
-    <p class="modal-foot">개인 코드 4자리도 바로 입력할 수 있습니다. PIN을 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+    <p class="modal-kicker" id="pinKicker">영업자 모드</p>
+    <h2 id="pinTitle">영업자 모드 입장</h2>
+    <p class="modal-desc" id="pinDesc">승인된 개인 접속코드를 입력하세요.</p>
+
+    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="영업자 입장">
+      <button type="button" role="tab" data-gate-tab="login" aria-selected="true">기존 영업자 로그인</button>
+      <button type="button" role="tab" data-gate-tab="signup" aria-selected="false">신규 영업자 회원가입</button>
+    </div>
+
+    <div class="gate-view" id="gateLogin">
+      <form id="pinForm" novalidate>
+        <label class="lead-field" style="margin-top:12px"><span>이름 (선택 · 등록된 실명 확인)</span>
+          <input type="text" id="pinName" autocomplete="name" placeholder="가입한 실명"></label>
+        <div class="pin-field">
+          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" aria-label="접속코드 4~8자리">
+        </div>
+        <p class="pin-err" id="pinErr" role="alert"></p>
+        <button type="submit" class="btn btn-solid">영업자모드 입장</button>
+      </form>
+      <button type="button" class="rep-apply-link" id="repApplyOpen">처음이신가요? 신규 영업자 회원가입</button>
+      <p class="modal-foot">승인된 개인 접속코드만 입장할 수 있습니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+    </div>
+
+    <div class="gate-view" id="gateSignup" hidden>
+      <form id="applyForm" novalidate>
+        <p class="signup-sec">1. 기본 신상정보</p>
+        <div class="signup-grid">
+          <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
+          <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701"></label>
+          <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="부동산 중개 · 보험설계사"></label>
+          <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 충남 천안 · 서울 강남 · 경기 수원"></label>
+        </div>
+        <datalist id="orgSuggest">
+          <option value="부동산 중개"></option>
+          <option value="보험설계사"></option>
+          <option value="프리랜서"></option>
+          <option value="통신영업"></option>
+          <option value="법인·대리점"></option>
+        </datalist>
+
+        <p class="signup-sec">2. 정산 계좌</p>
+        <div class="signup-grid">
+          <label class="lead-field"><span>은행명 *</span><input type="text" id="applyBank" placeholder="예: 국민은행"></label>
+          <label class="lead-field"><span>계좌번호 *</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
+          <label class="lead-field"><span>예금주 *</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
+          <label class="lead-field"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상"></label>
+        </div>
+
+        <p class="signup-sec">3. 증빙 서류 사진</p>
+        <p class="signup-hint">휴대폰 카메라로 촬영하거나 앨범에서 선택하세요. 사진은 자동으로 줄여서 이 브라우저에만 저장되며, 관리자 승인·정산 확인에만 사용합니다.</p>
+        <div class="doc-grid" id="docGrid">
+        <div class="doc-field">
+          <div class="doc-head"><b>신분증 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-idCardBadge">미첨부</span></div>
+          <p class="doc-note">정산·본인확인·법적 증빙용 · 주민등록번호 뒷자리는 가린 사진을 올려 주세요.</p>
+          <div class="doc-actions">
+            <label class="doc-btn" for="doc-idCard">사진 촬영 / 앨범 선택</label>
+            <input type="file" class="doc-input" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
+            <button type="button" class="doc-clear" id="doc-idCardClear" hidden>삭제</button>
+          </div>
+          <img class="doc-thumb" id="doc-idCardThumb" alt="신분증 사본 미리보기" hidden>
+        </div>
+        <div class="doc-field">
+          <div class="doc-head"><b>정산 통장 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
+          <p class="doc-note">정산금 입금 계좌 확인용 · 은행명·예금주·계좌번호가 보이게 촬영하세요.</p>
+          <div class="doc-actions">
+            <label class="doc-btn" for="doc-bankbook">사진 촬영 / 앨범 선택</label>
+            <input type="file" class="doc-input" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
+            <button type="button" class="doc-clear" id="doc-bankbookClear" hidden>삭제</button>
+          </div>
+          <img class="doc-thumb" id="doc-bankbookThumb" alt="정산 통장 사본 미리보기" hidden>
+        </div>
+        <div class="doc-field">
+          <div class="doc-head"><b>자동이체 통장 / 카드 사본 <span class="req" style="color:var(--muted)">선택</span></b><span class="doc-badge miss" id="doc-autoTransferCardBadge">미첨부</span></div>
+          <p class="doc-note">선택 · 자동이체 등록·문제 발생 시 법적 확인용으로 함께 보관합니다.</p>
+          <div class="doc-actions">
+            <label class="doc-btn" for="doc-autoTransferCard">사진 촬영 / 앨범 선택</label>
+            <input type="file" class="doc-input" id="doc-autoTransferCard" accept="image/*" aria-label="자동이체 통장 / 카드 사본 사진">
+            <button type="button" class="doc-clear" id="doc-autoTransferCardClear" hidden>삭제</button>
+          </div>
+          <img class="doc-thumb" id="doc-autoTransferCardThumb" alt="자동이체 통장 / 카드 사본 미리보기" hidden>
+        </div>
+        </div>
+
+        <label class="gate-agree">
+          <input type="checkbox" id="applyAgree">
+          <span><b>개인정보 수집·이용 · 정산 · 환수 규정에 동의합니다 (필수)</b>
+          ① 이름·연락처·생년월일·정산계좌·증빙서류 사진은 영업자 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
+          ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b></span>
+        </label>
+        <p class="pin-err" id="applyMsg" role="alert"></p>
+        <button type="submit" class="btn btn-solid" id="applySubmit">회원가입 신청</button>
+        <button type="button" class="btn btn-outline" id="applyBack">기존 영업자 로그인으로</button>
+      </form>
+    </div>
   </div>
 </div>
 
-<div class="modal" id="repApplyModal" hidden>
-  <div class="modal-back" data-apply-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="repApplyTitle">
-    <button type="button" class="modal-x" data-apply-close aria-label="닫기">×</button>
-    <p class="modal-kicker">영업자 등록</p>
-    <h2 id="repApplyTitle">영업자 등록 신청</h2>
-    <p class="modal-desc">본사 승인 후 개인 코드로 영업자모드에 입장할 수 있습니다.</p>
-    <label class="lead-field" style="margin-top:10px"><span>이름 *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
-    <label class="lead-field" style="margin-top:7px"><span>소속</span><input type="text" id="applyOrg" autocomplete="organization" placeholder="OO부동산 / OO보험"></label>
-    <label class="lead-field" style="margin-top:7px"><span>연락처 *</span><input type="tel" id="applyPhone" inputmode="tel" placeholder="010-0000-0000"></label>
-    <label class="lead-field" style="margin-top:7px"><span>희망 코드 4자리</span><input type="text" id="applyCode" inputmode="numeric" maxlength="4" placeholder="미입력 시 자동 발급"></label>
-    <p class="pin-err" id="applyMsg"></p>
-    <button type="button" class="btn btn-solid" id="applySubmit">등록 신청</button>
+<div class="modal" id="docModal" hidden>
+  <div class="modal-back" data-doc-close></div>
+  <div class="modal-card docview-card" role="dialog" aria-modal="true" aria-labelledby="docViewTitle">
+    <button type="button" class="modal-x" data-doc-close aria-label="닫기">×</button>
+    <p class="modal-kicker">증빙 서류 확인</p>
+    <h2 id="docViewTitle">서류</h2>
+    <p class="modal-desc" id="docViewMeta"></p>
+    <img class="docview-img" id="docViewImg" alt="증빙 서류 원본">
+    <div class="docview-bar">
+      <button type="button" class="btn btn-solid" id="docViewSave">이미지 저장</button>
+      <button type="button" class="btn btn-outline" data-doc-close>닫기</button>
+    </div>
+    <p class="modal-foot">개인정보가 담긴 서류입니다. 승인·정산 확인 목적 외에는 저장·공유하지 마세요.</p>
   </div>
 </div>
 
@@ -2433,9 +2593,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     },
     policy: {
       lockPublicCalc: false,
+      allowMasterSalesPin: true,
       vatNote: "모든 정산 수수료는 VAT 별도입니다 · 기업 다회선은 보증보험료 발급 필수",
       sohoInsuranceNote: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)",
-      payoutNote: "정산은 개통 확인 후 익주 금요일 입금 · 3.3% 공제 또는 계산서 발행 (VAT 별도)"
+      payoutNote: "정산은 개통 확인 후 익주 금요일 입금 · 3.3% 공제 또는 계산서 발행 (VAT 별도)",
+      clawbackNote: "오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 (VAT 별도 기준)"
     },
     company: {
       name: "한성정보통신",
@@ -2598,6 +2760,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       b.tabIndex = on ? 0 : -1;
     });
     Object.keys(panes).forEach(function (k) { panes[k].hidden = (k !== name); });
+    if (name !== "multi" && typeof MULTI !== "undefined" && MULTI && MULTI.contract === "renew") {
+      MULTI.contract = "new";
+      if (typeof syncContractChips === "function") syncContractChips();
+    }
     if (name === "soho") renderSoho();
     if (name === "quick") renderQuick();
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
@@ -2620,6 +2786,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
      ============================================================ */
   var MODE = "customer";
   var PIN_TARGET = "sales";
+  var GATE_TAB = "login";
   var PIN_HASH = { sales: "111021112", admin: "108858560" };
 
   function pinHash(s) {
@@ -2640,19 +2807,51 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function isStaff() { return MODE === "sales" || MODE === "admin"; }
 
+  function masterSalesPinAllowed() {
+    return !(CONFIG.policy && CONFIG.policy.allowMasterSalesPin === false);
+  }
+
+  function applyGateHead() {
+    var admin = (PIN_TARGET === "admin");
+    if ($("pinKicker")) $("pinKicker").textContent = admin ? "관리자 전용" : "영업자 모드";
+    if ($("pinTitle")) $("pinTitle").textContent = admin
+      ? "관리자 모드 전환"
+      : (GATE_TAB === "signup" ? "신규 영업자 회원가입" : "영업자 모드 입장");
+    if ($("pinDesc")) $("pinDesc").textContent = admin
+      ? "관리자 PIN 4자리를 입력하세요. 총괄 관리 콘솔이 열립니다."
+      : (GATE_TAB === "signup"
+        ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
+        : "관리자가 승인한 개인 접속코드를 입력하세요. 공용 영업자 코드는 관리자가 허용한 경우에만 사용할 수 있습니다.");
+  }
+
+  function selectGateTab(name) {
+    GATE_TAB = (name === "signup") ? "signup" : "login";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-gate-tab") === GATE_TAB ? "true" : "false");
+    });
+    var admin = (PIN_TARGET === "admin");
+    if ($("gateTabs")) $("gateTabs").hidden = admin;
+    if ($("gateLogin")) $("gateLogin").hidden = admin ? false : (GATE_TAB !== "login");
+    if ($("gateSignup")) $("gateSignup").hidden = admin ? true : (GATE_TAB !== "signup");
+    if ($("pinCard")) $("pinCard").classList.toggle("wide", !admin && GATE_TAB === "signup");
+    if ($("repApplyOpen")) $("repApplyOpen").hidden = admin;
+    applyGateHead();
+  }
+
   function openPin(target) {
     PIN_TARGET = (target === "admin") ? "admin" : "sales";
-    if ($("pinTitle")) $("pinTitle").textContent = (PIN_TARGET === "admin" ? "관리자 모드 전환" : "영업자 모드 전환");
-    if ($("pinDesc")) $("pinDesc").textContent = (PIN_TARGET === "admin"
-      ? "관리자 PIN 4자리를 입력하세요. 총괄 관리 콘솔이 열립니다."
-      : "영업자 PIN 또는 개인 코드 4자리를 입력하세요. 지원금·선납권 참고가 열립니다.");
+    GATE_TAB = "login";
+    selectGateTab("login");
     if ($("pinErr")) $("pinErr").textContent = "";
     if ($("pinInput")) $("pinInput").value = "";
-    if ($("repApplyOpen")) $("repApplyOpen").hidden = (PIN_TARGET === "admin");
+    if ($("pinName")) $("pinName").value = "";
     if ($("pinModal")) $("pinModal").hidden = false;
     document.body.classList.add("modal-open");
     setTimeout(function () {
-      try { if ($("pinInput")) $("pinInput").focus(); } catch (e) {}
+      try {
+        var f = (PIN_TARGET === "admin" || GATE_TAB === "login") ? $("pinInput") : $("applyName");
+        if (f) f.focus();
+      } catch (e) {}
     }, 40);
   }
 
@@ -2697,7 +2896,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "stay", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3" };
+  var MULTI = { type: "stay", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3", contract: "new" };
 
   var TYPE_LABEL = {
     rent: "원룸·빌라",
@@ -3006,12 +3205,60 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return "HD 셋탑 " + MULTI.n + "대";
   }
 
+  function renewCardHtml(r) {
+    var staff = isStaff();
+    var head = '<div class="res-top"><h3 class="res-name">' + esc(r.name) + "</h3>" +
+      (r.key === "lg" ? '<span class="res-tier">재약정</span>' : '<span class="res-badge off">재약정 미취급</span>') + "</div>";
+    if (r.key === "lg") {
+      return '<article class="res-card renew" data-carrier="lg" data-renew="lg">' + head +
+        '<p class="res-price"><b>별도 문의</b><span>1833-8859</span></p>' +
+        '<p class="res-sub">LG U+ 다회선 <b>재약정</b>은 신규 단가와 별도로 본사 협의로 진행합니다.</p>' +
+        '<dl class="res-rows">' +
+          "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
+          "<div><dt>월 요금</dt><dd>별도 문의 (재약정)</dd></div>" +
+          "<div><dt>정산 수수료</dt><dd>별도 문의 (재약정)</dd></div>" +
+        "</dl>" +
+        '<p class="res-note">재약정은 LG U+만 취급합니다 · 신규 견적과 같은 기준으로 비교하지 마세요.</p>' +
+        '<p class="res-note"><a class="res-link" href="tel:' + esc(String(CONFIG.company.phone || "").replace(/[^\d+]/g, "")) + '">1833-8859로 별도 문의</a></p>' +
+        (staff ? '<div class="sales-panel" data-sales="lg"><p class="sp-head">재약정 · 별도 문의</p>' +
+          '<p class="sp-note">재약정 수수료는 본사 협의 후 정해집니다. 접수 시 예상 정산 수수료는 0원으로 기록됩니다.</p></div>' : "") +
+      "</article>";
+    }
+    return '<article class="res-card off" data-carrier="' + r.key + '" data-renew="off">' + head +
+      '<p class="res-price"><b>재약정 미취급</b></p>' +
+      '<p class="res-sub">재약정 미취급 (LG U+만 재약정 가능) · ' + esc(r.name) + "은(는) 신규 가입만 취급합니다.</p>" +
+    "</article>";
+  }
+
+  function syncContractChips() {
+    setPressed("[data-contract]", "data-contract", MULTI.contract);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-contract]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-contract") === MULTI.contract ? "true" : "false");
+    });
+    if ($("contractNote")) $("contractNote").hidden = MULTI.contract !== "renew";
+    if ($("leadContractNote")) $("leadContractNote").hidden = MULTI.contract !== "renew";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
+      var blocked = MULTI.contract === "renew" && b.getAttribute("data-lead-carrier") !== "lg";
+      if (blocked) { b.setAttribute("disabled", "disabled"); b.setAttribute("aria-disabled", "true"); }
+      else { b.removeAttribute("disabled"); b.removeAttribute("aria-disabled"); }
+    });
+  }
+
+  function setContract(v) {
+    MULTI.contract = (v === "renew") ? "renew" : "new";
+    if (MULTI.contract === "renew" && LEAD_CARRIER !== "lg") LEAD_CARRIER = "lg";
+    syncContractChips();
+    renderMulti(true);
+    if (isStaff()) syncLeadQuote();
+  }
+
   function renderMulti(writeNum) {
     var res = calcMulti();
     var min = Math.min.apply(null, res.map(function (r) { return r.monthly; }));
     var staff = isStaff();
 
     $("resList").innerHTML = res.map(function (r) {
+      if (MULTI.contract === "renew") return renewCardHtml(r);
       var best = (r.monthly === min);
       return '<article class="res-card' + (best ? " best" : "") + '" data-carrier="' + r.key + '">' +
         '<div class="res-top"><h3 class="res-name">' + esc(r.name) + "</h3>" +
@@ -3053,14 +3300,29 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     setPressed("[data-grade]", "data-grade", MULTI.grade);
     setPressed("[data-skstb]", "data-skstb", MULTI.skStb);
 
-    $("liveMulti").textContent = MULTI.n + "실 기준 " + res.map(function (r) {
-      return r.name + " " + won(r.monthly);
-    }).join(", ");
+    $("liveMulti").textContent = MULTI.contract === "renew"
+      ? MULTI.n + "실 기준 LG U+ 다회선 재약정 · 별도 문의 (1833-8859) · SK·KT 재약정 미취급"
+      : MULTI.n + "실 기준 " + res.map(function (r) {
+        return r.name + " " + won(r.monthly);
+      }).join(", ");
+    syncContractChips();
 
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
   }
 
   /* tab 1 events */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-contract]"), function (b) {
+    b.addEventListener("click", function () {
+      setContract(b.getAttribute("data-contract"));
+      if (MULTI.contract === "renew") toast("재약정은 LG U+ 다회선만 · 별도 문의(1833-8859)");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lead-contract]"), function (b) {
+    b.addEventListener("click", function () {
+      setContract(b.getAttribute("data-lead-contract"));
+      if (MULTI.contract === "renew") toast("LG U+ 재약정 접수 · 예상 수수료 0원 (별도 문의)");
+    });
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-type]"), function (b) {
     b.addEventListener("click", function () {
       MULTI.type = b.getAttribute("data-type");
@@ -3607,7 +3869,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return "L" + String(Date.now()).slice(-8);
   }
 
+  function leadRenewQuote() {
+    return {
+      key: "lg", name: "LG U+", monthly: 0, install: null, rooms: MULTI.n,
+      term: MULTI.term, grade: MULTI.grade, kind: "renew",
+      detail: "LG U+ 다회선 재약정 · " + TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · 별도 문의",
+      tvLines: MULTI.n
+    };
+  }
+
   function leadQuote() {
+    if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) return leadRenewQuote();
     if ($("paneQuick") && !$("paneQuick").hidden) {
       var qr = quickByKey(LEAD_CARRIER) || quickResults()[0];
       return {
@@ -3636,6 +3908,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function commissionFor(q) {
+    if (q && q.kind === "renew") return 0;
     if (q && q.kind === "soho") return Math.round(num((CONFIG.sales.soho || {}).commission));
     var s = CONFIG.sales[q.key] || {};
     var per = num(s.commission);
@@ -3647,6 +3920,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function commissionNoteFor(q) {
+    if (q && q.kind === "renew") return "LG 다회선 재약정 · 별도 문의";
     if (q && q.kind === "soho") {
       return (CONFIG.sales.soho || {}).commissionNote || "보증보험료 포함 · VAT 별도";
     }
@@ -3662,6 +3936,25 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function syncLeadQuote() {
     if (!$("leadQuote")) return;
+    if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) {
+      var rq = leadRenewQuote();
+      if ($("leadCarrierField")) $("leadCarrierField").value = "lg";
+      if ($("leadQuoteField")) $("leadQuoteField").value = "LG U+ 다회선 재약정 · 별도 문의";
+      if ($("leadMonthlyField")) $("leadMonthlyField").value = "0";
+      if ($("leadInstallField")) $("leadInstallField").value = "";
+      if ($("leadFee")) { $("leadFee").value = "0"; $("leadFee").placeholder = "재약정 · 별도 문의"; }
+      if ($("leadFeeField")) $("leadFeeField").value = "0";
+      $("leadQuote").innerHTML = "<b>" + esc(rq.name) + "</b> · " + esc(rq.detail) +
+        "<br>월 요금·지원금 <b>별도 문의 (1833-8859)</b>" +
+        "<br>예상 정산 수수료 <b>0원</b> (재약정)" +
+        '<br><span class="lead-fee-warn">LG 다회선 재약정 · 별도 문의</span>';
+      if ($("leadFeeNotice")) {
+        $("leadFeeNotice").textContent = "LG 다회선 재약정 · 별도 문의 (1833-8859) · SK브로드밴드·KT는 재약정 미취급";
+        $("leadFeeNotice").setAttribute("data-tone", "warn");
+      }
+      syncContractChips();
+      return;
+    }
     var q = leadQuote();
     var fee = commissionFor(q);
     var note = commissionNoteFor(q);
@@ -3721,15 +4014,23 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   function sumFee(list, onlySettled) {
     return list.reduce(function (a, l) {
       if (onlySettled && l.status !== "settled") return a;
+      if (!onlySettled && (l.status === "clawback" || l.status === "cancelled")) return a;
       return a + num(l.fee);
     }, 0);
   }
 
+  function sumClawback(list) {
+    return list.reduce(function (a, l) {
+      return l.status === "clawback" ? a + num(l.fee) : a;
+    }, 0);
+  }
+
   function statsCardsHtml(list) {
-    var pending = 0, opened = 0, settled = 0;
+    var pending = 0, opened = 0, settled = 0, claw = 0;
     list.forEach(function (l) {
       if (l.status === "settled") settled++;
       else if (l.status === "opened") opened++;
+      else if (l.status === "clawback") claw++;
       else pending++;
     });
     var cards = [
@@ -3738,7 +4039,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ["개통완료", opened + "건", false],
       ["정산완료", settled + "건", false],
       ["예상 정산금 (VAT 별도)", won(sumFee(list, false)), true],
-      ["정산 완료 (VAT 별도)", won(sumFee(list, true)), true]
+      ["정산 완료 (VAT 별도)", won(sumFee(list, true)), true],
+      ["환수 " + claw + "건 (VAT 별도)", won(sumClawback(list)), true]
     ];
     return cards.map(function (c) {
       return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
@@ -3767,7 +4069,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return LEAD_STATUS_LABEL[s] || "접수대기";
   }
   var LEAD_STATUS_LABEL = {
-    pending: "접수대기", consulting: "상담중", opened: "개통완료", settled: "정산완료", hold: "보류", cancelled: "취소"
+    pending: "접수대기", consulting: "상담중", opened: "개통완료", settled: "정산완료", clawback: "환수", hold: "보류", cancelled: "취소"
   };
 
   function renderLeadList(list) {
@@ -3793,7 +4095,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">영업자: ' + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + "영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
           "<br>예상 정산 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
@@ -3922,6 +4224,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       install: q.install,
       rooms: q.rooms,
       fee: fee,
+      contract: (q.kind === "renew") ? "renew" : "new",
       status: "pending"
     };
     LEADS.unshift(lead);
@@ -3983,7 +4286,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
       b.addEventListener("click", function () {
-        LEAD_CARRIER = b.getAttribute("data-lead-carrier");
+        var wantKey = b.getAttribute("data-lead-carrier");
+        if (MULTI.contract === "renew" && wantKey !== "lg") {
+          toast("SK브로드밴드·KT는 재약정 미취급입니다. LG U+만 재약정 가능합니다");
+          return;
+        }
+        LEAD_CARRIER = wantKey;
         LEAD_FEE_TOUCHED = false;
         syncLeadQuote();
       });
@@ -4043,14 +4351,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return String(n);
   }
 
+  var QUOTA_MSG = "저장 공간이 부족해 신청을 저장하지 못했습니다. 사진을 더 작게 다시 올리거나 브라우저 저장 공간을 정리한 뒤 다시 시도하세요.";
+
   function addPartner(data) {
     data = data || {};
     var name = String(data.name || "").trim();
-    var phone = String(data.phone || "").trim();
+    var phone = normalizePhone(data.phone) || String(data.phone || "").trim();
     if (!name) return { ok: false, msg: "이름을 입력하세요." };
     if (!phone) return { ok: false, msg: "연락처를 입력하세요." };
-    var code = String(data.code || "").replace(/\D/g, "");
-    if (code && code.length !== 4) return { ok: false, msg: "개인 코드는 4자리 숫자로 입력하세요." };
+    var code = digits(data.code);
+    if (code && (code.length < 4 || code.length > 8)) return { ok: false, msg: "개인 코드는 4~8자리 숫자로 입력하세요." };
     if (!code) code = nextPartnerCode();
     if (partnerByCode(code)) return { ok: false, msg: "이미 사용 중인 코드입니다. 다른 코드를 입력하세요." };
     var p = {
@@ -4060,6 +4370,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       phone: phone,
       code: code,
       status: data.status || "pending",
+      birth: String(data.birth || "").trim(),
+      area: String(data.area || "").trim(),
+      bank: String(data.bank || "").trim(),
+      account: digits(data.account),
+      holder: String(data.holder || "").trim(),
+      docs: data.docs || null,
+      agreedAt: String(data.agreedAt || ""),
       memo: String(data.memo || "").trim(),
       feeMemo: "",
       reason: "",
@@ -4067,7 +4384,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       decidedAt: ""
     };
     PARTNERS.unshift(p);
-    persistPartners();
+    if (!persistPartners()) {
+      for (var i = 0; i < PARTNERS.length; i++) {
+        if (PARTNERS[i].id === p.id) { PARTNERS.splice(i, 1); break; }
+      }
+      renderPartners();
+      renderRepSelect();
+      updateAdminBadge();
+      return { ok: false, msg: QUOTA_MSG };
+    }
     renderPartners();
     renderRepSelect();
     updateAdminBadge();
@@ -4146,11 +4471,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function repBlockMessage() {
     if (!ACTIVE_REP) return "";
-    if (ACTIVE_REP.status === "pending") return "승인 대기 중인 계정입니다. 본사 승인 후 접수할 수 있습니다.";
-    if (ACTIVE_REP.status === "suspended") return "일시정지된 계정입니다. 접수·정산이 차단되어 있습니다. 본사에 문의하세요.";
-    if (ACTIVE_REP.status === "banned") return "추방된 계정입니다. 접수·정산이 차단되어 있습니다.";
-    if (ACTIVE_REP.status === "rejected") return "등록이 거절된 계정입니다. 본사에 문의하세요.";
-    return "";
+    var base = "";
+    if (ACTIVE_REP.status === "pending") base = "승인 대기 중인 계정입니다. 본사 승인 후 접수할 수 있습니다.";
+    else if (ACTIVE_REP.status === "suspended") base = "일시정지된 계정입니다. 접수·정산이 차단되어 있습니다. 본사에 문의하세요.";
+    else if (ACTIVE_REP.status === "banned") base = "추방된 계정입니다. 접수·정산이 차단되어 있습니다.";
+    else if (ACTIVE_REP.status === "rejected") base = "등록이 거절된 계정입니다. 본사에 문의하세요.";
+    if (base && ACTIVE_REP.reason) base += " (사유: " + ACTIVE_REP.reason + ")";
+    return base;
   }
 
   function renderRepGate() {
@@ -4192,11 +4519,309 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     sel.value = ACTIVE_REP ? ACTIVE_REP.id : "";
   }
 
-  function submitPartnerApplication(name, org, phone, code) {
-    var res = addPartner({ name: name, org: org, phone: phone, code: code });
-    if (!res.ok) return res;
-    res.msg = "등록 신청이 접수되었습니다. 승인 대기 중이며, 본사 승인 후 개인 코드(" + res.partner.code + ")로 입장할 수 있습니다.";
+  /* ---------- 영업자 회원가입 : 신상정보 · 정산계좌 · 증빙서류 사진 ---------- */
+  var DOC_KINDS = [
+    { key: "idCard", label: "신분증 사본", required: true },
+    { key: "bankbook", label: "정산 통장 사본", required: true },
+    { key: "autoTransferCard", label: "자동이체 통장 / 카드 사본", required: false }
+  ];
+  var DOC_MAX_PX = 900;
+  var DOC_QUALITY = 0.7;
+  var DOC_MAX_BYTES = 20 * 1024 * 1024;
+  var SIGNUP_DOCS = {};
+  var DOC_VIEW = null;
+
+  function docKindByKey(k) {
+    for (var i = 0; i < DOC_KINDS.length; i++) if (DOC_KINDS[i].key === k) return DOC_KINDS[i];
+    return null;
+  }
+
+  function docIsAttached(docs, k) {
+    return !!(docs && docs[k] && docs[k].dataUrl);
+  }
+
+  /* photos are shrunk client-side (max 900px, JPEG 0.7) so localStorage stays small */
+  function readImageFile(file, cb) {
+    if (!file) { cb(null, "사진 파일을 선택하세요."); return; }
+    var type = String(file.type || "");
+    if (type && type.indexOf("image/") !== 0) { cb(null, "이미지 파일(JPG·PNG)만 올릴 수 있습니다."); return; }
+    if (file.size && file.size > DOC_MAX_BYTES) { cb(null, "사진 한 장은 20MB 이하만 올릴 수 있습니다."); return; }
+    if (typeof file.dataUrl === "string") {
+      cb({ dataUrl: file.dataUrl, name: String(file.name || ""), size: file.size || Math.round(file.dataUrl.length * 0.75), width: 0, height: 0 }, null);
+      return;
+    }
+    if (typeof FileReader === "undefined" || typeof Image === "undefined") {
+      cb(null, "이 브라우저에서는 사진을 처리할 수 없습니다. PC에서 다시 시도해 주세요.");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () { cb(null, "사진 파일을 읽지 못했습니다."); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { cb(null, "이미지를 열지 못했습니다. 다른 사진으로 다시 시도하세요."); };
+      img.onload = function () {
+        try {
+          var iw = img.width || 1, ih = img.height || 1;
+          var scale = Math.min(1, DOC_MAX_PX / Math.max(iw, ih));
+          var cw = Math.max(1, Math.round(iw * scale)), ch = Math.max(1, Math.round(ih * scale));
+          var cv = document.createElement("canvas");
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var url = cv.toDataURL("image/jpeg", DOC_QUALITY);
+          cb({ dataUrl: url, name: String(file.name || ""), size: Math.round(url.length * 0.75), width: cw, height: ch }, null);
+        } catch (e) {
+          cb(null, "사진을 줄이는 중 문제가 생겼습니다. 다시 시도해 주세요.");
+        }
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderDocSlot(k) {
+    var d = SIGNUP_DOCS[k];
+    var def = docKindByKey(k);
+    if (!def) return;
+    var has = !!(d && d.dataUrl);
+    var thumb = $("doc-" + k + "Thumb");
+    var badge = $("doc-" + k + "Badge");
+    var clear = $("doc-" + k + "Clear");
+    if (thumb) {
+      if (has) { thumb.setAttribute("src", d.dataUrl); thumb.hidden = false; }
+      else { thumb.removeAttribute("src"); thumb.hidden = true; }
+    }
+    if (badge) {
+      badge.textContent = has ? (def.label + " ✓") : "미첨부";
+      badge.className = "doc-badge" + (has ? "" : " miss");
+    }
+    if (clear) clear.hidden = !has;
+  }
+
+  function setSignupDoc(k, file) {
+    var msg = $("applyMsg");
+    readImageFile(file, function (res, err) {
+      if (err) {
+        if (msg) { msg.textContent = err; msg.setAttribute("data-tone", "warn"); }
+        return;
+      }
+      SIGNUP_DOCS[k] = res;
+      renderDocSlot(k);
+      if (msg) {
+        msg.textContent = (docKindByKey(k) ? docKindByKey(k).label : "서류") + " 사진을 첨부했습니다. (약 " + Math.max(1, Math.round(res.size / 1024)) + "KB)";
+        msg.setAttribute("data-tone", "");
+      }
+    });
+  }
+
+  function clearSignupDoc(k) {
+    delete SIGNUP_DOCS[k];
+    var input = $("doc-" + k);
+    if (input) { try { input.value = ""; } catch (e) {} }
+    renderDocSlot(k);
+    if ($("applyMsg")) $("applyMsg").textContent = "";
+  }
+
+  function resetSignupForm(clearMsg) {
+    ["applyName", "applyPhone", "applyBirth", "applyOrg", "applyArea", "applyBank", "applyAccount", "applyHolder", "applyCode"].forEach(function (id) {
+      if ($(id)) $(id).value = "";
+    });
+    if ($("applyAgree")) $("applyAgree").checked = false;
+    DOC_KINDS.forEach(function (def) {
+      delete SIGNUP_DOCS[def.key];
+      var input = $("doc-" + def.key);
+      if (input) { try { input.value = ""; } catch (e) {} }
+      renderDocSlot(def.key);
+    });
+    if (clearMsg && $("applyMsg")) $("applyMsg").textContent = "";
+  }
+
+  function digits(s) { return String(s == null ? "" : s).replace(/\D/g, ""); }
+  function pad2(n) { n = String(n); return n.length < 2 ? "0" + n : n; }
+
+  function normalizePhone(v) {
+    var d = digits(v);
+    if (d.length === 11 && d.slice(0, 2) === "01") return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10 && d.slice(0, 2) === "01") return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return "";
+  }
+
+  function daysInMonth(y, m) {
+    if (m === 2) return ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) ? 29 : 28;
+    return [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31;
+  }
+
+  function normalizeBirth(v) {
+    var s = String(v == null ? "" : v).trim().replace(/[.\/\s]/g, "-");
+    var y, m, d;
+    var m1 = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+    if (m1) {
+      y = Number(m1[1]); m = Number(m1[2]); d = Number(m1[3]);
+    } else {
+      var r = digits(s);
+      if (r.length !== 6) return "";
+      var yy = Number(r.slice(0, 2));
+      var nowYY = 26;
+      try { nowYY = new Date().getFullYear() % 100; } catch (e) { nowYY = 26; }
+      y = yy <= nowYY ? 2000 + yy : 1900 + yy;
+      m = Number(r.slice(2, 4)); d = Number(r.slice(4, 6));
+    }
+    if (!(m >= 1 && m <= 12)) return "";
+    if (!(d >= 1 && d <= daysInMonth(y, m))) return "";
+    if (y < 1900 || y > 2100) return "";
+    try {
+      var t = new Date();
+      var ty = t.getFullYear(), tm = t.getMonth() + 1, td = t.getDate();
+      if (y > ty || (y === ty && (m > tm || (m === tm && d > td)))) return "";
+    } catch (e) {}
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+
+  /* 추방(블랙리스트) 이력 : 정규화한 휴대폰번호 또는 (이름+생년월일)로 대조 */
+  function findBannedPartner(phone, name, birth) {
+    var np = normalizePhone(phone) || digits(phone);
+    var nm = String(name == null ? "" : name).replace(/\s/g, "");
+    var nb = normalizeBirth(birth);
+    for (var i = 0; i < PARTNERS.length; i++) {
+      var p = PARTNERS[i];
+      if (!p || p.status !== "banned") continue;
+      var bp = normalizePhone(p.phone) || digits(p.phone);
+      if (np && bp && np === bp) return p;
+      if (nb && nm && String(p.name || "").replace(/\s/g, "") === nm && normalizeBirth(p.birth) === nb) return p;
+    }
+    return null;
+  }
+
+  function partnerBlockText(p) {
+    if (!p) return "";
+    var base = "";
+    if (p.status === "pending") base = "승인 대기 중인 계정입니다. 관리자 승인 후 입장할 수 있습니다.";
+    else if (p.status === "suspended") base = "일시정지된 계정입니다. 입장이 차단되어 있습니다.";
+    else if (p.status === "banned") base = "추방된 계정입니다. 입장이 차단되어 있습니다.";
+    else if (p.status === "rejected") base = "등록이 거절된 계정입니다. 입장할 수 없습니다.";
+    if (base && p.reason) base += " (사유: " + p.reason + ")";
+    return base;
+  }
+
+  function signupValue(id) { return $(id) ? String($(id).value) : ""; }
+
+  function submitSignup() {
+    var msg = $("applyMsg");
+    function fail(text, field) {
+      if (msg) { msg.textContent = text; msg.setAttribute("data-tone", "warn"); }
+      if (field && $(field)) { try { $(field).focus(); } catch (e) {} }
+      return { ok: false, msg: text };
+    }
+    var name = signupValue("applyName").trim();
+    var phone = normalizePhone(signupValue("applyPhone"));
+    var birth = normalizeBirth(signupValue("applyBirth"));
+    var org = signupValue("applyOrg").trim();
+    var area = signupValue("applyArea").trim();
+    var bank = signupValue("applyBank").trim();
+    var account = digits(signupValue("applyAccount"));
+    var holder = signupValue("applyHolder").trim();
+    var code = digits(signupValue("applyCode"));
+    var agreed = !!($("applyAgree") && $("applyAgree").checked);
+
+    if (name.length < 2) return fail("이름(실명)을 2자 이상 입력하세요.", "applyName");
+    if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
+    if (!birth) return fail("생년월일을 YYYY-MM-DD 또는 주민번호 앞 6자리(YYMMDD)로 입력하세요.", "applyBirth");
+    if (findBannedPartner(phone, name, birth)) {
+      return fail("추방 이력이 확인되어 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
+    }
+    if (!org) return fail("소속/업종을 입력하세요. 예: 부동산 중개, 보험설계사, 프리랜서, 통신영업", "applyOrg");
+    if (!area) return fail("주요 활동지역을 입력하세요. 예: 충남 천안, 서울 강남", "applyArea");
+    if (!bank) return fail("정산 받을 은행명을 입력하세요.", "applyBank");
+    if (account.length < 8 || account.length > 16) return fail("계좌번호를 숫자 8~16자리로 입력하세요.", "applyAccount");
+    if (holder.length < 2) return fail("예금주 실명을 입력하세요.", "applyHolder");
+    if (code.length < 4 || code.length > 8) return fail("희망 접속코드는 숫자 4~8자리로 입력하세요.", "applyCode");
+    if (pinMatches("admin", code) || pinMatches("sales", code)) return fail("공용 코드로 쓰이는 번호는 접속코드로 사용할 수 없습니다. 다른 번호를 입력하세요.", "applyCode");
+    if (partnerByCode(code)) return fail("이미 사용 중인 접속코드입니다. 다른 번호를 입력하세요.", "applyCode");
+    if (!docIsAttached(SIGNUP_DOCS, "idCard")) return fail("신분증 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-idCard");
+    if (!docIsAttached(SIGNUP_DOCS, "bankbook")) return fail("정산 통장 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-bankbook");
+    if (!agreed) return fail("개인정보 수집·이용 및 정산 규정에 동의해야 신청할 수 있습니다.", "applyAgree");
+
+    var docs = {
+      idCard: clone(SIGNUP_DOCS.idCard),
+      bankbook: clone(SIGNUP_DOCS.bankbook),
+      autoTransferCard: docIsAttached(SIGNUP_DOCS, "autoTransferCard") ? clone(SIGNUP_DOCS.autoTransferCard) : null
+    };
+    var res = addPartner({
+      name: name, phone: phone, org: org, birth: birth, area: area,
+      bank: bank, account: account, holder: holder, code: code,
+      docs: docs, agreedAt: stampNow()
+    });
+    if (!res.ok) {
+      if (msg) { msg.textContent = res.msg; msg.setAttribute("data-tone", "warn"); }
+      return res;
+    }
+    res.msg = "회원가입 신청이 완료되었습니다. 관리자 승인 후 발급/설정한 코드로 영업자모드에 입장할 수 있습니다.";
+    resetSignupForm(false);
+    if (msg) { msg.textContent = res.msg; msg.setAttribute("data-tone", ""); }
+    toast("회원가입 신청이 접수되었습니다 · 승인 대기");
     return res;
+  }
+
+  /* ---------- 증빙 서류 원본 보기 (관리자) ---------- */
+  function openDocView(partnerId, kind) {
+    var p = partnerById(partnerId);
+    var def = docKindByKey(kind);
+    var doc = p && p.docs ? p.docs[kind] : null;
+    if (!p || !def || !doc || !doc.dataUrl) { toast("첨부된 서류가 없습니다"); return false; }
+    DOC_VIEW = { partnerId: partnerId, kind: kind };
+    if ($("docViewTitle")) $("docViewTitle").textContent = def.label + " · " + (p.name || "");
+    if ($("docViewMeta")) {
+      var bits = [];
+      if (doc.name) bits.push("파일 " + doc.name);
+      if (doc.size) bits.push("약 " + Math.max(1, Math.round(doc.size / 1024)) + "KB");
+      if (doc.width && doc.height) bits.push(doc.width + "×" + doc.height + "px");
+      if (p.bank || p.account) bits.push("계좌 " + (p.bank || "") + " " + (p.account || ""));
+      bits.push("신청일 " + (p.at || ""));
+      $("docViewMeta").textContent = bits.join(" · ");
+    }
+    var img = $("docViewImg");
+    if (img) {
+      try { img.src = doc.dataUrl; } catch (e) {}
+      img.setAttribute("src", doc.dataUrl);
+      img.setAttribute("alt", (p.name || "") + " " + def.label);
+    }
+    if ($("docModal")) $("docModal").hidden = false;
+    document.body.classList.add("modal-open");
+    return true;
+  }
+
+  function closeDocView() {
+    if ($("docModal")) $("docModal").hidden = true;
+    DOC_VIEW = null;
+    if ($("pinModal") && $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+  }
+
+  function downloadDataUrl(url, filename) {
+    if (!url) return false;
+    try {
+      var a = document.createElement("a");
+      a.setAttribute("href", url);
+      a.setAttribute("download", filename || "document.jpg");
+      try { a.href = url; a.download = filename || "document.jpg"; } catch (e) {}
+      document.body.appendChild(a);
+      if (typeof a.click === "function") a.click();
+      document.body.removeChild(a);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveDocView() {
+    if (!DOC_VIEW) return false;
+    var p = partnerById(DOC_VIEW.partnerId);
+    var def = docKindByKey(DOC_VIEW.kind);
+    var doc = p && p.docs ? p.docs[DOC_VIEW.kind] : null;
+    if (!p || !def || !doc || !doc.dataUrl) return false;
+    var name = "한성정보통신-" + (p.name || "영업자") + "-" + def.label + ".jpg";
+    var ok = downloadDataUrl(doc.dataUrl, name);
+    toast(ok ? "서류 이미지를 저장했습니다" : "저장에 실패했습니다. 이미지를 길게 눌러 저장하세요");
+    return ok;
   }
 
   function wireRepPanel() {
@@ -4221,57 +4846,60 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         else toast(p.name + " 계정으로 연결했습니다");
       });
     }
-    if ($("repApplySave")) {
-      $("repApplySave").addEventListener("click", function () {
-        var res = submitPartnerApplication(
-          $("repApplyName") ? $("repApplyName").value : "",
-          $("repApplyOrg") ? $("repApplyOrg").value : "",
-          $("repApplyPhone") ? $("repApplyPhone").value : "",
-          $("repApplyCode") ? $("repApplyCode").value : ""
-        );
-        if ($("repApplyMsg")) {
-          $("repApplyMsg").textContent = res.ok ? res.msg : res.msg;
-          $("repApplyMsg").setAttribute("data-tone", res.ok ? "" : "warn");
-        }
-        if (res.ok) {
-          ["repApplyName", "repApplyOrg", "repApplyPhone", "repApplyCode"].forEach(function (id) {
-            if ($(id)) $(id).value = "";
-          });
-        }
-      });
-    }
   }
 
-  function wireRepApplyModal() {
+  function batchRenderDocSlots() {
+    DOC_KINDS.forEach(function (def) { renderDocSlot(def.key); });
+  }
+
+  function wireGate() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
+      b.addEventListener("click", function () { selectGateTab(b.getAttribute("data-gate-tab")); });
+    });
     if ($("repApplyOpen")) {
       $("repApplyOpen").addEventListener("click", function () {
-        if ($("pinModal")) $("pinModal").hidden = true;
-        if ($("repApplyModal")) $("repApplyModal").hidden = false;
         if ($("applyMsg")) $("applyMsg").textContent = "";
+        selectGateTab("signup");
       });
     }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-apply-close]"), function (b) {
-      b.addEventListener("click", function () {
-        if ($("repApplyModal")) $("repApplyModal").hidden = true;
-        document.body.classList.remove("modal-open");
+    if ($("repJoinBtn")) {
+      $("repJoinBtn").addEventListener("click", function () {
+        openPin("sales");
+        selectGateTab("signup");
       });
+    }
+    if ($("applyBack")) {
+      $("applyBack").addEventListener("click", function () {
+        selectGateTab("login");
+        setTimeout(function () { try { if ($("pinInput")) $("pinInput").focus(); } catch (e) {} }, 30);
+      });
+    }
+    if ($("applyForm")) {
+      $("applyForm").addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        submitSignup();
+      });
+    }
+    DOC_KINDS.forEach(function (def) {
+      var input = $("doc-" + def.key);
+      if (input) {
+        input.addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          setSignupDoc(def.key, f);
+          try { this.value = ""; } catch (e) {}
+        });
+      }
+      var clear = $("doc-" + def.key + "Clear");
+      if (clear) clear.addEventListener("click", function () { clearSignupDoc(def.key); });
     });
-    if ($("applySubmit")) {
-      $("applySubmit").addEventListener("click", function () {
-        var res = submitPartnerApplication(
-          $("applyName") ? $("applyName").value : "",
-          $("applyOrg") ? $("applyOrg").value : "",
-          $("applyPhone") ? $("applyPhone").value : "",
-          $("applyCode") ? $("applyCode").value : ""
-        );
-        if ($("applyMsg")) $("applyMsg").textContent = res.msg;
-        if (res.ok) {
-          ["applyName", "applyOrg", "applyPhone", "applyCode"].forEach(function (id) {
-            if ($(id)) $(id).value = "";
-          });
-        }
-      });
-    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-doc-close]"), function (b) {
+      b.addEventListener("click", closeDocView);
+    });
+    if ($("docViewSave")) $("docViewSave").addEventListener("click", saveDocView);
+    document.addEventListener("keydown", function (e) {
+      if (e && e.key === "Escape" && $("docModal") && $("docModal").hidden === false) closeDocView();
+    });
   }
 
   function updateAdminBadge() {
@@ -4285,8 +4913,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
      ============================================================ */
   var ADMIN_LEAD_REP = "all";
   var ADMIN_LEAD_STATUS = "all";
-  var ADMIN_STATUSES = ["all", "pending", "consulting", "opened", "settled", "hold", "cancelled"];
-  var ADMIN_STATUS_LABEL = { all: "전체", pending: "접수대기", consulting: "상담중", opened: "개통완료", settled: "정산완료", hold: "보류", cancelled: "취소" };
+  var ADMIN_STATUSES = ["all", "pending", "consulting", "opened", "settled", "clawback", "hold", "cancelled"];
+  var ADMIN_STATUS_LABEL = { all: "전체", pending: "접수대기", consulting: "상담중", opened: "개통완료", settled: "정산완료", clawback: "환수", hold: "보류", cancelled: "취소" };
 
   function adminLeads() {
     return LEADS.filter(function (l) {
@@ -4357,7 +4985,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">영업자: ' + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + "영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
           (l.agentCode ? " · 코드 " + esc(l.agentCode) : "") +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
@@ -4667,7 +5295,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       fields: [
         ["policy.vatNote", "VAT 기준 · 정산 안내", "", "text"],
         ["policy.sohoInsuranceNote", "기업다회선 보증보험료 필수 문구", "", "text"],
-        ["policy.payoutNote", "정산일 · 지급 기준 안내", "", "text"]
+        ["policy.payoutNote", "정산일 · 지급 기준 안내", "", "text"],
+        ["policy.clawbackNote", "환수 규정 안내 (오영업·고객 해지 1년 이내)", "", "text"]
       ]
     }
   ];
@@ -4691,6 +5320,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       '<div class="admin-toggle">' +
         '<div class="admin-toggle-txt"><b>일반 고객 계산기 잠금</b><small>켜면 고객 화면에서 3사·소호 단가 계산기가 숨겨지고, 영업자·관리자 인증 후에만 열립니다. (기본값 꺼짐)</small></div>' +
         '<input type="checkbox" id="lockPublicCalc" data-cfg-toggle="policy.lockPublicCalc">' +
+      "</div>" +
+      '<div class="admin-toggle">' +
+        '<div class="admin-toggle-txt"><b>공용 영업자 코드(1225) 허용 · 승인된 개인 회원만 허용</b><small>켜면 공용 코드 1225(또는 변경한 공용 코드)로도 영업자모드에 들어올 수 있습니다. 끄면 관리자가 수락한 <b>활동중</b> 개인 접속코드로만 입장할 수 있습니다. (기본값 켜짐)</small></div>' +
+        '<input type="checkbox" id="allowMasterSalesPin" data-cfg-toggle="policy.allowMasterSalesPin">' +
       "</div>" +
       '<details class="admin-group"><summary>비밀번호(PIN) 변경</summary>' +
         '<div class="admin-grid">' +
@@ -4804,7 +5437,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if (el.tagName === "TEXTAREA") el.value = (v == null ? "" : String(v));
       else el.value = String(v == null ? 0 : v);
     });
-    if ($("lockPublicCalc")) $("lockPublicCalc").checked = !!getPath(CONFIG, "policy.lockPublicCalc");
+    Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg-toggle]"), function (el) {
+      el.checked = !!getPath(CONFIG, el.getAttribute("data-cfg-toggle"));
+    });
   }
 
   function collectAdminForm() {
@@ -4814,7 +5449,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if (el.tagName === "TEXTAREA" || el.getAttribute("data-cfg-kind") === "text") setPath(CONFIG, path, el.value);
       else setPath(CONFIG, path, Math.max(0, Math.round(num(el.value))));
     });
-    if ($("lockPublicCalc")) setPath(CONFIG, "policy.lockPublicCalc", !!$("lockPublicCalc").checked);
+    Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg-toggle]"), function (el) {
+      setPath(CONFIG, el.getAttribute("data-cfg-toggle"), !!el.checked);
+    });
   }
 
   /* ---------- policy application ---------- */
@@ -4837,10 +5474,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     PHONE_SHOWN = phone;
   }
 
+  function syncPolicyNotes() {
+    var claw = String((CONFIG.policy && CONFIG.policy.clawbackNote) || "").trim();
+    if ($("repClawbackNote")) {
+      $("repClawbackNote").textContent = claw ? "환수 규정: " + claw : "";
+      $("repClawbackNote").hidden = !claw;
+    }
+    if ($("adminClawbackNote")) $("adminClawbackNote").textContent = claw ? "환수 기준: " + claw : "";
+  }
+
   function applyPolicy() {
     var lock = !!(CONFIG.policy && CONFIG.policy.lockPublicCalc) && !isStaff();
     if ($("calcShell")) $("calcShell").hidden = lock;
     if ($("calcLocked")) $("calcLocked").hidden = !lock;
+    syncPolicyNotes();
   }
 
   function applyCompanyName() {
@@ -4873,6 +5520,46 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   /* ---------- partners list rendering ---------- */
+  function partnerDocBadges(p) {
+    var d = (p && p.docs) || {};
+    return DOC_KINDS.map(function (def) {
+      var has = docIsAttached(d, def.key);
+      return '<button type="button" class="doc-badge' + (has ? "" : " miss") + '" data-doc-view="' + def.key +
+        '" data-p-id="' + esc(p.id) + '"' + (has ? ' title="크게 보기"' : ' disabled aria-disabled="true"') + ">" +
+        esc(def.label) + (has ? " ✓" : " ✕") + "</button>";
+    }).join("");
+  }
+
+  function partnerThumbs(p) {
+    var d = (p && p.docs) || {};
+    var out = "";
+    DOC_KINDS.forEach(function (def) {
+      if (!docIsAttached(d, def.key)) return;
+      out += '<button type="button" class="partner-thumb" data-doc-view="' + def.key + '" data-p-id="' + esc(p.id) + '" title="' + esc(def.label) + ' 원본 보기">' +
+        '<img src="' + esc(d[def.key].dataUrl) + '" alt="' + esc(def.label) + '"><span>' + esc(def.label.replace(" 사본", "")) + "</span></button>";
+    });
+    return out ? '<div class="partner-thumbs">' + out + "</div>" : "";
+  }
+
+  function partnerInfoHtml(p) {
+    var account = "미입력";
+    if (p.bank || p.account || p.holder) {
+      account = (p.bank || "은행 미입력") + " " + (p.account || "계좌 미입력") + (p.holder ? " · 예금주 " + p.holder : "");
+    }
+    var rows = [
+      ["연락처", p.phone || "미입력"],
+      ["생년월일", p.birth || "미입력"],
+      ["소속/업종", p.org || "미입력"],
+      ["활동지역", p.area || "미입력"],
+      ["정산계좌", account],
+      ["접속코드", String(p.code || "")],
+      ["신청일시", p.at || ""]
+    ];
+    return '<dl class="partner-info">' + rows.map(function (r) {
+      return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>";
+    }).join("") + "</dl>";
+  }
+
   function partnerCardHtml(p) {
     var acts = "";
     var id = esc(p.id);
@@ -4891,9 +5578,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return '<div class="partner-card" data-partner="' + id + '">' +
       '<div class="partner-top"><b>' + esc(p.name) + '</b>' +
         '<span class="p-status ' + esc(p.status) + '">' + esc(partnerStatusLabel(p.status)) + '</span>' +
-        '<span class="when">' + esc(p.at || "") + '</span></div>' +
-      '<p class="partner-meta">' + (p.org ? esc(p.org) + " · " : "") + esc(p.phone) + " · 개인 코드 <b>" + esc(p.code) + "</b>" +
-        (p.decidedAt ? " · 처리 " + esc(p.decidedAt) : "") + "</p>" +
+        '<span class="when">' + esc(p.at || "") + "</span></div>" +
+      partnerInfoHtml(p) +
+      '<div class="partner-doc-line">' + partnerDocBadges(p) + "</div>" +
+      partnerThumbs(p) +
+      (p.decidedAt ? '<p class="partner-memo">처리 ' + esc(p.decidedAt) + "</p>" : "") +
       (p.memo ? '<p class="partner-memo">관리 메모: ' + esc(p.memo) + "</p>" : "") +
       (p.feeMemo ? '<p class="partner-memo">개별 수수료 메모: ' + esc(p.feeMemo) + "</p>" : "") +
       (p.reason ? '<p class="partner-memo">정지·추방 사유: ' + esc(p.reason) + "</p>" : "") +
@@ -4933,6 +5622,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       return;
     }
     box.innerHTML = list.map(partnerCardHtml).join("");
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-doc-view]"), function (b) {
+      b.addEventListener("click", function () {
+        openDocView(b.getAttribute("data-p-id"), b.getAttribute("data-doc-view"));
+      });
+    });
 
     Array.prototype.forEach.call(box.querySelectorAll("[data-p-act]"), function (b) {
       b.addEventListener("click", function () {
@@ -5026,6 +5721,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           phone: String(p.phone || "").trim(),
           code: String(p.code || nextPartnerCode()),
           status: P_STATUS[p.status] ? p.status : "pending",
+          birth: String(p.birth || "").trim(),
+          area: String(p.area || "").trim(),
+          bank: String(p.bank || "").trim(),
+          account: digits(p.account),
+          holder: String(p.holder || "").trim(),
+          docs: (p.docs && typeof p.docs === "object") ? p.docs : null,
+          agreedAt: String(p.agreedAt || ""),
           memo: String(p.memo || ""),
           feeMemo: String(p.feeMemo || ""),
           reason: String(p.reason || ""),
@@ -5216,28 +5918,34 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("pinForm")) {
       $("pinForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
-        var v = String($("pinInput") ? $("pinInput").value : "").replace(/\s|-/g, "");
-        if (v.length !== 4) { pinError("PIN·개인 코드 4자리를 입력하세요."); return; }
+        var v = digits(String($("pinInput") ? $("pinInput").value : ""));
+        if (v.length < 4 || v.length > 8) { pinError("접속코드 4~8자리를 입력하세요."); return; }
         var mode = null;
         var rep = null;
-        if (pinMatches("admin", v)) mode = "admin";
-        else if (pinMatches("sales", v)) mode = "sales";
-        else {
-          rep = partnerByCode(v);
-          if (rep) {
-            if (rep.status === "active") mode = "sales";
-            else {
-              var blockMsg = rep.status === "pending"
-                ? "승인 대기 중인 계정입니다. 본사 승인 후 입장할 수 있습니다."
-                : (rep.status === "suspended"
-                  ? "일시정지된 계정입니다. 입장이 차단되어 있습니다. 본사에 문의하세요."
-                  : (rep.status === "banned"
-                    ? "추방된 계정입니다. 입장이 차단되어 있습니다."
-                    : "등록이 거절된 계정입니다. 본사에 문의하세요."));
-              pinError(blockMsg);
-              return;
-            }
+        if (pinMatches("admin", v)) {
+          mode = "admin";
+        } else if (pinMatches("sales", v)) {
+          if (!masterSalesPinAllowed()) {
+            pinError("공용 영업자 코드 사용이 중지되었습니다. 관리자에게 승인받은 개인 접속코드를 입력하세요.");
+            return;
           }
+          mode = "sales";
+        } else {
+          rep = partnerByCode(v);
+          if (!rep) {
+            pinError("등록되지 않은 접속코드입니다. 코드를 다시 확인하거나 [신규 영업자 회원가입]으로 신청하세요.");
+            return;
+          }
+          var typedName = String($("pinName") ? $("pinName").value : "").trim();
+          if (typedName && String(rep.name || "").indexOf(typedName) < 0) {
+            pinError("이름과 접속코드가 일치하지 않습니다. 이름을 비우거나 가입한 실명을 정확히 입력하세요.");
+            return;
+          }
+          if (rep.status !== "active") {
+            pinError(partnerBlockText(rep));
+            return;
+          }
+          mode = "sales";
         }
         if (!mode) { pinError("PIN 또는 개인 코드가 올바르지 않습니다. 다시 확인해 주세요."); return; }
         closePin();
@@ -5313,7 +6021,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   wireMode();
   wireQuick();
   wireStaff();
-  wireRepApplyModal();
+  wireGate();
+  batchRenderDocSlots();
   restoreActiveRep();
   applyPhone();
   applyCompanyName();
@@ -5340,6 +6049,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       addPartner: addPartner,
       setPartnerStatus: setPartnerStatus,
       setActiveRep: setActiveRep,
+      getSignupDocs: function () { return SIGNUP_DOCS; },
+      normalizeBirth: normalizeBirth,
+      normalizePhone: normalizePhone,
+      findBannedPartner: findBannedPartner,
+      submitSignup: submitSignup,
+      openDocView: openDocView,
+      saveDocView: saveDocView,
+      isMasterSalesPinAllowed: masterSalesPinAllowed,
       selectAdminTab: selectAdminTab,
       importLeads: importLeads,
       getAdminTab: function () { return ADMIN_TAB; }
