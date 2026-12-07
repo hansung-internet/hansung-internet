@@ -1864,7 +1864,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         </div>
       </details>
       <p class="admin-hint" id="adminHint">
-        저장 위치: 이 브라우저(<b>localStorage</b>) · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료 기본값은 엑셀 지원금의 <b>실당 환산값</b>입니다. 실제 정산률에 맞게 수정하세요.
+        저장 위치: 이 브라우저(<b>localStorage</b>) · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>(LG 270,000·기본형 +20,000·5년 +40,000, KT 250,000)이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 250,000원(보증보험료 포함·VAT 별도)입니다.
       </p>
     </section>
   </div>
@@ -3375,8 +3375,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ["접수대기", pending + "건", false],
       ["개통완료", opened + "건", false],
       ["정산완료", settled + "건", false],
-      ["예상 정산금", won(sumFee(list, false)), true],
-      ["정산 완료", won(sumFee(list, true)), true]
+      ["예상 정산금 (VAT 별도)", won(sumFee(list, false)), true],
+      ["정산 완료 (VAT 별도)", won(sumFee(list, true)), true]
     ];
     box.innerHTML = cards.map(function (c) {
       return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
@@ -3417,7 +3417,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<p class="lead-meta">영업자: ' + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + esc(l.carrier) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
-          "<br>예상 정산 <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
+          "<br>예상 정산 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" + adminHtml +
       "</div>";
