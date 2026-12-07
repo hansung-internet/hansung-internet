@@ -105,47 +105,47 @@
    Palette: navy / cobalt / signal amber
    ============================================================ */
 :root{
-  --bg:#F7F7F8;
+  --bg:#F8F5F0;
   --surface:#FFFFFF;
-  --surface-soft:#F1F2F5;
-  --surface-line:#E4E6EC;
-  --ink:#15181F;
-  --ink-2:#2B303A;
-  --muted:#6B7280;
-  --line:#E6E8EE;
+  --surface-soft:#F3EFE8;
+  --surface-line:#E7E0D5;
+  --ink:#0F172A;
+  --ink-2:#26324A;
+  --muted:#67738A;
+  --line:#E8E2D8;
   --brand:#FF5A2C;
-  --brand-strong:#E8481C;
-  --brand-soft:#FFF0EB;
+  --brand-strong:#E5461A;
+  --brand-soft:#FFF1EA;
   --accent:#FF5A2C;
   --accent-deep:#D9410F;
-  --navy:#141821;
-  --radius:18px;
-  --radius-sm:12px;
-  --shadow-sm:0 1px 2px rgba(21,24,31,.05), 0 6px 18px -10px rgba(21,24,31,.18);
-  --shadow:0 2px 4px rgba(21,24,31,.04), 0 22px 44px -28px rgba(21,24,31,.32);
-  --header-bg:rgba(247,247,248,.9);
+  --navy:#0B1220;
+  --radius:20px;
+  --radius-sm:13px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 8px 20px -14px rgba(15,23,42,.22);
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 24px -18px rgba(15,23,42,.25), 0 40px 80px -60px rgba(15,23,42,.45);
+  --header-bg:rgba(250,247,242,.84);
   --font-body:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
   --font-display:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-num:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0E1015;
-    --surface:#171A21;
-    --surface-soft:#1E222B;
-    --surface-line:#2A2F3A;
-    --ink:#F2F3F5;
-    --ink-2:#D7DAE1;
-    --muted:#9AA1AE;
-    --line:#2A2F3A;
+    --bg:#0A0F1C;
+    --surface:#111A2B;
+    --surface-soft:#16223A;
+    --surface-line:#24324A;
+    --ink:#F3F5F9;
+    --ink-2:#D5DCE8;
+    --muted:#95A2B8;
+    --line:#24324A;
     --brand:#FF7A4D;
     --brand-strong:#FFA183;
-    --brand-soft:#331F18;
+    --brand-soft:#33211A;
     --accent:#FF7A4D;
     --accent-deep:#FFB59B;
-    --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 8px 20px -12px rgba(0,0,0,.7);
-    --shadow:0 2px 6px rgba(0,0,0,.35), 0 26px 50px -30px rgba(0,0,0,.9);
-    --header-bg:rgba(14,16,21,.86);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5), 0 10px 24px -16px rgba(0,0,0,.8);
+    --shadow:0 2px 6px rgba(0,0,0,.45), 0 30px 60px -36px rgba(0,0,0,.95);
+    --header-bg:rgba(10,15,28,.82);
   }
 }
 
@@ -269,9 +269,24 @@ ul,ol{padding:0;list-style:none}
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero-cta .btn{flex:1 1 190px}
-.fact.visit{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.34);color:#D7FBE4}
-.fact.visit b{color:#fff;font-weight:800}
-.fact.visit .vdot{width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.visit-pill{
+  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+  padding:7px 12px;border-radius:999px;
+  color:#EAF1FB;background:linear-gradient(180deg,#16233B,#0B1220);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 22px -16px rgba(2,6,23,.9),inset 0 1px 0 rgba(255,255,255,.14);
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.visit-pill b{font-family:var(--font-num);font-size:13px;font-weight:800;color:#fff}
+.visit-pill .visit-unit{color:#B9C6DC;font-weight:700;margin-left:-2px}
+.visit-pill .vdot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 3px rgba(52,211,153,.24);animation:vping 2.8s ease-out infinite}
+@keyframes vping{0%,100%{box-shadow:0 0 0 3px rgba(52,211,153,.24)}55%{box-shadow:0 0 0 6px rgba(52,211,153,.05)}}
+@media (max-width:620px){
+  .visit-pill{padding:6px 9px;gap:5px}
+  .visit-pill .visit-label{display:none}
+  .visit-pill .visit-unit{display:none}
+  .brand-txt small{display:none}
+}
 .fact{
   display:inline-flex;align-items:center;gap:7px;
   font-size:13px;font-weight:600;color:#D2D5DB;
@@ -1462,6 +1477,101 @@ button.doc-badge.miss{cursor:default}
 .res-quote-btn:hover{border-color:var(--c,var(--brand));color:var(--c-ink,var(--brand))}
 .res-card.best .res-quote-btn{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#F2F6FF}
 
+/* ============================================================
+   VISUAL REFRESH 2026.12 — premium editorial finish
+   ============================================================ */
+body{font-variant-numeric:tabular-nums}
+
+/* header */
+.topbar{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.topbar.is-scrolled{box-shadow:0 14px 34px -30px rgba(15,23,42,.65)}
+.brand-mark{background:linear-gradient(150deg,#FF7A4D,#E5461A);box-shadow:0 10px 22px -12px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.brand-txt strong{font-weight:700}
+.nav a{font-weight:700;letter-spacing:-.01em}
+.topbar-call{box-shadow:0 10px 22px -13px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+
+/* hero */
+.hero{color:#E9EEF7;padding:56px 0 86px;
+  background:
+    radial-gradient(1100px 620px at 84% -14%, rgba(255,90,44,.40), transparent 62%),
+    radial-gradient(820px 540px at 2% 114%, rgba(255,90,44,.14), transparent 62%),
+    linear-gradient(166deg,#0B1220 0%,#111C31 48%,#1E293B 100%);
+}
+.hero::after{background-size:64px 64px;opacity:1}
+.hero h1{font-weight:800;letter-spacing:-.045em;line-height:1.18}
+.hero h1 em{color:#fff;background-image:linear-gradient(90deg,#FF8A5C,#FF5A2C);background-size:100% .14em;text-shadow:0 18px 60px rgba(255,90,44,.25)}
+.hero-sub{color:#B8C4D8;max-width:34em;font-size:16px}
+.eyebrow{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.16);color:#D9E3F3;font-size:11px;letter-spacing:.12em;padding:8px 14px}
+.hero-facts{margin-top:24px}
+.fact{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);color:#CAD4E4;font-size:12.5px;padding:8px 13px}
+.btn-light{background:linear-gradient(180deg,#FFFFFF,#F7F2EA);color:#0F172A;border-color:rgba(255,255,255,.9);box-shadow:0 18px 40px -24px rgba(2,6,23,.85),inset 0 1px 0 #fff}
+.btn-light:hover{background:#FFF7F2;transform:translateY(-1px)}
+.btn-ghost{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38)}
+
+/* buttons */
+.btn{border-radius:15px;font-weight:800}
+.btn-primary{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:rgba(214,62,14,.5);box-shadow:0 14px 28px -16px rgba(240,74,29,.9),inset 0 1px 0 rgba(255,255,255,.32)}
+.btn-primary:hover{background:linear-gradient(180deg,#FF8158,#E5461A)}
+.btn-outline{background:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.btn-outline:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:var(--brand-soft)}
+
+/* sections */
+.section.soft{background:linear-gradient(180deg,#F4EFE7 0%,#F8F5F0 100%)}
+.sec-title{font-weight:800;letter-spacing:-.04em}
+.sec-kicker{font-size:11.5px;letter-spacing:.14em}
+.str{background:linear-gradient(180deg,#FFFDFB,#FFFFFF);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 40px -34px rgba(15,23,42,.45)}
+.str:hover{box-shadow:0 2px 6px rgba(15,23,42,.05),0 30px 60px -40px rgba(15,23,42,.5)}
+
+/* calculator */
+.calc-shell{background:linear-gradient(180deg,#FFFDFB 0%,#FFFFFF 46%);border-color:var(--line);border-radius:28px;
+  box-shadow:0 1px 2px rgba(15,23,42,.05),0 20px 44px -32px rgba(15,23,42,.5),0 70px 120px -90px rgba(15,23,42,.5)}
+.calc-tabs{background:#F2ECE2;border-color:#E7DFD2}
+.calc-tabs button[aria-selected="true"]{box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px -16px rgba(15,23,42,.45)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:#E5461A;box-shadow:0 12px 24px -15px rgba(240,74,29,.95),inset 0 1px 0 rgba(255,255,255,.3)}
+.seats{background:linear-gradient(180deg,#F7F2EA,#F1EAE0)}
+.num-field,.presets button,.qty-row,.opt{background:#F7F3EC;border-color:#E8E1D6}
+.opt[aria-pressed="true"]{background:var(--brand-soft);box-shadow:inset 0 0 0 1px rgba(255,90,44,.25),0 6px 16px -14px rgba(240,74,29,.7)}
+
+/* result cards */
+.res-card{background:linear-gradient(180deg,#FFFDFB,#FFFFFF);border:1px solid var(--line);border-radius:20px;padding:18px 18px 15px;
+  box-shadow:0 1px 2px rgba(15,23,42,.05),0 16px 34px -28px rgba(15,23,42,.45)}
+.res-card+.res-card{margin-top:10px}
+.res-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--c,#CBD5E1);opacity:.9}
+.res-name{font-weight:800;letter-spacing:-.03em}
+.res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
+.res-badge{background:linear-gradient(180deg,#FF7043,#F04A1D);color:#fff;border:0;box-shadow:0 8px 18px -10px rgba(240,74,29,.85);font-weight:800;letter-spacing:.01em}
+.res-price b{font-size:30px;letter-spacing:-.035em}
+.res-card.best{color:#EDF2FB;border-color:rgba(255,255,255,.14);
+  background:radial-gradient(560px 320px at 92% -16%, rgba(255,90,44,.42), transparent 64%),linear-gradient(164deg,#101C33 0%,#0B1220 72%);
+  box-shadow:0 2px 6px rgba(2,6,23,.4),0 30px 60px -34px rgba(2,6,23,.8),inset 0 1px 0 rgba(255,255,255,.09)}
+.res-card.best::before{width:4px;background:linear-gradient(180deg,#FF8A5C,#FF5A2C)}
+.res-card.best .res-badge{background:rgba(255,90,44,.2);border:1px solid rgba(255,138,92,.55);color:#FFD9CC;box-shadow:none}
+.res-card.best .res-name::before{background:var(--c-bright,var(--c));box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.res-card.best .res-price b{color:#fff}
+
+/* stats · ledger · receipt · modals */
+.stat-card{background:linear-gradient(180deg,#FFFDFB,#FFFFFF);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.stat-card.hot{background:linear-gradient(150deg,#111C31,#0B1220);border-color:rgba(255,255,255,.12);color:#E9EEF7}
+.stat-card.hot span{color:#A9B6CB}
+.stat-card.hot b{color:#FF9B78}
+.lead-item{background:linear-gradient(180deg,#FFFDFB,#FFFFFF);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.partner-card{background:linear-gradient(180deg,#FFFDFB,#FFFFFF)}
+.receipt{background:linear-gradient(180deg,#FFFDFB,#FFFFFF);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.modal-card{box-shadow:0 3px 8px rgba(2,6,23,.08),0 40px 90px -40px rgba(2,6,23,.55)}
+
+@media (prefers-color-scheme: dark){
+  .section.soft{background:linear-gradient(180deg,#0C1322,#0A0F1C)}
+  .calc-shell{background:linear-gradient(180deg,#121C2E,#0F1728)}
+  .calc-tabs{background:#0E1728;border-color:#22304A}
+  .num-field,.presets button,.qty-row,.opt{background:#141F33;border-color:#233149}
+  .seats{background:linear-gradient(180deg,#131E31,#101927)}
+  .res-card,.stat-card,.lead-item,.partner-card,.receipt{background:linear-gradient(180deg,#131E31,#111A2B)}
+  .res-card.best{background:radial-gradient(560px 320px at 92% -16%, rgba(255,90,44,.32), transparent 64%),linear-gradient(164deg,#152540,#0B1220 72%)}
+  .stat-card.hot{background:linear-gradient(150deg,#1A2A46,#0F1728)}
+  .btn-outline{background:transparent}
+}
+
 @media print{
   @page{size:A4;margin:12mm}
   html,body{background:#fff !important;overflow:visible !important;height:auto !important}
@@ -1650,7 +1760,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <a href="#process">진행 절차</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn btn-sm btn-primary" href="tel:1833-8859">
+    <span class="visit-pill" id="visitBadge" title="오늘 이 브라우저에서 확인한 방문 수">
+      <span class="vdot" aria-hidden="true"></span><span class="visit-label">오늘 방문</span> <b id="visitCount">1</b><span class="visit-unit">명</span>
+    </span>
+    <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
       <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
       <span>1833-8859</span>
     </a>
@@ -1691,7 +1804,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>전 통신사 비교</li>
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>무료 맞춤 견적</li>
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사은품·현금 지원</li>
-        <li class="fact visit" id="visitBadge"><span class="vdot" aria-hidden="true"></span>오늘 방문 <b id="visitCount">1</b>명</li>
       </ul>
     </div>
 
