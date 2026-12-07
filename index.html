@@ -269,7 +269,9 @@ ul,ol{padding:0;list-style:none}
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero-cta .btn{flex:1 1 190px}
-.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fact.visit{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.34);color:#D7FBE4}
+.fact.visit b{color:#fff;font-weight:800}
+.fact.visit .vdot{width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
 .fact{
   display:inline-flex;align-items:center;gap:7px;
   font-size:13px;font-weight:600;color:#D2D5DB;
@@ -1688,6 +1690,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>전 통신사 비교</li>
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>무료 맞춤 견적</li>
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사은품·현금 지원</li>
+        <li class="fact visit" id="visitBadge"><span class="vdot" aria-hidden="true"></span>오늘 방문 <b id="visitCount">1</b>명</li>
       </ul>
     </div>
 
@@ -2300,11 +2303,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <div class="admin-head">
         <h3>총괄 관리 콘솔</h3>
         <span class="admin-badge">관리자 전용</span>
+        <span class="admin-badge" id="adminVisitBadge">오늘 방문 1명</span>
       </div>
       <p class="admin-desc">
         접수·정산 감독, 영업자 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
         저장 값은 이 브라우저(<b>localStorage</b>)에 보관되며 고객 화면에는 노출되지 않습니다.
       </p>
+      <p class="admin-note" id="visitNote">오늘 방문 수는 <b>현재는 접속 브라우저 기준 카운트</b>입니다. 추후 서버 DB 연동 시 전체 방문자 합산으로 전환됩니다.</p>
 
       <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
@@ -7564,7 +7569,46 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   wireQuote();
   restoreActiveRep();
   applyPhone();
+  /* ============================================================
+     오늘 방문 수 — 브라우저 localStorage 기준 (추후 서버 DB 연동)
+     ============================================================ */
+  var VISIT_KEY = "hansung.quote.visits.v1";
+  var VISIT_SESSION_KEY = "hansung.quote.visit.session.v1";
+
+  function visitTodayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function loadVisits() {
+    try {
+      var raw = window.localStorage.getItem(VISIT_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === "object" && !(o instanceof Array)) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function bumpVisit() {
+    var key = visitTodayKey();
+    var store = loadVisits();
+    var seen = false;
+    try { seen = window.sessionStorage.getItem(VISIT_SESSION_KEY) === key; } catch (e) { seen = false; }
+    if (!seen) {
+      store[key] = Math.max(0, Math.round(num(store[key]))) + 1;
+      var keys = Object.keys(store).sort();
+      while (keys.length > 60) { delete store[keys.shift()]; }
+      try { window.localStorage.setItem(VISIT_KEY, JSON.stringify(store)); } catch (e) {}
+      try { window.sessionStorage.setItem(VISIT_SESSION_KEY, key); } catch (e) {}
+    }
+    return Math.max(1, Math.round(num(store[key])));
+  }
+  function renderVisit() {
+    var n = bumpVisit();
+    if ($("visitCount")) $("visitCount").textContent = String(n);
+    if ($("visitBadge")) $("visitBadge").setAttribute("title", "오늘 이 브라우저에서 확인한 방문 수");
+    if ($("adminVisitBadge")) $("adminVisitBadge").textContent = "오늘 방문 " + n + "명";
+  }
+
   applyCompanyName();
+  renderVisit();
   renderQuick();
   renderPartners();
   updateAdminBadge();
@@ -7626,7 +7670,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       renderPolicySend: renderPolicySend,
       policyMonthLabel: policyMonthLabel,
       policySentMap: policySentMap,
-      leadGroupOf: leadGroupOf
+      leadGroupOf: leadGroupOf,
+      renderVisit: renderVisit,
+      visitTodayKey: visitTodayKey,
+      loadVisits: loadVisits
     };
   }
 })();
