@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한성정보통신 | 원룸·모텔·호텔·펜션 다회선 인터넷·TV · 기업용 인터넷 전국 설치</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF5A2C'/%3E%3Cpath d='M7 14.6a12.4 12.4 0 0 1 18 0M10.6 18.6a7.6 7.6 0 0 1 10.8 0M14 22.4a3.1 3.1 0 0 1 4 0' stroke='%23ffffff' stroke-width='2.3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='25.6' r='1.5' fill='%23FFC53D'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
+<link rel="apple-touch-icon" href="./favicon.png">
 <meta name="description" content="원룸·모텔·호텔·펜션·고시원 다회선 인터넷·TV부터 공장·사무실·매장 기업용 인터넷까지. 세대 수만 넣으면 LG U+·SK브로드밴드·KT 3사 월 요금과 설치비를 바로 계산해 비교합니다. 전국 설치 · 무료 맞춤 견적 1833-8859.">
 <meta name="keywords" content="한성정보통신, 다회선 인터넷, 모텔 인터넷, 호텔 인터넷, 펜션 인터넷, 원룸 인터넷, 고시원 인터넷, 기업용 인터넷, 오피스넷, 전용회선, 기업전화, 고정IP, IPTV 설치, 인터넷 설치, 전국 인터넷 설치, 통신사 비교, 무료 견적">
 <meta name="author" content="한성정보통신">
@@ -20,9 +21,15 @@
 <meta property="og:site_name" content="한성정보통신">
 <meta property="og:title" content="한성정보통신 | 다회선·기업용 인터넷 전국 설치">
 <meta property="og:description" content="원룸·모텔·호텔·펜션·고시원 다회선 인터넷·TV, 공장·사무실 기업용 인터넷. 세대 수만 넣으면 3사 월 요금이 바로 나오는 견적 계산기. 전국 설치 · 무료 견적 1833-8859.">
+<meta property="og:image" content="https://hansung-internet.github.io/hansung-internet/logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="한성정보통신 로고 — 아테네 기둥 두 개로 만든 H">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="한성정보통신 | 다회선·기업용 인터넷 전국 설치">
 <meta name="twitter:description" content="원룸·모텔·호텔·펜션·고시원 다회선 인터넷·TV, 공장·사무실 기업용 인터넷. 3사 요금 계산기 · 전국 설치 · 무료 견적 1833-8859.">
+<meta name="twitter:image" content="https://hansung-internet.github.io/hansung-internet/logo.png">
 
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
@@ -206,12 +213,17 @@ ul,ol{padding:0;list-style:none}
 .topbar-in{display:flex;align-items:center;gap:14px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
 .brand-mark{
-  width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;position:relative;overflow:hidden;
   display:grid;place-items:center;color:#fff;
-  background:linear-gradient(145deg,#FF7A4D,#D63E14);
-  box-shadow:0 8px 18px -10px rgba(255,90,44,.9),inset 0 1px 0 rgba(255,255,255,.3);
+  background:#16213F;border:1px solid rgba(212,175,105,.5);
+  box-shadow:0 8px 18px -12px rgba(15,23,42,.9),inset 0 1px 0 rgba(255,255,255,.16);
 }
-.brand-mark .ic{width:20px;height:20px;stroke-width:1.9}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
+.brand-mark .ic{width:20px;height:20px;stroke-width:1.9;display:none}
+/* 로고 파일을 읽지 못하는 환경(오프라인·미니앱 첫 실행 등)에서는 기존 와이파이 아이콘으로 자연스럽게 대체 */
+.brand-mark.is-fallback{background:linear-gradient(145deg,#FF7A4D,#D63E14);border-color:transparent;box-shadow:0 8px 18px -10px rgba(255,90,44,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.brand-mark.is-fallback img{display:none}
+.brand-mark.is-fallback .ic{display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.14;min-width:0}
 .brand-txt strong{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.03em;white-space:nowrap}
 .brand-txt small{font-size:11px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
@@ -1564,6 +1576,9 @@ button.doc-badge.miss{cursor:default}
 .qp-sheet[data-theme="kt"]{--qp:#0284C7}
 .qp-sheet[data-theme="soho"]{--qp:#FF5A2C}
 .qp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:11px;border-bottom:3px solid var(--qp)}
+.qp-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.qp-logo{display:block;flex:0 0 auto;width:44px;height:44px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qp-brand-txt{min-width:0}
 .qp-brand b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111827}
 .qp-brand span{display:block;margin-top:3px;font-size:9.5px;color:#6B7280}
 .qp-title{text-align:right;flex:0 0 auto}
@@ -1626,7 +1641,8 @@ body{font-variant-numeric:tabular-nums}
 /* header */
 .topbar{border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .topbar.is-scrolled{box-shadow:0 14px 34px -30px rgba(15,23,42,.65)}
-.brand-mark{background:linear-gradient(150deg,#FF7A4D,#E5461A);box-shadow:0 10px 22px -12px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.brand-mark{background:#16213F;border:1px solid rgba(212,175,105,.55);box-shadow:0 10px 22px -15px rgba(15,23,42,.95),inset 0 1px 0 rgba(255,255,255,.16)}
+.brand-mark.is-fallback{background:linear-gradient(150deg,#FF7A4D,#E5461A);border-color:transparent;box-shadow:0 10px 22px -12px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.35)}
 .brand-txt strong{font-weight:700}
 .nav a{font-weight:700;letter-spacing:-.01em}
 .topbar-call{box-shadow:0 10px 22px -13px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.28)}
@@ -1770,6 +1786,7 @@ body{font-variant-numeric:tabular-nums}
   body.print-invoice #quotePrintSheet{display:none !important}
   body.print-invoice #invoicePrintSheet{display:block !important}
   .qp-sheet{box-shadow:none !important;padding:0 !important}
+  .qp-logo,.inv-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qp-table tr,.qp-price{break-inside:avoid}
   .inv-sheet{box-shadow:none !important;border:0 !important;padding:0 !important;margin:0 !important}
   .inv-table tr{break-inside:avoid}
@@ -2233,7 +2250,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .wrap{padding:0 14px}
   .topbar-in{gap:8px}
   .brand{gap:8px}
-  .brand-mark{width:32px;height:32px;border-radius:10px}
+  .brand-mark{width:34px;height:34px;border-radius:10px}
   .brand-mark .ic{width:18px;height:18px}
   .brand-txt strong{font-size:16.5px;letter-spacing:-.045em}
   .visit-pill{padding:5px 8px;gap:4px;font-size:10px}
@@ -2682,6 +2699,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
    ============================================================ */
 .inv-card{max-width:560px}
 .inv-sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.inv-head{display:flex;align-items:center;gap:10px}
+.inv-logo{display:block;flex:0 0 auto;width:44px;height:44px;border-radius:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv-head-txt{min-width:0;flex:1}
+.inv-head .inv-h,.inv-head .inv-sub{text-align:left}
 .inv-h{font-size:17px;font-weight:900;letter-spacing:-.02em;text-align:center}
 .inv-sub{text-align:center;font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -2763,7 +2784,7 @@ body.mode-agency .topbar-call{display:none}
 .ag-empty{padding:18px;border-radius:12px;background:var(--surface-soft);border:1px dashed var(--line);font-size:12px;color:var(--muted);text-align:center}
 
 /* ============================================================
-   AI 홍보 영상 (15초) — 히어로 아래 글래스 프레임
+   AI 홍보 영상 (10초) — 히어로 아래 글래스 프레임
    ============================================================ */
 .promo-sec{position:relative;background:#070B14;color:#EAF0FA;padding:34px 0 40px;overflow:hidden}
 .promo-sec[hidden]{display:none !important}
@@ -3058,7 +3079,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="한성정보통신, 맨 위로">
-      <span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+      <span class="brand-mark"><img src="./logo.png" alt="한성정보통신 로고" width="38" height="38" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span>
       <span class="brand-txt">
         <strong>한성정보통신</strong>
         <small>다회선 · 기업용 인터넷</small>
@@ -3238,13 +3259,13 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   </div>
 </section>
 
-<!-- ===== AI 홍보 영상 (15초) ===== -->
-<section class="promo-sec" id="promo" aria-label="한성정보통신 12초 홍보 영상">
+<!-- ===== AI 홍보 영상 (10초) ===== -->
+<section class="promo-sec" id="promo" aria-label="한성정보통신 10초 홍보 영상">
   <div class="wrap promo-in">
     <div class="promo-copy">
-      <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 12초 안내</p>
-      <h2 class="promo-title">12초로 보는<br>한성정보통신</h2>
-      <p class="promo-desc">원룸·모텔·호텔·펜션 다회선부터 공장·사무실 기업 인터넷까지. 3사 비교와 설치 과정을 12초로 정리했습니다.</p>
+      <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 10초 안내</p>
+      <h2 class="promo-title">10초로 보는<br>한성정보통신</h2>
+      <p class="promo-desc">원룸·호텔부터 기업 다회선까지. 3사 요금 비교와 최대 혜택을 10초로 정리했습니다.</p>
       <div class="promo-actions">
         <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
         <a class="promo-cta" href="#quote">요금 계산하기</a>
@@ -3252,9 +3273,9 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       <p class="promo-note">자동 재생은 소리 없이 시작합니다 · 필요할 때 소리를 켜세요.</p>
     </div>
     <div class="promo-frame">
-      <span class="promo-tag">AI 홍보 영상 · 12초</span>
-      <video id="promoVideo" src="./promo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="한성정보통신 12초 홍보 영상"></video>
-      <p class="promo-sub" id="promoSub" aria-live="off"><span id="promoSubText">원룸·모텔·호텔·펜션 다회선 인터넷</span></p>
+      <span class="promo-tag">AI 홍보 영상 · 10초</span>
+      <video id="promoVideo" src="./promo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="한성정보통신 10초 홍보 영상"></video>
+      <p class="promo-sub" id="promoSub" aria-live="off"><span id="promoSubText">안녕하세요, 한성정보통신입니다!</span></p>
     </div>
   </div>
 </section>
@@ -4292,7 +4313,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="f-brand">
-      <span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-wifi"/></svg></span>
+      <span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><img src="./logo.png" alt="" width="30" height="30" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-wifi"/></svg></span>
       <strong>한성정보통신</strong>
     </div>
     <p class="f-info">
@@ -6799,7 +6820,8 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     notes.push("본 견적서는 발행일로부터 7일간 유효하며, 고객 안내 목적으로만 사용됩니다.");
     return '<div class="qp-sheet" data-theme="' + esc(model.theme) + '">' +
       '<div class="qp-head">' +
-        '<div class="qp-brand"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div>' +
+        '<div class="qp-brand"><img class="qp-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()">' +
+          '<div class="qp-brand-txt"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div></div>' +
         '<div class="qp-title"><b>견적서</b><span>QUOTATION</span></div>' +
       '</div>' +
       '<div class="qp-carrier">' + esc(model.carrier) + ' · ' + esc(model.plan) + '</div>' +
@@ -10226,7 +10248,8 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     }).join("");
     return '<div class="qp-sheet" data-theme="lg">' +
       '<div class="qp-head">' +
-        '<div class="qp-brand"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div>' +
+        '<div class="qp-brand"><img class="qp-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()">' +
+          '<div class="qp-brand-txt"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div></div>' +
         '<div class="qp-title"><b>정책서</b><span>MONTHLY POLICY</span></div>' +
       '</div>' +
       '<div class="qp-carrier">' + esc(policyMonthLabel() + " 영업 정책서") + ' · 영업자 공지용</div>' +
@@ -11115,8 +11138,10 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     }).join("");
     if (!rows) rows = '<tr><td colspan="6" class="inv-none">정산 대상 건이 없습니다.</td></tr>';
     return '<div class="inv-sheet">' +
+      '<div class="inv-head"><img class="inv-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()"><div class="inv-head-txt">' +
       '<h3 class="inv-h">거래명세표</h3>' +
       '<p class="inv-sub">세금계산서 발행 준비용 (공급자 "' + esc((CONFIG.company || {}).name || "한성정보통신") + '" → 공급받는자 "' + esc(invoiceTargetName(kind, model.id)) + '")</p>' +
+      '</div></div>' +
       invoicePartiesHtml(kind, model.id) +
       '<table class="inv-table"><thead><tr><th>No</th><th>품목</th><th>수량</th><th>단가</th><th>공급가액</th><th>세액</th></tr></thead><tbody>' + rows + "</tbody></table>" +
       '<div class="inv-total">' +
@@ -13153,16 +13178,16 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   /* ============================================================
-     AI 홍보 영상 (12초) — 자동 재생은 무음, 필요할 때 소리 켜기
+     AI 홍보 영상 (10초) — 자동 재생은 무음, 필요할 때 소리 켜기
      · 자막은 영상에 굽지 않고, 재생 시간(ontimeupdate)에 맞춰
-       글래스 자막 바에 표시합니다.
+       글래스 자막 바에 표시합니다. v11(10초·한강) 나레이션 실제 발성 구간에 맞춘 타임코드.
      ============================================================ */
   var PROMO_SOUND_ON = false;
   var PROMO_CUES = [
-    { at: 0, text: "원룸·모텔·호텔·펜션 다회선 인터넷" },
-    { at: 2.6, text: "LG U+ · KT · SK브로드밴드 3사 요금, 한 번에 비교" },
-    { at: 5.2, text: "설치비 무상 · 지원금 조건까지 함께 확인" },
-    { at: 8.0, text: "한성정보통신 1833-8859 · 전국 설치" }
+    { at: 0, text: "안녕하세요, 한성정보통신입니다!" },
+    { at: 3.5, text: "원룸 · 호텔 · 기업 다회선 인터넷까지" },
+    { at: 5.2, text: "통신 3사 요금 한눈에 비교하고" },
+    { at: 7.5, text: "최대 혜택 받아 보세요 · 1833-8859" }
   ];
   var PROMO_SUB_LAST = "";
 
