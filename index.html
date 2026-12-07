@@ -184,6 +184,7 @@ ul,ol{padding:0;list-style:none}
   white-space:nowrap;
 }
 .btn:active{transform:translateY(1px)}
+.btn[hidden]{display:none}
 .btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px -14px rgba(255,90,44,.85)}
 .btn-primary:hover{background:var(--brand-strong)}
 .btn-light{background:#fff;color:#15181F;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
@@ -1048,6 +1049,8 @@ body.modal-open{overflow:hidden}
 .lead-badge.cancelled{background:var(--surface-soft);color:var(--muted);border:1px solid var(--line)}
 .lead-badge.clawback{background:#FDECEC;color:#A32626;border:1px solid #F2BFBF}
 .lead-renew{display:inline-block;padding:1px 5px;border-radius:5px;background:#FFF3E0;color:#A15C00;border:1px solid #FFE0B2;font-size:9.2px;font-weight:800}
+.lead-handling{display:inline-block;padding:1px 5px;border-radius:5px;background:#EAF3FF;color:#1B4E8C;border:1px solid #C4DDF8;font-size:9.2px;font-weight:800}
+.lead-handling.hq{background:#FDECEC;color:#A32626;border-color:#F2BFBF}
 .res-card.renew .res-price b{font-size:19px}
 .res-card.off{opacity:.72}
 .res-card.off .res-name{color:var(--muted)}
@@ -1305,12 +1308,15 @@ button.doc-badge.miss{cursor:default}
 .lead-form .wide{grid-column:1/-1}
 @media (min-width:640px){ .lead-form{grid-template-columns:1fr 1fr} }
 .lead-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lead-field[hidden]{display:none}
 .lead-field span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .lead-fee-note{font-size:10.5px;line-height:1.6;font-weight:800;color:#1a3a7a;background:color-mix(in srgb,var(--brand) 8%,transparent);border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);border-radius:10px;padding:8px 10px;margin:0}
 .lead-fee-note[data-tone="warn"]{color:#8a4b00;background:#FFF6E5;border-color:#F3D08A}
 .lead-fee-split{display:grid;gap:6px;grid-template-columns:1fr;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--surface-line)}
-@media (min-width:520px){.lead-fee-split{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:520px){.lead-fee-split{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.lead-fee-split{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 .lead-fee-split div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lead-fee-split div[hidden]{display:none}
 .lead-fee-split span{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .lead-fee-split b{font-family:var(--font-num);font-size:14px;font-weight:700;color:var(--ink-2)}
 .lead-fee-split .net b{color:var(--brand)}
@@ -2038,7 +2044,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
                 <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
                 <span>1833-8859 전화 상담</span>
               </a>
-              <button type="button" class="btn btn-outline" id="sohoQuotePdf">견적서 PDF 출력</button>
+              <button type="button" class="btn btn-outline" id="sohoQuotePdf" hidden data-staff-only>견적서 PDF 출력</button>
               <button type="button" class="btn btn-outline" data-copy="soho">
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
                 견적 조건 복사
@@ -2169,6 +2175,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             </div>
             <p class="lead-fee-note" id="leadContractNote" hidden>재약정은 LG U+ 다회선만 · SK브로드밴드·KT는 재약정 미취급 (본사 별도 문의)</p>
           </div>
+          <div class="lead-field wide"><span>계약 진행 방식</span>
+            <div class="chips" id="leadHandlingChips" role="group" aria-label="계약 진행 방식">
+              <button type="button" class="chip" data-lead-handling="direct" aria-pressed="true">영업자 직접 계약</button>
+              <button type="button" class="chip" data-lead-handling="hq_visit" aria-pressed="false">본사 대면 계약 요청</button>
+            </div>
+            <p class="lead-fee-note" id="leadHandlingNote">영업자 직접 계약 · 본인이 직접 계약서 작성 · 원래 수수료 적용 (0원 차감)</p>
+          </div>
+          <div class="lead-field wide"><span>구내공사 여부</span>
+            <div class="chips" id="leadConstructionChips" role="group" aria-label="구내공사 여부">
+              <button type="button" class="chip" data-lead-construction="none" aria-pressed="true">구내공사 없음</button>
+              <button type="button" class="chip" data-lead-construction="requested" aria-pressed="false">구내공사 요청 (공사비 차감)</button>
+            </div>
+            <p class="lead-fee-note" id="leadConstructionNote" hidden>구내공사 요청 시 본사 확정 공사비 차감 후 정산</p>
+          </div>
+          <label class="lead-field" id="leadConstructionFeeField" hidden><span>구내공사비 (원 · VAT 별도)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="공사비 입력 (예: 500000)"></label>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
             <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
               <button type="button" class="chip" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true">LG U+</button>
@@ -2180,6 +2201,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="number" id="leadCustomerFee" name="customer_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="0"></label>
           <div class="lead-fee-split wide" id="leadFeeSplit">
             <div><span>기준 수수료 (VAT 별도)</span><b id="leadBaseOut">0원</b></div>
+            <div id="leadHqRow"><span id="leadHqLabel">본사 대면 차감 (-2만/실)</span><b id="leadHqOut">0원</b></div>
+            <div id="leadConstructionRow"><span>구내공사비 차감</span><b id="leadConstructionOut">0원</b></div>
             <div><span>고객 지원금(고객 수수료)</span><b id="leadCustomerOut">0원</b></div>
             <div class="net"><span>실제 영업자 지급액</span><b id="leadNetOut">0원</b></div>
           </div>
@@ -2194,6 +2217,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <input type="hidden" id="leadFeeField" name="fee" value="">
           <input type="hidden" id="leadBaseFeeField" name="base_fee" value="">
           <input type="hidden" id="leadNetFeeField" name="net_fee" value="">
+          <input type="hidden" id="leadHandlingField" name="handling" value="direct">
+          <input type="hidden" id="leadHqDeductField" name="hq_deduct" value="0">
+          <input type="hidden" id="leadConstructionField" name="construction" value="none">
           <input type="hidden" id="leadStatusField" name="status" value="pending">
           <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">접수 저장</button>
         </form>
@@ -2834,7 +2860,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         commission: 250000,
         note: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)",
         commissionNote: "보증보험료 포함 · VAT 별도"
-      }
+      },
+      /* 본사 대면 계약(조인) 요청 시 다회선 호실당 차감액 — 관리자모드 → 다회선 단가표에서 조정 */
+      hqVisitDeductPerRoom: 20000
     }
   };
 
@@ -3054,6 +3082,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
     if (m === "admin") { fillAdminForm(); selectAdminTab(ADMIN_TAB); }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
+    if ($("sohoQuotePdf")) $("sohoQuotePdf").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
 
     applyPolicy();
@@ -3396,7 +3425,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         "</dl>" +
         '<p class="res-note">재약정은 LG U+만 취급합니다 · 신규 견적과 같은 기준으로 비교하지 마세요.</p>' +
         '<p class="res-note"><a class="res-link" href="tel:' + esc(String(CONFIG.company.phone || "").replace(/[^\d+]/g, "")) + '">1833-8859로 별도 문의</a></p>' +
-        '<button type="button" class="res-quote-btn" data-quote-btn="renew" data-quote-key="lg">견적서 PDF 출력 (별도 문의)</button>' +
+        (staff ? '<button type="button" class="res-quote-btn" data-quote-btn="renew" data-quote-key="lg">견적서 PDF 출력 (별도 문의)</button>' : "") +
         (staff ? '<div class="sales-panel" data-sales="lg"><p class="sp-head">재약정 · 별도 문의</p>' +
           '<p class="sp-note">재약정 수수료는 본사 협의 후 정해집니다. 접수 시 예상 정산 수수료는 0원으로 기록됩니다.</p></div>' : "") +
       "</article>";
@@ -3453,7 +3482,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           '<div><dt>지원금</dt><dd><a class="res-link" href="tel:' + esc(CONFIG.company.phone) + '">최대 지원금 별도 상담</a></dd></div>' +
         "</dl>" +
         '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
-        '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '">견적서 PDF 출력</button>' +
+        (staff ? '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '">견적서 PDF 출력</button>' : "") +
         (staff ? salesPanelHtml(r.key, r) : "") +
       "</article>";
     }).join("");
@@ -4116,7 +4145,19 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     $("quotePreview").innerHTML = quoteSheetHtml(QP.model, QP.opts);
   }
 
+  function quoteGate() {
+    if (isStaff() && !repIsBlocked()) return true;
+    if (!isStaff()) {
+      toast("견적서 PDF 출력은 승인된 영업자·관리자만 사용할 수 있습니다. 로그인 후 이용하세요");
+      openPin("sales");
+    } else {
+      toast(repBlockMessage() || "견적서 PDF 출력이 제한된 계정입니다");
+    }
+    return false;
+  }
+
   function openQuote(src) {
+    if (!quoteGate()) return;
     var model = quoteModel(src);
     if (!model) { toast("견적서를 만들 수 없습니다"); return; }
     QP.source = src;
@@ -4140,6 +4181,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function printQuote() {
+    if (!quoteGate()) return;
     if (!QP.model) return;
     var html = quoteSheetHtml(QP.model, quoteOpts());
     if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = html;
@@ -4332,6 +4374,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   var LEAD_FILTER = "all";
   var LEAD_CARRIER = "lg";
   var LEAD_FEE_TOUCHED = false;
+  var LEAD_HANDLING = "direct";
+  var LEAD_CONSTRUCTION = "none";
   var STAFF_TAB = "lead";
 
   function loadLeads() {
@@ -4425,23 +4469,68 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return s.commissionNote || "VAT 별도";
   }
 
+  var LEAD_HANDLING_LABEL = { direct: "직접계약", hq_visit: "본사대면" };
+  var LEAD_HANDLING_FULL = { direct: "영업자 직접 계약", hq_visit: "본사 대면 계약 요청 (조인)" };
+
+  function hqVisitRate() {
+    var v = (CONFIG.sales || {}).hqVisitDeductPerRoom;
+    return Math.max(0, Math.round(num(v == null ? 20000 : v)));
+  }
+
+  /* 본사 대면 계약(조인) 차감: 다회선 신규 · 기준 수수료 > 0 일 때만 실당 차감.
+     SK 수수료 추후 확인(0) · LG 재약정(별도 문의, 0)은 차감 없이 기준 0 유지,
+     소호·기업은 건당 250,000원 유지(차감 없음) — 진행 방식만 기록한다. */
+  function leadHqDeduct(q, base) {
+    if (LEAD_HANDLING !== "hq_visit") return 0;
+    if (!q || q.kind === "soho" || q.kind === "renew") return 0;
+    if (Math.max(0, num(base)) <= 0) return 0;
+    return Math.round(hqVisitRate() * Math.max(1, num(q.rooms) || 1));
+  }
+
+  function leadConstructionFee() {
+    if (LEAD_CONSTRUCTION !== "requested") return 0;
+    return Math.max(0, Math.round(num($("leadConstructionFee") ? $("leadConstructionFee").value : 0)));
+  }
+
+  /* 실지급 = max(0, (기준수수료 - 본사대면차감) - 구내공사비 - 고객지원금) */
   function leadFeeSplit() {
     var base = Math.max(0, Math.round(num($("leadFee") ? $("leadFee").value : 0)));
     var cf = Math.max(0, Math.round(num($("leadCustomerFee") ? $("leadCustomerFee").value : 0)));
-    var net = Math.max(0, base - cf);
-    return { base: base, customerFee: cf, net: net, over: cf > base, diff: Math.max(0, cf - base) };
+    var q = leadQuote();
+    var hq = leadHqDeduct(q, base);
+    var build = leadConstructionFee();
+    var payable = Math.max(0, base - hq);
+    var net = Math.max(0, payable - build - cf);
+    var claim = cf + build;
+    return {
+      base: base, hq: hq, construction: build, customerFee: cf, net: net,
+      over: claim > payable, diff: Math.max(0, claim - payable)
+    };
   }
 
   function renderLeadFeeSplit(split) {
     var s = split || leadFeeSplit();
+    if (s.hq == null) s.hq = 0;
+    if (s.construction == null) s.construction = 0;
     if ($("leadBaseOut")) $("leadBaseOut").textContent = won(s.base);
+    if ($("leadHqOut")) $("leadHqOut").textContent = s.hq > 0 ? "-" + won(s.hq) : "0원";
+    if ($("leadConstructionOut")) $("leadConstructionOut").textContent = s.construction > 0 ? "-" + won(s.construction) : "0원";
     if ($("leadCustomerOut")) $("leadCustomerOut").textContent = won(s.customerFee);
     if ($("leadNetOut")) $("leadNetOut").textContent = won(s.net);
+    if ($("leadHqLabel")) $("leadHqLabel").textContent = "본사 대면 차감 (-" + fmt(hqVisitRate()) + "/실)";
+    if ($("leadHqRow")) $("leadHqRow").hidden = (LEAD_HANDLING !== "hq_visit");
+    if ($("leadConstructionRow")) $("leadConstructionRow").hidden = (LEAD_CONSTRUCTION !== "requested");
     if ($("leadNetFeeField")) $("leadNetFeeField").value = String(s.net);
     if ($("leadBaseFeeField")) $("leadBaseFeeField").value = String(s.base);
+    if ($("leadHqDeductField")) $("leadHqDeductField").value = String(s.hq);
+    if ($("leadHandlingField")) $("leadHandlingField").value = LEAD_HANDLING;
+    if ($("leadConstructionField")) $("leadConstructionField").value = LEAD_CONSTRUCTION;
     if ($("leadCustomerWarn")) {
       if (s.over) {
-        $("leadCustomerWarn").textContent = "고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요) · 초과 " + won(s.diff) + " · 실지급 0원";
+        var msg = (s.hq > 0 || s.construction > 0)
+          ? "차감 합계(본사 대면 · 구내공사 · 고객 지원금)가 기준 수수료를 초과합니다 (본사 확인 필요) · 초과 " + won(s.diff) + " · 실지급 0원"
+          : "고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요) · 초과 " + won(s.diff) + " · 실지급 0원";
+        $("leadCustomerWarn").textContent = msg;
         $("leadCustomerWarn").setAttribute("data-tone", "warn");
         $("leadCustomerWarn").hidden = false;
       } else {
@@ -4451,8 +4540,44 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return s;
   }
 
+  function syncHandlingChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-handling]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-handling") === LEAD_HANDLING ? "true" : "false");
+    });
+    if ($("leadHandlingNote")) {
+      $("leadHandlingNote").textContent = LEAD_HANDLING === "hq_visit"
+        ? "고객 조인 후 본사 대면 계약 · 다회선 호실당 -" + fmt(hqVisitRate()) + "원 차감 (소호·기업 건당 수수료는 차감 없음)"
+        : "영업자 직접 계약 · 본인이 직접 계약서 작성 · 원래 수수료 적용 (0원 차감)";
+      $("leadHandlingNote").setAttribute("data-tone", LEAD_HANDLING === "hq_visit" ? "warn" : "");
+    }
+  }
+
+  function syncConstructionChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-construction]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-construction") === LEAD_CONSTRUCTION ? "true" : "false");
+    });
+    var on = LEAD_CONSTRUCTION === "requested";
+    if ($("leadConstructionFeeField")) $("leadConstructionFeeField").hidden = !on;
+    if ($("leadConstructionNote")) $("leadConstructionNote").hidden = !on;
+    if ($("leadConstructionField")) $("leadConstructionField").value = LEAD_CONSTRUCTION;
+  }
+
+  function setLeadHandling(v) {
+    LEAD_HANDLING = (v === "hq_visit") ? "hq_visit" : "direct";
+    syncHandlingChips();
+    syncLeadQuote();
+  }
+
+  function setLeadConstruction(v) {
+    LEAD_CONSTRUCTION = (v === "requested") ? "requested" : "none";
+    syncConstructionChips();
+    syncLeadQuote();
+  }
+
   function syncLeadQuote() {
     if (!$("leadQuote")) return;
+    syncHandlingChips();
+    syncConstructionChips();
     if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) {
       var rq = leadRenewQuote();
       if ($("leadCarrierField")) $("leadCarrierField").value = "lg";
@@ -4462,7 +4587,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if ($("leadFee")) { $("leadFee").value = "0"; $("leadFee").placeholder = "재약정 · 별도 문의"; }
       if ($("leadCustomerFee")) $("leadCustomerFee").value = "0";
       if ($("leadFeeField")) $("leadFeeField").value = "0";
-      renderLeadFeeSplit({ base: 0, customerFee: 0, net: 0, over: false, diff: 0 });
+      renderLeadFeeSplit({ base: 0, hq: 0, construction: 0, customerFee: 0, net: 0, over: false, diff: 0 });
       $("leadQuote").innerHTML = "<b>" + esc(rq.name) + "</b> · " + esc(rq.detail) +
         "<br>월 요금·지원금 <b>별도 문의 (1833-8859)</b>" +
         "<br>기준 수수료 <b>0원</b> · 고객 지원금 <b>0원</b>" +
@@ -4486,11 +4611,25 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("leadFee")) $("leadFee").placeholder = num(fee) > 0 ? "자동 계산" : "추후 확인 (본사 문의)";
     var split = renderLeadFeeSplit();
     if ($("leadFeeField")) $("leadFeeField").value = String(split.net);
+    var handlingHtml = "계약 진행 <b>" + esc(LEAD_HANDLING_FULL[LEAD_HANDLING]) + "</b>";
+    if (LEAD_HANDLING === "hq_visit") {
+      if (split.hq > 0) handlingHtml += " · 다회선 실당 -" + fmt(hqVisitRate()) + "원 차감 (" + fmt(q.rooms || 1) + "실)";
+      else if (q.kind === "soho") handlingHtml += " · 소호·기업 건당 수수료는 차감 없음";
+      else handlingHtml += " · 다회선 실당 -2만 차감 기준 (기준 수수료 0원/별도 문의)";
+    }
+    if (LEAD_CONSTRUCTION === "requested") {
+      handlingHtml += "<br>구내공사 <b>요청</b> · 본사 확정 공사비 차감 후 정산" +
+        (split.construction > 0 ? " (입력 -" + fmt(split.construction) + "원)" : "");
+    }
     $("leadQuote").innerHTML = "<b>" + esc(q.name) + "</b> · " + esc(q.detail) + "<br>월 <b>" +
       fmt(q.monthly) + "원</b> (VAT 포함) · " + esc(q.install === null ? "설치비 상담" : (q.install === 0 ? "설치비 무상" : "설치비 " + won(q.install))) +
-      "<br>기준 수수료 <b>" + fmt(split.base) + "원</b> · 고객 지원금 <b>" + fmt(split.customerFee) + "원</b>" +
+      "<br>기준 수수료 <b>" + fmt(split.base) + "원</b>" +
+      (split.hq > 0 ? " · 본사 대면 차감 <b>-" + fmt(split.hq) + "원</b>" : "") +
+      (split.construction > 0 ? " · 구내공사비 <b>-" + fmt(split.construction) + "원</b>" : "") +
+      " · 고객 지원금 <b>" + fmt(split.customerFee) + "원</b>" +
       "<br>실지급 정산금 <b>" + fmt(split.net) + "원</b> (VAT 별도)" +
-      (split.over ? '<br><span class="lead-fee-warn">고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요)</span>' : "") +
+      "<br>" + handlingHtml +
+      (split.over ? '<br><span class="lead-fee-warn">' + (split.hq > 0 || split.construction > 0 ? "차감 합계(본사 대면 · 구내공사 · 고객 지원금)" : "고객 지원금") + "이 기준 수수료를 초과합니다 (본사 확인 필요)</span>" : "") +
       (note ? '<br><span class="lead-fee-warn">' + esc(note) + "</span>" : "");
     if ($("leadFeeNotice")) {
       var warn = q.kind === "soho" || num(fee) <= 0;
@@ -4542,6 +4681,35 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return Math.max(0, Math.round(num(l && l.customerFee)));
   }
 
+  function leadHqDeductOf(l) {
+    return Math.max(0, Math.round(num(l && l.hqDeduct)));
+  }
+
+  function leadConstructionOf(l) {
+    return Math.max(0, Math.round(num(l && l.constructionFee)));
+  }
+
+  function leadHandlingText(l) {
+    if (!l || l.handling !== "hq_visit") return "직접계약";
+    return leadHqDeductOf(l) > 0 ? "본사대면(-2만/실)" : "본사대면";
+  }
+
+  function leadHandlingBadge(l) {
+    var hq = !!(l && l.handling === "hq_visit");
+    return '<b class="lead-handling' + (hq ? " hq" : "") + '">' + esc(leadHandlingText(l)) + "</b>";
+  }
+
+  function leadConstructionBadge(l) {
+    return (l && l.construction === "requested") ? '<b class="lead-handling hq">구내공사</b>' : "";
+  }
+
+  function leadDeductLine(l) {
+    var hq = leadHqDeductOf(l);
+    var build = leadConstructionOf(l);
+    return (hq > 0 ? " · 본사 대면 차감 <span class=\"lead-fee\">-" + won(hq) + "</span>" : "") +
+      (build > 0 ? " · 구내공사 차감 <span class=\"lead-fee\">-" + won(build) + "</span>" : "");
+  }
+
   function sumFee(list, onlySettled) {
     return list.reduce(function (a, l) {
       if (onlySettled && l.status !== "settled") return a;
@@ -4570,6 +4738,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     }, 0);
   }
 
+  function sumHqDeduct(list) {
+    return list.reduce(function (a, l) {
+      if (l.status === "cancelled") return a;
+      return a + leadHqDeductOf(l);
+    }, 0);
+  }
+
+  function sumConstructionFee(list) {
+    return list.reduce(function (a, l) {
+      if (l.status === "cancelled") return a;
+      return a + leadConstructionOf(l);
+    }, 0);
+  }
+
   function statsCardsHtml(list) {
     var pending = 0, opened = 0, settled = 0, claw = 0;
     list.forEach(function (l) {
@@ -4587,7 +4769,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       ["실지급 정산 완료 (VAT 별도)", won(sumFee(list, true)), true],
       ["환수 " + claw + "건 (VAT 별도)", won(sumClawback(list)), true],
       ["총 기준 수수료 (VAT 별도)", won(sumBaseFee(list)), false],
-      ["고객 지원금 합계", won(sumCustomerFee(list)), false]
+      ["고객 지원금 합계", won(sumCustomerFee(list)), false],
+      ["본사 대면 차감 합계", won(sumHqDeduct(list)), false],
+      ["구내공사비 차감 합계", won(sumConstructionFee(list)), false]
     ];
     return cards.map(function (c) {
       return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
@@ -4642,10 +4826,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + "영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · 영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
-          "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span> · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
+          "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" + adminHtml +
@@ -4684,10 +4868,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   function setLeadFee(id, fee) {
     for (var i = 0; i < LEADS.length; i++) {
       if (LEADS[i].id === id) {
-        LEADS[i].fee = Math.max(0, Math.round(fee));
+        var l = LEADS[i];
+        var net = Math.max(0, Math.round(num(fee)));
+        var base = leadBase(l);
+        l.baseFee = base;
+        l.fee = net;
+        l.netFee = net;
+        if (base > 0) l.customerFee = Math.max(0, base - leadHqDeductOf(l) - leadConstructionOf(l) - net);
         persistLeads();
         renderStaff();
-        toast("정산금을 " + won(fee) + "으로 저장했습니다");
+        renderAdminLeads();
+        toast("정산금을 " + won(net) + "으로 저장했습니다");
         return;
       }
     }
@@ -4701,9 +4892,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var phone = $("leadCustomerPhone") ? $("leadCustomerPhone").value.trim() : "";
     var addr = $("leadAddress") ? $("leadAddress").value.trim() : "";
     var memo = $("leadMemo") ? $("leadMemo").value.trim() : "";
-    var baseFee = Math.max(0, Math.round(num($("leadFee") ? $("leadFee").value : commissionFor(q))));
-    var customerFee = Math.max(0, Math.round(num($("leadCustomerFee") ? $("leadCustomerFee").value : 0)));
-    var fee = Math.max(0, baseFee - customerFee);
+    if ($("leadFee") && String($("leadFee").value).trim() === "") $("leadFee").value = String(commissionFor(q));
+    var split = leadFeeSplit();
     var lines = ["[" + CONFIG.company.name + " 영업 접수]"];
     lines.push("· 영업자: " + (name || "이름 미입력") + (org ? " (" + org + ")" : ""));
     lines.push("· 고객: " + (customer || "고객명 미입력") + (phone ? " / " + phone : ""));
@@ -4711,7 +4901,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     lines.push("· 견적: " + q.name + " · " + q.detail);
     lines.push("· 월 " + won(q.monthly) + " (VAT 포함) · " +
       (q.install === null ? "설치비 상담" : (q.install === 0 ? "설치비 무상" : "설치비 " + won(q.install))));
-    lines.push("· 기준 수수료: " + won(baseFee) + " / 고객 지원금: " + won(customerFee) + " / 실지급 정산금: " + won(fee));
+    lines.push("· 계약 진행: " + LEAD_HANDLING_FULL[LEAD_HANDLING] + (split.hq > 0 ? " (본사 대면 차감 -" + won(split.hq) + ")" : ""));
+    lines.push("· 구내공사: " + (LEAD_CONSTRUCTION === "requested" ? "요청 · 공사비 차감 -" + won(split.construction) : "없음"));
+    lines.push("· 기준 수수료: " + won(split.base) + " / 고객 지원금: " + won(split.customerFee) + " / 실지급 정산금: " + won(split.net));
     if (memo) lines.push("· 메모: " + memo);
     lines.push("본사 " + CONFIG.company.phone);
     return lines.join("\n");
@@ -4722,7 +4914,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       if ($(id)) $(id).value = "";
     });
     if ($("leadCustomerFee")) $("leadCustomerFee").value = "0";
+    if ($("leadConstructionFee")) $("leadConstructionFee").value = "0";
     LEAD_FEE_TOUCHED = false;
+    LEAD_HANDLING = "direct";
+    LEAD_CONSTRUCTION = "none";
+    syncHandlingChips();
+    syncConstructionChips();
     syncLeadQuote();
   }
 
@@ -4759,9 +4956,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (!phone) { toast("고객 연락처를 입력하세요"); if ($("leadCustomerPhone")) $("leadCustomerPhone").focus(); return; }
 
     var q = leadQuote();
-    var baseFee = Math.max(0, Math.round(num($("leadFee") ? $("leadFee").value : commissionFor(q))));
-    var customerFee = Math.max(0, Math.round(num($("leadCustomerFee") ? $("leadCustomerFee").value : 0)));
-    var fee = Math.max(0, baseFee - customerFee);
+    if ($("leadFee") && String($("leadFee").value).trim() === "") $("leadFee").value = String(commissionFor(q));
+    var split = leadFeeSplit();
     var lead = {
       id: newLeadId(),
       at: stampNow(),
@@ -4778,10 +4974,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       monthly: q.monthly,
       install: q.install,
       rooms: q.rooms,
-      fee: fee,
-      baseFee: baseFee,
-      customerFee: customerFee,
-      netFee: fee,
+      fee: split.net,
+      baseFee: split.base,
+      hqDeduct: split.hq,
+      hqRate: hqVisitRate(),
+      handling: LEAD_HANDLING,
+      handlingLabel: LEAD_HANDLING_LABEL[LEAD_HANDLING],
+      construction: LEAD_CONSTRUCTION,
+      constructionFee: split.construction,
+      customerFee: split.customerFee,
+      netFee: split.net,
       contract: (q.kind === "renew") ? "renew" : "new",
       status: "pending"
     };
@@ -4846,6 +5048,21 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         syncLeadQuote();
       });
     }
+    if ($("leadConstructionFee")) {
+      $("leadConstructionFee").addEventListener("input", function () {
+        syncLeadQuote();
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-handling]"), function (b) {
+      b.addEventListener("click", function () {
+        setLeadHandling(b.getAttribute("data-lead-handling"));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-construction]"), function (b) {
+      b.addEventListener("click", function () {
+        setLeadConstruction(b.getAttribute("data-lead-construction"));
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
       b.addEventListener("click", function () {
         var wantKey = b.getAttribute("data-lead-carrier");
@@ -5764,15 +5981,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + "영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
+        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · 영업자: " + esc(l.agentName) + (l.agentOrg ? " (" + esc(l.agentOrg) + ")" : "") +
           (l.agentCode ? " · 코드 " + esc(l.agentCode) : "") +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" +
-          "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span> · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
+          "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           "<br>실지급 정산금 (VAT 별도) <span class=\"lead-fee\">" + won(l.fee) + "</span>" +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
         '<div class="lead-admin">' + btns +
+          '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
           '<label class="lb-num"><span>고객 지원금</span><input type="number" min="0" step="10000" data-al-customer-fee="' + esc(l.id) + '" value="' + leadCustomerFee(l) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
           '<label class="lb-num"><span>실지급 정산금</span><input type="number" min="0" step="10000" data-al-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
         "</div>" +
@@ -5789,6 +6007,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         var id = b.getAttribute("data-al-apply");
         var inp = box.querySelector('[data-al-fee="' + id + '"]');
         setLeadFee(id, inp ? num(inp.value) : 0);
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-const-apply]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-al-const-apply");
+        var inp = box.querySelector('[data-al-construction-fee="' + id + '"]');
+        setLeadConstructionFee(id, inp ? num(inp.value) : 0);
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-cf-apply]"), function (b) {
@@ -5821,7 +6046,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         LEADS[i].baseFee = base;
         LEADS[i].fee = net;
         LEADS[i].netFee = net;
-        if (base > 0) LEADS[i].customerFee = Math.max(0, base - net);
+        if (base > 0) LEADS[i].customerFee = Math.max(0, base - leadHqDeductOf(LEADS[i]) - leadConstructionOf(LEADS[i]) - net);
         persistLeads();
         renderStaff();
         renderAdminLeads();
@@ -5838,12 +6063,29 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         var b = leadBase(LEADS[i]);
         LEADS[i].baseFee = b;
         LEADS[i].customerFee = c;
-        LEADS[i].fee = Math.max(0, b - c);
+        LEADS[i].fee = Math.max(0, b - leadHqDeductOf(LEADS[i]) - leadConstructionOf(LEADS[i]) - c);
         LEADS[i].netFee = LEADS[i].fee;
         persistLeads();
         renderStaff();
         renderAdminLeads();
         toast("고객 지원금을 " + won(c) + "으로 저장했습니다 · 실지급 " + won(LEADS[i].fee));
+        return;
+      }
+    }
+  }
+
+  function setLeadConstructionFee(id, constructionFee) {
+    for (var i = 0; i < LEADS.length; i++) {
+      if (LEADS[i].id === id) {
+        var v = Math.max(0, Math.round(num(constructionFee)));
+        LEADS[i].constructionFee = v;
+        LEADS[i].construction = v > 0 ? "requested" : LEADS[i].construction;
+        LEADS[i].fee = Math.max(0, leadBase(LEADS[i]) - leadHqDeductOf(LEADS[i]) - v - leadCustomerFee(LEADS[i]));
+        LEADS[i].netFee = LEADS[i].fee;
+        persistLeads();
+        renderStaff();
+        renderAdminLeads();
+        toast("구내공사비를 " + won(v) + "으로 저장했습니다 · 실지급 " + won(LEADS[i].fee));
         return;
       }
     }
@@ -5859,12 +6101,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function leadsCsv(list) {
     var head = ["id", "접수일시", "영업자", "소속", "코드", "고객명", "연락처", "주소", "통신사", "견적", "월요금", "설치비",
-      "기준수수료", "고객지원금", "실지급정산금", "상태", "메모"];
+      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "상태", "메모"];
     var rows = [head];
     list.forEach(function (l) {
       rows.push([l.id, l.at, l.agentName, l.agentOrg, l.agentCode, l.customerName, l.customerPhone, l.address,
         l.carrier, l.detail, l.monthly, l.install == null ? "" : l.install,
-        leadBase(l), leadCustomerFee(l), l.fee, statusLabel(l.status), l.memo]);
+        leadBase(l), leadHandlingText(l), leadHqDeductOf(l),
+        (l.construction === "requested" ? "구내공사 요청" : "없음"), leadConstructionOf(l),
+        leadCustomerFee(l), l.fee, statusLabel(l.status), l.memo]);
     });
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
   }
@@ -5895,12 +6139,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (!LEAD_STATUS_LABEL[status]) status = "pending";
     var install = raw.install;
     var customerFee = Math.max(0, Math.round(num(raw.customerFee)));
+    var hqRaw = String(raw.handling != null ? raw.handling : (raw.handlingLabel || "")).trim();
+    var handling = (hqRaw === "hq_visit" || hqRaw === "hq" || hqRaw.indexOf("본사") >= 0) ? "hq_visit" : "direct";
+    var constRaw = String(raw.construction != null ? raw.construction : "").trim();
+    var construction = (constRaw === "requested" || constRaw.indexOf("요청") >= 0) ? "requested" : "none";
+    var constructionFee = Math.max(0, Math.round(num(raw.constructionFee)));
+    var hqDeduct = Math.max(0, Math.round(num(raw.hqDeduct)));
     var rawNet = (raw.fee != null && raw.fee !== "") ? num(raw.fee)
       : ((raw.netFee != null && raw.netFee !== "") ? num(raw.netFee) : null);
     var baseFee = (raw.baseFee != null && raw.baseFee !== "")
       ? Math.max(0, Math.round(num(raw.baseFee)))
-      : (rawNet != null ? Math.max(0, Math.round(rawNet + customerFee)) : 0);
-    var fee = rawNet != null ? Math.max(0, Math.round(rawNet)) : Math.max(0, baseFee - customerFee);
+      : (rawNet != null ? Math.max(0, Math.round(rawNet + customerFee + constructionFee + hqDeduct)) : 0);
+    var fee = rawNet != null ? Math.max(0, Math.round(rawNet)) : Math.max(0, baseFee - hqDeduct - constructionFee - customerFee);
     return {
       id: String(raw.id || newLeadId()),
       at: String(raw.at || stampNow()),
@@ -5919,6 +6169,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       rooms: num(raw.rooms),
       fee: fee,
       baseFee: baseFee,
+      hqDeduct: hqDeduct,
+      hqRate: Math.max(0, Math.round(num(raw.hqRate))),
+      handling: handling,
+      handlingLabel: LEAD_HANDLING_LABEL[handling],
+      construction: construction,
+      constructionFee: constructionFee,
       customerFee: customerFee,
       netFee: fee,
       status: status
@@ -5947,7 +6203,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             agentCode: r[H["코드"]], customerName: r[H["고객명"]], customerPhone: r[H["연락처"]],
             address: r[H["주소"]], carrier: r[H["통신사"]], detail: r[H["견적"]],
             monthly: r[H["월요금"]], install: r[H["설치비"]],
-            baseFee: r[H["기준수수료"]], customerFee: r[H["고객지원금"]], fee: r[H["실지급정산금"]],
+            baseFee: r[H["기준수수료"]],
+            handling: (H["계약진행"] != null ? r[H["계약진행"]] : ""),
+            hqDeduct: (H["본사대면차감"] != null ? r[H["본사대면차감"]] : ""),
+            construction: (H["구내공사"] != null ? r[H["구내공사"]] : ""),
+            constructionFee: (H["구내공사비"] != null ? r[H["구내공사비"]] : ""),
+            customerFee: r[H["고객지원금"]], fee: r[H["실지급정산금"]],
             status: r[H["상태"]], memo: r[H["메모"]]
           };
         }
@@ -6054,6 +6315,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         ["sales.sk.commission", "SK 실당 수수료 (확정 시 입력)"],
         ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"], ["sales.kt.base", "KT 기준 실수"],
         ["sales.kt.commission", "KT 실당 수수료"]
+      ]
+    },
+    {
+      pane: "multi", title: "본사 대면 계약 차감 (다회선 실당)",
+      fields: [
+        ["sales.hqVisitDeductPerRoom", "본사 대면 계약 요청 시 실당 차감 (원)"]
       ]
     },
     {
@@ -6940,6 +7207,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       quoteModel: quoteModel,
       quoteSheetHtml: quoteSheetHtml,
       leadFeeSplit: leadFeeSplit,
+      hqVisitRate: hqVisitRate,
+      setLeadHandling: setLeadHandling,
+      setLeadConstruction: setLeadConstruction,
+      setLeadConstructionFee: setLeadConstructionFee,
+      quoteGate: quoteGate,
       migrateConfig: migrateConfig
     };
   }
