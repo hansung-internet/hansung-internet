@@ -2525,7 +2525,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .trend-title b{font-size:15px}
   .trend-title span{font-size:10.8px}
   .trend-tab{padding:6px 10px;font-size:10.6px}
-  .trend-tip{font-size:10.4px;min-width:118px}
+  .trend-tip{font-size:10px;min-width:0;max-width:56%;white-space:normal;padding:6px 8px}
 }
 @media (prefers-reduced-motion: reduce){
   .trend-line{animation:none !important;stroke-dashoffset:0 !important}
@@ -2562,7 +2562,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .share-track{margin-top:5px;height:7px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
 .share-bar{display:block;height:100%;width:var(--w,0);border-radius:99px;animation:shareBar 1.15s cubic-bezier(.22,.61,.24,1) both;box-shadow:0 0 12px -2px rgba(255,255,255,.25)}
 @keyframes shareBar{from{width:0}}
-.share-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.share-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
 .share-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:-.01em;color:#C8D4E6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
 .share-tag i{width:6px;height:6px;border-radius:50%}
 @media (max-width:620px){
@@ -8699,7 +8699,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (!listBox) return 0;
     var all = expiryLeadRows("all");
     var counts = { all: all.length }, i;
-    for (i = 0; i < EXPIRY_PRODUCTS.length; i++) counts[EXPIRY_PRODUCTS[i].key] = 0;
+    for (i = 0; i < EXPIRY_PRODUCTS.length; i++) {
+      if (EXPIRY_PRODUCTS[i].key !== "all") counts[EXPIRY_PRODUCTS[i].key] = 0;
+    }
     for (i = 0; i < all.length; i++) counts[all[i].product] = (counts[all[i].product] || 0) + 1;
     if (EXPIRY_FILTER !== "all" && !counts[EXPIRY_FILTER]) EXPIRY_FILTER = "all";
 
