@@ -2118,6 +2118,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .trust-item{background:linear-gradient(180deg,#131E31,#111A2B)}
   .trust-item:hover{background:linear-gradient(180deg,#16233A,#131E31)}
   .trust-card{background:#24324A;border-color:rgba(255,255,255,.07)}
+  .trust-credit{background:linear-gradient(92deg,#20180A,#1B1509 60%,#1E1709);border-top-color:rgba(255,196,80,.16)}
+  .trust-credit-ic{color:#FFD98A;background:linear-gradient(160deg,#3A2B10,#2C2009);box-shadow:inset 0 0 0 1px rgba(255,196,80,.24)}
+  .trust-credit-txt b{color:#FFD98A}
+  .trust-credit-txt span{color:#C8A76B}
   .trust-txt b{color:#F3F5F9}
   .trust-txt span{color:#95A2B8}
   .trust-ic{background:linear-gradient(160deg,#33211A,#2A1B16);color:#FFA183;box-shadow:inset 0 0 0 1px rgba(255,122,77,.2)}
@@ -2154,6 +2158,33 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .lead-fee-split .net.payout b{color:#6EE7B7}
 }
 
+/* ---------- 신뢰 배지 : 전국 다회선 1등 전문점 ---------- */
+.eyebrow.rank{
+  gap:7px;color:#FFE8BE;border-color:rgba(255,196,80,.34);
+  background:linear-gradient(180deg, rgba(255,196,80,.18), rgba(255,150,60,.05));
+  box-shadow:0 12px 28px -20px rgba(2,6,23,.95), inset 0 1px 0 rgba(255,220,150,.26), 0 0 0 1px rgba(255,196,80,.08);
+}
+.eyebrow.rank .ic{width:14px;height:14px;color:#FFC53D;stroke-width:2}
+.trust-credit{
+  grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:13px 20px;border-top:1px solid rgba(15,23,42,.055);
+  background:linear-gradient(92deg,#FFFCF4 0%,#FFF6E6 52%,#FFFDF9 100%);
+}
+.trust-credit-ic{
+  width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  color:#A9700A;background:linear-gradient(160deg,#FFF4D8,#FFE6B4);
+  box-shadow:inset 0 0 0 1px rgba(190,140,20,.26), 0 6px 14px -10px rgba(180,120,10,.7);
+}
+.trust-credit-ic .ic{width:14px;height:14px;stroke-width:2.1}
+.trust-credit-txt{min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1.35}
+.trust-credit-txt b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#7A5310}
+.trust-credit-txt span{font-size:11.5px;font-weight:600;color:#95794B}
+.contact-meta .cm-rank{
+  color:#FFE4B4;font-weight:800;border-color:rgba(255,196,80,.36);
+  background:linear-gradient(180deg, rgba(255,196,80,.20), rgba(255,150,60,.06));
+  box-shadow:inset 0 1px 0 rgba(255,220,150,.22);
+}
+
 /* ---------- 모바일 헤더 : 회사명·방문 pill 잘림 방지 ---------- */
 @media (max-width:480px){
   .wrap{padding:0 14px}
@@ -2178,6 +2209,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .trust-ic .ic{width:16px;height:16px}
   .trust-txt b{font-size:12.5px;letter-spacing:-.03em}
   .trust-txt span{font-size:10.5px;margin-top:2px;letter-spacing:-.01em}
+  .trust-credit{padding:12px 15px;gap:9px}
+  .trust-credit-txt b{font-size:12px}
+  .trust-credit-txt span{font-size:10.5px}
 }
 </style>
 </head>
@@ -2204,6 +2238,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   <symbol id="i-gift" viewBox="0 0 24 24">
     <path d="M4.4 10.4h15.2V20.6H4.4zM2.8 7h18.4v3.4H2.8zM12 7v13.6"/>
     <path d="M12 7S9.6 2.9 7.5 4.2 8.4 7 12 7Zm0 0s2.4-4.1 4.5-2.8S15.6 7 12 7Z"/>
+  </symbol>
+  <symbol id="i-award" viewBox="0 0 24 24">
+    <circle cx="12" cy="9" r="5.6"/>
+    <path d="M8.7 13.4 7.4 21l4.6-2.6L16.6 21l-1.3-7.6"/>
   </symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24">
     <path d="M2.6 9.1a14.2 14.2 0 0 1 18.8 0M6 12.7a9.2 9.2 0 0 1 12 0M9.5 16.3a4.4 4.4 0 0 1 5 0M12 19.7h.01"/>
@@ -2267,11 +2305,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   <span class="hero-aurora" aria-hidden="true"></span>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>전국 설치 · 전 통신사 비교</p>
+      <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
       <h1>건물 규모에 맞춘<br><em>다회선·기업 인터넷</em></h1>
       <p class="hero-sub">
-        원룸·모텔·호텔·펜션·고시원의 다회선 인터넷·TV부터 공장·사무실의 기업용 회선까지.
-        전 통신사 요금과 조건을 한 번에 비교해 전국 어디든 설치해 드립니다.
+        전국 다회선·기업 인터넷 No.1 전문점, 한성정보통신입니다.
+        원룸·모텔·호텔·펜션·고시원의 다회선 인터넷·TV부터 공장·사무실의 기업용 회선까지
+        전 통신사 조건을 한 번에 비교해 전국 어디든 설치합니다.
+        설치부터 사후관리까지 한 담당자가 끝까지 케어합니다.
       </p>
       <div class="hero-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
         <div class="hero-cta-main">
@@ -2352,6 +2392,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <li class="trust-item">
         <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
         <span class="trust-txt"><b>무료 맞춤 견적</b><span>30초면 충분합니다</span></span>
+      </li>
+      <li class="trust-credit">
+        <span class="trust-credit-ic" aria-hidden="true"><svg class="ic"><use href="#i-award"/></svg></span>
+        <span class="trust-credit-txt">
+          <b>전국 다회선 1등 전문점</b>
+          <span>오랜 실적으로 증명된 안심 개통 · 건물주·기업이 먼저 찾는 파트너</span>
+        </span>
       </li>
     </ul>
   </div>
@@ -3196,6 +3243,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       <button type="button" class="btn btn-ghost" id="refOpen">고객 소개하고 정산받기</button>
     </div>
     <div class="contact-meta">
+      <span class="cm-rank">전국 다회선·기업 인터넷 No.1 전문점</span>
+      <span class="cm-rank">설치부터 사후관리까지 전담 케어</span>
       <span>전국 설치</span>
       <span>전 통신사 비교</span>
       <span>무료 맞춤 견적</span>
