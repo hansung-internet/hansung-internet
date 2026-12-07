@@ -2430,6 +2430,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     multi: {
       lg: {
         inet: { "100M": { 3: 25000, 5: 20000 }, "500M": { 3: 30000, 5: 25000 }, "1G": { 3: 35000, 5: 30000 } },
+        stb: 2000,
         tv: {
           value: { 3: [12000, 7000], 5: [10000, 6000] },
           basic: { 3: [13000, 7500], 5: [11000, 6500] },
@@ -2481,7 +2482,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         commissionNote: "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (VAT 별도)",
         payout: "1회성 / 일시불 / 미공제 · LGU+ 전산 개통 완료 기준 익주 금요일 입금",
         install: "공사비·설치비 무상",
-        note: "3년 약정 시 WIFI·4K3 셋탑 개통 전 선택 시 할인(개통 기준 선착순, 한시적 운용). 개통 후 가입 시 대당 월 4,400원 VAT 포함·약정 별도.",
+        note: "4K4 셋탑 기본 포함 · 실당 월 2,000원 (VAT 별도, VAT 포함 2,200원). 3년 약정 시 GIGA Wi-Fi 무상. 약정 이내 해지 시 위약금·셋탑 반환 조건 확인.",
         prepay: [],
         prepayNote: "LG U+ 엑셀 기준 미운용",
         sohoInstall: "인터넷 회선당 36,300원 · TV 대당 19,800원 (VAT 포함, 1회성)",
@@ -2752,17 +2753,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     /* ---- LG U+ (신요금제) ---- */
     var lgInet = num(C.lg.inet[MULTI.speed][t]) * L;
     var lgPair = C.lg.tv[MULTI.grade][t];
-    var lgSupply = lgInet + num(lgPair[0]) * L + num(lgPair[1]) * (n - L);
+    var lgStb = num(C.lg.stb) * n;
+    var lgSupply = lgInet + num(lgPair[0]) * L + num(lgPair[1]) * (n - L) + lgStb;
     res.push({
       key: "lg",
       name: "LG U+",
       supply: lgSupply,
       monthly: Math.round(lgSupply * 1.1),
       install: 0,
-      parts: "인터넷 " + L + "회선 · TV " + n + "대 · GIGA Wi-Fi 무상",
+      parts: "인터넷 " + L + "회선 · TV " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상",
       notes: [
         t + "년 약정 · 공사비·설치비 무상",
-        "4K3 셋탑·GIGA WIFI 개통 전 선택 시 무상",
+        "4K4 셋탑 기본 포함 · 실당 +2,000원 (VAT 별도)",
         "약정 이내 해지 시 위약금"
       ]
     });
@@ -4497,7 +4499,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       fields: [
         ["multi.lg.inet.100M.3", "100M · 3년"], ["multi.lg.inet.100M.5", "100M · 5년"],
         ["multi.lg.inet.500M.3", "500M · 3년"], ["multi.lg.inet.500M.5", "500M · 5년"],
-        ["multi.lg.inet.1G.3", "1G · 3년"], ["multi.lg.inet.1G.5", "1G · 5년"]
+        ["multi.lg.inet.1G.3", "1G · 3년"], ["multi.lg.inet.1G.5", "1G · 5년"],
+        ["multi.lg.stb", "4K4 셋탑 (실당 · VAT 별도)"]
       ]
     },
     {
