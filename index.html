@@ -2848,7 +2848,7 @@ body.mode-agency .topbar-call{display:none}
   body.easy-mode .str p{font-size:17px}
   body.easy-mode .btn{font-size:18px;min-height:56px;padding:16px 24px;border-radius:16px}
   body.easy-mode .btn-sm{font-size:16px;min-height:48px;padding:12px 18px}
-  body.easy-mode .nav a{font-size:17px;padding:11px 14px}
+  body.easy-mode .nav a{font-size:16px;padding:10px 12px;white-space:nowrap}
   body.easy-mode .brand-txt strong{font-size:21px}
   body.easy-mode .visit-pill{font-size:13px;padding:8px 12px}
   body.easy-mode .q-label{font-size:16px;letter-spacing:0;margin-bottom:12px}
@@ -11398,8 +11398,9 @@ body.mode-agency .topbar-call{display:none}
 
   function carrierLeadHtml() {
     var p = primaryCarrierKey();
+    var badge = primaryBadgeText().replace(/^주력\s*추천\s*[·:：-]\s*/, "");
     var others = carrierOrder().filter(function (k) { return k !== p; }).map(function (k) { return CARRIER_LABEL[k]; }).join(" · ");
-    return "<b>주력 추천은 " + esc(CARRIER_LABEL[p]) + "</b> — " + esc(primaryBadgeText()) +
+    return "<b>주력 추천은 " + esc(CARRIER_LABEL[p]) + "</b> — " + esc(badge) +
       " 조건으로 가장 많이 진행합니다. " + esc(others) + "도 같은 조건에서 함께 비교합니다. 표시 금액은 3사 모두 실제 단가표 그대로입니다.";
   }
 
@@ -12931,6 +12932,7 @@ body.mode-agency .topbar-call{display:none}
     { key: "sk", label: "SK브로드밴드", tag: "가성비 최저가", color: "#FF5A2C", pct: 16 }
   ];
 
+  var SHARE_REAL_MIN = 10; /* 실제 접수 10건 이상일 때만 실제 분포, 그 전에는 참고 지표(주력 LG U+ 1순위) */
   function carrierShareRows() {
     var counts = { lg: 0, sk: 0, kt: 0 }, total = 0;
     var all = loadLeads();
@@ -12939,7 +12941,7 @@ body.mode-agency .topbar-call{display:none}
       if (k && counts[k] != null) { counts[k]++; total++; }
     }
     var rows = [], j;
-    if (total >= 3) {
+    if (total >= SHARE_REAL_MIN) {
       for (j = 0; j < SHARE_BASE.length; j++) {
         var b = SHARE_BASE[j];
         rows.push({ key: b.key, label: b.label, tag: b.tag, color: b.color, n: counts[b.key], pct: Math.round((counts[b.key] / total) * 100) });
