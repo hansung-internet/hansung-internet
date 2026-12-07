@@ -2782,6 +2782,9 @@ body.mode-agency .topbar-call{display:none}
 .promo-frame{position:relative;padding:9px;border-radius:24px;background:linear-gradient(158deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%,rgba(230,0,126,.14));border:1px solid rgba(255,255,255,.2);box-shadow:0 34px 70px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.16)}
 .promo-frame video{display:block;width:100%;height:auto;border-radius:17px;background:#0B1220}
 .promo-tag{position:absolute;left:20px;top:19px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:#fff;background:rgba(8,12,22,.6);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.promo-sub{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 34px);margin:0;padding:8px 15px;border-radius:13px;text-align:center;color:#fff;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.55);background:rgba(8,12,22,.5);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 10px 26px -18px rgba(0,0,0,.9);transition:opacity .25s}
+.promo-sub:empty,.promo-sub[hidden]{display:none}
+@media (max-width:560px){ .promo-sub{font-size:11.5px;padding:7px 11px;bottom:46px} }
 body.mode-agency .promo-sec{display:none !important}
 body.easy-mode .promo-desc{font-size:17.5px}
 body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:17px;padding:14px 20px}
@@ -3238,9 +3241,9 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 <section class="promo-sec" id="promo" aria-label="한성정보통신 15초 홍보 영상">
   <div class="wrap promo-in">
     <div class="promo-copy">
-      <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 15초 안내</p>
-      <h2 class="promo-title">15초로 보는<br>한성정보통신</h2>
-      <p class="promo-desc">원룸·모텔·호텔·펜션 다회선부터 공장·사무실 기업 인터넷까지. 3사 비교와 설치 과정을 15초로 정리했습니다.</p>
+      <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 12초 안내</p>
+      <h2 class="promo-title">12초로 보는<br>한성정보통신</h2>
+      <p class="promo-desc">원룸·모텔·호텔·펜션 다회선부터 공장·사무실 기업 인터넷까지. 3사 비교와 설치 과정을 12초로 정리했습니다.</p>
       <div class="promo-actions">
         <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
         <a class="promo-cta" href="#quote">요금 계산하기</a>
@@ -3248,8 +3251,9 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       <p class="promo-note">자동 재생은 소리 없이 시작합니다 · 필요할 때 소리를 켜세요.</p>
     </div>
     <div class="promo-frame">
-      <span class="promo-tag">AI 홍보 영상 · 15초</span>
-      <video id="promoVideo" src="./promo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="한성정보통신 15초 홍보 영상(한글 자막)"></video>
+      <span class="promo-tag">AI 홍보 영상 · 12초</span>
+      <video id="promoVideo" src="./promo.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="한성정보통신 12초 홍보 영상"></video>
+      <p class="promo-sub" id="promoSub" aria-live="off"><span id="promoSubText">원룸·모텔·호텔·펜션 다회선 인터넷</span></p>
     </div>
   </div>
 </section>
@@ -13148,9 +13152,37 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   /* ============================================================
-     AI 홍보 영상 (15초) — 자동 재생은 무음, 필요할 때 소리 켜기
+     AI 홍보 영상 (12초) — 자동 재생은 무음, 필요할 때 소리 켜기
+     · 자막은 영상에 굽지 않고, 재생 시간(ontimeupdate)에 맞춰
+       글래스 자막 바에 표시합니다.
      ============================================================ */
   var PROMO_SOUND_ON = false;
+  var PROMO_CUES = [
+    { at: 0, text: "원룸·모텔·호텔·펜션 다회선 인터넷" },
+    { at: 2.6, text: "LG U+ · KT · SK브로드밴드 3사 요금, 한 번에 비교" },
+    { at: 5.2, text: "설치비 무상 · 지원금 조건까지 함께 확인" },
+    { at: 8.0, text: "한성정보통신 1833-8859 · 전국 설치" }
+  ];
+  var PROMO_SUB_LAST = "";
+
+  function promoSubTextAt(t) {
+    var n = Number(t) || 0;
+    var out = PROMO_CUES[0].text;
+    for (var i = 0; i < PROMO_CUES.length; i++) if (n >= PROMO_CUES[i].at) out = PROMO_CUES[i].text;
+    return out;
+  }
+
+  function syncPromoSub() {
+    var v = $("promoVideo"), el = $("promoSubText"), box = $("promoSub");
+    if (!el) return "";
+    var txt = promoSubTextAt(v ? v.currentTime : 0);
+    if (txt !== PROMO_SUB_LAST) {
+      PROMO_SUB_LAST = txt;
+      el.textContent = txt;
+    }
+    if (box) box.hidden = !txt;
+    return txt;
+  }
 
   function syncPromoSound() {
     var b = $("promoSoundBtn");
@@ -13174,6 +13206,13 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     if ($("promoSoundBtn")) {
       $("promoSoundBtn").addEventListener("click", function () { togglePromoSound(); });
     }
+    var v = $("promoVideo");
+    if (v && v.addEventListener) {
+      v.addEventListener("timeupdate", function () { syncPromoSub(); });
+      v.addEventListener("loadedmetadata", function () { syncPromoSub(); });
+      v.addEventListener("play", function () { syncPromoSub(); });
+    }
+    syncPromoSub();
     syncPromoSound();
   }
 
