@@ -2712,7 +2712,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 1,
+    version: 2,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560"
@@ -2842,13 +2842,45 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return out;
   }
 
+  /* 26.12 요금표 반영: 예전 버전이 저장해 둔 '당시 기본값'만 새 기본값으로 바꾸고,
+     관리자가 직접 고친 값(기본값과 다른 값)은 그대로 둔다. */
+  function migrateConfig(saved) {
+    if (!saved || typeof saved !== "object") return saved;
+    if (num(saved.version) >= 2) return saved;
+    var s = clone(saved);
+    function swap(path, oldVal, newVal) {
+      var cur = getPath(s, path);
+      if (cur == null || num(cur) === oldVal) setPath(s, path, newVal);
+    }
+    function swapText(path, oldText, newText) {
+      var cur = getPath(s, path);
+      if (cur == null || String(cur) === oldText) setPath(s, path, newText);
+    }
+    function ensure(path) {
+      var parts = path.split("."), cur = s;
+      for (var i = 0; i < parts.length - 1; i++) {
+        if (typeof cur[parts[i]] !== "object" || cur[parts[i]] === null) cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+    }
+    swap("sales.lg.cash", 2700000, 2500000);
+    if (getPath(s, "sales.lg.cash5yr") == null) { ensure("sales.lg.cash5yr"); setPath(s, "sales.lg.cash5yr", 3000000); }
+    swap("soho.inet.1.price", 30000, 28000);
+    swap("soho.install.tv", 19800, 20000);
+    if (getPath(s, "multi.kt.wifi") == null) { ensure("multi.kt.wifi"); setPath(s, "multi.kt.wifi", 1000); }
+    swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 19,800원 (VAT 포함, 1회성)", "인터넷 회선당 36,300원 · TV 대당 20,000원 (VAT 포함, 1회성 · 26.12 기준)");
+    swapText("sales.sk.note", "26년 10월 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.", "26.12 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.");
+    s.version = 2;
+    return s;
+  }
+
   function loadConfig() {
     var raw = null;
     try { raw = window.localStorage.getItem(CFG_KEY); } catch (e) { raw = null; }
     if (!raw) return clone(DEFAULTS);
     var saved = null;
     try { saved = JSON.parse(raw); } catch (e) { saved = null; }
-    return saved ? merge(DEFAULTS, saved) : clone(DEFAULTS);
+    return saved ? merge(DEFAULTS, migrateConfig(saved)) : clone(DEFAULTS);
   }
 
   var CONFIG = loadConfig();
@@ -6657,7 +6689,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       printQuote: printQuote,
       quoteModel: quoteModel,
       quoteSheetHtml: quoteSheetHtml,
-      leadFeeSplit: leadFeeSplit
+      leadFeeSplit: leadFeeSplit,
+      migrateConfig: migrateConfig
     };
   }
 })();
