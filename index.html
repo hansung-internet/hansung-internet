@@ -707,6 +707,54 @@ input[type="range"]::-moz-range-thumb{
 
 /* actions & notes */
 .calc-actions{display:grid;gap:8px;margin-top:14px}
+.calc-actions .btn{width:100%}
+.consult-actions .btn-solid,.consult-actions .btn-primary{font-size:15.5px;padding:15px 18px;border-radius:14px}
+.consult-actions.is-closed [data-consult-open]{order:-1}
+.consult-note{
+  display:flex;align-items:flex-start;gap:7px;margin-top:9px;
+  font-size:11.2px;line-height:1.6;color:var(--muted);
+}
+.consult-note .cdot{width:6px;height:6px;border-radius:50%;background:#10B981;flex:0 0 auto;margin-top:6px;box-shadow:0 0 0 3px rgba(16,185,129,.14)}
+.consult-note.is-closed .cdot{background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.consult-note b{color:var(--ink-2);font-weight:800}
+.consult-quote{
+  margin-top:11px;padding:11px 13px;border-radius:12px;
+  background:var(--surface-soft);border:1px solid var(--line);
+  font-size:11.6px;line-height:1.66;color:var(--ink-2);
+}
+.consult-quote .cq-k{display:block;font-size:9.6px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.consult-quote b{color:var(--ink);font-weight:800}
+.consult-quote p + p{margin-top:3px}
+.lead-type{display:inline-block;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);margin-right:4px}
+@media (prefers-color-scheme: dark){
+  .lead-type{background:rgba(255,122,77,.16);color:#FFB59B;border-color:rgba(255,122,77,.36)}
+}
+
+/* 세입자 안내문 문자 (영업자 보드) */
+.notice-grid{display:grid;gap:8px;margin-top:10px}
+.notice-add{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:end;margin-top:10px}
+.notice-add .btn{white-space:nowrap}
+.notice-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.notice-actions .btn{width:auto;padding:10px 13px;font-size:12px;border-radius:10px}
+.notice-summary{margin-top:12px;font-size:11.6px;font-weight:800;color:var(--ink-2)}
+.notice-summary span{color:var(--muted);font-weight:600}
+.notice-list{display:grid;gap:7px;margin-top:8px}
+.notice-item{padding:10px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.notice-item.is-sent{background:#F0FDF4;border-color:#BBF7D0}
+.notice-item-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.notice-item-top b{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.notice-phone{font-family:var(--font-num);font-size:11.8px;color:var(--muted);font-weight:700}
+.notice-sent{margin-left:auto;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
+.notice-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.notice-item-actions .btn{width:auto;padding:8px 11px;font-size:11.5px;border-radius:9px}
+.notice-note{margin-top:10px;font-size:10.8px;line-height:1.65;color:var(--muted)}
+.notice-note b{color:var(--ink-2);font-weight:700}
+.notice-empty{padding:14px 12px;border-radius:12px;border:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+@media (min-width:640px){ .notice-grid{grid-template-columns:minmax(0,1fr) 190px} }
+@media (prefers-color-scheme: dark){
+  .notice-item.is-sent{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.32)}
+  .notice-sent{background:rgba(16,185,129,.18);color:#6EE7B7;border-color:rgba(16,185,129,.34)}
+}
 .btn-solid{
   background:var(--brand);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;
   box-shadow:0 14px 28px -18px rgba(255,90,44,.95);
@@ -1287,10 +1335,11 @@ button.doc-badge.miss{cursor:default}
 .ai-card{
   position:relative;overflow:hidden;border-radius:20px;padding:18px;color:#F2F3F5;
   background:
-    radial-gradient(520px 280px at 92% -10%, rgba(255,90,44,.42), transparent 64%),
-    linear-gradient(165deg,#262A33,#141821 74%);
-  border:1px solid rgba(255,255,255,.09);
-  box-shadow:0 26px 50px -32px rgba(20,22,28,.8);
+    radial-gradient(520px 280px at 92% -10%, rgba(255,90,44,.30), transparent 64%),
+    radial-gradient(420px 260px at 4% 108%, rgba(99,102,241,.20), transparent 66%),
+    linear-gradient(165deg,#101E33,#0B1220 74%);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 24px 48px -30px rgba(2,6,23,.75);
 }
 .ai-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ai-badge{font-size:9.5px;font-weight:800;letter-spacing:.09em;color:#FFB49B;border:1px solid rgba(255,122,77,.5);background:rgba(255,90,44,.16);padding:3px 8px;border-radius:999px}
@@ -2121,12 +2170,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
             <p class="calc-note">
               약정 기간 안에 해지하면 위약금과 할인 반환금이 청구되니 상담 때 함께 확인하세요.
             </p>
-            <div class="calc-actions">
-              <a class="btn btn-solid" href="tel:1833-8859">
+            <div class="calc-actions consult-actions" data-consult-actions>
+              <a class="btn btn-solid" href="tel:1833-8859" data-consult-call>
                 <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span>1833-8859 전화 상담</span>
+                <span data-consult-call-label>1833-8859 전화 상담</span>
               </a>
-              <button type="button" class="btn btn-outline" data-copy="multi">
+              <button type="button" class="btn btn-outline" data-consult-open>상담 신청하기</button>
+              <button type="button" class="btn btn-outline" data-copy="multi" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
                 이 견적 복사
               </button>
@@ -2135,6 +2185,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
                 <p class="copy-box-text"></p>
               </div>
             </div>
+            <p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>
             <p class="sr-only" aria-live="polite" id="liveMulti"></p>
           </div>
         </div>
@@ -2199,13 +2250,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <div class="calc-col">
             <p class="res-label"><span>견적서 미리보기</span><span class="hint">3년 약정 · VAT 별도</span></p>
             <div id="receiptBox"></div>
-            <div class="calc-actions">
-              <a class="btn btn-solid" href="tel:1833-8859">
+            <div class="calc-actions consult-actions" data-consult-actions>
+              <a class="btn btn-solid" href="tel:1833-8859" data-consult-call>
                 <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span>1833-8859 전화 상담</span>
+                <span data-consult-call-label>1833-8859 전화 상담</span>
               </a>
+              <button type="button" class="btn btn-outline" data-consult-open>상담 신청하기</button>
               <button type="button" class="btn btn-outline" id="sohoQuotePdf" hidden data-staff-only>견적서 PDF 출력</button>
-              <button type="button" class="btn btn-outline" data-copy="soho">
+              <button type="button" class="btn btn-outline" data-copy="soho" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
                 견적 조건 복사
               </button>
@@ -2214,6 +2266,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
                 <p class="copy-box-text"></p>
               </div>
             </div>
+            <p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>
             <div class="soho-sales" id="sohoSales" hidden></div>
             <p class="calc-note">
               표시 요금은 <b>3년 약정·VAT 별도 공급가</b> 기준입니다. 설치비와 지원금은 현장 조건과
@@ -2310,6 +2363,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">영업 접수</button>
         <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">영업 정산 현황</button>
         <button type="button" role="tab" data-staff-tab="rep" aria-selected="false">영업자 등록·내 계정</button>
+        <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">세입자 안내문</button>
       </div>
       <div class="rep-gate" id="repGate" hidden>
         <b id="repGateTitle">정지된 계정</b>
@@ -2430,6 +2484,38 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           <p class="admin-note">아직 계정이 없으신가요? 신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 개인 접속코드로 입장할 수 있습니다.</p>
           <button type="button" class="btn btn-solid" id="repJoinBtn">영업자 회원가입 (신상정보 · 서류 등록)</button>
         </div>
+      </div>
+      <div class="staff-panel" id="staffNotice" hidden>
+        <div class="staff-head">
+          <h3>세입자 안내문 문자</h3>
+          <span class="staff-note">호실·연락처를 넣으면 그 직원 안내문이 채워진 문자 앱이 열립니다</span>
+        </div>
+        <div class="notice-grid">
+          <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: 한빛원룸" autocomplete="organization"></label>
+          <label class="lead-field"><span>설치·개통 안내일 (선택)</span><input type="date" id="noticeDate"></label>
+        </div>
+        <label class="lead-field wide" style="margin-top:8px"><span>안내문 템플릿 (자동 입력 · 수정 가능) — {건물명} {호실} {안내일} {영업자명} {전화}</span>
+          <textarea id="noticeTemplate" rows="7" spellcheck="false"></textarea></label>
+        <div class="notice-add">
+          <label class="lead-field"><span>호실</span><input type="text" id="noticeRoom" placeholder="201호"></label>
+          <label class="lead-field"><span>연락처</span><input type="tel" id="noticePhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+          <button type="button" class="btn btn-solid" id="noticeAddBtn">추가</button>
+        </div>
+        <p class="pin-err" id="noticeErr" role="alert"></p>
+        <label class="lead-field wide" style="margin-top:2px"><span>여러 줄로 한번에 붙여넣기 — 한 줄에 “호실 연락처”</span>
+          <textarea id="noticePaste" rows="3" spellcheck="false" placeholder="201호 010-1111-2222&#10;202호 010-3333-4444&#10;203호 010-5555-6666"></textarea></label>
+        <div class="notice-actions">
+          <button type="button" class="btn btn-outline" id="noticePasteAdd">붙여넣은 목록 일괄 추가</button>
+          <button type="button" class="btn btn-outline" id="noticeClear">목록 비우기</button>
+        </div>
+        <p class="notice-summary" id="noticeSummary"><span>아직 추가된 세입자가 없습니다.</span></p>
+        <div class="notice-list" id="noticeList"></div>
+        <div class="notice-actions">
+          <a class="btn btn-solid" id="noticeAll" href="#">전체 연락처 일괄 문자 열기</a>
+        </div>
+        <p class="notice-note">버튼을 누르면 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. 완전 자동 일괄 발송은 추후 서버 문자 API 연동 시 지원됩니다.</p>
+        <p class="notice-note">입력한 호실·연락처는 이 브라우저에만 저장됩니다. 발송은 영업자 휴대폰에서 직접 확인 후 진행해 주세요.</p>
+        <div class="copy-box" id="noticeCopyBox" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
       </div>
     </section>
 
@@ -2845,6 +2931,26 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 
+<div class="modal" id="consultModal" hidden>
+  <div class="modal-back" data-consult-close></div>
+  <div class="modal-card consult-card" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+    <button type="button" class="modal-x" data-consult-close aria-label="닫기">×</button>
+    <p class="modal-kicker">무료 상담 신청</p>
+    <h2 id="consultTitle">상담 신청하기</h2>
+    <p class="modal-desc">지금 보고 계신 견적 조건을 그대로 담아 접수합니다. 성함과 연락처만 입력하시면 담당자가 확인 후 바로 연락드립니다.</p>
+    <div class="consult-quote" id="consultQuote"></div>
+    <form id="consultForm" novalidate>
+      <label class="lead-field"><span>성함 / 업체명 *</span><input type="text" id="consultName" autocomplete="name" placeholder="김OO / 한빛모텔"></label>
+      <label class="lead-field"><span>연락처 *</span><input type="tel" id="consultPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="lead-field"><span>희망 통화시간 · 문의 메모 (선택)</span><input type="text" id="consultMemo" placeholder="예: 오후 3시 이후 / 설치 가능일 문의"></label>
+      <p class="pin-err" id="consultErr" role="alert"></p>
+      <button type="submit" class="btn btn-solid" id="consultSubmit">상담 신청 완료</button>
+    </form>
+    <p class="modal-foot" id="consultDone" hidden>상담 신청이 완료되었습니다. 담당자가 확인 후 빠르게 연락드리겠습니다!</p>
+    <p class="modal-foot">입력하신 연락처는 상담 안내 목적으로만 사용합니다.</p>
+  </div>
+</div>
+
 <div class="modal" id="quoteModal" hidden>
   <div class="modal-back" data-qp-close></div>
   <div class="modal-card qp-card" role="dialog" aria-modal="true" aria-labelledby="qpTitle">
@@ -2953,6 +3059,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     policy: {
       lockPublicCalc: false,
       allowMasterSalesPin: true,
+      consultStartHour: 10,
+      consultEndHour: 21,
       vatNote: "모든 정산 수수료는 VAT 별도입니다 · 기업 다회선은 보증보험료 발급 필수",
       sohoInsuranceNote: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)",
       payoutNote: "정산은 개통 확인 후 익주 금요일 입금 · 3.3% 공제 또는 계산서 발행 (VAT 별도)",
@@ -3315,6 +3423,443 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     document.body.classList.remove("modal-open");
   }
 
+  /* ============================================================
+     CONSULT — 상담 신청 (시간대 자동 전환 · 견적 자동 첨부)
+     상담 가능: 10:00 ~ 21:00 (KST) · 그 외 시간은 상담 신청이 먼저
+     ============================================================ */
+  var CONSULT_DEFAULT_START = 10, CONSULT_DEFAULT_END = 21;
+
+  function clampHour(v, lo, hi, fallback) {
+    if (v == null || v === "") return fallback;
+    var n = Number(v);
+    if (!isFinite(n)) return fallback;
+    n = Math.round(n);
+    if (n < lo) n = lo;
+    if (n > hi) n = hi;
+    return n;
+  }
+
+  function consultHours() {
+    var p = (CONFIG && CONFIG.policy) || {};
+    return {
+      start: clampHour(p.consultStartHour, 0, 23, CONSULT_DEFAULT_START),
+      end: clampHour(p.consultEndHour, 0, 24, CONSULT_DEFAULT_END)
+    };
+  }
+
+  /* 한국 시간(KST, UTC+9) 기준 현재 시각 */
+  function kstHour() {
+    var d = new Date();
+    var utc = d.getTime() + (d.getTimezoneOffset() * 60000);
+    return new Date(utc + 9 * 3600000).getHours();
+  }
+
+  function isConsultOpen(hourOverride) {
+    var w = consultHours();
+    var h = (hourOverride == null || hourOverride === "" || !isFinite(Number(hourOverride)))
+      ? kstHour() : Number(hourOverride);
+    h = ((Math.floor(h) % 24) + 24) % 24;
+    if (w.start === w.end) return true;
+    if (w.start < w.end) return h >= w.start && h < w.end;
+    return h >= w.start || h < w.end;
+  }
+
+  function consultWindowLabel() {
+    var w = consultHours();
+    return pad2(w.start) + ":00~" + (w.end === 0 ? "24" : pad2(w.end)) + ":00";
+  }
+
+  function consultStartLabel() {
+    var s = consultHours().start;
+    if (s === 0) return "자정 이후";
+    if (s < 12) return "오전 " + s + "시";
+    if (s === 12) return "낮 12시";
+    return "오후 " + (s - 12) + "시";
+  }
+
+  function phoneHref() {
+    var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
+    return "tel:" + phone.replace(/[^\d+]/g, "");
+  }
+
+  /* 버튼·안내 문구를 지금 시간대에 맞춰 바꿉니다 (모든 탭 공통)
+     hourOverride는 테스트용 시각 지정(0~23) */
+  function renderConsultCTA(hourOverride) {
+    var open = isConsultOpen(hourOverride);
+    var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
+    var win = consultWindowLabel();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-consult-actions]"), function (box) {
+      var call = box.querySelector("[data-consult-call]");
+      var callLabel = box.querySelector("[data-consult-call-label]");
+      var ask = box.querySelector("[data-consult-open]");
+      if (call) {
+        call.setAttribute("href", phoneHref());
+        call.className = "btn " + (open ? "btn-solid" : "btn-outline");
+      }
+      if (callLabel) callLabel.textContent = open ? phone + " 전화 상담" : phone + " 전화 연결 (상담시간 외)";
+      if (ask) {
+        ask.className = "btn " + (open ? "btn-outline" : "btn-solid");
+        ask.textContent = open ? "상담 신청하기" : "상담 신청하기 (" + consultStartLabel() + " 이후 연락)";
+      }
+      box.classList.toggle("is-closed", !open);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-consult-note]"), function (n) {
+      n.classList.toggle("is-closed", !open);
+      var t = n.querySelector("[data-consult-note-text]");
+      if (!t) return;
+      t.innerHTML = open
+        ? "상담 가능 시간 <b>" + win + "</b> · 지금 전화 주시면 바로 안내해 드립니다."
+        : "<b>현재 상담 시간(" + win + ") 외</b> · 남겨주시면 " + consultStartLabel() + " 이후 순차 연락드립니다.";
+    });
+  }
+
+  /* 지금 선택된 견적을 사람이 읽는 한 줄 요약으로 */
+  function consultSummaryText(q) {
+    q = q || leadQuote();
+    var lines = [];
+    lines.push(q.detail || "");
+    if (q.kind === "renew") lines.push(q.name + " 재약정 · 별도 문의");
+    else if (num(q.monthly) > 0) lines.push(q.name + " 월 " + won(num(q.monthly)) + " (VAT 포함)");
+    if (num(q.rooms) > 1) lines.push("객실·세대 " + num(q.rooms) + "실 기준");
+    if (q.install === 0) lines.push("설치비 무상");
+    else if (num(q.install) > 0) lines.push("설치비 " + won(num(q.install)));
+    return lines.filter(Boolean).join(" · ");
+  }
+
+  function consultSummaryHtml(q) {
+    q = q || leadQuote();
+    var price = q.kind === "renew" ? "재약정 · 별도 문의" : (num(q.monthly) > 0 ? "월 " + won(num(q.monthly)) + " (VAT 포함)" : "요금 상담 후 안내");
+    return '<span class="cq-k">선택하신 견적</span>' +
+      '<p><b>' + esc(q.detail || "") + "</b></p>" +
+      "<p>" + esc(q.name || "") + " · " + esc(price) + (num(q.rooms) > 1 ? " · " + num(q.rooms) + "실 기준" : "") + "</p>";
+  }
+
+  function openConsult() {
+    if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
+    if ($("consultForm")) $("consultForm").hidden = false;
+    if ($("consultDone")) $("consultDone").hidden = true;
+    if ($("consultErr")) $("consultErr").textContent = "";
+    if ($("consultModal")) $("consultModal").hidden = false;
+    document.body.classList.add("modal-open");
+    if ($("consultName")) { try { $("consultName").focus(); } catch (e) {} }
+  }
+
+  function closeConsult() {
+    if ($("consultModal")) $("consultModal").hidden = true;
+    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+  }
+
+  function submitConsult() {
+    var name = $("consultName") ? String($("consultName").value).trim() : "";
+    var phone = normalizePhone($("consultPhone") ? $("consultPhone").value : "");
+    var memo = $("consultMemo") ? String($("consultMemo").value).trim() : "";
+    var err = $("consultErr");
+    function fail(msg, id) {
+      if (err) err.textContent = msg;
+      if (id && $(id)) { try { $(id).focus(); } catch (e) {} }
+      return { ok: false, msg: msg };
+    }
+    if (name.length < 2) return fail("성함 또는 업체명을 입력해 주세요.", "consultName");
+    if (!phone) return fail("연락처를 정확히 입력해 주세요.", "consultPhone");
+
+    var q = leadQuote();
+    var open = isConsultOpen();
+    var summary = consultSummaryText(q);
+    var lead = {
+      id: newLeadId(),
+      at: stampNow(),
+      leadType: "consult",
+      agentName: "",
+      agentOrg: "견적 계산기 상담신청",
+      agentCode: "",
+      agentId: "",
+      customerName: name,
+      customerPhone: phone,
+      address: "",
+      memo: (memo ? memo + " · " : "") + (open
+        ? "상담 가능 시간 내 신청"
+        : "상담 시간 외 신청 · " + consultStartLabel() + " 이후 연락 요청"),
+      carrier: q.name || "",
+      detail: q.detail || "상담 신청",
+      monthly: num(q.monthly),
+      install: q.install == null ? null : num(q.install),
+      rooms: num(q.rooms) || 1,
+      fee: 0,
+      baseFee: 0,
+      hqDeduct: 0,
+      hqRate: 0,
+      handling: "direct",
+      handlingLabel: LEAD_HANDLING_LABEL.direct,
+      construction: "none",
+      constructionFee: 0,
+      customerFee: 0,
+      netFee: 0,
+      contract: (MULTI && MULTI.contract) || "new",
+      productGroup: leadGroupOf({ detail: q.detail || "", kind: q.kind }),
+      quoteSummary: summary,
+      channel: open ? "phone_hours" : "after_hours",
+      status: "pending"
+    };
+    LEADS.unshift(lead);
+    persistLeads();
+    LEAD_FILTER = "all";
+    LEAD_GROUP_FILTER = "all";
+    renderStaff();
+    if (MODE === "admin") renderAdminLeads();
+    if ($("consultForm")) $("consultForm").hidden = true;
+    if ($("consultErr")) $("consultErr").textContent = "";
+    if ($("consultDone")) $("consultDone").hidden = false;
+    toast("상담 신청이 완료되었습니다 · 담당자가 빠르게 연락드립니다");
+    return { ok: true, lead: lead };
+  }
+
+  /* ============================================================
+     NOTICE — 세입자 안내문 문자 (영업자 보드 · 직원 전용)
+     호실·연락처를 모아 SMS 앱을 안내문이 채워진 채로 엽니다.
+     저장은 브라우저(localStorage)에 영업자별로 나누어 보관합니다.
+     ============================================================ */
+  var NOTICE_KEY = "hansung.quote.notice.v1";
+  var NOTICE_DEFAULT_TEMPLATE = "[한성정보통신] {건물명} {호실} 입주민님 안녕하세요.\n" +
+    "건물 인터넷·TV 단체 개통 안내드립니다.\n\n" +
+    "· 개통 예정일: {안내일}\n" +
+    "· 설치: 전 세대 방문 설치 (설치비 무상)\n" +
+    "· 요금: 3년 약정 기준, 지원금은 상담으로 확정\n\n" +
+    "문의: 담당 {영업자명} · {전화}";
+  var NOTICE_STORE = null;
+
+  function noticeOwnerKey() {
+    if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && (ACTIVE_REP.code || ACTIVE_REP.name)) {
+      return "rep:" + (ACTIVE_REP.code || ACTIVE_REP.name);
+    }
+    return MODE === "admin" ? "admin" : "sales";
+  }
+
+  function emptyNotice() {
+    return { building: "", date: "", template: NOTICE_DEFAULT_TEMPLATE, tenants: [] };
+  }
+
+  function noticeStore() {
+    if (NOTICE_STORE) return NOTICE_STORE;
+    var raw = null;
+    try { raw = window.localStorage.getItem(NOTICE_KEY); } catch (e) { raw = null; }
+    var parsed = null;
+    try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = null; }
+    NOTICE_STORE = (parsed && typeof parsed === "object" && parsed.owners) ? parsed : { owners: {} };
+    return NOTICE_STORE;
+  }
+
+  function currentNotice() {
+    var store = noticeStore();
+    var key = noticeOwnerKey();
+    if (!store.owners[key]) store.owners[key] = emptyNotice();
+    var n = store.owners[key];
+    if (!(n.tenants instanceof Array)) n.tenants = [];
+    if (n.template == null) n.template = NOTICE_DEFAULT_TEMPLATE;
+    return n;
+  }
+
+  function persistNotice() {
+    try { window.localStorage.setItem(NOTICE_KEY, JSON.stringify(noticeStore())); return true; }
+    catch (e) { return false; }
+  }
+
+  function noticeDateLabel(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+    if (!m) return String(v || "");
+    return Number(m[1]) + "년 " + Number(m[2]) + "월 " + Number(m[3]) + "일";
+  }
+
+  function noticeRepName() {
+    if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.name) return ACTIVE_REP.name;
+    return (CONFIG.company && CONFIG.company.name) || "한성정보통신";
+  }
+
+  /* {건물명} {호실} {안내일} {영업자명} {전화} 치환 — general=true면 호실 생략(단체 문자) */
+  function noticeTextFor(room, general) {
+    var n = currentNotice();
+    var out = String(n.template || NOTICE_DEFAULT_TEMPLATE)
+      .split("{건물명}").join(String(n.building || "건물명"))
+      .split("{호실}").join(general ? "" : String(room || ""))
+      .split("{안내일}").join(n.date ? noticeDateLabel(n.date) : "추후 안내")
+      .split("{영업자명}").join(noticeRepName())
+      .split("{전화}").join(String((CONFIG.company && CONFIG.company.phone) || "1833-8859"));
+    if (general) out = out.replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n");
+    return out.trim();
+  }
+
+  function smsHref(numbers, body) {
+    var list = (numbers instanceof Array ? numbers : [numbers]).map(function (v) {
+      return String(v == null ? "" : v).replace(/[^\d]/g, "");
+    }).filter(function (v) { return v.length >= 8; });
+    if (!list.length) return "";
+    return "sms:" + list.join(",") + "?body=" + encodeURIComponent(body || "");
+  }
+
+  function renderNotice() {
+    var box = $("noticeList");
+    if (!box) return;
+    var n = currentNotice();
+    if ($("noticeBuilding") && $("noticeBuilding").value !== n.building) $("noticeBuilding").value = n.building;
+    if ($("noticeDate") && $("noticeDate").value !== n.date) $("noticeDate").value = n.date;
+    if ($("noticeTemplate") && $("noticeTemplate").value !== n.template) $("noticeTemplate").value = n.template;
+
+    if (!n.tenants.length) {
+      box.innerHTML = '<p class="notice-empty">호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 안내문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
+    } else {
+      box.innerHTML = n.tenants.map(function (t, i) {
+        var href = smsHref(t.phone, noticeTextFor(t.room));
+        return '<div class="notice-item' + (t.sent ? " is-sent" : "") + '" data-notice-row="' + i + '">' +
+          '<div class="notice-item-top"><b>' + esc(t.room) + '</b>' +
+            '<span class="notice-phone">' + esc(t.phone) + '</span>' +
+            (t.sent ? '<span class="notice-sent">발송 완료</span>' : "") + "</div>" +
+          '<div class="notice-item-actions">' +
+            '<a class="btn btn-solid" href="' + esc(href) + '" data-notice-sms="' + i + '">문자 열기</a>' +
+            '<button type="button" class="btn btn-outline" data-notice-copy="' + i + '">문구 복사</button>' +
+            '<button type="button" class="btn btn-outline" data-notice-sent="' + i + '" aria-pressed="' + (t.sent ? "true" : "false") + '">' + (t.sent ? "발송 완료 ✓" : "발송 완료 체크") + '</button>' +
+            '<button type="button" class="btn btn-outline" data-notice-del="' + i + '">삭제</button>' +
+          "</div></div>";
+      }).join("");
+    }
+
+    var sent = n.tenants.filter(function (t) { return t.sent; }).length;
+    if ($("noticeSummary")) {
+      $("noticeSummary").innerHTML = n.tenants.length
+        ? '<b>' + n.tenants.length + '명</b> · 발송 완료 <b>' + sent + '명</b> <span>· ' + (n.building ? esc(n.building) : "건물명 미입력") + "</span>"
+        : "<span>아직 추가된 세입자가 없습니다.</span>";
+    }
+    var all = $("noticeAll");
+    if (all) {
+      var bulk = n.tenants.length ? smsHref(n.tenants.map(function (t) { return t.phone; }), noticeTextFor("", true)) : "";
+      all.setAttribute("href", bulk || "#");
+      all.className = "btn " + (n.tenants.length ? "btn-solid" : "btn-outline");
+      all.textContent = "전체 연락처 일괄 문자 열기" + (n.tenants.length ? " (" + n.tenants.length + "명)" : "");
+    }
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-notice-copy"));
+        var t = currentNotice().tenants[i];
+        if (t) copyOut(noticeTextFor(t.room), $("noticeCopyBox"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-sent]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-notice-sent"));
+        var t = currentNotice().tenants[i];
+        if (!t) return;
+        t.sent = !t.sent;
+        persistNotice();
+        renderNotice();
+        toast(t.sent ? t.room + " 발송 완료로 표시했습니다" : t.room + " 발송 표시를 해제했습니다");
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-notice-del"));
+        var n2 = currentNotice();
+        var t = n2.tenants[i];
+        if (!t) return;
+        n2.tenants.splice(i, 1);
+        persistNotice();
+        renderNotice();
+        toast(t.room + " 을(를) 목록에서 삭제했습니다");
+      });
+    });
+  }
+
+  /* 호실·연락처 목록에 추가 (중복은 연락처 갱신) */
+  function addNoticeTenant(room, phone) {
+    room = String(room || "").trim();
+    var tel = normalizePhone(phone || "") || loosePhone(phone || "");
+    if (!room) return { ok: false, msg: "호실을 입력해 주세요. (예: 201호)" };
+    if (!tel) return { ok: false, msg: "연락처를 정확히 입력해 주세요. (예: 010-0000-0000)" };
+    if (!/호$|호\s/.test(room) && /^\d+$/.test(room)) room = room + "호";
+    var n = currentNotice();
+    for (var i = 0; i < n.tenants.length; i++) {
+      if (n.tenants[i].room === room) {
+        n.tenants[i].phone = tel;
+        persistNotice();
+        renderNotice();
+        return { ok: true, updated: true };
+      }
+    }
+    n.tenants.push({ id: "T" + String(Date.now()).slice(-7) + n.tenants.length, room: room, phone: tel, sent: false });
+    persistNotice();
+    renderNotice();
+    return { ok: true };
+  }
+
+  function submitNoticeAdd() {
+    var err = $("noticeErr");
+    if (err) err.textContent = "";
+    var room = $("noticeRoom") ? $("noticeRoom").value : "";
+    var phone = $("noticePhone") ? $("noticePhone").value : "";
+    var res = addNoticeTenant(room, phone);
+    if (!res.ok) { if (err) err.textContent = res.msg; return res; }
+    if ($("noticeRoom")) $("noticeRoom").value = "";
+    if ($("noticePhone")) $("noticePhone").value = "";
+    toast(res.updated ? "같은 호실 연락처를 업데이트했습니다" : "세입자를 목록에 추가했습니다");
+    return res;
+  }
+
+  /* “201호 010-1111-2222” 여러 줄 일괄 추가 */
+  function submitNoticePaste() {
+    var box = $("noticePaste");
+    var err = $("noticeErr");
+    if (err) err.textContent = "";
+    if (!box) return { ok: false, added: 0 };
+    var lines = String(box.value || "").split(/\r?\n/);
+    var added = 0, bad = 0;
+    lines.forEach(function (line) {
+      var s = String(line || "").trim();
+      if (!s) return;
+      var m = /^(.*?)[\s,|\t]+([\d\-\s()+]{8,})$/.exec(s);
+      if (!m) { bad++; return; }
+      var r = addNoticeTenant(m[1], m[2]);
+      if (r.ok) added++;
+      else bad++;
+    });
+    if (added) { $("noticePaste").value = ""; toast("세입자 " + added + "명을 추가했습니다"); }
+    if (bad && err) err.textContent = bad + "줄은 호실·연락처를 확인해 주세요.";
+    renderNotice();
+    return { ok: added > 0, added: added, bad: bad };
+  }
+
+  function wireNotice() {
+    if ($("noticeAddBtn")) $("noticeAddBtn").addEventListener("click", submitNoticeAdd);
+    if ($("noticePasteAdd")) $("noticePasteAdd").addEventListener("click", submitNoticePaste);
+    if ($("noticeClear")) $("noticeClear").addEventListener("click", function () {
+      var n = currentNotice();
+      if (!n.tenants.length) return;
+      n.tenants = [];
+      persistNotice();
+      renderNotice();
+      toast("세입자 목록을 비우었습니다");
+    });
+    if ($("noticeRoom")) $("noticeRoom").addEventListener("keydown", function (e) {
+      if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); submitNoticeAdd(); }
+    });
+    if ($("noticePhone")) $("noticePhone").addEventListener("keydown", function (e) {
+      if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); submitNoticeAdd(); }
+    });
+    ["noticeBuilding", "noticeDate"].forEach(function (id) {
+      if (!$(id)) return;
+      $(id).addEventListener("input", function () {
+        var n = currentNotice();
+        if (id === "noticeBuilding") n.building = String($("noticeBuilding").value || "");
+        else n.date = String($("noticeDate").value || "");
+        persistNotice();
+        renderNotice();
+      });
+    });
+    if ($("noticeTemplate")) $("noticeTemplate").addEventListener("input", function () {
+      var n = currentNotice();
+      n.template = String($("noticeTemplate").value || "");
+      persistNotice();
+      renderNotice();
+    });
+  }
+
   function setMode(m) {
     if (m !== "sales" && m !== "admin") m = "customer";
     MODE = m;
@@ -3342,6 +3887,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     applyPolicy();
     renderMulti(true);
     renderSoho();
+    renderQuick();
     if (staff) renderStaff();
     renderRepGate();
     renderRepSelf();
@@ -4522,20 +5068,39 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     });
   }
 
-  /* ---------- copy buttons ---------- */
+  /* ---------- copy buttons (직원·관리자 전용) ---------- */
+  function copyQuoteByKey(which) {
+    if (which === "multi") return copyOut(multiCopyText(), $("copyBoxMulti"));
+    if (which === "soho") return copyOut(sohoCopyText(), $("copyBoxSoho"));
+    if (which === "quick") return copyOut(quickCopyText(), null);
+    return false;
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
     btn.addEventListener("click", function () {
-      var which = btn.getAttribute("data-copy");
-      var text = which === "multi" ? multiCopyText() : sohoCopyText();
-      var box = which === "multi" ? $("copyBoxMulti") : $("copyBoxSoho");
-      copyOut(text, box);
+      copyQuoteByKey(btn.getAttribute("data-copy"));
     });
   });
+
+  /* ---------- 상담 신청 모달 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-consult-open]"), function (b) {
+    b.addEventListener("click", openConsult);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-consult-close]"), function (b) {
+    b.addEventListener("click", closeConsult);
+  });
+  if ($("consultForm")) {
+    $("consultForm").addEventListener("submit", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      submitConsult();
+    });
+  }
 
   /* ============================================================
      QUICK — 간편 견적 · AI 견적 도우미
      ============================================================ */
   var QUICK = { product: "inet_tv", speed: "500M", grade: "value", carrier: "auto", stb: "uhd4", term: 3, install: "new" };
+  var QUICK_PICK = null;
   var PRODUCT_LABEL = { "inet": "인터넷만", "inet_tv": "인터넷+TV", "inet_tv_phone": "인터넷+TV+전화", "tv": "TV만" };
   var STB_LABEL = { "uhd4": "UHD4", "4k3": "4K3", "hd": "HD", "none": "없음" };
   var INSTALL_LABEL = { "new": "신규 설치", "move": "이전 설치", "change": "통신사 변경" };
@@ -4610,6 +5175,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var best = pool[0];
     pool.forEach(function (r) { if (r.monthly < best.monthly) best = r; });
     var rec = QUICK.carrier === "auto" ? best : (quickByKey(QUICK.carrier) || best);
+    QUICK_PICK = rec;
     var auto = QUICK.carrier === "auto";
 
     var cond = [
@@ -4647,13 +5213,33 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
           }).join("") +
         "</div>" +
         '<div class="ai-compare">' + compare + "</div>" +
-        '<div class="ai-cta">' +
-          '<a class="btn btn-light" href="tel:' + esc(CONFIG.company.phone) + '">' +
+        '<div class="ai-cta consult-actions" data-consult-actions>' +
+          '<a class="btn btn-light" href="tel:' + esc(CONFIG.company.phone) + '" data-consult-call>' +
             '<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-phone"/></svg>' +
-            '<span>' + esc(CONFIG.company.phone) + " 전화 연결</span></a>" +
-          '<a class="btn btn-ghost" href="#quote">조건 다시 보기</a>' +
+            '<span data-consult-call-label>' + esc(CONFIG.company.phone) + " 전화 연결</span></a>" +
+          '<button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>' +
+          (isStaff() ? '<button type="button" class="btn btn-ghost" data-copy="quick">견적 조건 복사</button>' : "") +
         "</div>" +
+        '<p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>' +
       "</div>";
+
+    var ask = card.querySelector("[data-consult-open]");
+    if (ask) ask.addEventListener("click", openConsult);
+    var cp = card.querySelector('[data-copy="quick"]');
+    if (cp) cp.addEventListener("click", function () { copyQuoteByKey("quick"); });
+    renderConsultCTA();
+  }
+
+  function quickCopyText() {
+    var rec = QUICK_PICK || quickResults()[0];
+    var lines = [
+      "[한성정보통신 간편 견적]",
+      "상품: " + PRODUCT_LABEL[QUICK.product] + " / " + QUICK.speed + " / " + QUICK.term + "년 약정",
+      "TV: " + (QUICK.product === "inet" ? "미포함" : GRADE_LABEL[QUICK.grade] + " · " + STB_LABEL[QUICK.stb]),
+      "통신사: " + rec.name + " · " + won(rec.monthly) + " (VAT 포함) · " + installText(rec),
+      "대표번호: " + CONFIG.company.phone
+    ];
+    return lines.join("\n");
   }
 
   function syncQuickChips() {
@@ -4962,6 +5548,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function leadReferrerLine(l) {
+    if (l && l.leadType === "consult") {
+      return "견적 계산기에서 상담 신청" + (l.channel === "after_hours" ? " (상담시간 외)" : "");
+    }
     if (l && l.leadType === "referral") {
       return '<b class="lead-referral">고객소개</b> 소개자: ' + esc(l.referrerName || l.agentName || "") +
         (l.referrerPhone ? " (" + esc(l.referrerPhone) + ")" : "") +
@@ -5284,6 +5873,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       }
       return '<div class="lead-item">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
+          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
@@ -5477,6 +6067,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if ($("staffLead")) $("staffLead").hidden = STAFF_TAB !== "lead";
     if ($("staffLedger")) $("staffLedger").hidden = STAFF_TAB !== "ledger";
     if ($("staffRep")) $("staffRep").hidden = STAFF_TAB !== "rep";
+    if ($("staffNotice")) $("staffNotice").hidden = STAFF_TAB !== "notice";
+    renderNotice();
     renderRepGate();
     renderRepSelf();
     renderRepSelect();
@@ -5694,6 +6286,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     renderRepGate();
     renderRepSelf();
     renderRepSelect();
+    renderNotice();
     if ($("modeBarNote") && isStaff() && MODE === "sales") {
       $("modeBarNote").textContent = ACTIVE_REP
         ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
@@ -6381,7 +6974,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
   function adminLeads() {
     return LEADS.filter(function (l) {
-      if (ADMIN_LEAD_REP !== "all" && l.agentName !== ADMIN_LEAD_REP) return false;
+      if (ADMIN_LEAD_REP === "고객상담") {
+        if (l.leadType !== "consult") return false;
+      } else if (ADMIN_LEAD_REP !== "all" && l.agentName !== ADMIN_LEAD_REP) return false;
       if (ADMIN_LEAD_STATUS !== "all" && l.status !== ADMIN_LEAD_STATUS) return false;
       return true;
     });
@@ -6392,6 +6987,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     if (repBox) {
       var names = [];
       LEADS.forEach(function (l) { if (l.agentName && names.indexOf(l.agentName) < 0) names.push(l.agentName); });
+      if (LEADS.some(function (l) { return l.leadType === "consult"; })) names.unshift("고객상담");
       PARTNERS.forEach(function (p) { if (p.name && names.indexOf(p.name) < 0) names.push(p.name); });
       if (ADMIN_LEAD_REP !== "all" && names.indexOf(ADMIN_LEAD_REP) < 0) ADMIN_LEAD_REP = "all";
       var rh = '<button type="button" class="chip" data-al-rep="all" aria-pressed="' + (ADMIN_LEAD_REP === "all" ? "true" : "false") + '">전체</button>';
@@ -6446,6 +7042,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       });
       return '<div class="lead-item" data-al-row="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
+          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
@@ -6620,6 +7217,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     return {
       id: String(raw.id || newLeadId()),
       at: String(raw.at || stampNow()),
+      leadType: (String(raw.leadType || raw.lead_type || "sales").trim() === "consult") ? "consult"
+        : (String(raw.leadType || raw.lead_type || "sales").trim() === "referral" ? "referral" : "sales"),
+      channel: String(raw.channel || "").trim(),
+      quoteSummary: String(raw.quoteSummary || raw.quote_summary || "").trim(),
       agentName: String(raw.agentName || raw.agent_name || "").trim(),
       agentOrg: String(raw.agentOrg || raw.agent_org || "").trim(),
       agentCode: String(raw.agentCode || "").trim(),
@@ -6904,7 +7505,16 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function policyExtraHtml() {
-    return "" + policySheetCardHtml() +
+    var w = consultHours();
+    return "" +
+      '<details class="admin-group" open><summary>상담 가능 시간 (전화 상담 · 자동 전환)</summary>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field"><span>상담 시작 시각 (0~23시)</span><input type="number" inputmode="numeric" min="0" max="23" step="1" data-cfg="policy.consultStartHour"></label>' +
+          '<label class="admin-field"><span>상담 종료 시각 (0~24시)</span><input type="number" inputmode="numeric" min="0" max="24" step="1" data-cfg="policy.consultEndHour"></label>' +
+        "</div>" +
+        '<p class="admin-note">지금 설정: <b>' + consultWindowLabel() + '</b> (한국 시간 기준). 이 시간에는 <b>전화 상담</b>이 우선이고, 그 외 시간에는 계산기 버튼이 <b>상담 신청하기</b>로 바뀝니다. (현재 ' + (isConsultOpen() ? "상담 가능" : "상담 시간 외") + ')</p>' +
+      "</details>" +
+      policySheetCardHtml() +
       '<div class="admin-toggle">' +
         '<div class="admin-toggle-txt"><b>일반 고객 계산기 잠금</b><small>켜면 고객 화면에서 3사·소호 단가 계산기가 숨겨지고, 영업자·관리자 인증 후에만 열립니다. (기본값 꺼짐)</small></div>' +
         '<input type="checkbox" id="lockPublicCalc" data-cfg-toggle="policy.lockPublicCalc">' +
@@ -7262,7 +7872,17 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var lock = !!(CONFIG.policy && CONFIG.policy.lockPublicCalc) && !isStaff();
     if ($("calcShell")) $("calcShell").hidden = lock;
     if ($("calcLocked")) $("calcLocked").hidden = !lock;
+    /* 견적 복사는 직원·관리자만 — 고객 화면에서는 숨김 */
+    var staff = isStaff();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-staff-only="copy"]'), function (el) {
+      el.hidden = !staff;
+    });
+    if (!staff) {
+      if ($("copyBoxMulti")) $("copyBoxMulti").hidden = true;
+      if ($("copyBoxSoho")) $("copyBoxSoho").hidden = true;
+    }
     syncPolicyNotes();
+    renderConsultCTA();
   }
 
   function applyCompanyName() {
@@ -7779,6 +8399,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     document.addEventListener("keydown", function (e) {
       if (e && e.key === "Escape" && $("pinModal") && !$("pinModal").hidden) closePin();
       if (e && e.key === "Escape" && $("referralModal") && $("referralModal").hidden === false) closeReferral();
+      if (e && e.key === "Escape" && $("consultModal") && $("consultModal").hidden === false) closeConsult();
     });
   }
 
@@ -7844,6 +8465,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   wireMode();
   wireQuick();
   wireStaff();
+  wireNotice();
   wireGate();
   batchRenderDocSlots();
   wireQuote();
@@ -7895,6 +8517,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   selectAdminTab("leads");
   setMode(initialMode);
   openModeFromUrl();
+
+  /* 상담 시간대가 바뀌면 버튼도 따라 바뀌도록 1분마다 확인 (테스트 환경 제외) */
+  if (typeof setInterval === "function") {
+    try { setInterval(renderConsultCTA, 60000); } catch (e) {}
+  }
 
   /* expose a tiny hook for the DOM test harness (no effect on the page) */
   if (typeof window !== "undefined") {
@@ -7956,6 +8583,15 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       submitReferral: submitReferral,
       loosePhone: loosePhone,
       leadReferrerLine: leadReferrerLine,
+      isConsultOpen: isConsultOpen,
+      consultHours: consultHours,
+      consultWindowLabel: consultWindowLabel,
+      renderConsultCTA: renderConsultCTA,
+      openConsult: openConsult,
+      closeConsult: closeConsult,
+      submitConsult: submitConsult,
+      consultSummaryText: consultSummaryText,
+      kstHour: kstHour,
       renderVisit: renderVisit,
       visitTodayKey: visitTodayKey,
       loadVisits: loadVisits
