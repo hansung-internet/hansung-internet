@@ -6049,8 +6049,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       $("leadPayoutNote").textContent = s.net <= 0
         ? "정산 지급액 0원 · 실입금 0원 (" + taxModeLabel(taxType) + ")"
         : (taxType === "tax_invoice"
-          ? "세금계산서 발행(+10% VAT) → 실입금 " + won(payout) + "원"
-          : "3.3% 공제(" + (adjust < 0 ? "-" : "+") + fmt(Math.abs(adjust)) + "원) → 실입금 " + won(payout) + "원");
+          ? "세금계산서 발행(+10% VAT) → 실입금 " + won(payout)
+          : "3.3% 공제(" + (adjust < 0 ? "-" : "+") + fmt(Math.abs(adjust)) + "원) → 실입금 " + won(payout));
     }
     if ($("leadTaxField")) $("leadTaxField").value = taxType;
     if ($("leadPayoutField")) $("leadPayoutField").value = String(payout);
