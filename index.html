@@ -847,6 +847,8 @@ body.modal-open{overflow:hidden}
 .sp-rows dd{text-align:right;font-weight:700;word-break:break-word}
 .res-card.best .sp-rows dt{color:#A6ACB8}
 .sp-note{margin-top:6px;font-size:10.5px;line-height:1.6;color:var(--muted)}
+.sp-commission{margin-top:8px;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--brand) 9%,transparent);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);font-size:10.8px;line-height:1.55;font-weight:800;color:var(--ink-2)}
+.res-card.best .sp-commission{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#F2F6FF}
 .res-card.best .sp-note{color:#A6ACB8}
 .sp-box{margin-top:9px;padding-top:9px;border-top:1px solid rgba(224,162,0,.28);display:grid;gap:7px}
 .sp-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;flex-wrap:wrap}
@@ -1062,6 +1064,8 @@ body.modal-open{overflow:hidden}
 @media (min-width:640px){ .lead-form{grid-template-columns:1fr 1fr} }
 .lead-field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .lead-field span{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.lead-fee-note{font-size:10.5px;line-height:1.6;font-weight:800;color:#1a3a7a;background:color-mix(in srgb,var(--brand) 8%,transparent);border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);border-radius:10px;padding:8px 10px;margin:0}
+.lead-fee-note[data-tone="warn"]{color:#8a4b00;background:#FFF6E5;border-color:#F3D08A}
 .lead-field input,.lead-field textarea{
   width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);
   background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;letter-spacing:-.01em;
@@ -1798,7 +1802,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
               <button type="button" class="chip" data-lead-carrier="kt">KT</button>
             </div>
           </div>
-          <label class="lead-field"><span>예상 정산 수수료 (원)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
+          <label class="lead-field"><span>예상 정산 수수료 (원 · VAT 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
+          <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
           <input type="hidden" id="leadQuoteField" name="quote" value="">
@@ -2174,7 +2179,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     },
     sales: {
       lg: {
-        cash: 2700000, voucher: 0, base: 15, commission: 180000,
+        cash: 2700000, voucher: 0, base: 15, commission: 270000, commission5yrAdd: 40000, commissionBasicAdd: 20000,
+        commissionNote: "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (VAT 별도)",
         payout: "1회성 / 일시불 / 미공제 · LGU+ 전산 개통 완료 기준 익주 금요일 입금",
         install: "공사비·설치비 무상",
         note: "3년 약정 시 WIFI·4K3 셋탑 개통 전 선택 시 할인(개통 기준 선착순, 한시적 운용). 개통 후 가입 시 대당 월 4,400원 VAT 포함·약정 별도.",
@@ -2184,7 +2190,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         sohoSupport: "SOHO 지원금은 엑셀에 명시 없음 · 현장 조건 협의"
       },
       sk: {
-        cash: 480000, voucher: 0, base: 12, commission: 40000,
+        cash: 480000, voucher: 0, base: 12, commission: 0,
+        commissionNote: "수수료 추후 확인 (본사 문의) · VAT 별도",
         payout: "1회성 / 일시불 / 3.3% 공제 후 익월 말일 입금",
         install: "1회성 설치비 215,600원 고객부담",
         note: "26년 10월 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.",
@@ -2194,7 +2201,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         sohoSupport: ""
       },
       kt: {
-        cash: 1570000, voucher: 140000, base: 15, commission: 114000,
+        cash: 1570000, voucher: 140000, base: 15, commission: 250000,
+        commissionNote: "250,000원/실 (VAT 별도)",
         payout: "3.3% 공제 또는 계산서 발행 후 개통 익월 20일 입금 · 상품권 140,000원 별도",
         install: "1회성 설치비 213,400원 고객부담 (15실 기준)",
         note: "500M·라이트·HD 셋탑 3년 약정. 30회선 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
@@ -2202,6 +2210,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         prepayNote: "",
         sohoInstall: "",
         sohoSupport: ""
+      },
+      soho: {
+        commission: 250000,
+        note: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)",
+        commissionNote: "보증보험료 포함 · VAT 별도"
       }
     }
   };
@@ -2520,6 +2533,19 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       "36개월 차감 <b>" + won(info.prepayTotal) + "</b> · 약정 종료 후 정상 요금";
   }
 
+  function multiCommissionLabel(key) {
+    var s = CONFIG.sales[key] || {};
+    var per = num(s.commission);
+    if (key === "sk" && per <= 0) return "추후 확인 (본사 문의)";
+    if (key === "lg") {
+      var basic = num(s.commissionBasicAdd);
+      var five = num(s.commission5yrAdd);
+      return won(per) + "/실 (VAT 별도) · 기본형 " + won(per + basic) + "/실" +
+        (five > 0 ? " · 5년 " + won(per + five) + "/실" : "");
+    }
+    return won(per) + "/실 (VAT 별도)";
+  }
+
   function salesPanelHtml(key, r) {
     var s = CONFIG.sales[key] || {};
     var info = salesInfo(key, r);
@@ -2543,8 +2569,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         "<div><dt>엑셀 지원금</dt><dd>" + won(total) + " · " + esc(s.base) + "실 기준</dd></div>" +
         (num(s.voucher) > 0 ? "<div><dt>구성</dt><dd>현금 " + won(s.cash) + " + 상품권 " + won(s.voucher) + "</dd></div>" : "") +
         "<div><dt>지급 조건</dt><dd>" + esc(s.payout) + "</dd></div>" +
+        "<div><dt>다회선 수수료</dt><dd><b>" + esc(multiCommissionLabel(key)) + "</b></dd></div>" +
         "<div><dt>설치비</dt><dd>" + esc(s.install) + "</dd></div>" +
       "</dl>" +
+      (s.commissionNote ? '<p class="sp-commission">' + esc(s.commissionNote) + "</p>" : "") +
       '<p class="sp-note">' + esc(s.note) + "</p>" +
       '<div class="sp-box">' +
         '<div class="sp-line"><span>실당 환산</span><span>' + won(info.perUnit) + " × " + MULTI.n + "실</span></div>" +
@@ -2951,6 +2979,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
     var d = sohoData();
     var s = CONFIG.sales.lg || {};
+    var so = CONFIG.sales.soho || {};
     var support = SOHO_SALES.touched ? Math.max(0, Math.round(num(SOHO_SALES.support))) : 0;
     var net = support > 0 ? Math.max(0, Math.round((d.total * 36 - support) / 36)) : d.total;
 
@@ -2960,7 +2989,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         "<div><dt>엑셀 지원금</dt><dd>" + esc(s.sohoSupport || "명시 없음") + "</dd></div>" +
         "<div><dt>설치비 기준</dt><dd>" + esc(s.sohoInstall || "") + "</dd></div>" +
         "<div><dt>전화·팩스</dt><dd>3년 약정 시 설치비 면제 · 해지 시 대당 22,000원</dd></div>" +
+        "<div><dt>기업 다회선 수수료</dt><dd><b>" + won(num(so.commission) || 250000) + " (VAT 별도)</b></dd></div>" +
       "</dl>" +
+      '<p class="sp-commission" data-soho-notice>' + esc(so.note || "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)") + "</p>" +
       '<div class="sp-box">' +
         '<div class="sp-line"><span>실제 고객 제안 지원금</span><span class="sp-input"><input type="number" min="0" step="10000" value="' +
           support + '" data-soho-support aria-label="소호 제안 지원금"><span>원</span></span></div>' +
@@ -3217,6 +3248,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       var qr = quickByKey(LEAD_CARRIER) || quickResults()[0];
       return {
         key: qr.key, name: qr.name, monthly: qr.monthly, install: qr.install, rooms: 1,
+        term: QUICK.term, grade: QUICK.grade,
         detail: "간편 견적 · " + qr.parts, tvLines: 1
       };
     }
@@ -3224,6 +3256,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
       var d = sohoData();
       return {
         key: "lg", name: "LG U+", monthly: d.total, install: d.install, rooms: 1,
+        kind: "soho",
         detail: "소호·기업 견적 · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : ""),
         tvLines: d.tvLines
       };
@@ -3231,6 +3264,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
     var r = findRes(LEAD_CARRIER) || calcMulti()[0];
     return {
       key: r.key, name: r.name, monthly: r.monthly, install: r.install, rooms: MULTI.n,
+      term: MULTI.term, grade: MULTI.grade,
       detail: TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · " +
         GRADE_LABEL[MULTI.grade] + " · " + MULTI.term + "년",
       tvLines: MULTI.n
@@ -3238,23 +3272,55 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   }
 
   function commissionFor(q) {
+    if (q && q.kind === "soho") return Math.round(num((CONFIG.sales.soho || {}).commission));
     var s = CONFIG.sales[q.key] || {};
-    return Math.round(num(s.commission) * Math.max(1, q.rooms));
+    var per = num(s.commission);
+    if (q.key === "lg") {
+      if (q.grade === "basic") per += num(s.commissionBasicAdd);
+      if (Number(q.term) === 5) per += num(s.commission5yrAdd);
+    }
+    return Math.round(per * Math.max(1, q.rooms || 1));
+  }
+
+  function commissionNoteFor(q) {
+    if (q && q.kind === "soho") {
+      return (CONFIG.sales.soho || {}).commissionNote || "보증보험료 포함 · VAT 별도";
+    }
+    var s = CONFIG.sales[q.key] || {};
+    if (num(s.commission) <= 0) return (q.key === "sk" ? "SK 수수료 추후 확인 (본사 문의)" : "수수료 추후 확인 (본사 문의)");
+    if (q.key === "lg") {
+      var per = num(s.commission) + (q.grade === "basic" ? num(s.commissionBasicAdd) : 0) +
+        (Number(q.term) === 5 ? num(s.commission5yrAdd) : 0);
+      return "LG " + (GRADE_LABEL[q.grade] || "") + " " + q.term + "년 " + won(per) + "/실 (VAT 별도)";
+    }
+    return s.commissionNote || "VAT 별도";
   }
 
   function syncLeadQuote() {
     if (!$("leadQuote")) return;
     var q = leadQuote();
     var fee = commissionFor(q);
+    var note = commissionNoteFor(q);
     if ($("leadCarrierField")) $("leadCarrierField").value = q.key;
     if ($("leadQuoteField")) $("leadQuoteField").value = q.name + " · " + q.detail;
     if ($("leadMonthlyField")) $("leadMonthlyField").value = String(q.monthly);
     if ($("leadInstallField")) $("leadInstallField").value = (q.install === null ? "" : String(q.install));
     if ($("leadFee") && !LEAD_FEE_TOUCHED) $("leadFee").value = String(fee);
+    if ($("leadFee")) $("leadFee").placeholder = num(fee) > 0 ? "자동 계산" : "추후 확인 (본사 문의)";
     if ($("leadFeeField")) $("leadFeeField").value = $("leadFee") ? String($("leadFee").value || fee) : String(fee);
     $("leadQuote").innerHTML = "<b>" + esc(q.name) + "</b> · " + esc(q.detail) + "<br>월 <b>" +
       fmt(q.monthly) + "원</b> (VAT 포함) · " + esc(q.install === null ? "설치비 상담" : (q.install === 0 ? "설치비 무상" : "설치비 " + won(q.install))) +
-      "<br>예상 정산 수수료 <b>" + fmt(num($("leadFee") ? $("leadFee").value : fee)) + "원</b>";
+      "<br>예상 정산 수수료 <b>" + fmt(num($("leadFee") ? $("leadFee").value : fee)) + "원</b> (VAT 별도)" +
+      (note ? '<br><span class="lead-fee-warn">' + esc(note) + "</span>" : "");
+    if ($("leadFeeNotice")) {
+      var warn = q.kind === "soho" || num(fee) <= 0;
+      $("leadFeeNotice").textContent = q.kind === "soho"
+        ? ((CONFIG.sales.soho || {}).note || "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)")
+        : (num(fee) <= 0
+          ? "SK 수수료는 추후 확인입니다. 본사 문의 후 확정하세요. (VAT 별도)"
+          : "모든 정산 수수료는 VAT 별도입니다 · 기업 다회선은 보증보험료 발급 필수");
+      $("leadFeeNotice").setAttribute("data-tone", warn ? "warn" : "");
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lead-carrier") === q.key ? "true" : "false");
     });
@@ -3592,7 +3658,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
         ["sales.lg.cash", "LG 지원금(현금)"], ["sales.lg.voucher", "LG 상품권"], ["sales.lg.base", "LG 기준 실수"],
         ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"], ["sales.sk.base", "SK 기준 실수"],
         ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"], ["sales.kt.base", "KT 기준 실수"],
-        ["sales.lg.commission", "LG 실당 수수료"], ["sales.sk.commission", "SK 실당 수수료"], ["sales.kt.commission", "KT 실당 수수료"]
+        ["sales.lg.commission", "LG 실당 수수료 (VAT 별도)"], ["sales.lg.commissionBasicAdd", "LG 기본형 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
+        ["sales.sk.commission", "SK 실당 수수료 (추후 확인)"], ["sales.kt.commission", "KT 실당 수수료 (VAT 별도)"],
+        ["sales.soho.commission", "기업·소호 수수료 (건당·VAT 별도)"]
       ]
     },
     {
