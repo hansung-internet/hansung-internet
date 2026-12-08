@@ -3265,6 +3265,30 @@ body.is-work-mode #workHead{display:block}
 .ps-lockup{display:flex;align-items:center;justify-content:center}
 .brand-svg{display:block;flex:0 0 auto;overflow:visible}
 .brand-slot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+/* 정산서 · 거래명세표 업로드/다운로드 패널 (협력점·파트너·관리자 공통) */
+.settle-dock{margin:14px 0 16px;padding:16px 16px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.settle-dock:empty{display:none}
+.sd-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:12px}
+.sd-top b{font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.sd-top span{font-size:11.4px;font-weight:700;color:var(--muted)}
+.sd-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));align-items:end}
+.sd-grid label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:800;color:var(--muted);min-width:0}
+.sd-grid input,.sd-grid select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12.4px;font-weight:700;color:var(--ink)}
+.sd-grid input[type="file"]{padding:7px 8px;font-size:11px}
+.sd-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sd-btn{cursor:pointer;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
+.sd-btn:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));color:var(--ink)}
+.sd-btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.sd-files{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.sd-files>b{font-size:11px;font-weight:800;color:var(--muted)}
+.sd-file{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:11.6px;color:var(--ink-2)}
+.sd-file b{font-weight:800;color:var(--ink)}
+.sd-file em{font-style:normal;font-weight:800;color:var(--brand-strong,var(--brand))}
+.sd-file i{font-style:normal;color:var(--muted);font-size:10.6px}
+.sd-link{cursor:pointer;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:10.8px;font-weight:800;color:var(--ink-2)}
+.sd-link.del{color:#B4232A;border-color:#F3C9CB}
+.sd-none{font-size:11.2px;font-weight:700;color:var(--muted)}
+.sd-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 .chip-brand{display:inline-flex;align-items:center;gap:6px}
 .trend-legend span{display:inline-flex;align-items:center;gap:5px}
 .ps-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;font-family:var(--font-display);font-size:14px;font-weight:900;letter-spacing:-.04em;background:var(--pc,#444)}
@@ -3474,6 +3498,7 @@ body.is-work-mode #workHead{display:block}
         <button type="submit">보내기</button>
       </form>
     </div>
+    <div class="settle-dock" id="partnerSettleDock"></div>
     <div class="lead-stats" id="partnerKpi"></div>
     <p class="ag-note" id="partnerBoardNote"></p>    <div class="ag-list" id="partnerLeadList"></div>
     <p class="ag-note">
@@ -3717,10 +3742,10 @@ body.is-work-mode #workHead{display:block}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="sec-kicker">이번 달 실시간 지표</p>
-      <h2 class="sec-title">지원금도, 고객 선호도<br>지금 이 순간 움직입니다</h2>
+      <h2 class="sec-title">고객 선호도<br>한눈에 보입니다</h2>
       <p class="sec-desc">
-        이번 달 통신사별 문의·추천 지수와 고객 선호 비중을 한눈에 보여 드립니다.
-        지수는 참고용 지표이며, 실제 지원금은 규모와 시점에 따라 상담으로 확정됩니다.
+        이번 달 시간대별 고객 선호도와 통신사 선택 비중을 한눈에 보여 드립니다.
+        선호 지수는 참고용 지표이며, 실제 지원금은 규모와 시점에 따라 상담으로 확정됩니다.
       </p>
     </div>
 
@@ -3728,7 +3753,7 @@ body.is-work-mode #workHead{display:block}
       <div class="trend-card reveal" id="supportTrendCard">
         <div class="trend-head live-head">
           <div class="trend-title">
-            <b id="liveTitle">이번 달 통신사별 문의·추천 지수</b>
+            <b id="liveTitle">이번 달 시간별 고객 선호도</b>
             <span>시간별 일일 추이 · 100점 만점 · 개통완료(정산완료 포함) 건 기준</span>
           </div>
           <span class="trend-flag"><i aria-hidden="true"></i>LIVE</span>
@@ -3748,7 +3773,7 @@ body.is-work-mode #workHead{display:block}
           <button type="button" class="live-tab" data-trend-carrier="sk" aria-pressed="false" style="--tc:#FF5A2C"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK</button>
         </div>
         <div class="trend-plot live-plot" id="supportTrendPlot">
-          <svg class="trend-svg live-svg" id="supportTrendSvg" viewBox="0 0 720 210" role="img" aria-label="이번 달 협력사 지원금 실시간 지수 차트"></svg>
+          <svg class="trend-svg live-svg" id="supportTrendSvg" viewBox="0 0 720 210" role="img" aria-label="이번 달 시간별 고객 선호도 차트"></svg>
           <div class="trend-tip" id="supportTrendTip" hidden></div>
         </div>
         <div class="trend-legend" id="supportTrendLegend">
@@ -3756,7 +3781,7 @@ body.is-work-mode #workHead{display:block}
           <span><i aria-hidden="true" style="background:#0EA5E9"></i>KT</span>
           <span><i aria-hidden="true" style="background:#FF5A2C"></i>SK브로드밴드</span>
         </div>
-        <p class="trend-note">지수는 참고 지표이며 실제 지원금은 조건별 상담으로 확정됩니다 · 고객 이름·접수 정보는 표시하지 않습니다.</p>
+        <p class="trend-note">선호 지수는 참고 지표이며 실제 지원금은 조건별 상담으로 확정됩니다 · 고객 이름·접수 정보는 표시하지 않습니다.</p>
       </div>
 
       <div class="trend-card share-card reveal" id="carrierShareCard">
@@ -4181,7 +4206,6 @@ body.is-work-mode #workHead{display:block}
       <div class="staff-tabs" role="tablist" aria-label="영업 도구">
         <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">협력점 접수</button>
         <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">협력점 정산 현황</button>
-        <button type="button" role="tab" data-staff-tab="rep" aria-selected="false">협력점 등록·내 계정</button>
         <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">세입자 안내문</button>
       </div>
       <div class="rep-gate" id="repGate" hidden>
@@ -4293,27 +4317,9 @@ body.is-work-mode #workHead{display:block}
           <span class="lead-filter-label">상품 구분</span>
           <div class="lead-filter" id="leadGroupFilter" role="group" aria-label="상품 구분 필터"></div>
         </div>
+        <div class="settle-dock" id="salesSettleDock"></div>
         <div class="lead-stats" id="leadStats"></div>
         <div class="lead-list" id="leadList"></div>
-      </div>
-      <div class="staff-panel" id="staffRep" hidden>
-        <div class="staff-head">
-          <h3>내 협력점 계정</h3>
-          <span class="staff-note">개인 코드·승인 상태 확인과 신규 등록 신청</span>
-        </div>
-        <div class="rep-self" id="repSelf"></div>
-        <div class="rep-pick">
-          <label class="lead-field"><span>등록된 협력점 선택</span>
-            <select id="repSelect" aria-label="등록된 협력점 선택"><option value="">본사 마스터 (선택 안 함)</option></select>
-          </label>
-          <label class="lead-field"><span>개인 코드 4자리</span>
-            <span class="rep-code-row"><input type="text" id="repCodeInput" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="개인 코드"><button type="button" class="btn btn-outline" id="repCodeApply">코드로 연결</button></span>
-          </label>
-        </div>
-        <div class="rep-join">
-          <p class="admin-note">아직 계정이 없으신가요? 신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 개인 접속코드로 입장할 수 있습니다.</p>
-          <button type="button" class="btn btn-solid" id="repJoinBtn">협력점 회원가입 (신상정보 · 서류 등록)</button>
-        </div>
       </div>
       <div class="staff-panel" id="staffNotice" hidden>
         <div class="staff-head">
@@ -4505,6 +4511,7 @@ body.is-work-mode #workHead{display:block}
           파트너 × 상품별로 접수·완료·받을 금액·미수금을 한 표에서 보고, <b>거래명세표 · 홈택스용 계산서 CSV</b>까지 준비합니다.
           접수 건의 파트너·정산금은 <b>접수·정산 감독</b> 탭에서도 고칠 수 있습니다.
         </p>
+        <div class="settle-dock" id="adminSettleDock"></div>
         <div class="up-kpi" id="upstreamStats"></div>
         <p class="admin-note" id="upstreamNote"></p>
         <div class="up-tools">
@@ -6807,12 +6814,14 @@ body.is-work-mode #workHead{display:block}
         ["파트너 미수금", won(leftAll)]
       ]);
     }
+    loadSettleDocs();
+    renderSettleDocks();
     renderWorkQuick();
   }
 
   function workQuickItems() {
     if (MODE === "sales") return [
-      ["lead", "접수 등록"], ["ledger", "정산 현황"], ["rep", "내 계정·사업자 정보"], ["notice", "세입자 안내문"]
+      ["lead", "접수 등록"], ["ledger", "정산 현황"], ["notice", "세입자 안내문"]
     ];
     if (MODE === "agency") return [
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
@@ -12876,6 +12885,8 @@ body.is-work-mode #workHead{display:block}
   }
 
   function renderUpstream() {
+    loadSettleDocs();
+    renderAdminSettleDock();
     var s = upstreamSummary();
     var stats = $("upstreamStats");
     if (stats) {
@@ -13136,6 +13147,359 @@ body.is-work-mode #workHead{display:block}
       n++;
     }
     return n;
+  }
+
+  /* ============================================================
+     정산서(거래명세표) 업로드·다운로드 — 협력점 · 파트너 · 관리자
+     · 협력점: 내 정산 내역에서 거래명세표 인쇄(PDF)·CSV·첨부파일 다운로드
+     · 파트너: 배정 건이 없어도 정산서 업로드·보관·다운로드
+     · 관리자: 협력점·파트너 정산서 대리 첨부 + 첨부파일·명세표·CSV 다운로드
+     파일은 이 기기 브라우저(localStorage)에만 보관됩니다. (서버 없음)
+     ============================================================ */
+  var SETTLE_DOC_KEY = "hansung.quote.settledocs.v1";
+  var SETTLE_DOCS = [];
+  var SETTLE_MAX_BYTES = 1600000;
+
+  function loadSettleDocs() {
+    try {
+      var raw = window.localStorage.getItem(SETTLE_DOC_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      SETTLE_DOCS = (arr instanceof Array) ? arr : [];
+    } catch (e) { SETTLE_DOCS = []; }
+    return SETTLE_DOCS;
+  }
+
+  function saveSettleDocs() {
+    try { window.localStorage.setItem(SETTLE_DOC_KEY, JSON.stringify(SETTLE_DOCS)); } catch (e) {}
+    return SETTLE_DOCS.length;
+  }
+
+  function settleKindLabel(kind) { return kind === "partner" ? "협력점" : "파트너"; }
+
+  function settleOwnerName(kind, id) {
+    return invoiceTargetName(kind, id) || settleKindLabel(kind);
+  }
+
+  function settleDocsOf(kind, id) {
+    var out = [];
+    for (var i = 0; i < SETTLE_DOCS.length; i++) {
+      var d = SETTLE_DOCS[i];
+      if (String(d.kind) === String(kind) && String(d.ownerId) === String(id)) out.push(d);
+    }
+    return out;
+  }
+
+  function addSettleDoc(rec) {
+    rec.id = "SD" + String(Date.now()) + String(Math.floor(Math.random() * 900) + 100);
+    rec.at = stampNow();
+    SETTLE_DOCS.unshift(rec);
+    saveSettleDocs();
+    return rec;
+  }
+
+  function removeSettleDoc(id) {
+    var out = [];
+    for (var i = 0; i < SETTLE_DOCS.length; i++) if (String(SETTLE_DOCS[i].id) !== String(id)) out.push(SETTLE_DOCS[i]);
+    if (out.length === SETTLE_DOCS.length) return false;
+    SETTLE_DOCS = out;
+    saveSettleDocs();
+    return true;
+  }
+
+  function readSettleFile(file, cb) {
+    if (!file) return cb(null, "정산서 파일을 선택해 주세요.");
+    if (!/^(image\/|application\/pdf)/i.test(String(file.type || ""))) return cb(null, "이미지(JPG·PNG) 또는 PDF만 올릴 수 있습니다.");
+    if (num(file.size) > SETTLE_MAX_BYTES) return cb(null, "파일이 너무 큽니다. 1.5MB 이하로 줄여 다시 올려 주세요.");
+    if (typeof FileReader !== "function") return cb({ name: file.name || "정산서", type: file.type || "", dataUrl: "" }, "");
+    var reader = new FileReader();
+    reader.onload = function () { cb({ name: file.name || "정산서", type: file.type || "", dataUrl: String(reader.result || "") }, ""); };
+    reader.onerror = function () { cb(null, "파일을 읽지 못했습니다. 다시 시도해 주세요."); };
+    try { reader.readAsDataURL(file); } catch (e) { cb(null, "파일을 읽지 못했습니다. 다시 시도해 주세요."); }
+  }
+
+  function settleDownload(doc) {
+    if (!doc || !doc.dataUrl) { toast("첨부 원본이 없습니다. 본사 정산담당에게 요청하세요"); return false; }
+    if (typeof document.createElement !== "function") return false;
+    var a = document.createElement("a");
+    a.href = doc.dataUrl;
+    a.download = String(doc.fileName || "정산서");
+    if (document.body && document.body.appendChild) document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    if (document.body && document.body.removeChild) { try { document.body.removeChild(a); } catch (e2) {} }
+    return true;
+  }
+
+  function downloadTextFile(name, text) {
+    if (typeof document.createElement !== "function") return false;
+    var blob = null;
+    try { blob = new Blob([text], { type: "text/csv;charset=utf-8" }); } catch (e) { blob = null; }
+    var a = document.createElement("a");
+    if (blob && window.URL && window.URL.createObjectURL) {
+      a.href = window.URL.createObjectURL(blob);
+    } else {
+      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(text);
+    }
+    a.download = name;
+    if (document.body && document.body.appendChild) document.body.appendChild(a);
+    try { a.click(); } catch (e2) {}
+    if (document.body && document.body.removeChild) { try { document.body.removeChild(a); } catch (e3) {} }
+    return true;
+  }
+
+  /* 거래명세표 품목을 CSV로 — 홈택스·엑셀에서 바로 열립니다 */
+  function settleCsvText(kind, id) {
+    var m = invoiceModel(kind, id);
+    var rows = ["구분,항목,수량,단가,공급가액,부가세"];
+    for (var i = 0; i < m.items.length; i++) {
+      var it = m.items[i];
+      rows.push([settleKindLabel(kind), it.name, it.qty, it.unit, it.amount, Math.round(it.amount * 0.1)].join(","));
+    }
+    rows.push(["합계", "", "", "", m.supply, m.vat].join(","));
+    rows.push(["총액(VAT 포함)", "", "", "", "", m.total].join(","));
+    return "\ufeff" + rows.join("\r\n");
+  }
+
+  function settleFileName(kind, name) {
+    return "거래명세표_" + String(name || settleKindLabel(kind)).replace(/[\\/:*?"<>|\s]+/g, "_") + "_" + ymdOf(new Date()) + ".csv";
+  }
+
+  function settleDocListHtml(kind, id, limit) {
+    var docs = settleDocsOf(kind, id);
+    if (!docs.length) return '<span class="sd-none">아직 첨부된 정산서가 없습니다</span>';
+    var show = docs.slice(0, limit || 4);
+    var html = show.map(function (d) {
+      return '<span class="sd-file">' +
+        '<b>' + esc(d.fileName || "정산서") + '</b>' +
+        (num(d.total) ? '<em>' + won(num(d.total)) + '</em>' : '') +
+        (d.at ? '<i>' + esc(d.at) + '</i>' : '') +
+        '<button type="button" class="sd-link" data-settle-dl="' + esc(d.id) + '">내려받기</button>' +
+        (d.canDelete ? '<button type="button" class="sd-link del" data-settle-del="' + esc(d.id) + '">삭제</button>' : '') +
+      '</span>';
+    }).join("");
+    if (docs.length > show.length) html += '<span class="sd-none">외 ' + (docs.length - show.length) + '건</span>';
+    return html;
+  }
+
+  /* 공통: 다운로드·명세표·CSV 버튼 동작 연결 */
+  function wireSettleActions(root) {
+    if (!root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-settle-dl]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-settle-dl"), doc = null;
+        for (var i = 0; i < SETTLE_DOCS.length; i++) if (String(SETTLE_DOCS[i].id) === String(id)) doc = SETTLE_DOCS[i];
+        if (!settleDownload(doc)) return;
+        toast("정산서 파일을 내려받았습니다");
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-settle-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-settle-del");
+        if (!removeSettleDoc(id)) return;
+        toast("정산서를 삭제했습니다");
+        renderSettleDocks();
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-settle-statement]"), function (b) {
+      b.addEventListener("click", function () {
+        openInvoice(b.getAttribute("data-settle-statement"), b.getAttribute("data-settle-id") || "");
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-settle-csv]"), function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-settle-csv") === "partner" ? "partner" : "upstream";
+        var id = b.getAttribute("data-settle-id") || "";
+        downloadTextFile(settleFileName(kind, settleOwnerName(kind, id)), settleCsvText(kind, id));
+        toast("정산서 CSV를 내려받았습니다");
+      });
+    });
+  }
+
+  /* ---------- 협력점: 내 정산서 다운로드 ---------- */
+  function renderSalesSettleDock() {
+    var box = $("salesSettleDock");
+    if (!box) return 0;
+    var rep = (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP) ? ACTIVE_REP : null;
+    var id = rep && rep.id ? String(rep.id) : "";
+    var who = rep && rep.name ? rep.name : (rep && rep.status ? "협력점" : "협력점 계정");
+    var btns = '<div class="sd-btns">' +
+      '<button type="button" class="sd-btn main" data-settle-statement="partner" data-settle-id="' + esc(id) + '">거래명세표 인쇄 · PDF</button>' +
+      '<button type="button" class="sd-btn" data-settle-csv="partner" data-settle-id="' + esc(id) + '">정산 내역 CSV</button>' +
+      '</div>';
+    box.innerHTML = '<div class="sd-top"><b>정산서 · 거래명세표 다운로드</b>' +
+        '<span>' + esc(who) + (id ? ' · ' + esc(invoiceStatusLabel("partner", id)) : ' · 계정을 선택하면 내 정산서가 표시됩니다') + '</span></div>' +
+      btns +
+      '<div class="sd-files"><b>본사에서 첨부한 정산서</b>' + settleDocListHtml("partner", id, 3) + '</div>' +
+      '<p class="sd-note">거래명세표는 화면 확인·인쇄(PDF)·CSV 저장용입니다. 세금계산서 발행은 본사에서 진행합니다.</p>';
+    wireSettleActions(box);
+    return 1;
+  }
+
+  /* ---------- 파트너: 정산서 업로드 + 다운로드 ---------- */
+  function renderPartnerSettleDock() {
+    var box = $("partnerSettleDock");
+    if (!box) return 0;
+    var ag = currentAgency();
+    if (!ag) {
+      box.innerHTML = '<div class="sd-top"><b>정산서 업로드 · 다운로드</b>' +
+        '<span>파트너 계정으로 접속하면 배정 건과 상관없이 정산서를 올리고 내려받을 수 있습니다</span></div>' +
+        '<p class="sd-note">파트너 코드로 접속하면 이 자리에 업로드·다운로드 패널이 열립니다.</p>';
+      return 0;
+    }
+    var list = agencyLeads();
+    var opts = '<option value="">일반 정산서 (배정 건 없음)</option>' + list.map(function (l) {
+      return '<option value="' + esc(l.id) + '">' + esc((l.customerName || "고객") + " · " + (l.detail || "")) + '</option>';
+    }).join("");
+    var docs = settleDocsOf("upstream", ag.id);
+    box.innerHTML =
+      '<div class="sd-top"><b>정산서 업로드 · 다운로드</b>' +
+        '<span>' + esc(ag.name) + ' · 배정 건이 없어도 올리고 받을 수 있습니다 · 보관 ' + docs.length + '건</span></div>' +
+      '<div class="sd-grid">' +
+        '<label><span>연결할 접수 건</span><select id="psdLead">' + opts + '</select></label>' +
+        '<label><span>정산서 파일 (이미지·PDF)</span><input type="file" id="psdFile" accept="image/*,application/pdf"></label>' +
+        '<label><span>공급가 (원)</span><input type="number" id="psdSupply" min="0" step="1000" inputmode="numeric" placeholder="예: 1200000"></label>' +
+        '<label><span>세금유형</span><select id="psdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
+        '<label><span>기입금액 (원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
+        '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 보관</button></div>' +
+      '</div>' +
+      '<div class="sd-btns">' +
+        '<button type="button" class="sd-btn" data-settle-statement="upstream" data-settle-id="' + esc(ag.id) + '">거래명세표 인쇄 · PDF</button>' +
+        '<button type="button" class="sd-btn" data-settle-csv="upstream" data-settle-id="' + esc(ag.id) + '">정산 내역 CSV</button>' +
+      '</div>' +
+      '<div class="sd-files"><b>보관된 정산서</b>' + settleDocListHtml("upstream", ag.id, 5) + '</div>' +
+      '<p class="sd-note">올린 정산서는 이 기기 보관함에 남고, 접수 건을 고르면 그 건에도 첨부됩니다. 관리자 [파트너 정산] 표와 같은 금액 기준으로 검증됩니다.</p>';
+    wireSettleActions(box);
+    if ($("psdSave")) {
+      $("psdSave").addEventListener("click", function () {
+        var inp = $("psdFile"), f = inp && inp.files && inp.files[0];
+        var leadId = $("psdLead") ? $("psdLead").value : "";
+        var supply = num($("psdSupply") ? $("psdSupply").value : 0);
+        var tax = $("psdTax") && $("psdTax").value === "exempt" ? "exempt" : "vat";
+        var paid = num($("psdPaid") ? $("psdPaid").value : 0);
+        if (!f) { toast("정산서 파일을 선택해 주세요"); return; }
+        readSettleFile(f, function (info, err) {
+          if (!info) { toast(err || "파일을 읽지 못했습니다"); return; }
+          var vat = tax === "vat" ? Math.round(supply * 0.1) : 0;
+          var rec = addSettleDoc({
+            kind: "upstream", ownerId: String(ag.id), ownerName: ag.name,
+            leadId: leadId ? String(leadId) : "", fileName: info.name, fileType: info.type,
+            dataUrl: info.dataUrl, supply: supply, tax: tax, vat: vat,
+            total: supply + vat, paid: paid, by: "partner"
+          });
+          if (leadId) {
+            var l = leadById(leadId);
+            if (l) {
+              agencyUploadSettle(leadId, f);
+              if (supply > 0) setLeadSettle(leadId, { supply: supply, tax: tax, paid: paid });
+            }
+          }
+          renderPartnerSettleDock();
+          if ($("partnerBoard")) renderPartnerBoard();
+          renderSettleDocks();
+          toast("정산서 " + rec.fileName + " 보관 완료");
+        });
+      });
+    }
+    return 1;
+  }
+
+  /* ---------- 관리자: 대리 첨부 + 다운로드 ---------- */
+  function adminSettleOwners() {
+    var out = [];
+    for (var i = 0; i < PARTNERS.length; i++) {
+      var p = PARTNERS[i];
+      if (!p || !p.id) continue;
+      out.push({ kind: "partner", id: String(p.id), name: p.name || "(협력점)", group: "협력점", color: "lg" });
+    }
+    for (var j = 0; j < UPSTREAMS.length; j++) {
+      var u = UPSTREAMS[j];
+      if (!u || !u.id) continue;
+      out.push({ kind: "upstream", id: String(u.id), name: u.name || "(파트너)", group: "파트너", color: "sk" });
+    }
+    return out;
+  }
+
+  function renderAdminSettleDock() {
+    var box = $("adminSettleDock");
+    if (!box) return 0;
+    var owners = adminSettleOwners();
+    var lastKind = box.getAttribute("data-kind") || "upstream";
+    var lastId = box.getAttribute("data-owner") || "";
+    if (!owners.length) {
+      box.innerHTML = '<div class="sd-top"><b>정산서 첨부 · 다운로드</b><span>협력점·파트너를 먼저 등록하면 대리 첨부와 내려받기를 쓸 수 있습니다</span></div>';
+      return 0;
+    }
+    var opted = owners.map(function (o) {
+      return '<option value="' + o.kind + ":" + esc(o.id) + '"' + ((o.kind === lastKind && o.id === lastId) ? " selected" : "") + '>' +
+        o.group + " · " + esc(o.name) + '</option>';
+    }).join("");
+    var found = null;
+    for (var i = 0; i < owners.length; i++) if (owners[i].kind === lastKind && owners[i].id === lastId) found = owners[i];
+    if (!found) { found = owners[0]; box.setAttribute("data-kind", found.kind); box.setAttribute("data-owner", found.id); }
+    box.innerHTML =
+      '<div class="sd-top"><b>정산서 첨부 · 다운로드 (관리자)</b><span>협력점·파트너 정산서를 대신 올리고, 첨부파일·거래명세표·CSV를 바로 받습니다</span></div>' +
+      '<div class="sd-grid">' +
+        '<label><span>대상</span><select id="asdOwner">' + opted + '</select></label>' +
+        '<label><span>정산서 파일 (이미지·PDF)</span><input type="file" id="asdFile" accept="image/*,application/pdf"></label>' +
+        '<label><span>공급가 (원)</span><input type="number" id="asdSupply" min="0" step="1000" inputmode="numeric"></label>' +
+        '<label><span>세금유형</span><select id="asdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
+        '<label><span>기입금액 (원)</span><input type="number" id="asdPaid" min="0" step="1000" inputmode="numeric"></label>' +
+        '<div class="sd-btns"><button type="button" class="sd-btn main" id="asdSave">대리 첨부 저장</button></div>' +
+      '</div>' +
+      '<div class="sd-btns">' +
+        '<button type="button" class="sd-btn" data-settle-statement="' + found.kind + '" data-settle-id="' + esc(found.id) + '">거래명세표 인쇄 · PDF</button>' +
+        '<button type="button" class="sd-btn" data-settle-csv="' + found.kind + '" data-settle-id="' + esc(found.id) + '">계산서 CSV</button>' +
+      '</div>' +
+      '<div class="sd-files"><b>' + esc(found.group) + ' · ' + esc(found.name) + ' 첨부 정산서</b>' + settleDocListHtml(found.kind, found.id, 5) + '</div>' +
+      '<p class="sd-note">첨부는 이 기기 브라우저에 보관되고 관리자 [파트너 정산] 표의 정산서 항목에 함께 표시됩니다.</p>';
+    var docs = settleDocsOf(found.kind, found.id);
+    Array.prototype.forEach.call(box.querySelectorAll("[data-settle-del]"), function (b) {
+      b.setAttribute("data-settle-del", b.getAttribute("data-settle-del"));
+    });
+    /* 관리자만 삭제 버튼 노출 */
+    if (!docs.length) box.querySelector(".sd-files").innerHTML = '<b>' + esc(found.group) + ' · ' + esc(found.name) + ' 첨부 정산서</b><span class="sd-none">아직 첨부된 정산서가 없습니다</span>';
+    wireSettleActions(box);
+    if ($("asdOwner")) {
+      $("asdOwner").addEventListener("change", function () {
+        var v = String($("asdOwner").value || ""), parts = v.split(":");
+        box.setAttribute("data-kind", parts[0] || "upstream");
+        box.setAttribute("data-owner", parts[1] || "");
+        renderAdminSettleDock();
+      });
+    }
+    if ($("asdSave")) {
+      $("asdSave").addEventListener("click", function () {
+        var v = String($("asdOwner") ? $("asdOwner").value : ""), parts = v.split(":");
+        var kind = parts[0] === "partner" ? "partner" : "upstream", ownerId = parts[1] || "";
+        var f = $("asdFile") && $("asdFile").files && $("asdFile").files[0];
+        if (!ownerId) { toast("대상을 선택해 주세요"); return; }
+        if (!f) { toast("정산서 파일을 선택해 주세요"); return; }
+        var supply = num($("asdSupply") ? $("asdSupply").value : 0);
+        var tax = $("asdTax") && $("asdTax").value === "exempt" ? "exempt" : "vat";
+        var paid = num($("asdPaid") ? $("asdPaid").value : 0);
+        readSettleFile(f, function (info, err) {
+          if (!info) { toast(err || "파일을 읽지 못했습니다"); return; }
+          var vat = tax === "vat" ? Math.round(supply * 0.1) : 0;
+          addSettleDoc({
+            kind: kind, ownerId: ownerId, ownerName: settleOwnerName(kind, ownerId),
+            leadId: "", fileName: info.name, fileType: info.type, dataUrl: info.dataUrl,
+            supply: supply, tax: tax, vat: vat, total: supply + vat, paid: paid, by: "admin"
+          });
+          box.setAttribute("data-kind", kind);
+          box.setAttribute("data-owner", ownerId);
+          renderAdminSettleDock();
+          renderSettleDocks();
+          toast("정산서를 대리 첨부했습니다");
+        });
+      });
+    }
+    return 1;
+  }
+
+  function renderSettleDocks() {
+    renderSalesSettleDock();
+    renderPartnerSettleDock();
+    renderAdminSettleDock();
+    return SETTLE_DOCS.length;
   }
 
   function carrierUiCfg() { return (CONFIG && CONFIG.carrierUi) || DEFAULTS.carrierUi; }
@@ -13454,6 +13818,7 @@ body.is-work-mode #workHead{display:block}
 
   function renderPartnerBoard() {
     var ag = currentAgency();
+    renderPartnerSettleDock();
     if (!ag) {
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
       if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
@@ -15194,7 +15559,7 @@ body.is-work-mode #workHead{display:block}
     var uEl = $("liveUpdated");
     if (uEl) uEl.textContent = LIVE_HOURS[idx] + "시 기준";
     var tEl = $("liveTitle");
-    if (tEl) tEl.textContent = (TREND_MONTH + 1) + "월 지원금 만족도";
+    if (tEl) tEl.textContent = (TREND_MONTH + 1) + "월 시간별 고객 선호도";
   }
 
   function renderLiveTip() {
@@ -15984,6 +16349,12 @@ body.is-work-mode #workHead{display:block}
       addPartner: addPartner,
       setPartnerStatus: setPartnerStatus,
       setActiveRep: setActiveRep,
+      settleDocs: function () { return SETTLE_DOCS; },
+      addSettleDoc: addSettleDoc,
+      settleDocsOf: settleDocsOf,
+      loadSettleDocs: loadSettleDocs,
+      renderSettleDocks: renderSettleDocks,
+      settleCsvText: settleCsvText,
       getSignupDocs: function () { return SIGNUP_DOCS; },
       setSignupDoc: setSignupDoc,
       docFingerprint: docFingerprint,
