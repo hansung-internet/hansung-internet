@@ -1829,7 +1829,7 @@ body{font-variant-numeric:tabular-nums}
 .res-name{font-weight:800;letter-spacing:-.03em}
 .res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
 .res-name.has-brand{display:inline-flex;align-items:center;gap:8px}
-.res-name.has-brand::before{content:none}
+.res-name.has-brand::before{content:none;display:none}
 .res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
 
@@ -15519,10 +15519,12 @@ body.is-work-mode #workHead{display:block}
       html += '<text class="live-ylab" x="' + (TREND_PL - 7) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + gv + "</text>";
     }
     var nowIdx = liveNowIndex(), hourNow = new Date().getHours();
+    var inHours = hourNow >= LIVE_HOURS[0] && hourNow <= LIVE_HOURS[LIVE_HOURS.length - 1];
     for (var xl = 0; xl < LIVE_TICKS; xl += 2) {
+      if (inHours && xl === nowIdx) continue;
       html += '<text class="live-xlab" x="' + trendX(xl).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">' + liveXLabel(xl) + "</text>";
     }
-    if (hourNow >= LIVE_HOURS[0] && hourNow <= LIVE_HOURS[LIVE_HOURS.length - 1]) {
+    if (inHours) {
       html += '<line class="live-now-line" x1="' + trendX(nowIdx).toFixed(1) + '" y1="' + TREND_PT + '" x2="' + trendX(nowIdx).toFixed(1) + '" y2="' + baseY + '"/>';
       html += '<text class="live-xlab live-xlab-now" x="' + trendX(nowIdx).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">지금</text>';
     }
@@ -15582,7 +15584,6 @@ body.is-work-mode #workHead{display:block}
       html += '<span><i style="background:' + se.color + '"></i>' + se.label + " " + liveCurrentOf(keys[i]).toFixed(1) + "</span>";
     }
     tip.innerHTML = html;
-    tip.hidden = false;
     if (tip.style) tip.style.left = "72%";
   }
 
@@ -15728,6 +15729,14 @@ body.is-work-mode #workHead{display:block}
         renderSupportTrend();
       });
     });
+    var plot = $("supportTrendPlot");
+    if (plot && plot.addEventListener) {
+      var showTip = function () { if ($("supportTrendTip")) $("supportTrendTip").hidden = false; renderLiveTip(); };
+      plot.addEventListener("mouseenter", showTip);
+      plot.addEventListener("mousemove", showTip);
+      plot.addEventListener("mouseleave", function () { if ($("supportTrendTip")) $("supportTrendTip").hidden = true; });
+      plot.addEventListener("touchstart", showTip);
+    }
     liveReset();
     renderSupportTrend();
     renderCarrierShare();
