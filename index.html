@@ -1829,7 +1829,7 @@ body{font-variant-numeric:tabular-nums}
 .res-name{font-weight:800;letter-spacing:-.03em}
 .res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
 .res-name.has-brand{display:inline-flex;align-items:center;gap:8px}
-.res-name.has-brand::before{content:none;display:none}
+.res-name.has-brand::before,.res-card[data-carrier] .res-name.has-brand::before{content:none;display:none}
 .res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
 
