@@ -130,7 +130,7 @@
   --radius-sm:13px;
   --shadow-sm:0 1px 2px rgba(15,23,42,.04), 0 8px 20px -14px rgba(15,23,42,.16);
   --shadow:0 1px 2px rgba(15,23,42,.04), 0 12px 32px -14px rgba(15,23,42,.10), 0 40px 80px -60px rgba(15,23,42,.22);
-  --header-bg:rgba(255,255,255,.88);
+  --header-bg:rgba(255,255,255,.96);
   --font-body:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
   --font-display:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-num:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
@@ -152,7 +152,7 @@
     --accent-deep:#FFB59B;
     --shadow-sm:0 1px 2px rgba(0,0,0,.5), 0 10px 24px -16px rgba(0,0,0,.8);
     --shadow:0 2px 6px rgba(0,0,0,.45), 0 30px 60px -36px rgba(0,0,0,.95);
-    --header-bg:rgba(10,15,28,.82);
+    --header-bg:rgba(10,15,28,.94);
   }
 }
 
@@ -203,9 +203,9 @@ ul,ol{padding:0;list-style:none}
 /* ---------- header ---------- */
 .topbar{
   position:sticky;top:0;z-index:50;
+  /* 성능: 스크롤할 때마다 뒤 배경을 다시 흐리게 계산하던 backdrop-filter를 걷어내고
+     거의 불투명한 유리 배경으로 같은 인상을 유지합니다(삼성 인터넷 스크롤 끊김 원인). */
   background:var(--header-bg);
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);
-  backdrop-filter:blur(16px) saturate(1.5);
   border-bottom:1px solid transparent;
   transition:border-color .25s ease,box-shadow .25s ease;
 }
@@ -255,10 +255,10 @@ ul,ol{padding:0;list-style:none}
 }
 .hero-aurora{
   position:absolute;inset:-22%;z-index:0;pointer-events:none;display:block;
+  /* 성능: filter:blur() 대신 여러 단계로 부드럽게 흘러내리는 방사형 그라디언트(붓터치 동일) */
   background:
-    radial-gradient(420px 330px at 24% 74%, rgba(230,0,126,.26), transparent 62%),
-    radial-gradient(480px 360px at 74% 40%, rgba(14,165,233,.24), transparent 64%);
-  filter:blur(8px);
+    radial-gradient(420px 330px at 24% 74%, rgba(230,0,126,.26), rgba(230,0,126,.195) 20%, rgba(230,0,126,.13) 40%, rgba(230,0,126,.065) 55%, rgba(230,0,126,.02) 64%, transparent 70%),
+    radial-gradient(480px 360px at 74% 40%, rgba(14,165,233,.24), rgba(14,165,233,.18) 20%, rgba(14,165,233,.12) 40%, rgba(14,165,233,.06) 55%, rgba(14,165,233,.018) 65%, transparent 72%);
   animation:auroraDriftB 30s ease-in-out infinite alternate;
 }
 @keyframes auroraDriftA{
@@ -348,17 +348,19 @@ ul,ol{padding:0;list-style:none}
 .hero-art::before{
   content:"";position:absolute;left:50%;top:50%;width:118%;height:118%;transform:translate(-50%,-50%);
   pointer-events:none;border-radius:50%;
-  background:radial-gradient(closest-side, rgba(255,90,44,.20), rgba(230,0,126,.10) 52%, transparent 74%);
-  filter:blur(18px);
+  background:radial-gradient(closest-side, rgba(255,90,44,.20) 0%, rgba(255,124,86,.185) 16%, rgba(248,72,116,.15) 32%, rgba(240,50,110,.115) 48%, rgba(230,0,126,.075) 62%, rgba(230,0,126,.035) 74%, rgba(230,0,126,.01) 84%, transparent 92%);
   animation:deckGlow 7s ease-in-out infinite alternate;
 }
 @keyframes deckGlow{0%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
 .glass-deck{
   position:relative;z-index:1;width:100%;max-width:392px;padding:15px 15px 13px;
   border-radius:22px;overflow:hidden;
-  background:linear-gradient(158deg, rgba(255,255,255,.115), rgba(255,255,255,.055) 44%, rgba(255,255,255,.03));
+  /* 성능: 무거운 backdrop-filter(blur 20px) 대신 딥 네이비 반투명 유리 — 같은 프리미엄 글래스 인상 */
+  background:
+    radial-gradient(125% 92% at 6% -6%, rgba(230,0,126,.18), rgba(230,0,126,.07) 42%, transparent 68%),
+    radial-gradient(120% 90% at 104% 34%, rgba(14,165,233,.12), rgba(14,165,233,.04) 44%, transparent 72%),
+    linear-gradient(158deg, rgba(26,28,52,.72), rgba(15,21,42,.70) 44%, rgba(9,14,28,.78));
   border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
   box-shadow:0 36px 74px -36px rgba(2,6,23,.95), 0 2px 0 rgba(255,255,255,.06) inset, inset 0 -1px 0 rgba(255,255,255,.05);
   animation:deckFloat 9s ease-in-out infinite alternate;
 }
@@ -405,8 +407,7 @@ ul,ol{padding:0;list-style:none}
   display:inline-flex;align-items:center;gap:5px;
   padding:3.5px 9px 3.5px 7px;border-radius:999px;
   font-size:9.6px;font-weight:800;letter-spacing:-.01em;color:#F2F6FF;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
 }
 .cpill i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .cpill.lg i{background:#E6007E;box-shadow:0 0 8px 1px rgba(230,0,126,.9)}
@@ -1830,8 +1831,7 @@ body{font-variant-numeric:tabular-nums}
   position:fixed;left:0;right:0;bottom:0;z-index:60;
   display:flex;align-items:center;gap:10px;
   padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  background:rgba(20,22,28,.94);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:rgba(20,22,28,.97);
   border-top:1px solid rgba(255,255,255,.1);
   box-shadow:0 -14px 30px -22px rgba(0,0,0,.9);
 }
@@ -1926,28 +1926,25 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 }
 .hero-aurora{
   background:
-    radial-gradient(400px 330px at 20% 48%, rgba(255,90,44,.30), transparent 64%),
-    radial-gradient(340px 300px at 6% 84%, rgba(230,0,126,.22), transparent 66%),
-    radial-gradient(430px 350px at 76% 44%, rgba(14,165,233,.24), transparent 64%),
-    radial-gradient(330px 290px at 66% 8%, rgba(99,102,241,.24), transparent 66%);
-  filter:blur(22px);
+    radial-gradient(400px 330px at 20% 48%, rgba(255,90,44,.30), rgba(255,90,44,.225) 16%, rgba(255,90,44,.15) 32%, rgba(255,90,44,.075) 48%, rgba(255,90,44,.0225) 59%, transparent 64%),
+    radial-gradient(340px 300px at 6% 84%, rgba(230,0,126,.22), rgba(230,0,126,.165) 16.5%, rgba(230,0,126,.11) 33%, rgba(230,0,126,.055) 49.5%, rgba(230,0,126,.0165) 60.5%, transparent 66%),
+    radial-gradient(430px 350px at 76% 44%, rgba(14,165,233,.24), rgba(14,165,233,.18) 16%, rgba(14,165,233,.12) 32%, rgba(14,165,233,.06) 48%, rgba(14,165,233,.018) 59%, transparent 64%),
+    radial-gradient(330px 290px at 66% 8%, rgba(99,102,241,.24), rgba(99,102,241,.18) 16.5%, rgba(99,102,241,.12) 33%, rgba(99,102,241,.06) 49.5%, rgba(99,102,241,.018) 60.5%, transparent 66%);
 }
 .hero::before{opacity:.72;background-size:26px 26px, 78px 78px, 78px 78px}
 .hero-copy{position:relative}
 .hero-copy::before{
   content:"";position:absolute;z-index:-1;left:-12%;top:-14%;width:120%;height:112%;pointer-events:none;
   background:
-    radial-gradient(closest-side at 36% 36%, rgba(255,90,44,.28), transparent 72%),
-    radial-gradient(closest-side at 20% 84%, rgba(230,0,126,.16), transparent 74%),
-    radial-gradient(closest-side at 78% 22%, rgba(99,102,241,.18), transparent 76%);
-  filter:blur(34px);
+    radial-gradient(closest-side at 36% 36%, rgba(255,90,44,.28) 0%, rgba(255,96,66,.245) 16%, rgba(252,70,90,.19) 32%, rgba(255,90,44,.135) 46%, rgba(255,90,44,.085) 60%, rgba(255,90,44,.04) 72%, rgba(255,90,44,.012) 82%, transparent 92%),
+    radial-gradient(closest-side at 20% 84%, rgba(230,0,126,.16) 0%, rgba(230,0,126,.14) 16%, rgba(230,0,126,.105) 34%, rgba(230,0,126,.07) 48%, rgba(230,0,126,.038) 62%, rgba(230,0,126,.014) 74%, rgba(230,0,126,.004) 84%, transparent 94%),
+    radial-gradient(closest-side at 78% 22%, rgba(99,102,241,.18) 0%, rgba(99,102,241,.158) 16%, rgba(99,102,241,.12) 34%, rgba(99,102,241,.08) 48%, rgba(99,102,241,.044) 62%, rgba(99,102,241,.016) 74%, rgba(99,102,241,.004) 84%, transparent 96%);
 }
 /* 아이브로우 : 크리스프 글래스 필 */
 .eyebrow{
-  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  background:linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.08));
   border:1px solid rgba(255,255,255,.22);color:#EAF1FC;
   font-size:11px;font-weight:800;letter-spacing:.11em;padding:8px 15px 8px 12px;border-radius:999px;
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
   box-shadow:0 12px 28px -20px rgba(2,6,23,.95), inset 0 1px 0 rgba(255,255,255,.24);
 }
 .eyebrow .dot{background:#FF7A4D;box-shadow:0 0 0 4px rgba(255,90,44,.16),0 0 12px 2px rgba(255,90,44,.8)}
@@ -1968,10 +1965,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .hero-sub{color:#BAC6D9}
 /* 신뢰 칩 : 글래스 */
 .fact{
-  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
   border:1px solid rgba(255,255,255,.17);color:#D9E1EF;
   font-size:12.5px;padding:8px 13px 8px 11px;
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -18px rgba(2,6,23,.95);
   transition:border-color .2s ease, transform .2s ease;
 }
@@ -2015,9 +2011,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 }
 .hero-cta .btn-ghost{
   position:relative;overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+  background:linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.07));
   border-color:rgba(255,255,255,.2);color:#EEF3FC;
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 12px 28px -24px rgba(2,6,23,.95);
 }
 .hero-cta .btn-ghost::after{animation-delay:1.6s;width:26%;opacity:.4}
@@ -2157,8 +2152,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){
   .hero{padding:70px 0 104px}
   .hero-art::before{
-    background:radial-gradient(closest-side, rgba(255,90,44,.28), rgba(230,0,126,.16) 48%, rgba(14,165,233,.16) 70%, transparent 84%);
-    filter:blur(26px);
+    background:radial-gradient(closest-side, rgba(255,90,44,.28) 0%, rgba(255,110,72,.265) 14%, rgba(250,64,110,.235) 28%, rgba(230,0,126,.195) 42%, rgba(122,74,190,.16) 56%, rgba(14,165,233,.13) 70%, rgba(14,165,233,.075) 80%, rgba(14,165,233,.025) 88%, transparent 96%);
   }
 }
 
@@ -2813,7 +2807,7 @@ body.mode-agency .topbar-call{display:none}
 .promo-note{margin-top:10px;font-size:11px;color:#8FA0BA}
 .promo-frame{position:relative;padding:9px;border-radius:24px;background:linear-gradient(158deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 60%,rgba(230,0,126,.14));border:1px solid rgba(255,255,255,.2);box-shadow:0 34px 70px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.16)}
 .promo-frame video{display:block;width:100%;height:auto;border-radius:17px;background:#0B1220}
-.promo-sub{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 34px);margin:0;padding:8px 15px;border-radius:13px;text-align:center;color:#fff;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.55);background:rgba(8,12,22,.5);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:0 10px 26px -18px rgba(0,0,0,.9);transition:opacity .25s}
+.promo-sub{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 34px);margin:0;padding:8px 15px;border-radius:13px;text-align:center;color:#fff;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.55);background:rgba(8,12,22,.88);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 26px -18px rgba(0,0,0,.9);transition:opacity .25s}
 .promo-sub:empty,.promo-sub[hidden]{display:none}
 @media (max-width:560px){ .promo-sub{font-size:11.5px;padding:7px 11px;bottom:68px} }
 body.mode-agency .promo-sec{display:none !important}
@@ -3029,6 +3023,20 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   body.easy-mode .lg-lead-line{font-size:15px;padding:13px 15px;border-width:2px}
 }
 
+/* ============================================================
+   2026.12.08 · 모바일 스크롤 성능
+   고정·스크롤되는 요소의 backdrop-filter는 프레임마다 뒤 배경을 다시
+   계산합니다. 모바일(삼성 인터넷)에서는 남은 유리 효과도 반투명 배경으로
+   대체해 스크롤이 프레임을 놓치지 않게 합니다. (정지 화면 인상은 동일)
+   ============================================================ */
+@media (max-width:900px){
+  .topbar,.callbar,.eyebrow,.fact,.glass-deck,.cpill,.btn-ghost,.promo-sub,.modal-back{
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+  .modal-back{background:rgba(6,12,24,.74)}
+}
+
 </style>
 </head>
 <body id="top">
@@ -3088,7 +3096,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="한성정보통신, 맨 위로">
-      <span class="brand-mark"><img src="./logo.png" alt="한성정보통신 로고" width="38" height="38" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+      <span class="brand-mark"><img src="./logo-128.png" alt="한성정보통신 로고" width="38" height="38" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span>
       <span class="brand-txt">
         <strong>한성정보통신</strong>
         <small>다회선 · 기업용 인터넷</small>
@@ -4317,7 +4325,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="f-brand">
-      <span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><img src="./logo.png" alt="" width="30" height="30" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-wifi"/></svg></span>
+      <span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><img src="./logo-128.png" alt="" width="30" height="30" decoding="async" onerror="this.parentNode.classList.add('is-fallback')"><svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-wifi"/></svg></span>
       <strong>한성정보통신</strong>
     </div>
     <p class="f-info">
@@ -4480,7 +4488,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             <input type="file" class="doc-input" tabindex="-1" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
             <button type="button" class="doc-clear" id="doc-idCardClear" hidden>삭제</button>
           </div>
-          <img class="doc-thumb" id="doc-idCardThumb" alt="신분증 사본 미리보기" hidden>
+          <img decoding="async" class="doc-thumb" id="doc-idCardThumb" alt="신분증 사본 미리보기" hidden>
         </div>
         <div class="doc-field">
           <div class="doc-head"><b>정산 통장 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
@@ -4490,7 +4498,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             <input type="file" class="doc-input" tabindex="-1" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
             <button type="button" class="doc-clear" id="doc-bankbookClear" hidden>삭제</button>
           </div>
-          <img class="doc-thumb" id="doc-bankbookThumb" alt="정산 통장 사본 미리보기" hidden>
+          <img decoding="async" class="doc-thumb" id="doc-bankbookThumb" alt="정산 통장 사본 미리보기" hidden>
         </div>
         <div class="doc-field">
           <div class="doc-head"><b>자동이체 통장 / 카드 사본 <span class="req" style="color:var(--muted)">선택</span></b><span class="doc-badge miss" id="doc-autoTransferCardBadge">미첨부</span></div>
@@ -4500,7 +4508,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
             <input type="file" class="doc-input" tabindex="-1" id="doc-autoTransferCard" accept="image/*" aria-label="자동이체 통장 / 카드 사본 사진">
             <button type="button" class="doc-clear" id="doc-autoTransferCardClear" hidden>삭제</button>
           </div>
-          <img class="doc-thumb" id="doc-autoTransferCardThumb" alt="자동이체 통장 / 카드 사본 미리보기" hidden>
+          <img decoding="async" class="doc-thumb" id="doc-autoTransferCardThumb" alt="자동이체 통장 / 카드 사본 미리보기" hidden>
         </div>
         </div>
 
@@ -4525,7 +4533,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     <p class="modal-kicker">증빙 서류 확인</p>
     <h2 id="docViewTitle">서류</h2>
     <p class="modal-desc" id="docViewMeta"></p>
-    <img class="docview-img" id="docViewImg" alt="증빙 서류 원본">
+    <img decoding="async" class="docview-img" id="docViewImg" alt="증빙 서류 원본">
     <div class="docview-verify" id="docViewVerify"></div>
     <div class="docview-bar">
       <button type="button" class="btn btn-solid" id="docViewSave">이미지 저장</button>
@@ -6824,7 +6832,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     notes.push("본 견적서는 발행일로부터 7일간 유효하며, 고객 안내 목적으로만 사용됩니다.");
     return '<div class="qp-sheet" data-theme="' + esc(model.theme) + '">' +
       '<div class="qp-head">' +
-        '<div class="qp-brand"><img class="qp-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()">' +
+        '<div class="qp-brand"><img decoding="async" class="qp-logo" src="./logo-128.png" alt="" width="44" height="44" onerror="this.remove()">' +
           '<div class="qp-brand-txt"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div></div>' +
         '<div class="qp-title"><b>견적서</b><span>QUOTATION</span></div>' +
       '</div>' +
@@ -10252,7 +10260,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     }).join("");
     return '<div class="qp-sheet" data-theme="lg">' +
       '<div class="qp-head">' +
-        '<div class="qp-brand"><img class="qp-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()">' +
+        '<div class="qp-brand"><img decoding="async" class="qp-logo" src="./logo-128.png" alt="" width="44" height="44" onerror="this.remove()">' +
           '<div class="qp-brand-txt"><b>' + esc(co.name) + '</b><span>HANSEONG INFORMATION &amp; COMMUNICATION</span></div></div>' +
         '<div class="qp-title"><b>정책서</b><span>MONTHLY POLICY</span></div>' +
       '</div>' +
@@ -10570,7 +10578,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     DOC_KINDS.forEach(function (def) {
       if (!docIsAttached(d, def.key)) return;
       out += '<button type="button" class="partner-thumb" data-doc-view="' + def.key + '" data-p-id="' + esc(p.id) + '" title="' + esc(def.label) + ' 원본 보기">' +
-        '<img src="' + esc(d[def.key].dataUrl) + '" alt="' + esc(def.label) + '"><span>' + esc(def.label.replace(" 사본", "")) + "</span></button>";
+        '<img decoding="async" src="' + esc(d[def.key].dataUrl) + '" alt="' + esc(def.label) + '"><span>' + esc(def.label.replace(" 사본", "")) + "</span></button>";
     });
     return out ? '<div class="partner-thumbs">' + out + "</div>" : "";
   }
@@ -11142,7 +11150,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     }).join("");
     if (!rows) rows = '<tr><td colspan="6" class="inv-none">정산 대상 건이 없습니다.</td></tr>';
     return '<div class="inv-sheet">' +
-      '<div class="inv-head"><img class="inv-logo" src="./logo.png" alt="" width="44" height="44" onerror="this.remove()"><div class="inv-head-txt">' +
+      '<div class="inv-head"><img decoding="async" class="inv-logo" src="./logo-128.png" alt="" width="44" height="44" onerror="this.remove()"><div class="inv-head-txt">' +
       '<h3 class="inv-h">거래명세표</h3>' +
       '<p class="inv-sub">세금계산서 발행 준비용 (공급자 "' + esc((CONFIG.company || {}).name || "한성정보통신") + '" → 공급받는자 "' + esc(invoiceTargetName(kind, model.id)) + '")</p>' +
       '</div></div>' +
@@ -11765,7 +11773,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         '<div class="ag-actions">' +
           '<button type="button" class="up-btn pay" data-ag-open="' + esc(l.id) + '">' + (upstreamDoneOf(l) ? "개통완료 ✓" : "개통완료 찍기") + "</button>" +
           settleContactLinkHtml("up-btn") +
-          (s.fileThumb ? '<img class="ag-thumb" src="' + s.fileThumb + '" alt="정산서 미리보기">' : "") +
+          (s.fileThumb ? '<img decoding="async" class="ag-thumb" src="' + s.fileThumb + '" alt="정산서 미리보기">' : "") +
         "</div>" +
         '<div class="ag-settle">' +
           '<div class="ag-settle-fields">' +
@@ -13452,6 +13460,40 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     }
     var v = $("promoVideo");
     if (v && v.addEventListener) {
+      /* 스크롤 성능: 화면에 보일 때만 디코딩합니다.
+         영상이 화면 밖으로 나가면 멈추고(디코딩·합성 중단), 다시 들어오면 이어서 재생합니다.
+         끝까지 본 영상은 다시 재생하지 않으며(1회 재생 유지), 사용자가 직접 멈춘 경우도 건드리지 않습니다. */
+      var promoEnded = false;
+      var promoAutoPaused = false;
+      var promoInView = true;
+      v.addEventListener("ended", function () { promoEnded = true; promoAutoPaused = false; });
+      /* 자동재생이 화면 밖에서 시작되면 바로 멈춥니다(디코딩 시작 방지) */
+      v.addEventListener("play", function () {
+        if (!promoInView && !promoEnded) {
+          promoAutoPaused = true;
+          try { v.pause(); } catch (e) {}
+        }
+      });
+      if (typeof window.IntersectionObserver === "function") {
+        try {
+          var promoIO = new window.IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              var entry = entries[i];
+              promoInView = !!entry.isIntersecting;
+              if (!promoInView) {
+                if (!v.paused && !promoEnded) {
+                  promoAutoPaused = true;
+                  try { v.pause(); } catch (e) {}
+                }
+              } else if (promoAutoPaused && !promoEnded && v.paused) {
+                promoAutoPaused = false;
+                try { v.play(); } catch (e) {}
+              }
+            }
+          }, { threshold: 0.15 });
+          promoIO.observe(v);
+        } catch (e) {}
+      }
       v.addEventListener("timeupdate", function () { syncPromoSub(); });
       v.addEventListener("loadedmetadata", function () { syncPromoSub(); });
       v.addEventListener("play", function () { syncPromoSub(); });
