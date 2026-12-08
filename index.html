@@ -14,6 +14,10 @@
 <link rel="canonical" href="https://hansung-internet.github.io/hansung-internet/">
 <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
+<!-- 수정된 사이트가 협력점·상부점 화면에 바로 보이도록: 브라우저·프록시 캐시 금지 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hansung-internet.github.io/hansung-internet/">
@@ -3241,8 +3245,13 @@ body.is-work-mode #workHead{display:block}
 .live-ylab{fill:#7D8CA6;font-size:10px;font-weight:700;font-family:var(--font-num)}
 .live-xlab{fill:#6F7E97;font-size:9.6px;font-weight:700;font-family:var(--font-num)}
 .live-line{fill:none;stroke:var(--lc,#FF5A2C);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:d .9s linear}
-.live-area{transition:d .9s linear,fill .3s}
-.live-end{filter:drop-shadow(0 0 6px var(--lc,#FF5A2C))}
+.live-area{transition:d .9s linear,fill .3s,opacity .3s}
+.live-end{filter:drop-shadow(0 0 6px var(--lc,#FF5A2C));animation:liveEndBeat 2.4s ease-in-out infinite}
+@keyframes liveEndBeat{0%,100%{r:4.2}50%{r:5.6}}
+.live-pulse{transform-box:fill-box;transform-origin:center;animation:livePulseRing 2.4s cubic-bezier(.22,.61,.24,1) infinite}
+@keyframes livePulseRing{0%{transform:scale(.5);opacity:.6}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+.live-now-line{animation:liveNowBreath 3.2s ease-in-out infinite}
+@keyframes liveNowBreath{0%,100%{opacity:.55}50%{opacity:1}}
 .live-tabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .live-tab{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:11.4px;font-weight:800;color:#A9B8CF;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .live-tab[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--tc,#FF5A2C) 55%,transparent);background:color-mix(in srgb,var(--tc,#FF5A2C) 22%,rgba(255,255,255,.04))}
@@ -3353,9 +3362,233 @@ body.is-work-mode #workHead{display:block}
 .market-note{margin:8px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted)}
 .market-note b{color:var(--ink-2)}
 
+/* ============================================================
+   새 버전 안내 배너 (수정된 사이트가 바로 보이도록)
+   ============================================================ */
+.update-banner{
+  position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:1200;
+  display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:9px 10px 9px 13px;
+  border-radius:14px;background:linear-gradient(135deg,#0B1220,#16233C);color:#fff;
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px -18px rgba(0,0,0,.65);
+}
+.update-banner[hidden]{display:none}
+.update-banner-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);font-size:13px;flex:0 0 auto}
+.update-banner-txt{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.update-banner-btn{padding:8px 12px;border-radius:9px;border:0;background:var(--brand);color:#fff;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.update-banner-x{border:0;background:transparent;color:#94A3B8;font-size:17px;line-height:1;cursor:pointer;padding:2px 4px}
+@media (max-width:520px){
+  .update-banner{left:8px;right:8px;transform:none;max-width:none;gap:8px;padding:8px 9px}
+  .update-banner-txt{font-size:11px}
+}
+
+/* ============================================================
+   상부점 수수료 정책서 업로드 · 단가 제출 패널
+   ============================================================ */
+.fee-panel{margin:14px 0 4px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.fee-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.fee-kicker{font-size:9.6px;font-weight:900;letter-spacing:.09em;color:#E6007E;text-transform:uppercase}
+.fee-title{font-size:15.5px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.fee-desc{margin-top:5px;font-size:11.8px;line-height:1.62;color:var(--muted);max-width:72ch}
+.fee-desc b{color:var(--ink-2)}
+.fee-badge{margin-left:auto;font-size:10.4px;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.fee-badge[data-on="1"]{background:rgba(18,128,92,.10);border-color:rgba(18,128,92,.32);color:#12805C}
+.fee-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.fee-file{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:11px;border:1px dashed color-mix(in srgb,var(--brand) 55%,transparent);background:var(--brand-soft);color:var(--brand-strong);font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.fee-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fee-msg{font-size:11px;font-weight:800;color:var(--muted);flex:1 1 180px}
+.fee-msg[data-tone="ok"]{color:#12805C}
+.fee-msg[data-tone="err"]{color:#C43C3C}
+.fee-table-scroll{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+.fee-table{min-width:660px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.fee-row{display:grid;grid-template-columns:112px 96px 1.1fr 116px 1fr 32px;gap:6px;align-items:center;padding:7px 9px;border-top:1px solid var(--surface-line);font-size:11px}
+.fee-row.head{background:var(--surface-soft);border-top:0;font-weight:900;color:var(--muted);font-size:10px;letter-spacing:.02em}
+.fee-row select,.fee-row input{width:100%;padding:6px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:11px;min-width:0}
+.fee-row input[type="number"]{text-align:right;font-family:var(--font-num)}
+.fee-del{border:0;background:transparent;color:#C43C3C;font-size:15px;line-height:1;cursor:pointer}
+.fee-note{font-size:11px;line-height:1.62;color:var(--muted);margin-top:8px}
+.fee-note b{color:var(--ink-2)}
+.fee-docs{display:grid;gap:6px;margin-top:8px}
+.fee-doc{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:11px;padding:7px 9px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--line)}
+.fee-doc b{font-size:11px}
+.fee-doc span{font-size:10px;color:var(--muted);font-weight:700}
+
+/* ============================================================
+   관리자 상단 요약 바 · 상부점 물량 현황판 · 수수료 비교표
+   ============================================================ */
+.admin-summary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+@media (min-width:720px){ .admin-summary{grid-template-columns:repeat(5,1fr)} }
+.admin-summary .stat-card b{font-size:14px}
+.admin-summary .stat-card small{display:block;font-size:9.4px;font-weight:700;color:var(--muted);margin-top:1px}
+.admin-summary[hidden]{display:none}
+.vol-scroll{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.vol-table{min-width:800px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.vol-row{display:grid;grid-template-columns:1.4fr repeat(5,1fr) .95fr;border-top:1px solid var(--surface-line)}
+.vol-row.head{background:var(--surface-soft);border-top:0}
+.vol-cell{padding:8px;min-width:0;border-left:1px solid var(--surface-line)}
+.vol-cell:first-child{border-left:0}
+.vol-row.head .vol-cell{font-size:9.8px;font-weight:900;color:var(--muted);letter-spacing:.02em;padding:9px 8px}
+.vol-name{display:flex;flex-direction:column;gap:2px;padding:9px 8px}
+.vol-name b{font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vol-name span{font-size:9.6px;color:var(--muted);font-weight:700}
+.vol-num{font-family:var(--font-num);font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink);display:block}
+.vol-sub{display:block;font-size:9.3px;font-weight:700;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vol-cell[data-zero="1"] .vol-num{color:var(--surface-line)}
+.vol-cell[data-hot="1"]{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.vol-total .vol-cell{background:var(--surface-soft)}
+.vol-total .vol-num{font-size:13px}
+.vol-toggle{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.cmp-scroll{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.cmp-table{min-width:740px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.cmp-row{display:grid;border-top:1px solid var(--surface-line)}
+.cmp-row.head{background:var(--surface-soft);border-top:0}
+.cmp-cell{padding:9px;border-left:1px solid var(--surface-line);min-width:0}
+.cmp-cell:first-child{border-left:0}
+.cmp-row.head .cmp-cell{font-size:9.9px;font-weight:900;color:var(--muted);padding:9px}
+.cmp-prod{display:flex;flex-direction:column;gap:2px}
+.cmp-prod b{font-size:12px;font-weight:900;letter-spacing:-.02em}
+.cmp-prod span{font-size:9.5px;color:var(--muted);font-weight:700}
+.cmp-fee{font-family:var(--font-num);font-size:12.6px;font-weight:800;display:block;letter-spacing:-.02em}
+.cmp-fee.none{font-family:inherit;font-size:10.4px;font-weight:700;color:var(--muted)}
+.cmp-rank{display:inline-block;margin-left:4px;font-size:8.8px;font-weight:900;padding:2px 6px;border-radius:999px;background:var(--brand);color:#fff;vertical-align:middle;letter-spacing:-.01em}
+.cmp-rank.second{background:var(--surface);color:var(--ink-2);border:1px solid var(--line)}
+.cmp-cell.best{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.cmp-diff{display:block;font-size:9.4px;font-weight:800;color:#C43C3C;margin-top:2px}
+.cmp-base{display:block;font-size:9.3px;font-weight:700;color:var(--muted);margin-top:3px}
+.ai-advice{display:grid;gap:7px;margin-top:10px}
+.ai-line{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--line);font-size:11.6px;line-height:1.62;color:var(--ink-2)}
+.ai-line b{color:var(--ink)}
+.ai-line .ai-ico{flex:0 0 auto;font-size:13px;line-height:1.25}
+.ai-line[data-tone="hot"]{background:color-mix(in srgb,var(--brand) 8%,transparent);border-color:color-mix(in srgb,var(--brand) 26%,transparent)}
+
+/* ============================================================
+   본사 직원 권한 관리
+   ============================================================ */
+.staff-perms{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media (min-width:720px){ .staff-perms{grid-template-columns:repeat(3,1fr)} }
+.staff-perm{display:flex;gap:7px;align-items:flex-start;padding:8px 9px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--line);font-size:11px;font-weight:700;cursor:pointer}
+.staff-perm input{margin-top:2px;flex:0 0 auto}
+.staff-perm b{display:block;font-size:11px;font-weight:900;letter-spacing:-.01em}
+.staff-perm small{display:block;font-size:9.5px;font-weight:700;color:var(--muted)}
+.staff-list{display:grid;gap:8px;margin-top:10px}
+.staff-item{padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.staff-item-top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.staff-item-top b{font-size:13px;font-weight:900;letter-spacing:-.02em}
+.staff-tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);border:1px solid color-mix(in srgb,var(--brand) 30%,transparent)}
+.staff-code{font-family:var(--font-num);font-size:11px;font-weight:800;color:var(--ink-2);padding:3px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line)}
+.staff-me{font-size:9.8px;font-weight:800;color:#12805C;background:rgba(18,128,92,.10);border:1px solid rgba(18,128,92,.30);padding:3px 8px;border-radius:999px}
+.staff-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+@media (min-width:720px){ .staff-fields{grid-template-columns:repeat(4,1fr) auto} }
+.staff-fields label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.staff-fields label span{font-size:9.5px;font-weight:800;color:var(--muted)}
+.staff-fields input{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11.5px}
+.staff-empty{font-size:11.5px;color:var(--muted);padding:8px 2px}
+.staff-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+
+/* ============================================================
+   협력점 모집 홍보 공유 카드
+   ============================================================ */
+.recruit-card{margin-top:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(230,0,126,.08),rgba(255,90,44,.07));border:1px solid rgba(230,0,126,.22)}
+.recruit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recruit-head b{font-size:14px;font-weight:900;letter-spacing:-.03em}
+.recruit-head span{font-size:10.4px;font-weight:800;color:#A8320C}
+.recruit-text{white-space:pre-wrap;word-break:break-word;margin:9px 0 0;padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:inherit;font-size:11.4px;line-height:1.66;color:var(--ink-2);max-height:240px;overflow:auto}
+.recruit-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+.recruit-link{font-family:var(--font-num);font-size:10.4px;color:var(--muted);word-break:break-all;margin-top:6px;display:block}
+@media (prefers-color-scheme:dark){
+  .recruit-card{background:linear-gradient(135deg,rgba(230,0,126,.16),rgba(255,90,44,.10));border-color:rgba(255,138,92,.30)}
+  .recruit-head span{color:#FFC7B2}
+  .cmp-cell.best{background:rgba(255,122,77,.10)}
+  .cmp-diff{color:#FF9C9C}
+}
+
+/* ============================================================
+   기업·브랜드 제휴 문의 (B2B)
+   ============================================================ */
+.ps-biz{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;max-width:1120px;margin:16px auto 0;padding:12px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--surface-line);box-shadow:var(--shadow-sm)}
+.ps-biz-txt{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ps-biz-txt b{font-size:13px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ps-biz-txt span{font-size:11px;line-height:1.55;color:var(--muted)}
+.bizp-card{max-width:480px}
+.bizp-card select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.bizp-card textarea{resize:vertical;min-height:76px;line-height:1.6}
+.bizp-list{display:grid;gap:8px;margin-top:10px}
+.bizp-item{padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.bizp-item-top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bizp-item-top b{font-size:13px;font-weight:900;letter-spacing:-.02em}
+.bizp-type{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);border:1px solid color-mix(in srgb,var(--brand) 30%,transparent)}
+.bizp-status{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted)}
+.bizp-status[data-st="meeting"]{background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.34);color:#0B7BB5}
+.bizp-status[data-st="done"]{background:rgba(18,128,92,.10);border-color:rgba(18,128,92,.32);color:#12805C}
+.bizp-meta{font-size:11px;line-height:1.6;color:var(--muted);margin-top:4px;word-break:break-word}
+.bizp-memo{font-size:11.4px;line-height:1.6;color:var(--ink-2);margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.bizp-tools{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.bizp-tools select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11px}
+
+/* ============================================================
+   통신사 먼저 선택 · 공식 상품명 표기
+   ============================================================ */
+.carrier-first{border:1px solid color-mix(in srgb,var(--brand) 26%,var(--line));background:color-mix(in srgb,var(--brand) 4%,var(--surface));border-radius:14px;padding:12px}
+.seg.four{grid-template-columns:repeat(2,1fr)}
+@media (min-width:640px){ .seg.four{grid-template-columns:repeat(4,1fr)} }
+.pname{display:block;margin-top:3px;font-size:9.6px;font-weight:800;letter-spacing:-.01em;line-height:1.32;color:var(--muted);white-space:normal;opacity:.95}
+.seg button.has-pname{flex-direction:column;gap:0;min-height:64px;padding:9px 5px}
+.seg button.has-pname .brand-slot{margin-bottom:1px}
+.seg button[aria-pressed="true"] .pname{color:var(--brand-strong)}
+.res-prod{margin:7px 0 0;font-size:11.4px;line-height:1.6;color:var(--muted)}
+.res-prod b{color:var(--ink);font-weight:800}
+.res-spec{display:grid;gap:3px;margin:9px 0 0;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.res-spec div{display:grid;grid-template-columns:44px 1fr;gap:7px;align-items:start}
+.res-spec dt{font-size:9.6px;font-weight:900;letter-spacing:.02em;color:var(--muted);padding-top:1px}
+.res-spec dd{margin:0;font-size:10.8px;line-height:1.5;color:var(--ink-2);font-weight:600;word-break:keep-all}
+.res-spec dd span{display:block;margin-top:1px;font-size:9.8px;font-weight:600;color:var(--muted)}
+.ai-spec{margin:5px 0 0;font-size:10.6px;line-height:1.55;color:var(--muted)}
+.tier-table{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px;background:var(--surface)}
+.tier-row{display:grid;grid-template-columns:70px 1fr 1fr 1fr;border-top:1px solid var(--surface-line)}
+.tier-row:first-child{border-top:0}
+.tier-row.head{background:var(--surface-soft);font-size:10px;font-weight:900;color:var(--muted)}
+.tier-row span{padding:8px 9px;font-size:11.2px;border-left:1px solid var(--surface-line)}
+.tier-row span:first-child{border-left:0}
+.tier-row b{font-family:var(--font-num);font-size:12.4px;font-weight:800;color:var(--ink)}
+.ai-prod{margin:6px 0 0;font-size:11.6px;line-height:1.6;color:color-mix(in srgb,var(--ink) 78%,var(--muted))}
+.ai-prod b{font-weight:800}
+.ai-cmp small.pname-inline{display:inline;font-size:9.4px;font-weight:700;color:var(--muted)}
+/* ============================================================
+   소호 · 오피스넷 상품별 요금 비교
+   ============================================================ */
+.soho-compare{margin:0 0 14px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.sc-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.sc-title{font-size:14px;font-weight:900;letter-spacing:-.03em}
+.sc-title span{display:block;margin-top:2px;font-size:10.6px;font-weight:700;color:var(--muted)}
+.sc-modes{margin-left:auto}
+.sc-opts{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+.sc-opt{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sc-opt > span{font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.02em}
+.sc-opts .chips{gap:4px}
+.sc-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media (min-width:720px){ .sc-list{grid-template-columns:repeat(3,1fr)} }
+.sc-card{padding:12px;border-radius:13px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.sc-card.best{background:color-mix(in srgb,var(--brand) 7%,var(--surface));border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+.sc-top{display:flex;align-items:center;gap:6px}
+.sc-top b{font-size:12.4px;font-weight:900;letter-spacing:-.02em}
+.sc-badge{margin-left:auto;font-size:9.4px;font-weight:900;padding:3px 7px;border-radius:999px;background:var(--brand);color:#fff}
+.sc-badge.mute{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.sc-prod{margin-top:5px;font-size:10.8px;line-height:1.5;font-weight:700;color:var(--ink-2);min-height:2.6em}
+.sc-price{margin-top:4px}
+.sc-price b{font-family:var(--font-num);font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.sc-price span{margin-left:3px;font-size:9.8px;font-weight:700;color:var(--muted)}
+.sc-note{margin-top:4px;font-size:9.6px;line-height:1.5;color:var(--muted)}
+.sc-foot{margin:10px 0 0;font-size:10.2px;line-height:1.6;color:var(--muted)}
+@media (prefers-color-scheme:dark){ .sc-card.best{background:rgba(255,122,77,.10)} }
 </style>
 </head>
 <body id="top">
+<!-- 새 버전 안내 배너 (입력 중일 때는 자동 새로고침 대신 이 버튼을 띄웁니다) -->
+<div class="update-banner" id="updateBanner" hidden role="status" aria-live="polite">
+  <span class="update-banner-ico" aria-hidden="true">↺</span>
+  <span class="update-banner-txt">새 버전이 나왔습니다 · 입력하던 내용은 그대로 두고 지금 반영할 수 있어요</span>
+  <button type="button" class="update-banner-btn" id="updateBannerBtn">지금 반영</button>
+  <button type="button" class="update-banner-x" id="updateBannerClose" aria-label="닫기">×</button>
+</div>
 
 <!-- ===== icon sprite ===== -->
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -3500,6 +3733,47 @@ body.is-work-mode #workHead{display:block}
       </form>
     </div>
     <div class="settle-dock" id="partnerSettleDock"></div>
+
+    <!-- 상부점 수수료 정책서 업로드 · 단가 제출 -->
+    <section class="fee-panel" id="partnerFeePanel" aria-label="상부점 수수료 정책서 업로드">
+      <div class="fee-head">
+        <div>
+          <p class="fee-kicker">상부점 수수료 제출</p>
+          <h3 class="fee-title">수수료 정책서 업로드 · 단가 제출</h3>
+          <p class="fee-desc">우리 회사에 지급하시는 <b>상품별 수수료</b>를 올려 주세요. 엑셀(<b>.xlsx</b>)·CSV·JSON은 바로 읽어 표에 채우고, 이미지·PDF는 보관함에 두고 피클 채팅으로 판독합니다. 표에서 직접 고쳐 저장해도 됩니다.</p>
+        </div>
+        <span class="fee-badge" id="partnerFeeBadge">미제출</span>
+      </div>
+      <div class="fee-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="feeTemplateBtn">표준 수수료 양식 다운로드</button>
+        <label class="fee-file">수수료 정책서 올리기 (.xlsx/.csv/.json)
+          <input type="file" id="feeFile" accept=".xlsx,.csv,.json,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        </label>
+        <span class="fee-msg" id="partnerFeeMsg"></span>
+      </div>
+      <div class="fee-table-scroll"><div class="fee-table" id="partnerFeeTable"></div></div>
+      <div class="fee-actions">
+        <button type="button" class="btn btn-solid btn-sm" id="partnerFeeSave">표에 입력한 단가 저장</button>
+        <button type="button" class="btn btn-outline btn-sm" id="partnerFeeAdd">상품 줄 추가</button>
+        <button type="button" class="btn btn-outline btn-sm" id="partnerFeeClear">이번 제출 비우기</button>
+      </div>
+      <p class="fee-note" id="partnerFeeNote"></p>
+      <p class="fee-note"><b>.xlsx · .csv 파일은 그대로 올리면 바로 읽습니다.</b> 구형 <b>.xls</b> 파일은 엑셀에서 [다른 이름으로 저장 → .xlsx] 또는 CSV로 저장한 뒤 올려 주세요. 이미지·PDF는 보관함에 두고 피클 채팅으로 판독합니다.</p>
+      <div class="fee-docs" id="partnerFeeDocs"></div>
+    </section>
+
+    <!-- 협력점 모집 홍보 공유 카드 (상부점 화면) -->
+    <section class="recruit-card" id="recruitCardPartner" aria-label="협력점 모집 홍보 공유">
+      <div class="recruit-head"><b>협력점 모집 안내문 · 가입 링크</b><span>카톡·문자로 그대로 보내기</span></div>
+      <pre class="recruit-text" data-recruit-text></pre>
+      <div class="recruit-actions">
+        <button type="button" class="btn btn-solid btn-sm" data-recruit-copy="partner">안내문 + 링크 복사</button>
+        <button type="button" class="btn btn-outline btn-sm" data-recruit-share="partner">카톡 바로 공유</button>
+        <button type="button" class="btn btn-outline btn-sm" data-recruit-link="partner">가입 링크만 복사</button>
+      </div>
+      <span class="recruit-link" data-recruit-linktext></span>
+      <div class="copy-box" id="recruitCopyBoxPartner" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
+    </section>
     <div class="lead-stats" id="partnerKpi"></div>
     <p class="ag-note" id="partnerBoardNote"></p>    <div class="ag-list" id="partnerLeadList"></div>
     <p class="ag-note">
@@ -3754,8 +4028,8 @@ body.is-work-mode #workHead{display:block}
       <div class="trend-card reveal" id="supportTrendCard">
         <div class="trend-head live-head">
           <div class="trend-title">
-            <b id="liveTitle">이번 달 시간별 고객 선호도</b>
-            <span>시간별 일일 추이 · 100점 만점 · 개통완료(정산완료 포함) 건 기준</span>
+            <b id="liveTitle">이번 달 고객 선호도</b>
+            <span>시간별 일일 추이 · 100점 만점 · 가입·개통 가중 + 협력점 접수 즉시 반영</span>
           </div>
           <span class="trend-flag"><i aria-hidden="true"></i>LIVE</span>
         </div>
@@ -3789,7 +4063,7 @@ body.is-work-mode #workHead{display:block}
         <div class="trend-head">
           <div class="trend-title">
             <b>고객들이 주로 신청하는 통신사</b>
-            <span>개통완료 기준 통신사 선택 비중</span>
+            <span>개통완료 기준 · 협력점 접수 반영 통신사 선택 비중</span>
           </div>
           <span class="trend-flag"><i aria-hidden="true"></i>실시간 지표</span>
         </div>
@@ -3918,6 +4192,17 @@ body.is-work-mode #workHead{display:block}
       <div class="pane" id="paneMulti" role="tabpanel" aria-labelledby="tabMulti">
         <div class="calc-grid">
           <div class="calc-col">
+            <div class="q-block carrier-first">
+              <div class="q-label">1단계 · 통신사 선택 <span class="hint">고르면 아래 상품명이 그 통신사 공식 이름으로 바뀝니다</span></div>
+              <div class="seg four" role="group" aria-label="통신사 선택">
+                <button type="button" data-multi-carrier="all" aria-pressed="true">전체 3사 비교</button>
+                <button type="button" data-multi-carrier="lg" aria-pressed="false"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
+                <button type="button" data-multi-carrier="kt" aria-pressed="false"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</button>
+                <button type="button" data-multi-carrier="sk" aria-pressed="false"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK브로드밴드</button>
+              </div>
+              <p class="contract-note" id="productNameNote"></p>
+            </div>
+
             <div class="q-block">
               <div class="q-label">가입 구분 <span class="hint">재약정은 LG U+ 다회선만</span></div>
               <div class="seg two" role="group" aria-label="가입 구분">
@@ -3970,7 +4255,7 @@ body.is-work-mode #workHead{display:block}
             </div>
 
             <div class="q-block">
-              <div class="q-label">TV 등급 <span class="hint">LG 실속형·기본형 / SK·KT 라이트 기준</span></div>
+              <div class="q-label">TV 등급 <span class="hint">LG U+ 실속형·기본형·프리미엄 / KT 지니TV 베이직·라이트·에센스 / SK B tv 이코노미·스탠다드·All</span></div>
               <div class="seg" role="group" aria-label="TV 등급">
                 <button type="button" data-grade="value" aria-pressed="true">실속·베이직</button>
                 <button type="button" data-grade="basic" aria-pressed="false">기본·라이트</button>
@@ -4017,6 +4302,15 @@ body.is-work-mode #workHead{display:block}
 
       <!-- ---------- tab 2 : 소호·기업 견적서 ---------- -->
       <div class="pane" id="paneSoho" role="tabpanel" aria-labelledby="tabSoho" hidden>
+        <section class="soho-compare" id="sohoCompare" aria-label="상품별 소호·오피스넷 3사 요금 비교">
+          <div class="sc-head">
+            <p class="sc-title">상품별 요금 비교 <span>VAT 포함 · 3년 약정 · 상품마다 요금이 다릅니다</span></p>
+            <div class="sc-modes chips" id="sohoModeChips" role="group" aria-label="상품 구분"></div>
+          </div>
+          <div class="sc-opts" id="sohoCompareOpts"></div>
+          <div class="sc-list" id="sohoCompareList"></div>
+          <p class="sc-foot">인터넷 단독·인터넷+전화 36,300원 / 인터넷+TV 56,100원 (주말·공휴일 45,400 / 59,200원) · 기업전화·TV·장비 요금은 상담으로 확정합니다.</p>
+        </section>
         <div class="calc-grid">
           <div class="calc-col">
             <div class="q-block">
@@ -4105,6 +4399,15 @@ body.is-work-mode #workHead{display:block}
         <div class="quick-wrap">
           <div class="quick-col">
             <div class="quick-block">
+              <div class="quick-label">1단계 · 희망 통신사</div>
+              <div class="chips" role="group" aria-label="통신사">
+                <button type="button" class="chip" data-q="carrier" data-v="auto" aria-pressed="true">3사 추천 비교</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="lg" data-carrier="lg"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
+              </div>
+            </div>
+            <div class="quick-block">
               <div class="quick-label">상품유형</div>
               <div class="chips" role="group" aria-label="상품유형">
                 <button type="button" class="chip" data-q="product" data-v="inet">인터넷만</button>
@@ -4136,15 +4439,6 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" class="chip" data-q="stb" data-v="4k3">4K3</button>
                 <button type="button" class="chip" data-q="stb" data-v="hd">HD</button>
                 <button type="button" class="chip" data-q="stb" data-v="none">없음</button>
-              </div>
-            </div>
-            <div class="quick-block">
-              <div class="quick-label">통신사</div>
-              <div class="chips" role="group" aria-label="통신사">
-                <button type="button" class="chip" data-q="carrier" data-v="auto" aria-pressed="true">AI 추천</button>
-                <button type="button" class="chip chip-brand" data-q="carrier" data-v="lg" data-carrier="lg"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
-                <button type="button" class="chip chip-brand" data-q="carrier" data-v="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
-                <button type="button" class="chip chip-brand" data-q="carrier" data-v="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
               </div>
             </div>
             <div class="quick-block">
@@ -4423,6 +4717,15 @@ body.is-work-mode #workHead{display:block}
       </p>
       <p class="admin-note" id="visitNote">오늘 방문 수는 <b>현재는 접속 브라우저 기준 카운트</b>입니다. 추후 서버 DB 연동 시 전체 방문자 합산으로 전환됩니다.</p>
 
+      <!-- 관리자 상단 요약 바 — 계약·정산·협력점·고객·상부점 -->
+      <div class="admin-summary" id="adminSummaryBar" aria-label="관리자 요약">
+        <div class="stat-card hot"><span>계약현황</span><b id="adminSumLeads">0건</b><small id="adminSumOpened">개통 0건</small></div>
+        <div class="stat-card"><span>정산</span><b id="adminSumDue">0원</b><small id="adminSumPaid">완료 0원</small></div>
+        <div class="stat-card"><span>협력점</span><b id="adminSumPartners">0곳</b><small id="adminSumPartnersSub">승인대기 0곳</small></div>
+        <div class="stat-card"><span>등록 고객</span><b id="adminSumCustomers">0명</b><small id="adminSumCustomersSub">접수 기준</small></div>
+        <div class="stat-card"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
+      </div>
+
       <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
@@ -4430,6 +4733,8 @@ body.is-work-mode #workHead{display:block}
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
         <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
         <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
+        <button type="button" role="tab" data-admin-tab="agency" aria-selected="false">물량·수수료 비교</button>
+        <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
       </div>
       <div class="role-ai" id="adminAi">
@@ -4548,15 +4853,66 @@ body.is-work-mode #workHead{display:block}
         </p>
       </div>
 
+      <!-- 1d) 상부점 물량 현황판 · 수수료 비교 · 본사 AI 배분 추천 -->
+      <div class="admin-pane" id="adminPaneAgency" data-admin-pane="agency" hidden>
+        <p class="admin-desc">
+          상부점(파트너)이 올린 <b>상품별 수수료</b>와 지금까지 들어간 <b>물량</b>을 한 화면에서 비교합니다.
+          상부점은 <b>파트너 모드</b>에서 수수료 정책서(엑셀·CSV·JSON)를 올리거나 표에 직접 입력할 수 있습니다.
+        </p>
+        <div class="up-tools">
+          <button type="button" class="admin-io-btn" id="agencyFeeCsv">상부점 수수료 비교 CSV</button>
+          <button type="button" class="admin-io-btn" id="agencyFeeTemplate">표준 수수료 양식 (.csv)</button>
+        </div>
+        <div class="lead-filter-row">
+          <span class="lead-filter-label">보기</span>
+          <div class="vol-toggle" id="agencyVolToggle" role="group" aria-label="물량 현황 보기 기준"></div>
+        </div>
+        <p class="admin-desc" style="margin-top:6px"><b>상부점별 · 상품별 물량 현황판</b> — 접수 · 개통완료 · 정산금액</p>
+        <div class="vol-scroll"><div class="vol-table" id="agencyVolumeTable"></div></div>
+        <p class="admin-desc" style="margin-top:16px"><b>상부점별 수수료 비교표</b> — 상품별 1순위 · 차순위 · 차액</p>
+        <div class="cmp-scroll"><div class="cmp-table" id="agencyFeeCompare"></div></div>
+        <p class="admin-desc" style="margin-top:16px"><b>본사 AI 물량 배분 추천</b></p>
+        <div class="ai-advice" id="agencyAiAdvice"></div>
+        <p class="admin-note" id="agencyAiNote"></p>
+        <p class="admin-note"><b>정산·환수 기준 (상부점 12월 통합정책)</b> — 정산은 전주 월~일 개통분을 <b>익주 금요일</b> 지급합니다.
+          LG U+는 요금완납 7회 이하 해지 시 전액 환수, SKB는 실사용 90/120/150/180/270/360일 단계별 환수(90일 이하 100%),
+          KT는 90일 이하 100% · 지니셋탑 9개월 이내 전액 환수입니다. 파트너 정산표의 금액 검증은 이 기준과 함께 확인하세요.</p>
+      </div>
+
+      <!-- 1e) 기업·브랜드 제휴 문의 (B2B) -->
+      <div class="admin-pane" id="adminPaneInquiry" data-admin-pane="inquiry" hidden>
+        <p class="admin-desc">
+          고객 랜딩의 <b>기업·브랜드 제휴 문의</b>로 들어온 제안입니다. 가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅을 구분해 관리합니다.
+          상태를 바꾸면 바로 저장되고, <b>CSV</b>로 내보낼 수 있습니다.
+        </p>
+        <div class="up-tools">
+          <button type="button" class="admin-io-btn" id="bizpCsv">제휴 문의 CSV</button>
+        </div>
+        <div class="lead-filter-row">
+          <span class="lead-filter-label">상태</span>
+          <div class="lead-filter" id="bizpFilter" role="group" aria-label="제휴 문의 상태 필터"></div>
+        </div>
+        <p class="admin-note" id="bizpNote"></p>
+        <div class="bizp-list" id="bizpList"></div>
+      </div>
+
       <!-- 2) partners -->
       <div class="admin-pane" id="adminPanePartners" hidden>
         <p class="admin-desc">
-          협력점 모드의 <b>협력점 등록 신청</b>은 승인대기로 들어옵니다. 수락하면 개인 코드로 입장할 수 있고,
-          정지·추방된 협력점은 접수와 정산이 차단됩니다. 협력점별 <b>사업자·계산서 정보</b>와 발행 상태는 카드 아래에서 관리합니다.
-        </p>
         <div class="up-tools">
           <button type="button" class="admin-io-btn" id="partnerInvoiceCsv">🧾 협력점 세금계산서 CSV (홈택스·팝빌용)</button>
         </div>
+        <section class="recruit-card" id="recruitCardAdmin" aria-label="협력점 모집 홍보 공유">
+          <div class="recruit-head"><b>협력점 모집 안내문 · 가입 링크</b><span>카톡·문자로 그대로 보내기</span></div>
+          <pre class="recruit-text" data-recruit-text></pre>
+          <div class="recruit-actions">
+            <button type="button" class="btn btn-solid btn-sm" data-recruit-copy="admin">안내문 + 링크 복사</button>
+            <button type="button" class="btn btn-outline btn-sm" data-recruit-share="admin">카톡 바로 공유</button>
+            <button type="button" class="btn btn-outline btn-sm" data-recruit-link="admin">가입 링크만 복사</button>
+          </div>
+          <span class="recruit-link" data-recruit-linktext></span>
+          <div class="copy-box" id="recruitCopyBoxAdmin" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
+        </section>
         <details class="admin-group" id="policySendGroup" open>
           <summary>이번 달 정책서 발송 체크</summary>
           <p class="admin-note" id="policySendSummary"></p>
@@ -4736,6 +5092,10 @@ body.is-work-mode #workHead{display:block}
   <div class="ps-window">
     <div class="ps-track" id="partnerTrack"></div>
   </div>
+  <div class="ps-biz">
+    <p class="ps-biz-txt"><b>기업·브랜드 제휴 문의</b><span>가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다.</span></p>
+    <button type="button" class="btn btn-outline btn-sm" id="bizPartnerOpen">제휴 문의하기</button>
+  </div>
 </section>
 
 <!-- ===== footer ===== -->
@@ -4772,6 +5132,7 @@ body.is-work-mode #workHead{display:block}
       </div>
       <p class="f-role-note" id="roleModeNote">협력점·파트너·관리자는 각자의 업무 화면으로 들어갑니다. 고객용을 누르면 고객 사이트로 돌아옵니다.</p>
       <button type="button" class="f-signup" id="modeSignup">협력점 회원가입</button>
+      <button type="button" class="f-signup" id="bizPartnerOpenFooter">기업·브랜드 제휴 문의</button>
       <button type="button" class="f-signup" id="refOpenFooter">고객 소개하고 정산받기</button>
       <span class="f-mode-note">접속코드 전용 · 본사 1833-8859</span>
     </div>
@@ -5039,6 +5400,36 @@ body.is-work-mode #workHead{display:block}
   </div>
 </div>
 
+<!-- ===== 기업·브랜드 제휴 문의 ===== -->
+<div class="modal" id="bizPartnerModal" hidden>
+  <div class="modal-back" data-bizp-close></div>
+  <div class="modal-card bizp-card" role="dialog" aria-modal="true" aria-labelledby="bizpTitle">
+    <button type="button" class="modal-x" data-bizp-close aria-label="닫기">×</button>
+    <p class="modal-kicker">B2B 제휴</p>
+    <h2 id="bizpTitle">기업·브랜드 제휴 문의</h2>
+    <p class="modal-desc">가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다. 담당자가 확인 후 연락드립니다.</p>
+    <form id="bizpForm" novalidate>
+      <label class="lead-field"><span>기업 / 기관명 *</span><input type="text" id="bizpCompany" autocomplete="organization" placeholder="예: LG전자 · OO프랜차이즈 본사"></label>
+      <label class="lead-field"><span>담당자 성함 / 직책</span><input type="text" id="bizpContact" autocomplete="name" placeholder="예: 김OO 팀장"></label>
+      <label class="lead-field"><span>연락처 *</span><input type="tel" id="bizpPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="lead-field"><span>이메일</span><input type="email" id="bizpEmail" autocomplete="email" placeholder="partner@example.com"></label>
+      <label class="lead-field"><span>제휴 유형 *</span>
+        <select id="bizpType">
+          <option value="가전·단말 결합 제휴">가전·단말 결합 제휴</option>
+          <option value="대량·기업 공급">대량·기업 공급</option>
+          <option value="상부점·대리점 제휴">상부점·대리점 제휴</option>
+          <option value="공동 마케팅·기타">공동 마케팅·기타</option>
+        </select>
+      </label>
+      <label class="lead-field"><span>제안 내용</span><textarea id="bizpMemo" rows="3" placeholder="예: 가전 구매 고객에게 인터넷 결합 혜택을 제안하고 싶습니다."></textarea></label>
+      <p class="pin-err" id="bizpErr" role="alert"></p>
+      <button type="submit" class="btn btn-solid" id="bizpSubmit">제휴 문의 보내기</button>
+    </form>
+    <p class="modal-foot" id="bizpDone" hidden>제휴 문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.</p>
+    <p class="modal-foot">입력하신 정보는 제휴 검토 목적으로만 사용합니다 · 대표번호 <b>1833-8859</b></p>
+  </div>
+</div>
+
 <!-- ===== 거래명세표 / 세금계산서 발행 준비 ===== -->
 <div class="modal" id="invoiceModal" hidden>
   <div class="modal-back" data-inv-close></div>
@@ -5235,6 +5626,30 @@ body.is-work-mode #workHead{display:block}
       notice: "표시 요금은 3년 약정·VAT 별도 공급가 기준입니다. 설치비와 지원금은 현장 조건과 상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.",
       sohoNotice: "표시 요금은 LG U+ SOHO 3년 약정 공급가 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다."
     },
+    /* 소호 · 오피스넷 상품별 요금 (VAT 포함 · 3년 약정) — 관리자 화면에서 수정 */
+    sohoCompare: {
+      general: { "100M": 22000, "500M": 33000, "1G": 38500 },
+      safe: { "100M": 25300, "500M": 36300, "1G": 41800 },
+      phone: { "일반형": 2200, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 8800 },
+      tv: { "실속형": 12000, "기본형": 13000, "프리미엄": 15000 },
+      cctv: 13200
+    },
+    officeRates: {
+      lg: {
+        "100M": { flow: 30800, fixed: 41800 }, "500M": { flow: 44000, fixed: 49500 },
+        "1G": { flow: 49500, fixed: 60500 }, "2.5G": { flow: 55000, fixed: 60500 },
+        "5G": { flow: 77000, fixed: 77000 }, "10G": { flow: 110000, fixed: 110000 },
+        "100M_2": { flow: 27500, fixed: 38500 }, "500M_2": { flow: 38500, fixed: 44000 }, "1G_2": { flow: 44000, fixed: 55000 }
+      },
+      kt: {
+        "100M": { flow: 30800, fixed: 41800 }, "500M": { flow: 44000, fixed: 49500 },
+        "1G": { flow: 49500, fixed: 55000 }, "2.5G": { flow: 55000, fixed: 60500 }
+      },
+      sk: {
+        "100M": { flow: 30800, fixed: 44000 }, "500M": { flow: 44000, fixed: 49500 },
+        "1G": { flow: 49500, fixed: 55000 }, "2.5G": { flow: 55000, fixed: 55000 }
+      }
+    },
     multi: {
       lg: {
         inet: { "100M": { 3: 25000, 5: 20000 }, "500M": { 3: 30000, 5: 25000 }, "1G": { 3: 35000, 5: 30000 } },
@@ -5302,6 +5717,13 @@ body.is-work-mode #workHead{display:block}
       install: { inet: 36300, tv: 20000 }
     },
     sales: {
+      sohoFees: {
+        gen: { "100M": 420000, "500M": 620000, "1G": 640000 },
+        safeAdd: { "100M": 30000, "500M": 50000, "1G": 50000 },
+        phone: { "일반형": 0, "자유3": 0, "자유4": 0, "자유6": 0, "AI전화": 0 },
+        tv: { "실속형": 0, "기본형": 0, "프리미엄": 0 },
+        cctv: 0, tps: 0, extraLine: 0
+      },
       lg: {
         cash: 2500000, cash5yr: 3000000, voucher: 0, base: 15, commission: 270000, commission5yrAdd: 40000, commissionBasicAdd: 20000,
         commissionNote: "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (VAT 별도) · 본사 지원금 3년 250만 / 5년 300만 (15실 기준)",
@@ -6653,8 +7075,18 @@ body.is-work-mode #workHead{display:block}
     if (!v) return false;
     if (pinMatches("admin", v)) {
       closePin();
+      clearStaffSession();
       setMode("admin");
       toast("관리자 모드로 입장했습니다");
+      return true;
+    }
+    var st = staffByCode(v);
+    if (st) {
+      if (st.active === false) { pinError("사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요."); return false; }
+      closePin();
+      setStaffSession(st);
+      setMode("admin");
+      toast(st.name + " " + st.role + " 계정으로 입장했습니다");
       return true;
     }
     if (agencyPinMatches(v)) {
@@ -6705,11 +7137,16 @@ body.is-work-mode #workHead{display:block}
 
     var staff = isStaff();
     var agency = (m === "agency");
+    if (m !== "admin" && STAFF_SESSION) clearStaffSession();
+    var adminStaff = (m === "admin") ? currentStaff() : null;
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
-    if ($("modeBarLabel")) $("modeBarLabel").textContent = (m === "admin" ? "관리자 모드 활성" :
-      (agency ? "파트너(상부점) 모드 · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점 모드 활성"));
+    if ($("modeBarLabel")) $("modeBarLabel").textContent = (m === "admin"
+      ? (adminStaff ? "관리자 모드 · " + adminStaff.name + "(" + adminStaff.role + ")" : "관리자 모드 활성")
+      : (agency ? "파트너(상부점) 모드 · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점 모드 활성"));
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
-      ? "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다."
+      ? (adminStaff
+        ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
+        : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다.")
       : (agency
         ? "배정된 접수 건의 개통완료를 찍고 정산서를 올려 주세요. 본사 기준 금액과 다르면 다시 입력을 요청합니다."
         : (ACTIVE_REP ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
@@ -6729,7 +7166,7 @@ body.is-work-mode #workHead{display:block}
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
-    if (m === "admin") { fillAdminForm(); selectAdminTab(ADMIN_TAB); }
+    if (m === "admin") { fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
     if ($("sohoQuotePdf")) $("sohoQuotePdf").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
@@ -6740,6 +7177,9 @@ body.is-work-mode #workHead{display:block}
     applyPolicy();
     renderMulti(true);
     renderSoho();
+    renderSohoCompare();
+    if (MODE === "agency") { renderPartnerFeePanel(); renderRecruitCards(); }
+    if (MODE === "admin") { renderAdminSummaryBar(); if (ADMIN_TAB === "agency") { renderAgencyFeeCompare(); renderAgencyAi(); } }
     renderQuick();
     if (staff) renderStaff();
     renderRepGate();
@@ -6807,7 +7247,12 @@ body.is-work-mode #workHead{display:block}
       dueAll = s.due; leftAll = s.left;
       if (role) role.textContent = "관리자(본사)";
       if (title) title.textContent = "관리자 업무 대시보드";
-      if (desc) desc.textContent = "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.";
+      var adminNow = (MODE === "admin") ? currentStaff() : null;
+      if (role && adminNow) role.textContent = "본사 " + adminNow.role;
+      if (title && adminNow) title.textContent = adminNow.name + " " + adminNow.role + " 대시보드";
+      if (desc) desc.textContent = adminNow
+        ? "총괄 관리자가 허용한 업무 탭만 열려 있습니다: " + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ")
+        : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["오늘 접수", todayLeadCount() + "건"],
         ["전체 접수", LEADS.length + "건"],
@@ -6907,6 +7352,18 @@ body.is-work-mode #workHead{display:block}
   function lgBizNow() { return MULTI.type !== "rent"; }
   function lgPlanLabel() {
     return lgBizNow() ? "기업 다회선 (보증보험 필수)" : "홈 다회선 (원룸 전용)";
+  }
+
+  /* 결과 카드에 통신사 공식 상품명을 그대로 보여 줍니다 */
+  function multiProductLineHtml(r) {
+    if (!r) return "";
+    var key = r.key;
+    if (key === "lg" && !r.lgBiz) {
+      return "인터넷 <b>" + esc(productInetName("lg", MULTI.speed)) + "</b> · TV <b>" + esc(productTvLine("lg", MULTI.grade)) + "</b>";
+    }
+    return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productInetName(key, MULTI.speed)) +
+      (key === "lg" ? " · " + esc(cpOf(key).addon) : "") +
+      " · " + esc(MULTI.speed) + " 회선";
   }
   function lgBizNote() {
     return "원룸 외 모텔·호텔·펜션 등은 LG 기업 다회선 적용 · 보증보험 발행 필수";
@@ -7100,7 +7557,7 @@ body.is-work-mode #workHead{display:block}
       if (lgBizNow()) return won(num(s.bizCommission)) + "/건 (VAT 별도 · 보증보험료 포함)";
       var basic = num(s.commissionBasicAdd);
       var five = num(s.commission5yrAdd);
-      return won(per) + "/실 (VAT 별도) · 기본형 " + won(per + basic) + "/실" +
+      return won(per) + "/실 (VAT 별도) · 기본형 " + won(per + basic) + "/실 (프리미엄 동일)" +
         (five > 0 ? " · 5년 " + won(per + five) + "/실" : "");
     }
     return won(per) + "/실 (VAT 별도)";
@@ -7245,6 +7702,7 @@ body.is-work-mode #workHead{display:block}
       return '<article class="res-card renew" data-carrier="lg" data-renew="lg">' + head +
         '<p class="res-price"><b>별도 문의</b><span>1833-8859</span></p>' +
         '<p class="res-sub">LG U+ 다회선 <b>재약정</b>은 신규 단가와 별도로 본사 협의로 진행합니다.</p>' +
+        '<p class="res-prod">재약정 상품 · <b>프리미엄안심 / 프리미엄안심보상</b> (광랜 100M · 슬림 500M · 기가 1G)</p>' +
         '<dl class="res-rows">' +
           "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
           "<div><dt>월 요금</dt><dd>별도 문의 (재약정)</dd></div>" +
@@ -7296,6 +7754,10 @@ body.is-work-mode #workHead{display:block}
       var rb = (CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9;
       return ra - rb;
     });
+    /* 통신사를 먼저 고르면 그 통신사 카드만 보입니다 (기본값: 전체 3사 비교) */
+    if (MULTI_CARRIER !== "all") {
+      resShown = resShown.filter(function (r) { return r.key === MULTI_CARRIER; });
+    }
 
     $("resList").innerHTML = resShown.map(function (r) {
       if (MULTI.contract === "renew") return renewCardHtml(r);
@@ -7310,6 +7772,8 @@ body.is-work-mode #workHead{display:block}
         "</div>" +
         '<p class="res-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
         '<p class="res-sub">VAT 별도 ' + fmt(r.supply) + "원 · 객실당 " + fmt(r.perRoom) + "원(VAT 포함)</p>" +
+        '<p class="res-prod">' + multiProductLineHtml(r) + "</p>" +
+        carrierSpecHtml(r.key) +
         '<dl class="res-rows">' +
           "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
           "<div><dt>TV 등급</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
@@ -7325,6 +7789,7 @@ body.is-work-mode #workHead{display:block}
 
     if (staff) wireSalesPanels();
     wireCardQuotes();
+    syncCarrierProductUi();
 
     $("scaleValue").textContent = String(MULTI.n);
     $("scale").value = String(MULTI.n);
@@ -8268,6 +8733,8 @@ body.is-work-mode #workHead{display:block}
 
     var compare = all.map(function (r) {
       return '<div class="ai-cmp' + (r.key === rec.key ? " on" : "") + '" data-carrier="' + r.key + '"><span>' + esc(r.name) +
+        (QUICK.product === "tv" ? '<small class="pname-inline">' + esc(productTvLine(r.key, QUICK.grade)) + "</small>"
+          : '<small class="pname-inline">' + esc(productInetShort(r.key, QUICK.speed)) + (QUICK.product === "inet" ? "" : " · " + esc(productTvName(r.key, QUICK.grade))) + "</small>") +
         (r.complete ? "" : " <small>(전화 별도)</small>") + "</span><b>" + fmt(r.monthly) + "원</b></div>";
     }).join("");
 
@@ -8280,6 +8747,8 @@ body.is-work-mode #workHead{display:block}
           '<p class="ai-rec-name">추천 · ' + esc(rec.name) + "</p>" +
           '<p class="ai-rec-price"><b data-ai-price>' + fmt(rec.monthly) + "</b><span>원 / 월 · VAT 포함</span></p>" +
           '<p class="ai-rec-sub">' + esc(installText(rec)) + " · 최대 지원금 별도 상담</p>" +
+          '<p class="ai-prod">' + quickProductLineHtml(rec.key) + "</p>" +
+          '<p class="ai-spec">' + esc(carrierSpecLine(rec.key)) + "</p>" +
         "</div>" +
         '<div class="ai-lines">' +
           lines.map(function (t) {
@@ -8302,6 +8771,17 @@ body.is-work-mode #workHead{display:block}
     var cp = card.querySelector('[data-copy="quick"]');
     if (cp) cp.addEventListener("click", function () { copyQuoteByKey("quick"); });
     renderConsultCTA();
+  }
+
+  /* 간편견적 결과 카드에 통신사 공식 상품명 표시 */
+  function quickProductLineHtml(key) {
+    if (!key) return "";
+    if (QUICK.product === "tv") {
+      return "TV <b>" + esc(productTvLine(key, QUICK.grade)) + "</b> · " + esc(cpOf(key).tvBrand) + " 단독";
+    }
+    var out = "인터넷 <b>" + esc(productInetName(key, QUICK.speed)) + "</b>";
+    if (QUICK.product !== "inet") out += " · TV <b>" + esc(productTvLine(key, QUICK.grade)) + "</b>";
+    return out;
   }
 
   function quickCopyText() {
@@ -8359,7 +8839,12 @@ body.is-work-mode #workHead{display:block}
   }
 
   function persistLeads() {
-    try { window.localStorage.setItem(LEAD_KEY, JSON.stringify(LEADS)); return true; } catch (e) { return false; }
+    var ok = true;
+    try { window.localStorage.setItem(LEAD_KEY, JSON.stringify(LEADS)); } catch (e) { ok = false; }
+    /* 접수·개통이 생기면 선호도 차트 두 개가 바로 반응합니다 */
+    try { if (typeof refreshTrendCharts === "function") refreshTrendCharts(); } catch (e2) {}
+    try { if (typeof renderAdminSummaryBar === "function") renderAdminSummaryBar(); } catch (e3) {}
+    return ok;
   }
 
   /* ============================================================
@@ -8534,7 +9019,7 @@ body.is-work-mode #workHead{display:block}
     var s = CONFIG.sales[q.key] || {};
     var per = num(s.commission);
     if (q.key === "lg") {
-      if (q.grade === "basic") per += num(s.commissionBasicAdd);
+      if (q.grade === "basic" || q.grade === "premium") per += num(s.commissionBasicAdd);
       if (Number(q.term) === 5) per += num(s.commission5yrAdd);
     }
     return Math.round(per * Math.max(1, q.rooms || 1));
@@ -8551,9 +9036,10 @@ body.is-work-mode #workHead{display:block}
     var s = CONFIG.sales[q.key] || {};
     if (num(s.commission) <= 0) return (q.key === "sk" ? "SK 수수료 추후 확인 (본사 문의)" : "수수료 추후 확인 (본사 문의)");
     if (q.key === "lg") {
-      var per = num(s.commission) + (q.grade === "basic" ? num(s.commissionBasicAdd) : 0) +
+      var per = num(s.commission) + ((q.grade === "basic" || q.grade === "premium") ? num(s.commissionBasicAdd) : 0) +
         (Number(q.term) === 5 ? num(s.commission5yrAdd) : 0);
-      return "LG " + (GRADE_LABEL[q.grade] || "") + " " + q.term + "년 " + won(per) + "/실 (VAT 별도)";
+      var tierName = q.grade === "basic" ? "기본형" : (q.grade === "premium" ? "프리미엄" : "실속형");
+      return "LG U+ " + tierName + " " + q.term + "년 " + won(per) + "/실 (VAT 별도)";
     }
     return s.commissionNote || "VAT 별도";
   }
@@ -10828,6 +11314,7 @@ body.is-work-mode #workHead{display:block}
 
   function renderAdminLeads() {
     renderAdminLeadFilters();
+    try { renderAdminSummaryBar(); } catch (e0) {}
     if ($("adminPayoutNote")) {
       var pn = (CONFIG.policy || {}).payoutNote || "";
       $("adminPayoutNote").textContent = pn ? "정산 기준: " + pn : "";
@@ -11284,7 +11771,7 @@ body.is-work-mode #workHead{display:block}
       pane: "multi", title: "지원금 · 실당 수수료 (VAT 별도)",
       fields: [
         ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"], ["sales.lg.voucher", "LG 상품권"], ["sales.lg.base", "LG 기준 실수"],
-        ["sales.lg.commission", "LG 실당 수수료"], ["sales.lg.commissionBasicAdd", "LG 기본형 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
+        ["sales.lg.commission", "LG 실당 수수료"], ["sales.lg.commissionBasicAdd", "LG 기본형·프리미엄 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
         ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"], ["sales.sk.base", "SK 기준 실수"],
         ["sales.sk.commission", "SK 실당 수수료 (확정 시 입력)"],
         ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"], ["sales.kt.base", "KT 기준 실수"],
@@ -11798,7 +12285,8 @@ body.is-work-mode #workHead{display:block}
       '<div class="admin-toggle" style="border-color:#E4B4B4">' +
         '<div class="admin-toggle-txt"><b>기본값으로 전체 초기화</b><small>단가·정책·협력점 명단·접수 내역을 모두 지우고 엑셀 원본 기본값으로 되돌립니다. 되돌릴 수 없습니다.</small></div>' +
         '<button type="button" id="adminResetAll" style="flex:0 0 auto;padding:8px 11px;border-radius:9px;border:1px solid #D9534F;background:transparent;color:#C43C3C;font-size:10.5px;font-weight:800;cursor:pointer">전체 초기화</button>' +
-      "</div>";
+      "</div>" +
+      staffAdminHtml();
   }
 
   /* ============================================================
@@ -12073,8 +12561,8 @@ body.is-work-mode #workHead{display:block}
       panes[pane] += html;
       opened[pane] = true;
     });
-    if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML = panes.multi;
-    if ($("adminPaneSoho")) $("adminPaneSoho").innerHTML = panes.soho;
+    if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML = panes.multi + salesLgTierCardHtml();
+    if ($("adminPaneSoho")) $("adminPaneSoho").innerHTML = panes.soho + sohoFeeCardHtml();
     if ($("adminPanePolicy")) $("adminPanePolicy").innerHTML = panes.policy + policyExtraHtml();
     wirePolicyExtras();
   }
@@ -12175,6 +12663,7 @@ body.is-work-mode #workHead{display:block}
     syncCarrierUi();
     renderMulti(true);
     renderSoho();
+    renderSohoCompare();
     renderQuick();
     if (isStaff()) renderStaff();
     renderPartners();
@@ -12308,6 +12797,7 @@ body.is-work-mode #workHead{display:block}
 
   function renderPartners() {
     renderPolicySend();
+    try { renderAdminSummaryBar(); } catch (e0) {}
     var fbox = $("partnerFilter");
     if (fbox) {
       var fh = "";
@@ -12888,6 +13378,7 @@ body.is-work-mode #workHead{display:block}
   function renderUpstream() {
     loadSettleDocs();
     renderAdminSettleDock();
+    try { renderAdminSummaryBar(); } catch (e0) {}
     var s = upstreamSummary();
     var stats = $("upstreamStats");
     if (stats) {
@@ -13835,6 +14326,7 @@ body.is-work-mode #workHead{display:block}
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
       if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
       if ($("partnerKpi")) $("partnerKpi").innerHTML = "";
+      renderPartnerFeePanel();
       return;
     }
     if ($("partnerBoardName")) $("partnerBoardName").textContent = ag.name + (ag.carrier ? " · " + ag.carrier : "") + " 파트너 보드";
@@ -13900,6 +14392,8 @@ body.is-work-mode #workHead{display:block}
       "</article>";
     }).join("");
     wirePartnerBoard();
+    renderPartnerFeePanel();
+    renderRecruitCards();
   }
 
   function wirePartnerBoard() {
@@ -14016,6 +14510,10 @@ body.is-work-mode #workHead{display:block}
 
   function selectAdminTab(name) {
     if (!name) name = "leads";
+    if (!adminCan(name)) {
+      if (name !== ADMIN_TAB) toast("이 업무는 허용된 권한이 없습니다 · 총괄 관리자에게 요청하세요");
+      return false;
+    }
     ADMIN_TAB = name;
     Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-admin-tab") === name ? "true" : "false");
@@ -14023,6 +14521,7 @@ body.is-work-mode #workHead{display:block}
     var map = {
       leads: $("adminPaneLeads"), partners: $("adminPanePartners"),
       expiry: $("adminPaneExpiry"), upstream: $("adminPaneUpstream"),
+      agency: $("adminPaneAgency"), inquiry: $("adminPaneInquiry"),
       multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy")
     };
     Object.keys(map).forEach(function (k) {
@@ -14031,7 +14530,10 @@ body.is-work-mode #workHead{display:block}
     if (name === "leads") renderAdminLeads();
     if (name === "expiry") renderExpiry();
     if (name === "upstream") renderUpstream();
+    if (name === "agency") renderAgencyPanel();
+    if (name === "inquiry") renderBizInquiry();
     if (name === "partners") { renderPartners(); updateAdminBadge(); }
+    return true;
   }
 
   /* ---------- backup / restore ---------- */
@@ -14354,6 +14856,11 @@ body.is-work-mode #workHead{display:block}
   function openModeFromUrl() {
     var search = "";
     try { search = String(window.location.search || window.location.href || ""); } catch (e) { search = ""; }
+    if (/[?&]join=partner(?:[&#]|$)/.test(search)) {
+      openPin("sales");
+      selectGateTab("signup");
+      return true;
+    }
     var m = /[?&]mode=(sales|admin)(?:[&#]|$)/.exec(search);
     if (m) openPin(m[1]);
   }
@@ -14389,6 +14896,2503 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* ---------- init ---------- */
+  /* ============================================================
+     2026-12-09 확장 기능
+     ① 상부점 수수료 정책서 업로드(.xlsx/.csv/.json) · 표준 양식
+     ② 관리자 물량 현황판 · 수수료 비교 · 본사 AI 배분 추천 · 요약 바
+     ③ 본사 직원별 권한 관리 (총괄 0701 + 직원 전용 코드)
+     ④ 협력점 모집 홍보 공유 카드
+     ⑤ 기업·브랜드 제휴 문의 (B2B)
+     ⑥ 배포 버전 감지 (열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게)
+     ============================================================ */
+
+  /* ---------- ① 수수료 상품 구분 ---------- */
+  var FEE_CATS = [
+    { key: "multi", label: "홈다회선", unit: "실당", hint: "원룸·빌라·숙박 홈 다회선" },
+    { key: "biz", label: "기업다회선", unit: "건당", hint: "모텔·호텔·펜션 기업 다회선" },
+    { key: "soho", label: "소호", unit: "건당", hint: "상가·매장·사무실 소호" },
+    { key: "office", label: "오피스넷", unit: "건당", hint: "기업전용 오피스넷" },
+    { key: "home", label: "가정용", unit: "건당", hint: "가정용 단독 회선" }
+  ];
+  var FEE_CAT_BY_KEY = {};
+  FEE_CATS.forEach(function (c) { FEE_CAT_BY_KEY[c.key] = c; });
+
+  function feeCatLabel(key) {
+    return FEE_CAT_BY_KEY[key] ? FEE_CAT_BY_KEY[key].label : "기타";
+  }
+
+  /* 상품군 글자 → 5개 구분 키 (기업다회선을 홈다회선보다 먼저 봅니다) */
+  function feeCatKeyOf(text) {
+    var s = String(text == null ? "" : text).replace(/\s+/g, "");
+    if (!s) return "";
+    if (/기업다회선|기업용다회선|기업인터넷다회선/.test(s)) return "biz";
+    if (/홈다회선|홈인터넷|원룸|빌라|숙박/.test(s)) return "multi";
+    if (/오피스넷/.test(s)) return "office";
+    if (/소호|사무실|매장|상가|공장/.test(s)) return "soho";
+    if (/가정용|가정인터넷|단독주택|아파트/.test(s)) return "home";
+    return "";
+  }
+
+  /* 통신사 이름 정리 */
+  function feeCarrierOf(text) {
+    var raw = String(text == null ? "" : text).trim();
+    var s = raw.toUpperCase().replace(/\s+/g, "");
+    if (!s) return "";
+    if (/LG|유플러스|LGU/.test(s)) return "LG U+";
+    if (/KT|케이티/.test(s)) return "KT";
+    if (/SK|에스케이/.test(s)) return "SK브로드밴드";
+    return raw;
+  }
+
+  /* "270,000원" · "27만" → 270000 */
+  function feeNumOf(v) {
+    var s = String(v == null ? "" : v).replace(/[,\s원₩]/g, "");
+    if (!s) return 0;
+    var man = s.indexOf("만") >= 0;
+    var digitsOnly = s.replace(/[^\d]/g, "");
+    var n = digitsOnly ? Number(digitsOnly) : 0;
+    if (!isFinite(n)) n = 0;
+    return Math.max(0, Math.round(man ? n * 10000 : n));
+  }
+
+  function normalizeFeeItem(it) {
+    it = it || {};
+    var cat = FEE_CAT_BY_KEY[String(it.cat || "")] ? String(it.cat) : feeCatKeyOf(it.cat || it.product);
+    return {
+      cat: cat || "",
+      carrier: String(it.carrier || "").trim(),
+      product: String(it.product || "").trim(),
+      fee: Math.max(0, Math.round(num(it.fee))),
+      note: String(it.note || "").trim()
+    };
+  }
+
+  /* ---------- ② 최소 ZIP 해제기 (외부 CDN 없이 .xlsx 직접 읽기) ---------- */
+  var B64_TABLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+  function b64ToBytes(b64) {
+    var s = String(b64 || "").replace(/[^A-Za-z0-9+\/=]/g, "");
+    var out = [], i = 0, buf = 0, bits = 0;
+    while (i < s.length) {
+      var c = s.charAt(i++);
+      if (c === "=") break;
+      var v = B64_TABLE.indexOf(c);
+      if (v < 0) continue;
+      buf = ((buf << 6) | v) & 0xFFFFFF;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; out.push((buf >> bits) & 255); }
+    }
+    return out;
+  }
+
+  function bytesToUtf8(bytes) {
+    var out = "", i = 0, n = bytes.length;
+    while (i < n) {
+      var c = bytes[i++];
+      if (c < 0x80) { out += String.fromCharCode(c); }
+      else if (c < 0xC0) { /* 잘못된 바이트 무시 */ }
+      else if (c < 0xE0) {
+        if (i < n) out += String.fromCharCode(((c & 0x1F) << 6) | (bytes[i++] & 0x3F));
+      } else if (c < 0xF0) {
+        if (i + 1 < n) out += String.fromCharCode(((c & 0x0F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F));
+      } else {
+        if (i + 2 < n) {
+          var cp = ((c & 0x07) << 18) | ((bytes[i++] & 0x3F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+          cp -= 0x10000;
+          out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+        }
+      }
+    }
+    return out;
+  }
+
+  /* RFC1951 raw DEFLATE — 허프만 고정/동적 + stored */
+  function inflateRawBytes(data) {
+    var out = [], pos = 0, bitbuf = 0, bitcnt = 0;
+    var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+    var LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    var DST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+    var DST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+
+    function bits(n) {
+      while (bitcnt < n) { bitbuf |= ((data[pos++] || 0) & 255) << bitcnt; bitcnt += 8; }
+      var v = bitbuf & ((1 << n) - 1);
+      bitbuf >>>= n;
+      bitcnt -= n;
+      return v;
+    }
+    function buildHuff(lengths) {
+      var count = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i;
+      for (i = 0; i < lengths.length; i++) count[lengths[i]]++;
+      count[0] = 0;
+      var offs = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+      var symbol = [], cur = offs.slice(0);
+      for (i = 0; i < lengths.length; i++) if (lengths[i]) symbol[cur[lengths[i]]++] = i;
+      return { count: count, symbol: symbol };
+    }
+    function decodeHuff(h) {
+      var code = 0, first = 0, index = 0, l;
+      for (l = 1; l <= 15; l++) {
+        code |= bits(1);
+        var cnt = h.count[l];
+        if (code - first < cnt) return h.symbol[index + (code - first)];
+        index += cnt;
+        first = (first + cnt) << 1;
+        code <<= 1;
+      }
+      throw new Error("압축 해제 코드 오류");
+    }
+
+    var fixedLit = [], fixedDist = [], i, k;
+    for (i = 0; i < 288; i++) fixedLit.push(i < 144 ? 8 : (i < 256 ? 9 : (i < 280 ? 7 : 8)));
+    for (i = 0; i < 30; i++) fixedDist.push(5);
+
+    var last = 0;
+    while (!last) {
+      last = bits(1);
+      var type = bits(2);
+      if (type === 0) {
+        pos -= (bitcnt >> 3);
+        bitbuf = 0; bitcnt = 0;
+        var blen = bits(16), bnlen = bits(16);
+        if (((blen ^ 0xFFFF) & 0xFFFF) !== bnlen) throw new Error("압축 해제 길이 오류");
+        for (i = 0; i < blen; i++) out.push(bits(8));
+      } else if (type === 1 || type === 2) {
+        var lit, dist;
+        if (type === 1) {
+          lit = buildHuff(fixedLit);
+          dist = buildHuff(fixedDist);
+        } else {
+          var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+          var order = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+          var clens = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          for (i = 0; i < hclen; i++) clens[order[i]] = bits(3);
+          var ch = buildHuff(clens);
+          var lens = [];
+          while (lens.length < hlit + hdist) {
+            var sym = decodeHuff(ch);
+            if (sym < 16) lens.push(sym);
+            else if (sym === 16) {
+              var r16 = 3 + bits(2), prev = lens[lens.length - 1] || 0;
+              while (r16--) lens.push(prev);
+            } else if (sym === 17) {
+              var r17 = 3 + bits(3);
+              while (r17--) lens.push(0);
+            } else {
+              var r18 = 11 + bits(7);
+              while (r18--) lens.push(0);
+            }
+          }
+          lit = buildHuff(lens.slice(0, hlit));
+          dist = buildHuff(lens.slice(hlit));
+        }
+        while (true) {
+          var s = decodeHuff(lit);
+          if (s < 256) { out.push(s); }
+          else if (s === 256) { break; }
+          else {
+            var li = s - 257;
+            if (li < 0 || li >= LEN_BASE.length) throw new Error("압축 해제 길이 코드 오류");
+            var l2 = LEN_BASE[li] + bits(LEN_EXTRA[li]);
+            var ds = decodeHuff(dist);
+            var d2 = DST_BASE[ds] + bits(DST_EXTRA[ds]);
+            var start = out.length - d2;
+            if (start < 0) throw new Error("압축 해제 거리 오류");
+            for (k = 0; k < l2; k++) out.push(out[start + k]);
+          }
+        }
+      } else {
+        throw new Error("압축 해제 블록 형식 오류");
+      }
+    }
+    return out;
+  }
+
+  function zipU16(b, p) { return ((b[p] || 0) | ((b[p + 1] || 0) << 8)) & 0xFFFF; }
+  function zipU32(b, p) {
+    return (((b[p] || 0) | ((b[p + 1] || 0) << 8) | ((b[p + 2] || 0) << 16) | ((b[p + 3] || 0) << 24)) >>> 0);
+  }
+
+  /* ZIP 안의 파일 목록 — 중앙 디렉터리를 읽습니다 */
+  function unzipEntries(bytes) {
+    var eocd = -1, i, floor = Math.max(0, bytes.length - 65558);
+    for (i = bytes.length - 22; i >= floor; i--) {
+      if (bytes[i] === 0x50 && bytes[i + 1] === 0x4B && bytes[i + 2] === 0x05 && bytes[i + 3] === 0x06) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("ZIP 형식이 아닙니다");
+    var count = zipU16(bytes, eocd + 10), p = zipU32(bytes, eocd + 16), list = [];
+    for (i = 0; i < count; i++) {
+      if (!(bytes[p] === 0x50 && bytes[p + 1] === 0x4B && bytes[p + 2] === 0x01 && bytes[p + 3] === 0x02)) break;
+      var method = zipU16(bytes, p + 10);
+      var compSize = zipU32(bytes, p + 20);
+      var nameLen = zipU16(bytes, p + 28), extraLen = zipU16(bytes, p + 30), cmtLen = zipU16(bytes, p + 32);
+      var localOff = zipU32(bytes, p + 42);
+      var name = "", k;
+      for (k = 0; k < nameLen; k++) name += String.fromCharCode(bytes[p + 46 + k] || 0);
+      var lh = localOff;
+      var lNameLen = zipU16(bytes, lh + 26), lExtra = zipU16(bytes, lh + 28);
+      var dataStart = lh + 30 + lNameLen + lExtra;
+      list.push({ name: name, method: method, bytes: bytes.slice(dataStart, dataStart + compSize) });
+      p += 46 + nameLen + extraLen + cmtLen;
+    }
+    return list;
+  }
+
+  function xmlUnescape(s) {
+    return String(s == null ? "" : s)
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'").replace(/&#x([0-9a-fA-F]+);/g, function (_m, h) { return String.fromCharCode(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (_m, d) { return String.fromCharCode(parseInt(d, 10)); })
+      .replace(/&amp;/g, "&");
+  }
+
+  function xlsxSharedStrings(xml) {
+    var out = [], re = /<(?:\w+:)?si\b[^>]*>([\s\S]*?)<\/(?:\w+:)?si>/g, m;
+    while ((m = re.exec(xml))) {
+      var text = "", tRe = /<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/g, tm;
+      while ((tm = tRe.exec(m[1]))) text += xmlUnescape(tm[1]);
+      out.push(text);
+    }
+    return out;
+  }
+
+  function xlsxSheetRows(xml, shared) {
+    var rows = [], rowRe = /<(?:\w+:)?row\b[^>]*>([\s\S]*?)<\/(?:\w+:)?row>/g, m;
+    while ((m = rowRe.exec(xml))) {
+      var cells = [], cRe = /<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g, cm;
+      while ((cm = cRe.exec(m[1]))) {
+        var attr = cm[1] || "", body = cm[2] || "";
+        var ref = /r="([A-Za-z]+)(\d+)"/.exec(attr);
+        var col = cells.length, j;
+        if (ref) {
+          col = 0;
+          var letters = ref[1].toUpperCase();
+          for (j = 0; j < letters.length; j++) col = col * 26 + (letters.charCodeAt(j) - 64);
+          col -= 1;
+        }
+        var t = /t="([^"]+)"/.exec(attr);
+        var val = "", vm, tm;
+        if (t && t[1] === "s") {
+          vm = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(body);
+          if (vm) val = shared[Number(vm[1])] || "";
+        } else if (t && (t[1] === "inlineStr" || t[1] === "str")) {
+          tm = /<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/.exec(body);
+          if (tm) val = xmlUnescape(tm[1]);
+          else {
+            vm = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(body);
+            if (vm) val = xmlUnescape(vm[1]);
+          }
+        } else {
+          vm = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(body);
+          if (vm) val = xmlUnescape(vm[1]);
+          else {
+            tm = /<(?:\w+:)?t\b[^>]*>([\s\S]*?)<\/(?:\w+:)?t>/.exec(body);
+            if (tm) val = xmlUnescape(tm[1]);
+          }
+        }
+        cells[col] = String(val);
+      }
+      for (j = 0; j < cells.length; j++) if (cells[j] == null) cells[j] = "";
+      rows.push(cells);
+    }
+    return rows;
+  }
+
+  /* base64 .xlsx → [{name, rows}] (첫 시트가 기준) */
+  function xlsxToSheets(b64) {
+    var bytes = b64ToBytes(b64);
+    var entries = unzipEntries(bytes), map = {}, names = [], i;
+    for (i = 0; i < entries.length; i++) { map[entries[i].name] = entries[i]; names.push(entries[i].name); }
+    function textOf(name) {
+      var e = map[name];
+      if (!e) return "";
+      var raw = (e.method === 0) ? e.bytes : inflateRawBytes(e.bytes);
+      return bytesToUtf8(raw);
+    }
+    var shared = xlsxSharedStrings(textOf("xl/sharedStrings.xml"));
+    var sheetNames = names.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); });
+    sheetNames.sort(function (a, b) {
+      var na = Number((/sheet(\d+)\.xml$/.exec(a) || [0, 0])[1]);
+      var nb = Number((/sheet(\d+)\.xml$/.exec(b) || [0, 0])[1]);
+      return na - nb;
+    });
+    if (!sheetNames.length) throw new Error("엑셀 시트를 찾지 못했습니다");
+    return sheetNames.map(function (n) {
+      return { name: n.replace(/^.*\//, "").replace(/\.xml$/, ""), rows: xlsxSheetRows(textOf(n), shared) };
+    });
+  }
+
+  /* ---------- CSV / JSON ---------- */
+  function parseCsvRows(text) {
+    var s = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+    var rows = [], row = [], cur = "", q = false, i;
+    for (i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (q) {
+        if (ch === '"') {
+          if (s.charAt(i + 1) === '"') { cur += '"'; i++; }
+          else q = false;
+        } else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cur); cur = ""; }
+      else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+      else if (ch === "\r") { /* skip */ }
+      else cur += ch;
+    }
+    if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  /* 표(행 배열) → 수수료 항목. 머리글을 찾아 열을 맞추고, 없으면 순서대로 읽습니다. */
+  function commissionItemsFromRows(rows) {
+    var idx = { cat: -1, carrier: -1, product: -1, fee: -1, note: -1 };
+    var start = 0, i, j, found = false;
+    for (i = 0; i < rows.length && i < 8 && !found; i++) {
+      var r = rows[i] || [], probe = {}, hits = 0;
+      for (j = 0; j < r.length; j++) {
+        var h = String(r[j] == null ? "" : r[j]).replace(/\s+/g, "");
+        if (!h) continue;
+        if (probe.cat == null && /^(상품군|상품구분|구분|카테고리|품목군)$/.test(h)) { probe.cat = j; hits++; }
+        else if (probe.carrier == null && /통신사|사업자|이동통신사/.test(h)) { probe.carrier = j; hits++; }
+        else if (probe.product == null && /상품명|품명|모델명|상품/.test(h)) { probe.product = j; hits++; }
+        else if (probe.fee == null && /수수료|단가|지급액|금액/.test(h)) { probe.fee = j; hits++; }
+        else if (probe.note == null && /조건|비고|메모|참고/.test(h)) { probe.note = j; hits++; }
+      }
+      if (probe.fee != null && hits >= 2) {
+        idx = {
+          cat: probe.cat == null ? -1 : probe.cat,
+          carrier: probe.carrier == null ? -1 : probe.carrier,
+          product: probe.product == null ? -1 : probe.product,
+          fee: probe.fee,
+          note: probe.note == null ? -1 : probe.note
+        };
+        start = i + 1;
+        found = true;
+      }
+    }
+    if (!found) { idx = { cat: 0, carrier: 1, product: 2, fee: 3, note: 4 }; start = 0; }
+
+    var items = [], skipped = 0;
+    for (i = start; i < rows.length; i++) {
+      var row = rows[i] || [];
+      var catText = idx.cat >= 0 ? String(row[idx.cat] == null ? "" : row[idx.cat]) : "";
+      var prod = idx.product >= 0 ? String(row[idx.product] == null ? "" : row[idx.product]).trim() : "";
+      var car = idx.carrier >= 0 ? feeCarrierOf(row[idx.carrier]) : "";
+      var fee = idx.fee >= 0 ? feeNumOf(row[idx.fee]) : 0;
+      var note = idx.note >= 0 ? String(row[idx.note] == null ? "" : row[idx.note]).trim() : "";
+      if (!catText && !prod && !car && !fee) continue;
+      if (/^(합계|총계|total|소계)$/i.test(String(catText || prod).replace(/\s+/g, ""))) continue;
+      var cat = feeCatKeyOf(catText) || feeCatKeyOf(prod);
+      if (!cat) { skipped++; continue; }
+      items.push({ cat: cat, carrier: car, product: prod, fee: fee, note: note });
+    }
+    return { items: items, skipped: skipped, headerFound: found };
+  }
+
+  function commissionItemsFromJson(text) {
+    var o = null;
+    try { o = JSON.parse(String(text == null ? "" : text).replace(/^\uFEFF/, "")); } catch (e) { return { ok: false, msg: "JSON 형식이 올바르지 않습니다." }; }
+    var list = null;
+    if (o instanceof Array) list = o;
+    else if (o && o.items instanceof Array) list = o.items;
+    else if (o && o.rows instanceof Array) list = o.rows;
+    else if (o && o.products instanceof Array) list = o.products;
+    if (!list) return { ok: false, msg: "수수료 목록(items)을 찾지 못했습니다." };
+    var items = [], skipped = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = normalizeFeeItem(list[i]);
+      if (!it.cat) { skipped++; continue; }
+      items.push(it);
+    }
+    return { ok: true, items: items, skipped: skipped };
+  }
+
+  /* 업로드 파일 한 개 처리 — 성공하면 kind: 'items', 보관 문서면 kind: 'doc' */
+  function parseCommissionFile(file) {
+    file = file || {};
+    var name = String(file.name || "upload");
+    var ext = policyDocExt(name);
+    try {
+      if (ext === "xlsx" || ext === "xlsm") {
+        var sheets = xlsxToSheets(file.base64 || "");
+        var res = commissionItemsFromRows(sheets[0].rows);
+        if (!res.items.length) return { ok: false, kind: "xlsx", msg: "엑셀에서 상품군·수수료 열을 찾지 못했습니다. 표준 양식으로 다시 저장해 올려 주세요." };
+        return { ok: true, kind: "xlsx", items: res.items, skipped: res.skipped, sheet: sheets[0].name };
+      }
+      if (ext === "csv") {
+        var txt = (file.text != null) ? String(file.text) : bytesToUtf8(b64ToBytes(file.base64 || ""));
+        var r2 = commissionItemsFromRows(parseCsvRows(txt));
+        if (!r2.items.length) return { ok: false, kind: "csv", msg: "CSV에서 상품군·수수료 열을 찾지 못했습니다. 표준 양식으로 저장해 올려 주세요." };
+        return { ok: true, kind: "csv", items: r2.items, skipped: r2.skipped };
+      }
+      if (ext === "json") {
+        var txt2 = (file.text != null) ? String(file.text) : bytesToUtf8(b64ToBytes(file.base64 || ""));
+        var r3 = commissionItemsFromJson(txt2);
+        if (!r3.ok) return { ok: false, kind: "json", msg: r3.msg };
+        if (!r3.items.length) return { ok: false, kind: "json", msg: "JSON에서 상품군이 있는 항목을 찾지 못했습니다." };
+        return { ok: true, kind: "json", items: r3.items, skipped: r3.skipped };
+      }
+      if (ext === "xls") {
+        return { ok: false, kind: "xls", msg: "구형 .xls는 읽지 못합니다. 엑셀에서 [다른 이름으로 저장 → .xlsx] 또는 CSV로 저장해 올려 주세요." };
+      }
+      return { ok: true, kind: "doc", items: [] };
+    } catch (e) {
+      return { ok: false, kind: ext || "file", msg: "파일을 읽지 못했습니다 (" + String((e && e.message) || e) + "). CSV로 저장해 올려 주세요." };
+    }
+  }
+
+  /* ---------- 표준 수수료 양식 (UTF-8 BOM CSV — 엑셀에서 바로 열림) ---------- */
+  function commissionTemplateCsv() {
+    var head = ["상품군", "통신사", "상품명", "수수료(원)", "조건/비고"];
+    var rows = [head];
+    FEE_CATS.forEach(function (c) {
+      rows.push([c.label, "", "", "", c.hint + " · 단가 " + c.unit + " · VAT 별도"]);
+    });
+    rows.push(["예시) 홈다회선", "LG U+", "500M 실속 3년", "270000", "실당 · VAT 별도"]);
+    return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+
+  function downloadCommissionTemplate() {
+    downloadTextFile("한성정보통신-상부점-수수료-양식.csv", commissionTemplateCsvFull());
+    toast("표준 수수료 양식을 내려받았습니다 · 엑셀에서 바로 열립니다");
+    return true;
+  }
+
+  /* ---------- 상부점별 수수료 저장소 ---------- */
+  var AGENCY_FEE_KEY = "hansung.quote.agencyfee.v1";
+  var AGENCY_FEES = { agencies: {}, docs: [] };
+  var FEE_EDIT_ROWS = [];
+  var FEE_EDIT_AGENCY = "";
+
+  function loadAgencyFees() {
+    var raw = null, o = null;
+    try { raw = window.localStorage.getItem(AGENCY_FEE_KEY); } catch (e) { raw = null; }
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    AGENCY_FEES = { agencies: {}, docs: [] };
+    if (!o || typeof o !== "object") return AGENCY_FEES;
+    var src = (o.agencies && typeof o.agencies === "object") ? o.agencies : {};
+    Object.keys(src).forEach(function (id) {
+      var a = src[id] || {};
+      var items = (a.items instanceof Array) ? a.items : [];
+      AGENCY_FEES.agencies[String(id)] = {
+        items: items.map(normalizeFeeItem).filter(function (x) { return !!x.cat; }),
+        at: String(a.at || ""),
+        source: String(a.source || ""),
+        sourceName: String(a.sourceName || "")
+      };
+    });
+    AGENCY_FEES.docs = (o.docs instanceof Array ? o.docs : []).map(function (d) {
+      d = d || {};
+      return {
+        id: String(d.id || ("fd" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100))),
+        agencyId: String(d.agencyId || ""),
+        name: String(d.name || "수수료 정책서"),
+        type: String(d.type || ""),
+        size: num(d.size),
+        at: String(d.at || ""),
+        dataUrl: String(d.dataUrl || "")
+      };
+    });
+    return AGENCY_FEES;
+  }
+
+  function persistAgencyFees() {
+    try {
+      var slim = {
+        agencies: AGENCY_FEES.agencies,
+        docs: AGENCY_FEES.docs.map(function (d) {
+          var o = { id: d.id, agencyId: d.agencyId, name: d.name, type: d.type, size: d.size, at: d.at };
+          if (d.dataUrl && d.dataUrl.length < 700000) o.dataUrl = d.dataUrl;
+          return o;
+        })
+      };
+      window.localStorage.setItem(AGENCY_FEE_KEY, JSON.stringify(slim));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function agencyFeeItems(agencyId) {
+    var rec = AGENCY_FEES.agencies[String(agencyId || "")];
+    return rec && rec.items ? rec.items.slice() : [];
+  }
+
+  function agencyFeeMeta(agencyId) {
+    var rec = AGENCY_FEES.agencies[String(agencyId || "")];
+    return rec ? { at: rec.at || "", source: rec.source || "", sourceName: rec.sourceName || "" } : { at: "", source: "", sourceName: "" };
+  }
+
+  function agencyFeeSubmitted(agencyId) {
+    return agencyFeeItems(agencyId).length > 0;
+  }
+
+  function setAgencyFeeItems(agencyId, items, meta) {
+    var id = String(agencyId || "");
+    if (!id) return { ok: false, msg: "상부점을 먼저 선택해 주세요." };
+    meta = meta || {};
+    var clean = (items instanceof Array ? items : []).map(normalizeFeeItem).filter(function (x) { return !!x.cat; });
+    AGENCY_FEES.agencies[id] = {
+      items: clean,
+      at: ymdOf(new Date()) + " " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes()),
+      source: String(meta.source || "manual"),
+      sourceName: String(meta.sourceName || "")
+    };
+    persistAgencyFees();
+    FEE_EDIT_ROWS = clean.slice();
+    FEE_EDIT_AGENCY = id;
+    renderPartnerFeePanel();
+    renderAdminSummaryBar();
+    if (MODE === "admin") { renderAgencyFeeCompare(); renderAgencyAi(); }
+    return { ok: true, count: clean.length, items: clean };
+  }
+
+  function clearAgencyFeeItems(agencyId) {
+    var id = String(agencyId || "");
+    if (!id) return { ok: false, msg: "상부점을 먼저 선택해 주세요." };
+    delete AGENCY_FEES.agencies[id];
+    persistAgencyFees();
+    FEE_EDIT_ROWS = defaultFeeRows();
+    FEE_EDIT_AGENCY = id;
+    renderPartnerFeePanel();
+    renderAdminSummaryBar();
+    return { ok: true };
+  }
+
+  function defaultFeeRows() {
+    return FEE_CATS.map(function (c) { return { cat: c.key, carrier: "", product: "", fee: 0, note: "" }; });
+  }
+
+  function addAgencyFeeDoc(doc) {
+    doc = doc || {};
+    var d = {
+      id: "fd" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100),
+      agencyId: String(doc.agencyId || ""),
+      name: String(doc.name || "수수료 정책서"),
+      type: String(doc.type || policyDocExt(doc.name)),
+      size: num(doc.size),
+      at: ymdOf(new Date()) + " " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes()),
+      dataUrl: String(doc.dataUrl || "")
+    };
+    AGENCY_FEES.docs.unshift(d);
+    while (AGENCY_FEES.docs.length > 20) AGENCY_FEES.docs.pop();
+    persistAgencyFees();
+    renderPartnerFeePanel();
+    return d;
+  }
+
+  function agencyFeeDocsOf(agencyId) {
+    var id = String(agencyId || "");
+    return AGENCY_FEES.docs.filter(function (d) { return d.agencyId === id; });
+  }
+
+  /* ---------- 파트너 보드: 수수료 정책서 업로드 · 단가 제출 ---------- */
+  function feeCellInputsHtml(row, i) {
+    var catOptions = FEE_CATS.map(function (c) {
+      return '<option value="' + c.key + '"' + (row.cat === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>";
+    }).join("");
+    return '<div class="fee-row" data-fee-row="' + i + '">' +
+      '<select data-fee-field="cat" aria-label="상품군">' + catOptions + "</select>" +
+      '<input type="text" data-fee-field="carrier" value="' + esc(row.carrier || "") + '" placeholder="LG U+ / KT / SK" aria-label="통신사">' +
+      '<input type="text" data-fee-field="product" value="' + esc(row.product || "") + '" placeholder="예: 500M 실속 3년" aria-label="상품명">' +
+      '<input type="number" min="0" step="1000" data-fee-field="fee" value="' + (row.fee ? String(row.fee) : "") + '" placeholder="270000" aria-label="수수료(원)">' +
+      '<input type="text" data-fee-field="note" value="' + esc(row.note || "") + '" placeholder="조건·비고" aria-label="조건 비고">' +
+      '<button type="button" class="fee-del" data-fee-del="' + i + '" aria-label="줄 삭제">×</button>' +
+    "</div>";
+  }
+
+  function renderPartnerFeePanel() {
+    var ag = currentAgency();
+    var table = $("partnerFeeTable");
+    if (!table) return 0;
+    if (!ag) {
+      table.innerHTML = '<p class="fee-note">파트너(상부점)로 입장하면 수수료 단가를 제출할 수 있습니다.</p>';
+      return 0;
+    }
+    if (FEE_EDIT_AGENCY !== ag.id) {
+      var stored = agencyFeeItems(ag.id);
+      FEE_EDIT_ROWS = stored.length ? stored.slice() : defaultFeeRows();
+      FEE_EDIT_AGENCY = ag.id;
+    }
+    if (!FEE_EDIT_ROWS.length) FEE_EDIT_ROWS = defaultFeeRows();
+    var head = '<div class="fee-row head"><span>상품군</span><span>통신사</span><span>상품명</span><span>수수료(원)</span><span>조건·비고</span><span></span></div>';
+    var body = "";
+    for (var i = 0; i < FEE_EDIT_ROWS.length; i++) body += feeCellInputsHtml(FEE_EDIT_ROWS[i], i);
+    table.innerHTML = head + body;
+    /* 상품군 select 값 고정 (브라우저·테스트 모두 같은 값으로 읽히게) */
+    Array.prototype.forEach.call(table.querySelectorAll("[data-fee-row]"), function (rowEl) {
+      var idx = Number(rowEl.getAttribute("data-fee-row"));
+      var sel = rowEl.querySelector('[data-fee-field="cat"]');
+      if (sel && FEE_EDIT_ROWS[idx]) { try { sel.value = FEE_EDIT_ROWS[idx].cat || "multi"; } catch (e) {} }
+    });
+    wirePartnerFeeTable();
+
+    var items = agencyFeeItems(ag.id);
+    var badge = $("partnerFeeBadge");
+    if (badge) {
+      badge.textContent = items.length ? "제출완료 " + items.length + "개" : "미제출";
+      badge.setAttribute("data-on", items.length ? "1" : "0");
+    }
+    var meta = agencyFeeMeta(ag.id);
+    if ($("partnerFeeNote")) {
+      $("partnerFeeNote").innerHTML = items.length
+        ? (esc(meta.sourceName ? meta.sourceName + " · " : "") + esc(meta.at) + " 제출 · " + items.length + "개 상품 단가가 본사 비교표에 반영됩니다.")
+        : "아직 제출한 단가가 없습니다. 표준 양식을 내려받아 채운 뒤 올리거나, 위 표에 직접 입력해 저장해 주세요.";
+    }
+    renderPartnerFeeDocs(ag.id);
+    return items.length;
+  }
+
+  function renderPartnerFeeDocs(agencyId) {
+    var box = $("partnerFeeDocs");
+    if (!box) return;
+    var docs = agencyFeeDocsOf(agencyId);
+    if (!docs.length) {
+      box.innerHTML = '<p class="fee-note">이미지·PDF 정책서는 <b>보관함</b>에 저장되고, 피클 채팅에 그 파일을 올리면 AI가 단가를 판독해 표에 채워 드립니다.</p>';
+      return;
+    }
+    box.innerHTML = docs.map(function (d) {
+      var kb = d.size ? Math.max(1, Math.round(d.size / 1024)) + "KB" : "";
+      return '<div class="fee-doc" data-fee-doc="' + esc(d.id) + '"><div><b>' + esc(d.name) + "</b><br><span>" + esc(d.type) + " · " + esc(d.at) + (kb ? " · " + kb : "") +
+        "</span></div><button type=\"button\" class=\"fee-del\" data-fee-doc-del=\"" + esc(d.id) + "\" aria-label=\"삭제\">×</button></div>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-fee-doc-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-fee-doc-del");
+        AGENCY_FEES.docs = AGENCY_FEES.docs.filter(function (d) { return d.id !== id; });
+        persistAgencyFees();
+        renderPartnerFeePanel();
+        toast("보관함에서 정책서를 지웠습니다");
+      });
+    });
+  }
+
+  function readFeeTableInputs() {
+    var table = $("partnerFeeTable");
+    if (!table) return [];
+    var rows = table.querySelectorAll("[data-fee-row]");
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      function val(f) {
+        var el = row.querySelector('[data-fee-field="' + f + '"]');
+        return el ? String(el.value == null ? "" : el.value) : "";
+      }
+      var cat = String(val("cat") || "");
+      var item = normalizeFeeItem({
+        cat: cat,
+        carrier: feeCarrierOf(val("carrier")),
+        product: val("product"),
+        fee: feeNumOf(val("fee")),
+        note: val("note")
+      });
+      if (!item.cat) continue;
+      out.push(item);
+    }
+    return out;
+  }
+
+  function savePartnerFeeTable() {
+    var ag = currentAgency();
+    if (!ag) return { ok: false, msg: "파트너(상부점)로 입장해 주세요." };
+    var items = readFeeTableInputs();
+    if (!items.length) return { ok: false, msg: "상품군과 수수료를 한 줄 이상 입력해 주세요." };
+    setAgencyFeeItems(ag.id, items, { source: "manual", sourceName: "표 직접 입력" });
+    setFeeMsg("단가 " + items.length + "개를 저장했습니다 · 본사 비교표에 반영됩니다", "ok");
+    toast("수수료 단가 " + items.length + "개를 저장했습니다");
+    return { ok: true, count: items.length };
+  }
+
+  function setFeeMsg(msg, tone) {
+    var el = $("partnerFeeMsg");
+    if (!el) return;
+    el.textContent = String(msg || "");
+    if (tone) el.setAttribute("data-tone", tone);
+    else el.removeAttribute("data-tone");
+  }
+
+  /* 파일 읽기 — 텍스트는 text로, 엑셀·이미지·PDF는 base64로 */
+  function readUploadFile(file, cb) {
+    if (typeof FileReader === "undefined") { cb({ error: "이 브라우저에서는 파일 올리기를 지원하지 않습니다." }); return; }
+    var name = String((file && file.name) || "");
+    var ext = policyDocExt(name);
+    var fr = new FileReader();
+    fr.onerror = function () { cb({ error: "파일을 읽지 못했습니다." }); };
+    if (ext === "csv" || ext === "json") {
+      fr.onload = function () { cb({ text: String(fr.result || "") }); };
+      try { fr.readAsText(file, "utf-8"); } catch (e) { cb({ error: "파일을 읽지 못했습니다." }); }
+      return;
+    }
+    fr.onload = function () {
+      var s = String(fr.result || "");
+      var comma = s.indexOf(",");
+      cb({ base64: comma >= 0 ? s.slice(comma + 1) : "", dataUrl: s });
+    };
+    try { fr.readAsDataURL(file); } catch (e) { cb({ error: "파일을 읽지 못했습니다." }); }
+  }
+
+  /* 드래그 없이 파일 하나 → 저장까지 (테스트·버튼 양쪽에서 같은 경로) */
+  function submitCommissionUpload(file, payload) {
+    var ag = currentAgency();
+    if (!ag) return { ok: false, msg: "파트너(상부점)로 입장해 주세요." };
+    var res = parseCommissionFile({
+      name: (file && file.name) || (payload && payload.name) || "",
+      base64: (payload && payload.base64) || "",
+      text: (payload && payload.text != null) ? payload.text : null
+    });
+    if (!res.ok) { setFeeMsg(res.msg, "err"); toast(res.msg); return res; }
+    if (res.kind === "doc") {
+      addAgencyFeeDoc({
+        agencyId: ag.id,
+        name: (file && file.name) || (payload && payload.name) || "수수료 정책서",
+        type: policyDocExt((file && file.name) || (payload && payload.name)),
+        size: num((file && file.size) || (payload && payload.size)),
+        dataUrl: (payload && payload.dataUrl) || ""
+      });
+      var dm = "이미지·PDF는 보관함에 저장했습니다. 피클 채팅에 올리면 AI가 단가를 판독해 드립니다.";
+      setFeeMsg(dm, "ok");
+      toast(dm);
+      return { ok: true, kind: "doc" };
+    }
+    var saved = setAgencyFeeItems(ag.id, res.items, {
+      source: res.kind,
+      sourceName: (file && file.name) || (payload && payload.name) || res.kind.toUpperCase()
+    });
+    var msg = res.kind.toUpperCase() + "에서 단가 " + saved.count + "개를 읽어 저장했습니다" +
+      (res.skipped ? " (" + res.skipped + "줄은 상품군을 몰라 건너뜀)" : "");
+    setFeeMsg(msg, "ok");
+    toast(msg);
+    return { ok: true, kind: res.kind, count: saved.count, items: res.items };
+  }
+
+  function wirePartnerFeeTable() {
+    var table = $("partnerFeeTable");
+    if (!table) return;
+    Array.prototype.forEach.call(table.querySelectorAll("[data-fee-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-fee-del"));
+        if (!FEE_EDIT_ROWS[i]) return;
+        FEE_EDIT_ROWS.splice(i, 1);
+        if (!FEE_EDIT_ROWS.length) FEE_EDIT_ROWS = defaultFeeRows();
+        var ag = currentAgency();
+        FEE_EDIT_AGENCY = ag ? ag.id : "";
+        renderPartnerFeePanel();
+      });
+    });
+  }
+
+  function wireAgencyExtras() {
+    if ($("feeTemplateBtn")) $("feeTemplateBtn").addEventListener("click", downloadCommissionTemplate);
+    if ($("agencyFeeTemplate")) $("agencyFeeTemplate").addEventListener("click", downloadCommissionTemplate);
+    if ($("partnerFeeSave")) {
+      $("partnerFeeSave").addEventListener("click", function () { savePartnerFeeTable(); });
+    }
+    if ($("partnerFeeAdd")) {
+      $("partnerFeeAdd").addEventListener("click", function () {
+        FEE_EDIT_ROWS.push({ cat: "multi", carrier: "", product: "", fee: 0, note: "" });
+        renderPartnerFeePanel();
+      });
+    }
+    if ($("partnerFeeClear")) {
+      $("partnerFeeClear").addEventListener("click", function () {
+        var ag = currentAgency();
+        if (!ag) return;
+        clearAgencyFeeItems(ag.id);
+        setFeeMsg("이번 제출을 비웠습니다. 표에 다시 입력하거나 파일을 올려 주세요", "ok");
+        toast("수수료 제출을 비웠습니다");
+      });
+    }
+    if ($("feeFile")) {
+      $("feeFile").addEventListener("change", function () {
+        var f = $("feeFile").files && $("feeFile").files[0];
+        if (!f) return;
+        setFeeMsg("파일을 읽는 중입니다…");
+        readUploadFile(f, function (payload) {
+          if (payload.error) { setFeeMsg(payload.error, "err"); toast(payload.error); return; }
+          submitCommissionUpload(f, payload);
+        });
+      });
+    }
+    if ($("agencyFeeCsv")) {
+      $("agencyFeeCsv").addEventListener("click", function () {
+        downloadTextFile("한성정보통신-상부점-수수료-비교-" + stampNow().replace(/[^0-9]/g, "") + ".csv", agencyFeeCsv());
+        toast("상부점 수수료 비교 CSV를 내보냈습니다");
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vol-metric]"), function (b) {
+      b.addEventListener("click", function () {
+        AGENCY_VOL_METRIC = b.getAttribute("data-vol-metric") || "total";
+        renderAgencyVolume();
+      });
+    });
+  }
+
+  /* ---------- ② 상품 구분 · 물량 현황 ---------- */
+  var AGENCY_VOL_METRIC = "total";
+
+  function feeCatOf(l) {
+    if (!l) return "multi";
+    var forced = String(l.feeCat || "");
+    if (FEE_CAT_BY_KEY[forced]) return forced;
+    var d = String(l.detail || "") + " " + String(l.quoteSummary || "") + " " + String(l.productName || "");
+    if (/오피스넷/.test(d)) return "office";
+    if (/가정용|단독주택|가정인터넷/.test(d)) return "home";
+    if (/기업 ?다회선/.test(d)) return "biz";
+    if (l.productGroup === "biz" || l.kind === "soho") return "soho";
+    if (/소호|사무실|공장|매장|상가|기업|법인/.test(d)) return "soho";
+    return "multi";
+  }
+
+  function adminVolumeData() {
+    var rows = [], index = {};
+    function blank() {
+      var c = { total: {}, done: {}, settle: {}, sum: { total: 0, done: 0, settle: 0 } };
+      FEE_CATS.forEach(function (k) { c.total[k.key] = 0; c.done[k.key] = 0; c.settle[k.key] = 0; });
+      return c;
+    }
+    function add(id, name, carrier) {
+      var r = { id: id, name: name, carrier: carrier, c: blank() };
+      index[id] = r;
+      rows.push(r);
+      return r;
+    }
+    UPSTREAMS.forEach(function (u) { add(u.id, u.name, u.carrier || ""); });
+    add("", "미지정", "상부점 미지정 접수");
+
+    LEADS.forEach(function (l) {
+      if (!l) return;
+      var id = String(l.upstreamId || "");
+      var r = index[id] ? index[id] : index[""];
+      var cat = feeCatOf(l);
+      r.c.total[cat]++;
+      r.c.sum.total++;
+      if (upstreamDoneOf(l)) { r.c.done[cat]++; r.c.sum.done++; }
+      var fee = upstreamFeeOf(l);
+      r.c.settle[cat] += fee;
+      r.c.sum.settle += fee;
+    });
+    return rows;
+  }
+
+  function volMetricValue(r, cat, metric) {
+    if (cat === "sum") return r.c.sum[metric];
+    return r.c[metric][cat] || 0;
+  }
+
+  function volCellHtml(r, cat, metric, hot) {
+    var v = volMetricValue(r, cat, metric);
+    var primary, sub;
+    if (metric === "settle") {
+      primary = won(v);
+      sub = "접수 " + volMetricValue(r, cat, "total") + " · 개통 " + volMetricValue(r, cat, "done");
+    } else if (metric === "done") {
+      primary = v + "건";
+      sub = "접수 " + volMetricValue(r, cat, "total") + " · " + won(volMetricValue(r, cat, "settle"));
+    } else {
+      primary = v + "건";
+      sub = "개통 " + volMetricValue(r, cat, "done") + " · " + won(volMetricValue(r, cat, "settle"));
+    }
+    return '<div class="vol-cell"' + (v ? "" : ' data-zero="1"') + (hot ? ' data-hot="1"' : "") + '>' +
+      '<span class="vol-num">' + esc(primary) + '</span><span class="vol-sub">' + esc(sub) + "</span></div>";
+  }
+
+  function renderAgencyVolume() {
+    var table = $("agencyVolumeTable");
+    if (!table) return 0;
+    var rows = adminVolumeData();
+    var metric = AGENCY_VOL_METRIC;
+    var cols = FEE_CATS.map(function (c) { return c.key; });
+    var maxOf = {};
+    cols.forEach(function (cat) {
+      var mx = 0;
+      rows.forEach(function (r) { if (r.id) mx = Math.max(mx, volMetricValue(r, cat, metric)); });
+      maxOf[cat] = mx;
+    });
+
+    var label = { total: "접수 건수", done: "개통완료 건수", settle: "정산 금액" };
+    var toggle = $("agencyVolToggle");
+    if (toggle) {
+      toggle.innerHTML = [["total", "접수"], ["done", "개통완료"], ["settle", "정산금액"]].map(function (m) {
+        return '<button type="button" class="chip" data-vol-metric="' + m[0] + '" aria-pressed="' + (metric === m[0] ? "true" : "false") + '">' + m[1] + "</button>";
+      }).join("");
+      Array.prototype.forEach.call(toggle.querySelectorAll("[data-vol-metric]"), function (b) {
+        b.addEventListener("click", function () {
+          AGENCY_VOL_METRIC = b.getAttribute("data-vol-metric") || "total";
+          renderAgencyVolume();
+        });
+      });
+    }
+
+    var head = '<div class="vol-row head"><div class="vol-cell">상부점</div>' +
+      FEE_CATS.map(function (c) { return '<div class="vol-cell">' + esc(c.label) + "</div>"; }).join("") +
+      '<div class="vol-cell">합계</div></div>';
+    var body = rows.map(function (r) {
+      var cells = cols.map(function (cat) {
+        var hot = maxOf[cat] > 0 && volMetricValue(r, cat, metric) === maxOf[cat] && r.id !== "";
+        return volCellHtml(r, cat, metric, hot);
+      }).join("");
+      return '<div class="vol-row" data-vol-row="' + esc(r.id || "none") + '">' +
+        '<div class="vol-cell vol-name"><b>' + esc(r.name) + '</b><span>' + esc(r.carrier || "상부점 미지정") + "</span></div>" +
+        cells + volCellHtml(r, "sum", metric, false) + "</div>";
+    }).join("");
+    var totalRow = (function () {
+      var t = { c: { total: {}, done: {}, settle: {}, sum: { total: 0, done: 0, settle: 0 } } };
+      FEE_CATS.forEach(function (k) {
+        t.c.total[k.key] = 0; t.c.done[k.key] = 0; t.c.settle[k.key] = 0;
+        rows.forEach(function (r) {
+          t.c.total[k.key] += r.c.total[k.key];
+          t.c.done[k.key] += r.c.done[k.key];
+          t.c.settle[k.key] += r.c.settle[k.key];
+        });
+      });
+      rows.forEach(function (r) {
+        t.c.sum.total += r.c.sum.total; t.c.sum.done += r.c.sum.done; t.c.sum.settle += r.c.sum.settle;
+      });
+      var cells = cols.map(function (cat) { return volCellHtml(t, cat, metric, false); }).join("");
+      return '<div class="vol-row vol-total"><div class="vol-cell vol-name"><b>전체 합계</b><span>' + label[metric] + " 기준</span></div>" +
+        cells + volCellHtml(t, "sum", metric, false) + "</div>";
+    })();
+    table.innerHTML = head + body + totalRow;
+    return rows.length;
+  }
+
+  /* ---------- ② 상부점별 수수료 비교 ---------- */
+  function feeBaseOf(cat) {
+    var s = (CONFIG && CONFIG.sales) || {};
+    if (cat === "multi") {
+      var best = 0;
+      ["lg", "kt", "sk"].forEach(function (k) { if (s[k] && num(s[k].commission) > best) best = num(s[k].commission); });
+      return best;
+    }
+    if (cat === "biz") return num(s.lg && s.lg.bizCommission);
+    if (cat === "soho") return num(s.soho && s.soho.commission);
+    return 0;
+  }
+
+  function agencyFeeCompareData() {
+    var rows = [];
+    FEE_CATS.forEach(function (c) {
+      var cells = [];
+      UPSTREAMS.forEach(function (u) {
+        var items = agencyFeeItems(u.id).filter(function (it) { return it.cat === c.key && it.fee > 0; });
+        var fee = 0, carrier = "";
+        items.forEach(function (it) {
+          if (it.fee > fee) { fee = it.fee; carrier = it.carrier || ""; }
+        });
+        cells.push({ id: u.id, name: u.name, fee: fee, carrier: carrier, rank: 0 });
+      });
+      var ranked = cells.filter(function (x) { return x.fee > 0; }).slice().sort(function (a, b) { return b.fee - a.fee; });
+      var best = ranked.length ? ranked[0].fee : 0;
+      var second = 0, i;
+      for (i = 0; i < ranked.length; i++) { if (ranked[i].fee < best) { second = ranked[i].fee; break; } }
+      cells.forEach(function (x) {
+        if (x.fee <= 0) x.rank = 0;
+        else if (x.fee === best) x.rank = 1;
+        else if (second > 0 && x.fee === second) x.rank = 2;
+        else x.rank = 0;
+      });
+      rows.push({
+        key: c.key, label: c.label, unit: c.unit, hint: c.hint,
+        cells: cells, best: best, second: second, diff: second > 0 ? best - second : 0,
+        base: feeBaseOf(c.key), submitted: ranked.length
+      });
+    });
+    return rows;
+  }
+
+  function renderAgencyFeeCompare() {
+    var box = $("agencyFeeCompare");
+    if (!box) return 0;
+    var rows = agencyFeeCompareData();
+    if (!UPSTREAMS.length) {
+      box.innerHTML = '<p class="up-empty">등록된 상부점이 없습니다. [파트너 정산] 탭에서 상부점을 먼저 등록하세요.</p>';
+      return 0;
+    }
+    var cols = "1.25fr repeat(" + UPSTREAMS.length + ",1fr)";
+    var head = '<div class="cmp-row head" style="grid-template-columns:' + cols + '">' +
+      '<div class="cmp-cell">상품군</div>' +
+      UPSTREAMS.map(function (u) {
+        return '<div class="cmp-cell">' + esc(u.name) + (agencyFeeSubmitted(u.id) ? "" : " · 미제출") + "</div>";
+      }).join("") + "</div>";
+    var body = rows.map(function (r) {
+      var cells = r.cells.map(function (c) {
+        if (c.fee <= 0) return '<div class="cmp-cell"><span class="cmp-fee none">미제출</span></div>';
+        var rank = c.rank === 1 ? '<span class="cmp-rank">1순위</span>' : (c.rank === 2 ? '<span class="cmp-rank second">차순위</span>' : "");
+        var extra = "";
+        if (c.rank === 1 && r.diff > 0) extra = '<span class="cmp-diff">차순위 대비 +' + fmt(r.diff) + "원</span>";
+        else if (c.rank === 2 && r.diff > 0) extra = '<span class="cmp-diff">1순위 대비 -' + fmt(r.diff) + "원</span>";
+        return '<div class="cmp-cell' + (c.rank === 1 ? " best" : "") + '">' +
+          '<span class="cmp-fee">' + fmt(c.fee) + "원" + rank + "</span>" +
+          '<span class="cmp-base">' + esc(c.carrier || r.unit) + "</span>" + extra + "</div>";
+      }).join("");
+      return '<div class="cmp-row" data-cmp-row="' + esc(r.key) + '" style="grid-template-columns:' + cols + '">' +
+        '<div class="cmp-cell cmp-prod"><b>' + esc(r.label) + "</b><span>" + esc(r.unit) +
+          (r.base ? " · 본사 기준 " + fmt(r.base) + "원" : " · 본사 기준 미정") + "</span></div>" +
+        cells + "</div>";
+    }).join("");
+    box.innerHTML = head + body;
+    return rows.length;
+  }
+
+  /* ---------- ② 본사 AI 물량 배분 추천 (저장된 수수료·접수만으로 계산) ---------- */
+  function agencyAiAdvice() {
+    var cmp = agencyFeeCompareData();
+    var vol = adminVolumeData();
+    var volById = {};
+    vol.forEach(function (r) { volById[r.id] = r.c; });
+    var out = [], i;
+    var any = false;
+    var gainTotal = 0;
+
+    for (i = 0; i < cmp.length; i++) {
+      var r = cmp[i];
+      var ranked = r.cells.filter(function (c) { return c.fee > 0; }).slice().sort(function (a, b) { return b.fee - a.fee; });
+      if (!ranked.length) {
+        out.push({ tone: "", ico: "•", text: "<b>" + r.label + "</b> 단가를 올린 상부점이 없습니다. 파트너 모드에서 수수료 정책서를 올리면 바로 비교가 시작됩니다." });
+        continue;
+      }
+      any = true;
+      var best = ranked[0];
+      var second = null;
+      for (var s = 1; s < ranked.length; s++) { if (ranked[s].fee < best.fee) { second = ranked[s]; break; } }
+      var bestVol = volById[best.id] ? volById[best.id].total[r.key] : 0;
+      var otherVol = 0, otherFee = 0;
+      for (var o = 0; o < ranked.length; o++) {
+        if (ranked[o].id === best.id) continue;
+        var vv = volById[ranked[o].id] ? volById[ranked[o].id].total[r.key] : 0;
+        otherVol += vv;
+        var d = best.fee - ranked[o].fee;
+        if (d > 0 && vv > 0) { otherFee += d * vv; gainTotal += d * vv; }
+      }
+      var line = "<b>" + r.label + "</b> 1순위 <b>" + esc(best.name) + "</b> " + fmt(best.fee) + "원";
+      if (second) line += " · 차순위 " + esc(second.name) + " " + fmt(second.fee) + "원 (차액 " + fmt(best.fee - second.fee) + "원)";
+      else line += " · 비교할 두 번째 상부점 단가가 아직 없습니다";
+      line += ". 현재 물량: 1순위 " + bestVol + "건";
+      if (ranked.length > 1) line += " · 다른 상부점 " + otherVol + "건";
+      if (otherFee > 0) line += " → 다른 상부점 물량을 1순위로 옮기면 회당 +" + fmt(best.fee - second.fee) + "원, 합계 +" + fmt(otherFee) + "원";
+      else if (bestVol > 0) line += " → 이미 1순위 상부점에 물량이 배정되어 있습니다";
+      out.push({ tone: otherFee > 0 ? "hot" : "", ico: otherFee > 0 ? "★" : "✓", text: line + "." });
+    }
+
+    var totalVol = 0, totalDone = 0;
+    vol.forEach(function (r) { totalVol += r.c.sum.total; totalDone += r.c.sum.done; });
+    var summary;
+    if (!any) summary = "아직 어느 상부점도 수수료를 제출하지 않았습니다. 상부점 2곳 이상이 단가를 올리면 상품별 1순위·차액과 물량 재배치 효과를 계산해 드립니다.";
+    else summary = "접수 " + totalVol + "건(개통 " + totalDone + "건) 기준입니다. 최고 단가로 전체 물량을 재배치하면 회당 +" + fmt(gainTotal) + "원 차이가 납니다.";
+    return { lines: out, summary: summary, gain: gainTotal };
+  }
+
+  function renderAgencyAi() {
+    var box = $("agencyAiAdvice");
+    var note = $("agencyAiNote");
+    var res = agencyAiAdvice();
+    if (box) {
+      box.innerHTML = res.lines.map(function (l) {
+        return '<div class="ai-line"' + (l.tone ? ' data-tone="' + l.tone + '"' : "") + '><span class="ai-ico" aria-hidden="true">' + esc(l.ico) + "</span><span>" + l.text + "</span></div>";
+      }).join("") + '<div class="ai-line"><span class="ai-ico" aria-hidden="true">📊</span><span><b>정리</b> — ' + esc(res.summary) + "</span></div>";
+    }
+    if (note) note.textContent = "추천은 저장된 수수료표와 접수·정산 데이터만으로 계산합니다. 실제 배정은 개통률·응대 속도·지역 조건을 함께 보고 결정하세요.";
+    return res;
+  }
+
+  function renderAgencyPanel() {
+    renderAgencyVolume();
+    renderAgencyFeeCompare();
+    renderAgencyAi();
+    renderAdminSummaryBar();
+    return true;
+  }
+
+  function agencyFeeCsv() {
+    var rows = [["상품군", "단위"].concat(UPSTREAMS.map(function (u) { return u.name + " 수수료"; })).concat(["1순위", "차액"])];
+    var cmp = agencyFeeCompareData();
+    cmp.forEach(function (r) {
+      var best = r.cells.filter(function (c) { return c.fee > 0; }).sort(function (a, b) { return b.fee - a.fee; })[0];
+      rows.push([r.label, r.unit].concat(r.cells.map(function (c) { return c.fee || ""; })).concat([best ? best.name : "", r.diff || ""]));
+    });
+    rows.push([]);
+    rows.push(["상부점", "홈다회선", "기업다회선", "소호", "오피스넷", "가정용", "합계 접수", "합계 개통", "합계 정산금"]);
+    adminVolumeData().forEach(function (r) {
+      rows.push([r.name].concat(FEE_CATS.map(function (c) { return r.c.total[c.key]; }))
+        .concat([r.c.sum.total, r.c.sum.done, r.c.sum.settle]));
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+  }
+
+  /* ---------- ② 관리자 상단 요약 바 ---------- */
+  function renderAdminSummaryBar() {
+    if (!$("adminSummaryBar")) return null;
+    var opened = 0, due = 0, paid = 0, left = 0;
+    var seen = {}, customers = 0;
+    LEADS.forEach(function (l) {
+      if (!l) return;
+      if (upstreamDoneOf(l)) opened++;
+      var fee = upstreamFeeOf(l);
+      due += fee;
+      if (upstreamPaidOf(l)) paid += fee;
+      var key = String(l.customerPhone || "").replace(/\D/g, "") || String(l.customerName || "").replace(/\s+/g, "");
+      if (key && !seen[key]) { seen[key] = 1; customers++; }
+    });
+    left = Math.max(0, due - paid);
+    var activeP = PARTNERS.filter(function (p) { return p.status === "active"; }).length;
+    var pendingP = PARTNERS.filter(function (p) { return p.status === "pending" || p.status === "wait"; }).length;
+    var submitted = UPSTREAMS.filter(function (u) { return agencyFeeSubmitted(u.id); }).length;
+
+    if ($("adminSumLeads")) $("adminSumLeads").textContent = LEADS.length + "건";
+    if ($("adminSumOpened")) $("adminSumOpened").textContent = "개통 " + opened + "건";
+    if ($("adminSumDue")) $("adminSumDue").textContent = won(left);
+    if ($("adminSumPaid")) $("adminSumPaid").textContent = "완료 " + won(paid);
+    if ($("adminSumPartners")) $("adminSumPartners").textContent = activeP + "곳";
+    if ($("adminSumPartnersSub")) $("adminSumPartnersSub").textContent = "승인대기 " + pendingP + "곳";
+    if ($("adminSumCustomers")) $("adminSumCustomers").textContent = customers + "명";
+    if ($("adminSumCustomersSub")) $("adminSumCustomersSub").textContent = "접수 기준";
+    if ($("adminSumUpstreams")) $("adminSumUpstreams").textContent = UPSTREAMS.length + "곳";
+    if ($("adminSumUpstreamsSub")) $("adminSumUpstreamsSub").textContent = "수수료 제출 " + submitted + "곳";
+    if ($("adminInquiryCount")) $("adminInquiryCount").textContent = bizPartners().length ? String(bizPartners().length) : "";
+    return { opened: opened, due: due, paid: paid, customers: customers };
+  }
+
+  /* ============================================================
+     ③ 본사 직원별 권한 관리 — 총괄(대표)만 직원을 등록하고 탭을 고릅니다
+     ============================================================ */
+  var STAFF_KEY = "hansung.quote.staff.v1";
+  var STAFF_SESS_KEY = "hansung.quote.staffsess.v1";
+  var STAFF = [];
+  var STAFF_SESSION = null;
+  var STAFF_PERMS = [
+    { key: "leads", label: "계약·접수현황", desc: "접수·정산 감독" },
+    { key: "partners", label: "협력점 관리", desc: "승인·정지·추방" },
+    { key: "agency", label: "파트너 정산·물량·수수료 비교", desc: "물량·단가 비교" },
+    { key: "renewal", label: "약정만료", desc: "만기 7개월 전" },
+    { key: "rates", label: "단가표·정책서", desc: "다회선·소호 단가" },
+    { key: "settleDocs", label: "정산서 업로드·다운로드", desc: "명세표·계산서" }
+  ];
+  var STAFF_PERM_KEYS = ["leads", "partners", "agency", "renewal", "rates", "settleDocs"];
+  var STAFF_ROLE_SUGGEST = ["정산담당", "정책담당", "업체담당", "영업담당", "고객지원"];
+  var TAB_NEEDS = {
+    leads: ["leads"],
+    partners: ["partners"],
+    upstream: ["agency", "settleDocs"],
+    agency: ["agency"],
+    inquiry: ["partners", "agency"],
+    expiry: ["renewal"],
+    multi: ["rates"],
+    soho: ["rates"],
+    policy: ["owner"]
+  };
+  var ADMIN_TAB_ORDER = ["leads", "partners", "agency", "upstream", "inquiry", "expiry", "multi", "soho", "policy"];
+  var ADMIN_TAB_LABELS = {
+    leads: "접수·정산", partners: "협력점 관리", agency: "물량·수수료", upstream: "파트너 정산",
+    inquiry: "제휴 문의", expiry: "약정만료", multi: "다회선 단가표", soho: "소호 단가표", policy: "정책·보안"
+  };
+  function adminTabLabel(t) { return ADMIN_TAB_LABELS[t] || String(t || ""); }
+
+  function loadStaff() {
+    var raw = null, list = null;
+    try { raw = window.localStorage.getItem(STAFF_KEY); } catch (e) { raw = null; }
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!(list instanceof Array)) list = [];
+    STAFF = list.map(function (s) {
+      s = s || {};
+      var perms = {};
+      STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(s.perms && s.perms[k]); });
+      return {
+        id: String(s.id || ("st" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100))),
+        name: String(s.name || "").trim(),
+        role: String(s.role || "").trim() || "직원",
+        code: digits(String(s.code || "")),
+        perms: perms,
+        active: s.active === false ? false : true,
+        at: String(s.at || "")
+      };
+    }).filter(function (s) { return !!s.name; });
+    return STAFF;
+  }
+
+  function persistStaff() {
+    try { window.localStorage.setItem(STAFF_KEY, JSON.stringify(STAFF)); return true; } catch (e) { return false; }
+  }
+
+  function staffById(id) {
+    var key = String(id || "");
+    for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === key) return STAFF[i];
+    return null;
+  }
+
+  function staffByCode(code) {
+    var c = digits(String(code == null ? "" : code));
+    if (!c) return null;
+    for (var i = 0; i < STAFF.length; i++) if (STAFF[i].code === c) return STAFF[i];
+    return null;
+  }
+
+  function staffPermCount(perms) {
+    var n = 0;
+    STAFF_PERM_KEYS.forEach(function (k) { if (perms && perms[k]) n++; });
+    return n;
+  }
+
+  function addStaff(o) {
+    o = o || {};
+    var name = String(o.name || "").trim();
+    var role = String(o.role || "").trim() || "직원";
+    var code = digits(String(o.code || ""));
+    if (!name) return { ok: false, msg: "직원 이름을 입력해 주세요." };
+    if (code.length < 4 || code.length > 8) return { ok: false, msg: "전용 접속코드는 4~8자리 숫자로 정해 주세요." };
+    if (pinMatches("admin", code)) return { ok: false, msg: "총괄 관리자(대표) 코드는 직원 코드로 쓸 수 없습니다." };
+    if (agencyPinMatches(code)) return { ok: false, msg: "파트너 PIN과 같은 코드는 쓸 수 없습니다." };
+    if (partnerByCode(code)) return { ok: false, msg: "이미 협력점이 쓰는 접속코드입니다. 다른 번호로 정해 주세요." };
+    if (staffByCode(code)) return { ok: false, msg: "이미 다른 직원이 쓰는 접속코드입니다." };
+    var perms = {};
+    STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(o.perms && o.perms[k]); });
+    if (!staffPermCount(perms)) return { ok: false, msg: "허용할 업무 탭을 하나 이상 체크해 주세요." };
+    var s = {
+      id: "st" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100),
+      name: name, role: role, code: code, perms: perms, active: true,
+      at: ymdOf(new Date()) + " " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes())
+    };
+    STAFF.push(s);
+    persistStaff();
+    renderStaffAdmin();
+    return { ok: true, msg: name + " " + role + " 계정을 만들었습니다 (코드 " + code + ")", id: s.id, staff: s };
+  }
+
+  function updateStaff(id, patch) {
+    var s = staffById(id);
+    if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
+    patch = patch || {};
+    if (patch.name != null) {
+      var nm = String(patch.name).trim();
+      if (!nm) return { ok: false, msg: "직원 이름은 비울 수 없습니다." };
+      s.name = nm;
+    }
+    if (patch.role != null) s.role = String(patch.role).trim() || "직원";
+    if (patch.code != null) {
+      var code = digits(String(patch.code));
+      if (code.length < 4 || code.length > 8) return { ok: false, msg: "전용 접속코드는 4~8자리 숫자로 정해 주세요." };
+      if (pinMatches("admin", code) || agencyPinMatches(code)) return { ok: false, msg: "관리자·파트너 코드와 겹치지 않는 번호로 정해 주세요." };
+      var other = staffByCode(code);
+      if (other && other.id !== s.id) return { ok: false, msg: "이미 다른 직원이 쓰는 접속코드입니다." };
+      var pr = partnerByCode(code);
+      if (pr) return { ok: false, msg: "이미 협력점이 쓰는 접속코드입니다." };
+      s.code = code;
+    }
+    if (patch.perms) {
+      var perms = {};
+      STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(patch.perms[k]); });
+      if (!staffPermCount(perms)) return { ok: false, msg: "허용할 업무 탭을 하나 이상 체크해 주세요." };
+      s.perms = perms;
+    }
+    if (patch.active != null) s.active = !!patch.active;
+    persistStaff();
+    if (STAFF_SESSION && STAFF_SESSION.id === s.id) setStaffSession(s);
+    renderStaffAdmin();
+    applyAdminPermissions();
+    return { ok: true, msg: s.name + " " + s.role + " 권한을 저장했습니다" };
+  }
+
+  function removeStaff(id) {
+    var s = staffById(id);
+    if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
+    STAFF = STAFF.filter(function (x) { return x.id !== s.id; });
+    persistStaff();
+    if (STAFF_SESSION && STAFF_SESSION.id === s.id) clearStaffSession();
+    renderStaffAdmin();
+    return { ok: true, msg: s.name + " 계정을 삭제했습니다" };
+  }
+
+  function currentStaff() { return STAFF_SESSION; }
+
+  function isOwner() { return !STAFF_SESSION; }
+
+  function currentStaffPerm(key) {
+    return !!(STAFF_SESSION && STAFF_SESSION.perms && STAFF_SESSION.perms[key]);
+  }
+
+  function setStaffSession(s) {
+    if (!s) { STAFF_SESSION = null; return null; }
+    var perms = {};
+    STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(s.perms && s.perms[k]); });
+    STAFF_SESSION = { id: s.id, name: s.name, role: s.role, perms: perms };
+    try { window.sessionStorage.setItem(STAFF_SESS_KEY, JSON.stringify(STAFF_SESSION)); } catch (e) {}
+    return STAFF_SESSION;
+  }
+
+  function clearStaffSession() {
+    STAFF_SESSION = null;
+    try { window.sessionStorage.removeItem(STAFF_SESS_KEY); } catch (e) {}
+  }
+
+  function restoreStaffSession() {
+    var raw = null;
+    try { raw = window.sessionStorage.getItem(STAFF_SESS_KEY); } catch (e) { raw = null; }
+    if (!raw) { STAFF_SESSION = null; return null; }
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || !o.id) { clearStaffSession(); return null; }
+    var s = staffById(o.id);
+    if (!s || s.active === false) { clearStaffSession(); return null; }
+    return setStaffSession(s);
+  }
+
+  /* 직원 코드로 관리자 입장 — 총괄이 체크한 탭만 열립니다 */
+  function staffLogin(code) {
+    var s = staffByCode(code);
+    if (!s) return { ok: false, msg: "등록되지 않은 접속코드입니다." };
+    if (s.active === false) return { ok: false, msg: "사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요." };
+    setStaffSession(s);
+    setMode("admin");
+    return { ok: true, staff: STAFF_SESSION };
+  }
+
+  function adminCan(tab) {
+    if (isOwner()) return true;
+    var need = TAB_NEEDS[tab];
+    if (!need) return false;
+    var perms = (STAFF_SESSION && STAFF_SESSION.perms) || {};
+    for (var i = 0; i < need.length; i++) {
+      if (need[i] === "owner") return false;
+      if (perms[need[i]]) return true;
+    }
+    return false;
+  }
+
+  function adminTabsAllowed() {
+    return ADMIN_TAB_ORDER.filter(function (t) { return adminCan(t); });
+  }
+
+  function applyAdminPermissions() {
+    if (MODE !== "admin") return false;
+    var owner = isOwner();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
+      var t = b.getAttribute("data-admin-tab");
+      var ok = adminCan(t);
+      b.hidden = !ok;
+      if (!ok) b.setAttribute("aria-selected", "false");
+    });
+    var allowed = adminTabsAllowed();
+    if (allowed.indexOf(ADMIN_TAB) < 0) selectAdminTab(allowed[0] || "leads");
+    var saveBar = $("adminSave") ? $("adminSave").parentNode : null;
+    if (saveBar) saveBar.hidden = !(owner || currentStaffPerm("rates"));
+    if ($("adminJsonGroup")) $("adminJsonGroup").hidden = !owner;
+    if ($("adminSummaryBar")) $("adminSummaryBar").hidden = false;
+    if ($("adminPanePolicy")) $("adminPanePolicy").hidden = (ADMIN_TAB !== "policy") || !owner;
+    return true;
+  }
+
+  function renderStaffAdmin() {
+    var addBox = $("staffAddPerms");
+    if (addBox) {
+      addBox.innerHTML = STAFF_PERMS.map(function (p) {
+        return '<label class="staff-perm"><input type="checkbox" data-staff-add-perm="' + p.key + '">' +
+          "<span><b>" + esc(p.label) + "</b><small>" + esc(p.desc) + "</small></span></label>";
+      }).join("");
+    }
+    var list = $("staffAdminList");
+    if (!list) return 0;
+    if (!STAFF.length) {
+      list.innerHTML = '<p class="staff-empty">등록된 본사 직원이 없습니다. 위에서 이름·직무·전용 코드를 정하고 업무 탭을 체크해 등록하세요.</p>';
+      return 0;
+    }
+    list.innerHTML = STAFF.map(function (s) {
+      var me = (STAFF_SESSION && STAFF_SESSION.id === s.id);
+      var perms = STAFF_PERMS.map(function (p) {
+        return '<label class="staff-perm"><input type="checkbox" data-staff-perm="' + p.key + '" data-staff-id="' + esc(s.id) + '"' + (s.perms[p.key] ? " checked" : "") + ">" +
+          "<span><b>" + esc(p.label) + "</b><small>" + esc(p.desc) + "</small></span></label>";
+      }).join("");
+      return '<div class="staff-item" data-staff-item="' + esc(s.id) + '">' +
+        '<div class="staff-item-top"><b>' + esc(s.name) + "</b>" +
+          '<span class="staff-tag">' + esc(s.role) + "</span>" +
+          '<span class="staff-code">코드 ' + esc(s.code) + "</span>" +
+          (me ? '<span class="staff-me">로그인 중</span>' : "") +
+          (s.active === false ? '<span class="bizp-status">사용중지</span>' : "") +
+          '<span class="up-sum">' + esc(s.at || "") + "</span></div>" +
+        '<div class="staff-fields">' +
+          '<label><span>이름</span><input type="text" data-staff-field="name" data-staff-id="' + esc(s.id) + '" value="' + esc(s.name) + '"></label>' +
+          '<label><span>직무명</span><input type="text" data-staff-field="role" data-staff-id="' + esc(s.id) + '" value="' + esc(s.role) + '"></label>' +
+          '<label><span>전용 코드</span><input type="text" inputmode="numeric" maxlength="8" data-staff-field="code" data-staff-id="' + esc(s.id) + '" value="' + esc(s.code) + '"></label>' +
+        "</div>" +
+        '<div class="staff-perms">' + perms + "</div>" +
+        '<div class="staff-actions">' +
+          '<button type="button" class="up-btn" data-staff-save="' + esc(s.id) + '">권한 저장</button>' +
+          '<button type="button" class="up-btn" data-staff-toggle="' + esc(s.id) + '">' + (s.active === false ? "사용 재개" : "사용 중지") + "</button>" +
+          '<button type="button" class="up-btn del" data-staff-del="' + esc(s.id) + '">삭제</button>' +
+        "</div></div>";
+    }).join("");
+    wireStaffAdmin();
+    return STAFF.length;
+  }
+
+  function wireStaffAdmin() {
+    var list = $("staffAdminList");
+    if (list) {
+      Array.prototype.forEach.call(list.querySelectorAll("[data-staff-save]"), function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-staff-save");
+          var o = { perms: {} };
+          STAFF_PERM_KEYS.forEach(function (k) { o.perms[k] = false; });
+          ["name", "role", "code"].forEach(function (f) {
+            var inp = list.querySelector('[data-staff-field="' + f + '"][data-staff-id="' + id + '"]');
+            if (inp) o[f] = inp.value;
+          });
+          Array.prototype.forEach.call(list.querySelectorAll('[data-staff-perm][data-staff-id="' + id + '"]'), function (cb) {
+            o.perms[cb.getAttribute("data-staff-perm")] = !!cb.checked;
+          });
+          var res = updateStaff(id, o);
+          toast(res.msg);
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-staff-toggle]"), function (b) {
+        b.addEventListener("click", function () {
+          var s = staffById(b.getAttribute("data-staff-toggle"));
+          if (!s) return;
+          var res = updateStaff(s.id, { active: s.active === false });
+          toast(res.msg);
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-staff-del]"), function (b) {
+        b.addEventListener("click", function () {
+          var res = removeStaff(b.getAttribute("data-staff-del"));
+          toast(res.msg);
+        });
+      });
+    }
+    if ($("staffAddSave")) {
+      $("staffAddSave").addEventListener("click", function () {
+        var perms = {};
+        if ($("staffAddPerms")) {
+          Array.prototype.forEach.call($("staffAddPerms").querySelectorAll("[data-staff-add-perm]"), function (cb) {
+            perms[cb.getAttribute("data-staff-add-perm")] = !!cb.checked;
+          });
+        }
+        var res = addStaff({
+          name: $("staffAddName") ? $("staffAddName").value : "",
+          role: $("staffAddRole") ? $("staffAddRole").value : "",
+          code: $("staffAddCode") ? $("staffAddCode").value : "",
+          perms: perms
+        });
+        if ($("staffAddMsg")) $("staffAddMsg").textContent = res.msg;
+        if (res.ok) {
+          ["staffAddName", "staffAddRole", "staffAddCode"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+          Array.prototype.forEach.call(document.querySelectorAll("[data-staff-add-perm]"), function (cb) { cb.checked = false; });
+          renderAdminSummaryBar();
+        }
+      });
+    }
+  }
+
+  function staffAdminHtml() {
+    return '<details class="admin-group" id="staffAdminGroup" open><summary>본사 직원 권한 관리 (총괄 전용)</summary>' +
+      '<div style="padding:0 12px 12px">' +
+        '<p class="admin-note">대표(총괄) 계정만 볼 수 있습니다. 직원은 <b>이름·직무명·전용 코드</b>를 받고, 체크한 업무 탭만 보입니다. 정책·보안 설정과 직원 권한 관리는 직원에게 잠깁니다.</p>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field col"><span>직원 이름 *</span><input type="text" id="staffAddName" placeholder="예: 김정산"></label>' +
+          '<label class="admin-field col"><span>직무명 *</span><input type="text" id="staffAddRole" list="staffRoleList" placeholder="예: 정산담당"></label>' +
+          '<label class="admin-field col"><span>전용 접속코드 (4~8자리) *</span><input type="text" id="staffAddCode" inputmode="numeric" maxlength="8" placeholder="예: 2041"></label>' +
+        "</div>" +
+        '<datalist id="staffRoleList">' + STAFF_ROLE_SUGGEST.map(function (r) { return '<option value="' + esc(r) + '"></option>'; }).join("") + "</datalist>" +
+        '<div class="staff-perms" id="staffAddPerms"></div>' +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid" id="staffAddSave">직원 등록</button></div>' +
+        '<p class="admin-note" id="staffAddMsg"></p>' +
+        '<div class="staff-list" id="staffAdminList"></div>' +
+      "</div>" +
+    "</details>";
+  }
+
+  /* ============================================================
+     ④ 협력점 모집 홍보 공유 카드
+     ============================================================ */
+  function recruitJoinLink() {
+    var base = "";
+    try {
+      var loc = window.location || {};
+      var origin = String(loc.origin || "");
+      var path = String(loc.pathname || "");
+      if (origin.indexOf("http") === 0 && path) base = origin + path;
+      else if (loc.href) base = String(loc.href).split("#")[0].split("?")[0];
+    } catch (e) { base = ""; }
+    if (!base || base.indexOf("http") !== 0) base = "https://hansung-internet.github.io/hansung-internet/";
+    return base + "?join=partner";
+  }
+
+  function recruitMessage() {
+    var lines = [
+      "[한성정보통신 협력점 모집]",
+      "전국 원룸·모텔·호텔·기업 다회선 인터넷·TV를 함께할 협력점을 찾습니다.",
+      "· 3사(LG U+·KT·SK) 조건 비교 견적서 30초 발급",
+      "· 접수·개통·정산 진행 상황을 화면에서 바로 확인",
+      "· 정산서 업로드 후 부가세·미수금 자동 계산",
+      "· 정산담당자 직통 연결 (" + settleContactLabel() + ")",
+      "가입 링크: " + recruitJoinLink(),
+      "문의 " + String((CONFIG.company && CONFIG.company.phone) || "1833-8859")
+    ];
+    return lines.join("\n");
+  }
+
+  function renderRecruitCards() {
+    var link = recruitJoinLink(), msg = recruitMessage();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-recruit-text]"), function (el) { el.textContent = msg; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-recruit-linktext]"), function (el) { el.textContent = link; });
+    return { link: link, message: msg };
+  }
+
+  function copyRecruit(which, onlyLink) {
+    var text = onlyLink ? recruitJoinLink() : recruitMessage();
+    var box = $("recruitCopyBox" + (which === "admin" ? "Admin" : "Partner"));
+    if (legacyCopy(text)) {
+      if (box) box.hidden = true;
+      toast(onlyLink ? "가입 링크를 복사했습니다" : "협력점 모집 안내문을 복사했습니다 · 카톡에 붙여넣기 하세요");
+      return true;
+    }
+    if (box) {
+      var t = box.querySelector(".copy-box-text");
+      if (t) t.textContent = text;
+      box.hidden = false;
+      toast("아래 내용을 길게 눌러 복사하세요");
+    }
+    return false;
+  }
+
+  function shareRecruit() {
+    var text = recruitMessage();
+    if (typeof navigator !== "undefined" && navigator && typeof navigator.share === "function") {
+      try {
+        var pr = navigator.share({ title: "한성정보통신 협력점 모집", text: text });
+        if (pr && typeof pr.then === "function") pr.then(null, function () { copyRecruit("partner", false); });
+        return true;
+      } catch (e) {}
+    }
+    copyRecruit("partner", false);
+    toast("카톡에 바로 붙여넣기 하세요");
+    return false;
+  }
+
+  function wireRecruit() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-recruit-copy]"), function (b) {
+      b.addEventListener("click", function () { copyRecruit(b.getAttribute("data-recruit-copy"), false); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-recruit-link]"), function (b) {
+      b.addEventListener("click", function () { copyRecruit(b.getAttribute("data-recruit-link"), true); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-recruit-share]"), function (b) {
+      b.addEventListener("click", shareRecruit);
+    });
+    renderRecruitCards();
+  }
+
+  /* ============================================================
+     ⑤ 기업·브랜드 제휴 문의 (B2B)
+     ============================================================ */
+  var BIZP_KEY = "hansung.quote.bizpartners.v1";
+  var BIZP = [];
+  var BIZP_FILTER = "all";
+  var BIZP_TYPES = ["가전·단말 결합 제휴", "대량·기업 공급", "상부점·대리점 제휴", "공동 마케팅·기타"];
+  var BIZP_STATUS = { review: "검토중", meeting: "미팅예정", done: "완료" };
+
+  function loadBizPartners() {
+    var raw = null, list = null;
+    try { raw = window.localStorage.getItem(BIZP_KEY); } catch (e) { raw = null; }
+    try { list = raw ? JSON.parse(raw) : []; } catch (e) { list = []; }
+    if (!(list instanceof Array)) list = [];
+    BIZP = list.map(function (b) {
+      b = b || {};
+      return {
+        id: String(b.id || ("bp" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100))),
+        company: String(b.company || "").trim(),
+        contact: String(b.contact || "").trim(),
+        phone: String(b.phone || "").trim(),
+        email: String(b.email || "").trim(),
+        type: String(b.type || BIZP_TYPES[0]),
+        memo: String(b.memo || "").trim(),
+        status: BIZP_STATUS[b.status] ? b.status : "review",
+        at: String(b.at || "")
+      };
+    });
+    return BIZP;
+  }
+
+  function persistBizPartners() {
+    try { window.localStorage.setItem(BIZP_KEY, JSON.stringify(BIZP)); return true; } catch (e) { return false; }
+  }
+
+  function bizPartners() { return BIZP; }
+
+  function bizPartnerById(id) {
+    for (var i = 0; i < BIZP.length; i++) if (BIZP[i].id === String(id)) return BIZP[i];
+    return null;
+  }
+
+  function addBizPartner(o) {
+    o = o || {};
+    var company = String(o.company || "").trim();
+    var phone = String(o.phone || "").trim();
+    if (!company) return { ok: false, msg: "기업·기관명을 입력해 주세요." };
+    if (digits(phone).length < 8) return { ok: false, msg: "연락처를 정확히 입력해 주세요." };
+    var b = {
+      id: "bp" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100),
+      company: company,
+      contact: String(o.contact || "").trim(),
+      phone: phone,
+      email: String(o.email || "").trim(),
+      type: BIZP_TYPES.indexOf(String(o.type || "")) >= 0 ? String(o.type) : BIZP_TYPES[0],
+      memo: String(o.memo || "").trim(),
+      status: "review",
+      at: ymdOf(new Date()) + " " + pad2(new Date().getHours()) + ":" + pad2(new Date().getMinutes())
+    };
+    BIZP.unshift(b);
+    persistBizPartners();
+    renderBizInquiry();
+    renderAdminSummaryBar();
+    return { ok: true, msg: "제휴 문의가 접수되었습니다", item: b };
+  }
+
+  function updateBizPartner(id, patch) {
+    var b = bizPartnerById(id);
+    if (!b) return { ok: false, msg: "제휴 문의를 찾지 못했습니다." };
+    patch = patch || {};
+    if (patch.status != null) b.status = BIZP_STATUS[patch.status] ? patch.status : b.status;
+    if (patch.memo != null) b.memo = String(patch.memo).trim();
+    persistBizPartners();
+    renderBizInquiry();
+    return { ok: true, msg: "제휴 문의 상태를 저장했습니다", item: b };
+  }
+
+  function removeBizPartner(id) {
+    var b = bizPartnerById(id);
+    if (!b) return { ok: false, msg: "제휴 문의를 찾지 못했습니다." };
+    BIZP = BIZP.filter(function (x) { return x.id !== b.id; });
+    persistBizPartners();
+    renderBizInquiry();
+    renderAdminSummaryBar();
+    return { ok: true, msg: "제휴 문의를 삭제했습니다" };
+  }
+
+  function renderBizInquiry() {
+    var list = $("bizpList");
+    if (!list) return 0;
+    var box = $("bizpFilter");
+    if (box) {
+      var defs = [["all", "전체", BIZP.length], ["review", "검토중", 0], ["meeting", "미팅예정", 0], ["done", "완료", 0]];
+      BIZP.forEach(function (b) {
+        for (var i = 0; i < defs.length; i++) if (defs[i][0] === b.status) defs[i][2]++;
+      });
+      box.innerHTML = defs.map(function (d) {
+        return '<button type="button" class="chip" data-bizp-filter="' + d[0] + '" aria-pressed="' + (BIZP_FILTER === d[0] ? "true" : "false") + '">' + d[1] + " " + d[2] + "</button>";
+      }).join("");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-bizp-filter]"), function (b) {
+        b.addEventListener("click", function () {
+          BIZP_FILTER = b.getAttribute("data-bizp-filter");
+          renderBizInquiry();
+        });
+      });
+    }
+    var rows = BIZP.filter(function (b) { return BIZP_FILTER === "all" || b.status === BIZP_FILTER; });
+    if (!rows.length) {
+      list.innerHTML = '<p class="staff-empty">아직 접수된 제휴 문의가 없습니다. 고객 화면 하단 [기업·브랜드 제휴 문의]로 들어온 제안이 여기에 쌓입니다.</p>';
+      if ($("bizpNote")) $("bizpNote").textContent = "전체 " + BIZP.length + "건";
+      return 0;
+    }
+    list.innerHTML = rows.map(function (b) {
+      var opts = Object.keys(BIZP_STATUS).map(function (k) {
+        return '<option value="' + k + '"' + (b.status === k ? " selected" : "") + ">" + BIZP_STATUS[k] + "</option>";
+      }).join("");
+      return '<div class="bizp-item" data-bizp-item="' + esc(b.id) + '">' +
+        '<div class="bizp-item-top"><b>' + esc(b.company) + "</b>" +
+          '<span class="bizp-type">' + esc(b.type) + "</span>" +
+          '<span class="bizp-status" data-st="' + esc(b.status) + '">' + esc(BIZP_STATUS[b.status]) + "</span>" +
+          '<span class="up-sum">' + esc(b.at) + "</span></div>" +
+        '<p class="bizp-meta">' + esc(b.contact || "담당자 미기재") + " · " + esc(b.phone) + (b.email ? " · " + esc(b.email) : "") + "</p>" +
+        (b.memo ? '<p class="bizp-memo">' + esc(b.memo) + "</p>" : "") +
+        '<div class="bizp-tools">' +
+          '<select data-bizp-status="' + esc(b.id) + '" aria-label="상태 변경">' + opts + "</select>" +
+          '<button type="button" class="up-btn" data-bizp-call="' + esc(b.phone) + '">📞 연락</button>' +
+          '<button type="button" class="up-btn del" data-bizp-del="' + esc(b.id) + '">삭제</button>' +
+        "</div></div>";
+    }).join("");
+    if ($("bizpNote")) $("bizpNote").textContent = "전체 " + BIZP.length + "건 · 화면에 " + rows.length + "건 · 상태를 바꾸면 바로 저장됩니다";
+    Array.prototype.forEach.call(list.querySelectorAll("[data-bizp-status]"), function (sel) {
+      sel.addEventListener("change", function () {
+        var res = updateBizPartner(sel.getAttribute("data-bizp-status"), { status: sel.value });
+        toast(res.msg);
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll("[data-bizp-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var res = removeBizPartner(b.getAttribute("data-bizp-del"));
+        toast(res.msg);
+      });
+    });
+    return rows.length;
+  }
+
+  function bizInquiryCsv() {
+    var rows = [["접수일시", "기업/기관명", "담당자", "연락처", "이메일", "제휴유형", "상태", "제안내용"]];
+    BIZP.forEach(function (b) {
+      rows.push([b.at, b.company, b.contact, b.phone, b.email, b.type, BIZP_STATUS[b.status] || "", b.memo]);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+  }
+
+  function openBizPartner() {
+    if (!$("bizPartnerModal")) return false;
+    $("bizPartnerModal").hidden = false;
+    if ($("bizpDone")) $("bizpDone").hidden = true;
+    if ($("bizpErr")) $("bizpErr").textContent = "";
+    return true;
+  }
+
+  function closeBizPartner() {
+    if ($("bizPartnerModal")) $("bizPartnerModal").hidden = true;
+    return true;
+  }
+
+  function submitBizPartner() {
+    var res = addBizPartner({
+      company: $("bizpCompany") ? $("bizpCompany").value : "",
+      contact: $("bizpContact") ? $("bizpContact").value : "",
+      phone: $("bizpPhone") ? $("bizpPhone").value : "",
+      email: $("bizpEmail") ? $("bizpEmail").value : "",
+      type: $("bizpType") ? $("bizpType").value : "",
+      memo: $("bizpMemo") ? $("bizpMemo").value : ""
+    });
+    if (!res.ok) {
+      if ($("bizpErr")) $("bizpErr").textContent = res.msg;
+      return res;
+    }
+    if ($("bizpErr")) $("bizpErr").textContent = "";
+    ["bizpCompany", "bizpContact", "bizpPhone", "bizpEmail", "bizpMemo"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+    if ($("bizpForm")) $("bizpForm").hidden = true;
+    if ($("bizpDone")) $("bizpDone").hidden = false;
+    toast("제휴 문의가 접수되었습니다 · 담당자가 확인 후 연락드립니다");
+    return res;
+  }
+
+  function wireBizPartner() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bizp-close]"), function (b) {
+      b.addEventListener("click", closeBizPartner);
+    });
+    ["bizPartnerOpen", "bizPartnerOpenFooter"].forEach(function (id) {
+      if ($(id)) $(id).addEventListener("click", function () { openBizPartner(); });
+    });
+    if ($("bizpForm")) {
+      $("bizpForm").addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        submitBizPartner();
+      });
+    }
+    if ($("bizpCsv")) {
+      $("bizpCsv").addEventListener("click", function () {
+        downloadTextFile("한성정보통신-제휴문의-" + stampNow().replace(/[^0-9]/g, "") + ".csv", bizInquiryCsv());
+        toast("제휴 문의 CSV를 내보냈습니다");
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e && e.key === "Escape" && $("bizPartnerModal") && $("bizPartnerModal").hidden === false) closeBizPartner();
+    });
+    renderBizInquiry();
+  }
+
+  /* ============================================================
+     ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
+     ============================================================ */
+  var BUILD_VERSION = "2026-12-09T02:24:00+09:00";
+  var VERSION_PENDING = "";
+  var VERSION_LAST_CHECK = 0;
+  var VERSION_CHECKING = false;
+  var VERSION_RELOADING = false;
+
+  function versionJsonUrl() { return "./version.json?t=" + Date.now(); }
+
+  function versionFetchSupported() {
+    try { return typeof fetch === "function"; } catch (e) { return false; }
+  }
+
+  /* 사용자가 입력 중이면 자동 새로고침하지 않습니다 (모달·폼 포함)
+     · 처음 화면을 열 때 칸 값을 기억해 두고, 값이 달라진 칸이 있으면 입력 중으로 봅니다. */
+  var FIELD_SNAPSHOT = null;
+
+  function formFieldList() {
+    var out = [], fs = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < fs.length; i++) {
+      var el = fs[i];
+      var t = String(el.getAttribute ? (el.getAttribute("type") || "text") : "text").toLowerCase();
+      if (["button", "submit", "reset", "checkbox", "radio", "file", "hidden", "color", "range"].indexOf(t) >= 0) continue;
+      var p = el, inside = false;
+      for (var d = 0; d < 8 && p; d++) {
+        if (p.id === "calcShell" || p.id === "adminPanel" || p.id === "adminForm") { inside = true; break; }
+        p = p.parentNode;
+      }
+      if (inside) continue;
+      out.push(el);
+    }
+    return out;
+  }
+
+  function snapshotFormFields() {
+    FIELD_SNAPSHOT = {};
+    var list = formFieldList();
+    for (var i = 0; i < list.length; i++) {
+      var key = list[i].id || ("f" + i);
+      FIELD_SNAPSHOT[key] = String(list[i].value == null ? "" : list[i].value);
+    }
+    return FIELD_SNAPSHOT;
+  }
+
+  function isTypingNow() {
+    try {
+      var ae = document.activeElement;
+      if (ae) {
+        var tag = String(ae.tagName || "").toUpperCase();
+        if (tag === "TEXTAREA" || tag === "SELECT") return true;
+        if (tag === "INPUT") {
+          var at = String(ae.getAttribute ? (ae.getAttribute("type") || "text") : "text").toLowerCase();
+          if (["button", "submit", "reset", "checkbox", "radio", "file", "image", "hidden", "color", "range"].indexOf(at) < 0) return true;
+        }
+        if (ae.isContentEditable) return true;
+      }
+      if (!FIELD_SNAPSHOT) snapshotFormFields();
+      var list = formFieldList();
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i];
+        var key = el.id || ("f" + i);
+        var cur = String(el.value == null ? "" : el.value);
+        if (!cur.replace(/\s+/g, "")) continue;
+        if (!Object.prototype.hasOwnProperty.call(FIELD_SNAPSHOT, key)) continue;
+        if (cur !== FIELD_SNAPSHOT[key]) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function showUpdateBanner(latest) {
+    VERSION_PENDING = String(latest || VERSION_PENDING || "");
+    if ($("updateBanner")) $("updateBanner").hidden = false;
+    return true;
+  }
+
+  function hideUpdateBanner() {
+    if ($("updateBanner")) $("updateBanner").hidden = true;
+    return true;
+  }
+
+  /* 캐시를 비웁니다 — 주소에 버전을 붙여 새 HTML을 받아옵니다 */
+  function reloadToLatest(latest) {
+    if (VERSION_RELOADING) return false;
+    VERSION_RELOADING = true;
+    var v = String(latest || VERSION_PENDING || Date.now());
+    try {
+      var href = String((window.location && window.location.href) || "");
+      href = href.split("#")[0].replace(/([?&])v=[^&]*&?/g, "$1").replace(/[?&]$/, "");
+      href += (href.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(v);
+      if (window.location && typeof window.location.replace === "function") {
+        window.location.replace(href);
+        return true;
+      }
+      if (window.location) { window.location.href = href; return true; }
+    } catch (e) {}
+    try {
+      if (window.location && typeof window.location.reload === "function") { window.location.reload(); return true; }
+    } catch (e2) {}
+    VERSION_RELOADING = false;
+    return false;
+  }
+
+  function applyUpdateNow() {
+    var v = VERSION_PENDING || Date.now();
+    toast("최신 화면으로 반영합니다");
+    hideUpdateBanner();
+    try {
+      if (typeof window.setTimeout === "function") { window.setTimeout(function () { reloadToLatest(v); }, 200); return true; }
+    } catch (e) {}
+    return reloadToLatest(v);
+  }
+
+  function checkBuildVersion(force) {
+    if (!versionFetchSupported()) return false;
+    if (VERSION_CHECKING) return false;
+    var now = Date.now();
+    if (!force && now - VERSION_LAST_CHECK < 20000) return false;
+    VERSION_LAST_CHECK = now;
+    VERSION_CHECKING = true;
+    try {
+      var pr = fetch(versionJsonUrl(), { cache: "no-store" });
+      if (!pr || typeof pr.then !== "function") { VERSION_CHECKING = false; return false; }
+      pr.then(function (r) {
+        if (!r || typeof r.json !== "function") return null;
+        if (r.ok === false) return null;
+        return r.json();
+      }).then(function (o) {
+        VERSION_CHECKING = false;
+        var v = String((o && o.version) || "");
+        if (!v || v === BUILD_VERSION) return;
+        VERSION_PENDING = v;
+        if (isTypingNow()) { showUpdateBanner(v); return; }
+        toast("새 버전이 나왔습니다 · 최신 화면으로 새로고침합니다");
+        try {
+          if (typeof window.setTimeout === "function") { window.setTimeout(function () { reloadToLatest(v); }, 1100); }
+          else reloadToLatest(v);
+        } catch (e) { reloadToLatest(v); }
+      }, function () { VERSION_CHECKING = false; });
+      return true;
+    } catch (e) {
+      VERSION_CHECKING = false;
+      return false;
+    }
+  }
+
+  function wireVersionWatch() {
+    if ($("updateBannerBtn")) $("updateBannerBtn").addEventListener("click", applyUpdateNow);
+    if ($("updateBannerClose")) $("updateBannerClose").addEventListener("click", hideUpdateBanner);
+    try {
+      document.addEventListener("visibilitychange", function () {
+        var hidden = false;
+        try { hidden = !!document.hidden; } catch (e) { hidden = false; }
+        if (!hidden) checkBuildVersion(true);
+      });
+    } catch (e) {}
+    try {
+      window.addEventListener("focus", function () { checkBuildVersion(true); });
+    } catch (e) {}
+    if (typeof setInterval === "function") {
+      try { setInterval(function () { checkBuildVersion(false); }, 180000); } catch (e) {}
+    }
+    snapshotFormFields();
+    checkBuildVersion(false);
+    return true;
+  }
+
+  /* ============================================================
+     통신사 공식 상품명 (인터넷 · TV · 소호 · 오피스넷 · 다회선)
+     · 요금 계산 수치는 기존 단가표 그대로이고, 이름만 공식 명칭으로 맞춥니다.
+     ============================================================ */
+  var CARRIER_PRODUCT = {
+    lg: {
+      label: "LG U+",
+      inet: {
+        "100M": "와이파이기본_광랜안심 100M",
+        "500M": "와이파이기본_기가슬림안심 500M",
+        "1G": "와이파이기본_기가안심 1G"
+      },
+      inetShort: { "100M": "광랜안심 100M", "500M": "기가슬림안심 500M", "1G": "기가안심 1G" },
+      tvBrand: "U+tv",
+      tv: { value: "U+tv 실속형", basic: "U+tv 기본형", premium: "U+tv 프리미엄" },
+      tvCh: { value: "216채널", basic: "222채널", premium: "251채널" },
+      soho: "U+ 소호 인터넷",
+      office: { label: "U+ 오피스넷", tiers: { "100M": "U+ 오피스넷 100M", "500M": "U+ 오피스넷 500M", "1G": "U+ 오피스넷 1G", "2.5G": "U+ 오피스넷 2.5G" } },
+      multi: "U+ 다회선 오피스넷",
+      multiTv: "U+tv 단체형",
+      addon: "프리미엄 안심 보상"
+    },
+    kt: {
+      label: "KT",
+      inet: {
+        "100M": "인터넷 슬림 (100M)",
+        "500M": "인터넷 베이직 (500M)",
+        "1G": "인터넷 에센스 (1G)"
+      },
+      inetShort: { "100M": "슬림 100M", "500M": "베이직 500M", "1G": "에센스 1G" },
+      tvBrand: "지니 TV",
+      tv: { value: "지니 TV 베이직", basic: "지니 TV 라이트", premium: "지니 TV 에센스" },
+      tvCh: { value: "239채널", basic: "243채널", premium: "269채널" },
+      soho: "KT 소호성공팩",
+      office: { label: "KT 오피스넷 (오피스IP넷)", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G" } },
+      multi: "KT 다회선(비즈형)",
+      multiTv: "지니TV 단체형",
+      addon: "기가아이즈 CCTV"
+    },
+    sk: {
+      label: "SK브로드밴드",
+      inet: {
+        "100M": "광랜인터넷 (100M)",
+        "500M": "기가라이트인터넷 (500M)",
+        "1G": "기가인터넷 (1G)"
+      },
+      inetShort: { "100M": "광랜인터넷 100M", "500M": "기가라이트 500M", "1G": "기가인터넷 1G" },
+      tvBrand: "B tv",
+      tv: { value: "B tv 이코노미", basic: "B tv 스탠다드", premium: "B tv All" },
+      tvCh: { value: "183채널", basic: "235채널", premium: "255채널" },
+      soho: "SKB 소호 인터넷",
+      office: { label: "SKB 기가비즈 (Biz인터넷)", tiers: { "100M": "Biz인터넷 100M", "500M": "기가비즈 라이트 500M", "1G": "기가비즈 1G", "2.5G": "기가비즈 프리미엄 2.5G" } },
+      multi: "SKB 다회선(기가비즈형)",
+      multiTv: "B tv 단체형",
+      addon: "ADT캡스"
+    }
+  };
+  var CP_KEYS = ["lg", "kt", "sk"];
+  var MULTI_CARRIER = "all";
+
+  /* ============================================================
+     통신사별 장비 · 임대료 · 설치비 · 상품 특성 (부가세 포함 · 3년 약정 기준)
+     · 표시용 안내입니다. 요금 계산은 기존 단가표(CONFIG) 그대로입니다.
+     ============================================================ */
+  var CARRIER_SPEC = {
+    lg: {
+      wifi: "와이파이기본 · WiFi 6 공유기 + 유해사이트·악성코드 차단 기본 포함",
+      wifiFee: "500M·1G + U+tv 동시 가입 시 공유기 3년 무료 (별도 임대 시 월 3,300원)",
+      stb: "UHD4 셋탑 월 4,400원 · 사운드바 블랙 월 6,600원",
+      stbNote: "가정용 월 청구액은 UHD4 + 와이파이 포함 기준으로 안내합니다",
+      install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원",
+      feat: "프리미엄 안심 보상 · U+tv 실속형·기본형·프리미엄 (216 / 222 / 251채널)"
+    },
+    kt: {
+      wifi: "인터넷 와이파이 선택 시 KT WiFi 7D 포함",
+      wifiFee: "단품 대비 월 +1,100~2,200원 수준 · 3년 약정 모뎀 임대료 면제",
+      stb: "기본 셋톱박스 A 월 3,300원 · 지니 TV 셋톱3(UHD) 월 4,400원 · 올인원 사운드바 월 8,800원",
+      stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
+      install: "인터넷 단독 36,000원 · 인터넷+TV 56,200원 (다회선 동시 출동 시 2회선부터 할인)",
+      feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
+    },
+    sk: {
+      wifi: "Giga WiFi 7 포함형 선택 시 월 +2,200원 (일반 Giga WiFi는 월 +1,100원)",
+      wifiFee: "3년 약정 모뎀 임대료 면제",
+      stb: "Smart 3 / Smart 3 mini 월 4,400원 · AI 5 케어 월 5,500원 · AI Sound Max 월 8,800원",
+      stbNote: "B tv 이코노미·스탠다드·All (183 / 235 / 255채널)",
+      install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원",
+      feat: "B tv · ADT캡스 · 인터넷전화 결합"
+    }
+  };
+
+  function specOf(key) { return CARRIER_SPEC[key] || CARRIER_SPEC.lg; }
+
+  /* 결과 카드 안의 장비·특성 요약 */
+  function carrierSpecHtml(key) {
+    var s = specOf(key);
+    return '<dl class="res-spec">' +
+      "<div><dt>WiFi</dt><dd>" + esc(s.wifi) + '<span>' + esc(s.wifiFee) + "</span></dd></div>" +
+      "<div><dt>셋탑</dt><dd>" + esc(s.stb) + '<span>' + esc(s.stbNote) + "</span></dd></div>" +
+      "<div><dt>설치비</dt><dd>" + esc(s.install) + "</dd></div>" +
+      "<div><dt>특성</dt><dd>" + esc(s.feat) + "</dd></div>" +
+    "</dl>";
+  }
+
+  /* 간편견적 카드용 한 줄 요약 */
+  function carrierSpecLine(key) {
+    var s = specOf(key);
+    return "WiFi " + s.wifi.replace(/^[^·]*·\s*/, "") + " · 셋탑 " + s.stb.split(" · ")[0] + " · 설치비 " + s.install.split(" · ")[0];
+  }
+
+  /* 관리자 [단가표] — LG U+ 하부(협력점) 수수료 등급표 · 현재 저장값 그대로 */
+  function salesLgTierCardHtml() {
+    var s = (CONFIG.sales && CONFIG.sales.lg) || {};
+    var base = num(s.commission);
+    var add = num(s.commissionBasicAdd);
+    var five = num(s.commission5yrAdd);
+    function cell(t, g) {
+      var v = base + ((g === "basic" || g === "premium") ? add : 0) + (t === 5 ? five : 0);
+      return "<b>" + fmt(v) + "원</b>";
+    }
+    var biz = num((CONFIG.sales.lg || {}).bizCommission);
+    var soho = num((CONFIG.sales.soho || {}).commission);
+    var kt = num((CONFIG.sales.kt || {}).commission);
+    var sk = num((CONFIG.sales.sk || {}).commission);
+    var hq = num((CONFIG.sales || {}).hqVisitDeductPerRoom);
+    return '<details class="admin-group" id="salesTierCard" open><summary>LG U+ 하부(협력점) 수수료 등급표 — 보는 즉시 확인</summary>' +
+      '<div style="padding:0 12px 12px">' +
+        '<div class="tier-table" role="table" aria-label="LG U+ 다회선 수수료 등급표">' +
+          '<div class="tier-row head" role="row"><span>약정</span><span>실속형</span><span>기본형</span><span>프리미엄</span></div>' +
+          '<div class="tier-row" role="row"><span><b>3년</b></span>' + cell(3, "value") + cell(3, "basic") + cell(3, "premium") + "</div>" +
+          '<div class="tier-row" role="row"><span><b>5년</b></span>' + cell(5, "value") + cell(5, "basic") + cell(5, "premium") + "</div>" +
+        "</div>" +
+        '<p class="admin-note">기준값: 실속형 <b>' + fmt(base) + "원</b>/실 · 기본형·프리미엄 <b>+" + fmt(add) + "원</b> · 5년 <b>+" + fmt(five) + "원</b> (VAT 별도 · 호실당). " +
+          '아래 [지원금 · 실당 수수료] 칸에서 숫자를 바꾸고 <b>[저장하고 적용]</b>을 누르면 협력점 정산 계산기·파트너 금액 검증·정책서·AI 안내에 바로 반영됩니다.</p>' +
+        '<p class="admin-note">기업 다회선 <b>' + fmt(biz) + "원</b>/건 · 소호 <b>" + fmt(soho) + "원</b>/건 · KT 다회선 <b>" + fmt(kt) + "원</b>/실 · SK <b>" +
+          (sk > 0 ? fmt(sk) + "원/실" : "추후 확인") + "</b> · 본사 대면 계약 차감 <b>" + fmt(hq) + "원</b>/실</p>" +
+      "</div></details>";
+  }
+
+  /* ============================================================
+     소호 · 기업 오피스넷 상품별 요금 비교 (VAT 포함 · 3년 약정)
+     · 요금은 관리자 [소호·기업 단가표]에서 언제든 바꿀 수 있습니다(CONFIG).
+     · 고객 화면에는 월 요금만 보이고 내부 수수료 원가는 보이지 않습니다.
+     ============================================================ */
+  var SOHO_VIEW = { mode: "general", speed: "500M", ip: "flow", link: "single", phone: "일반형", tv: "기본형", cctv: false, lines: 1 };
+  var SOHO_MODES = [
+    { key: "general", label: "소호 일반 단품" },
+    { key: "safe", label: "소호 안심보상" },
+    { key: "bundle", label: "소호 결합 (070·TV·CCTV)" },
+    { key: "office", label: "기업 오피스넷" }
+  ];
+  var OFFICE_SPEEDS = ["100M", "500M", "1G", "2.5G", "5G", "10G"];
+  /* LG U+ SOHO 공식 상품명 (이미지 판독 반영) */
+  var LG_SOHO_NAME = {
+    general: { "100M": "광랜 안심 100M", "500M": "슬림 안심 500M", "1G": "기가 안심 1G" },
+    safe: { "100M": "광랜 안심보상 100M", "500M": "슬림 안심보상 500M", "1G": "기가 안심보상 1G" },
+    tv: "TV UHD 실속형",
+    cctv: "CCTV 에스원 안심",
+    install: "인터넷·인+전 36,300원 / 인+TV 56,100원 (주말·공휴일 45,400 / 59,200원)"
+  };
+  var OFFICE_REFERENCE = [
+    "기업전화 일반형 1,000 · 고급형 3,000 · 자유통화3 5,000 · 자유통화4 6,000 · 자유통화6 8,000 · 자유통화8 10,000 · AI비즈콜플러스 라이트 6,000·베이직 8,000·프로 10,000 · AI비즈콜 +3,000",
+    "기업·단체 TV 실속형_기업 16,000(210CH) · 기본형_기업 17,000(220CH) · 프리미엄_기업 19,000(250CH) · 일반형_단체 5,900(160CH) · 실속형_단체 7,000(210CH)",
+    "장비 기가L2 5,000 · 5G L2 20,000 · 10G 광모뎀 5,000 · 기가 WIFI 3,000 · CPG-4020 1,000 · 공유기일체형 광모뎀 1,000"
+  ];
+
+  function sohoCfg() { return (CONFIG && CONFIG.sohoCompare) || (DEFAULTS.sohoCompare || {}); }
+  function officeCfg() { return (CONFIG && CONFIG.officeRates) || (DEFAULTS.officeRates || {}); }
+  function sohoFeeCfg() { return (CONFIG && CONFIG.sales && CONFIG.sales.sohoFees) || (DEFAULTS.sales.sohoFees || {}); }
+
+  /* 소호 단품(일반/안심보상) 월 요금 */
+  function sohoSinglePrice(mode, speed) {
+    var c = sohoCfg();
+    var bag = (mode === "safe") ? c.safe : c.general;
+    return num(bag && bag[speed]);
+  }
+
+  /* 결합 총액 = 인터넷(일반) + 070 전화 + TV + CCTV */
+  function sohoBundlePrice(sel) {
+    var c = sohoCfg();
+    var total = num(c.general && c.general[sel.speed]);
+    if (sel.phone && sel.phone !== "없음") total += num(c.phone && c.phone[sel.phone]);
+    if (sel.tv && sel.tv !== "없음") total += num(c.tv && c.tv[sel.tv]);
+    if (sel.cctv) total += num(c.cctv);
+    return total;
+  }
+
+  /* 기업 오피스넷 3사 월 요금 */
+  function officePrice(carrier, speed, ip, link) {
+    var o = officeCfg()[carrier];
+    if (!o) return 0;
+    var key = speed;
+    if (carrier === "lg" && link === "two" && o[speed + "_2"]) key = speed + "_2";
+    var row = o[key];
+    if (!row) return 0;
+    var unit = num(ip === "fixed" ? row.fixed : row.flow);
+    return unit * Math.max(1, Math.round(num(SOHO_VIEW.lines) || 1));
+  }
+
+  function r_unit(carrier) {
+    var o = officeCfg()[carrier] || {};
+    var key = SOHO_VIEW.speed;
+    if (carrier === "lg" && SOHO_VIEW.link === "two" && o[SOHO_VIEW.speed + "_2"]) key = SOHO_VIEW.speed + "_2";
+    var row = o[key] || {};
+    return num(SOHO_VIEW.ip === "fixed" ? row.fixed : row.flow);
+  }
+
+  function officeLinkAvailable(carrier) {
+    return carrier === "lg";
+  }
+
+  function sohoCompareRows() {
+    var out = [], keys = ["lg", "kt", "sk"];
+    if (SOHO_VIEW.mode === "office") {
+      keys.forEach(function (k) {
+        var spName = productOfficeName(k, SOHO_VIEW.speed);
+        out.push({
+          key: k,
+          name: cpOf(k).label,
+          product: spName + (SOHO_VIEW.lines > 1 ? " × " + SOHO_VIEW.lines + "회선" : " 1회선"),
+          price: officePrice(k, SOHO_VIEW.speed, SOHO_VIEW.ip, SOHO_VIEW.link),
+          note: (SOHO_VIEW.ip === "fixed" ? "고정IP" : "유동IP") + " · VAT 포함(별도 기준 " + fmt(Math.round(r_unit(k) / 1.1)) + "원)" +
+            (SOHO_VIEW.link === "two" ? (k === "lg" ? " · 2개 결합" : " · 결합 요금 미제공") : " · 단독")
+        });
+      });
+      return out;
+    }
+    if (SOHO_VIEW.mode === "bundle") {
+      out.push({
+        key: "lg", name: "LG U+", product: "U+ 소호 인터넷 결합",
+        price: sohoBundlePrice(SOHO_VIEW),
+        note: "인터넷 " + SOHO_VIEW.speed + " + " +
+          (SOHO_VIEW.phone === "없음" ? "" : "070 " + SOHO_VIEW.phone + " + ") +
+          (SOHO_VIEW.tv === "없음" ? "" : SOHO_VIEW.tv + " + ") +
+          (SOHO_VIEW.cctv ? "지능형 CCTV" : "").replace(/ \+ $/, "")
+      });
+      out.push({ key: "kt", name: "KT", product: "KT 소호성공팩", price: 0, note: "결합 상품은 상담으로 확정" });
+      out.push({ key: "sk", name: "SK브로드밴드", product: "SKB 소호 인터넷", price: 0, note: "결합 상품은 상담으로 확정" });
+      return out;
+    }
+    var modeLabel = (SOHO_VIEW.mode === "safe") ? " 안심보상" : "";
+    var lgName = (LG_SOHO_NAME[SOHO_VIEW.mode] && LG_SOHO_NAME[SOHO_VIEW.mode][SOHO_VIEW.speed]) || ("U+ 소호 인터넷 " + SOHO_VIEW.speed + modeLabel);
+    out.push({
+      key: "lg", name: "LG U+",
+      product: lgName,
+      price: sohoSinglePrice(SOHO_VIEW.mode, SOHO_VIEW.speed),
+      note: SOHO_VIEW.mode === "safe" ? "결제안심(안심보상) 포함" : "일반 단품"
+    });
+    out.push({ key: "kt", name: "KT", product: "KT 소호성공팩 " + SOHO_VIEW.speed, price: 0, note: "요금 상담으로 확정" });
+    out.push({ key: "sk", name: "SK브로드밴드", product: "SKB 소호 인터넷 " + SOHO_VIEW.speed, price: 0, note: "요금 상담으로 확정" });
+    return out;
+  }
+
+  function sohoViewChip(attr, value, label, on) {
+    return '<button type="button" class="chip" data-' + attr + '="' + esc(value) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(label) + "</button>";
+  }
+
+  function renderSohoCompare() {
+    var box = $("sohoCompare");
+    if (!box) return 0;
+    var chips = $("sohoModeChips");
+    if (chips) {
+      chips.innerHTML = SOHO_MODES.map(function (m) {
+        return sohoViewChip("soho-mode", m.key, m.label, SOHO_VIEW.mode === m.key);
+      }).join("");
+      Array.prototype.forEach.call(chips.querySelectorAll("[data-soho-mode]"), function (b) {
+        b.addEventListener("click", function () {
+          SOHO_VIEW.mode = b.getAttribute("data-soho-mode");
+          renderSohoCompare();
+        });
+      });
+    }
+    var opts = $("sohoCompareOpts");
+    if (opts) {
+      var html = "";
+      if (SOHO_VIEW.mode === "office") {
+        html += '<div class="sc-opt"><span>속도</span><div class="chips">' + OFFICE_SPEEDS.map(function (s) {
+          return sohoViewChip("soho-speed", s, s, SOHO_VIEW.speed === s);
+        }).join("") + "</div></div>";
+        html += '<div class="sc-opt"><span>IP</span><div class="chips">' +
+          sohoViewChip("soho-ip", "flow", "유동IP", SOHO_VIEW.ip === "flow") +
+          sohoViewChip("soho-ip", "fixed", "고정IP", SOHO_VIEW.ip === "fixed") + "</div></div>";
+        html += '<div class="sc-opt"><span>회선</span><div class="chips">' + [1, 2, 3].map(function (n) {
+          return sohoViewChip("soho-lines", String(n), n + "회선", (SOHO_VIEW.lines || 1) === n);
+        }).join("") + "</div></div>";
+        html += '<div class="sc-opt"><span>결합</span><div class="chips">' +
+          sohoViewChip("soho-link", "single", "단독", SOHO_VIEW.link === "single") +
+          sohoViewChip("soho-link", "two", "2개 결합(LG)", SOHO_VIEW.link === "two") + "</div></div>";
+      } else if (SOHO_VIEW.mode === "bundle") {
+        html += '<div class="sc-opt"><span>속도</span><div class="chips">' + ["100M", "500M", "1G"].map(function (s) {
+          return sohoViewChip("soho-speed", s, s, SOHO_VIEW.speed === s);
+        }).join("") + "</div></div>";
+        var phones = ["없음"].concat(Object.keys(sohoCfg().phone || {}));
+        html += '<div class="sc-opt"><span>070 전화</span><div class="chips">' + phones.map(function (p) {
+          return sohoViewChip("soho-phone", p, p, SOHO_VIEW.phone === p);
+        }).join("") + "</div></div>";
+        var tvs = ["없음"].concat(Object.keys(sohoCfg().tv || {}));
+        html += '<div class="sc-opt"><span>TV</span><div class="chips">' + tvs.map(function (t) {
+          return sohoViewChip("soho-tv", t, t, SOHO_VIEW.tv === t);
+        }).join("") + "</div></div>";
+        html += '<div class="sc-opt"><span>CCTV</span><div class="chips">' +
+          sohoViewChip("soho-cctv", "0", "없음", !SOHO_VIEW.cctv) +
+          sohoViewChip("soho-cctv", "1", "지능형 CCTV", SOHO_VIEW.cctv) + "</div></div>";
+      } else {
+        html += '<div class="sc-opt"><span>속도</span><div class="chips">' + ["100M", "500M", "1G"].map(function (s) {
+          return sohoViewChip("soho-speed", s, s, SOHO_VIEW.speed === s);
+        }).join("") + "</div></div>";
+      }
+      opts.innerHTML = html;
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-speed]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.speed = b.getAttribute("data-soho-speed"); renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-ip]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.ip = b.getAttribute("data-soho-ip"); renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-link]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.link = b.getAttribute("data-soho-link"); renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-phone]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.phone = b.getAttribute("data-soho-phone"); renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-tv]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.tv = b.getAttribute("data-soho-tv"); renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-lines]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.lines = Number(b.getAttribute("data-soho-lines")) || 1; renderSohoCompare(); });
+      });
+      Array.prototype.forEach.call(opts.querySelectorAll("[data-soho-cctv]"), function (b) {
+        b.addEventListener("click", function () { SOHO_VIEW.cctv = b.getAttribute("data-soho-cctv") === "1"; renderSohoCompare(); });
+      });
+    }
+    var list = $("sohoCompareList");
+    if (list) {
+      var rows = sohoCompareRows();
+      var best = 0;
+      rows.forEach(function (r) { if (r.price > 0 && (!best || r.price < best)) best = r.price; });
+      list.innerHTML = rows.map(function (r) {
+        var known = r.price > 0;
+        return '<article class="sc-card' + (known && r.price === best ? " best" : "") + '" data-carrier="' + r.key + '">' +
+          '<div class="sc-top"><b>' + esc(r.name) + "</b>" +
+            (known && r.price === best ? '<span class="sc-badge">최저가</span>' : "") +
+            (known ? "" : '<span class="sc-badge mute">상담 확인</span>') + "</div>" +
+          '<p class="sc-prod">' + esc(r.product) + "</p>" +
+          '<p class="sc-price">' + (known ? "<b>" + fmt(r.price) + "</b><span>원 / 월 · VAT 포함</span>" : "<b>별도 상담</b>") + "</p>" +
+          '<p class="sc-note">' + esc(r.note) + " · 3년 약정 기준</p>" +
+        "</article>";
+      }).join("");
+    }
+    return sohoCompareRows().length;
+  }
+
+  /* 관리자 — 소호·오피스넷 수수료·요금 기준표 (언제든 수정) */
+  function sohoFeeCardHtml() {
+    var f = sohoFeeCfg(), c = sohoCfg(), o = officeCfg();
+    function inp(path, label, val) {
+      return '<label class="admin-field"><span>' + esc(label) + "</span>" +
+        '<input type="number" inputmode="numeric" min="0" step="1000" data-cfg="' + esc(path) + '" value="' + esc(val == null ? 0 : val) + '"></label>';
+    }
+    function inpText(path, label, val, step) {
+      return '<label class="admin-field"><span>' + esc(label) + "</span>" +
+        '<input type="number" inputmode="numeric" min="0" step="' + (step || 100) + '" data-cfg="' + esc(path) + '" value="' + esc(val == null ? 0 : val) + '"></label>';
+    }
+    var gen = f.gen || {}, safeAdd = f.safeAdd || {}, feePhone = f.phone || {}, feeTv = f.tv || {};
+    var g = c.general || {}, sa = c.safe || {}, ph = c.phone || {}, tv = c.tv || {};
+    var html = '<details class="admin-group" id="sohoFeeCard" open><summary>소호 · 오피스넷 수수료·요금 기준표 (여기서 바꾸면 바로 반영)</summary>' +
+      '<div style="padding:0 12px 12px">' +
+        '<p class="admin-note"><b>소호 일반 단품 수수료</b> — 사장님 정책에서 직접 수정하세요 (VAT 별도)</p>' +
+        '<div class="admin-grid">' +
+          inp("sales.sohoFees.gen.100M", "일반 단품 100M 수수료", gen["100M"]) +
+          inp("sales.sohoFees.gen.500M", "일반 단품 500M 수수료", gen["500M"]) +
+          inp("sales.sohoFees.gen.1G", "일반 단품 1G 수수료", gen["1G"]) +
+        "</div>" +
+        '<p class="admin-note"><b>안심보상(결제안심) 가산 수수료</b> — 일반 단품 수수료에 더해집니다</p>' +
+        '<div class="admin-grid">' +
+          inp("sales.sohoFees.safeAdd.100M", "100M 안심보상 가산", safeAdd["100M"]) +
+          inp("sales.sohoFees.safeAdd.500M", "500M 안심보상 가산", safeAdd["500M"]) +
+          inp("sales.sohoFees.safeAdd.1G", "1G 안심보상 가산", safeAdd["1G"]) +
+        "</div>" +
+        '<p class="admin-note"><b>070 DPS · TV DPS · CCTV DPS · TPS 수수료</b></p>' +
+        '<div class="admin-grid">' +
+          inp("sales.sohoFees.cctv", "CCTV DPS 수수료", f.cctv) +
+          inp("sales.sohoFees.tps", "TPS(인터넷+070+TV) 수수료", f.tps) +
+          inp("sales.sohoFees.extraLine", "추가 회선(2회선부터) 수수료", f.extraLine) +
+        "</div>" +
+        '<p class="admin-note"><b>소호 월 요금</b> (VAT 포함 · 3년 약정) — 일반 단품 / 안심보상</p>' +
+        '<div class="admin-grid">' +
+          inpText("sohoCompare.general.100M", "일반 100M", g["100M"]) + inpText("sohoCompare.general.500M", "일반 500M", g["500M"]) + inpText("sohoCompare.general.1G", "일반 1G", g["1G"]) +
+          inpText("sohoCompare.safe.100M", "안심보상 100M", sa["100M"]) + inpText("sohoCompare.safe.500M", "안심보상 500M", sa["500M"]) + inpText("sohoCompare.safe.1G", "안심보상 1G", sa["1G"]) +
+        "</div>" +
+        '<p class="admin-note"><b>070 전화 · TV · CCTV 월 요금</b> (결합 시 더해집니다)</p>' +
+        '<div class="admin-grid">' +
+          Object.keys(ph).map(function (k) { return inpText("sohoCompare.phone." + k, "070 " + k, ph[k]); }).join("") +
+          Object.keys(tv).map(function (k) { return inpText("sohoCompare.tv." + k, "TV " + k, tv[k]); }).join("") +
+          inpText("sohoCompare.cctv", "CCTV 지능형", c.cctv) +
+        "</div>" +
+        '<p class="admin-note"><b>기업 오피스넷 월 요금</b> (VAT 포함 · 3년 약정) — 유동/고정IP</p>';
+    ["lg", "kt", "sk"].forEach(function (k) {
+      var oc = o[k] || {};
+      html += '<div class="admin-note" style="margin-top:6px"><b>' + esc(cpOf(k).label) + " — " + esc(cpOf(k).office.label) + "</b></div><div class=\"admin-grid\">";
+      OFFICE_SPEEDS.forEach(function (sp) {
+        var row = oc[sp] || {};
+        html += inpText("officeRates." + k + "." + sp + ".flow", sp + " 유동", row.flow) +
+          inpText("officeRates." + k + "." + sp + ".fixed", sp + " 고정", row.fixed);
+      });
+      if (k === "lg") {
+        ["100M", "500M", "1G"].forEach(function (sp) {
+          var row = oc[sp + "_2"] || {};
+          html += inpText("officeRates.lg." + sp + "_2.flow", sp + " 결합 유동", row.flow) +
+            inpText("officeRates.lg." + sp + "_2.fixed", sp + " 결합 고정", row.fixed);
+        });
+      }
+      html += "</div>";
+    });
+    html += "</div></details>";
+    return html;
+  }
+
+  function cpOf(key) { return CARRIER_PRODUCT[key] || CARRIER_PRODUCT.lg; }
+
+  function productInetName(key, speed) {
+    var p = cpOf(key), sp = String(speed || "500M");
+    return (p.inet && p.inet[sp]) || (p.label + " 인터넷 " + sp);
+  }
+
+  function productInetShort(key, speed) {
+    var p = cpOf(key), sp = String(speed || "500M");
+    return (p.inetShort && p.inetShort[sp]) || sp;
+  }
+
+  function productTvName(key, grade) {
+    var p = cpOf(key), g = String(grade || "value");
+    return (p.tv && p.tv[g]) || p.tvBrand;
+  }
+
+  function productTvCh(key, grade) {
+    var p = cpOf(key), g = String(grade || "value");
+    return (p.tvCh && p.tvCh[g]) || "";
+  }
+
+  function productTvLine(key, grade) {
+    var ch = productTvCh(key, grade);
+    return productTvName(key, grade) + (ch ? " (" + ch + ")" : "");
+  }
+
+  function productSohoName(key, speed) {
+    var p = cpOf(key), sp = String(speed || "").replace(/[^\dG]/g, "");
+    return p.soho + (sp ? " " + sp : "");
+  }
+
+  function productOfficeName(key, speed) {
+    var p = cpOf(key), sp = String(speed || "500M");
+    return (p.office.tiers && p.office.tiers[sp]) || (p.office.label + " " + sp);
+  }
+
+  function productMultiLine(key) {
+    var p = cpOf(key);
+    return p.multi + " · " + p.multiTv;
+  }
+
+  /* 3사 대응 등급 안내 (전체 비교에서 버튼 아래에 표시) */
+  function productGradeTrio(grade) {
+    return CP_KEYS.map(function (k) { return productTvName(k, grade).replace(/^(U\+tv|지니 TV|B tv) /, ""); }).join(" · ");
+  }
+
+  /* 통신사를 고르면 계산기 버튼·안내 문구의 상품명이 즉시 바뀝니다 */
+  function syncCarrierProductUi() {
+    var sel = MULTI_CARRIER;
+    var grades = { value: "실속", basic: "기본", premium: "프리미엄" };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
+      var sp = b.getAttribute("data-speed");
+      var base = b.getAttribute("data-base") || sp;
+      b.setAttribute("data-base", base);
+      var sub = "";
+      if (sel === "all") sub = CP_KEYS.map(function (k) { return productInetShort(k, sp); }).join(" · ");
+      else sub = productInetShort(sel, sp);
+      b.innerHTML = esc(base) + '<em class="pname">' + esc(sub) + "</em>";
+      if (b.classList) b.classList.add("has-pname");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-grade]"), function (b) {
+      var g = b.getAttribute("data-grade");
+      var base = b.getAttribute("data-base") || grades[g] || g;
+      b.setAttribute("data-base", base);
+      var sub = (sel === "all") ? productGradeTrio(g) : productTvLine(sel, g);
+      b.innerHTML = esc(base) + '<em class="pname">' + esc(sub) + "</em>";
+      if (b.classList) b.classList.add("has-pname");
+    });
+    var note = $("productNameNote");
+    if (note) {
+      if (sel === "all") {
+        note.innerHTML = CP_KEYS.map(function (k) {
+          return "<b>" + esc(cpOf(k).label) + "</b> " + esc(productInetName(k, MULTI.speed)) +
+            (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(k, MULTI.grade)));
+        }).join(" &nbsp;·&nbsp; ");
+      } else {
+        note.innerHTML = "<b>" + esc(cpOf(sel).label) + "</b> " + esc(productInetName(sel, MULTI.speed)) +
+          (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(sel, MULTI.grade))) +
+          " · 다회선 " + esc(productMultiLine(sel));
+      }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-multi-carrier]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-multi-carrier") === sel ? "true" : "false");
+    });
+    return sel;
+  }
+
+  function setMultiCarrier(key) {
+    MULTI_CARRIER = (key === "lg" || key === "kt" || key === "sk") ? key : "all";
+    renderMulti(false);
+    return MULTI_CARRIER;
+  }
+
+  function wireMultiCarrier() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-multi-carrier]"), function (b) {
+      b.addEventListener("click", function () { setMultiCarrier(b.getAttribute("data-multi-carrier")); });
+    });
+    syncCarrierProductUi();
+  }
+
+  /* 상품명을 상부점 수수료 양식에 그대로 씁니다 */
+  function commissionTemplateCsvFull() {
+    var head = ["상품군", "통신사", "상품명", "수수료(원)", "조건/비고"];
+    var rows = [head];
+    CP_KEYS.forEach(function (k) {
+      var p = cpOf(k);
+      rows.push(["홈다회선", p.label, p.multi, "", "실당 · VAT 별도"]);
+      rows.push(["기업다회선", p.label, p.multi, "", "건당 · VAT 별도"]);
+      rows.push(["소호", p.label, p.soho, "", "건당 · VAT 별도"]);
+      rows.push(["오피스넷", p.label, p.office.label, "", "건당 · VAT 별도"]);
+      rows.push(["가정용", p.label, p.inet["500M"], "", "1회선 · VAT 별도"]);
+    });
+    return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+
   var initialMode = "customer";
   try {
     var saved = window.sessionStorage.getItem(MODE_KEY);
@@ -14400,12 +17404,17 @@ body.is-work-mode #workHead{display:block}
   loadUpstreams();
   loadTaxInfo();
   loadPolicyDocs();
+  loadAgencyFees();
+  loadStaff();
+  loadBizPartners();
+  restoreStaffSession();
   wireUpstreamStatic();
 
   buildAllOptions();
   buildAdminForm();
   wireAdmin();
   wireMode();
+  wireMultiCarrier();
   wireQuick();
   wireStaff();
   wireNotice();
@@ -14534,7 +17543,7 @@ body.is-work-mode #workHead{display:block}
       var k = keys[i], t = HOME_RATES[k];
       var row = tv ? t.tv[speed] : t.inet[speed];
       if (!row) continue;
-      lines.push("· " + t.name + " 월 " + won(row.m) + (tv ? " (" + row.plan + ")" : "") + " · 설치비 " + won(row.inst) + " · 사은품 " + row.gift);
+      lines.push("· " + t.name + " " + (tv ? productTvLine(k, "value") : productInetName(k, speed)) + " 월 " + won(row.m) + (tv ? " (" + row.plan + ")" : "") + " · 설치비 " + won(row.inst) + " · 사은품 " + row.gift);
       if (!best || row.m < best.m) best = { name: t.name, m: row.m, inst: row.inst };
     }
     if (best) lines.push("월 요금이 가장 낮은 곳은 " + best.name + " " + won(best.m) + "이에요.");
@@ -15362,11 +18371,12 @@ body.is-work-mode #workHead{display:block}
   /* 시간대별 일일 추이 — 상담시간 09시~21시 (개통완료 건 기준 만족도) */
   var LIVE_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
   var LIVE_TICKS = LIVE_HOURS.length;
-  var LIVE_TICK_MS = 60000;             /* 시간대가 바뀌는지 1분마다 확인 */
-  var SHARE_REFRESH_MS = 600000;        /* 고객 선호 비중 10분마다 갱신 */
+  var LIVE_TICK_MS = 9000;              /* 9초마다 차트가 살아 움직입니다 (부드러운 흐름) */
+  var SHARE_REFRESH_MS = 45000;         /* 고객 선호 비중 주기 갱신 (접수·개통은 즉시 반영) */
   var LIVE_HIST = { lg: [], kt: [], sk: [] };
   var LIVE_PREV = { lg: 0, kt: 0, sk: 0 };
   var LIVE_TICK = 0;
+  var LIVE_PHASE = 0;                   /* 미세 변동 위상 — 시간이 흐르며 자연스럽게 오르내립니다 */
   var LIVE_TIMER = null;
   var SHARE_TIMER = null;
 
@@ -15410,6 +18420,39 @@ body.is-work-mode #workHead{display:block}
     return out;
   }
 
+  /* 가입·개통 가중 + 협력점 접수 반영 — 차트 두 개가 같은 기준을 씁니다
+     · 개통완료·정산완료·지급완료: 가중 3 (가입 확정)
+     · 상담중·계약진행·접수대기: 가중 1 (협력점이 올린 접수 → 즉시 반영)
+     · 취소·환수: 0 */
+  function liveWeightStats() {
+    var out = { lg: 0, kt: 0, sk: 0, total: 0, count: 0, opened: 0 };
+    var all = loadLeads();
+    for (var i = 0; i < all.length; i++) {
+      var l = all[i];
+      if (!l || !isActiveCustomer(l)) continue;
+      var k = carrierKeyOf(l.carrier);
+      if (!k || out[k] == null) continue;
+      var st = String(l.status || "");
+      if (st === "cancel" || st === "clawback") continue;
+      var w = (st === "opened" || isSettledStatus(st)) ? 3 : 1;
+      out[k] += w;
+      out.total += w;
+      out.count++;
+      if (w > 1) out.opened++;
+    }
+    return out;
+  }
+
+  /* 접수·개통이 생기면 두 차트를 바로 다시 그립니다 (열자마자 반응) */
+  function refreshTrendCharts() {
+    if (!$("supportTrendSvg") && !$("carrierShareChart")) return false;
+    LIVE_PHASE = 0;
+    liveReset();
+    renderSupportTrend();
+    renderCarrierShare();
+    return true;
+  }
+
   /* 시간대 계수 — 상담이 몰리는 오후에 높고 개점·마감 시간대는 낮습니다 */
   function liveHourFactor(h) {
     if (h <= 10) return 0.86 + (h - 9) * 0.05;
@@ -15418,13 +18461,19 @@ body.is-work-mode #workHead{display:block}
     return Math.max(0.84, 0.982 - (h - 17) * 0.024);
   }
 
-  /* 해당 시간대 지수 — 월 기준값 × 시간대 계수 + 개통완료 반영 (100점 만점) */
-  function liveScoreAt(key, i, done) {
+  /* 해당 시간대 지수 — 월 기준값 × 시간대 계수 + 가입·개통 가중 반영 + 자연스러운 미세 변동 (100점 만점) */
+  function liveScoreAt(key, i, stats, phase) {
     var base = liveBaseOf(key), f = liveHourFactor(LIVE_HOURS[i]), boost = 0;
-    if (done && done.total > 0 && done[key] != null) {
-      boost = (done[key] / done.total) * 3.4 + Math.min(3, Math.log(1 + done[key]) * 1.2);
+    if (stats && stats.total > 0 && stats[key] != null) {
+      var share = stats[key] / stats.total;
+      boost = share * 9 + Math.min(4.5, Math.log(1 + stats[key]) * 2.1);
     }
-    var v = base * f + boost;
+    var wob = 0;
+    if (phase != null) {
+      var seed = key === "lg" ? 0.0 : (key === "kt" ? 2.1 : 4.3);
+      wob = Math.sin(phase + i * 0.62 + seed) * 0.85 + Math.cos(phase * 0.73 + i * 0.31 + seed) * 0.32;
+    }
+    var v = base * f + boost + wob;
     return Math.round(Math.max(1, Math.min(100, v)) * 10) / 10;
   }
 
@@ -15436,17 +18485,22 @@ body.is-work-mode #workHead{display:block}
     return idx;
   }
 
-  /* 하루 시간대별 흐름을 만들어 둡니다 (개통완료 건이 쌓이면 그 값이 반영됩니다) */
+  /* 하루 시간대별 흐름을 만들어 둡니다 (가입·개통·접수가 쌓이면 그 값이 반영됩니다) */
   function liveReset() {
-    var done = liveCompletedToday();
+    var stats = liveWeightStats();
+    var prevShown = {};
+    for (var p = 0; p < TREND_KEYS.length; p++) {
+      var arr0 = LIVE_HIST[TREND_KEYS[p]];
+      prevShown[TREND_KEYS[p]] = (arr0 && arr0.length) ? arr0[liveNowIndex()] : null;
+    }
     for (var k = 0; k < TREND_KEYS.length; k++) {
       var key = TREND_KEYS[k], arr = [];
-      for (var i = 0; i < LIVE_TICKS; i++) arr.push(liveScoreAt(key, i, done));
+      for (var i = 0; i < LIVE_TICKS; i++) arr.push(liveScoreAt(key, i, stats, LIVE_PHASE));
       LIVE_HIST[key] = arr;
       var idx = liveNowIndex();
-      LIVE_PREV[key] = idx > 0 ? arr[idx - 1] : arr[idx];
+      LIVE_PREV[key] = (prevShown[key] != null) ? prevShown[key] : arr[idx];
     }
-    LIVE_TICK = 0;
+    LIVE_TICK++;
   }
 
   function livePoints(values, rangeMin, rangeMax) {
@@ -15489,9 +18543,9 @@ body.is-work-mode #workHead{display:block}
     return (h < 10 ? "0" + h : h) + "시";
   }
 
-  function liveSvgHtml() {
+  function liveSvgHtml(keys, ref) {
+    keys = keys || trendVisibleKeys();
     var baseY = TREND_H - TREND_PB;
-    var keys = trendVisibleKeys();
     var html = "<defs>";
     for (var d = 0; d < keys.length; d++) {
       var dk = keys[d], dcol = TREND_SERIES[dk].color;
@@ -15501,18 +18555,7 @@ body.is-work-mode #workHead{display:block}
       "</linearGradient>";
     }
     html += "</defs>";
-    var rmin = 100, rmax = 0;
-    for (var rk = 0; rk < keys.length; rk++) {
-      var rv = LIVE_HIST[keys[rk]] || [];
-      for (var ri = 0; ri < rv.length; ri++) {
-        if (rv[ri] < rmin) rmin = rv[ri];
-        if (rv[ri] > rmax) rmax = rv[ri];
-      }
-    }
-    if (rmax - rmin < 14) { var rmid = (rmax + rmin) / 2; rmin = rmid - 7; rmax = rmid + 7; }
-    rmin = Math.max(0, Math.floor(rmin - 2));
-    rmax = Math.min(100, Math.ceil(rmax + 2));
-    var ref = { min: rmin, max: rmax };
+    ref = ref || liveRange(keys);
     for (var g = 0; g <= 4; g++) {
       var gy = TREND_PT + (TREND_H - TREND_PT - TREND_PB) * (g / 4);
       var gv = Math.round(ref.max - ((ref.max - ref.min) * (g / 4)));
@@ -15529,7 +18572,6 @@ body.is-work-mode #workHead{display:block}
       html += '<line class="live-now-line" x1="' + trendX(nowIdx).toFixed(1) + '" y1="' + TREND_PT + '" x2="' + trendX(nowIdx).toFixed(1) + '" y2="' + baseY + '"/>';
       html += '<text class="live-xlab live-xlab-now" x="' + trendX(nowIdx).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">지금</text>';
     }
-    void nowIdx;
     for (var s = 0; s < keys.length; s++) {
       var k = keys[s], col = TREND_SERIES[k].color;
       var vals = LIVE_HIST[k] || [];
@@ -15537,20 +18579,59 @@ body.is-work-mode #workHead{display:block}
       var calc = livePoints(vals, ref.min, ref.max), pts = calc.pts;
       var line = trendLinePath(pts);
       var last = pts[liveNowIndex()] || pts[pts.length - 1];
-      html += '<path class="live-area" d="' + line + "L" + last[0].toFixed(1) + "," + baseY +
-        "L" + pts[0][0].toFixed(1) + "," + baseY + 'Z" fill="url(#liveArea-' + k + ')"/>';
+      var area = line + "L" + last[0].toFixed(1) + "," + baseY + "L" + pts[0][0].toFixed(1) + "," + baseY + "Z";
+      html += '<path class="live-area" data-live-area="' + k + '" d="' + area + '" fill="url(#liveArea-' + k + ')"/>';
       html += '<path class="live-line" data-live-line="' + k + '" d="' + line + '" style="--lc:' + col + '" stroke="' + col + '"/>';
-      html += '<circle class="live-end" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.2" fill="' + col + '" style="--lc:' + col + '"/>';
-      html += '<circle class="live-pulse" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="8" fill="none" stroke="' + col + '" stroke-width="1.6" opacity="0.45"/>';
+      html += '<circle class="live-end" data-live-end="' + k + '" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.2" fill="' + col + '" style="--lc:' + col + '"/>';
+      html += '<circle class="live-pulse" data-live-pulse="' + k + '" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="8" fill="none" stroke="' + col + '" stroke-width="1.6" opacity="0.45"/>';
     }
     return html;
+  }
+
+  /* y축 범위 — 4점 단위로 고정해 선이 튀지 않고 부드럽게만 움직이게 합니다 */
+  function liveRange(keys) {
+    var rmin = 100, rmax = 0;
+    for (var rk = 0; rk < keys.length; rk++) {
+      var rv = LIVE_HIST[keys[rk]] || [];
+      for (var ri = 0; ri < rv.length; ri++) {
+        if (rv[ri] < rmin) rmin = rv[ri];
+        if (rv[ri] > rmax) rmax = rv[ri];
+      }
+    }
+    if (rmax - rmin < 14) { var rmid = (rmax + rmin) / 2; rmin = rmid - 7; rmax = rmid + 7; }
+    var min = Math.max(0, Math.floor((rmin - 4) / 4) * 4);
+    var max = Math.min(100, Math.ceil((rmax + 4) / 4) * 4);
+    if (max - min < 16) max = Math.min(100, min + 16);
+    if (max <= min) max = Math.min(100, min + 16);
+    return { min: min, max: max };
+  }
+
+  /* 이미 그려진 선을 제자리에서 부드럽게 이동 (SVG d 전이 — 9초마다 살아 움직입니다) */
+  function liveUpdatePaths(svg, keys, ref) {
+    var baseY = TREND_H - TREND_PB, idx = liveNowIndex();
+    for (var s = 0; s < keys.length; s++) {
+      var k = keys[s];
+      var vals = LIVE_HIST[k] || [];
+      if (!vals.length) continue;
+      var calc = livePoints(vals, ref.min, ref.max), pts = calc.pts;
+      var line = trendLinePath(pts);
+      var last = pts[idx] || pts[pts.length - 1];
+      var lp = svg.querySelector('[data-live-line="' + k + '"]');
+      if (lp) lp.setAttribute("d", line);
+      var ap = svg.querySelector('[data-live-area="' + k + '"]');
+      if (ap) ap.setAttribute("d", line + "L" + last[0].toFixed(1) + "," + baseY + "L" + pts[0][0].toFixed(1) + "," + baseY + "Z");
+      var ep = svg.querySelector('[data-live-end="' + k + '"]');
+      if (ep) { ep.setAttribute("cx", last[0].toFixed(1)); ep.setAttribute("cy", last[1].toFixed(1)); }
+      var pp = svg.querySelector('[data-live-pulse="' + k + '"]');
+      if (pp) { pp.setAttribute("cx", last[0].toFixed(1)); pp.setAttribute("cy", last[1].toFixed(1)); }
+    }
   }
 
   function renderLiveNow() {
     var focus = liveFocusKey(), idx = liveNowIndex();
     var hist = LIVE_HIST[focus] || [];
     var cur = hist[idx] != null ? hist[idx] : liveBaseOf(focus);
-    var prev = idx > 0 && hist[idx - 1] != null ? hist[idx - 1] : cur;
+    var prev = (LIVE_PREV[focus] != null) ? LIVE_PREV[focus] : cur;
     var diff = Math.round((cur - prev) * 10) / 10;
     var idxEl = $("liveIndex");
     if (idxEl) {
@@ -15573,7 +18654,7 @@ body.is-work-mode #workHead{display:block}
     var uEl = $("liveUpdated");
     if (uEl) uEl.textContent = LIVE_HOURS[idx] + "시 기준";
     var tEl = $("liveTitle");
-    if (tEl) tEl.textContent = (TREND_MONTH + 1) + "월 시간별 고객 선호도";
+    if (tEl) tEl.textContent = "이번 달(" + (TREND_MONTH + 1) + "월) 고객 선호도";
   }
 
   function renderLiveTip() {
@@ -15593,7 +18674,17 @@ body.is-work-mode #workHead{display:block}
     if (!svg) return 0;
     if (new Date().getMonth() !== TREND_MONTH) { TREND_MONTH = new Date().getMonth(); liveReset(); }
     if (!LIVE_HIST[TREND_KEYS[0]] || !LIVE_HIST[TREND_KEYS[0]].length) liveReset();
-    svg.innerHTML = liveSvgHtml();
+    var keys = trendVisibleKeys();
+    var ref = liveRange(keys);
+    var sig = keys.join(",") + "|" + ref.min + "-" + ref.max + "|" + liveNowIndex();
+    var needRebuild = (svg.getAttribute("data-sig") !== sig) || !svg.querySelector("[data-live-line]");
+    if (needRebuild) {
+      svg.innerHTML = liveSvgHtml(keys, ref);
+      svg.setAttribute("data-sig", sig);
+    } else {
+      /* 이미 그려진 선을 제자리에서 부드럽게 이동시킵니다 */
+      liveUpdatePaths(svg, keys, ref);
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-trend-carrier") === TREND_CARRIER ? "true" : "false");
     });
@@ -15622,13 +18713,21 @@ body.is-work-mode #workHead{display:block}
   /* 개통완료(정산완료 포함) 건 기준 비중 — 건수가 적으면 참고 비중 위에 가중해 반영합니다 */
   var SHARE_PRIOR = 10;
   function carrierShareRows() {
-    var counts = { lg: 0, sk: 0, kt: 0 }, total = 0;
+    var counts = { lg: 0, sk: 0, kt: 0 }, weights = { lg: 0, sk: 0, kt: 0 }, total = 0, leadCount = 0;
     var all = loadLeads();
     for (var i = 0; i < all.length; i++) {
       var l = all[i];
-      if (!l || !isActiveCustomer(l)) continue;
+      if (!l) continue;
+      var st = String(l.status || "");
+      if (st === "cancel" || st === "clawback") continue;
       var ck = carrierKeyOf(l.carrier);
-      if (ck && counts[ck] != null) { counts[ck]++; total++; }
+      if (!ck || counts[ck] == null) continue;
+      /* 가입·개통완료는 가중 3, 협력점이 올린 접수는 가중 1 → 접수 즉시 비중이 움직입니다 */
+      var w = (st === "opened" || isSettledStatus(st)) ? 3 : 1;
+      counts[ck]++;
+      weights[ck] += w;
+      total += w;
+      leadCount++;
     }
     var rows = [], j;
     for (j = 0; j < SHARE_BASE.length; j++) {
@@ -15638,14 +18737,14 @@ body.is-work-mode #workHead{display:block}
     if (total > 0) {
       var denom = total + SHARE_PRIOR, sum = 0;
       for (j = 0; j < rows.length; j++) {
-        rows[j].pct = Math.round(((counts[rows[j].key] + SHARE_PRIOR * rows[j].pct / 100) / denom) * 100);
+        rows[j].pct = Math.round(((weights[rows[j].key] + SHARE_PRIOR * rows[j].pct / 100) / denom) * 100);
         sum += rows[j].pct;
       }
       var top = 0;
       for (j = 1; j < rows.length; j++) if (rows[j].pct > rows[top].pct) top = j;
       rows[top].pct = Math.max(1, rows[top].pct + (100 - sum));
     }
-    return { rows: rows, real: total >= SHARE_REAL_MIN, total: total };
+    return { rows: rows, real: leadCount >= SHARE_REAL_MIN, total: leadCount, weight: total };
   }
 
   /* 표시용 비중 — 개통완료 기준 값을 그대로 쓰고 임의로 흔들지 않습니다 */
@@ -15701,9 +18800,8 @@ body.is-work-mode #workHead{display:block}
     }
     var note = $("carrierShareNote");
     if (note) {
-      var refLine = rows.map(function (x) { return x.label + " " + x.pct + "%"; }).join(" · ");
-      note.textContent = "개통완료 기준 통신사 선택 비중 · 실제 지원금과 요금은 조건별 상담으로 확정됩니다." +
-        (data.total ? " (최근 개통완료 " + data.total + "건 반영)" : "");
+      note.textContent = "가입·개통 가중 + 협력점 접수 즉시 반영 · 통신사 선택 비중 · 실제 지원금과 요금은 조건별 상담으로 확정됩니다." +
+        (data.total ? " (접수·개통 " + data.total + "건 반영)" : "");
     }
     return data;
   }
@@ -15712,14 +18810,11 @@ body.is-work-mode #workHead{display:block}
   function liveTick() {
     var now = new Date(), hour = now.getHours();
     if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); LIVE_LAST_HOUR = null; }
-    if (LIVE_LAST_HOUR !== hour) {
-      LIVE_LAST_HOUR = hour;
-      liveReset();
-      renderSupportTrend();
-    } else {
-      renderLiveNow();
-      renderLiveTip();
-    }
+    if (LIVE_LAST_HOUR !== hour) { LIVE_LAST_HOUR = hour; LIVE_PHASE = 0.4; }
+    else LIVE_PHASE += 0.85;
+    liveReset();
+    renderSupportTrend();
+    renderCarrierShare();
     return hour;
   }
 
@@ -16304,6 +19399,15 @@ body.is-work-mode #workHead{display:block}
   loadMarketReport();
   wireMarketReport();
   wireRenewalSms();
+  wireAgencyExtras();
+  wireStaffAdmin();
+  wireRecruit();
+  wireBizPartner();
+  wireVersionWatch();
+  renderStaffAdmin();
+  renderBizInquiry();
+  renderAdminSummaryBar();
+  renderAgencyPanel();
 
   /* 상담 시간대가 바뀌면 버튼도 따라 바뀌도록 1분마다 확인 (테스트 환경 제외) */
   if (typeof setInterval === "function") {
@@ -16554,7 +19658,89 @@ body.is-work-mode #workHead{display:block}
       previewPolicyRates: previewPolicyRates,
       applyPolicyRates: applyPolicyRates,
       policyDocSummaryText: policyDocSummaryText,
-      isWorkMode: function () { return MODE !== "customer"; }
+      isWorkMode: function () { return MODE !== "customer"; },
+      /* 2026-12-09 상부점 수수료·물량·직원 권한·제휴 문의·배포 버전 */
+      buildVersion: function () { return BUILD_VERSION; },
+      feeCats: function () { return FEE_CATS; },
+      feeCatOf: feeCatOf,
+      feeCatKeyOf: feeCatKeyOf,
+      feeNumOf: feeNumOf,
+      commissionTemplateCsv: commissionTemplateCsv,
+      commissionItemsFromRows: commissionItemsFromRows,
+      parseCsvRows: parseCsvRows,
+      parseCommissionFile: parseCommissionFile,
+      b64ToBytes: b64ToBytes,
+      bytesToUtf8: bytesToUtf8,
+      inflateRawBytes: inflateRawBytes,
+      xlsxToSheets: xlsxToSheets,
+      getAgencyFeeItems: agencyFeeItems,
+      setAgencyFeeItems: setAgencyFeeItems,
+      clearAgencyFeeItems: clearAgencyFeeItems,
+      addAgencyFeeDoc: addAgencyFeeDoc,
+      agencyFeeDocsOf: agencyFeeDocsOf,
+      savePartnerFeeTable: savePartnerFeeTable,
+      submitCommissionUpload: submitCommissionUpload,
+      renderPartnerFeePanel: renderPartnerFeePanel,
+      adminVolumeData: adminVolumeData,
+      agencyFeeCompareData: agencyFeeCompareData,
+      agencyAiAdvice: agencyAiAdvice,
+      agencyFeeCsv: agencyFeeCsv,
+      renderAgencyPanel: renderAgencyPanel,
+      renderAdminSummaryBar: renderAdminSummaryBar,
+      setVolMetric: function (m) { AGENCY_VOL_METRIC = m || "total"; renderAgencyVolume(); return AGENCY_VOL_METRIC; },
+      getStaff: function () { return STAFF; },
+      loadStaff: loadStaff,
+      addStaff: addStaff,
+      updateStaff: updateStaff,
+      removeStaff: removeStaff,
+      staffByCode: staffByCode,
+      staffLogin: staffLogin,
+      currentStaff: currentStaff,
+      setStaffSession: setStaffSession,
+      clearStaffSession: clearStaffSession,
+      adminCan: adminCan,
+      adminTabsAllowed: adminTabsAllowed,
+      applyAdminPermissions: applyAdminPermissions,
+      renderStaffAdmin: renderStaffAdmin,
+      recruitMessage: recruitMessage,
+      recruitJoinLink: recruitJoinLink,
+      renderRecruitCards: renderRecruitCards,
+      getBizPartners: function () { return BIZP; },
+      addBizPartner: addBizPartner,
+      updateBizPartner: updateBizPartner,
+      removeBizPartner: removeBizPartner,
+      bizInquiryCsv: bizInquiryCsv,
+      submitBizPartner: submitBizPartner,
+      openBizPartner: openBizPartner,
+      closeBizPartner: closeBizPartner,
+      renderBizInquiry: renderBizInquiry,
+      checkBuildVersion: checkBuildVersion,
+      isTypingNow: isTypingNow,
+      showUpdateBanner: showUpdateBanner,
+      hideUpdateBanner: hideUpdateBanner,
+      applyUpdateNow: applyUpdateNow,
+      versionInfo: function () { return { build: BUILD_VERSION, pending: VERSION_PENDING, lastCheck: VERSION_LAST_CHECK }; },
+      versionJsonUrl: versionJsonUrl,
+      liveWeightStats: liveWeightStats,
+      refreshTrendCharts: refreshTrendCharts,
+      /* 통신사 공식 상품명 · 장비 안내 */
+      setMultiCarrier: setMultiCarrier,
+      getMultiCarrier: function () { return MULTI_CARRIER; },
+      productInetName: productInetName,
+      productTvName: productTvName,
+      productTvLine: productTvLine,
+      productMultiLine: productMultiLine,
+      carrierSpecHtml: carrierSpecHtml,
+      commissionTemplateCsvFull: commissionTemplateCsvFull,
+      commissionFor: commissionFor,
+      commissionNoteFor: commissionNoteFor,
+      salesLgTierCardHtml: salesLgTierCardHtml,
+      renderSohoCompare: renderSohoCompare,
+      sohoCompareRows: sohoCompareRows,
+      sohoSinglePrice: sohoSinglePrice,
+      sohoBundlePrice: function () { return sohoBundlePrice(SOHO_VIEW); },
+      officePrice: officePrice,
+      getSohoView: function () { return SOHO_VIEW; },
     };
   }
 })();
