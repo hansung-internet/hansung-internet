@@ -13600,8 +13600,19 @@ body.is-work-mode #workHead{display:block}
         '<span class="ps-txt"><b>' + esc(p.name) + '</b>' + (p.sub ? '<span>' + esc(p.sub) + '</span>' : "") + '</span>' +
       '</div>';
     }).join("");
-    /* 끊김 없이 이어지도록 같은 목록을 두 번 그립니다. */
+    /* 끊김 없이 이어지도록 같은 목록을 화면 너비만큼 반복해 두 번(앞/뒤 동일) 그립니다. */
     track.innerHTML = items + items;
+    var winW = (track.parentNode && track.parentNode.clientWidth) || 0;
+    var oneW = track.scrollWidth ? track.scrollWidth / 2 : 0;
+    if (winW && oneW) {
+      var need = Math.ceil((winW + 40) / oneW);
+      if (need < 1) need = 1;
+      if (need !== 1) {
+        var set = "";
+        for (var r = 0; r < need; r++) set += items;
+        track.innerHTML = set + set;
+      }
+    }
     return list.length;
   }
 
