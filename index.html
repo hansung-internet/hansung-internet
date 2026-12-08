@@ -1456,7 +1456,6 @@ body.modal-open{overflow:hidden}
 .support-rows dd{margin:0;font-family:var(--font-num);font-weight:800;color:var(--ink)}
 .support-note{margin-top:9px;font-size:11px;line-height:1.6;color:var(--muted)}
 .res-support-btn{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.res-support-btn[data-locked="1"]::after{content:" 🔒";font-size:10px}
 
 /* ---------- 협력점 게이트 : 로그인 / 회원가입 / 증빙서류 ---------- */
 .modal-card.wide{max-width:486px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
@@ -5529,7 +5528,7 @@ body.is-work-mode #workHead{display:block}
     <button type="button" class="modal-x" data-qp-close aria-label="닫기">×</button>
     <p class="modal-kicker">고객용 견적서</p>
     <h2 id="qpTitle">견적서 미리보기</h2>
-    <p class="modal-desc">인쇄 전에 담당자·고객명·고객 지원금을 확인하세요. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
+    <p class="modal-desc">지금 계산하신 조건으로 만든 견적서입니다. 담당자·고객명·지원금은 필요하면 고쳐서 인쇄할 수 있습니다. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
     <div class="qp-controls">
       <label class="lead-field"><span>담당 협력점</span><input type="text" id="qpRepName" placeholder="한성정보통신 담당자"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="010-0000-0000"></label>
@@ -6371,6 +6370,10 @@ body.is-work-mode #workHead{display:block}
     LEADS.unshift(lead);
     persistLeads();
     markGateUnlocked(name, phone);
+    /* 잠겨 있던 상세 견적서·지원금 버튼의 자물쇠를 바로 풀어 줍니다 */
+    renderMulti(true);
+    renderSoho();
+    syncGateButtons();
     LEAD_FILTER = "all";
     LEAD_GROUP_FILTER = "all";
     renderStaff();
@@ -7589,7 +7592,7 @@ body.is-work-mode #workHead{display:block}
       num(kt.tvMain) * L + (bulk ? num(kt.tvAddBulk) : num(kt.tvAdd)) * (n - L) +
       num(kt.stbMain) * L + (bulk ? num(kt.stbAddBulk) : num(kt.stbAdd)) * (n - L) +
       num(kt.wifi) * n;
-    var ktNotes = ["500M·라이트·션ׁ(HD) 기준 · 3년 약정",
+    var ktNotes = ["500M·라이트·셋탑(HD) 기준 · 3년 약정",
       bulk ? "30회선 이상 공동청약 10% 할인 반영" : "30회선 이상 시 추가단말 10% 할인"];
     if (MULTI.speed !== "500M") ktNotes.push("선택 속도와 무관하게 500M 기준");
     ktNotes.push("Wi-Fi 실당 " + fmt(Math.round(num(kt.wifi) * 1.1)) + "원 (VAT 포함)");
@@ -7875,10 +7878,10 @@ body.is-work-mode #workHead{display:block}
           "<div><dt>TV 등급</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
           "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
           "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install)) + "</dd></div>" +
-          '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기</button></dd></div>' +
+          '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
         "</dl>" +
         '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
-        '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>견적서 PDF 출력</button>' +
+        '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>견적서 PDF 출력' + (gateUnlocked() ? "" : lockIconSvg()) + '</button>' +
         (staff ? salesPanelHtml(r.key, r) : "") +
       "</article>";
     }).join("");
@@ -8651,6 +8654,7 @@ body.is-work-mode #workHead{display:block}
   /* 이 브라우저에 남긴 상담 접수(이름·연락처)가 있으면 열립니다 */
   function gateInfo() {
     if (GATE_INFO && GATE_INFO.phone) return GATE_INFO;
+    if (!(LEADS && LEADS.length)) return null;
     for (var i = 0; i < LEADS.length; i++) {
       var l = LEADS[i];
       if (l && l.leadType === "consult" && l.customerPhone) {
@@ -8796,6 +8800,10 @@ body.is-work-mode #workHead{display:block}
         openQuote({ kind: b.getAttribute("data-quote-btn"), key: b.getAttribute("data-quote-key") });
       });
     });
+  }
+
+  function lockIconSvg() {
+    return ' <svg class="ic" aria-hidden="true" style="width:12px;height:12px;margin-left:4px;vertical-align:-1px"><use href="#i-lock"/></svg>';
   }
 
   function wireSupportButtons() {
@@ -12867,10 +12875,20 @@ body.is-work-mode #workHead{display:block}
     if ($("adminClawbackNote")) $("adminClawbackNote").textContent = claw ? "환수 기준: " + claw : "";
   }
 
+  function syncGateButtons() {
+    var btn = $("sohoQuotePdf");
+    if (!btn) return;
+    var locked = !gateUnlocked();
+    btn.innerHTML = "견적서 PDF 출력" + (locked ? lockIconSvg() : "");
+    if (locked) btn.setAttribute("data-locked", "1");
+    else btn.removeAttribute("data-locked");
+  }
+
   function applyPolicy() {
     var lock = !!(CONFIG.policy && CONFIG.policy.lockPublicCalc) && !isStaff();
     if ($("calcShell")) $("calcShell").hidden = lock;
     if ($("calcLocked")) $("calcLocked").hidden = !lock;
+    syncGateButtons();
     /* 견적 복사는 직원·관리자만 — 고객 화면에서는 숨김 */
     var staff = isStaff();
     Array.prototype.forEach.call(document.querySelectorAll('[data-staff-only="copy"]'), function (el) {
@@ -16938,7 +16956,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-09T02:52:00+09:00";
+  var BUILD_VERSION = "2026-12-09T03:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
