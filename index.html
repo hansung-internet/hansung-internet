@@ -5582,7 +5582,7 @@ body.is-work-mode #workHead{display:block}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 4,
+    version: 5,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560",
@@ -5682,16 +5682,20 @@ body.is-work-mode #workHead{display:block}
       }
     },
     soho: {
+      /* 2026-12 LG U+ SOHO · 오피스넷 공식 요금 (VAT 별도 · 3년 약정) — VAT 포함 1.1배 */
       inet: [
-        { name: "SOHO 500M", note: "Biz 인터넷 · GIGA-WIFI 무상임대", price: 25000 },
-        { name: "SOHO 100M", note: "소상공인 기본형 · GIGA-WIFI 무상임대", price: 20000 },
-        { name: "SOHO 500M 안심보상", note: "PC 10대까지 · GIGA-WIFI 무상임대", price: 28000 },
-        { name: "오피스넷 100M (유동IP)", note: "기업전용 오피스넷 · 3년 약정", price: 25000 },
-        { name: "오피스넷 500M (유동IP)", note: "기업전용 오피스넷 · 3년 약정", price: 35000 },
-        { name: "오피스넷 1G (유동IP)", note: "기업전용 오피스넷 · 3년 약정", price: 40000 },
-        { name: "오피스넷 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · 단독 가입 불가", price: 35000 },
-        { name: "오피스넷 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · 단독 가입 불가", price: 40000 },
-        { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무 · 단독 가입 불가", price: 50000 }
+        { name: "광랜 안심 100M", note: "SOHO 100M · VAT 포함 22,000원 · GIGA-WIFI 무상임대", price: 20000 },
+        { name: "광랜 안심보상 100M", note: "SOHO 100M 안심보상 · VAT 포함 25,300원", price: 23000 },
+        { name: "슬림 안심 500M", note: "SOHO 500M · VAT 포함 33,000원 · GIGA-WIFI 무상임대", price: 30000 },
+        { name: "슬림 안심보상 500M", note: "SOHO 500M 안심보상 · VAT 포함 36,300원", price: 33000 },
+        { name: "기가 안심 1G", note: "SOHO 1G · VAT 포함 38,500원", price: 35000 },
+        { name: "기가 안심보상 1G", note: "SOHO 1G 안심보상 · VAT 포함 41,800원", price: 38000 },
+        { name: "오피스넷 100M (유동IP)", note: "기업전용 · VAT 포함 30,800원 · 3년 약정", price: 28000 },
+        { name: "오피스넷 500M (유동IP)", note: "기업전용 · VAT 포함 44,000원 · 3년 약정", price: 40000 },
+        { name: "오피스넷 1G (유동IP)", note: "기업전용 · VAT 포함 49,500원 · 3년 약정", price: 45000 },
+        { name: "오피스넷 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 41,800원", price: 38000 },
+        { name: "오피스넷 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 49,500원", price: 45000 },
+        { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 60,500원", price: 55000 }
       ],
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
@@ -5808,7 +5812,6 @@ body.is-work-mode #workHead{display:block}
     if (num(saved.version) < 2) {
       swap("sales.lg.cash", 2700000, 2500000);
       if (getPath(s, "sales.lg.cash5yr") == null) { ensure("sales.lg.cash5yr"); setPath(s, "sales.lg.cash5yr", 3000000); }
-      swap("soho.inet.1.price", 30000, 28000);
       swap("soho.install.tv", 19800, 20000);
       if (getPath(s, "multi.kt.wifi") == null) { ensure("multi.kt.wifi"); setPath(s, "multi.kt.wifi", 1000); }
       swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 19,800원 (VAT 포함, 1회성)", "인터넷 회선당 36,300원 · TV 대당 20,000원 (VAT 포함, 1회성 · 본사 기준)");
@@ -5854,6 +5857,21 @@ body.is-work-mode #workHead{display:block}
       if (getPath(s, "soho.webfax") == null) setPath(s, "soho.webfax", 3000);
       if (num(getPath(s, "soho.stb")) === 0) setPath(s, "soho.stb", 3000);
       s.version = 4;
+    }
+    /* v5: LG U+ SOHO · 오피스넷 공식 요금(2026-12) — 같은 이름의 관리자 수정값만 유지 */
+    if (num(s.version) < 5) {
+      var m5 = {};
+      ((s.soho && s.soho.inet instanceof Array) ? s.soho.inet : []).forEach(function (it) {
+        if (it && it.name) m5[String(it.name)] = it.price;
+      });
+      var inet5 = clone(DEFAULTS.soho.inet);
+      inet5.forEach(function (it) {
+        var v = m5[it.name];
+        if (v != null && isFinite(Number(v)) && Number(v) > 0) it.price = Number(v);
+      });
+      if (!s.soho) s.soho = {};
+      s.soho.inet = inet5;
+      s.version = 5;
     }
     return s;
   }
@@ -11810,12 +11828,13 @@ body.is-work-mode #workHead{display:block}
     {
       pane: "soho", title: "소호·기업 · 인터넷 (원/월 · 공급가)",
       fields: [
-        ["soho.inet.0.price", "SOHO 500M"], ["soho.inet.1.price", "SOHO 100M"],
-        ["soho.inet.2.price", "SOHO 500M 안심보상"],
-        ["soho.inet.3.price", "오피스넷 100M 유동IP"], ["soho.inet.4.price", "오피스넷 500M 유동IP"],
-        ["soho.inet.5.price", "오피스넷 1G 유동IP"],
-        ["soho.inet.6.price", "오피스넷 100M 고정IP"], ["soho.inet.7.price", "오피스넷 500M 고정IP"],
-        ["soho.inet.8.price", "오피스넷 1G 고정IP"]
+        ["soho.inet.0.price", "광랜 안심 100M"], ["soho.inet.1.price", "광랜 안심보상 100M"],
+        ["soho.inet.2.price", "슬림 안심 500M"], ["soho.inet.3.price", "슬림 안심보상 500M"],
+        ["soho.inet.4.price", "기가 안심 1G"], ["soho.inet.5.price", "기가 안심보상 1G"],
+        ["soho.inet.6.price", "오피스넷 100M 유동IP"], ["soho.inet.7.price", "오피스넷 500M 유동IP"],
+        ["soho.inet.8.price", "오피스넷 1G 유동IP"],
+        ["soho.inet.9.price", "오피스넷 100M 고정IP"], ["soho.inet.10.price", "오피스넷 500M 고정IP"],
+        ["soho.inet.11.price", "오피스넷 1G 고정IP"]
       ]
     },
     {
@@ -16694,7 +16713,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-09T02:24:00+09:00";
+  var BUILD_VERSION = "2026-12-09T02:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
