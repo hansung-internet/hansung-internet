@@ -1443,6 +1443,21 @@ body.modal-open{overflow:hidden}
 .modal.shake .modal-card{animation:pinShake .32s ease}
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
 
+/* ---------- 상세 견적서·지원금 접수 게이트 ---------- */
+.detail-gate-card{max-width:392px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
+.detail-gate-list{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:7px}
+.detail-gate-list li{position:relative;padding:9px 11px 9px 31px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--ink-2)}
+.detail-gate-list li::before{content:"";position:absolute;left:11px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--accent,#FF5A2C)}
+.detail-gate-list li b{color:var(--ink)}
+.detail-gate-actions{display:grid;gap:6px;margin-top:11px}
+.support-rows{display:grid;gap:6px;margin:11px 0 2px}
+.support-rows>div{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--line);font-size:12px}
+.support-rows dt{color:var(--muted);font-weight:600}
+.support-rows dd{margin:0;font-family:var(--font-num);font-weight:800;color:var(--ink)}
+.support-note{margin-top:9px;font-size:11px;line-height:1.6;color:var(--muted)}
+.res-support-btn{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.res-support-btn[data-locked="1"]::after{content:" 🔒";font-size:10px}
+
 /* ---------- 협력점 게이트 : 로그인 / 회원가입 / 증빙서류 ---------- */
 .modal-card.wide{max-width:486px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
 .gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px;padding:4px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line)}
@@ -4267,7 +4282,7 @@ body.is-work-mode #workHead{display:block}
               <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 선택 시</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
                 <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="true">UHD3 · OTT 불가 · 0원</button>
-                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,000원/실</button>
+                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,100원/실 (VAT 포함)</button>
               </div>
             </div>
           </div>
@@ -4309,7 +4324,7 @@ body.is-work-mode #workHead{display:block}
           </div>
           <div class="sc-opts" id="sohoCompareOpts"></div>
           <div class="sc-list" id="sohoCompareList"></div>
-          <p class="sc-foot">인터넷 단독·인터넷+전화 36,300원 / 인터넷+TV 56,100원 (주말·공휴일 45,400 / 59,200원) · 기업전화·TV·장비 요금은 상담으로 확정합니다.</p>
+          <p class="sc-foot">인터넷 단독·인터넷+전화 설치비 36,300원 / 인터넷+TV 56,100원 (주말·공휴일 45,400 / 59,200원 · 이상 VAT 포함) · 기업전화·TV·장비 요금은 상담으로 확정합니다.</p>
         </section>
         <div class="calc-grid">
           <div class="calc-col">
@@ -4334,7 +4349,7 @@ body.is-work-mode #workHead{display:block}
                 <div class="stepper" data-key="tvSub" data-min="0" data-max="60"></div>
               </div>
               <div class="qty-row" id="wifiRow">
-                <span class="qty-name">WIFI 공유기<small>IPTV 1:1 · 월 3,000원</small></span>
+                <span class="qty-name">WIFI 공유기<small>IPTV 1:1 · 월 3,300원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="wifiQty" data-min="0" data-max="60"></div>
               </div>
             </div>
@@ -4351,22 +4366,22 @@ body.is-work-mode #workHead{display:block}
             <div class="q-block">
               <div class="q-label">팩스 · CCTV <span class="hint">필요한 만큼만</span></div>
               <div class="qty-row">
-                <span class="qty-name">웹팩스 번호연동형<small>월 3,000원</small></span>
+                <span class="qty-name">웹팩스 번호연동형<small>월 3,300원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="webfaxQty" data-min="0" data-max="10"></div>
               </div>
               <div class="qty-row">
-                <span class="qty-name">팩스 일반형(CPG)<small>월 2,000원</small></span>
+                <span class="qty-name">팩스 일반형(CPG)<small>월 2,200원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="faxQty" data-min="0" data-max="10"></div>
               </div>
               <div class="qty-row">
-                <span class="qty-name">CCTV 지능형에스원안심<small>월 12,000원</small></span>
+                <span class="qty-name">CCTV 지능형에스원안심<small>월 13,200원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="cctvQty" data-min="0" data-max="20"></div>
               </div>
             </div>
           </div>
 
           <div class="calc-col">
-            <p class="res-label"><span>견적서 미리보기</span><span class="hint">3년 약정 · VAT 별도</span></p>
+            <p class="res-label"><span>견적서 미리보기</span><span class="hint">3년 약정 · VAT 포함</span></p>
             <div id="receiptBox"></div>
             <div class="calc-actions consult-actions" data-consult-actions>
               <a class="btn btn-solid" href="tel:1833-8859" data-consult-call>
@@ -4374,7 +4389,7 @@ body.is-work-mode #workHead{display:block}
                 <span data-consult-call-label>1833-8859 전화 상담</span>
               </a>
               <button type="button" class="btn btn-outline" data-consult-open>상담 신청하기</button>
-              <button type="button" class="btn btn-outline" id="sohoQuotePdf" hidden data-staff-only>견적서 PDF 출력</button>
+              <button type="button" class="btn btn-outline" id="sohoQuotePdf">견적서 PDF 출력</button>
               <button type="button" class="btn btn-outline" data-copy="soho" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
                 견적 조건 복사
@@ -4387,7 +4402,7 @@ body.is-work-mode #workHead{display:block}
             <p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>
             <div class="soho-sales" id="sohoSales" hidden></div>
             <p class="calc-note">
-              표시 요금은 <b>3년 약정·VAT 별도 공급가</b> 기준입니다. 설치비와 지원금은 현장 조건과
+              표시 요금은 <b>3년 약정·VAT 포함</b> 기준입니다. 설치비와 지원금은 현장 조건과
               상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.
             </p>
           </div>
@@ -5400,6 +5415,43 @@ body.is-work-mode #workHead{display:block}
   </div>
 </div>
 
+<!-- ===== 상세 견적서·지원금 접수 게이트 ===== -->
+<div class="modal" id="gateModal" hidden>
+  <div class="modal-back" data-gate-close></div>
+  <div class="modal-card detail-gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <button type="button" class="modal-x" data-gate-close aria-label="닫기">×</button>
+    <p class="modal-kicker">상세 견적서 · 지원금</p>
+    <h2 id="gateTitle">연락처만 남기면 바로 확인하실 수 있어요</h2>
+    <p class="modal-desc" id="gateDesc">지금 보고 계신 조건 그대로 상세 자료를 열어 드립니다. 남기신 연락처로 담당자가 확인 전화를 한 번 드립니다.</p>
+    <ul class="detail-gate-list" id="gateList">
+      <li><b>상세 견적서(PDF)</b> — 월 요금·설치비·약정 조건 전체</li>
+      <li><b>정확한 지원금·사은품</b> — 지금 조건 기준 금액</li>
+    </ul>
+    <div class="detail-gate-actions">
+      <button type="button" class="btn btn-solid" id="gateConsult">연락처 남기고 바로 보기</button>
+      <button type="button" class="btn btn-outline" id="gateLogin">협력점·관리자 로그인</button>
+    </div>
+    <p class="modal-foot">남긴 연락처는 견적 안내 목적으로만 사용합니다 · 대표번호 1833-8859</p>
+  </div>
+</div>
+
+<!-- ===== 정확한 지원금·사은품 상세 ===== -->
+<div class="modal" id="supportModal" hidden>
+  <div class="modal-back" data-support-close></div>
+  <div class="modal-card detail-gate-card" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+    <button type="button" class="modal-x" data-support-close aria-label="닫기">×</button>
+    <p class="modal-kicker">정확한 지원금 · 사은품</p>
+    <h2 id="supportTitle">지원금 상세</h2>
+    <p class="modal-desc" id="supportDesc"></p>
+    <dl class="support-rows" id="supportRows"></dl>
+    <p class="support-note" id="supportNote"></p>
+    <div class="detail-gate-actions">
+      <button type="button" class="btn btn-solid" id="supportConsult">이 조건으로 상담 접수</button>
+      <button type="button" class="btn btn-outline" id="supportQuote">상세 견적서 PDF 보기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 기업·브랜드 제휴 문의 ===== -->
 <div class="modal" id="bizPartnerModal" hidden>
   <div class="modal-back" data-bizp-close></div>
@@ -5623,8 +5675,8 @@ body.is-work-mode #workHead{display:block}
       ceo: "",
       bizNo: "163-75-00390",
       address: "충남 천안시 서북구 봉서산샛길 65",
-      notice: "표시 요금은 3년 약정·VAT 별도 공급가 기준입니다. 설치비와 지원금은 현장 조건과 상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.",
-      sohoNotice: "표시 요금은 LG U+ SOHO 3년 약정 공급가 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다."
+      notice: "표시 요금은 3년 약정·VAT 포함 기준입니다. 설치비와 지원금은 현장 조건과 상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.",
+      sohoNotice: "표시 요금은 LG U+ SOHO·오피스넷 3년 약정 VAT 포함 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다."
     },
     /* 소호 · 오피스넷 상품별 요금 (VAT 포함 · 3년 약정) — 관리자 화면에서 수정 */
     sohoCompare: {
@@ -5682,20 +5734,20 @@ body.is-work-mode #workHead{display:block}
       }
     },
     soho: {
-      /* 2026-12 LG U+ SOHO · 오피스넷 공식 요금 (VAT 별도 · 3년 약정) — VAT 포함 1.1배 */
+      /* 2026-12 LG U+ SOHO · 오피스넷 공식 요금 (원가는 VAT 별도 · 고객 화면은 VAT 포함으로 표시) */
       inet: [
-        { name: "광랜 안심 100M", note: "SOHO 100M · VAT 포함 22,000원 · GIGA-WIFI 무상임대", price: 20000 },
-        { name: "광랜 안심보상 100M", note: "SOHO 100M 안심보상 · VAT 포함 25,300원", price: 23000 },
-        { name: "슬림 안심 500M", note: "SOHO 500M · VAT 포함 33,000원 · GIGA-WIFI 무상임대", price: 30000 },
-        { name: "슬림 안심보상 500M", note: "SOHO 500M 안심보상 · VAT 포함 36,300원", price: 33000 },
-        { name: "기가 안심 1G", note: "SOHO 1G · VAT 포함 38,500원", price: 35000 },
-        { name: "기가 안심보상 1G", note: "SOHO 1G 안심보상 · VAT 포함 41,800원", price: 38000 },
-        { name: "오피스넷 100M (유동IP)", note: "기업전용 · VAT 포함 30,800원 · 3년 약정", price: 28000 },
-        { name: "오피스넷 500M (유동IP)", note: "기업전용 · VAT 포함 44,000원 · 3년 약정", price: 40000 },
-        { name: "오피스넷 1G (유동IP)", note: "기업전용 · VAT 포함 49,500원 · 3년 약정", price: 45000 },
-        { name: "오피스넷 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 41,800원", price: 38000 },
-        { name: "오피스넷 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 49,500원", price: 45000 },
-        { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무 · VAT 포함 60,500원", price: 55000 }
+        { name: "광랜 안심 100M", note: "SOHO 100M · GIGA-WIFI 무상임대", price: 20000 },
+        { name: "광랜 안심보상 100M", note: "SOHO 100M 결제안심(안심보상)", price: 23000 },
+        { name: "슬림 안심 500M", note: "SOHO 500M · GIGA-WIFI 무상임대", price: 30000 },
+        { name: "슬림 안심보상 500M", note: "SOHO 500M 결제안심(안심보상)", price: 33000 },
+        { name: "기가 안심 1G", note: "SOHO 1G", price: 35000 },
+        { name: "기가 안심보상 1G", note: "SOHO 1G 결제안심(안심보상)", price: 38000 },
+        { name: "오피스넷 100M (유동IP)", note: "기업전용 · 3년 약정", price: 28000 },
+        { name: "오피스넷 500M (유동IP)", note: "기업전용 · 3년 약정", price: 40000 },
+        { name: "오피스넷 1G (유동IP)", note: "기업전용 · 3년 약정", price: 45000 },
+        { name: "오피스넷 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 38000 },
+        { name: "오피스넷 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 45000 },
+        { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 55000 }
       ],
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
@@ -5732,10 +5784,10 @@ body.is-work-mode #workHead{display:block}
         cash: 2500000, cash5yr: 3000000, voucher: 0, base: 15, commission: 270000, commission5yrAdd: 40000, commissionBasicAdd: 20000,
         commissionNote: "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (VAT 별도) · 본사 지원금 3년 250만 / 5년 300만 (15실 기준)",
         bizCommission: 250000,
-        bizNote: "LG 기업 다회선: 3년 약정 · 보증보험 발행 필수(전액 지원) · 수수료 250,000원/건 (보증보험료 포함 · VAT 별도) · 인터넷 35,000원/회선 · IPTV 7,000원/실 · 4K STB 1,500원/실 (본사 기업견적서 기준, VAT 별도) · 지원금은 기업견적서 예시 3,360,000원(1회성)으로 실수·조건에 따라 본사 확인",
+        bizNote: "LG 기업 다회선: 3년 약정 · 보증보험 발행 필수(전액 지원) · 수수료 250,000원/건 (보증보험료 포함 · VAT 별도) · 인터넷 38,500원/회선 · IPTV 7,700원/실 · 4K STB 1,650원/실 (고객 청구액 VAT 포함 · 본사 기업견적서 기준) · 지원금은 기업견적서 예시 3,360,000원(1회성)으로 실수·조건에 따라 본사 확인",
         payout: "1회성 / 일시불 / 미공제 · LGU+ 전산 개통 완료 기준 익주 금요일 입금",
         install: "공사비·설치비 무상",
-        note: "4K4 셋탑 기본 포함 · 실당 월 2,000원 (VAT 별도, VAT 포함 2,200원). 3년 약정 시 GIGA Wi-Fi 무상. 약정 이내 해지 시 위약금·셋탑 반환 조건 확인.",
+        note: "4K4 셋탑 기본 포함 · 실당 월 2,200원 (VAT 포함). 3년 약정 시 GIGA Wi-Fi 무상. 약정 이내 해지 시 위약금·셋탑 반환 조건 확인.",
         prepay: [],
         prepayNote: "LG U+ 엑셀 기준 미운용",
         sohoInstall: "인터넷 회선당 36,300원 · TV 대당 20,000원 (VAT 포함, 1회성 · 본사 기준)",
@@ -5872,6 +5924,23 @@ body.is-work-mode #workHead{display:block}
       if (!s.soho) s.soho = {};
       s.soho.inet = inet5;
       s.version = 5;
+    }
+    /* v6: 고객 화면 VAT 포함 통일 — 저장된 고객 안내 문구·소호 상품 설명을 새 기준으로 */
+    if (num(s.version) < 6) {
+      swapText("company.notice",
+        "표시 요금은 3년 약정·VAT 별도 공급가 기준입니다. 설치비와 지원금은 현장 조건과 상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.",
+        DEFAULTS.company.notice);
+      swapText("company.sohoNotice",
+        "표시 요금은 LG U+ SOHO 3년 약정 공급가 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다.",
+        DEFAULTS.company.sohoNotice);
+      var noteMap6 = {};
+      DEFAULTS.soho.inet.forEach(function (it) { noteMap6[it.name] = it.note; });
+      if (s.soho && s.soho.inet instanceof Array) {
+        s.soho.inet.forEach(function (it) {
+          if (it && it.name && noteMap6[it.name] != null) it.note = noteMap6[it.name];
+        });
+      }
+      s.version = 6;
     }
     return s;
   }
@@ -6301,6 +6370,7 @@ body.is-work-mode #workHead{display:block}
     };
     LEADS.unshift(lead);
     persistLeads();
+    markGateUnlocked(name, phone);
     LEAD_FILTER = "all";
     LEAD_GROUP_FILTER = "all";
     renderStaff();
@@ -6309,6 +6379,15 @@ body.is-work-mode #workHead{display:block}
     if ($("consultErr")) $("consultErr").textContent = "";
     if ($("consultDone")) $("consultDone").hidden = false;
     toast("상담 신청이 완료되었습니다 · 담당자가 빠르게 연락드립니다");
+    /* 상세 견적서·지원금을 눌러 접수한 경우 → 접수 직후 바로 열어 줍니다 */
+    if (GATE_PENDING) {
+      var pend = GATE_PENDING;
+      GATE_PENDING = null;
+      if ($("consultModal")) $("consultModal").hidden = true;
+      document.body.classList.remove("modal-open");
+      runGateAction(pend);
+      toast("접수 완료 · 상세 자료를 바로 열었습니다");
+    }
     return { ok: true, lead: lead };
   }
 
@@ -7186,7 +7265,6 @@ body.is-work-mode #workHead{display:block}
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
     if (m === "admin") { fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
-    if ($("sohoQuotePdf")) $("sohoQuotePdf").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
     if ($("partnerBoard")) $("partnerBoard").hidden = !agency;
     if (agency) renderPartnerBoard();
@@ -7457,7 +7535,7 @@ body.is-work-mode #workHead{display:block}
       lgNotes = [
         "LG 기업 다회선 · 3년 약정 · 공사비·설치비 무상",
         lgBizNote(),
-        "IPTV 219ch 단일 상품 (등급 무관) · 4K 셋탑 " + fmt(num(B.stb4k)) + "원/실 (VAT 별도)"
+        "IPTV 219ch 단일 상품 (등급 무관) · 4K 셋탑 " + fmt(Math.round(num(B.stb4k) * 1.1)) + "원/실 (VAT 포함)"
       ];
       if (MULTI.speed !== "500M") lgNotes.push("선택 속도와 무관하게 500M 기준으로 산정");
       if (Number(t) !== 3) lgNotes.push("기업 다회선은 3년 약정 기준");
@@ -7469,7 +7547,7 @@ body.is-work-mode #workHead{display:block}
       lgParts = "인터넷 " + L + "회선 · TV " + LG_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
       lgNotes = [
         t + "년 약정 · 공사비·설치비 무상",
-        "LG 홈 다회선 (원룸·빌라 전용) · 4K4 셋탑 기본 포함 · 실당 +2,000원 (VAT 별도)",
+        "LG 홈 다회선 (원룸·빌라 전용) · 4K4 셋탑 기본 포함 · 실당 +2,200원 (VAT 포함)",
         "약정 이내 해지 시 위약금"
       ];
     }
@@ -7493,7 +7571,7 @@ body.is-work-mode #workHead{display:block}
     if (MULTI.speed === "1G") skNotes.push("1G는 500M 기준으로 산정");
     if (MULTI.grade === "premium") skNotes.push("프리미엄은 라이트(스탠다드) 기준");
     skNotes.push(skWifiUnit === 0 ? "Wi-Fi 100M 무료" : "Wi-Fi 1대당 500원");
-    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 · +1,000원/실 (VAT 별도)" : "셋탑 UHD3 · OTT 불가 · 임대료 0원");
+    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 · +1,100원/실 (VAT 포함)" : "셋탑 UHD3 · OTT 불가 · 임대료 0원");
     res.push({
       key: "sk",
       name: "SK브로드밴드",
@@ -7514,7 +7592,7 @@ body.is-work-mode #workHead{display:block}
     var ktNotes = ["500M·라이트·션ׁ(HD) 기준 · 3년 약정",
       bulk ? "30회선 이상 공동청약 10% 할인 반영" : "30회선 이상 시 추가단말 10% 할인"];
     if (MULTI.speed !== "500M") ktNotes.push("선택 속도와 무관하게 500M 기준");
-    ktNotes.push("Wi-Fi 실당 " + fmt(num(kt.wifi)) + "원 (신규 · VAT 별도)");
+    ktNotes.push("Wi-Fi 실당 " + fmt(Math.round(num(kt.wifi) * 1.1)) + "원 (VAT 포함)");
     if (MULTI.grade !== "basic") ktNotes.push("TV는 라이트 기준");
     res.push({
       key: "kt",
@@ -7702,11 +7780,11 @@ body.is-work-mode #workHead{display:block}
 
   function stbText(key, r) {
     if (key === "lg") {
-      if (r && r.lgBiz) return "4K 셋탑 " + MULTI.n + "대 · " + fmt(num((CONFIG.multi.lgBiz || {}).stb4k)) + "원/실 (VAT 별도)";
-      return "4K4 셋탑 " + MULTI.n + "대 · +2,000원/실 (VAT 별도)";
+      if (r && r.lgBiz) return "4K 셋탑 " + MULTI.n + "대 · " + fmt(Math.round(num((CONFIG.multi.lgBiz || {}).stb4k) * 1.1)) + "원/실 (VAT 포함)";
+      return "4K4 셋탑 " + MULTI.n + "대 · +2,200원/실 (VAT 포함)";
     }
     if (key === "sk") return MULTI.skStb === "uhd4"
-      ? "UHD4 셋탑 " + MULTI.n + "대 · OTT 가능 · +1,000원/실 (VAT 별도)"
+      ? "UHD4 셋탑 " + MULTI.n + "대 · OTT 가능 · +1,100원/실 (VAT 포함)"
       : "UHD3 셋탑 " + MULTI.n + "대 · OTT 불가 · 임대료 0원";
     return "HD 셋탑 " + MULTI.n + "대";
   }
@@ -7728,7 +7806,7 @@ body.is-work-mode #workHead{display:block}
         "</dl>" +
         '<p class="res-note">재약정은 LG U+만 취급합니다 · 신규 견적과 같은 기준으로 비교하지 마세요.</p>' +
         '<p class="res-note"><a class="res-link" href="tel:' + esc(String(CONFIG.company.phone || "").replace(/[^\d+]/g, "")) + '">1833-8859로 별도 문의</a></p>' +
-        (staff ? '<button type="button" class="res-quote-btn" data-quote-btn="renew" data-quote-key="lg">견적서 PDF 출력 (별도 문의)</button>' : "") +
+        (staff ? '<button type="button" class="res-quote-btn" data-quote-btn="renew" data-quote-key="lg">견적서 PDF 출력 (별도 문의)</button>' : '<button type="button" class="res-quote-btn" data-quote-btn="renew" data-quote-key="lg"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>상세 견적서 PDF 출력 (별도 문의)</button>') +
         (staff ? '<div class="sales-panel" data-sales="lg"><p class="sp-head">재약정 · 별도 문의</p>' +
           '<p class="sp-note">재약정 수수료는 본사 협의 후 정해집니다. 접수 시 예상 정산 수수료는 0원으로 기록됩니다.</p></div>' : "") +
       "</article>";
@@ -7789,7 +7867,7 @@ body.is-work-mode #workHead{display:block}
           (best ? '<span class="res-badge">최저가</span>' : "") +
         "</div>" +
         '<p class="res-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
-        '<p class="res-sub">VAT 별도 ' + fmt(r.supply) + "원 · 객실당 " + fmt(r.perRoom) + "원(VAT 포함)</p>" +
+        '<p class="res-sub">객실당 ' + fmt(r.perRoom) + "원 (VAT 포함) · " + MULTI.n + "실 기준</p>" +
         '<p class="res-prod">' + multiProductLineHtml(r) + "</p>" +
         carrierSpecHtml(r.key) +
         '<dl class="res-rows">' +
@@ -7797,16 +7875,17 @@ body.is-work-mode #workHead{display:block}
           "<div><dt>TV 등급</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
           "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
           "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install)) + "</dd></div>" +
-          '<div><dt>지원금</dt><dd><a class="res-link" href="tel:' + esc(CONFIG.company.phone) + '">최대 지원금 별도 상담</a></dd></div>' +
+          '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기</button></dd></div>' +
         "</dl>" +
         '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
-        (staff ? '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '">견적서 PDF 출력</button>' : "") +
+        '<button type="button" class="res-quote-btn" data-quote-btn="card" data-quote-key="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>견적서 PDF 출력</button>' +
         (staff ? salesPanelHtml(r.key, r) : "") +
       "</article>";
     }).join("");
 
     if (staff) wireSalesPanels();
     wireCardQuotes();
+    wireSupportButtons();
     syncCarrierProductUi();
 
     $("scaleValue").textContent = String(MULTI.n);
@@ -7987,10 +8066,11 @@ body.is-work-mode #workHead{display:block}
   var SOHO = { inet: 0, inetQty: 1, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0 };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
+  /* 옵션 목록 요금 — 고객 화면은 모두 VAT 포함 금액으로 보여줍니다 */
   function optPrice(it) {
     if (it && it.off) return "0원";
-    var p = (it.price != null) ? it.price : it.main;
-    return p === 0 ? "—" : fmt(p);
+    var p = num((it.price != null) ? it.price : it.main);
+    return p === 0 ? "—" : fmt(Math.round(p * 1.1)) + "원";
   }
 
   function buildOptions(box, items, selected, onPick) {
@@ -8122,14 +8202,21 @@ body.is-work-mode #workHead{display:block}
     if (!tv.off && SOHO.wifiQty > 0) {
       rows.push({ name: "IP-TV · WIFI 공유기", meta: "IPTV 1:1 공유기", qty: SOHO.wifiQty, unit: num(CONFIG.soho.wifi) });
     }
+    /* 공급가(원가)로 계산한 뒤, 고객 화면에는 항상 VAT 포함 금액을 씁니다.
+       VAT를 두 번 곱하지 않도록 vatUnit은 여기서 한 번만 만듭니다. */
+    rows.forEach(function (r) {
+      r.unit = num(r.unit);
+      r.vatUnit = Math.round(r.unit * 1.1);
+    });
     var supply = rows.reduce(function (a, r) { return a + r.qty * r.unit; }, 0);
-    var vat = Math.round(supply * 0.1);
+    var total = rows.reduce(function (a, r) { return a + r.qty * r.vatUnit; }, 0);
+    var vat = total - supply;
     var tvLines = tv.off ? 0 : (SOHO.tvMain + SOHO.tvSub);
     return {
       rows: rows,
       supply: supply,
       vat: vat,
-      total: supply + vat,
+      total: total,
       install: SOHO.inetQty * num(CONFIG.soho.install.inet) + tvLines * num(CONFIG.soho.install.tv),
       tvLines: tvLines,
       tvOff: !!tv.off
@@ -8165,10 +8252,10 @@ body.is-work-mode #workHead{display:block}
     var d = sohoData();
 
     var rowsHtml = d.rows.map(function (r) {
-      var meta = r.meta + " · " + r.qty + " × " + fmt(r.unit) + "원";
+      var meta = r.meta + " · " + r.qty + " × " + fmt(r.vatUnit) + "원 (VAT 포함)";
       return '<div class="r-item">' +
         '<div class="r-item-top"><b>' + esc(r.name) + "</b>" +
-          '<span class="r-amt">' + fmt(r.qty * r.unit) + "</span></div>" +
+          '<span class="r-amt">' + fmt(r.qty * r.vatUnit) + "</span></div>" +
         '<p class="r-meta">' + esc(meta) + "</p>" +
       "</div>";
     }).join("");
@@ -8176,13 +8263,9 @@ body.is-work-mode #workHead{display:block}
     $("receiptBox").innerHTML =
       '<div class="receipt">' +
         '<div class="receipt-top"><b>' + esc(CONFIG.company.name || DEFAULTS.company.name) + '</b>' +
-          "<span>소호·기업 통신 견적 · 3년 약정 · VAT 별도</span></div>" +
+          "<span>소호·기업 통신 견적 · 3년 약정 · VAT 포함</span></div>" +
         '<div class="r-head"><span>품목 / 수량 · 단가</span><span>월 제안가</span></div>' +
         (rowsHtml || '<p class="r-empty">상품을 선택해 주세요</p>') +
-        '<div class="r-sum">' +
-          "<div><span>소계 (공급가)</span><b>" + fmt(d.supply) + "</b></div>" +
-          "<div><span>부가세 (10%)</span><b>" + fmt(d.vat) + "</b></div>" +
-        "</div>" +
         '<dl class="r-grand"><dt>월 청구 금액 (VAT 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
         '<div class="r-install">1회성 설치비 예상 <b>' + fmt(d.install) + "원</b> (VAT 포함)<br>" +
           esc(installNote(d)) + "</div>" +
@@ -8271,11 +8354,10 @@ body.is-work-mode #workHead{display:block}
 
   function sohoCopyText() {
     var d = sohoData();
-    var lines = ["[한성정보통신 소호·기업 견적 · 3년 약정 · VAT 별도]"];
+    var lines = ["[한성정보통신 소호·기업 견적 · 3년 약정 · VAT 포함]"];
     d.rows.forEach(function (r) {
-      lines.push("- " + r.name + " " + r.qty + " × " + fmt(r.unit) + " = " + fmt(r.qty * r.unit) + "원");
+      lines.push("- " + r.name + " " + r.qty + " × " + fmt(r.vatUnit) + " = " + fmt(r.qty * r.vatUnit) + "원 (VAT 포함)");
     });
-    lines.push("소계 " + fmt(d.supply) + "원 / 부가세 " + fmt(d.vat) + "원");
     lines.push("월 청구 금액 " + fmt(d.total) + "원 (VAT 포함)");
     lines.push("1회성 설치비 예상 " + fmt(d.install) + "원 (VAT 포함)");
     lines.push("대표번호: " + CONFIG.company.phone);
@@ -8325,10 +8407,10 @@ body.is-work-mode #workHead{display:block}
 
   function qpStbLabel(key) {
     if (key === "lg") {
-      if (lgBizNow()) return "4K (실당 월 " + fmt(num((CONFIG.multi.lgBiz || {}).stb4k)) + "원 · VAT 별도)";
-      return "4K4 (실당 월 " + fmt(num(CONFIG.multi.lg.stb)) + "원 · VAT 별도)";
+      if (lgBizNow()) return "4K (실당 월 " + fmt(Math.round(num((CONFIG.multi.lgBiz || {}).stb4k) * 1.1)) + "원 · VAT 포함)";
+      return "4K4 (실당 월 " + fmt(Math.round(num(CONFIG.multi.lg.stb) * 1.1)) + "원 · VAT 포함)";
     }
-    if (key === "sk") return MULTI.skStb === "uhd4" ? "UHD4 (OTT 가능 · 실당 +1,000원 VAT 별도)" : "UHD3 (OTT 불가 · 임대료 0원)";
+    if (key === "sk") return MULTI.skStb === "uhd4" ? "UHD4 (OTT 가능 · 실당 +1,100원 VAT 포함)" : "UHD3 (OTT 불가 · 임대료 0원)";
     return "HD";
   }
 
@@ -8358,7 +8440,7 @@ body.is-work-mode #workHead{display:block}
       supply: r.supply,
       perRoom: r.perRoom,
       install: r.install,
-      installVat: key === "sk" ? "VAT 별도" : "VAT 포함",
+      installVat: "VAT 포함",
       consult: false,
       note: note
     };
@@ -8406,9 +8488,9 @@ body.is-work-mode #workHead{display:block}
         ["인터넷 속도", inet.name || ""],
         ["약정 기간", "3년"],
         ["TV 등급", d.tvOff ? "미포함" : (tv.name || "IP-TV")],
-        ["셋탑박스", d.tvOff ? "미포함" : ("UHD4 · 대당 " + fmt(num(CONFIG.soho.stb)) + "원 (VAT 별도)")]
+        ["셋탑박스", d.tvOff ? "미포함" : ("UHD4 · 대당 " + fmt(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원 (VAT 포함)")]
       ],
-      items: d.rows.map(function (x) { return [x.name, x.qty + " × " + fmt(x.unit) + "원 = " + fmt(x.qty * x.unit) + "원"]; }),
+      items: d.rows.map(function (x) { return [x.name, x.qty + " × " + fmt(x.vatUnit) + "원 = " + fmt(x.qty * x.vatUnit) + "원 (VAT 포함)"]; }),
       monthly: d.total,
       supply: d.supply,
       vat: d.vat,
@@ -8440,7 +8522,7 @@ body.is-work-mode #workHead{display:block}
       supply: r.supply,
       perRoom: null,
       install: r.install,
-      installVat: QUICK.install !== "new" ? "" : (r.key === "sk" ? "VAT 별도" : "VAT 포함"),
+      installVat: QUICK.install !== "new" ? "" : "VAT 포함",
       consult: false,
       note: (r.notes || []).join(" · ")
     };
@@ -8489,16 +8571,16 @@ body.is-work-mode #workHead{display:block}
       ];
     } else {
       priceMain = "<b>" + fmt(model.monthly) + "원<small>VAT 포함</small></b><span>월 청구 금액</span>";
-      priceCells = [["VAT 별도", won(model.supply) + " (공급가)"]];
+      priceCells = [];
       if (model.perRoom != null) priceCells.push(["객실당", won(model.perRoom) + " (VAT 포함)"]);
-      if (model.vat != null) priceCells.push(["부가세 (10%)", won(model.vat)]);
       var instVat = model.installVat ? " · " + model.installVat : "";
       priceCells.push(["설치비", model.install === 0 ? "무상 (공사비 포함)" : (model.install == null ? "별도 상담" : won(model.install) + " (1회성" + instVat + ")")]);
       priceCells.push(["고객 지원금", supportHtml]);
+      priceCells.push(["표시 기준", "3년 약정 · VAT 포함"]);
     }
     var notes = [];
     if (model.note) notes.push(model.note);
-    notes.push("표시 요금은 " + (model.kind === "soho" ? "3년 약정 · VAT 별도 공급가" : "3년 약정 기준") + "이며, 설치비·지원금은 현장 조건과 상담 시점에 따라 달라질 수 있습니다.");
+    notes.push("표시 요금은 3년 약정 · VAT 포함 기준이며, 설치비·지원금은 현장 조건과 상담 시점에 따라 달라질 수 있습니다.");
     notes.push("약정 기간 내 해지 시 위약금과 할인 반환금이 청구될 수 있습니다.");
     notes.push("본 견적서는 발행일로부터 7일간 유효하며, 고객 안내 목적으로만 사용됩니다.");
     return '<div class="qp-sheet" data-theme="' + esc(model.theme) + '">' +
@@ -8546,19 +8628,133 @@ body.is-work-mode #workHead{display:block}
     $("quotePreview").innerHTML = quoteSheetHtml(QP.model, QP.opts);
   }
 
-  function quoteGate() {
-    if (isStaff() && !repIsBlocked()) return true;
-    if (!isStaff()) {
-      toast("견적서 PDF 출력은 승인된 협력점·관리자만 사용할 수 있습니다. 로그인 후 이용하세요");
-      openPin("sales");
-    } else {
-      toast(repBlockMessage() || "견적서 PDF 출력이 제한된 계정입니다");
+  /* ============================================================
+     DETAIL GATE — 상세 견적서(PDF)·정확한 지원금은 접수/로그인 후에만
+     · 요금 계산기와 간편 비교는 그대로 열어 둡니다.
+     · 고객이 이름·연락처로 상담 접수하면 이 브라우저에서 바로 열립니다.
+     ============================================================ */
+  var GATE_KEY = "hansung.quote.detailgate.v1";
+  var GATE_INFO = loadGateInfo();
+  var GATE_PENDING = null;
+  var SUPPORT_KEY = null;
+
+  function loadGateInfo() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(GATE_KEY); } catch (e) { raw = null; }
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      return (o && o.phone) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  /* 이 브라우저에 남긴 상담 접수(이름·연락처)가 있으면 열립니다 */
+  function gateInfo() {
+    if (GATE_INFO && GATE_INFO.phone) return GATE_INFO;
+    for (var i = 0; i < LEADS.length; i++) {
+      var l = LEADS[i];
+      if (l && l.leadType === "consult" && l.customerPhone) {
+        return { name: l.customerName || "", phone: l.customerPhone, at: l.at || "" };
+      }
     }
+    return null;
+  }
+
+  function markGateUnlocked(name, phone) {
+    GATE_INFO = { name: String(name || ""), phone: String(phone || ""), at: stampNow() };
+    try { window.localStorage.setItem(GATE_KEY, JSON.stringify(GATE_INFO)); } catch (e) {}
+    return GATE_INFO;
+  }
+
+  function gateUnlocked() {
+    if (MODE === "agency") return true;
+    if (isStaff()) return !repIsBlocked();
+    return !!gateInfo();
+  }
+
+  function resetGate() {
+    GATE_INFO = null;
+    GATE_PENDING = null;
+    try { window.localStorage.removeItem(GATE_KEY); } catch (e) {}
+    return true;
+  }
+
+  function openGate(pending, titleText) {
+    GATE_PENDING = pending || null;
+    if ($("gateTitle")) $("gateTitle").textContent = titleText || "연락처만 남기면 바로 확인하실 수 있어요";
+    if ($("gateModal")) $("gateModal").hidden = false;
+    document.body.classList.add("modal-open");
+  }
+
+  function closeGate() {
+    if ($("gateModal")) $("gateModal").hidden = true;
+    var others = ["pinModal", "consultModal", "supportModal", "quoteModal"];
+    var open = false;
+    for (var i = 0; i < others.length; i++) if ($(others[i]) && $(others[i]).hidden === false) open = true;
+    if (!open) document.body.classList.remove("modal-open");
+  }
+
+  function runGateAction(p) {
+    if (!p) return false;
+    if (p.type === "quote") { openQuote(p.src || { kind: "lead" }); return true; }
+    if (p.type === "print") { openQuote(p.src || { kind: "lead" }); printQuote(); return true; }
+    if (p.type === "support") { openSupportDetail(p.key); return true; }
+    return false;
+  }
+
+  /* ---------- 정확한 지원금·사은품 상세 ---------- */
+  function openSupportDetail(key) {
+    if (!gateUnlocked()) {
+      openGate({ type: "support", key: key }, "정확한 지원금은 접수 후 바로 확인하실 수 있어요");
+      return false;
+    }
+    var r = findRes(key);
+    if (!r) return false;
+    SUPPORT_KEY = key;
+    var s = CONFIG.sales[key] || {};
+    var info = salesInfo(key, r);
+    var rows = [];
+    rows.push(["지금 조건", MULTI.n + "실 · " + (key === "lg" ? lgPlanLabel() + " · " + MULTI.term + "년 약정" : "3년 약정")]);
+    rows.push(["예상 지원금 (1회성)", won(info.support)]);
+    if (num(s.voucher) > 0) rows.push(["상품권 별도", won(num(s.voucher))]);
+    if (info.perUnit > 0) rows.push(["실당 환산", won(info.perUnit) + " × " + MULTI.n + "실"]);
+    rows.push(["36개월 반영 시 월 실부담", won(info.netMonthly) + " (VAT 포함)"]);
+    rows.push(["지급 조건", String(s.payout || "개통 확인 후 지급")]);
+    if ($("supportTitle")) $("supportTitle").textContent = r.name + " 지원금 상세";
+    if ($("supportDesc")) $("supportDesc").textContent = "지금 계산하신 조건 기준 예상 금액입니다. 월 요금은 VAT 포함, 지원금은 1회성 현금·상품권입니다.";
+    if ($("supportRows")) $("supportRows").innerHTML = rows.map(function (x) {
+      return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>";
+    }).join("");
+    if ($("supportNote")) $("supportNote").textContent = "지원금·사은품은 통신사 심사와 개통 조건(실수·약정·설치 형태)에 따라 달라질 수 있어 상담에서 최종 확정됩니다.";
+    if ($("supportModal")) $("supportModal").hidden = false;
+    document.body.classList.add("modal-open");
+    return true;
+  }
+
+  function closeSupport() {
+    if ($("supportModal")) $("supportModal").hidden = true;
+    if (!$("pinModal") || $("pinModal").hidden !== false) {
+      if (!$("consultModal") || $("consultModal").hidden !== false) {
+        if (!$("gateModal") || $("gateModal").hidden !== false) document.body.classList.remove("modal-open");
+      }
+    }
+  }
+
+  function quoteGate(pending) {
+    if (isStaff()) {
+      if (!repIsBlocked()) return true;
+      toast(repBlockMessage() || "견적서 PDF 출력이 제한된 계정입니다");
+      return false;
+    }
+    if (MODE === "agency") return true;
+    if (gateInfo()) return true;
+    openGate(pending || null);
+    toast("연락처를 남기거나 협력점으로 로그인하면 상세 견적서가 바로 열립니다");
     return false;
   }
 
   function openQuote(src) {
-    if (!quoteGate()) return;
+    if (!quoteGate({ type: "quote", src: src })) return;
     var model = quoteModel(src);
     if (!model) { toast("견적서를 만들 수 없습니다"); return; }
     QP.source = src;
@@ -8582,7 +8778,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function printQuote() {
-    if (!quoteGate()) return;
+    if (!quoteGate({ type: "print", src: (QP.source || { kind: "lead" }) })) return;
     if (!QP.model) return;
     if (document.body.classList) document.body.classList.remove("print-invoice");
     if (document.body.classList) document.body.classList.remove("print-notice");
@@ -8602,6 +8798,12 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
+  function wireSupportButtons() {
+    Array.prototype.forEach.call($("resList").querySelectorAll("[data-support-btn]"), function (b) {
+      b.addEventListener("click", function () { openSupportDetail(b.getAttribute("data-support-btn")); });
+    });
+  }
+
   function wireQuote() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-qp-close]"), function (b) {
       b.addEventListener("click", closeQuote);
@@ -8611,6 +8813,29 @@ body.is-work-mode #workHead{display:block}
       if ($(id)) $(id).addEventListener("input", renderQuotePreview);
     });
     if ($("sohoQuotePdf")) $("sohoQuotePdf").addEventListener("click", function () { openQuote({ kind: "soho" }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gate-close]"), function (b) {
+      b.addEventListener("click", closeGate);
+    });
+    if ($("gateConsult")) $("gateConsult").addEventListener("click", function () {
+      closeGate();
+      openConsult(null);
+    });
+    if ($("gateLogin")) $("gateLogin").addEventListener("click", function () {
+      closeGate();
+      openPin("sales");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-support-close]"), function (b) {
+      b.addEventListener("click", closeSupport);
+    });
+    if ($("supportConsult")) $("supportConsult").addEventListener("click", function () {
+      closeSupport();
+      openConsult(null);
+    });
+    if ($("supportQuote")) $("supportQuote").addEventListener("click", function () {
+      var k = SUPPORT_KEY;
+      closeSupport();
+      if (k) openQuote({ kind: "card", key: k });
+    });
     if ($("leadQuotePdf")) $("leadQuotePdf").addEventListener("click", function () { openQuote({ kind: "lead" }); });
     document.addEventListener("keydown", function (e) {
       if (e && e.key === "Escape" && $("quoteModal") && $("quoteModal").hidden === false) closeQuote();
@@ -16713,7 +16938,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-09T02:40:00+09:00";
+  var BUILD_VERSION = "2026-12-09T02:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -17100,7 +17325,7 @@ body.is-work-mode #workHead{display:block}
           name: cpOf(k).label,
           product: spName + (SOHO_VIEW.lines > 1 ? " × " + SOHO_VIEW.lines + "회선" : " 1회선"),
           price: officePrice(k, SOHO_VIEW.speed, SOHO_VIEW.ip, SOHO_VIEW.link),
-          note: (SOHO_VIEW.ip === "fixed" ? "고정IP" : "유동IP") + " · VAT 포함(별도 기준 " + fmt(Math.round(r_unit(k) / 1.1)) + "원)" +
+          note: (SOHO_VIEW.ip === "fixed" ? "고정IP" : "유동IP") + " · VAT 포함" +
             (SOHO_VIEW.link === "two" ? (k === "lg" ? " · 2개 결합" : " · 결합 요금 미제공") : " · 단독")
         });
       });
@@ -17580,7 +17805,7 @@ body.is-work-mode #workHead{display:block}
   function aiOfficenetAnswer(c) {
     var speed = (c && c.speed) ? c.speed : "500M";
     var lines = [];
-    lines.push("오피스넷은 기업전용 회선이라 일반 가정·소호 상품과 계산이 달라요. (3년 약정 · VAT 별도)");
+    lines.push("오피스넷은 기업전용 회선이라 일반 가정·소호 상품과 계산이 달라요. (3년 약정 · VAT 포함)");
     var found = [];
     var list = (CONFIG.soho && CONFIG.soho.inet) ? CONFIG.soho.inet : [];
     for (var i = 0; i < list.length; i++) {
@@ -17593,7 +17818,7 @@ body.is-work-mode #workHead{display:block}
       for (var j = 0; j < list.length; j++) if (String(list[j].name || "").indexOf("오피스넷") >= 0) found.push(list[j]);
     }
     for (var f = 0; f < found.length; f++) {
-      lines.push("· " + found[f].name + " 월 공급가 " + won(found[f].price) + " (VAT 별도) · " + found[f].note);
+      lines.push("· " + found[f].name + " 월 " + won(Math.round(num(found[f].price) * 1.1)) + "원 (VAT 포함)");
     }
     lines.push("중요: 고정IP 상품은 같은 속도 유동IP 1회선을 반드시 함께 가입해야 하고, 고정IP만 단독 가입은 안 됩니다.");
     lines.push("설치비는 회선당 36,300원(VAT 포함) 선이고, 기업 회선은 보증보험 발급이 필요할 수 있어요.");
@@ -17883,9 +18108,9 @@ body.is-work-mode #workHead{display:block}
     var lines = ["상품은 소호(SOHO · 상가·매장·사무실)예요."];
     lines.push("사무실·공장 소호/기업 인터넷 " + q.qty + "회선 기준이에요. (3년 약정 · VAT 포함)");
     for (var i = 0; i < d.rows.length; i++) {
-      lines.push("· " + d.rows[i].name + " " + d.rows[i].qty + " × " + won(d.rows[i].unit) + " = " + won(d.rows[i].qty * d.rows[i].unit));
+      lines.push("· " + d.rows[i].name + " " + d.rows[i].qty + " × " + won(d.rows[i].vatUnit) + " = " + won(d.rows[i].qty * d.rows[i].vatUnit) + "원 (VAT 포함)");
     }
-    lines.push("월 합계 " + won(d.total) + " (공급가 " + won(d.supply) + " + VAT)");
+    lines.push("월 합계 " + won(d.total) + " (VAT 포함)");
     lines.push("설치비 " + won(d.install) + " · 기업은 보증보험 발급이 필요해요.");
     lines.push("계산기에서 회선 수를 바꾸면 바로 확인되니, 계산기에서 확인해 보세요.");
     return {
@@ -17930,8 +18155,8 @@ body.is-work-mode #workHead{display:block}
     if (c.type === "soho") {
       return {
         ok: true, kind: "info",
-        text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(num(CONFIG.soho.stb)) + "(VAT 별도)이에요. OTT 앱도 사용할 수 있습니다.\n" +
-          "다회선 쪽은 SK 셋탑을 UHD3(임대료 0원·OTT 불가)와 UHD4(실당 1,000원·OTT 가능) 중에 고르실 수 있어요.",
+        text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원(VAT 포함)이에요. OTT 앱도 사용할 수 있습니다.\n" +
+          "다회선 쪽은 SK 셋탑을 UHD3(임대료 0원·OTT 불가)와 UHD4(실당 1,100원·OTT 가능 · VAT 포함) 중에 고르실 수 있어요.",
         actions: aiActions("soho", { type: "soho", lines: c.lines }, "soho")
       };
     }
@@ -17940,7 +18165,7 @@ body.is-work-mode #workHead{display:block}
     for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "sk") sk = q.res[i];
     return {
       ok: true, kind: "info",
-      text: "SK 셋탑은 두 가지예요.\n· UHD3: 임대료 0원 · OTT 앱 불가 (기본)\n· UHD4: 실당 1,000원(VAT 별도) · 넷플릭스·웨이브 같은 OTT 사용 가능\n" +
+      text: "SK 셋탑은 두 가지예요.\n· UHD3: 임대료 0원 · OTT 앱 불가 (기본)\n· UHD4: 실당 1,100원(VAT 포함) · 넷플릭스·웨이브 같은 OTT 사용 가능\n" +
         aiCondLabel(q) + " 기준으로 UHD4로 바꾸면 월 " + won(Math.round(num((CONFIG.multi.sk || {}).stb4) * q.n * 1.1)) + " 정도가 더 붙어요." +
         (sk ? "\n현재 UHD3 기준 SK 월 요금은 " + won(sk.monthly) + "입니다." : ""),
       condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
@@ -19540,6 +19765,16 @@ body.is-work-mode #workHead{display:block}
       getSignupTax: function () { return SIGNUP_TAX; },
       setSignupTax: setSignupTax,
       quoteGate: quoteGate,
+      gateUnlocked: gateUnlocked,
+      gateInfo: gateInfo,
+      markGateUnlocked: markGateUnlocked,
+      resetGate: resetGate,
+      openGate: openGate,
+      closeGate: closeGate,
+      openSupportDetail: openSupportDetail,
+      closeSupport: closeSupport,
+      runGateAction: runGateAction,
+      getGatePending: function () { return GATE_PENDING; },
       migrateConfig: migrateConfig,
       policyText: policyText,
       policySheetHtml: policySheetHtml,
