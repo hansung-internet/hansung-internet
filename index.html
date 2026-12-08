@@ -512,6 +512,7 @@ ul,ol{padding:0;list-style:none}
   box-shadow:var(--shadow-sm);
 }
 .carrier .spark{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.carrier-mark{display:inline-flex;align-items:center;justify-content:center}
 .carrier.more{background:transparent;border-style:dashed;color:var(--muted);font-weight:600}
 .carrier.more .spark{background:var(--muted)}
 .cmp-row{display:grid;gap:10px;margin-top:26px}
@@ -1827,6 +1828,8 @@ body{font-variant-numeric:tabular-nums}
 .res-card[data-carrier]{border-top:3px solid var(--c)}
 .res-name{font-weight:800;letter-spacing:-.03em}
 .res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
+.res-name.has-brand{display:inline-flex;align-items:center;gap:8px}
+.res-name.has-brand::before{content:none}
 .res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
 
@@ -2680,6 +2683,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .share-row-top{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
 .share-name{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.6px;font-weight:800;letter-spacing:-.02em;color:#E6EDF9}
 .share-name i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.share-name .brand-svg{flex:0 0 auto;opacity:.96}
 .share-name em{font-style:normal;font-weight:700;font-size:10px;color:#8A99B4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .share-pct{font-family:var(--font-num);font-size:12.4px;font-weight:800;color:#fff;flex:0 0 auto}
 .share-track{margin-top:5px;height:7px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
@@ -3217,6 +3221,11 @@ body.is-work-mode #workHead{display:block}
 .live-idx{font-family:var(--font-num);font-size:clamp(30px,5.6vw,40px);font-weight:800;letter-spacing:-.035em;color:#fff;line-height:1;transition:color .35s}
 .live-idx.flash-up{color:#7CF2B0}
 .live-idx.flash-down{color:#FF9C9C}
+.live-score{display:inline-flex;align-items:baseline;gap:7px}
+.live-unit{display:inline-flex;align-items:baseline;gap:4px;font-family:var(--font-num);font-size:13.5px;font-weight:800;color:#A9B8CF;letter-spacing:-.01em}
+.live-unit em{font-style:normal;font-size:10.4px;font-weight:700;color:#7E90AD}
+.live-now-line{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 4}
+.live-xlab-now{fill:#FFD9C8;font-weight:800}
 .live-delta{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:9px;font-family:var(--font-num);font-size:12px;font-weight:800;letter-spacing:-.01em}
 .live-delta.up{color:#0B2A18;background:linear-gradient(135deg,#7CF2B0,#38D98A)}
 .live-delta.down{color:#3A0B0B;background:linear-gradient(135deg,#FFB3B3,#FF7A7A)}
@@ -3238,6 +3247,7 @@ body.is-work-mode #workHead{display:block}
 .live-tab{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;font-size:11.4px;font-weight:800;color:#A9B8CF;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .live-tab[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--tc,#FF5A2C) 55%,transparent);background:color-mix(in srgb,var(--tc,#FF5A2C) 22%,rgba(255,255,255,.04))}
 .live-tab i{width:7px;height:7px;border-radius:50%;background:var(--tc,#94A3B8)}
+.live-tab .brand-svg{flex:0 0 auto}
 @media (prefers-reduced-motion:reduce){.live-line,.live-area{transition:none}.live-dot{animation:none}}
 
 /* ============================================================
@@ -3251,6 +3261,12 @@ body.is-work-mode #workHead{display:block}
 .ps-window:hover .ps-track{animation-play-state:paused}
 @keyframes psMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ps-item{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;padding:10px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.ps-item.is-brand{padding:14px 26px;min-height:64px;justify-content:center}
+.ps-lockup{display:flex;align-items:center;justify-content:center}
+.brand-svg{display:block;flex:0 0 auto;overflow:visible}
+.brand-slot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.chip-brand{display:inline-flex;align-items:center;gap:6px}
+.trend-legend span{display:inline-flex;align-items:center;gap:5px}
 .ps-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;font-family:var(--font-display);font-size:14px;font-weight:900;letter-spacing:-.04em;background:var(--pc,#444)}
 .ps-txt{display:flex;flex-direction:column;line-height:1.2}
 .ps-txt b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
@@ -3515,17 +3531,17 @@ body.is-work-mode #workHead{display:block}
         </div>
         <ul class="gd-rows">
           <li class="gd-row lg" style="--c:#E6007E">
-            <span class="gd-name"><i></i>LG U+</span>
+            <span class="gd-name"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</span>
             <span class="gd-bar"><span style="width:92%"></span></span>
             <span class="gd-price">195,800<em>원</em></span>
           </li>
           <li class="gd-row kt" style="--c:#0EA5E9">
-            <span class="gd-name"><i></i>KT</span>
+            <span class="gd-name"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</span>
             <span class="gd-bar"><span style="width:100%"></span></span>
             <span class="gd-price">213,400<em>원</em></span>
           </li>
           <li class="gd-row sk best" style="--c:#FF6B00">
-            <span class="gd-name"><i></i>SK</span>
+            <span class="gd-name"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK</span>
             <span class="gd-bar"><span style="width:78%"></span></span>
             <span class="gd-price">166,100<em>원</em></span>
           </li>
@@ -3703,7 +3719,7 @@ body.is-work-mode #workHead{display:block}
       <p class="sec-kicker">이번 달 실시간 지표</p>
       <h2 class="sec-title">지원금도, 고객 선호도<br>지금 이 순간 움직입니다</h2>
       <p class="sec-desc">
-        이번 달 협력사 지원금 지수와 고객 선호 비중을 10초마다 새로 그립니다.
+        이번 달 통신사별 문의·추천 지수와 고객 선호 비중을 한눈에 보여 드립니다.
         지수는 참고용 지표이며, 실제 지원금은 규모와 시점에 따라 상담으로 확정됩니다.
       </p>
     </div>
@@ -3712,25 +3728,24 @@ body.is-work-mode #workHead{display:block}
       <div class="trend-card reveal" id="supportTrendCard">
         <div class="trend-head live-head">
           <div class="trend-title">
-            <b id="liveTitle">이번 달 협력사 지원금 실시간 지수</b>
-            <span>이번 달 기준 · 10초마다 새로 계산 · 실제 지원금은 규모·시점별 상담 확정</span>
+            <b id="liveTitle">이번 달 통신사별 문의·추천 지수</b>
+            <span>시간별 일일 추이 · 100점 만점 · 개통완료(정산완료 포함) 건 기준</span>
           </div>
-          <span class="trend-flag"><i aria-hidden="true"></i>LIVE · 10초</span>
+          <span class="trend-flag"><i aria-hidden="true"></i>LIVE</span>
         </div>
         <div class="live-now">
-          <span class="live-idx" id="liveIndex">—</span>
-          <span class="live-delta flat" id="liveDelta">• 0.0 · 10초 전 대비</span>
+          <span class="live-score"><span class="live-idx" id="liveIndex">—</span><span class="live-unit">pt<em>/ 100</em></span></span>
+          <span class="live-delta flat" id="liveDelta">• 0.0</span>
         </div>
         <div class="live-meta">
-          <span class="live-chip"><i aria-hidden="true"></i><span class="live-dot"></span><b id="liveMonth">이번 달</b> 기준</span>
-          <span class="live-chip" id="liveUpdated">갱신 대기</span>
-          <span class="live-chip">주식·코인형 실시간 그래프</span>
+          <span class="live-chip"><i aria-hidden="true"></i><span class="live-dot"></span><b id="liveMonth">이번 달</b> · 100점 만점</span>
+          <span class="live-chip" id="liveUpdated">기준</span>
         </div>
         <div class="live-tabs" role="group" aria-label="통신사 선택">
           <button type="button" class="live-tab" data-trend-carrier="all" aria-pressed="true" style="--tc:#FF5A2C"><i aria-hidden="true" style="background:#FF5A2C"></i>3사 전체</button>
-          <button type="button" class="live-tab" data-trend-carrier="lg" aria-pressed="false" style="--tc:#E6007E"><i aria-hidden="true" style="background:#E6007E"></i>LG U+</button>
-          <button type="button" class="live-tab" data-trend-carrier="kt" aria-pressed="false" style="--tc:#0EA5E9"><i aria-hidden="true" style="background:#0EA5E9"></i>KT</button>
-          <button type="button" class="live-tab" data-trend-carrier="sk" aria-pressed="false" style="--tc:#FF5A2C"><i aria-hidden="true" style="background:#FF5A2C"></i>SK</button>
+          <button type="button" class="live-tab" data-trend-carrier="lg" aria-pressed="false" style="--tc:#E6007E"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
+          <button type="button" class="live-tab" data-trend-carrier="kt" aria-pressed="false" style="--tc:#0EA5E9"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</button>
+          <button type="button" class="live-tab" data-trend-carrier="sk" aria-pressed="false" style="--tc:#FF5A2C"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK</button>
         </div>
         <div class="trend-plot live-plot" id="supportTrendPlot">
           <svg class="trend-svg live-svg" id="supportTrendSvg" viewBox="0 0 720 210" role="img" aria-label="이번 달 협력사 지원금 실시간 지수 차트"></svg>
@@ -3741,14 +3756,14 @@ body.is-work-mode #workHead{display:block}
           <span><i aria-hidden="true" style="background:#0EA5E9"></i>KT</span>
           <span><i aria-hidden="true" style="background:#FF5A2C"></i>SK브로드밴드</span>
         </div>
-        <p class="trend-note">최근 5분 흐름을 10초마다 이어 그립니다 · 지수는 참고 지표이며 고객 이름·접수 정보는 표시하지 않습니다.</p>
+        <p class="trend-note">지수는 참고 지표이며 실제 지원금은 조건별 상담으로 확정됩니다 · 고객 이름·접수 정보는 표시하지 않습니다.</p>
       </div>
 
       <div class="trend-card share-card reveal" id="carrierShareCard">
         <div class="trend-head">
           <div class="trend-title">
             <b>고객들이 주로 신청하는 통신사</b>
-            <span>업종·규모별 선호·비교 비중 · 10초마다 부드럽게 갱신</span>
+            <span>개통완료 기준 통신사 선택 비중</span>
           </div>
           <span class="trend-flag"><i aria-hidden="true"></i>실시간 지표</span>
         </div>
@@ -3759,9 +3774,9 @@ body.is-work-mode #workHead{display:block}
           <div class="share-rows" id="carrierShareRows"></div>
         </div>
         <div class="share-tags">
-          <span class="share-tag"><i aria-hidden="true" style="background:#E6007E"></i>LG U+ · 주력 추천 · 다회선·원룸 강세</span>
-          <span class="share-tag"><i aria-hidden="true" style="background:#0EA5E9"></i>KT · 기업·안정성</span>
-          <span class="share-tag"><i aria-hidden="true" style="background:#FF5A2C"></i>SK · 가성비 최저가</span>
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="lg" data-brand-h="11" data-brand-mono></i>LG U+ · 주력 추천 · 다회선·원룸 강세</span>
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="kt" data-brand-h="11" data-brand-mono></i>KT · 기업·안정성</span>
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="sk" data-brand-h="11" data-brand-mono></i>SK · 가성비 최저가</span>
         </div>
         <p class="trend-note" id="carrierShareNote">업종·규모별 선호·비교 비중 참고 지표 · 실제 지원금·요금은 조건별 상담으로 확정됩니다.</p>
       </div>
@@ -4101,9 +4116,9 @@ body.is-work-mode #workHead{display:block}
               <div class="quick-label">통신사</div>
               <div class="chips" role="group" aria-label="통신사">
                 <button type="button" class="chip" data-q="carrier" data-v="auto" aria-pressed="true">AI 추천</button>
-                <button type="button" class="chip" data-q="carrier" data-v="lg" data-carrier="lg">LG U+</button>
-                <button type="button" class="chip" data-q="carrier" data-v="sk" data-carrier="sk">SK브로드밴드</button>
-                <button type="button" class="chip" data-q="carrier" data-v="kt" data-carrier="kt">KT</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="lg" data-carrier="lg"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
+                <button type="button" class="chip chip-brand" data-q="carrier" data-v="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
               </div>
             </div>
             <div class="quick-block">
@@ -4210,9 +4225,9 @@ body.is-work-mode #workHead{display:block}
           <label class="lead-field" id="leadConstructionFeeField" hidden><span>구내공사비 (원 · VAT 별도)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="공사비 입력 (예: 500000)"></label>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
             <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
-              <button type="button" class="chip" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true">LG U+</button>
-              <button type="button" class="chip" data-lead-carrier="sk" data-carrier="sk">SK브로드밴드</button>
-              <button type="button" class="chip" data-lead-carrier="kt" data-carrier="kt">KT</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
             </div>
           </div>
           <label class="lead-field"><span>기준 수수료 (원 · VAT 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
@@ -4308,9 +4323,9 @@ body.is-work-mode #workHead{display:block}
 
         <p class="notice-sub"><i>1</i>통신사 선택<span>제목·본문·설치팀·A/S 번호가 자동으로 바뀝니다</span></p>
         <div class="notice-carriers" id="noticeCarrier" role="group" aria-label="통신사 선택">
-          <button type="button" class="notice-carrier" data-notice-carrier="lg" data-theme="lg" aria-pressed="true"><span class="nc-name">LG U+</span><span class="nc-sub">A/S 1644-1774</span></button>
-          <button type="button" class="notice-carrier" data-notice-carrier="kt" data-theme="kt" aria-pressed="false"><span class="nc-name">KT</span><span class="nc-sub">A/S 100</span></button>
-          <button type="button" class="notice-carrier" data-notice-carrier="sk" data-theme="sk" aria-pressed="false"><span class="nc-name">SK브로드밴드</span><span class="nc-sub">A/S 106</span></button>
+          <button type="button" class="notice-carrier" data-notice-carrier="lg" data-theme="lg" aria-pressed="true"><span class="nc-name"><i class="brand-slot" data-brand-mark="lg" data-brand-h="13"></i>LG U+</span><span class="nc-sub">A/S 1644-1774</span></button>
+          <button type="button" class="notice-carrier" data-notice-carrier="kt" data-theme="kt" aria-pressed="false"><span class="nc-name"><i class="brand-slot" data-brand-mark="kt" data-brand-h="13"></i>KT</span><span class="nc-sub">A/S 100</span></button>
+          <button type="button" class="notice-carrier" data-notice-carrier="sk" data-theme="sk" aria-pressed="false"><span class="nc-name"><i class="brand-slot" data-brand-mark="sk" data-brand-h="13"></i>SK브로드밴드</span><span class="nc-sub">A/S 106</span></button>
         </div>
 
         <p class="notice-sub"><i>2</i>현장 정보<span>건물명·주소·설치일·상품</span></p>
@@ -7213,7 +7228,8 @@ body.is-work-mode #workHead{display:block}
 
   function renewCardHtml(r) {
     var staff = isStaff();
-    var head = '<div class="res-top"><h3 class="res-name">' + esc(r.name) + "</h3>" +
+    var head = '<div class="res-top"><h3 class="res-name' + (brandKeyOfName(r.name) ? " has-brand" : "") + '">' +
+      (brandKeyOfName(r.name) ? brandSvg(brandKeyOfName(r.name), { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
       (r.key === "lg" ? '<span class="res-tier">재약정</span>' : '<span class="res-badge off">재약정 미취급</span>') + "</div>";
     if (r.key === "lg") {
       return '<article class="res-card renew" data-carrier="lg" data-renew="lg">' + head +
@@ -7274,8 +7290,10 @@ body.is-work-mode #workHead{display:block}
     $("resList").innerHTML = resShown.map(function (r) {
       if (MULTI.contract === "renew") return renewCardHtml(r);
       var best = (r.monthly === min);
+      var bKey = brandKeyOfName(r.name);
       return '<article class="res-card' + (best ? " best" : "") + '" data-carrier="' + r.key + '">' +
-        '<div class="res-top"><h3 class="res-name">' + esc(r.name) + "</h3>" +
+        '<div class="res-top"><h3 class="res-name' + (bKey ? " has-brand" : "") + '">' +
+          (bKey ? brandSvg(bKey, { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
           (r.key === "lg" ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
           (r.key === "lg" ? '<span class="res-tier wide">' + esc(lgPlanLabel()) + '</span>' : "") +
           (best ? '<span class="res-badge">최저가</span>' : "") +
@@ -11728,7 +11746,7 @@ body.is-work-mode #workHead{display:block}
       '<details class="admin-group" open><summary>하단 협력업체 로고 슬라이드</summary>' +
         '<div style="padding:0 12px 12px">' +
           '<textarea class="admin-json" id="adminPartnersCfg" spellcheck="false" aria-label="협력업체 로고 목록" placeholder="LG U+|엘지유플러스|LG|#E6007E|1">' + esc(partnersCfgText()) + '</textarea>' +
-          '<p class="admin-note">한 줄에 한 업체씩 <b>이름|영문·약칭|로고문자|브랜드색|표시(1/0)</b> 순서로 적으세요. 사업자 정보 위 가로 슬라이드에 바로 반영됩니다. 로고 이미지 파일은 각 사 상표라 글자 마크로 표시합니다.</p>' +
+          '<p class="admin-note">한 줄에 한 업체씩 <b>이름|영문·약칭|로고문자|브랜드색|표시(1/0)</b> 순서로 적으세요. 사업자 정보 위 가로 슬라이드에 바로 반영됩니다. LG U+·KT·SK브로드밴드는 각 사 공식 로고(SVG)로, 그 외 업체는 글자 마크로 표시합니다.</p>' +
           '<div class="admin-actions"><button type="button" class="btn btn-outline" id="partnersCfgPreview">슬라이드 미리보기 갱신</button></div>' +
         "</div>" +
       "</details>" +
@@ -13052,6 +13070,74 @@ body.is-work-mode #workHead{display:block}
   var CARRIER_COLOR = { lg: "#E6007E", kt: "#0EA5E9", sk: "#FF5A2C" };
   var CARRIER_BASE_TAG = { lg: "다회선·원룸 강세", kt: "기업·안정성", sk: "가성비 최저가" };
 
+  /* ------------------------------------------------------------
+     통신사 공식 로고 (인라인 SVG) — 각 사 CI 도형을 그대로 옮겨 브랜드 색으로 채웠습니다.
+     · LG U+  : LG 원형 심볼(레드) + 'LG U+' 워드마크
+     · KT     : kt 로고타입(블랙 + 레드 스우시)
+     · SK브로드밴드 : 행복날개 심볼 + 'SK broadband' 워드마크
+     관리자에서 새로 추가한 업체는 기존 글자 마크로 표시합니다.
+     ------------------------------------------------------------ */
+  var BRAND_MARK = {
+    lg: {
+      viewBox: "0 0 139.866 38.548", ratio: 3.6284,
+      markViewBox: "0 0 38.578 38.548", markRatio: 1.0008,
+      art: '<path fill="#A50034" d="M19.29 38.548c10.644 0 19.289-8.62 19.289-19.269C38.578 8.629 29.934 0 19.29 0 8.629 0 0 8.629 0 19.279c0 10.649 8.629 19.269 19.29 19.269"/><path fill="#FFF" d="M18.515 10.818V27.73h5.375v-1.521h-3.826V10.818zM13.13 15.433c1.28 0 2.311-1.04 2.311-2.31 0-1.271-1.031-2.316-2.311-2.316-1.278 0-2.31 1.044-2.31 2.316 0 1.271 1.032 2.31 2.31 2.31"/><path fill="#FFF" d="M20.063 3.147c-.202-.009-.584-.022-.768-.022-8.904 0-16.149 7.248-16.149 16.145 0 4.323 1.68 8.374 4.722 11.42 3.054 3.039 7.106 4.719 11.427 4.719 4.304 0 8.356-1.68 11.405-4.719 3.048-3.046 4.735-7.097 4.735-11.42v-.717H23.904v1.485h9.993c0 .033 0 .19-.006.232-.508 7.607-6.862 13.632-14.597 13.632-3.916 0-7.587-1.523-10.35-4.289-2.772-2.753-4.299-6.423-4.299-10.344 0-3.895 1.527-7.584 4.299-10.345 2.763-2.762 6.435-4.285 10.35-4.285.168 0 .58 0 .768.011V3.147z"/><path fill="#6D6E71" d="M53.1 6.506h-5.795v25.09h17.801v-4.884H53.1V6.506zm24.757 15.529h4.72v4.388c-.871.331-2.567.662-4.182.662-5.217 0-6.955-2.651-6.955-8.03 0-5.134 1.655-8.157 6.872-8.157 2.899 0 4.555.909 5.919 2.649l3.603-3.314c-2.195-3.144-6.046-4.097-9.647-4.097-8.116 0-12.378 4.431-12.378 12.875 0 8.404 3.849 12.958 12.337 12.958 3.892 0 7.7-.993 9.769-2.441V17.355H77.857v4.68zM133.659 6.467V.146h-4.664v6.321h-6.165v4.459h6.165v6.247h4.664v-6.247h6.207V6.467z"/><path fill="#6D6E71" d="M113.16 6.495V20.99c0 4.006-1.989 5.976-5.354 5.976s-5.354-1.97-5.354-5.976V6.495h-5.688v14.58c0 7.912 4.209 10.882 10.838 10.882.069 0 .136-.001.204-.001.069 0 .136.001.204.001 6.63 0 10.84-2.971 10.84-10.882V6.495h-5.69z"/>',
+      mark: '<path fill="#A50034" d="M19.29 38.548c10.644 0 19.289-8.62 19.289-19.269C38.578 8.629 29.934 0 19.29 0 8.629 0 0 8.629 0 19.279c0 10.649 8.629 19.269 19.29 19.269"/><path fill="#FFF" d="M18.515 10.818V27.73h5.375v-1.521h-3.826V10.818zM13.13 15.433c1.28 0 2.311-1.04 2.311-2.31 0-1.271-1.031-2.316-2.311-2.316-1.278 0-2.31 1.044-2.31 2.316 0 1.271 1.032 2.31 2.31 2.31"/><path fill="#FFF" d="M20.063 3.147c-.202-.009-.584-.022-.768-.022-8.904 0-16.149 7.248-16.149 16.145 0 4.323 1.68 8.374 4.722 11.42 3.054 3.039 7.106 4.719 11.427 4.719 4.304 0 8.356-1.68 11.405-4.719 3.048-3.046 4.735-7.097 4.735-11.42v-.717H23.904v1.485h9.993c0 .033 0 .19-.006.232-.508 7.607-6.862 13.632-14.597 13.632-3.916 0-7.587-1.523-10.35-4.289-2.772-2.753-4.299-6.423-4.299-10.344 0-3.895 1.527-7.584 4.299-10.345 2.763-2.762 6.435-4.285 10.35-4.285.168 0 .58 0 .768.011V3.147z"/>'
+    },
+    kt: {
+      viewBox: "0 0 69.73 56.89", ratio: 1.2257,
+      markViewBox: "0 0 69.73 56.89", markRatio: 1.2257,
+      art: '<path fill="#231F20" d="M22.25,33.92l16.05-19.75h-8.75c-3.93,0-6.62,1.2-9.01,3.99l-8.45,10.39V0H3.61C1.62,0,0,1.62,0,3.62v53.27h8.48c2,0,3.61-1.62,3.61-3.62v-14.17l6.87,8.43,5.84,7.19c1.18,1.48,2.73,2.16,4.32,2.16h11.83l-7.65-9.39-11.05-13.58ZM59.34,46.84c-1.78,0-3.24-1.46-3.24-3.25V0h-8.48c-1.99,0-3.62,1.62-3.62,3.61v42.25c0,6.53,4.51,11.03,11.04,11.03h9.32c2,0,3.62-1.62,3.62-3.62v-6.44h-8.64Z"/><path fill="#ED1C24" d="M13.24,27.1l.02-.02s-.01.01-.03.02h0ZM69.73,19.04v-8.02s-.75.79-.75.79c-.03.01-2.3,2.33-8.82,2.33h-30.83c-4.87,0-7.17,1.98-8.91,4.13l-.95,1.17s-.06.07-.09.1l-6.12,7.53c2.23-1.68,5.27-2.69,8.38-2.69h38.51c4.67,0,9.16-1.37,9.53-4.87.05-.29.04-.47.04-.47Z"/>',
+      mark: '<path fill="#231F20" d="M22.25,33.92l16.05-19.75h-8.75c-3.93,0-6.62,1.2-9.01,3.99l-8.45,10.39V0H3.61C1.62,0,0,1.62,0,3.62v53.27h8.48c2,0,3.61-1.62,3.61-3.62v-14.17l6.87,8.43,5.84,7.19c1.18,1.48,2.73,2.16,4.32,2.16h11.83l-7.65-9.39-11.05-13.58ZM59.34,46.84c-1.78,0-3.24-1.46-3.24-3.25V0h-8.48c-1.99,0-3.62,1.62-3.62,3.61v42.25c0,6.53,4.51,11.03,11.04,11.03h9.32c2,0,3.62-1.62,3.62-3.62v-6.44h-8.64Z"/><path fill="#ED1C24" d="M13.24,27.1l.02-.02s-.01.01-.03.02h0ZM69.73,19.04v-8.02s-.75.79-.75.79c-.03.01-2.3,2.33-8.82,2.33h-30.83c-4.87,0-7.17,1.98-8.91,4.13l-.95,1.17s-.06.07-.09.1l-6.12,7.53c2.23-1.68,5.27-2.69,8.38-2.69h38.51c4.67,0,9.16-1.37,9.53-4.87.05-.29.04-.47.04-.47Z"/>',
+      mono: '<path fill="#FFFFFF" d="M22.25,33.92l16.05-19.75h-8.75c-3.93,0-6.62,1.2-9.01,3.99l-8.45,10.39V0H3.61C1.62,0,0,1.62,0,3.62v53.27h8.48c2,0,3.61-1.62,3.61-3.62v-14.17l6.87,8.43,5.84,7.19c1.18,1.48,2.73,2.16,4.32,2.16h11.83l-7.65-9.39-11.05-13.58ZM59.34,46.84c-1.78,0-3.24-1.46-3.24-3.25V0h-8.48c-1.99,0-3.62,1.62-3.62,3.61v42.25c0,6.53,4.51,11.03,11.04,11.03h9.32c2,0,3.62-1.62,3.62-3.62v-6.44h-8.64Z"/><path fill="#ED1C24" d="M13.24,27.1l.02-.02s-.01.01-.03.02h0ZM69.73,19.04v-8.02s-.75.79-.75.79c-.03.01-2.3,2.33-8.82,2.33h-30.83c-4.87,0-7.17,1.98-8.91,4.13l-.95,1.17s-.06.07-.09.1l-6.12,7.53c2.23-1.68,5.27-2.69,8.38-2.69h38.51c4.67,0,9.16-1.37,9.53-4.87.05-.29.04-.47.04-.47Z"/>'
+    },
+    sk: {
+      viewBox: "0 0 305 100", ratio: 3.05,
+      markViewBox: "0 0 162.895 127.452", markRatio: 1.2781,
+      art: '<path d="M18.3196 73.3825L18.4318 73.4357L18.4226 73.4471C18.5009 73.4855 18.5795 73.524 18.6583 73.5626C23.6601 76.0123 29.6986 78.9697 29.6986 86.7393C29.6986 94.6792 22.9734 99.8389 14.0927 99.8389C9.1528 99.9412 4.2803 98.676 -0.00195312 96.1798L3.93815 88.7148C6.77916 90.5858 10.0604 91.6572 13.4455 91.819C16.9398 91.819 19.5515 90.366 19.5515 87.8033C19.5515 85.185 16.63 83.7556 13.1611 82.0584C12.8079 81.8856 12.4489 81.71 12.0868 81.53C9.23756 80.3061 6.65932 78.5151 4.50627 76.2634C2.76592 74.2003 1.85186 71.5524 1.94144 68.8403C1.93579 62.4278 6.96396 56.2461 16.4773 56.2461C20.2612 56.2633 24.0051 57.0208 27.5052 58.477L27.0676 59.7908C26.0152 63.0037 24.4213 64.7027 21.6235 64.7027C21.1052 64.6894 20.5901 64.6326 20.081 64.533C19.0442 64.3238 17.9904 64.2152 16.9333 64.2089C13.7233 64.2089 12.0905 65.7057 12.0905 67.765C12.0905 70.4246 14.8858 71.752 18.3196 73.3825Z" fill="#EA002C"/><path d="M69.2684 57.1176L53.1586 77.1197L70.1362 98.9599H58.0971L45.0045 80.9275H44.8151V90.652C44.8151 97.5832 39.9487 99.49 35.8538 99.49H35.2894V57.1176H44.7489V74.3682H44.9383L57.7827 57.1176H69.2684Z" fill="#EA002C"/><path d="M69.8008 11.7342C66.4722 12.3672 61.5286 15.4276 61.5455 20.8467C61.5587 25.7643 65.5333 28.7484 65.5408 35.1857C65.5661 37.1776 65.0758 39.1413 64.1177 40.8811C63.1597 42.6209 61.7686 44.0759 60.082 45.101C61.2343 44.9999 62.4986 44.9313 63.8824 44.9256C65.4815 44.9001 67.0802 44.9982 68.6646 45.2192L83.5994 26.6529C79.8368 20.9509 75.1786 15.9103 69.81 11.7305" fill="#EA002C"/><path d="M82.3585 61.8743C84.2412 58.9131 84.4763 54.1881 84.642 49.3734C84.8152 44.883 85.7404 41.5023 91.6709 41.4813C92.9888 41.4813 94.2397 41.6605 96.5064 41.651C102.809 41.627 108.989 39.88 114.392 36.5943C105.176 30.584 94.5516 27.1537 83.6014 26.6523C82.7485 29.0835 76.1299 47.7145 75.6348 49.2152C76.65 50.4499 77.5473 51.7792 78.3154 53.1851C79.9704 55.9231 81.3237 58.8361 82.353 61.8724" fill="#EA002C"/><path d="M50.798 46.657C50.0449 46.657 49.6678 46.1517 49.5662 45.2708C49.4645 44.3899 45.7292 9.77218 45.1738 4.53235C45.0928 3.76964 44.9017 2.3606 44.9017 1.86293C44.8733 1.56741 44.962 1.27252 45.148 1.04303C45.3341 0.813537 45.6028 0.668132 45.8945 0.638723C45.939 0.636051 45.9824 0.636051 46.0269 0.638723C53.8738 2.10298 61.2844 5.37049 67.6892 10.1898C65.3826 10.7769 63.3281 12.1096 61.8369 13.9859C60.3457 15.8623 59.4998 18.18 59.4265 20.5875C59.4472 26.2831 63.4728 29.4158 63.4935 35.1304C63.5255 44.4279 52.9765 46.6704 50.7925 46.6761" fill="#FF7A00"/><path d="M83.2185 64.3441C83.3423 64.7076 83.4981 65.0592 83.6837 65.3947C83.7679 65.569 83.8982 65.716 84.0606 65.8191C84.2229 65.9222 84.4095 65.9774 84.6011 65.9782C84.8977 65.9587 85.1875 65.8782 85.4524 65.7417C86.2431 65.3756 117.446 50.6668 122.154 48.4683C122.832 48.1365 124.13 47.5511 124.554 47.2994C124.742 47.2079 124.902 47.0652 125.015 46.8871C125.129 46.709 125.191 46.5025 125.195 46.2907C125.191 46.0729 125.128 45.8601 125.015 45.6748C122.533 42.661 119.613 40.0468 116.355 37.9219C110.454 41.5733 103.69 43.5492 96.7744 43.6422C94.4982 43.6422 93.9758 43.4915 92.4207 43.4953C87.8739 43.5144 86.7412 45.4765 86.585 49.517C86.5549 50.2797 86.5455 51.3056 86.5022 52.4267C86.3554 56.0363 85.9373 61.0072 83.2148 64.3364" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M295.73 99.4746C294.119 99.5494 292.51 99.2967 290.997 98.7315C289.484 98.1663 288.098 97.2999 286.921 96.1835C285.863 95.0505 285.039 93.7147 284.498 92.2546C283.957 90.7945 283.709 89.2396 283.77 87.6812C283.684 85.9915 283.948 84.3024 284.544 82.7218C285.14 81.1413 286.054 79.7041 287.23 78.502C288.293 77.5047 289.549 76.7411 290.918 76.2596C292.339 75.7605 293.833 75.5115 295.336 75.5236C296.644 75.534 297.946 75.7062 299.212 76.0365L299.254 76.0479V69.7269C299.218 68.9945 299.328 68.2622 299.574 67.5727C299.821 66.8832 300.201 66.2504 300.692 65.7113C301.146 65.2722 301.68 64.9282 302.266 64.6991C302.852 64.4701 303.477 64.3605 304.105 64.3765H305.013V98.0197L304.954 98.0388C301.969 98.9862 298.858 99.4702 295.73 99.4746ZM296.484 80.2829C292.464 80.2829 289.962 83.0534 289.962 87.5133C289.769 89.2208 290.253 90.9361 291.308 92.2823C292.363 93.6285 293.902 94.4953 295.588 94.6924C295.886 94.7273 296.184 94.7407 296.484 94.7324C297.376 94.734 298.266 94.6265 299.133 94.4122L299.262 94.3817V80.6376C298.353 80.4016 297.42 80.2831 296.482 80.2848L296.484 80.2829Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M101.434 99.4793C98.3155 99.4764 95.2157 98.9982 92.2383 98.0606L92.1875 98.0301V64.5013H93.0893C94.3538 64.4718 95.5781 64.9519 96.4933 65.836C96.9822 66.374 97.3606 67.005 97.6066 67.6925C97.8526 68.3799 97.9611 69.11 97.926 69.8403V76.1326H97.9392C99.2087 75.7989 100.514 75.6228 101.825 75.6083C103.325 75.5986 104.815 75.8475 106.233 76.3443C107.595 76.826 108.845 77.5874 109.904 78.5809C111.076 79.7797 111.988 81.2128 112.583 82.7886C113.177 84.3645 113.441 86.0486 113.357 87.7335C113.415 89.2865 113.167 90.8358 112.628 92.2907C112.088 93.7456 111.268 95.0771 110.215 96.2072C107.985 98.3227 105.044 99.5 101.989 99.5002C101.915 99.4972 101.842 99.4948 101.768 99.4923C101.657 99.4887 101.546 99.485 101.434 99.4793ZM97.9166 80.7089V94.4072L98.0484 94.4377C98.911 94.652 99.796 94.7596 100.684 94.7581C102.376 94.8021 104.015 94.164 105.242 92.984C106.469 91.804 107.183 90.1787 107.227 88.4657C107.237 88.1619 107.223 87.8577 107.185 87.5562C107.185 83.1019 104.698 80.3504 100.69 80.3504H100.639C99.7201 80.3509 98.8051 80.4713 97.9166 80.7089Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M185.064 96.1939C184.011 95.0642 183.191 93.7333 182.652 92.2791C182.113 90.8248 181.865 89.2763 181.923 87.724C181.839 86.0391 182.103 84.3549 182.697 82.779C183.292 81.2031 184.204 79.77 185.376 78.5714C186.434 77.5782 187.683 76.8179 189.046 76.3386C190.461 75.8399 191.949 75.5909 193.448 75.6026C194.751 75.614 196.048 75.7856 197.311 76.1136H197.356V69.8212C197.321 69.0938 197.429 68.3666 197.675 67.6822C197.921 66.9979 198.3 66.3702 198.789 65.836C199.241 65.3971 199.774 65.0532 200.358 64.8241C200.942 64.595 201.565 64.4853 202.191 64.5013H203.079V98.0301L203.029 98.0434C200.054 98.9901 196.954 99.4729 193.835 99.4754C193.74 99.4754 193.644 99.4789 193.55 99.4823C193.459 99.4856 193.37 99.4888 193.284 99.4888C190.231 99.4854 187.293 98.3066 185.064 96.1939ZM188.076 87.5562C187.97 88.4751 188.061 89.4063 188.341 90.2866C188.622 91.167 189.087 91.9758 189.704 92.6581C190.321 93.3404 191.076 93.8802 191.917 94.2409C192.758 94.6016 193.666 94.7748 194.579 94.7485C195.467 94.7513 196.352 94.6451 197.215 94.432L197.345 94.4015V80.7089H197.33C196.428 80.4755 195.502 80.3576 194.571 80.3581C190.58 80.3504 188.082 83.1172 188.082 87.5581L188.076 87.5562Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M143.452 99.4754C141.925 99.5432 140.401 99.2888 138.977 98.7285C137.553 98.1682 136.259 97.3142 135.177 96.2206C133.115 93.8277 132.043 90.7216 132.184 87.5485C132.043 84.3785 133.109 81.2747 135.16 78.8765C136.24 77.7769 137.535 76.9176 138.961 76.3535C140.388 75.7894 141.915 75.533 143.444 75.6007C150.397 75.6007 154.729 80.1769 154.729 87.5504C154.854 90.6485 153.834 93.6824 151.87 96.0604C150.849 97.1441 149.622 98.0069 148.263 98.5969C146.904 99.1868 145.441 99.4915 143.962 99.4926L143.948 99.4923C143.786 99.4886 143.618 99.4847 143.452 99.4754ZM137.9 87.5485C137.9 92.0848 140.088 94.9964 143.45 94.9964C146.873 94.9964 149.006 92.1362 149.006 87.5447C149.006 82.9532 146.873 80.0759 143.45 80.0759C140.084 80.0778 137.9 83.0161 137.9 87.5485Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M165.783 99.4812C163.771 99.5384 161.81 98.8402 160.276 97.521C159.569 96.8652 159.011 96.0631 158.637 95.1692C158.264 94.2753 158.085 93.3104 158.113 92.3403C158.113 87.3464 162.4 84.4805 169.872 84.4805H171.755V83.6835C171.755 81.3153 170.128 79.9576 167.295 79.9576C166.071 79.9664 164.859 80.1996 163.718 80.646C163.137 80.8887 162.52 81.0317 161.893 81.0693C160.668 81.0693 160.163 80.156 159.736 79.3532C159.678 79.2563 159.628 79.1616 159.578 79.0674L159.527 78.9718C159.368 78.682 159.135 78.2663 159.135 78.2663C161.768 76.5438 164.832 75.6177 167.967 75.5968C174.265 75.5968 177.593 78.539 177.593 84.1011V92.1286C177.519 94.2694 177.746 96.4099 178.267 98.4858L178.294 98.585C177.423 98.8197 176.528 98.9477 175.628 98.9663C174.894 99.0031 174.168 98.7995 173.558 98.3856C172.947 97.9718 172.485 97.3697 172.239 96.6687C172.17 96.7263 172.107 96.7901 172.05 96.8593C171.276 97.691 170.343 98.3538 169.307 98.8069C168.271 99.2601 167.154 99.494 166.026 99.4945L165.783 99.4812ZM164.053 91.5966C164.044 92.4497 164.37 93.2713 164.959 93.8815C165.547 94.4916 166.351 94.8404 167.193 94.8515C167.309 94.8524 167.424 94.8467 167.539 94.8343C168.991 94.7956 170.391 94.2811 171.529 93.368C171.603 93.3104 171.681 93.2582 171.762 93.2117V88.4257H168.791C165.523 88.4142 164.053 90.0102 164.053 91.5947V91.5966Z" fill="#FF7A00"/><path d="M117.282 98.9644V81.7367C117.299 79.8738 117.085 78.0161 116.646 76.207C117.14 76.0943 117.645 76.0348 118.152 76.0297C119.059 75.9531 119.964 76.1929 120.717 76.7094C121.471 77.2259 122.027 77.9879 122.294 78.8689C123.875 77.047 126.066 75.8822 128.445 75.5987C129.758 75.4995 131.066 75.8384 132.171 76.5636L130.064 81.3858C129.275 80.9118 128.37 80.672 127.453 80.6937C125.79 80.8147 124.223 81.5296 123.032 82.711V98.9663L117.282 98.9644Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M209.75 98.053C212.724 98.9935 215.821 99.4737 218.936 99.4773C219.029 99.4811 219.121 99.484 219.214 99.4869C219.306 99.4897 219.398 99.4926 219.491 99.4964C222.546 99.4978 225.487 98.3218 227.717 96.2072C228.772 95.0777 229.592 93.746 230.131 92.2904C230.67 90.8349 230.917 89.2849 230.855 87.7316C230.942 86.0472 230.681 84.3631 230.088 82.787C229.495 81.211 228.584 79.7777 227.412 78.579C226.352 77.586 225.101 76.8258 223.737 76.3462C222.321 75.8482 220.83 75.5999 219.331 75.6121C218.02 75.6217 216.714 75.7972 215.445 76.1345H215.428V69.8422C215.465 69.112 215.358 68.3817 215.113 67.6941C214.867 67.0065 214.489 66.3754 213.999 65.8379C213.546 65.3988 213.012 65.0548 212.427 64.8257C211.842 64.5967 211.219 64.487 210.592 64.5032H209.69V98.0301L209.75 98.053ZM215.423 94.411V80.7108C216.313 80.4751 217.229 80.3547 218.149 80.3523H218.198C222.204 80.3523 224.69 83.1019 224.69 87.558C224.725 87.8605 224.738 88.1651 224.729 88.4695C224.708 89.3174 224.522 90.1529 224.182 90.9281C223.842 91.7033 223.355 92.4031 222.748 92.9874C222.141 93.5718 221.426 94.0293 220.644 94.3337C219.863 94.6382 219.03 94.7837 218.192 94.7619C217.304 94.7634 216.419 94.6558 215.556 94.4415L215.423 94.411Z" fill="#FF7A00"/><path fill-rule="evenodd" clip-rule="evenodd" d="M236.449 97.5191C237.981 98.8406 239.943 99.5391 241.954 99.4792L242.21 99.504C243.339 99.5053 244.456 99.2722 245.492 98.8193C246.528 98.3664 247.461 97.7033 248.235 96.8708C248.323 96.7754 248.384 96.7144 248.423 96.6801C248.672 97.3786 249.135 97.9779 249.745 98.3898C250.355 98.8017 251.08 99.0045 251.812 98.9682C252.71 98.9493 253.602 98.8213 254.47 98.5869L254.444 98.4877C253.924 96.4122 253.698 94.2723 253.774 92.1324V84.1011C253.774 78.5409 250.443 75.6006 244.144 75.6006C241.004 75.6144 237.935 76.5416 235.301 78.272L235.698 78.9756C235.766 79.0977 235.83 79.2178 235.897 79.3475L235.898 79.3492C236.331 80.1572 236.823 81.075 238.062 81.075C238.69 81.037 239.306 80.894 239.887 80.6517C241.029 80.2072 242.24 79.9735 243.464 79.9614C246.299 79.9614 247.924 81.321 247.924 83.6911V84.4939H246.041C238.569 84.4939 234.284 87.3559 234.284 92.3555C234.259 93.323 234.439 94.2847 234.812 95.1756C235.186 96.0664 235.744 96.8656 236.449 97.5191ZM240.468 92.8345C240.313 92.4423 240.236 92.0229 240.241 91.6004V91.5966C240.241 90.0083 241.696 88.4104 244.981 88.4199H247.939V93.2136C247.897 93.237 247.842 93.2761 247.775 93.324C247.754 93.3386 247.732 93.3539 247.71 93.3699C246.572 94.2797 245.176 94.7945 243.728 94.8381C243.613 94.8511 243.497 94.8556 243.381 94.8515C242.964 94.8475 242.552 94.7602 242.168 94.5945C241.784 94.4289 241.436 94.1881 241.145 93.8861C240.853 93.5841 240.623 93.2267 240.468 92.8345Z" fill="#FF7A00"/><path d="M274.158 85.5826V98.9663L279.887 98.9568V84.1258C280.048 82.0088 279.372 79.9137 278.008 78.3011C276.645 76.6884 274.704 75.6904 272.614 75.5263C272.259 75.5026 271.903 75.5026 271.548 75.5263C268.944 75.6125 266.472 76.708 264.643 78.5867C264.376 77.7873 263.852 77.1016 263.155 76.6391C262.458 76.1766 261.628 75.9641 260.798 76.0354C260.072 76.0628 259.349 76.1599 258.641 76.3252C259.129 78.6707 259.347 81.0658 259.29 83.4623V98.9625H265.042V82.8578C266.278 81.5814 267.914 80.7788 269.67 80.5869C270.839 80.5597 271.972 81.0036 272.819 81.8211C273.666 82.6386 274.158 83.763 274.188 84.9477C274.192 85.1598 274.182 85.3719 274.158 85.5826Z" fill="#FF7A00"/>',
+      mark: '<path fill="#E1002A" d="M23.969,93.54c-4.53-2.118-8.25-3.829-8.25-7.291c0-2.646,2.117-4.571,6.3-4.571 c1.539,0,2.797,0.182,4.097,0.42c0.68,0.117,1.406,0.217,2.005,0.217c3.653,0,5.715-2.178,7.086-6.312l0.567-1.688 c-0.583-0.238-6.552-2.859-14.335-2.859c-12.382,0-18.918,7.941-18.914,16.179c0,4.157,1.301,7.167,3.338,9.54 c2.624,3.051,6.366,5.048,9.867,6.755c5.101,2.503,9.705,4.353,9.705,8.063c0.003,3.291-3.399,5.164-7.947,5.164 c-6.231,0-11.676-3.562-12.372-3.991L0,122.755c0.91,0.514,7.499,4.697,18.343,4.697c11.555-0.008,20.305-6.632,20.305-16.826 C38.647,100.483,30.537,96.723,23.969,93.54z"/><path fill="#E1002A" d="M69.165,98.276l20.961-25.7H75.191L58.473,94.754h-0.25V72.576H45.914l0.003,54.441h0.732 c5.322,0,11.657-2.462,11.657-11.353v-12.499h0.25l17.042,23.174h15.665L69.165,98.276z"/><path fill="#E1002A" d="M90.824,14.26c-4.334,0.818-10.76,4.752-10.739,11.709c0.017,6.317,5.182,10.146,5.198,18.424 c0.025,6.228-3.407,10.421-7.119,12.746c1.5-0.133,3.143-0.219,4.951-0.223c3.792-0.01,6.078,0.352,6.22,0.375l19.443-23.859 C103.378,25.348,97.072,19.075,90.824,14.26z"/><path fill="#E1002A" d="M107.156,78.69c2.451-3.81,2.758-9.882,2.966-16.067c0.229-5.769,1.433-10.11,9.151-10.137 c1.71-0.006,3.339,0.229,6.289,0.221c11.306-0.05,18.688-3.943,23.28-6.498c-9.382-5.982-23.076-12.09-40.065-12.777 c-1.107,3.123-9.717,27.063-10.368,28.995c0.098,0.116,1.606,1.806,3.489,5.102C104.676,72.056,106.167,75.891,107.156,78.69z"/><path fill="#EE7602" d="M66.089,59.136c-0.983,0.006-1.472-0.647-1.605-1.78c-0.125-1.125-4.988-45.612-5.712-52.345 c-0.105-0.983-0.349-2.788-0.352-3.431C58.418,0.543,59.093,0.002,59.889,0c2.304-0.009,14.86,2.932,28.185,12.271 c-3.839,1.083-10.784,5.076-10.752,13.344c0.025,7.318,5.265,11.346,5.292,18.688C82.654,56.243,68.931,59.131,66.089,59.136z"/><path fill="#EE7602" d="M108.273,81.865c0.209,0.554,0.406,1.02,0.604,1.346c0.306,0.52,0.705,0.756,1.195,0.754 c0.31-0.004,0.69-0.107,1.11-0.297c1.027-0.472,41.626-19.372,47.749-22.197c0.888-0.426,2.57-1.178,3.125-1.503 c0.575-0.327,0.838-0.806,0.838-1.292c-0.002-0.272-0.082-0.547-0.236-0.797c-0.765-1.238-4.693-5.407-11.26-9.963 c-5.215,2.871-13.357,7.311-25.469,7.36c-2.968,0.003-3.64-0.196-5.667-0.188c-5.913,0.021-7.389,2.55-7.605,7.733 c-0.036,0.979-0.053,2.297-0.11,3.742C112.36,71.197,111.813,77.588,108.273,81.865z"/>'
+    }
+  };
+
+  /* 공식 로고 SVG — kind:"full"(심볼+워드마크) 또는 "mark"(심볼만) */
+  function brandSvg(key, opts) {
+    opts = opts || {};
+    var b = BRAND_MARK[key];
+    if (!b) return "";
+    var isMark = opts.kind === "mark";
+    var h = opts.h || (isMark ? 16 : 26);
+    var vb = isMark ? (b.markViewBox || b.viewBox) : b.viewBox;
+    var ratio = isMark ? (b.markRatio || b.ratio) : b.ratio;
+    var art = isMark ? ((opts.mono && b.mono) ? b.mono : (b.mark || b.art)) : b.art;
+    return '<svg class="brand-svg' + (opts.cls ? " " + opts.cls : "") + '" viewBox="' + vb +
+      '" style="height:' + h + 'px;width:' + (h * ratio).toFixed(1) + 'px" aria-hidden="true" focusable="false">' + art + "</svg>";
+  }
+
+  /* 업체 이름으로 3사 공식 로고를 찾습니다 (관리자 추가 업체는 빈 값 → 글자 마크) */
+  function brandKeyOfName(name) {
+    var s = String(name || "").replace(/\s+/g, "").toLowerCase();
+    if (!s) return "";
+    if (s.indexOf("lg") === 0 || s.indexOf("u+") >= 0 || s.indexOf("유플러스") >= 0) return "lg";
+    if (s === "kt" || s.indexOf("kt") === 0 || s.indexOf("케이티") >= 0) return "kt";
+    if (s.indexOf("sk브로드밴드") >= 0 || s.indexOf("skbroadband") >= 0 || s.indexOf("skb") >= 0) return "sk";
+    return "";
+  }
+
+  /* 정적 화면(히어로·선택 칩·탭·범례·태그)의 통신사 이름 앞에 브랜드 마크를 채웁니다 */
+  function hydrateBrandMarks() {
+    if (!document.querySelectorAll) return 0;
+    var slots = document.querySelectorAll("[data-brand-mark]"), n = 0;
+    for (var i = 0; i < slots.length; i++) {
+      var el = slots[i], key = String(el.getAttribute("data-brand-mark") || "");
+      if (!BRAND_MARK[key]) continue;
+      var h = num(el.getAttribute("data-brand-h")) || 14;
+      el.innerHTML = brandSvg(key, { kind: "mark", h: h, mono: el.hasAttribute("data-brand-mono") });
+      el.setAttribute("aria-hidden", "true");
+      n++;
+    }
+    return n;
+  }
+
   function carrierUiCfg() { return (CONFIG && CONFIG.carrierUi) || DEFAULTS.carrierUi; }
 
   function primaryCarrierKey() {
@@ -13107,8 +13193,12 @@ body.is-work-mode #workHead{display:block}
     if (!box) return;
     var html = carrierOrder().map(function (k) {
       var isP = k === primaryCarrierKey();
+      var bKey = brandKeyOfName(CARRIER_LABEL[k]);
+      var markHtml = bKey
+        ? '<span class="carrier-mark" aria-hidden="true">' + brandSvg(bKey, { kind: "mark", h: 15 }) + '</span>'
+        : '<span class="spark" aria-hidden="true"></span>';
       return '<li class="carrier' + (isP ? " flagship" : "") + '" style="--flagc:' + CARRIER_COLOR[k] + '">' +
-        '<span class="spark" aria-hidden="true"></span>' + esc(CARRIER_LABEL[k]) +
+        markHtml + esc(CARRIER_LABEL[k]) +
         (isP ? '<em class="c-flag" style="--flagc:' + CARRIER_COLOR[k] + '">' + esc(primaryBadgeText()) + "</em>" : "") + "</li>";
     }).join("");
     ["스카이라이프", "LG헬로비전"].forEach(function (n) {
@@ -13125,12 +13215,21 @@ body.is-work-mode #workHead{display:block}
     return out.length ? out : (DEFAULTS.partners || []);
   }
 
+  /* 협력사 로고 슬라이드 — 3사는 공식 로고 원본(SVG), 그 외 업체는 글자 마크 */
+  var BRAND_STRIP_H = { lg: 26, kt: 30, sk: 33 };
   function renderPartnerStrip() {
     var track = $("partnerTrack");
     if (!track) return 0;
     var list = partnerStripList();
     var items = list.map(function (p) {
       var color = /^#[0-9a-fA-F]{3,8}$/.test(String(p.color || "")) ? p.color : "#FF5A2C";
+      var bKey = brandKeyOfName(p.name);
+      if (bKey) {
+        return '<div class="ps-item is-brand" data-brand="' + bKey + '" style="--pc:' + esc(color) + '">' +
+          '<span class="ps-lockup">' + brandSvg(bKey, { h: BRAND_STRIP_H[bKey] || 26 }) + '</span>' +
+          '<span class="sr-only">' + esc(p.name) + (p.sub ? " " + esc(p.sub) : "") + '</span>' +
+        '</div>';
+      }
       var mark = String(p.mark || p.name || "").slice(0, 2).toUpperCase();
       return '<div class="ps-item" style="--pc:' + esc(color) + '">' +
         '<span class="ps-mark" aria-hidden="true" style="--pc:' + esc(color) + '">' + esc(mark) + '</span>' +
@@ -13161,6 +13260,7 @@ body.is-work-mode #workHead{display:block}
     });
     renderCarriers();
     renderPartnerStrip();
+    hydrateBrandMarks();
     if ($("lgLeadLine")) $("lgLeadLine").innerHTML = carrierLeadHtml();
     renderSupportTrend();
     renderCarrierShare();
@@ -14882,12 +14982,16 @@ body.is-work-mode #workHead{display:block}
   var TREND_CARRIER = "all";
   var TREND_MONTH = new Date().getMonth();
   var TREND_W = 720, TREND_H = 210, TREND_PL = 38, TREND_PR = 16, TREND_PT = 14, TREND_PB = 26;
-  var LIVE_TICKS = 30;            /* 최근 5분 (10초 × 30) */
-  var LIVE_STEP_MS = 10000;       /* 10초마다 갱신 */
+  /* 시간대별 일일 추이 — 상담시간 09시~21시 (개통완료 건 기준 만족도) */
+  var LIVE_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+  var LIVE_TICKS = LIVE_HOURS.length;
+  var LIVE_TICK_MS = 60000;             /* 시간대가 바뀌는지 1분마다 확인 */
+  var SHARE_REFRESH_MS = 600000;        /* 고객 선호 비중 10분마다 갱신 */
   var LIVE_HIST = { lg: [], kt: [], sk: [] };
   var LIVE_PREV = { lg: 0, kt: 0, sk: 0 };
   var LIVE_TICK = 0;
   var LIVE_TIMER = null;
+  var SHARE_TIMER = null;
 
   function trendVisibleKeys() {
     return TREND_CARRIER === "all" ? TREND_KEYS : [TREND_CARRIER];
@@ -14915,37 +15019,57 @@ body.is-work-mode #workHead{display:block}
     return h.length ? h[h.length - 1] : liveBaseOf(k);
   }
 
-  /* 이번 달 지수에서 시작해 최근 5분 흐름을 만들어 둡니다 (참고 지표) */
-  function liveReset() {
-    var keys = TREND_KEYS;
-    for (var k = 0; k < keys.length; k++) {
-      var key = keys[k], base = liveBaseOf(key);
-      LIVE_HIST[key] = [];
-      for (var i = 0; i < LIVE_TICKS; i++) {
-        var wave = Math.sin((i / LIVE_TICKS) * Math.PI * 2) * 2.1 + Math.cos((i / 3.1) + k) * 0.8;
-        LIVE_HIST[key].push(Math.round((base + wave) * 10) / 10);
-      }
-      LIVE_PREV[key] = LIVE_HIST[key][LIVE_HIST[key].length - 2];
+  /* 오늘 개통완료(정산완료 포함) 건수 — 통신사별 */
+  function liveCompletedToday() {
+    var out = { lg: 0, kt: 0, sk: 0, total: 0 };
+    var all = loadLeads(), today = todayYmd();
+    for (var i = 0; i < all.length; i++) {
+      var l = all[i];
+      if (!l || !isActiveCustomer(l)) continue;
+      if (leadInstalledAtOf(l) !== today) continue;
+      var k = carrierKeyOf(l.carrier);
+      if (k && out[k] != null) { out[k]++; out.total++; }
     }
-    LIVE_TICK = 0;
+    return out;
   }
 
-  function liveStep() {
-    var now = new Date();
-    if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); liveReset(); }
-    var keys = TREND_KEYS;
-    for (var i = 0; i < keys.length; i++) {
-      var key = keys[i], base = liveBaseOf(key), cur = liveCurrentOf(key);
-      var drift = (base - cur) * 0.10;                       /* 기준값으로 서서히 회귀 */
-      var noise = (Math.random() - 0.5) * 4.4;               /* 10초 변동폭 (±2.2) */
-      var next = Math.round((cur + drift + noise) * 10) / 10;
-      if (next < 0) next = 0;
-      if (next > 100) next = 100;
-      LIVE_PREV[key] = cur;
-      LIVE_HIST[key].push(next);
-      if (LIVE_HIST[key].length > LIVE_TICKS) LIVE_HIST[key].shift();
+  /* 시간대 계수 — 상담이 몰리는 오후에 높고 개점·마감 시간대는 낮습니다 */
+  function liveHourFactor(h) {
+    if (h <= 10) return 0.86 + (h - 9) * 0.05;
+    if (h <= 14) return 0.91 + (h - 10) * 0.0225;
+    if (h <= 17) return 1 - (h - 14) * 0.006;
+    return Math.max(0.84, 0.982 - (h - 17) * 0.024);
+  }
+
+  /* 해당 시간대 지수 — 월 기준값 × 시간대 계수 + 개통완료 반영 (100점 만점) */
+  function liveScoreAt(key, i, done) {
+    var base = liveBaseOf(key), f = liveHourFactor(LIVE_HOURS[i]), boost = 0;
+    if (done && done.total > 0 && done[key] != null) {
+      boost = (done[key] / done.total) * 3.4 + Math.min(3, Math.log(1 + done[key]) * 1.2);
     }
-    LIVE_TICK++;
+    var v = base * f + boost;
+    return Math.round(Math.max(1, Math.min(100, v)) * 10) / 10;
+  }
+
+  /* 지금 보여줄 시간대 (영업시간 밖이면 그날 마지막 시간대) */
+  function liveNowIndex() {
+    var h = new Date().getHours(), idx = 0;
+    for (var i = 0; i < LIVE_HOURS.length; i++) if (LIVE_HOURS[i] <= h) idx = i;
+    if (h < LIVE_HOURS[0] || h > LIVE_HOURS[LIVE_HOURS.length - 1]) idx = LIVE_TICKS - 1;
+    return idx;
+  }
+
+  /* 하루 시간대별 흐름을 만들어 둡니다 (개통완료 건이 쌓이면 그 값이 반영됩니다) */
+  function liveReset() {
+    var done = liveCompletedToday();
+    for (var k = 0; k < TREND_KEYS.length; k++) {
+      var key = TREND_KEYS[k], arr = [];
+      for (var i = 0; i < LIVE_TICKS; i++) arr.push(liveScoreAt(key, i, done));
+      LIVE_HIST[key] = arr;
+      var idx = liveNowIndex();
+      LIVE_PREV[key] = idx > 0 ? arr[idx - 1] : arr[idx];
+    }
+    LIVE_TICK = 0;
   }
 
   function livePoints(values, rangeMin, rangeMax) {
@@ -14984,10 +15108,8 @@ body.is-work-mode #workHead{display:block}
   }
 
   function liveXLabel(i) {
-    var sec = (LIVE_TICKS - 1 - i) * (LIVE_STEP_MS / 1000);
-    if (sec <= 0) return "지금";
-    var m = Math.ceil(sec / 60);
-    return "-" + (m < 1 ? 1 : m) + "분";
+    var h = LIVE_HOURS[i];
+    return (h < 10 ? "0" + h : h) + "시";
   }
 
   function liveSvgHtml() {
@@ -15020,17 +15142,22 @@ body.is-work-mode #workHead{display:block}
       html += '<line class="live-grid" x1="' + TREND_PL + '" y1="' + gy.toFixed(1) + '" x2="' + (TREND_W - TREND_PR) + '" y2="' + gy.toFixed(1) + '"/>';
       html += '<text class="live-ylab" x="' + (TREND_PL - 7) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end">' + gv + "</text>";
     }
-    for (var xl = 0; xl < LIVE_TICKS; xl += 6) {
+    var nowIdx = liveNowIndex(), hourNow = new Date().getHours();
+    for (var xl = 0; xl < LIVE_TICKS; xl += 2) {
       html += '<text class="live-xlab" x="' + trendX(xl).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">' + liveXLabel(xl) + "</text>";
     }
-    html += '<text class="live-xlab" x="' + (TREND_W - TREND_PR) + '" y="' + (TREND_H - 8) + '" text-anchor="end">지금</text>';
+    if (hourNow >= LIVE_HOURS[0] && hourNow <= LIVE_HOURS[LIVE_HOURS.length - 1]) {
+      html += '<line class="live-now-line" x1="' + trendX(nowIdx).toFixed(1) + '" y1="' + TREND_PT + '" x2="' + trendX(nowIdx).toFixed(1) + '" y2="' + baseY + '"/>';
+      html += '<text class="live-xlab live-xlab-now" x="' + trendX(nowIdx).toFixed(1) + '" y="' + (TREND_H - 8) + '" text-anchor="middle">지금</text>';
+    }
+    void nowIdx;
     for (var s = 0; s < keys.length; s++) {
       var k = keys[s], col = TREND_SERIES[k].color;
       var vals = LIVE_HIST[k] || [];
       if (!vals.length) continue;
       var calc = livePoints(vals, ref.min, ref.max), pts = calc.pts;
       var line = trendLinePath(pts);
-      var last = pts[pts.length - 1];
+      var last = pts[liveNowIndex()] || pts[pts.length - 1];
       html += '<path class="live-area" d="' + line + "L" + last[0].toFixed(1) + "," + baseY +
         "L" + pts[0][0].toFixed(1) + "," + baseY + 'Z" fill="url(#liveArea-' + k + ')"/>';
       html += '<path class="live-line" data-live-line="' + k + '" d="' + line + '" style="--lc:' + col + '" stroke="' + col + '"/>';
@@ -15041,8 +15168,10 @@ body.is-work-mode #workHead{display:block}
   }
 
   function renderLiveNow() {
-    var focus = liveFocusKey();
-    var cur = liveCurrentOf(focus), prev = LIVE_PREV[focus] || cur;
+    var focus = liveFocusKey(), idx = liveNowIndex();
+    var hist = LIVE_HIST[focus] || [];
+    var cur = hist[idx] != null ? hist[idx] : liveBaseOf(focus);
+    var prev = idx > 0 && hist[idx - 1] != null ? hist[idx - 1] : cur;
     var diff = Math.round((cur - prev) * 10) / 10;
     var idxEl = $("liveIndex");
     if (idxEl) {
@@ -15057,24 +15186,21 @@ body.is-work-mode #workHead{display:block}
     var dEl = $("liveDelta");
     if (dEl) {
       var arrow = diff > 0 ? "▲" : (diff < 0 ? "▼" : "•");
-      dEl.textContent = arrow + " " + Math.abs(diff).toFixed(1) + " · 10초 전 대비";
+      dEl.textContent = arrow + " " + (diff > 0 ? "+" : (diff < 0 ? "-" : "")) + Math.abs(diff).toFixed(1);
       dEl.className = "live-delta " + (diff > 0 ? "up" : (diff < 0 ? "down" : "flat"));
     }
     var mEl = $("liveMonth");
     if (mEl) mEl.textContent = (TREND_MONTH + 1) + "월";
     var uEl = $("liveUpdated");
-    if (uEl) {
-      var d2 = new Date();
-      uEl.textContent = pad2(d2.getHours()) + ":" + pad2(d2.getMinutes()) + ":" + pad2(d2.getSeconds()) + " 갱신";
-    }
+    if (uEl) uEl.textContent = LIVE_HOURS[idx] + "시 기준";
     var tEl = $("liveTitle");
-    if (tEl) tEl.textContent = (TREND_MONTH + 1) + "월 협력사 지원금 실시간 지수";
+    if (tEl) tEl.textContent = (TREND_MONTH + 1) + "월 지원금 만족도";
   }
 
   function renderLiveTip() {
     var tip = $("supportTrendTip");
     if (!tip) return;
-    var keys = trendVisibleKeys(), html = "<b>" + (TREND_MONTH + 1) + "월 · 지금</b>";
+    var keys = trendVisibleKeys(), html = "<b>" + (TREND_MONTH + 1) + "월 · " + LIVE_HOURS[liveNowIndex()] + "시</b>";
     for (var i = 0; i < keys.length; i++) {
       var se = TREND_SERIES[keys[i]];
       html += '<span><i style="background:' + se.color + '"></i>' + se.label + " " + liveCurrentOf(keys[i]).toFixed(1) + "</span>";
@@ -15098,8 +15224,10 @@ body.is-work-mode #workHead{display:block}
     var legend = $("supportTrendLegend");
     if (legend) {
       legend.innerHTML = trendVisibleKeys().map(function (k) {
-        var se = TREND_SERIES[k];
-        return '<span><i aria-hidden="true" style="background:' + se.color + '"></i>' + se.label + "</span>";
+        var se = TREND_SERIES[k], lKey = brandKeyOfName(se.label);
+        var lMark = lKey ? brandSvg(lKey, { kind: "mark", h: 11, mono: true })
+          : '<i aria-hidden="true" style="background:' + se.color + '"></i>';
+        return "<span>" + lMark + se.label + "</span>";
       }).join("");
     }
     return trendVisibleKeys().length;
@@ -15113,46 +15241,40 @@ body.is-work-mode #workHead{display:block}
   ];
 
   var SHARE_REAL_MIN = 10; /* 실제 접수 10건 이상일 때만 실제 분포, 그 전에는 참고 지표 */
+  /* 개통완료(정산완료 포함) 건 기준 비중 — 건수가 적으면 참고 비중 위에 가중해 반영합니다 */
+  var SHARE_PRIOR = 10;
   function carrierShareRows() {
     var counts = { lg: 0, sk: 0, kt: 0 }, total = 0;
     var all = loadLeads();
     for (var i = 0; i < all.length; i++) {
-      var k = carrierKeyOf(all[i] && all[i].carrier);
-      if (k && counts[k] != null) { counts[k]++; total++; }
+      var l = all[i];
+      if (!l || !isActiveCustomer(l)) continue;
+      var ck = carrierKeyOf(l.carrier);
+      if (ck && counts[ck] != null) { counts[ck]++; total++; }
     }
     var rows = [], j;
-    if (total >= SHARE_REAL_MIN) {
-      for (j = 0; j < SHARE_BASE.length; j++) {
-        var b = SHARE_BASE[j];
-        rows.push({ key: b.key, label: b.label, tag: b.tag, color: b.color, n: counts[b.key], pct: Math.round((counts[b.key] / total) * 100) });
-      }
-      var sum = 0;
-      for (j = 0; j < rows.length; j++) sum += rows[j].pct;
-      rows[0].pct += (100 - sum);
-      return { rows: rows, real: true, total: total };
-    }
     for (j = 0; j < SHARE_BASE.length; j++) {
-      rows.push({ key: SHARE_BASE[j].key, label: SHARE_BASE[j].label, tag: SHARE_BASE[j].tag, color: SHARE_BASE[j].color, n: 0, pct: SHARE_BASE[j].pct });
+      var b = SHARE_BASE[j];
+      rows.push({ key: b.key, label: b.label, tag: b.tag, color: b.color, n: counts[b.key], pct: b.pct });
     }
-    return { rows: rows, real: false, total: 0 };
+    if (total > 0) {
+      var denom = total + SHARE_PRIOR, sum = 0;
+      for (j = 0; j < rows.length; j++) {
+        rows[j].pct = Math.round(((counts[rows[j].key] + SHARE_PRIOR * rows[j].pct / 100) / denom) * 100);
+        sum += rows[j].pct;
+      }
+      var top = 0;
+      for (j = 1; j < rows.length; j++) if (rows[j].pct > rows[top].pct) top = j;
+      rows[top].pct = Math.max(1, rows[top].pct + (100 - sum));
+    }
+    return { rows: rows, real: total >= SHARE_REAL_MIN, total: total };
   }
 
-  /* 표시용 실시간 비중 — 기준 분포에서 ±1%p 안에서만 움직입니다 (참고 지표) */
+  /* 표시용 비중 — 개통완료 기준 값을 그대로 쓰고 임의로 흔들지 않습니다 */
   function carrierShareLiveRows(base) {
     base = base || carrierShareRows();
-    var step = LIVE_TICK % 5;
-    var raw = base.rows.map(function (r, i) {
-      var d = ((step + i * 2) % 5) - 2;   /* -2 ~ +2 */
-      return Math.max(1, r.pct + d * 0.5);
-    });
-    var sum = raw.reduce(function (a, b) { return a + b; }, 0);
-    var out = raw.map(function (v) { return Math.max(1, Math.round((v / sum) * 100)); });
-    var diff = 100 - out.reduce(function (a, b) { return a + b; }, 0);
-    var top = 0;
-    for (var i = 1; i < out.length; i++) if (out[i] > out[top]) top = i;
-    out[top] = Math.max(1, out[top] + diff);
-    return base.rows.map(function (r, i) {
-      return { key: r.key, label: r.label, tag: r.tag, color: r.color, n: r.n, pct: out[i] };
+    return base.rows.map(function (r) {
+      return { key: r.key, label: r.label, tag: r.tag, color: r.color, n: r.n, pct: r.pct };
     });
   }
 
@@ -15185,9 +15307,13 @@ body.is-work-mode #workHead{display:block}
       var rowsHtml = "";
       for (var r = 0; r < rows.length; r++) {
         var rw = rows[r];
+        var rKey = brandKeyOfName(rw.label);
+        var rMark = rKey
+          ? brandSvg(rKey, { kind: "mark", h: 13, mono: true })
+          : '<i style="background:' + rw.color + '"></i>';
         rowsHtml += '<div class="share-row" data-share-row="' + rw.key + '">' +
           '<div class="share-row-top">' +
-            '<span class="share-name"><i style="background:' + rw.color + '"></i>' + esc(rw.label) + "<em>" + esc(rw.tag) + "</em></span>" +
+            '<span class="share-name">' + rMark + esc(rw.label) + "<em>" + esc(rw.tag) + "</em></span>" +
             '<b class="share-pct">' + rw.pct + "%</b>" +
           "</div>" +
           '<div class="share-track"><span class="share-bar" style="--w:' + rw.pct + "%;background:" + rw.color + '"></span></div>' +
@@ -15198,17 +15324,25 @@ body.is-work-mode #workHead{display:block}
     var note = $("carrierShareNote");
     if (note) {
       var refLine = rows.map(function (x) { return x.label + " " + x.pct + "%"; }).join(" · ");
-      note.textContent = data.real
-        ? "저장된 실제 접수 " + data.total + "건의 통신사 분포 기준 · 표시 수치는 10초마다 갱신되는 참고 지표입니다 · 실제 지원금·요금은 상담으로 확정됩니다."
-        : "업종·규모별 선호·비교 비중 참고 지표 · 10초마다 움직이는 실시간 지표입니다 · " + refLine + " (LG U+ 주력) · 실제 지원금·요금은 조건별 상담으로 확정됩니다.";
+      note.textContent = "개통완료 기준 통신사 선택 비중 · 실제 지원금과 요금은 조건별 상담으로 확정됩니다." +
+        (data.total ? " (최근 개통완료 " + data.total + "건 반영)" : "");
     }
     return data;
   }
 
+  var LIVE_LAST_HOUR = null;
   function liveTick() {
-    liveStep();
-    renderSupportTrend();
-    renderCarrierShare();
+    var now = new Date(), hour = now.getHours();
+    if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); LIVE_LAST_HOUR = null; }
+    if (LIVE_LAST_HOUR !== hour) {
+      LIVE_LAST_HOUR = hour;
+      liveReset();
+      renderSupportTrend();
+    } else {
+      renderLiveNow();
+      renderLiveTip();
+    }
+    return hour;
   }
 
   function wireSupportTrend() {
@@ -15222,7 +15356,10 @@ body.is-work-mode #workHead{display:block}
     renderSupportTrend();
     renderCarrierShare();
     if (!LIVE_TIMER && typeof setInterval === "function") {
-      try { LIVE_TIMER = setInterval(liveTick, LIVE_STEP_MS); } catch (e) { LIVE_TIMER = null; }
+      try { LIVE_TIMER = setInterval(liveTick, LIVE_TICK_MS); } catch (e) { LIVE_TIMER = null; }
+    }
+    if (!SHARE_TIMER && typeof setInterval === "function") {
+      try { SHARE_TIMER = setInterval(function () { renderCarrierShare(); }, SHARE_REFRESH_MS); } catch (e) { SHARE_TIMER = null; }
     }
   }
 
