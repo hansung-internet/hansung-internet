@@ -7178,6 +7178,7 @@ body.is-work-mode #workHead{display:block}
       clearStaffSession();
       setMode("admin");
       toast("관리자 모드로 입장했습니다");
+      resumeGatePending();
       return true;
     }
     var st = staffByCode(v);
@@ -7187,13 +7188,16 @@ body.is-work-mode #workHead{display:block}
       setStaffSession(st);
       setMode("admin");
       toast(st.name + " " + st.role + " 계정으로 입장했습니다");
+      resumeGatePending();
       return true;
     }
     if (agencyPinMatches(v)) {
       PIN_TARGET = "agency";
       if (UPSTREAMS.length > 1) return promptAgencyPick(v);
       setActiveAgency(UPSTREAMS.length ? UPSTREAMS[0].id : "");
-      return enterAgencyMode();
+      var okAgency = enterAgencyMode();
+      if (okAgency !== false) resumeGatePending();
+      return okAgency;
     }
     var rep = null;
     if (pinMatches("sales", v)) {
@@ -7218,6 +7222,7 @@ body.is-work-mode #workHead{display:block}
     setActiveRep(rep || null);
     setMode("sales");
     toast(rep ? rep.name + " 계정으로 입장했습니다" : "협력점 모드로 입장했습니다");
+    resumeGatePending();
     return true;
   }
 
@@ -8704,6 +8709,14 @@ body.is-work-mode #workHead{display:block}
     if (p.type === "print") { openQuote(p.src || { kind: "lead" }); printQuote(); return true; }
     if (p.type === "support") { openSupportDetail(p.key); return true; }
     return false;
+  }
+
+  /* 게이트에서 로그인한 경우 — 눌렀던 상세 자료를 이어서 엽니다 */
+  function resumeGatePending() {
+    if (!GATE_PENDING) return false;
+    var p = GATE_PENDING;
+    GATE_PENDING = null;
+    return runGateAction(p);
   }
 
   /* ---------- 정확한 지원금·사은품 상세 ---------- */
@@ -16956,7 +16969,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-09T03:10:00+09:00";
+  var BUILD_VERSION = "2026-12-09T03:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
