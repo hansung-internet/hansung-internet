@@ -5711,8 +5711,8 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var n = currentNotice();
     var d = noticeDateLabel();
     var t = String(n.time || "").trim();
-    if (!d && !t) return "설치일정 추후 안내";
-    return (d || "설치일 추후 안내") + (t ? " " + t : "");
+    if (!d) return t ? "설치일 추후 안내 (" + t + ")" : "설치일정 추후 안내";
+    return d + (t ? " " + t : "");
   }
 
   /* ---------- 연락처 ---------- */
