@@ -839,12 +839,35 @@ input[type="range"]::-moz-range-thumb{
   .lead-type{background:rgba(255,122,77,.16);color:#FFB59B;border-color:rgba(255,122,77,.36)}
 }
 
-/* 세입자 안내문 문자 (영업자 보드) */
-.notice-grid{display:grid;gap:8px;margin-top:10px}
-.notice-add{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:end;margin-top:10px}
+/* 세입자 안내문 · 문자 발송 (영업자 보드) */
+.notice-sub{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.notice-sub:first-of-type{margin-top:12px}
+.notice-sub i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;flex:0 0 auto;background:var(--brand);color:#fff;font-style:normal;font-size:10px;font-weight:800}
+.notice-sub span{margin-left:auto;font-size:10.4px;font-weight:600;line-height:1.5;color:var(--muted);text-align:right}
+.notice-carriers{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.notice-carrier{display:flex;flex-direction:column;gap:2px;min-width:0;padding:9px 9px;border-radius:12px;cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--surface);transition:background-color .16s,border-color .16s,box-shadow .16s}
+.notice-carrier .nc-name{font-size:12.4px;font-weight:800;letter-spacing:-.03em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice-carrier .nc-sub{font-family:var(--font-num);font-size:9.6px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice-carrier[data-theme="lg"][aria-pressed="true"]{background:#E6007E;border-color:#E6007E}
+.notice-carrier[data-theme="kt"][aria-pressed="true"]{background:#0284C7;border-color:#0284C7}
+.notice-carrier[data-theme="sk"][aria-pressed="true"]{background:#FF6B00;border-color:#FF6B00}
+.notice-carrier[aria-pressed="true"]{box-shadow:0 10px 22px -16px rgba(15,23,42,.75)}
+.notice-carrier[aria-pressed="true"] .nc-name,.notice-carrier[aria-pressed="true"] .nc-sub{color:#fff}
+.notice-grid{display:grid;gap:8px;margin-top:8px}
+.notice-date-row{display:grid;gap:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.notice-check{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;font-weight:700;color:var(--muted)}
+.notice-check input[type="checkbox"]{width:15px;height:15px;padding:0;flex:0 0 auto;border-radius:4px;accent-color:var(--brand)}
+.notice-add{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;align-items:end;margin-top:8px}
 .notice-add .btn{white-space:nowrap}
-.notice-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.notice-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .notice-actions .btn{width:auto;padding:10px 13px;font-size:12px;border-radius:10px}
+.notice-box{margin-top:10px;padding:11px 12px;border-radius:13px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.notice-contact-modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.notice-contact-modes .chip{padding:7px 11px;font-size:11px}
+.notice-hint{margin:8px 0 0;font-size:10.6px;line-height:1.6;color:var(--muted)}
+.notice-hint b{color:var(--ink-2);font-weight:800}
+.notice-hint[data-tone="warn"]{color:#B45309;font-weight:700}
+.notice-src{margin-left:5px;padding:1px 6px;border-radius:999px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.02em;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand-strong)}
 .notice-summary{margin-top:12px;font-size:11.6px;font-weight:800;color:var(--ink-2)}
 .notice-summary span{color:var(--muted);font-weight:600}
 .notice-list{display:grid;gap:7px;margin-top:8px}
@@ -856,13 +879,76 @@ input[type="range"]::-moz-range-thumb{
 .notice-sent{margin-left:auto;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
 .notice-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .notice-item-actions .btn{width:auto;padding:8px 11px;font-size:11.5px;border-radius:9px}
+.notice-seq{margin-top:10px;padding:12px;border-radius:13px;background:color-mix(in srgb,var(--brand) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line))}
+.notice-seq[hidden]{display:none}
+.notice-seq-top{margin:0;font-size:11px;font-weight:800;color:var(--brand-strong);letter-spacing:.01em}
+.notice-seq-who{margin:3px 0 0;font-size:12.4px;font-weight:800;color:var(--ink);word-break:break-all}
+.notice-seq-who span{font-family:var(--font-num);font-size:11.6px;font-weight:700;color:var(--muted)}
+.notice-seq .notice-actions{margin-top:9px}
+.notice-msg{margin:8px 0 0;padding:11px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line);font-family:inherit;font-size:11.4px;line-height:1.72;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
+.notice-frame{margin-top:10px;padding:9px;border-radius:14px;background:#E9EDF3;border:1px solid var(--line);overflow:hidden}
+.notice-frame-in{width:100%;margin:0 auto}
 .notice-note{margin-top:10px;font-size:10.8px;line-height:1.65;color:var(--muted)}
 .notice-note b{color:var(--ink-2);font-weight:700}
 .notice-empty{padding:14px 12px;border-radius:12px;border:1px dashed var(--line);font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
-@media (min-width:640px){ .notice-grid{grid-template-columns:minmax(0,1fr) 190px} }
+.lead-field select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;letter-spacing:-.01em}
+@media (min-width:640px){ .notice-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .notice-grid .wide{grid-column:1/-1} }
 @media (prefers-color-scheme: dark){
   .notice-item.is-sent{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.32)}
   .notice-sent{background:rgba(16,185,129,.18);color:#6EE7B7;border-color:rgba(16,185,129,.34)}
+  .notice-frame{background:rgba(255,255,255,.06)}
+}
+
+/* ---------- A4 부착용 세입자 안내문 (미리보기 + 인쇄 공통 · 크기는 .np-sheet 글자에 비례) ---------- */
+.np-sheet{
+  box-sizing:border-box;width:100%;max-width:190mm;margin:0 auto;padding:1.9em 1.35em;
+  background:#fff;color:#111;border-radius:2px;
+  font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  font-size:12.4px;line-height:1.5;letter-spacing:-.01em;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  box-shadow:0 12px 30px -20px rgba(15,23,42,.5);
+}
+.np-sheet[data-theme="lg"]{--np:#E6007E;--np-title:#F9D8EE;--np-title-line:#E9A6CF}
+.np-sheet[data-theme="kt"]{--np:#0284C7;--np-title:#DCEDFB;--np-title-line:#9DC9EC}
+.np-sheet[data-theme="sk"]{--np:#FF6B00;--np-title:#FFE4D2;--np-title-line:#FFC29B}
+.np-title{margin:0;padding:.72em .85em;border:.12em solid var(--np-title-line);background:var(--np-title);text-align:center;font-size:2.2em;font-weight:900;letter-spacing:.1em;line-height:1.28;word-break:keep-all}
+.np-greet{margin:1.4em 0 0;text-align:center;font-size:1.11em;font-weight:700;word-break:keep-all}
+.np-brand{color:var(--np);font-weight:900}
+.np-addr{margin:.85em 0 0;text-align:center;font-size:1.78em;font-weight:900;color:#0033CC;letter-spacing:-.03em;line-height:1.3;word-break:keep-all}
+.np-lead{margin:1.1em 0 0;text-align:center;font-size:1.1em;font-weight:800;word-break:keep-all}
+.np-lead u{color:#0033CC;text-decoration-thickness:.12em;text-underline-offset:.14em}
+.np-sched{margin:1em 0 0;padding:.62em .55em;border:.1em solid #F5D400;background:#FFFF00;text-align:center;font-size:1.19em;font-weight:900;color:#111;word-break:keep-all}
+.np-sched b{margin-left:.7em;font-weight:900}
+.np-product{margin:1.1em 0 0;text-align:center;font-size:1.1em;font-weight:800;line-height:1.62;word-break:keep-all}
+.np-product .np-paren{font-size:.83em;font-weight:600;color:#333;letter-spacing:-.01em}
+.np-strong{color:#D40000;font-weight:900;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.14em}
+.np-contact{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1.4em;margin:1em 0 0;padding:.72em .85em;border:.1em solid #E4D98A;background:#FFFDE3}
+.np-contact-l{flex:0 0 auto;font-size:1.15em;font-weight:900;white-space:nowrap}
+.np-contact-n{display:flex;flex-direction:column;min-width:0;line-height:1.32}
+.np-contact-n span{font-family:"Segoe UI","Malgun Gothic",sans-serif;font-size:1.35em;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.np-contact-n small{margin-left:.35em;font-family:inherit;font-size:.62em;font-weight:700;color:#555;letter-spacing:0}
+.np-warn{margin:.45em 0 0;text-align:center;font-size:.85em;font-weight:700;color:#222;word-break:keep-all}
+.np-warn b{color:#D40000;font-weight:900}
+.np-ex{margin:1em 0 0;padding:.72em .85em;border:.1em solid #E4D98A;background:#FFFF99;text-align:center;font-size:1.1em;font-weight:900;line-height:1.8;word-break:keep-all}
+.np-ex p{margin:0}
+.np-ex u{text-decoration-thickness:.1em;text-underline-offset:.14em}
+.np-lunch{margin:.4em 0 0;text-align:center;font-size:.83em;font-weight:700;font-style:italic;color:#D40000}
+.np-body{margin:1.1em 0 0;text-align:center;font-size:1.04em;font-weight:600;line-height:1.85;word-break:keep-all}
+.np-strongbox{margin:.85em 0 0;padding:.72em .85em;border:.1em solid #F5D400;background:#FFFF00;text-align:center;font-size:1.1em;font-weight:900;line-height:1.8;word-break:keep-all}
+.np-strongbox u{text-decoration-thickness:.1em;text-underline-offset:.14em}
+.np-as{margin:1.4em 0 0;text-align:center;font-size:1.1em;font-weight:900}
+.np-as b{color:#D40000;font-weight:900}
+.np-sign{margin:.4em 0 0;text-align:center;font-size:1.1em;font-weight:900}
+.np-foot{margin:1.6em 0 0;text-align:center;font-size:.71em;font-weight:700;letter-spacing:.26em;color:#9AA1AC}
+@media (max-width:520px){
+  .np-sheet{font-size:11.4px;padding:1.5em 1.1em}
+  .np-title{font-size:1.86em;letter-spacing:.04em}
+  .np-addr{font-size:1.5em}
+  .np-contact-l{font-size:1.05em}
+  .np-contact-n span{font-size:1.2em}
+}
+@media print{
+  .np-sheet{max-width:none;width:100%;font-size:10.4pt;padding:0}
 }
 .btn-solid{
   background:var(--brand);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;
@@ -1570,6 +1656,7 @@ button.doc-badge.miss{cursor:default}
 
 /* ---------- 견적서 PDF (고객용 · 인쇄/PDF) ---------- */
 #quotePrintSheet{display:none}
+#noticePrintSheet{display:none}
 .qp-sheet{
   --qp:#E6007E;
   background:#fff;color:#111827;padding:0;
@@ -1784,11 +1871,15 @@ body{font-variant-numeric:tabular-nums}
 @media print{
   @page{size:A4;margin:12mm}
   html,body{background:#fff !important;overflow:visible !important;height:auto !important}
-  body>*:not(#quotePrintSheet):not(#invoicePrintSheet){display:none !important}
+  body>*:not(#quotePrintSheet):not(#invoicePrintSheet):not(#noticePrintSheet){display:none !important}
   #quotePrintSheet{display:block !important}
   #invoicePrintSheet{display:none !important}
   body.print-invoice #quotePrintSheet{display:none !important}
   body.print-invoice #invoicePrintSheet{display:block !important}
+  body.print-notice #quotePrintSheet,body.print-notice #invoicePrintSheet{display:none !important}
+  body.print-notice #noticePrintSheet{display:block !important}
+  body.print-notice .np-sheet{width:100% !important;min-height:0 !important;margin:0 !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important}
+  .np-sheet{break-inside:avoid}
   .qp-sheet{box-shadow:none !important;padding:0 !important}
   .qp-logo,.inv-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qp-table tr,.qp-price{break-inside:avoid}
@@ -4000,15 +4091,47 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       </div>
       <div class="staff-panel" id="staffNotice" hidden>
         <div class="staff-head">
-          <h3>세입자 안내문 문자</h3>
-          <span class="staff-note">호실·연락처를 넣으면 그 직원 안내문이 채워진 문자 앱이 열립니다</span>
+          <h3>세입자 안내문 · 문자 발송</h3>
+          <span class="staff-note" id="noticeCarrierNote">LG U+ 기준 · A/S 1644-1774</span>
         </div>
+
+        <p class="notice-sub"><i>1</i>통신사 선택<span>제목·본문·설치팀·A/S 번호가 자동으로 바뀝니다</span></p>
+        <div class="notice-carriers" id="noticeCarrier" role="group" aria-label="통신사 선택">
+          <button type="button" class="notice-carrier" data-notice-carrier="lg" data-theme="lg" aria-pressed="true"><span class="nc-name">LG U+</span><span class="nc-sub">A/S 1644-1774</span></button>
+          <button type="button" class="notice-carrier" data-notice-carrier="kt" data-theme="kt" aria-pressed="false"><span class="nc-name">KT</span><span class="nc-sub">A/S 100</span></button>
+          <button type="button" class="notice-carrier" data-notice-carrier="sk" data-theme="sk" aria-pressed="false"><span class="nc-name">SK브로드밴드</span><span class="nc-sub">A/S 106</span></button>
+        </div>
+
+        <p class="notice-sub"><i>2</i>현장 정보<span>건물명·주소·설치일·상품</span></p>
         <div class="notice-grid">
-          <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: 한빛원룸" autocomplete="organization"></label>
-          <label class="lead-field"><span>설치·개통 안내일 (선택)</span><input type="date" id="noticeDate"></label>
+          <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: 에코하우스" autocomplete="organization"></label>
+          <label class="lead-field"><span>건물 주소</span><input type="text" id="noticeAddress" placeholder="예: 대산읍 탑골1길 47-5(대산리151-194)"></label>
+          <div class="lead-field"><span>설치·개통일 (달력)</span>
+            <div class="notice-date-row">
+              <input type="date" id="noticeDate">
+              <span class="notice-check"><input type="checkbox" id="noticeWeekday" checked><span>요일 표기</span></span>
+            </div>
+          </div>
+          <label class="lead-field"><span>설치 시간</span><input type="text" id="noticeTime" placeholder="예: 10시30분~14시"></label>
+          <label class="lead-field wide"><span>날짜 직접 표기 (선택 · 비우면 달력에서 자동)</span><input type="text" id="noticeDateText" placeholder="예: 26년 12월 1일 (화)"></label>
+          <label class="lead-field wide"><span>설치 상품</span><input type="text" id="noticeProduct"></label>
         </div>
-        <label class="lead-field wide" style="margin-top:8px"><span>안내문 템플릿 (자동 입력 · 수정 가능) — {건물명} {호실} {안내일} {영업자명} {전화}</span>
-          <textarea id="noticeTemplate" rows="7" spellcheck="false"></textarea></label>
+
+        <p class="notice-sub"><i>3</i>개통 안내 및 문의 연락처<span>문자 본문과 A4 안내문 양쪽에 그대로 들어갑니다</span></p>
+        <div class="notice-box">
+          <div class="notice-grid">
+            <label class="lead-field"><span>본사 개통실</span><input type="tel" id="noticeHqPhone" inputmode="tel" placeholder="010-6324-4229"></label>
+            <label class="lead-field"><span>담당 영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+          </div>
+          <div class="notice-contact-modes" id="noticeContactMode" role="group" aria-label="연락처 표기 방식">
+            <button type="button" class="chip" data-notice-contact="both" aria-pressed="true">본사 + 담당 영업자</button>
+            <button type="button" class="chip" data-notice-contact="agent" aria-pressed="false">담당 영업자만</button>
+            <button type="button" class="chip" data-notice-contact="hq" aria-pressed="false">본사만</button>
+          </div>
+          <p class="notice-hint" id="noticeContactHint"></p>
+        </div>
+
+        <p class="notice-sub"><i>4</i>세입자 호실·연락처<span>추가하면 그 호실용 문자·안내문이 바로 만들어집니다</span></p>
         <div class="notice-add">
           <label class="lead-field"><span>호실</span><input type="text" id="noticeRoom" placeholder="201호"></label>
           <label class="lead-field"><span>연락처</span><input type="tel" id="noticePhone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
@@ -4023,11 +4146,34 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         </div>
         <p class="notice-summary" id="noticeSummary"><span>아직 추가된 세입자가 없습니다.</span></p>
         <div class="notice-list" id="noticeList"></div>
-        <div class="notice-actions">
-          <a class="btn btn-solid" id="noticeAll" href="#">전체 연락처 일괄 문자 열기</a>
+        <div class="notice-box">
+          <div class="notice-grid"><label class="lead-field wide"><span>건물별로 저장한 세입자 목록</span><select id="noticeSaved" aria-label="저장된 건물 목록"><option value="">저장된 건물이 없습니다</option></select></label></div>
+          <div class="notice-actions">
+            <button type="button" class="btn btn-outline" id="noticeSaveBtn">현재 건물 저장</button>
+            <button type="button" class="btn btn-outline" id="noticeLoadBtn">불러오기</button>
+            <button type="button" class="btn btn-outline" id="noticeForgetBtn">저장 삭제</button>
+          </div>
         </div>
-        <p class="notice-note">버튼을 누르면 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. 완전 자동 일괄 발송은 추후 서버 문자 API 연동 시 지원됩니다.</p>
-        <p class="notice-note">입력한 호실·연락처는 이 브라우저에만 저장됩니다. 발송은 영업자 휴대폰에서 직접 확인 후 진행해 주세요.</p>
+
+        <p class="notice-sub"><i>5</i>문자 발송<span>휴대폰 문자 앱이 문구가 채워진 채로 열립니다</span></p>
+        <div class="notice-actions">
+          <a class="btn btn-solid" id="noticeAll" href="#">전체 일괄 문자 열기</a>
+          <button type="button" class="btn btn-outline" id="noticeSeqBtn">순차 발송 모드</button>
+          <button type="button" class="btn btn-outline" id="noticeCopyAll">단체 문구 복사</button>
+        </div>
+        <div class="notice-seq" id="noticeSeqBox" hidden></div>
+        <p class="notice-hint">문자 문구 미리보기 · <b id="noticeLen">0자</b> <span id="noticeLenNote"></span></p>
+        <pre class="notice-msg" id="noticeMsg"></pre>
+
+        <p class="notice-sub"><i>6</i>A4 부착용 안내문<span>엘리베이터·현관 게시용 · 인쇄/PDF 저장</span></p>
+        <div class="notice-actions">
+          <button type="button" class="btn btn-solid" id="noticePrint">인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-outline" id="noticeSheetCopy">안내문 문구 복사</button>
+        </div>
+        <div class="notice-frame" id="noticeFrame"><div class="notice-frame-in" id="noticeSheetBox"></div></div>
+
+        <p class="notice-note">버튼을 누르면 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. 완전 자동 일괄 발송은 추후 서버 문자 API(<b>smsApiUrl</b>) 연동 시 지원됩니다.</p>
+        <p class="notice-note">입력한 호실·연락처·연락처 설정은 이 브라우저에만 저장됩니다. 발송은 영업자 휴대폰에서 직접 확인 후 진행해 주세요.</p>
         <div class="copy-box" id="noticeCopyBox" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
       </div>
     </section>
@@ -4661,6 +4807,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
 </div>
 
 <div id="quotePrintSheet" aria-hidden="true"></div>
+<div id="noticePrintSheet" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -5411,17 +5558,31 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   /* ============================================================
-     NOTICE — 세입자 안내문 문자 (영업자 보드 · 직원 전용)
-     호실·연락처를 모아 SMS 앱을 안내문이 채워진 채로 엽니다.
+     NOTICE — 세입자 안내문 · 문자 발송 (영업자 보드 · 직원 전용)
+     · 통신사(LG U+ / KT / SK브로드밴드)를 고르면 제목·본문·설치팀·
+       A/S 고객센터 번호가 자동으로 바뀝니다.
+     · 건물명·주소·설치일·상품과 담당 연락처를 넣으면 세입자별 문자
+       본문과 A4 부착용 안내문이 즉시 만들어집니다.
+     · 호실·연락처를 모아 순차/일괄로 문자 앱을 열고, A4 안내문은
+       인쇄·PDF로 저장합니다.
+     · 실제 무인 자동 발송은 문자 API(smsApiUrl) 연동 훅이 채워지면
+       동작하도록 자리를 비워 두었습니다.
      저장은 브라우저(localStorage)에 영업자별로 나누어 보관합니다.
      ============================================================ */
   var NOTICE_KEY = "hansung.quote.notice.v1";
-  var NOTICE_DEFAULT_TEMPLATE = "[한성정보통신] {건물명} {호실} 입주민님 안녕하세요.\n" +
-    "건물 인터넷·TV 단체 개통 안내드립니다.\n\n" +
-    "· 개통 예정일: {안내일}\n" +
-    "· 설치: 전 세대 방문 설치 (설치비 무상)\n" +
-    "· 요금: 3년 약정 기준, 지원금은 상담으로 확정\n\n" +
-    "문의: 담당 {영업자명} · {전화}";
+  var NOTICE_SMS_KEY = "hansung.quote.notice.smsapi.v1";
+  var NOTICE_HQ_PHONE = "010-6324-4229";
+  var NOTICE_AGENT_FALLBACK = "010-7773-0200";
+  var NOTICE_DEFAULT_PRODUCT = "500M 인터넷, UHD 셋탑(모든 OTT계정은 사용자 본인 계정 사용), WIFI";
+  var NOTICE_DEFAULT_TIME = "10시30분~14시";
+  var NOTICE_WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var NOTICE_CARRIERS = {
+    lg: { key: "lg", name: "LG U+", theme: "lg", as: "1644-1774", asLabel: "LG U+ A/S 고객센터" },
+    kt: { key: "kt", name: "KT", theme: "kt", as: "100", asLabel: "KT A/S 고객센터" },
+    sk: { key: "sk", name: "SK브로드밴드", theme: "sk", as: "106", asLabel: "SK브로드밴드 A/S 고객센터" }
+  };
+  /* 문자 API 연동 훅 — url이 채워지면 자동 발송으로 전환할 자리 (지금은 문자 앱 열기) */
+  var NOTICE_SMS_API = { url: "", key: "", sender: "", auto: false };
   var NOTICE_STORE = null;
 
   function noticeOwnerKey() {
@@ -5432,7 +5593,14 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   }
 
   function emptyNotice() {
-    return { building: "", date: "", template: NOTICE_DEFAULT_TEMPLATE, tenants: [] };
+    return {
+      carrier: "lg",
+      building: "", address: "",
+      date: "", dateText: "", weekday: true, time: NOTICE_DEFAULT_TIME,
+      product: NOTICE_DEFAULT_PRODUCT,
+      hqPhone: NOTICE_HQ_PHONE, agentPhone: "", contactMode: "both",
+      tenants: [], buildings: {}, seq: false
+    };
   }
 
   function noticeStore() {
@@ -5442,6 +5610,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var parsed = null;
     try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = null; }
     NOTICE_STORE = (parsed && typeof parsed === "object" && parsed.owners) ? parsed : { owners: {} };
+    if (!NOTICE_STORE.owners) NOTICE_STORE.owners = {};
     return NOTICE_STORE;
   }
 
@@ -5449,9 +5618,25 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var store = noticeStore();
     var key = noticeOwnerKey();
     if (!store.owners[key]) store.owners[key] = emptyNotice();
-    var n = store.owners[key];
-    if (!(n.tenants instanceof Array)) n.tenants = [];
-    if (n.template == null) n.template = NOTICE_DEFAULT_TEMPLATE;
+    var n = store.owners[key], d = emptyNotice(), changed = false;
+    for (var k in d) {
+      if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+      if (n[k] === undefined) {
+        n[k] = (d[k] instanceof Array) ? [] : ((d[k] && typeof d[k] === "object") ? {} : d[k]);
+        changed = true;
+      }
+    }
+    if (!(n.tenants instanceof Array)) { n.tenants = []; changed = true; }
+    if (!n.buildings || typeof n.buildings !== "object" || n.buildings instanceof Array) { n.buildings = {}; changed = true; }
+    if (!NOTICE_CARRIERS[n.carrier]) { n.carrier = "lg"; changed = true; }
+    if (["both", "agent", "hq"].indexOf(n.contactMode) < 0) { n.contactMode = "both"; changed = true; }
+    /* 영업자 계정에 등록된 연락처가 있으면 담당 연락처 기본값으로 자동 채움
+       (영업자가 직접 지운 경우에는 다시 채우지 않습니다) */
+    if (!n.agentPhone && !n.agentEdited) {
+      var auto = noticeAgentDefault();
+      if (auto) { n.agentPhone = auto; n.agentAuto = true; changed = true; }
+    }
+    if (changed) persistNotice();
     return n;
   }
 
@@ -5460,30 +5645,221 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     catch (e) { return false; }
   }
 
-  function noticeDateLabel(v) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
-    if (!m) return String(v || "");
-    return Number(m[1]) + "년 " + Number(m[2]) + "월 " + Number(m[3]) + "일";
-  }
-
-  function noticeRepName() {
-    if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.name) return ACTIVE_REP.name;
-    return (CONFIG.company && CONFIG.company.name) || "한성정보통신";
-  }
-
-  /* {건물명} {호실} {안내일} {영업자명} {전화} 치환 — general=true면 호실 생략(단체 문자) */
-  function noticeTextFor(room, general) {
+  function noticeCarrier() {
     var n = currentNotice();
-    var out = String(n.template || NOTICE_DEFAULT_TEMPLATE)
-      .split("{건물명}").join(String(n.building || "건물명"))
-      .split("{호실}").join(general ? "" : String(room || ""))
-      .split("{안내일}").join(n.date ? noticeDateLabel(n.date) : "추후 안내")
-      .split("{영업자명}").join(noticeRepName())
-      .split("{전화}").join(String((CONFIG.company && CONFIG.company.phone) || "1833-8859"));
-    if (general) out = out.replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n");
-    return out.trim();
+    return NOTICE_CARRIERS[n.carrier] || NOTICE_CARRIERS.lg;
   }
 
+  function setNoticeCarrier(key) {
+    var n = currentNotice();
+    if (!NOTICE_CARRIERS[key]) return false;
+    n.carrier = key;
+    persistNotice();
+    renderNotice();
+    return true;
+  }
+
+  function noticeSmsApi() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(NOTICE_SMS_KEY); } catch (e) { raw = null; }
+    var o = null;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    if (o && typeof o === "object") {
+      NOTICE_SMS_API.url = String(o.url || "");
+      NOTICE_SMS_API.key = String(o.key || "");
+      NOTICE_SMS_API.sender = String(o.sender || "");
+      NOTICE_SMS_API.auto = !!o.auto;
+    }
+    return NOTICE_SMS_API;
+  }
+
+  function setNoticeSmsApi(cfg) {
+    cfg = cfg || {};
+    try { window.localStorage.setItem(NOTICE_SMS_KEY, JSON.stringify(cfg)); return true; }
+    catch (e) { return false; }
+  }
+
+  /* ---------- 날짜·일정 ---------- */
+  function noticeDateParts(v) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(v == null ? "" : v).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), day = Number(m[3]);
+    if (!y || mo < 1 || mo > 12 || day < 1 || day > 31) return null;
+    return { y: y, m: mo, d: day, w: new Date(y, mo - 1, day).getDay() };
+  }
+
+  /* "26년 12월 1일 (화)" — 직접 입력이 있으면 그 표기를 그대로 씁니다. */
+  function noticeDateLabel(v) {
+    var n = currentNotice();
+    var txt = String(n.dateText || "").trim();
+    if (txt) return txt;
+    var p = noticeDateParts(n.date);
+    if (!p) return "";
+    var week = (n.weekday === false) ? "" : " (" + NOTICE_WEEK[p.w] + ")";
+    return String(p.y).slice(-2) + "년 " + p.m + "월 " + p.d + "일" + week;
+  }
+
+  /* "12월 1일" — 철거 안내·예시 문장에 쓰는 짧은 표기 */
+  function noticeShortDate() {
+    var n = currentNotice();
+    var p = noticeDateParts(n.date);
+    if (!p) return String(n.dateText || "").trim();
+    return p.m + "월 " + p.d + "일";
+  }
+
+  function noticeSchedule() {
+    var n = currentNotice();
+    var d = noticeDateLabel();
+    var t = String(n.time || "").trim();
+    if (!d && !t) return "설치일정 추후 안내";
+    return (d || "설치일 추후 안내") + (t ? " " + t : "");
+  }
+
+  /* ---------- 연락처 ---------- */
+  function noticeAgentDefault() {
+    if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP) {
+      if (!ACTIVE_REP.phone) return "";
+      return normalizePhone(ACTIVE_REP.phone) || loosePhone(ACTIVE_REP.phone);
+    }
+    return NOTICE_AGENT_FALLBACK;
+  }
+
+  function noticeContactList() {
+    var n = currentNotice();
+    var hq = String(n.hqPhone || "").trim();
+    var ag = String(n.agentPhone || "").trim();
+    var mode = n.contactMode || "both";
+    var out = [];
+    if (mode !== "agent" && hq) out.push({ label: "본사 개통실", tel: hq });
+    if (mode !== "hq" && ag) out.push({ label: "담당", tel: ag });
+    return out;
+  }
+
+  /* ---------- 문자 본문 ---------- */
+  function noticeBuildingName() {
+    var n = currentNotice();
+    return String(n.building || "").trim() || "건물";
+  }
+
+  function noticeMessage(room, general) {
+    var n = currentNotice();
+    var c = noticeCarrier();
+    var bname = noticeBuildingName();
+    var addr = String(n.address || "").trim();
+    var product = String(n.product || "").trim() || NOTICE_DEFAULT_PRODUCT;
+    var roomTxt = general ? "○○호" : (String(room || "").trim() || "○○호");
+    var nums = noticeContactList();
+    var sock = noticeShortDate() || "설치일";
+    var lines = [];
+    lines.push("[통신사 교체 설치 안내]", "");
+    lines.push("안녕하십니까, " + c.name + " 인터넷 설치팀입니다.");
+    lines.push(bname + (addr ? " (" + addr + ")" : ""), "");
+    lines.push("인터넷 약정이 종료되어 " + c.name + "로 신규 설치 안내드립니다.", "");
+    lines.push("■ 설치일정: " + noticeSchedule());
+    lines.push("■ 상품: " + product);
+    lines.push("- " + bname + " 모든 세대 설치 방문 예정입니다.");
+    lines.push("- " + sock + " 기존 통신사 철거로 미설치 시 인터넷·IPTV·WIFI 사용이 불가합니다.", "");
+    lines.push("▶ 개통 안내 및 문의");
+    if (nums.length) {
+      for (var i = 0; i < nums.length; i++) lines.push(nums[i].tel + " (" + nums[i].label + ")");
+    } else {
+      lines.push(noticeHqOrCompany() + " (본사 개통실)");
+    }
+    lines.push("");
+    lines.push("[댁에 계실 때] " + bname + " " + roomTxt + "-11시");
+    lines.push("[부재이실 때] " + bname + " " + roomTxt + "-비밀번호");
+    lines.push("* 12시~13시는 설치매니저 점심시간으로 방문 설치가 어렵습니다.", "");
+    lines.push("상기 번호로 연락 주셔야 기존 통신사 철거 및 신규 교체가 진행되며, 작업시간은 한 세대당 통상 20분 전후 소요됩니다.");
+    lines.push("단체 건물 특성상 하루에 철거·설치가 진행되어야 모든 세대 정상 사용이 가능한 점 양해 부탁드립니다.", "");
+    lines.push("장애발생시 " + c.asLabel + ": " + c.as);
+    lines.push("감사합니다. " + c.name + " 설치팀");
+    return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function noticeHqOrCompany() {
+    var n = currentNotice();
+    return String(n.hqPhone || "").trim() || String((CONFIG.company && CONFIG.company.phone) || "1833-8859");
+  }
+
+  /* ---------- A4 부착용 안내문 ---------- */
+  function noticeProductHtml(product) {
+    var s = String(product || "");
+    var m = /^(.*?)\(([^()]*)\)(.*)$/.exec(s);
+    if (!m) return esc(s);
+    return esc(m[1]) + '<span class="np-paren">(' + esc(m[2]) + ")</span>" + esc(m[3]);
+  }
+
+  function noticeSheetNumHtml() {
+    var nums = noticeContactList();
+    if (!nums.length) return "<span>" + esc(noticeHqOrCompany()) + "</span>";
+    return nums.map(function (x) {
+      return "<span>" + esc(x.tel) + (nums.length > 1 ? "<small>" + esc(x.label) + "</small>" : "") + "</span>";
+    }).join("");
+  }
+
+  function noticeSheetHtml() {
+    var n = currentNotice();
+    var c = noticeCarrier();
+    var bname = noticeBuildingName();
+    var addr = String(n.address || "").trim() || bname;
+    var product = String(n.product || "").trim() || NOTICE_DEFAULT_PRODUCT;
+    var sock = noticeShortDate() || "설치일";
+    var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
+    var tag = ' class="np-sheet" data-theme="' + esc(c.theme) + '"';
+    return '<div' + tag + ">" +
+      '<h1 class="np-title">[ 통신사 교체 설치 안내 ]</h1>' +
+      '<p class="np-greet">안녕하십니까, <b class="np-brand">' + esc(c.name) + "</b> 인터넷 설치팀 입니다.</p>" +
+      '<p class="np-addr">' + esc(addr) + "</p>" +
+      '<p class="np-lead">인터넷 약정이 종료되어 <b class="np-brand">' + esc(c.name) + ' </b>로 <u>신규 설치</u> 안내 드립니다.</p>' +
+      '<p class="np-sched">설치일정<b>' + esc(noticeSchedule()) + "</b></p>" +
+      '<p class="np-product">' + noticeProductHtml(product) + '를<br><b class="np-strong">건물 내 모든 세대</b>에 설치 방문 예정입니다.</p>' +
+      '<div class="np-contact"><span class="np-contact-l">▶개통 안내 및 문의 :</span><span class="np-contact-n">' +
+        noticeSheetNumHtml() + "</span></div>" +
+      '<p class="np-warn">' + esc(sock) + ' 기존 통신사 철거로 미설치 시 인터넷, IPTV, WIFI <b>사용이 불가</b>합니다.</p>' +
+      '<div class="np-ex"><p>' + esc(sock) + " <u>댁에 계실때 예시:</u> [" + esc(bname) + ", " + esc(roomEx) + "-11시]</p>" +
+        "<p><u>부재이실때 예시:</u> [" + esc(bname) + ", " + esc(roomEx) + "-비밀번호]</p></div>" +
+      '<p class="np-lunch">*12시~13시는 설치매니저 점심시간으로 설치 방문이 어렵습니다.</p>' +
+      '<p class="np-body">상기 번호로 연락을 주셔야 기존 통신사 철거 및 신규 교체 진행되며 작업시간은 한 세대당 통상 20분 전후 소요됩니다.</p>' +
+      '<p class="np-body">원활한 설치를 위한 모든 세대의 협조 감사드리오며,</p>' +
+      '<p class="np-strongbox">단체 건물 특성상 하루에 철거 및 설치 진행되어야 <u>모든 세대 정상 사용이 가능한 점</u> 양해 부탁드립니다.</p>' +
+      '<p class="np-as">장애발생시 A/S 고객센터: <b>' + esc(c.as) + "</b></p>" +
+      '<p class="np-sign">감사합니다. <b class="np-brand">' + esc(c.name) + " 설치팀</b></p>" +
+      '<p class="np-foot">HANSEONG TELECOM</p>' +
+      "</div>";
+  }
+
+  /* 카톡·게시판에 붙여 넣을 줄글 버전 */
+  function noticeSheetText() {
+    var n = currentNotice();
+    var c = noticeCarrier();
+    var bname = noticeBuildingName();
+    var addr = String(n.address || "").trim() || bname;
+    var product = String(n.product || "").trim() || NOTICE_DEFAULT_PRODUCT;
+    var sock = noticeShortDate() || "설치일";
+    var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
+    var nums = noticeContactList();
+    var tel = nums.length ? nums.map(function (x) { return x.tel; }).join(" / ") : noticeHqOrCompany();
+    return [
+      "[ 통신사 교체 설치 안내 ]", "",
+      "안녕하십니까, " + c.name + " 인터넷 설치팀 입니다.",
+      addr, "",
+      "인터넷 약정이 종료되어 " + c.name + "로 신규 설치 안내 드립니다.", "",
+      "설치일정 " + noticeSchedule(), "",
+      product + "를", "건물 내 모든 세대에 설치 방문 예정입니다.", "",
+      "▶개통 안내 및 문의 : " + tel,
+      sock + " 기존 통신사 철거로 미설치 시 인터넷, IPTV, WIFI 사용이 불가합니다.", "",
+      sock + " 댁에 계실때 예시: [" + bname + ", " + roomEx + "-11시]",
+      "부재이실때 예시: [" + bname + ", " + roomEx + "-비밀번호]",
+      "*12시~13시는 설치매니저 점심시간으로 설치 방문이 어렵습니다.", "",
+      "상기 번호로 연락을 주셔야 기존 통신사 철거 및 신규 교체 진행되며 작업시간은 한 세대당 통상 20분 전후 소요됩니다.",
+      "원활한 설치를 위한 모든 세대의 협조 감사드리오며,",
+      "단체 건물 특성상 하루에 철거 및 설치 진행되어야 모든 세대 정상 사용이 가능한 점 양해 부탁드립니다.", "",
+      "장애발생시 A/S 고객센터: " + c.as,
+      "감사합니다. " + c.name + " 설치팀"
+    ].join("\n");
+  }
+
+  /* ---------- 문자 링크 ---------- */
   function smsHref(numbers, body) {
     var list = (numbers instanceof Array ? numbers : [numbers]).map(function (v) {
       return String(v == null ? "" : v).replace(/[^\d]/g, "");
@@ -5492,27 +5868,228 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     return "sms:" + list.join(",") + "?body=" + encodeURIComponent(body || "");
   }
 
+  /* ---------- 순차 발송 ---------- */
+  function noticeSeqIndex(n) {
+    n = n || currentNotice();
+    for (var i = 0; i < n.tenants.length; i++) if (!n.tenants[i].sent) return i;
+    return -1;
+  }
+
+  function startNoticeSeq() {
+    var n = currentNotice();
+    if (!n.tenants.length) {
+      toast("먼저 호실·연락처를 추가하세요");
+      return { ok: false, msg: "세입자 없음" };
+    }
+    var idx = noticeSeqIndex(n);
+    if (idx < 0) {
+      n.seq = false;
+      persistNotice();
+      renderNotice();
+      toast("모든 세대 발송 완료 상태입니다");
+      return { ok: false, done: true };
+    }
+    n.seq = true;
+    persistNotice();
+    renderNotice();
+    toast("순차 발송을 시작합니다 · " + n.tenants[idx].room + "부터");
+    return { ok: true, index: idx };
+  }
+
+  function stopNoticeSeq() {
+    var n = currentNotice();
+    n.seq = false;
+    persistNotice();
+    renderNotice();
+    toast("순차 발송을 종료했습니다");
+    return { ok: true };
+  }
+
+  function skipNoticeSeq() {
+    var n = currentNotice();
+    var i = noticeSeqIndex(n);
+    if (i < 0) return { ok: false };
+    var last = n.tenants.splice(i, 1)[0];
+    n.tenants.push(last);
+    persistNotice();
+    renderNotice();
+    toast(last.room + " 을(를) 목록 맨 뒤로 보냈습니다");
+    return { ok: true, room: last.room };
+  }
+
+  function markNoticeSent(idx, sent) {
+    var n = currentNotice();
+    var t = n.tenants[idx];
+    if (!t) return false;
+    t.sent = (sent === undefined) ? !t.sent : !!sent;
+    if (t.sent) t.sentAt = stampNow();
+    persistNotice();
+    return true;
+  }
+
+  /* ---------- 건물별 저장 ---------- */
+  function noticeSavedNames() {
+    var n = currentNotice(), out = [];
+    for (var k in n.buildings) if (Object.prototype.hasOwnProperty.call(n.buildings, k)) out.push(k);
+    return out.sort();
+  }
+
+  function noticeSnapshot() {
+    var n = currentNotice();
+    return {
+      address: n.address, carrier: n.carrier, date: n.date, dateText: n.dateText,
+      weekday: n.weekday, time: n.time, product: n.product,
+      hqPhone: n.hqPhone, agentPhone: n.agentPhone, contactMode: n.contactMode,
+      tenants: clone(n.tenants), at: stampNow()
+    };
+  }
+
+  function saveNoticeBuilding() {
+    var n = currentNotice();
+    var name = String(n.building || "").trim();
+    if (!name) { toast("건물명을 먼저 입력하세요"); return { ok: false, msg: "건물명 없음" }; }
+    n.buildings[name] = noticeSnapshot();
+    persistNotice();
+    renderNotice();
+    toast(name + " 세입자 목록을 저장했습니다");
+    return { ok: true, name: name };
+  }
+
+  function loadNoticeBuilding(name) {
+    var n = currentNotice();
+    var name2 = String(name || "").trim() || String(n.building || "").trim();
+    var s = n.buildings[name2];
+    if (!s) { toast("저장된 건물을 선택하세요"); return { ok: false }; }
+    n.building = name2;
+    n.address = String(s.address || "");
+    n.carrier = NOTICE_CARRIERS[s.carrier] ? s.carrier : n.carrier;
+    n.date = String(s.date || "");
+    n.dateText = String(s.dateText || "");
+    n.weekday = s.weekday !== false;
+    n.time = String(s.time || "");
+    n.product = String(s.product || NOTICE_DEFAULT_PRODUCT);
+    n.hqPhone = String(s.hqPhone || NOTICE_HQ_PHONE);
+    n.agentPhone = String(s.agentPhone || "");
+    n.contactMode = ["both", "agent", "hq"].indexOf(s.contactMode) >= 0 ? s.contactMode : "both";
+    n.tenants = (s.tenants instanceof Array) ? clone(s.tenants) : [];
+    n.seq = false;
+    persistNotice();
+    renderNotice();
+    toast(name2 + " 세입자 " + n.tenants.length + "명을 불러왔습니다");
+    return { ok: true, name: name2, count: n.tenants.length };
+  }
+
+  function forgetNoticeBuilding(name) {
+    var n = currentNotice();
+    var name2 = String(name || "").trim();
+    if (!name2 || !n.buildings[name2]) { toast("삭제할 저장 건물을 선택하세요"); return { ok: false }; }
+    delete n.buildings[name2];
+    persistNotice();
+    renderNotice();
+    toast(name2 + " 저장을 삭제했습니다");
+    return { ok: true };
+  }
+
+  /* ---------- 화면 ---------- */
+  function noticeSetValue(el, v) {
+    if (el && String(el.value == null ? "" : el.value) !== String(v == null ? "" : v)) el.value = v;
+  }
+
+  function renderNoticeSeqBox() {
+    var box = $("noticeSeqBox"), n = currentNotice();
+    if (!box) return;
+    if (!n.seq) { box.hidden = true; box.innerHTML = ""; return; }
+    var i = noticeSeqIndex(n);
+    var left = n.tenants.filter(function (t) { return !t.sent; }).length;
+    box.hidden = false;
+    if (i < 0) {
+      box.innerHTML = '<p class="notice-seq-top">순차 발송 완료</p>' +
+        '<p class="notice-seq-who">모든 세대 발송 완료 ✓</p>' +
+        '<div class="notice-actions"><button type="button" class="btn btn-outline" data-notice-seqstop="1">순차 발송 종료</button></div>';
+    } else {
+      var t = n.tenants[i];
+      box.innerHTML = '<p class="notice-seq-top">순차 발송 · 남은 ' + left + "명 / 전체 " + n.tenants.length + "명</p>" +
+        '<p class="notice-seq-who">' + esc(t.room) + ' <span>' + esc(t.phone) + "</span></p>" +
+        '<div class="notice-actions">' +
+          '<a class="btn btn-solid" id="noticeSeqOpen" href="' + esc(smsHref(t.phone, noticeMessage(t.room))) + '">' + esc(t.room) + " 문자 열기</a>" +
+          '<button type="button" class="btn btn-outline" data-notice-seqskip="1">건너뛰기</button>' +
+          '<button type="button" class="btn btn-outline" data-notice-seqstop="1">종료</button>' +
+        "</div>" +
+        '<p class="notice-hint">문자 앱에서 보내고 이 화면으로 돌아오면 다음 호실이 대기합니다. <b>문자 열기</b>를 누른 호실은 발송 완료로 표시됩니다.</p>';
+    }
+    if ($("noticeSeqOpen")) {
+      $("noticeSeqOpen").addEventListener("click", function () {
+        markNoticeSent(i, true);
+        /* 문자 앱으로 넘어가는 기본 동작을 막지 않도록 그린은 다음 틱에 */
+        if (typeof setTimeout === "function") setTimeout(function () { renderNotice(); }, 0);
+        else renderNotice();
+      });
+    }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-seqskip]"), function (b) {
+      b.addEventListener("click", function () { skipNoticeSeq(); });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-seqstop]"), function (b) {
+      b.addEventListener("click", function () { stopNoticeSeq(); });
+    });
+  }
+
   function renderNotice() {
     var box = $("noticeList");
     if (!box) return;
     var n = currentNotice();
-    if ($("noticeBuilding") && $("noticeBuilding").value !== n.building) $("noticeBuilding").value = n.building;
-    if ($("noticeDate") && $("noticeDate").value !== n.date) $("noticeDate").value = n.date;
-    if ($("noticeTemplate") && $("noticeTemplate").value !== n.template) $("noticeTemplate").value = n.template;
+    var c = noticeCarrier();
 
+    Array.prototype.forEach.call(document.querySelectorAll("[data-notice-carrier]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-notice-carrier") === n.carrier ? "true" : "false");
+    });
+    if ($("noticeCarrierNote")) $("noticeCarrierNote").textContent = c.name + " 기준 · A/S " + c.as;
+
+    noticeSetValue($("noticeBuilding"), n.building);
+    noticeSetValue($("noticeAddress"), n.address);
+    noticeSetValue($("noticeDate"), n.date);
+    noticeSetValue($("noticeDateText"), n.dateText);
+    noticeSetValue($("noticeTime"), n.time);
+    noticeSetValue($("noticeProduct"), n.product);
+    noticeSetValue($("noticeHqPhone"), n.hqPhone);
+    noticeSetValue($("noticeAgentPhone"), n.agentPhone);
+    if ($("noticeWeekday")) $("noticeWeekday").checked = (n.weekday !== false);
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-notice-contact]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-notice-contact") === n.contactMode ? "true" : "false");
+    });
+    if ($("noticeAgentSrc")) {
+      var repTel = (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.phone) ? (normalizePhone(ACTIVE_REP.phone) || loosePhone(ACTIVE_REP.phone)) : "";
+      $("noticeAgentSrc").textContent = !n.agentPhone ? "미입력" : (repTel && repTel === n.agentPhone ? "내 계정" : (n.agentAuto ? "자동" : "직접 입력"));
+    }
+    if ($("noticeContactHint")) {
+      var nums = noticeContactList(), hint = $("noticeContactHint");
+      if (!nums.length) {
+        hint.setAttribute("data-tone", "warn");
+        hint.innerHTML = "연락처가 비어 있습니다. 본사 개통실 또는 담당 영업자 번호를 입력하세요.";
+      } else {
+        hint.setAttribute("data-tone", "");
+        hint.innerHTML = "문자 본문과 A4 안내문에 <b>" + nums.map(function (x) {
+          return esc(x.tel) + " (" + esc(x.label) + ")";
+        }).join(" / ") + "</b> 이 들어갑니다.";
+      }
+    }
+
+    /* 세입자 목록 */
+    var seqTarget = n.seq ? noticeSeqIndex(n) : -1;
     if (!n.tenants.length) {
-      box.innerHTML = '<p class="notice-empty">호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 안내문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
+      box.innerHTML = '<p class="notice-empty">호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 문자 본문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
     } else {
       box.innerHTML = n.tenants.map(function (t, i) {
-        var href = smsHref(t.phone, noticeTextFor(t.room));
+        var href = smsHref(t.phone, noticeMessage(t.room));
         return '<div class="notice-item' + (t.sent ? " is-sent" : "") + '" data-notice-row="' + i + '">' +
-          '<div class="notice-item-top"><b>' + esc(t.room) + '</b>' +
-            '<span class="notice-phone">' + esc(t.phone) + '</span>' +
+          '<div class="notice-item-top"><b>' + esc(t.room) + "</b>" +
+            '<span class="notice-phone">' + esc(t.phone) + "</span>" +
+            (i === seqTarget ? '<span class="notice-sent">다음 발송</span>' : "") +
             (t.sent ? '<span class="notice-sent">발송 완료</span>' : "") + "</div>" +
           '<div class="notice-item-actions">' +
             '<a class="btn btn-solid" href="' + esc(href) + '" data-notice-sms="' + i + '">문자 열기</a>' +
             '<button type="button" class="btn btn-outline" data-notice-copy="' + i + '">문구 복사</button>' +
-            '<button type="button" class="btn btn-outline" data-notice-sent="' + i + '" aria-pressed="' + (t.sent ? "true" : "false") + '">' + (t.sent ? "발송 완료 ✓" : "발송 완료 체크") + '</button>' +
+            '<button type="button" class="btn btn-outline" data-notice-sent="' + i + '" aria-pressed="' + (t.sent ? "true" : "false") + '">' + (t.sent ? "발송 완료 ✓" : "발송 완료 체크") + "</button>" +
             '<button type="button" class="btn btn-outline" data-notice-del="' + i + '">삭제</button>' +
           "</div></div>";
       }).join("");
@@ -5521,22 +6098,68 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var sent = n.tenants.filter(function (t) { return t.sent; }).length;
     if ($("noticeSummary")) {
       $("noticeSummary").innerHTML = n.tenants.length
-        ? '<b>' + n.tenants.length + '명</b> · 발송 완료 <b>' + sent + '명</b> <span>· ' + (n.building ? esc(n.building) : "건물명 미입력") + "</span>"
+        ? "<b>" + n.tenants.length + "명</b> · 발송 완료 <b>" + sent + "명</b> <span>· " +
+          (n.building ? esc(n.building) : "건물명 미입력") + " · " + esc(c.name) + "</span>"
         : "<span>아직 추가된 세입자가 없습니다.</span>";
     }
+
+    /* 전체 일괄 문자 */
     var all = $("noticeAll");
     if (all) {
-      var bulk = n.tenants.length ? smsHref(n.tenants.map(function (t) { return t.phone; }), noticeTextFor("", true)) : "";
+      var bulk = n.tenants.length ? smsHref(n.tenants.map(function (t) { return t.phone; }), noticeMessage("", true)) : "";
       all.setAttribute("href", bulk || "#");
       all.className = "btn " + (n.tenants.length ? "btn-solid" : "btn-outline");
-      all.textContent = "전체 연락처 일괄 문자 열기" + (n.tenants.length ? " (" + n.tenants.length + "명)" : "");
+      all.textContent = "전체 일괄 문자 열기" + (n.tenants.length ? " (" + n.tenants.length + "명)" : "");
+    }
+    if ($("noticeSeqBtn")) $("noticeSeqBtn").textContent = n.seq ? "순차 발송 종료" : "순차 발송 모드";
+
+    /* 문자 문구 미리보기 */
+    var previewRoom = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "201호";
+    var msg = noticeMessage(previewRoom);
+    if ($("noticeMsg")) $("noticeMsg").textContent = msg;
+    if ($("noticeLen")) $("noticeLen").textContent = msg.length + "자";
+    if ($("noticeLenNote")) {
+      $("noticeLenNote").textContent = msg.length > 90
+        ? "· 장문(LMS/MMS)으로 발송됩니다" + (n.tenants.length > 20 ? " · 20명 이상은 문자 앱에서 나뉘어 열릴 수 있습니다" : "")
+        : "· 단문(SMS)";
     }
 
+    /* 건물별 저장 목록 */
+    var sel = $("noticeSaved");
+    if (sel) {
+      var names = noticeSavedNames();
+      var want = String(sel.value || n.building || "");
+      var html = '<option value="">' + (names.length ? "저장된 건물 선택 (" + names.length + ")" : "저장된 건물이 없습니다") + "</option>";
+      names.forEach(function (name) { html += '<option value="' + esc(name) + '">' + esc(name) + "</option>"; });
+      sel.innerHTML = html;
+      if (names.indexOf(want) >= 0) sel.value = want;
+    }
+
+    /* 순차 발송 상자 */
+    renderNoticeSeqBox();
+
+    /* A4 미리보기 */
+    if ($("noticeSheetBox")) $("noticeSheetBox").innerHTML = noticeSheetHtml();
+
+    /* 목록 버튼 */
     Array.prototype.forEach.call(box.querySelectorAll("[data-notice-copy]"), function (b) {
       b.addEventListener("click", function () {
         var i = Number(b.getAttribute("data-notice-copy"));
         var t = currentNotice().tenants[i];
-        if (t) copyOut(noticeTextFor(t.room), $("noticeCopyBox"));
+        if (t) copyOut(noticeMessage(t.room), $("noticeCopyBox"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-sms]"), function (a) {
+      a.addEventListener("click", function () {
+        var i = Number(a.getAttribute("data-notice-sms"));
+        var n2 = currentNotice();
+        if (n2.tenants[i] && !n2.tenants[i].sent) {
+          n2.tenants[i].sent = true;
+          n2.tenants[i].sentAt = stampNow();
+          persistNotice();
+          if (typeof setTimeout === "function") setTimeout(function () { renderNotice(); }, 0);
+          else renderNotice();
+        }
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-notice-sent]"), function (b) {
@@ -5544,8 +6167,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
         var i = Number(b.getAttribute("data-notice-sent"));
         var t = currentNotice().tenants[i];
         if (!t) return;
-        t.sent = !t.sent;
-        persistNotice();
+        markNoticeSent(i, !t.sent);
         renderNotice();
         toast(t.sent ? t.room + " 발송 완료로 표시했습니다" : t.room + " 발송 표시를 해제했습니다");
       });
@@ -5564,7 +6186,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     });
   }
 
-  /* 호실·연락처 목록에 추가 (중복은 연락처 갱신) */
+  /* 호실·연락처 목록에 추가 (같은 호실은 연락처 갱신) */
   function addNoticeTenant(room, phone) {
     room = String(room || "").trim();
     var tel = normalizePhone(phone || "") || loosePhone(phone || "");
@@ -5622,13 +6244,41 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     return { ok: added > 0, added: added, bad: bad };
   }
 
+  function printNotice() {
+    var html = noticeSheetHtml();
+    if ($("noticePrintSheet")) $("noticePrintSheet").innerHTML = html;
+    if (document.body.classList) {
+      document.body.classList.remove("print-invoice");
+      document.body.classList.add("print-notice");
+    }
+    if (typeof window.print === "function") {
+      try { window.print(); return true; } catch (e) {}
+    }
+    toast("이 화면에서는 인쇄를 열 수 없습니다. A4 미리보기를 길게 눌러 캡처해 저장하세요");
+    return false;
+  }
+
   function wireNotice() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-notice-carrier]"), function (b) {
+      b.addEventListener("click", function () {
+        setNoticeCarrier(b.getAttribute("data-notice-carrier"));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-notice-contact]"), function (b) {
+      b.addEventListener("click", function () {
+        var n = currentNotice();
+        n.contactMode = b.getAttribute("data-notice-contact");
+        persistNotice();
+        renderNotice();
+      });
+    });
     if ($("noticeAddBtn")) $("noticeAddBtn").addEventListener("click", submitNoticeAdd);
     if ($("noticePasteAdd")) $("noticePasteAdd").addEventListener("click", submitNoticePaste);
     if ($("noticeClear")) $("noticeClear").addEventListener("click", function () {
       var n = currentNotice();
       if (!n.tenants.length) return;
       n.tenants = [];
+      n.seq = false;
       persistNotice();
       renderNotice();
       toast("세입자 목록을 비우었습니다");
@@ -5639,21 +6289,46 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     if ($("noticePhone")) $("noticePhone").addEventListener("keydown", function (e) {
       if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); submitNoticeAdd(); }
     });
-    ["noticeBuilding", "noticeDate"].forEach(function (id) {
-      if (!$(id)) return;
-      $(id).addEventListener("input", function () {
-        var n = currentNotice();
-        if (id === "noticeBuilding") n.building = String($("noticeBuilding").value || "");
-        else n.date = String($("noticeDate").value || "");
-        persistNotice();
-        renderNotice();
-      });
-    });
-    if ($("noticeTemplate")) $("noticeTemplate").addEventListener("input", function () {
+    var fields = {
+      noticeBuilding: "building", noticeAddress: "address", noticeDate: "date",
+      noticeDateText: "dateText", noticeTime: "time", noticeProduct: "product",
+      noticeHqPhone: "hqPhone", noticeAgentPhone: "agentPhone"
+    };
+    for (var id in fields) {
+      if (!Object.prototype.hasOwnProperty.call(fields, id) || !$(id)) continue;
+      (function (fid, key) {
+        $(fid).addEventListener("input", function () {
+          var n = currentNotice();
+          n[key] = String($(fid).value || "");
+          if (key === "agentPhone") { n.agentAuto = false; n.agentEdited = true; }
+          persistNotice();
+          renderNotice();
+        });
+      })(id, fields[id]);
+    }
+    if ($("noticeWeekday")) $("noticeWeekday").addEventListener("change", function () {
       var n = currentNotice();
-      n.template = String($("noticeTemplate").value || "");
+      n.weekday = !!$("noticeWeekday").checked;
       persistNotice();
       renderNotice();
+    });
+    if ($("noticeSaveBtn")) $("noticeSaveBtn").addEventListener("click", function () { saveNoticeBuilding(); });
+    if ($("noticeLoadBtn")) $("noticeLoadBtn").addEventListener("click", function () {
+      loadNoticeBuilding($("noticeSaved") ? $("noticeSaved").value : "");
+    });
+    if ($("noticeForgetBtn")) $("noticeForgetBtn").addEventListener("click", function () {
+      forgetNoticeBuilding($("noticeSaved") ? $("noticeSaved").value : "");
+    });
+    if ($("noticeSeqBtn")) $("noticeSeqBtn").addEventListener("click", function () {
+      var n = currentNotice();
+      if (n.seq) stopNoticeSeq(); else startNoticeSeq();
+    });
+    if ($("noticeCopyAll")) $("noticeCopyAll").addEventListener("click", function () {
+      copyOut(noticeMessage("", true), $("noticeCopyBox"));
+    });
+    if ($("noticePrint")) $("noticePrint").addEventListener("click", printNotice);
+    if ($("noticeSheetCopy")) $("noticeSheetCopy").addEventListener("click", function () {
+      copyOut(noticeSheetText(), $("noticeCopyBox"));
     });
   }
 
@@ -6916,6 +7591,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     if (!quoteGate()) return;
     if (!QP.model) return;
     if (document.body.classList) document.body.classList.remove("print-invoice");
+    if (document.body.classList) document.body.classList.remove("print-notice");
     var html = quoteSheetHtml(QP.model, quoteOpts());
     if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = html;
     if (typeof window.print === "function") {
@@ -8408,6 +9084,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     } else {
       ACTIVE_REP = {
         id: partner.id, name: partner.name, org: partner.org, code: partner.code,
+        phone: partner.phone || "",
         status: partner.status, reason: partner.reason || "",
         taxType: taxModeOf(partner.taxType)
       };
@@ -8437,7 +9114,8 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var p = partnerById(id);
     if (p) {
       ACTIVE_REP = {
-        id: p.id, name: p.name, org: p.org, code: p.code, status: p.status, reason: p.reason || "",
+        id: p.id, name: p.name, org: p.org, code: p.code, phone: p.phone || "",
+        status: p.status, reason: p.reason || "",
         taxType: taxModeOf(p.taxType)
       };
       LEAD_TAX = taxModeOf(p.taxType);
@@ -8482,6 +9160,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     box.innerHTML = '<div class="rep-self-top"><b>' + esc(p.name) + '</b><span class="p-status ' + esc(p.status) + '">' +
       esc(partnerStatusLabel(p.status)) + '</span></div>' +
       '<p class="rep-self-note">' + esc(p.org || "소속 미입력") + ' · 개인 코드 ' + esc(p.code) +
+      '<br>연락처 ' + esc(p.phone || "미등록 (세입자 안내문에 자동으로 들어갑니다)") +
       '<br>정산 방식 ' + esc(taxModeFull(p.taxType)) + '<br>' +
       (p.status === "active" ? "접수·정산이 가능합니다." : esc(repBlockMessage())) + '</p>';
   }
@@ -10362,6 +11041,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     if (MODE !== "admin") { toast("월간 정책서는 관리자모드에서만 출력할 수 있습니다"); return false; }
     var html = policySheetHtml();
     if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = html;
+    if (document.body && document.body.classList) document.body.classList.remove("print-notice");
     if (typeof window.print === "function") {
       try { window.print(); return true; } catch (e) {}
     }
@@ -11211,6 +11891,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     var html = invoiceSheetHtml(model);
     if ($("invoicePrintSheet")) $("invoicePrintSheet").innerHTML = html;
     if (document.body && document.body.classList) document.body.classList.add("print-invoice");
+    if (document.body && document.body.classList) document.body.classList.remove("print-notice");
     if (typeof window.print === "function") {
       try { window.print(); return true; } catch (e) {}
     }
@@ -13731,6 +14412,33 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
       agencySettleOf: agencySettleOf,
       /* 통신사 통합 설정 */
       syncCarrierUi: syncCarrierUi,
+      /* 세입자 안내문 · 문자 */
+      noticeState: function () { return currentNotice(); },
+      noticeCarrier: function () { return noticeCarrier(); },
+      setNoticeCarrier: setNoticeCarrier,
+      noticeDateLabel: noticeDateLabel,
+      noticeShortDate: noticeShortDate,
+      noticeSchedule: noticeSchedule,
+      noticeMessage: noticeMessage,
+      noticeSheetHtml: noticeSheetHtml,
+      noticeSheetText: noticeSheetText,
+      noticeContactList: noticeContactList,
+      noticeAgentDefault: noticeAgentDefault,
+      smsHref: smsHref,
+      renderNotice: renderNotice,
+      addNoticeTenant: addNoticeTenant,
+      markNoticeSent: markNoticeSent,
+      startNoticeSeq: startNoticeSeq,
+      stopNoticeSeq: stopNoticeSeq,
+      skipNoticeSeq: skipNoticeSeq,
+      noticeSeqIndex: function () { return noticeSeqIndex(currentNotice()); },
+      saveNoticeBuilding: saveNoticeBuilding,
+      loadNoticeBuilding: loadNoticeBuilding,
+      forgetNoticeBuilding: forgetNoticeBuilding,
+      noticeSavedNames: noticeSavedNames,
+      printNotice: printNotice,
+      noticeSmsApi: noticeSmsApi,
+      setNoticeSmsApi: setNoticeSmsApi,
       shareBase: function () { return SHARE_BASE; },
       primaryCarrierKey: primaryCarrierKey,
       carrierOrder: carrierOrder,
