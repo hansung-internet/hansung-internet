@@ -5037,7 +5037,7 @@ body.is-work-mode #workHead{display:block}
     <section class="admin-panel" id="adminPanel" hidden aria-label="관리자 설정">
       <div class="admin-head">
         <h3>총괄 관리 콘솔</h3>
-        <span class="admin-badge">관리자 전용</span>
+        <span class="admin-badge">본사 전용</span>
         <span class="admin-badge" id="adminVisitBadge">오늘 방문 1명</span>
       </div>
       <p class="admin-desc">
@@ -8058,8 +8058,8 @@ body.is-work-mode #workHead{display:block}
       var done = mine.filter(function (l) { return l.status === "opened"; }).length;
       var payout = 0;
       mine.forEach(function (l) { if (l.status !== "cancel") payout += payoutOfLead(l); });
-      if (role) role.textContent = "협력점";
-      if (title) title.textContent = "협력점 업무 대시보드";
+      if (role) role.textContent = "협력점(영업·정산)";
+      if (title) title.textContent = "협력점(영업·정산) 대시보드";
       if (desc) desc.textContent = "접수·정산·증빙과 세입자 안내, 3사 견적 계산을 한 화면에서 처리합니다. 고객용 홍보 화면은 숨겨져 있습니다.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["내 접수", mine.length + "건"],
@@ -8071,8 +8071,8 @@ body.is-work-mode #workHead{display:block}
       var ag = currentAgency();
       var list = agencyLeads();
       var t = ag ? upstreamTotalsFor(ag.id) : { done: 0, due: 0, paid: 0, left: 0 };
-      if (role) role.textContent = "파트너(상부점)";
-      if (title) title.textContent = (ag ? ag.name + " " : "") + "파트너 업무 대시보드";
+       if (role) role.textContent = "파트너(정산·정책)";
+      if (title) title.textContent = (ag ? ag.name + " " : "") + "파트너(정산·정책) 대시보드";
       if (desc) desc.textContent = "배정된 접수 건의 개통완료 처리와 정산서 업로드·금액 검증만 모았습니다. 고객용 홍보 화면은 숨겨져 있습니다.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["배정 접수", list.length + "건"],
@@ -8085,8 +8085,8 @@ body.is-work-mode #workHead{display:block}
       var dueAll = 0, leftAll = 0;
       var s = upstreamSummary();
       dueAll = s.due; leftAll = s.left;
-      if (role) role.textContent = "관리자(본사)";
-      if (title) title.textContent = "관리자 업무 대시보드";
+      if (role) role.textContent = "본사";
+      if (title) title.textContent = "본사 업무 대시보드";
       var adminNow = (MODE === "admin") ? currentStaff() : null;
       if (role && adminNow) role.textContent = "본사 " + adminNow.role;
       if (title && adminNow) title.textContent = adminNow.name + " " + adminNow.role + " 대시보드";
@@ -18438,7 +18438,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T05:55:00+09:00";
+  var BUILD_VERSION = "2026-12-10T06:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
