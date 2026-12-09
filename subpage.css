@@ -135,27 +135,33 @@ ul,ol{padding:0;list-style:none}
   padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
 }
 .fact svg{width:14px;height:14px;fill:none;stroke:#FFB79E;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.sp-hero-art{position:relative}
-.sp-hero-art figure{
-  position:relative;margin:0;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px -40px rgba(0,0,0,.95);
-  background:#101827;
+/* ---------- hero 요약 카드 (사진 없이 숫자로 보여주는 카드) ---------- */
+.hero-card{
+  position:relative;padding:20px 20px 16px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(158deg,rgba(26,30,52,.78),rgba(15,21,42,.72) 46%,rgba(9,14,28,.82));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 36px 74px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);
 }
-.sp-hero-art img{width:100%;height:100%;max-height:420px;object-fit:cover}
-.sp-hero-art figcaption{
-  position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;
-  font-size:11.5px;font-weight:700;color:#DCE4F0;
-  background:linear-gradient(transparent,rgba(6,10,20,.82));
+.hero-card::before{
+  content:"";position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(246,228,180,.75),transparent);
 }
-.sp-hero-art .tag{
-  position:absolute;top:12px;left:12px;padding:6px 11px;border-radius:999px;
-  font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#20180A;
-  background:linear-gradient(180deg,#F6E4B4,#D9B96A);border:1px solid rgba(255,255,255,.5);
-}
+.hero-card-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#F2E4C3}
+.hero-card-top i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,105,.16)}
+.hero-card dl{margin:14px 0 0;display:grid;gap:11px}
+.hero-card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:10px}
+.hero-card .row:last-of-type{border-bottom:0;padding-bottom:0}
+.hero-card dt{font-size:12.2px;font-weight:700;color:#9FB0C9;line-height:1.5}
+.hero-card dd{margin:0;font-family:var(--font-num);font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.hero-card dd.txt{font-family:var(--font-body);font-size:15px;letter-spacing:-.03em}
+.hero-card dd small{font-family:var(--font-body);font-size:10.5px;font-weight:700;color:#93A2BC;margin-left:3px}
+.hero-card .card-foot{margin-top:14px;font-size:11.2px;color:#93A2BC;line-height:1.6}
+.hero-card .card-foot a{color:#FFC7A8;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){
   .sp-hero{padding:56px 0 68px}
-  .sp-hero-in{grid-template-columns:1.08fr .92fr;gap:44px}
+  .sp-hero-in{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center}
   .sp-hero-sub{font-size:16px}
+  .hero-card{padding:24px 24px 20px}
 }
 
 /* ---------- intro / summary strip ---------- */
@@ -226,16 +232,18 @@ td.num,th.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;whit
 td b{font-weight:800}
 .tbl-note{margin-top:8px;font-size:11.8px;color:var(--muted);line-height:1.66}
 
-/* ---------- figure ---------- */
-.sp-fig{margin:22px 0 4px;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.sp-fig img{width:100%;max-height:460px;object-fit:cover}
-.sp-fig figcaption{padding:12px 16px;font-size:12px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);background:#FBFCFE}
-.sp-fig figcaption b{color:var(--ink-2);font-weight:800}
-.fig2{display:grid;gap:14px;margin-top:20px}
-@media (min-width:640px){.fig2{grid-template-columns:1fr 1fr}}
-.fig2 figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.fig2 img{width:100%;height:240px;object-fit:cover}
-.fig2 figcaption{padding:10px 13px;font-size:11.8px;color:var(--muted);line-height:1.55}
+/* ---------- checklist (사진 대신 쓰는 목록 박스) ---------- */
+.check{margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.check h3{margin:0 0 10px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.check ul{display:grid;gap:8px}
+.check li{position:relative;padding-left:26px;font-size:14px;color:var(--ink-2);line-height:1.72}
+.check li::before{
+  content:"";position:absolute;left:0;top:.42em;width:15px;height:15px;border-radius:5px;
+  border:1.6px solid rgba(201,162,39,.75);background:var(--gold-soft);
+}
+.check li::after{
+  content:"";position:absolute;left:4px;top:.72em;width:7px;height:3.5px;border-left:1.8px solid #7A5E12;border-bottom:1.8px solid #7A5E12;transform:rotate(-45deg);
+}
 
 /* ---------- mid CTA ---------- */
 .cta-band{
