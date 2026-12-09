@@ -10133,8 +10133,7 @@ body.is-work-mode #workHead{display:block}
       '</div>' +
       '<div class="qp-carrier">' + esc(model.carrier) + ' · ' + esc(model.plan) + '</div>' +
       '<div class="qp-meta">' +
-        '<div class="qp-box"><h4>공급자 (발행처)</h4><p><b>' + esc(co.name) + '</b><br>대표번호 ' + esc(co.phone) +
-          '<br>사업자번호 ' + esc(co.bizNo) + '<br>' + esc(co.address) + '</p></div>' +
+        '<div class="qp-box"><h4>공급자 (발행처)</h4><p><b>' + esc(co.name) + '</b><br>대표번호 ' + esc(co.phone) + '</p></div>' +
         '<div class="qp-box"><h4>발행 정보</h4><p>발행일시 <b>' + esc(o.at || qpIssuedAt()) + '</b><br>담당 협력점 <b>' +
           esc(o.repName || "한성정보통신 담당자") + '</b>' + (o.repPhone ? '<br>연락처 ' + esc(o.repPhone) : "") +
           '<br>견적 유효기간 발행일로부터 7일</p></div>' +
@@ -10150,7 +10149,7 @@ body.is-work-mode #workHead{display:block}
       '</div>' +
       '<div class="qp-notes">' + notes.map(function (n) { return "<p>· " + esc(n) + "</p>"; }).join("") + '</div>' +
       '<div class="qp-sign">' + esc(co.name) + ' 대표 이한성 (직인생략)</div>' +
-      '<div class="qp-foot"><span>' + esc(co.name) + ' · 대표번호 ' + esc(co.phone) + '</span><span>사업자번호 ' + esc(co.bizNo) + ' · ' + esc(co.address) + '</span></div>' +
+      '<div class="qp-foot"><span>한성정보통신 · 대표번호 ' + esc(co.phone) + '</span></div>' +
       '<div class="qp-wm" aria-hidden="true">' + esc(co.name) + '</div>' +
     '</div>';
   }
@@ -19219,7 +19218,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T07:00:00+09:00";
+  var BUILD_VERSION = "2026-12-10T08:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
