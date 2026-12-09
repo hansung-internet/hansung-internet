@@ -1415,7 +1415,8 @@ body.modal-open{overflow:hidden}
 }
 
 /* ---------- pin modal ---------- */
-.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px}
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-card{margin:auto}
 .modal[hidden]{display:none}
 .modal-back{position:absolute;inset:0;background:rgba(6,12,24,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .modal-card{
@@ -3645,6 +3646,224 @@ body.is-work-mode #workHead{display:block}
 .sc-note{margin-top:4px;font-size:9.6px;line-height:1.5;color:var(--muted)}
 .sc-foot{margin:10px 0 0;font-size:10.2px;line-height:1.6;color:var(--muted)}
 @media (prefers-color-scheme:dark){ .sc-card.best{background:rgba(255,122,77,.10)} }
+
+/* ============================================================
+   2026-12-10 · 환수·제재 정책 / 민사 청구·내용증명 / 구비서류·계약서 / 알림톡
+   ============================================================ */
+.pol-two{display:grid;gap:8px;margin:8px 0 2px}
+.pol-track{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft)}
+.pol-track h4{margin:0 0 5px;font-size:12px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.pol-track h4 em{font-style:normal;font-size:9.6px;font-weight:900;padding:2px 6px;border-radius:999px;margin-right:5px;vertical-align:1px}
+.pol-track.normal h4 em{background:#E8F1FE;color:#1B5FB4}
+.pol-track.abnormal h4 em{background:#FDECEC;color:#A32626}
+.pol-track ul{margin:0;padding-left:15px}
+.pol-track li{font-size:10.8px;line-height:1.66;color:var(--ink-2);margin:1px 0}
+.pol-track li b{color:var(--ink);font-weight:800}
+.pol-track p{margin:4px 0 0;font-size:10.2px;line-height:1.6;color:var(--muted)}
+@media (prefers-color-scheme:dark){
+  .pol-track.normal h4 em{background:rgba(56,132,235,.18);color:#9CC6FF}
+  .pol-track.abnormal h4 em{background:rgba(220,70,70,.2);color:#FFB3B3}
+}
+.legal-kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+@media (min-width:720px){ .legal-kpi{grid-template-columns:repeat(4,1fr)} }
+.legal-kpi div{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft)}
+.legal-kpi span{display:block;font-size:9.6px;font-weight:900;letter-spacing:.02em;color:var(--muted)}
+.legal-kpi b{display:block;margin-top:3px;font-family:var(--font-num);font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.legal-kpi div.sum{background:color-mix(in srgb,var(--brand) 7%,var(--surface));border-color:color-mix(in srgb,var(--brand) 34%,transparent)}
+.legal-kpi div.sum b{color:var(--brand-strong,#C2410C)}
+.legal-cases{display:grid;gap:8px;margin-top:8px}
+.legal-case{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.legal-case-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legal-case-top b{font-size:12px;font-weight:900}
+.legal-case-tag{font-size:9.4px;font-weight:900;padding:2px 7px;border-radius:999px;background:#FDECEC;color:#A32626;border:1px solid #F2BFBF}
+.legal-case-tag.normal{background:#E8F1FE;color:#1B5FB4;border-color:#BFD7F5}
+.legal-case p{margin:4px 0 0;font-size:10.4px;line-height:1.6;color:var(--muted)}
+.legal-case .lc-nums{margin-top:5px;font-size:10.6px;line-height:1.66;color:var(--ink-2)}
+.legal-case .lc-nums b{font-family:var(--font-num);color:var(--ink)}
+.legal-case .lc-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:7px}
+@media (min-width:720px){ .legal-case .lc-fields{grid-template-columns:repeat(4,1fr)} }
+.legal-case .lc-fields label{display:flex;flex-direction:column;gap:2px}
+.legal-case .lc-fields label span{font-size:9.2px;font-weight:900;color:var(--muted)}
+.legal-case .lc-fields input,.legal-case .lc-fields select{padding:6px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11px;min-width:0}
+.legal-case .lc-del{margin-left:auto;border:0;background:transparent;color:#A32626;font-size:10.4px;font-weight:900;cursor:pointer}
+.legal-ev{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+@media (min-width:720px){ .legal-ev{grid-template-columns:repeat(2,1fr)} }
+.legal-ev label{display:flex;align-items:flex-start;gap:6px;font-size:10.6px;line-height:1.5;color:var(--ink-2);padding:4px 6px;border-radius:8px;background:var(--surface-soft)}
+.legal-ev input{margin-top:2px}
+.legal-doc{margin-top:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft)}
+.legal-doc h4{margin:0 0 6px;font-size:12px;font-weight:900}
+.legal-doc pre{margin:0;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-family:var(--font-num),ui-monospace,monospace;font-size:10.3px;line-height:1.62;color:var(--ink-2);background:var(--surface);border:1px solid var(--surface-line);border-radius:9px;padding:10px}
+.legal-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legal-rec{display:grid;gap:7px;margin-top:8px}
+.legal-rec-item{padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.legal-rec-item .lri-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.legal-rec-item .lri-top b{font-size:12px;font-weight:900}
+.legal-rec-item .lri-amt{margin-left:auto;font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--brand-strong,#C2410C)}
+.legal-rec-item p{margin:4px 0 0;font-size:10.2px;line-height:1.55;color:var(--muted)}
+.legal-rec-item .lri-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.legal-rec-item .lri-acts button{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.legal-rec-item .lri-acts button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.legal-warn{margin:8px 0 0;padding:9px 10px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--brand) 40%,var(--line));background:color-mix(in srgb,var(--brand) 5%,var(--surface));font-size:10.2px;line-height:1.6;color:var(--ink-2)}
+.legal-warn b{color:var(--brand-strong,#C2410C)}
+
+/* 구비서류 · 계약서 (고객·협력점) */
+.dg-cards{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+@media (min-width:640px){ .dg-cards{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:980px){ .dg-cards{grid-template-columns:repeat(4,1fr)} }
+.dg-card{padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.dg-card b{display:block;font-size:12.6px;font-weight:900;letter-spacing:-.02em}
+.dg-card small{display:block;margin-top:4px;font-size:10.4px;line-height:1.6;color:var(--muted)}
+.dg-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.dg-note{margin:10px 0 0;font-size:10.6px;line-height:1.65;color:var(--muted)}
+.dg-filter{display:flex;flex-wrap:wrap;gap:8px 12px;margin:10px 0}
+.dg-filter label{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:900;color:var(--muted)}
+.dg-filter select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11px}
+.dg-cl{display:grid;gap:6px;margin-top:6px}
+.dg-cl-item{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-soft);font-size:10.8px;line-height:1.62;color:var(--ink-2)}
+.dg-cl-item b{display:block;font-size:11px;color:var(--ink);font-weight:900;margin-bottom:2px}
+.dg-cl-item em{font-style:normal;color:#A32626;font-weight:800}
+.dg-list{display:grid;gap:7px;margin-top:8px}
+.dg-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
+.dg-item .dg-meta{min-width:0;flex:1 1 160px}
+.dg-item b{display:block;font-size:11.6px;font-weight:900}
+.dg-item span{display:block;margin-top:2px;font-size:9.8px;font-weight:700;color:var(--muted)}
+.dg-item a,.dg-item button{flex:0 0 auto}
+.dg-empty{padding:12px;border-radius:11px;border:1px dashed var(--line);background:var(--surface-soft);font-size:10.8px;line-height:1.62;color:var(--muted)}
+.dg-off{display:grid;gap:6px;margin-top:10px}
+.dg-off a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);font-size:10.8px;font-weight:800;text-decoration:none}
+.dg-off a span{font-size:9.4px;font-weight:700;color:var(--muted)}
+
+/* A4 인쇄용 법적 문서 */
+.legal-sheet{background:#fff;color:#111;padding:26px 30px;font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:11.2pt;line-height:1.72}
+.legal-sheet h1{margin:0 0 4px;font-size:19pt;letter-spacing:.32em;text-align:center;font-weight:800}
+.legal-sheet h2{margin:16px 0 6px;font-size:11.6pt;font-weight:800;border-bottom:1px solid #ddd;padding-bottom:3px}
+.legal-sheet .ls-sub{text-align:center;font-size:9.6pt;color:#555;letter-spacing:.1em;margin-bottom:14px}
+.legal-sheet table{width:100%;border-collapse:collapse;margin:6px 0;font-size:9.6pt}
+.legal-sheet th,.legal-sheet td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
+.legal-sheet th{background:#f3f4f6;font-weight:800;white-space:nowrap}
+.legal-sheet .ls-party{font-size:10.4pt;line-height:1.7}
+.legal-sheet .ls-right{text-align:right}
+.legal-sheet .ls-sign{margin-top:22px;text-align:center;font-size:10.4pt;line-height:1.9}
+.legal-sheet .ls-foot{margin-top:16px;font-size:8.6pt;color:#666;border-top:1px solid #ddd;padding-top:6px}
+.legal-sheet ul{margin:4px 0 4px 16px}
+.legal-sheet li{margin:1px 0}
+@media print{
+  body.print-legal > *:not(#quotePrintSheet){display:none !important}
+  body.print-legal #quotePrintSheet{display:block !important}
+  body.print-legal .legal-sheet{box-shadow:none;padding:0}
+}
+.sms-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line));background:color-mix(in srgb,var(--brand) 6%,var(--surface));color:var(--brand-strong,#C2410C);border-radius:999px;padding:5px 10px;font-size:10.2px;font-weight:900;text-decoration:none;margin-top:6px}
+.sms-btn:hover{background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
+.at-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){ .at-grid{grid-template-columns:1fr} }
+.at-grid label{display:flex;flex-direction:column;gap:3px}
+.at-grid label span{font-size:9.6px;font-weight:900;color:var(--muted)}
+.at-grid input,.at-grid select{padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11px;min-width:0}
+.at-tpl{margin:8px 0 0;padding:10px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);white-space:pre-wrap;font-family:var(--font-num),ui-monospace,monospace;font-size:10.4px;line-height:1.66;color:var(--ink-2)}
+.dgview-card{max-width:min(760px,94vw);width:100%}
+.legal-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px;margin-top:8px}
+@media (max-width:560px){ .legal-form-grid{grid-template-columns:1fr} }
+.legal-form-grid label{display:flex;flex-direction:column;gap:3px}
+.legal-form-grid label span{font-size:9.6px;font-weight:900;color:var(--muted)}
+.legal-form-grid input,.legal-form-grid select{padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);font:inherit;font-size:11px;min-width:0}
+
+
+/* 진행상태 · 약정기간 배지 · 위탁계약·서명 */
+.pg-wrap{margin-top:7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.pg-bar{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.pg-step{display:inline-flex;align-items:center;gap:3px;font-size:9.2px;font-weight:800;padding:2px 6px 2px 3px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pg-step i{display:inline-flex;width:13px;height:13px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:8px;font-style:normal;font-weight:900}
+.pg-step.on{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:color-mix(in srgb,var(--brand) 45%,transparent);color:var(--brand-strong,#C2410C)}
+.pg-step.on i{background:var(--brand);color:#fff;border-color:var(--brand)}
+.pg-step.cur{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 22%,transparent)}
+.pg-count{margin-left:auto;font-family:var(--font-num);font-size:9.6px;font-weight:900;color:var(--muted);font-style:normal}
+.pg-toggle{display:flex;flex-wrap:wrap;gap:4px}
+.pg-btn{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);border-radius:999px;padding:4px 8px;font-size:9.6px;font-weight:800;cursor:pointer}
+.pg-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pg-btn:disabled{opacity:.55;cursor:default}
+.pg-term{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pg-expiry{font-size:9.6px;font-weight:700;color:var(--muted)}
+.term-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.4px;font-weight:900;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2)}
+.term-badge.t5{background:#EEF3FF;border-color:#C7D8FB;color:#1B4FA8}
+.term-badge.t3{background:#F4F6F8;border-color:var(--line);color:var(--ink-2)}
+@media (prefers-color-scheme:dark){ .term-badge.t5{background:rgba(70,120,240,.18);color:#B9CDFF;border-color:rgba(70,120,240,.4)} }
+.progress-alert{position:relative;margin:10px 0 0;padding:12px 13px;border-radius:14px;border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line));background:color-mix(in srgb,var(--brand) 7%,var(--surface));box-shadow:var(--shadow-sm)}
+.progress-alert .pa-head{font-size:12.4px;font-weight:900;color:var(--ink)}
+.progress-alert .pa-sub{margin:4px 0 0;font-size:10.6px;line-height:1.6;color:var(--ink-2)}
+.progress-alert .pa-close{position:absolute;top:8px;right:10px;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}
+.ct-panel{margin:10px 0;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+.ct-head{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface-soft);border-bottom:1px solid var(--surface-line)}
+.ct-head b{font-size:12px;font-weight:900}
+.ct-head span{margin-left:auto;font-size:9.4px;font-weight:800;color:var(--muted)}
+.ct-lead{margin:8px 12px 0;font-size:10.4px;line-height:1.6;color:var(--muted)}
+.ct-body{max-height:230px;overflow:auto;padding:6px 12px 10px}
+.ct-clause{padding:7px 0;border-top:1px dashed var(--surface-line)}
+.ct-clause:first-child{border-top:0}
+.ct-clause b.ct-key{display:inline-block;font-size:8.8px;font-weight:900;padding:1px 6px;border-radius:999px;background:#FDECEC;color:#A32626;margin-bottom:3px}
+.ct-clause b{display:block;font-size:11px;font-weight:900;color:var(--ink)}
+.ct-clause p{margin:3px 0 0;font-size:10.4px;line-height:1.66;color:var(--ink-2);word-break:keep-all}
+.ct-clause.key{background:color-mix(in srgb,var(--brand) 4%,var(--surface));border-radius:9px;padding:8px 9px;margin:4px 0}
+.ct-clause.key p{color:var(--ink)}
+.ct-date{margin:6px 12px;font-size:10.6px;color:var(--ink-2)}
+.ct-date b{color:var(--ink)}
+.ct-acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.sign-block{margin:10px 0;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft)}
+.sign-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sign-head b{font-size:12px;font-weight:900}
+.sign-head span{font-size:10px;color:var(--muted)}
+#signPad{display:block;width:100%;height:170px;margin-top:8px;border:1px dashed color-mix(in srgb,var(--ink) 25%,var(--line));border-radius:11px;background:#fff;touch-action:none;cursor:crosshair}
+.sign-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.sign-msg{font-size:10.2px;color:var(--muted)}
+.sign-preview{margin-top:8px}
+.sign-ok{ display:block;margin-top:5px;font-size:10px;font-weight:800;color:#0E7A46 }
+.partner-sign{margin-top:8px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft)}
+.partner-sign-in{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.partner-sign-in b{font-size:11px;font-weight:900}
+.partner-sign-in span{font-size:9.6px;color:var(--muted)}
+.partner-sign-img{display:block;max-width:100%;margin-top:6px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.partner-sign-none{display:block;margin-top:5px;font-size:10px;color:#A32626;font-weight:800}
+.partner-sign-print{margin-top:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:10px;font-weight:800;cursor:pointer;color:var(--ink-2)}
+.audit-box{margin-top:12px;border:1px solid #bbb;border-radius:6px;padding:8px 10px;background:#fafafa;color:#111}
+.audit-title{margin:0 0 5px;font-size:9.6pt;font-weight:800;letter-spacing:.02em}
+.audit-table{width:100%;border-collapse:collapse;font-size:8.6pt}
+.audit-table th,.audit-table td{border:1px solid #ccc;padding:3px 5px;text-align:left;vertical-align:top}
+.audit-table th{background:#f0f1f3;white-space:nowrap;width:88px;font-weight:800}
+.audit-note{margin:5px 0 0;font-size:7.8pt;color:#555;line-height:1.5}
+
+
+.my-contract-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.my-contract-card .mc-in{flex:1 1 220px;min-width:0}
+.my-contract-card b{display:block;font-size:12px;font-weight:900}
+.my-contract-card span{display:block;margin-top:2px;font-size:10.2px;line-height:1.55;color:var(--muted)}
+.signup-contract-done{margin:8px 0;padding:10px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.signup-contract-done b{display:block;font-size:11.6px;font-weight:900}
+.signup-contract-done span{display:block;margin:3px 0 6px;font-size:10.2px;color:var(--muted)}
+
+/* ===== 골드 신뢰 배지 4종 (2026-12-10 · '오늘 방문' 숫자 대체) ===== */
+.gold-card{background:linear-gradient(180deg,#FFF8E6,#FFFDF6);border-color:rgba(180,132,32,.28)}
+.gold-item{background:linear-gradient(180deg,#FFFDF7,#FFF9EA)}
+.gold-item:hover{background:linear-gradient(180deg,#FFFCF2,#FFF3D6)}
+.gold-medal{
+  position:relative;width:44px;height:44px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;color:#5A3E06;
+  background:
+    radial-gradient(circle at 32% 26%, #FFF6D5 0%, #FFE9A3 34%, #F3C758 62%, #D8A32B 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 4px rgba(120,80,0,.28), 0 8px 18px -10px rgba(150,105,10,.75), 0 0 0 2px rgba(255,255,255,.7);
+}
+.gold-medal::after{
+  content:"";position:absolute;inset:4px;border-radius:50%;
+  border:1px dashed rgba(122,84,4,.35);
+}
+.gold-medal .ic{width:21px;height:21px;stroke-width:2;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.gold-medal.shield{border-radius:46% 46% 52% 52%/40% 40% 60% 60%}
+.gold-item .trust-txt b{font-size:13.2px;font-weight:900;letter-spacing:-.02em;color:#3B2A05}
+.gold-item .trust-txt span{display:block;margin-top:2px;font-size:10.6px;font-weight:700;color:#8A6A1E;line-height:1.45}
+@media (prefers-color-scheme:dark){
+  .gold-card{background:linear-gradient(180deg,rgba(120,90,20,.20),rgba(60,48,20,.14));border-color:rgba(240,200,90,.30)}
+  .gold-item{background:linear-gradient(180deg,rgba(90,70,20,.22),rgba(40,34,16,.22))}
+  .gold-item:hover{background:linear-gradient(180deg,rgba(110,85,24,.28),rgba(50,42,20,.26))}
+  .gold-item .trust-txt b{color:#FBE7B0}
+  .gold-item .trust-txt span{color:#D8BE7A}
+}
 </style>
 </head>
 <body id="top">
@@ -3681,6 +3900,10 @@ body.is-work-mode #workHead{display:block}
   <symbol id="i-gift" viewBox="0 0 24 24">
     <path d="M4.4 10.4h15.2V20.6H4.4zM2.8 7h18.4v3.4H2.8zM12 7v13.6"/>
     <path d="M12 7S9.6 2.9 7.5 4.2 8.4 7 12 7Zm0 0s2.4-4.1 4.5-2.8S15.6 7 12 7Z"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3 4.8 5.8v5.4c0 4.3 3 7.6 7.2 9.4 4.2-1.8 7.2-5.1 7.2-9.4V5.8Z"/>
+    <path d="m8.9 11.8 2.2 2.2 4-4.2"/>
   </symbol>
   <symbol id="i-award" viewBox="0 0 24 24">
     <circle cx="12" cy="9" r="5.6"/>
@@ -3724,9 +3947,6 @@ body.is-work-mode #workHead{display:block}
       <a href="#process">진행 절차</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <span class="visit-pill" id="visitBadge" title="오늘 이 브라우저에서 확인한 방문 수">
-      <span class="vdot" aria-hidden="true"></span><span class="visit-label">오늘 방문</span><span class="visit-label-short">방문</span> <b id="visitCount">1</b><span class="visit-unit">명</span>
-    </span>
     <button type="button" class="easy-toggle" id="easyModeToggle" aria-pressed="false" aria-controls="easyAssistBar" aria-label="큰글씨·쉬운보기 모드 켜기">
       <span class="et-ic" aria-hidden="true">🔍</span><span class="et-lbl et-lbl-off">큰글씨</span><span class="et-lbl et-lbl-on">큰글씨 켜짐</span><span class="et-lbl et-lbl-on-sm">켜짐</span>
     </button>
@@ -3737,7 +3957,7 @@ body.is-work-mode #workHead{display:block}
   </div>
   <div class="mode-bar" id="modeBar" hidden>
     <div class="wrap mode-bar-in">
-      <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">협력점 모드</span></span>
+      <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">협력점(영업·정산)</span></span>
       <span class="mode-bar-note" id="modeBarNote">지원금·선납권 참고와 카톡 견적 도구가 표시됩니다.</span>
       <button type="button" class="mode-exit" id="modeExit" data-mode-exit>고객 화면으로 돌아가기</button>
     </div>
@@ -3777,6 +3997,7 @@ body.is-work-mode #workHead{display:block}
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
       </div>
     </div>
+    <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <div class="conv-strip" aria-label="한성정보통신 파트너 전용 편의 시스템">
       <p class="conv-title"><span class="conv-dot" aria-hidden="true"></span>한성정보통신 파트너 전용 편의 시스템</p>
       <ul class="conv-list">
@@ -3947,22 +4168,22 @@ body.is-work-mode #workHead{display:block}
 <!-- ===== KPI 신뢰 스트립 : 오로라 히어로와 본문을 잇는 글래스 카드 ===== -->
 <section class="trust-strip" aria-label="한성정보통신 안내 요약">
   <div class="wrap">
-    <ul class="trust-card reveal">
-      <li class="trust-item">
-        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-compare"/></svg></span>
-        <span class="trust-txt"><b>전 통신사 5개 비교</b></span>
+    <ul class="trust-card gold-card reveal" aria-label="한성정보통신 신뢰 배지">
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span>
+        <span class="trust-txt"><b>5대 통신사 요금 100% 공개</b><span>LG · SK · KT · 스카이라이프 · 헬로비전</span></span>
       </li>
-      <li class="trust-item">
-        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-        <span class="trust-txt"><b>전국 당일 · 익일 상담</b></span>
+      <li class="trust-item gold-item">
+        <span class="gold-medal shield" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <span class="trust-txt"><b>사은품 본사 직접 입금</b><span>오영업·구두약속 ZERO · 입금증 발급</span></span>
       </li>
-      <li class="trust-item">
-        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span>
-        <span class="trust-txt"><b>다회선 · 기업 전문</b></span>
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>
+        <span class="trust-txt"><b>다회선·기업 전문 설계</b><span>원룸·모텔·공장·사무실 1분 견적</span></span>
       </li>
-      <li class="trust-item">
-        <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
-        <span class="trust-txt"><b>무료 맞춤 견적</b></span>
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <span class="trust-txt"><b>전국 설치 · 직통 상담</b><span>1833-8859 · 접수 즉시 안내</span></span>
       </li>
       <li class="trust-credit">
         <span class="trust-credit-ic" aria-hidden="true"><svg class="ic"><use href="#i-award"/></svg></span>
@@ -4589,6 +4810,10 @@ body.is-work-mode #workHead{display:block}
           <li><b>④</b>정산담당자 직통 연결</li>
         </ul>
       </div>
+      <div class="my-contract-card" id="myContractCard">
+        <div class="mc-in"><b>내 위탁계약서</b><span id="myContractMeta">서명한 계약서를 확인하고 PDF로 저장할 수 있습니다.</span></div>
+        <button type="button" class="btn btn-outline btn-sm" id="myContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
+      </div>
       <div class="staff-tabs" role="tablist" aria-label="영업 도구">
         <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">협력점 접수</button>
         <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">협력점 정산 현황</button>
@@ -4661,6 +4886,9 @@ body.is-work-mode #workHead{display:block}
           <p class="lead-fee-note wide" id="leadCustomerWarn" data-tone="warn" hidden>고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요)</p>
           <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
           <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
+          <label class="gate-agree" style="margin-top:8px"><input type="checkbox" id="leadGuideCheck">
+            <span><b>고객에게 요금·약정기간(3년/5년)·사은품(회사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
+            사은품은 회사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. 이 확인은 오영업 민원 방지 증빙으로 접수 건에 함께 저장됩니다.</span></label>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
           <input type="hidden" id="leadQuoteField" name="quote" value="">
@@ -4837,6 +5065,9 @@ body.is-work-mode #workHead{display:block}
         <button type="button" role="tab" data-admin-tab="agency" aria-selected="false">물량·수수료 비교</button>
         <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
+        <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
+        <button type="button" role="tab" data-admin-tab="vault" aria-selected="false">📜 위탁계약서 보관함 <span class="admin-tab-count" id="adminVaultCount"></span></button>
+        <button type="button" role="tab" data-admin-tab="docs" aria-selected="false">계약서·구비서류</button>
       </div>
       <div class="role-ai" id="adminAi">
         <div class="role-ai-head">
@@ -4877,6 +5108,11 @@ body.is-work-mode #workHead{display:block}
             <span class="lead-filter-label">상태</span>
             <div class="lead-filter" id="adminLeadStatusFilter" role="group" aria-label="접수 상태 필터"></div>
           </div>
+          <div class="lead-filter-row">
+            <span class="lead-filter-label">진행단계</span>
+            <div class="lead-filter" id="adminProgressFilter" role="group" aria-label="진행단계 필터"></div>
+          </div>
+          <p class="admin-note" id="adminProgressSummary"></p>
         </div>
         <p class="admin-note" id="adminPayoutNote"></p>
         <p class="admin-note" id="adminClawbackNote"></p>
@@ -4906,6 +5142,10 @@ body.is-work-mode #workHead{display:block}
         <div class="lead-filter-row">
           <span class="lead-filter-label">상품</span>
           <div class="lead-filter" id="expiryProductFilter" role="group" aria-label="상품별 약정만료 필터"></div>
+        </div>
+        <div class="lead-filter-row">
+          <span class="lead-filter-label">약정기간</span>
+          <div class="lead-filter" id="expiryTermFilter" role="group" aria-label="약정기간 필터"></div>
         </div>
         <p class="admin-note" id="expirySummary"></p>
         <div class="expiry-list" id="expiryList"></div>
@@ -5046,6 +5286,21 @@ body.is-work-mode #workHead{display:block}
         <div class="admin-pane" id="adminPanePolicy" data-admin-pane="policy" hidden></div>
       </div>
 
+      <!-- 6) 민사 청구 · 내용증명 -->
+      <div class="admin-pane" id="adminPaneLegal" data-admin-pane="legal" hidden>
+        <div id="legalPaneBody"></div>
+      </div>
+
+      <!-- 7) 위탁계약서·서명 보관함 -->
+      <div class="admin-pane" id="adminPaneVault" data-admin-pane="vault" hidden>
+        <div id="contractVaultBody"></div>
+      </div>
+
+      <!-- 8) 계약서·구비서류 관리 -->
+      <div class="admin-pane" id="adminPaneDocs" data-admin-pane="docs" hidden>
+        <div id="contractAdminBody"></div>
+      </div>
+
       <div class="admin-actions admin-savebar">
         <button type="button" class="btn btn-solid" id="adminSave">저장하고 적용</button>
         <button type="button" class="btn btn-outline" id="adminReset">단가·정책 기본값으로</button>
@@ -5066,6 +5321,41 @@ body.is-work-mode #workHead{display:block}
     </section>
   </div>
 </section>
+
+<!-- ===== 구비서류 · 계약서 안내 ===== -->
+<section class="section soft" id="docguide">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">가입 준비</p>
+      <h2 class="sec-title">구비서류와 계약서,<br>미리 준비하세요</h2>
+      <p class="sec-desc">가입 유형별로 필요한 서류와 통신사·상품별 계약서 양식을 한 곳에서 확인하고 내려받습니다.</p>
+    </div>
+    <div class="dg-cards">
+      <div class="dg-card"><b>개인</b><small>신분증 사본(뒷자리 마스킹) · 자필 서명<br>대리인은 위임장 + 인감증명서(3개월 이내)</small></div>
+      <div class="dg-card"><b>개인사업자</b><small>대표자 신분증 · 사업자등록증 사본<br>대리인은 인감도장 날인 위임장 + 인감증명서</small></div>
+      <div class="dg-card"><b>법인</b><small>대표자 신분증 · 사업자등록증(또는 법인등기부등본)<br>대리인은 법인인감증명서 + 위임장 또는 공문</small></div>
+      <div class="dg-card"><b>외국인 · 기관</b><small>외국인등록사실증명 · 여권 · 체류지 확인서<br>국가기관은 기관장 명의 위임 공문</small></div>
+    </div>
+    <div class="dg-cta">
+      <button type="button" class="btn btn-solid" id="docGuideOpen">구비서류 및 계약서 다운로드</button>
+      <a class="btn btn-outline" href="tel:1833-8859">서류 확인 전화 상담</a>
+    </div>
+    <p class="dg-note">통신사(LG U+ · SK브로드밴드 · KT · KT스카이라이프 · LG헬로비전) × 상품군(가정용 · 다회선 · 소호 · 오피스넷) × 가입유형(신규 · 재약정 · 명의변경)별 계약서를 내려받을 수 있습니다. 등록되지 않은 조합은 통신사 공식 서식실로 바로 연결됩니다.</p>
+  </div>
+</section>
+
+<!-- ===== 구비서류·계약서 다운로드 창 ===== -->
+<div class="modal" id="docGuideModal" hidden>
+  <div class="modal-back" data-docguide-close></div>
+  <div class="modal-card docview-card" role="dialog" aria-modal="true" aria-labelledby="docGuideTitle">
+    <button type="button" class="modal-x" data-docguide-close aria-label="닫기">×</button>
+    <p class="modal-kicker">가입 준비</p>
+    <h2 id="docGuideTitle">구비서류 및 계약서 다운로드</h2>
+    <p class="modal-desc">가입 유형을 고르면 필요한 서류를, 통신사·상품·가입유형을 고르면 계약서 양식을 보여 드립니다.</p>
+    <div id="docGuideBody"></div>
+  </div>
+</div>
+
 
 <!-- ===== process ===== -->
 <section class="section" id="process">
@@ -5229,16 +5519,16 @@ body.is-work-mode #workHead{display:block}
         <button type="button" id="modeCustomer" data-mode-set="customer" aria-pressed="true">고객용</button>
         <button type="button" id="modeStaff" data-mode-open="staff" aria-haspopup="dialog" aria-pressed="false">
           <svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>
-          <span id="modeStaffLabel">협력점</span>
+          <span id="modeStaffLabel">협력점(영업·정산)</span>
         </button>
       </div>
       <div class="f-mode-roles" role="group" aria-label="관계자 모드 전환">
         <button type="button" class="f-role" id="roleCustomer" data-role-mode="customer" aria-pressed="true">고객용 <em>고객 사이트</em></button>
-        <button type="button" class="f-role" id="roleSales" data-role-mode="sales" aria-pressed="false">협력점 <em>영업·정산</em></button>
-        <button type="button" class="f-role" id="roleAgency" data-role-mode="agency" aria-pressed="false">파트너 <em>상부점</em></button>
-        <button type="button" class="f-role" id="roleAdmin" data-role-mode="admin" aria-pressed="false">관리자 <em>본사 총괄</em></button>
+        <button type="button" class="f-role" id="roleSales" data-role-mode="sales" aria-pressed="false">협력점(영업·정산)</button>
+        <button type="button" class="f-role" id="roleAgency" data-role-mode="agency" aria-pressed="false">파트너(정산·정책)</button>
+        <button type="button" class="f-role" id="roleAdmin" data-role-mode="admin" aria-pressed="false">본사</button>
       </div>
-      <p class="f-role-note" id="roleModeNote">협력점·파트너·관리자는 각자의 업무 화면으로 들어갑니다. 고객용을 누르면 고객 사이트로 돌아옵니다.</p>
+      <p class="f-role-note" id="roleModeNote">협력점(영업·정산) · 파트너(정산·정책) · 본사는 각자의 업무 화면으로 들어갑니다. 고객용을 누르면 고객 사이트로 돌아옵니다.</p>
       <button type="button" class="f-signup" id="modeSignup">협력점 회원가입</button>
       <button type="button" class="f-signup" id="bizPartnerOpenFooter">기업·브랜드 제휴 문의</button>
       <button type="button" class="f-signup" id="refOpenFooter">고객 소개하고 정산받기</button>
@@ -5285,12 +5575,27 @@ body.is-work-mode #workHead{display:block}
   </section>
 </div>
 
+<!-- ===== 서명된 위탁계약서 보기 ===== -->
+<div class="modal" id="contractViewModal" hidden>
+  <div class="modal-back" data-contractview-close></div>
+  <div class="modal-card docview-card" role="dialog" aria-modal="true" aria-labelledby="contractViewTitle">
+    <button type="button" class="modal-x" data-contractview-close aria-label="닫기">×</button>
+    <p class="modal-kicker">위탁계약서 · 자필서명</p>
+    <h2 id="contractViewTitle">서명된 계약서</h2>
+    <div id="contractViewBody"></div>
+    <div class="docview-bar">
+      <button type="button" class="btn btn-solid" id="contractViewPrint">A4 인쇄 / PDF</button>
+      <button type="button" class="btn btn-outline" data-contractview-close>닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="pinModal" hidden>
   <div class="modal-back" data-pin-close></div>
   <div class="modal-card" id="pinCard" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
     <button type="button" class="modal-x" data-pin-close aria-label="닫기">×</button>
-    <p class="modal-kicker" id="pinKicker">협력점 모드</p>
-    <h2 id="pinTitle">협력점 모드 입장</h2>
+    <p class="modal-kicker" id="pinKicker">협력점(영업·정산)</p>
+    <h2 id="pinTitle">협력점(영업·정산) 입장</h2>
     <p class="modal-desc" id="pinDesc">협력점 이름(실명)과 부여받은 고유코드를 입력하세요.</p>
     <div class="conv-strip compact" aria-label="한성정보통신 협력점·파트너 편의 시스템">
       <p class="conv-title"><span class="conv-dot" aria-hidden="true"></span>한성정보통신 협력점·파트너 전용 편의 시스템</p>
@@ -5416,13 +5721,53 @@ body.is-work-mode #workHead{display:block}
         </div>
         </div>
 
+        <div class="ct-panel" id="contractPanel">
+          <div class="ct-head"><b>한성정보통신 업무위탁(협력점) 계약서</b><span id="contractVersionTag">2026-12-10 v1</span></div>
+          <p class="ct-lead">아래 계약서 전문을 끝까지 확인하고 동의해 주세요. <b>중요 표시(중요)</b>된 조항은 환수·제재·관할에 관한 핵심 조항입니다.</p>
+          <div class="ct-body" id="contractFull"></div>
+          <p class="ct-date">체결일(서명 당일 자동 기입 · Asia/Seoul): <b id="contractDateText">-</b><span id="contractDateYmd" hidden></span></p>
+          <div class="ct-acts">
+            <button type="button" class="btn btn-outline btn-sm" id="contractOpen">전문 접기 / 펼치기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="contractCopy">계약서 전문 복사</button>
+          </div>
+        </div>
+        <label class="gate-agree">
+          <input type="checkbox" id="applyContractAgree">
+          <span><b>위 업무위탁(협력점) 계약서 전문을 확인하고 이에 동의합니다 (필수)</b></span>
+        </label>
+        <label class="gate-agree">
+          <input type="checkbox" id="cAgreeA">
+          <span>① <b>개통 후 실사용 1년(365일, 이용정지 기간 제외) 이내 해지·직권해지·장기정지·요금제 하향 시 지급 수수료 100% 환수</b>를 확인했습니다 (필수)</span>
+        </label>
+        <label class="gate-agree">
+          <input type="checkbox" id="cAgreeB">
+          <span>② <b>명의도용·허수개통·오영업 적발 및 미소명 시 100% 환수 + 실손해 전액 + 약정 위약벌 2배 징수 및 영구 제명·민형사 책임</b>을 확인했습니다 (필수)</span>
+        </label>
+        <label class="gate-agree">
+          <input type="checkbox" id="cAgreeC">
+          <span>③ 분쟁 시 <b>대전지방법원 천안지원</b>을 제1심 전속적 합의관할 법원으로 정하는 데 동의합니다 (필수)</span>
+        </label>
+        <div class="sign-block">
+          <div class="sign-head"><b>자필 전자서명 (필수)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
+          <canvas id="signPad" width="600" height="200" aria-label="자필 서명 입력란"></canvas>
+          <div class="sign-acts">
+            <button type="button" class="btn btn-outline btn-sm" id="signClear">지우기</button>
+            <span class="sign-msg" id="signMsg">서명란에 직접 서명해 주세요(필수).</span>
+          </div>
+          <div class="sign-preview" id="signPreview" hidden></div>
+        </div>
         <label class="gate-agree">
           <input type="checkbox" id="applyAgree">
-          <span><b>개인정보 수집·이용 · 정산 · 환수 규정에 동의합니다 (필수)</b>
+          <span><b>개인정보 수집·이용 · 정산 규정에 동의합니다 (필수)</b>
           ① 이름·연락처·생년월일·정산계좌·증빙서류 사진은 협력점 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
-          ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b></span>
+          ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b> (업무위탁 계약서 제4조·제5조에 동일하게 정하고 있습니다.)</span>
         </label>
         <p class="pin-err" id="applyMsg" role="alert"></p>
+        <div class="signup-contract-done" id="signupContractDone" hidden>
+          <b>서명한 위탁계약서가 보관되었습니다.</b>
+          <span>내 계약서를 PDF로 저장하거나 인쇄할 수 있습니다.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="signupContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
+        </div>
         <button type="submit" class="btn btn-solid" id="applySubmit">회원가입 신청</button>
         <button type="button" class="btn btn-outline" id="applyBack">기존 협력점 로그인으로</button>
       </form>
@@ -5682,6 +6027,15 @@ body.is-work-mode #workHead{display:block}
     add("page", window.location.href);
     data = data || {};
     HS_INGEST_FIELDS.forEach(function (k) { add(k, data[k]); });
+    /* 2026-12-10 추가 — 고객 알림·진행알림·계약서 서명 메타 (있을 때만 붙입니다) */
+    var EXTRA = ["customerNotify", "summaryText", "receiptNo", "stage", "stageLabel", "salesName", "salesPhone",
+      "customerName", "carrier", "product", "progressText", "signedAt", "contractDate", "contractVersion", "integrityHash", "signature"];
+    EXTRA.forEach(function (k) {
+      if (data[k] == null || data[k] === "") return;
+      var v = String(data[k]);
+      var cap = (k === "signature") ? 24000 : 1200;
+      parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v.slice(0, cap)));
+    });
     return parts.join("&");
   }
 
@@ -6298,22 +6652,22 @@ body.is-work-mode #workHead{display:block}
      대표 마스터 코드(관리자 PIN · 기본 0701)만 세 창 모두에서 통합니다. */
   var ROLE_HEAD = {
     sales: {
-      kicker: "협력점 모드", title: "협력점(하부점) 입장",
-      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 대표 마스터 코드는 이름 없이 바로 들어갑니다.",
+      kicker: "협력점(영업·정산)", title: "협력점(영업·정산) 입장",
+      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다.",
       name: "협력점 이름 (실명) *", ph: "등록한 실명",
-      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 대표 마스터 코드는 이름 없이 바로 들어갑니다."
+      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다."
     },
     agency: {
-      kicker: "파트너(상부점) 전용", title: "파트너(상부점) 입장",
-      desc: "상부점 이름(담당자명)과 상부점 고유코드를 입력하세요. 대표 마스터 코드는 이름 없이 바로 들어갑니다.",
-      name: "상부점 이름 · 담당자명 *", ph: "예: 한빛상부점 김OO",
-      hint: "<b>상부점 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·직원 코드는 이 창에서 쓸 수 없습니다."
+      kicker: "파트너(정산·정책)", title: "파트너(정산·정책) 입장",
+      desc: "파트너 이름(담당자명)과 고유코드를 입력하세요. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다.",
+      name: "파트너 이름 · 담당자명 *", ph: "예: 한빛파트너 김OO",
+      hint: "<b>파트너 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·직원 코드는 이 창에서 쓸 수 없습니다."
     },
     admin: {
-      kicker: "관리자 전용", title: "관리자 입장",
-      desc: "관리자·직원 이름과 고유코드를 입력하세요. 총괄 관리자는 대표 마스터 코드로 이름 없이 바로 들어옵니다.",
-      name: "관리자·직원 이름 *", ph: "등록한 이름",
-      hint: "<b>관리자·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·상부점 코드는 이 창에서 쓸 수 없습니다."
+      kicker: "본사 전용", title: "본사 입장",
+      desc: "본사·직원 이름과 고유코드를 입력하세요. 총괄은 대표 코드로 이름 없이 바로 들어옵니다.",
+      name: "본사·직원 이름 *", ph: "등록한 이름",
+      hint: "<b>본사·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·파트너 코드는 이 창에서 쓸 수 없습니다."
     }
   };
 
@@ -6321,7 +6675,7 @@ body.is-work-mode #workHead{display:block}
     var role = PIN_TARGET || "sales";
     var h = ROLE_HEAD[role] || ROLE_HEAD.sales;
     var signup = (role === "sales" && GATE_TAB === "signup");
-    if ($("pinKicker")) $("pinKicker").textContent = signup ? "협력점 모드" : h.kicker;
+    if ($("pinKicker")) $("pinKicker").textContent = signup ? "협력점(영업·정산) 가입" : h.kicker;
     if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 협력점 회원가입" : h.title;
     if ($("pinDesc")) $("pinDesc").textContent = signup
       ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
@@ -6622,6 +6976,8 @@ body.is-work-mode #workHead{display:block}
       customerFee: 0,
       netFee: 0,
       contract: (MULTI && MULTI.contract) || "new",
+      contractYears: Math.round(num(q.term)) >= 1 ? Math.round(num(q.term)) : 3,
+      contractTermYears: Math.round(num(q.term)) === 5 ? 5 : 3,
       productGroup: leadGroupOf({ detail: q.detail || "", kind: q.kind }),
       quoteSummary: summary,
       channel: open ? "phone_hours" : "after_hours",
@@ -7578,7 +7934,7 @@ body.is-work-mode #workHead{display:block}
 
   function enterAdminByNameCode(v, typedName) {
     if (partnerByCode(v) || upstreamByCode(v) || agencyPinMatches(v) || pinMatches("sales", v)) {
-      pinError("이 창은 관리자 전용입니다. 관리자·직원 고유코드를 입력하세요.");
+      pinError("이 창은 본사 전용입니다. 본사·직원 고유코드를 입력하세요.");
       return false;
     }
     var st = staffByCode(v);
@@ -7626,8 +7982,8 @@ body.is-work-mode #workHead{display:block}
     var adminStaff = (m === "admin") ? currentStaff() : null;
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
     if ($("modeBarLabel")) $("modeBarLabel").textContent = (m === "admin"
-      ? (adminStaff ? "관리자 모드 · " + adminStaff.name + "(" + adminStaff.role + ")" : "관리자 모드 활성")
-      : (agency ? "파트너(상부점) 모드 · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점 모드 활성"));
+      ? (adminStaff ? "본사 · " + adminStaff.name + "(" + adminStaff.role + ")" : "본사")
+      : (agency ? "파트너(정산·정책) · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점(영업·정산)"));
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (adminStaff
         ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
@@ -10485,6 +10841,7 @@ body.is-work-mode #workHead{display:block}
         });
       });
     }
+    try { decorateStaffLeads(); } catch (eD2) {}
   }
 
   function setLeadStatus(id, status) {
@@ -10601,6 +10958,11 @@ body.is-work-mode #workHead{display:block}
 
     var q = leadQuote();
     if ($("leadFee") && String($("leadFee").value).trim() === "") $("leadFee").value = String(commissionFor(q));
+    if ($("leadGuideCheck") && !$("leadGuideCheck").checked) {
+      toast("고객에게 요금·약정·사은품(회사 직접 입금) 기준을 안내했는지 확인해 주세요");
+      try { $("leadGuideCheck").focus(); } catch (e) {}
+      return;
+    }
     var split = leadFeeSplit();
     var lead = {
       id: newLeadId(),
@@ -10635,6 +10997,9 @@ body.is-work-mode #workHead{display:block}
       contract: (q.kind === "renew") ? "renew" : "new",
       term: Math.round(num(q.term)) >= 1 ? Math.round(num(q.term)) : 3,
       contractYears: Math.round(num(q.term)) >= 1 ? Math.round(num(q.term)) : 3,
+      contractTermYears: Math.round(num(q.term)) === 5 ? 5 : 3,
+      guideChecked: !!($("leadGuideCheck") && $("leadGuideCheck").checked),
+      guideAt: $("leadGuideCheck") && $("leadGuideCheck").checked ? stampNow() : "",
       installedAt: "",
       productGroup: (q.kind === "soho" || q.lgBiz) ? "biz" : "multi",
       status: "pending"
@@ -10652,7 +11017,7 @@ body.is-work-mode #workHead{display:block}
       name: lead.customerName,
       phone: lead.customerPhone,
       addr: lead.address,
-      product: [lead.carrier, lead.detail, lead.rooms ? lead.rooms + "실" : ""].filter(Boolean).join(" · "),
+      product: [lead.carrier, lead.detail, lead.rooms ? lead.rooms + "실" : "", lead.contractTermYears + "년 약정"].filter(Boolean).join(" · "),
       memo: lead.memo,
       agent: [lead.agentName, lead.agentOrg].filter(Boolean).join(" / ") + (lead.agentCode ? " (" + lead.agentCode + ")" : ""),
       fee: "정산 수수료 " + lead.fee + "원 · 고객부담 " + lead.customerFee + "원",
@@ -10860,6 +11225,14 @@ body.is-work-mode #workHead{display:block}
       bizName: String(data.bizName || "").trim(),
       hometaxEmail: String(data.hometaxEmail || "").trim(),
       agreedAt: String(data.agreedAt || ""),
+      signatureDataUrl: String(data.signatureDataUrl || ""),
+      signedAt: String(data.signedAt || ""),
+      contractVersion: String(data.contractVersion || ""),
+      contractDate: String(data.contractDate || ""),
+      contractDateKor: String(data.contractDateKor || ""),
+      contractAgreedAt: String(data.contractAgreedAt || ""),
+      confirmA: !!data.confirmA, confirmB: !!data.confirmB, confirmC: !!data.confirmC,
+      userAgent: String(data.userAgent || ""),
       taxType: taxModeOf(data.taxType),
       memo: String(data.memo || "").trim(),
       feeMemo: "",
@@ -11505,6 +11878,11 @@ body.is-work-mode #workHead{display:block}
     var bizNo = signupValue("applyBizNo").trim();
     var bizName = signupValue("applyBizName").trim();
     var agreed = !!($("applyAgree") && $("applyAgree").checked);
+    var contractAgreed = !!($("applyContractAgree") && $("applyContractAgree").checked);
+    var confirmA = !!($("cAgreeA") && $("cAgreeA").checked);
+    var confirmB = !!($("cAgreeB") && $("cAgreeB").checked);
+    var confirmC = !!($("cAgreeC") && $("cAgreeC").checked);
+    var signatureDataUrl = String((SIGN_STATE && SIGN_STATE.dataUrl) || "");
 
     if (name.length < 2) return fail("이름(실명)을 2자 이상 입력하세요.", "applyName");
     if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
@@ -11521,12 +11899,20 @@ body.is-work-mode #workHead{display:block}
     if (codeTaken(code)) return fail("이미 사용 중인 코드입니다(" + codeTaken(code) + "). 다른 번호를 입력하세요.", "applyCode");
     if (!docIsAttached(SIGNUP_DOCS, "idCard")) return fail("신분증 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-idCard");
     if (!docIsAttached(SIGNUP_DOCS, "bankbook")) return fail("정산 통장 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-bankbook");
+    var bizish = SIGNUP_TAX === "tax_invoice" || !!bizNo || !!bizName;
+    if (bizish && !docIsAttached(SIGNUP_DOCS, "bizReg")) {
+      return fail("사업자(세금계산서 발행·사업자번호 입력)로 등록하려면 사업자등록증 사본을 첨부해야 합니다.", "doc-bizReg");
+    }
     if (SIGNUP_TAX === "tax_invoice") {
-      if (!docIsAttached(SIGNUP_DOCS, "bizReg")) return fail("세금계산서 발행 정산은 사업자등록증 사본을 첨부해야 합니다.", "doc-bizReg");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(hometaxEmail)) return fail("세금계산서를 받을 홈택스 이메일을 정확히 입력하세요.", "applyHometaxEmail");
     } else if (hometaxEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(hometaxEmail)) {
       return fail("홈택스 이메일 형식을 확인하세요.", "applyHometaxEmail");
     }
+    if (!contractAgreed) return fail("업무위탁(협력점) 계약서 전문을 확인하고 동의해야 신청할 수 있습니다.", "applyContractAgree");
+    if (!confirmA || !confirmB || !confirmC) {
+      return fail("계약서 중요 조항(1년 100% 환수 · 이상영업 제재 · 천안지원 관할)을 모두 확인·체크해야 신청할 수 있습니다.", "cAgreeA");
+    }
+    if (!signatureDataUrl) return fail("자필 전자서명이 필요합니다. 서명란에 직접 서명해 주세요.", "signPad");
     var dupHit = null;
     DOC_KINDS.forEach(function (def) {
       if (dupHit) return;
@@ -11545,18 +11931,55 @@ body.is-work-mode #workHead{display:block}
       bizReg: docIsAttached(SIGNUP_DOCS, "bizReg") ? clone(SIGNUP_DOCS.bizReg) : null,
       autoTransferCard: docIsAttached(SIGNUP_DOCS, "autoTransferCard") ? clone(SIGNUP_DOCS.autoTransferCard) : null
     };
+    var signedAt = kstStampWithSeconds();
     var res = addPartner({
       name: name, phone: phone, org: org, birth: birth, area: area,
       bank: bank, account: account, holder: holder, code: code,
       referrer: referrer, taxType: SIGNUP_TAX,
       bizNo: bizNo, bizName: bizName, hometaxEmail: hometaxEmail,
-      docs: docs, agreedAt: stampNow()
+      docs: docs, agreedAt: stampNow(),
+      signatureDataUrl: signatureDataUrl, signedAt: signedAt,
+      contractVersion: CONTRACT_VERSION, contractDate: contractDateYmd(), contractDateKor: contractDateKor(),
+      contractAgreedAt: stampNow(), confirmA: confirmA, confirmB: confirmB, confirmC: confirmC,
+      userAgent: userAgentText()
     });
     if (!res.ok) {
       if (msg) { msg.textContent = res.msg; msg.setAttribute("data-tone", "warn"); }
       return res;
     }
-    res.msg = "회원가입 신청이 완료되었습니다. 관리자 승인 후 발급/설정한 코드로 협력점 모드에 입장할 수 있습니다.";
+    /* 완성된 계약서(전문 + 체결일 + 자필서명 + 감사로그)를 보관함에 자동 저장 */
+    var snap = null;
+    try {
+      var savedPartner = res.partner || partnerById(res.id) || PARTNERS[0];
+      if (savedPartner) {
+        savedPartner.integrityHash = contractIntegrityHash(savedPartner);
+        snap = savePartnerContractSnapshot(savedPartner, signedAt);
+      }
+    } catch (eSnap) {}
+    /* 구글 시트에도 계약서 메타·자필서명을 함께 보냅니다 */
+    try {
+      hsIngest("partner", {
+        at: stampNow(),
+        name: name,
+        phone: phone,
+        addr: area,
+        product: "[협력점 가입] " + contractVersionLabel() + " · 체결 " + contractDateKor(),
+        memo: "소속 " + org + " · 정산 " + taxTypeLabelOf(SIGNUP_TAX) + " · 자필서명 " + signedAt +
+          (snap ? " · 보관번호 " + snap.id : "") + " · 증빙 " + docsSummaryOf({ docs: docs }),
+        agent: "협력점 가입 신청",
+        fee: "",
+        channel: "signup",
+        signature: signatureDataUrl,
+        signedAt: signedAt,
+        contractDate: contractDateYmd(),
+        contractVersion: CONTRACT_VERSION,
+        integrityHash: snap ? snap.integrityHash : ""
+      });
+    } catch (eIng) {}
+    res.msg = "회원가입 신청이 완료되었습니다. 서명한 위탁계약서가 보관되었고, 관리자 승인 후 발급/설정한 코드로 협력점 모드에 입장할 수 있습니다.";
+    if ($("signupContractDone")) $("signupContractDone").hidden = false;
+    try { clearSignature(); } catch (eSig) {}
+    ["applyContractAgree", "cAgreeA", "cAgreeB", "cAgreeC", "applyAgree"].forEach(function (id) { if ($(id)) $(id).checked = false; });
     resetSignupForm(false);
     if (msg) { msg.textContent = res.msg; msg.setAttribute("data-tone", ""); }
     toast("회원가입 신청이 접수되었습니다 · 승인 대기");
@@ -11848,6 +12271,8 @@ body.is-work-mode #workHead{display:block}
 
   /* 약정년수: 직접 저장값 → 접수 당시 약정 → 견적 문구 → 기본 3년 */
   function leadContractYears(lead) {
+    var ty = Math.round(num(lead && lead.contractTermYears));
+    if (ty >= 1 && ty <= 10) return ty;
     var y = Math.round(num(lead && lead.contractYears));
     if (y >= 1 && y <= 10) return y;
     var t = Math.round(num(lead && lead.term));
@@ -11900,12 +12325,13 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* 만기 7개월 전(214일) 이내 · 이미 지난 건 포함. 상품 필터 적용 */
-  function expiryLeadRows(productKey) {
+  function expiryLeadRows(productKey, ignoreTerm) {
     var all = loadLeads();
     var rows = [];
     for (var i = 0; i < all.length; i++) {
       var l = all[i];
       if (!l || !isActiveCustomer(l)) continue;
+      if (!ignoreTerm && typeof EXPIRY_TERM_FILTER !== "undefined" && EXPIRY_TERM_FILTER !== "all" && expiryTermOf(l) !== EXPIRY_TERM_FILTER) continue;
       var info = leadExpiryInfo(l);
       if (!info.installedAt || !info.expiryAt) continue;
       if (info.daysLeft > EXPIRY_WINDOW_DAYS) continue;
@@ -11928,6 +12354,7 @@ body.is-work-mode #workHead{display:block}
     var listBox = $("expiryList");
     var filterBox = $("expiryProductFilter");
     if (!listBox) return 0;
+    try { renderExpiryTermFilter(); } catch (eT) {}
     var all = expiryLeadRows("all");
     var counts = { all: all.length }, i;
     for (i = 0; i < EXPIRY_PRODUCTS.length; i++) {
@@ -11978,6 +12405,7 @@ body.is-work-mode #workHead{display:block}
           '<span class="expiry-dday" data-tone="' + tone + '">' + esc(info.label) + "</span>" +
           "<b>" + esc(l.customerName || "(고객명 없음)") + "</b>" +
           '<span class="expiry-prod">' + esc(expiryProductLabel(r.product)) + "</span>" +
+          leadTermBadge(l) +
           (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : (l.carrier ? '<span class="expiry-prod">' + esc(l.carrier) + "</span>" : "")) +
         "</div>" +
         '<p class="expiry-meta">개통 ' + esc(info.installedAt) + " · 약정 " + info.years + "년 → 만기 " + esc(info.expiryAt) + "</p>" +
@@ -12190,7 +12618,7 @@ body.is-work-mode #workHead{display:block}
         "</p>" +
         '<div class="lead-admin">' + btns +
           '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
-          '<label class="lb-num"><span>약정년수</span><input type="number" min="1" max="10" step="1" data-al-years="' + esc(l.id) + '" value="' + leadContractYears(l) + '" aria-label="약정년수 수정"><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
+          '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
           '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
           '<label class="lb-num"><span>고객 지원금</span><input type="number" min="0" step="10000" data-al-customer-fee="' + esc(l.id) + '" value="' + leadCustomerFee(l) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
           '<label class="lb-num"><span>실지급 정산금</span><input type="number" min="0" step="10000" data-al-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
@@ -12272,6 +12700,8 @@ body.is-work-mode #workHead{display:block}
       });
     });
     renderExpiry();
+    try { decorateAdminLeads(); } catch (eD) {}
+    try { renderAdminProgress(); } catch (eP) {}
   }
 
   function setLeadStatus(id, status) {
@@ -12359,7 +12789,7 @@ body.is-work-mode #workHead{display:block}
 
   function leadsCsv(list) {
     var head = ["id", "접수일시", "협력점", "소속", "코드", "고객명", "연락처", "주소", "통신사", "견적", "월요금", "설치비",
-      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "정산방식", "실입금액", "상태", "개통일", "약정년수", "만기일", "만기7개월전대상", "메모"];
+      "기준수수료", "계약진행", "본사대면차감", "구내공사", "구내공사비", "고객지원금", "실지급정산금", "정산방식", "실입금액", "상태", "개통일", "약정기간", "약정년수", "만기일", "만기7개월전대상", "메모"];
     var rows = [head];
     list.forEach(function (l) {
       rows.push([l.id, l.at, l.agentName, l.agentOrg, l.agentCode, l.customerName, l.customerPhone, l.address,
@@ -12367,7 +12797,7 @@ body.is-work-mode #workHead{display:block}
         leadBase(l), leadHandlingText(l), leadHqDeductOf(l),
         (l.construction === "requested" ? "구내공사 요청" : "없음"), leadConstructionOf(l),
         leadCustomerFee(l), l.fee, taxModeLabel(l.taxType), payoutOfLead(l), statusLabel(l.status),
-        leadInstalledAtOf(l), leadContractYears(l), leadExpiryInfo(l).expiryAt,
+        leadInstalledAtOf(l), leadTermForCsv(l), leadContractYears(l), leadExpiryInfo(l).expiryAt,
         (isActiveCustomer(l) && leadExpiryInfo(l).target ? "대상" : "해당없음"), l.memo]);
     });
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
@@ -13118,6 +13548,7 @@ body.is-work-mode #workHead{display:block}
         "</div>" +
         '<p class="admin-note">지금 설정: <b>' + consultWindowLabel() + '</b> (한국 시간 기준). 이 시간에는 <b>전화 상담</b>이 우선이고, 그 외 시간에는 계산기 버튼이 <b>상담 신청하기</b>로 바뀝니다. (현재 ' + (isConsultOpen() ? "상담 가능" : "상담 시간 외") + ')</p>' +
       "</details>" +
+      alimtalkCardHtml() +
       policySheetCardHtml() +
       '<div class="admin-toggle">' +
         '<div class="admin-toggle-txt"><b>일반 고객 계산기 잠금</b><small>켜면 고객 화면에서 3사·소호 단가 계산기가 숨겨지고, 협력점·관리자 인증 후에만 열립니다. (기본값 꺼짐)</small></div>' +
@@ -13204,6 +13635,9 @@ body.is-work-mode #workHead{display:block}
     lines.push("· 구내공사 요청 시 본사 확정 공사비 차감 · 고객 지원금 차감 후 정산");
     lines.push("· 정산 수수료는 모두 VAT 별도");
     lines.push("· 환수: " + String(p.clawbackNote || "오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수"));
+    lines.push("· [A] 일반 조기해지·미납·정지: 개통일 기준 실사용 1년(365일, 정지기간 제외) 이내 해지·직권해지·요금제 하향 시 수수료 100% 환수");
+    lines.push("· [B] 이상영업·명의도용·오영업: 100% 환수 + 실손해 전액 + 약정 위약벌 " + fmt(penaltyMultiplier()) + "배 + 영구 제명·민형사 조치 (소명 기한 " + explainDeadlineDays() + "일)");
+    lines.push("· 사은품은 회사가 고객 계좌로 직접 입금 (협력점은 순수 마진만 지급)");
     lines.push("");
     lines.push("■ 재약정");
     lines.push("· LG U+ 다회선만 취급 · 별도 문의 (" + co.phone + ")");
@@ -13357,6 +13791,7 @@ body.is-work-mode #workHead{display:block}
     }
     renderPolicySheet();
     wirePolicyDocs();
+    try { wireAlimtalk(); } catch (eAt) {}
     if ($("adminResetAll")) {
       $("adminResetAll").addEventListener("click", function () {
         var b = $("adminResetAll");
@@ -13698,6 +14133,7 @@ body.is-work-mode #workHead{display:block}
       "</div>" +
       '<div class="partner-doc-line">' + partnerDocBadges(p) + "</div>" +
       partnerThumbs(p) +
+      partnerSignatureHtml(p) +
       partnerDocMetaHtml(p) +
       (p.decidedAt ? '<p class="partner-memo">처리 ' + esc(p.decidedAt) + "</p>" : "") +
       (p.memo ? '<p class="partner-memo">관리 메모: ' + esc(p.memo) + "</p>" : "") +
@@ -15638,6 +16074,7 @@ body.is-work-mode #workHead{display:block}
       "</article>";
     }).join("");
     wirePartnerBoard();
+    try { decoratePartnerLeads(); } catch (eD3) {}
     renderPartnerFeePanel();
     renderRecruitCards();
   }
@@ -15768,7 +16205,8 @@ body.is-work-mode #workHead{display:block}
       leads: $("adminPaneLeads"), partners: $("adminPanePartners"),
       expiry: $("adminPaneExpiry"), upstream: $("adminPaneUpstream"),
       agency: $("adminPaneAgency"), inquiry: $("adminPaneInquiry"),
-      multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy")
+      multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy"),
+      legal: $("adminPaneLegal"), vault: $("adminPaneVault"), docs: $("adminPaneDocs")
     };
     Object.keys(map).forEach(function (k) {
       if (map[k]) map[k].hidden = (k !== name);
@@ -15779,6 +16217,9 @@ body.is-work-mode #workHead{display:block}
     if (name === "agency") renderAgencyPanel();
     if (name === "inquiry") renderBizInquiry();
     if (name === "partners") { renderPartners(); updateAdminBadge(); }
+    if (name === "legal") { try { renderLegal(); } catch (e1) {} }
+    if (name === "vault") { try { renderContractVault(); } catch (e2) {} }
+    if (name === "docs") { try { renderContractAdmin(); } catch (e3) {} }
     return true;
   }
 
@@ -15820,6 +16261,12 @@ body.is-work-mode #workHead{display:block}
           bizName: String(p.bizName || "").trim(),
           hometaxEmail: String(p.hometaxEmail || "").trim(),
           agreedAt: String(p.agreedAt || ""),
+          signatureDataUrl: String(p.signatureDataUrl || ""),
+          signedAt: String(p.signedAt || ""),
+          contractVersion: String(p.contractVersion || ""),
+          contractDate: String(p.contractDate || ""),
+          contractDateKor: String(p.contractDateKor || ""),
+          userAgent: String(p.userAgent || ""),
           memo: String(p.memo || ""),
           feeMemo: String(p.feeMemo || ""),
           reason: String(p.reason || ""),
@@ -17347,12 +17794,16 @@ body.is-work-mode #workHead{display:block}
     expiry: ["renewal"],
     multi: ["rates"],
     soho: ["rates"],
-    policy: ["owner"]
+    policy: ["owner"],
+    legal: ["owner"],
+    vault: ["owner"],
+    docs: ["settleDocs", "rates"]
   };
-  var ADMIN_TAB_ORDER = ["leads", "partners", "agency", "upstream", "inquiry", "expiry", "multi", "soho", "policy"];
+  var ADMIN_TAB_ORDER = ["leads", "partners", "agency", "upstream", "inquiry", "expiry", "multi", "soho", "policy", "legal", "vault", "docs"];
   var ADMIN_TAB_LABELS = {
     leads: "접수·정산", partners: "협력점 관리", agency: "물량·수수료", upstream: "파트너 정산",
-    inquiry: "제휴 문의", expiry: "약정만료", multi: "다회선 단가표", soho: "소호 단가표", policy: "정책·보안"
+    inquiry: "제휴 문의", expiry: "약정만료", multi: "다회선 단가표", soho: "소호 단가표", policy: "정책·보안",
+    legal: "민사·법적조치", vault: "위탁계약서 보관함", docs: "계약서·구비서류"
   };
   function adminTabLabel(t) { return ADMIN_TAB_LABELS[t] || String(t || ""); }
 
@@ -17987,7 +18438,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T02:10:00+09:00";
+  var BUILD_VERSION = "2026-12-10T05:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -18877,9 +19328,10 @@ body.is-work-mode #workHead{display:block}
   }
   function renderVisit() {
     var n = bumpVisit();
-    if ($("visitCount")) $("visitCount").textContent = String(n);
-    if ($("visitBadge")) $("visitBadge").setAttribute("title", "오늘 이 브라우저에서 확인한 방문 수");
-    if ($("adminVisitBadge")) $("adminVisitBadge").textContent = "오늘 방문 " + n + "명";
+    /* 2026-12-10 — 상단 '오늘 방문' 숫자 표시를 없애고 골드 신뢰 배지 4종으로 교체했습니다.
+       방문 수는 서버 DB 연동 전까지 내부 카운트로만 쌓고 화면에는 내보내지 않습니다. */
+    if ($("adminVisitBadge")) $("adminVisitBadge").textContent = "신뢰 배지 4종";
+    return n;
   }
 
   /* ============================================================
@@ -20834,6 +21286,2470 @@ body.is-work-mode #workHead{display:block}
     try { setInterval(renderConsultCTA, 60000); } catch (e) {}
   }
 
+
+  /* ============================================================
+     2026-12-10 · ① 환수·제재 정책  ② 민사 청구·내용증명
+                  ③ 구비서류·계약서  ④ 알림톡  ⑤ 6단계 진행상태
+     · 요금·계산기 엔진은 건드리지 않습니다.
+     ============================================================ */
+
+  /* ============================================================
+     ⑤ 6단계 진행상태 (모든 상품 공통)
+       ①서류접수 ②품의진행 ③품의완료 ④공사진행 ⑤공사완료 ⑥센터일정완료
+     ============================================================ */
+  var PROGRESS_STAGES = [
+    { key: "s1", label: "서류접수", short: "서류" },
+    { key: "s2", label: "품의진행", short: "품의중" },
+    { key: "s3", label: "품의완료", short: "품의완" },
+    { key: "s4", label: "공사진행", short: "공사중" },
+    { key: "s5", label: "공사완료", short: "공사완" },
+    { key: "s6", label: "센터일정완료", short: "센터완" }
+  ];
+  var ADMIN_PROGRESS_FILTER = "all";
+
+  function stageByKey(key) {
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) if (PROGRESS_STAGES[i].key === key) return PROGRESS_STAGES[i];
+    return null;
+  }
+  function stageLabelOf(key) { var s = stageByKey(key); return s ? s.label : String(key || ""); }
+  function stageIndex(key) {
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) if (PROGRESS_STAGES[i].key === key) return i;
+    return -1;
+  }
+
+  /* 접수 건의 progressStages — { s1:{done,at,by}, ... } */
+  function leadProgress(lead) {
+    if (!lead) return {};
+    if (!lead.progressStages || typeof lead.progressStages !== "object" || lead.progressStages instanceof Array) lead.progressStages = {};
+    return lead.progressStages;
+  }
+  function stageDone(lead, key) {
+    var p = leadProgress(lead);
+    return !!(p[key] && p[key].done);
+  }
+  function stageAtOf(lead, key) { var p = leadProgress(lead); return (p[key] && p[key].at) || ""; }
+  function stageByOf(lead, key) { var p = leadProgress(lead); return (p[key] && p[key].by) || ""; }
+  function progressDoneCount(lead) {
+    var n = 0;
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) if (stageDone(lead, PROGRESS_STAGES[i].key)) n++;
+    return n;
+  }
+  function progressCurrentStage(lead) {
+    var last = null;
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) if (stageDone(lead, PROGRESS_STAGES[i].key)) last = PROGRESS_STAGES[i];
+    return last;
+  }
+  function progressTextOf(lead) {
+    var cur = progressCurrentStage(lead);
+    if (!cur) return "진행 전 (0/6)";
+    return cur.label + " (" + progressDoneCount(lead) + "/6)";
+  }
+  function progressPercent(lead) { return Math.round(progressDoneCount(lead) / PROGRESS_STAGES.length * 100); }
+
+  /* 진행바 — 하부점·관리자 목록 공통 */
+  function progressBarHtml(lead, opts) {
+    opts = opts || {};
+    var cur = progressCurrentStage(lead);
+    var n = progressDoneCount(lead);
+    var cls = opts.cls ? " " + opts.cls : "";
+    var h = '<div class="pg-bar' + cls + '" role="group" aria-label="6단계 진행상태">';
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) {
+      var st = PROGRESS_STAGES[i];
+      var on = stageDone(lead, st.key);
+      var isCur = cur && cur.key === st.key;
+      h += '<span class="pg-step' + (on ? " on" : "") + (isCur ? " cur" : "") + '" title="' + esc(st.label + (on ? " · " + stageAtOf(lead, st.key) : "")) + '">' +
+        '<i aria-hidden="true">' + (on ? "✓" : String(i + 1)) + "</i>" + esc(st.short) + "</span>";
+    }
+    h += '<em class="pg-count">' + n + "/6</em></div>";
+    return h;
+  }
+
+  /* 단계 토글 — 상부점(파트너)·관리자 */
+  function progressToggleHtml(lead, opts) {
+    opts = opts || {};
+    var editable = !!opts.editable;
+    var h = '<div class="pg-toggle" data-pg-lead="' + esc(lead.id) + '">';
+    for (var i = 0; i < PROGRESS_STAGES.length; i++) {
+      var st = PROGRESS_STAGES[i];
+      var on = stageDone(lead, st.key);
+      h += '<button type="button" class="pg-btn' + (on ? " on" : "") + '" data-pg-set="' + st.key + '" data-pg-id="' + esc(lead.id) + '" aria-pressed="' + (on ? "true" : "false") + '"' +
+        (editable ? "" : " disabled") + ">" + esc(st.label) + (on ? " ✓" : "") + "</button>";
+    }
+    h += "</div>";
+    return h;
+  }
+
+  function partnerOfLead(lead) {
+    if (!lead) return null;
+    if (lead.agentId && typeof partnerById === "function") {
+      var p = partnerById(lead.agentId);
+      if (p) return p;
+    }
+    var name = String(lead.agentName || "");
+    if (name) {
+      for (var i = 0; i < PARTNERS.length; i++) if (PARTNERS[i].name === name) return PARTNERS[i];
+    }
+    return null;
+  }
+  function partnerPhoneOf(lead) {
+    var p = partnerOfLead(lead);
+    return p ? String(p.phone || "") : "";
+  }
+
+  function progressNotifyBody(lead, stage) {
+    var p = partnerOfLead(lead);
+    var n = progressDoneCount(lead);
+    return {
+      stage: stage.key,
+      stageLabel: stage.label,
+      salesName: p ? p.name : String(lead.agentName || ""),
+      salesPhone: p ? String(p.phone || "") : "",
+      customerName: String(lead.customerName || ""),
+      carrier: String(lead.carrier || ""),
+      product: String(lead.detail || ""),
+      progressText: String(lead.customerName || "고객") + " 고객님 " + String(lead.carrier || "") + " " + String(lead.detail || "") +
+        " 건이 [" + stage.label + "] 처리되었습니다. (" + n + "/6단계)"
+    };
+  }
+
+  function stageSmsBody(lead, stage) {
+    var p = partnerOfLead(lead);
+    var n = progressDoneCount(lead);
+    return "[한성정보통신] " + (p ? p.name : String(lead.agentName || "")) + "님, 접수하신 " +
+      String(lead.customerName || "고객") + "(" + String(lead.detail || lead.carrier || "") + ") 건이 [" +
+      stage.label + "] 처리되었습니다. (" + n + "/6단계) · 1833-8859";
+  }
+  function stageSmsLink(lead, stage) {
+    var phone = digits(String(partnerPhoneOf(lead)));
+    if (!phone) return "";
+    return "sms:" + phone + "?body=" + encodeURIComponent(stageSmsBody(lead, stage));
+  }
+
+  /* 단계 체크/해제 — 체크(ON) 시 하부점 알림 전송 */
+  function setProgressStage(leadId, key, on, by) {
+    var lead = null;
+    for (var i = 0; i < LEADS.length; i++) if (LEADS[i].id === leadId) { lead = LEADS[i]; break; }
+    var stage = stageByKey(key);
+    if (!lead || !stage) return { ok: false, msg: "접수 건 또는 단계를 찾지 못했습니다." };
+    var p = leadProgress(lead);
+    var was = !!(p[key] && p[key].done);
+    var want = (on == null) ? !was : !!on;
+    if (want === was) return { ok: true, lead: lead, stage: stage, changed: false };
+    if (want) {
+      p[key] = { done: true, at: stampNow(), by: String(by || currentOperatorName()) };
+    } else {
+      p[key] = { done: false, at: "", by: String(by || currentOperatorName()) };
+    }
+    persistLeads();
+    var notify = null;
+    if (want) {
+      var body = progressNotifyBody(lead, stage);
+      hsIngest("progress_notify", body);
+      notify = { body: body, smsLink: stageSmsLink(lead, stage) };
+    }
+    try { renderStaff(); } catch (e1) {}
+    try { if (MODE === "admin") renderAdminLeads(); } catch (e2) {}
+    try { if (typeof renderPartnerBoard === "function" && isAgency()) renderPartnerBoard(); } catch (e3) {}
+    try { renderProgressAlerts(lead, stage, want); } catch (e4) {}
+    return { ok: true, lead: lead, stage: stage, changed: true, notify: notify };
+  }
+
+  function currentOperatorName() {
+    if (MODE === "agency") { var ag = currentAgency(); return ag ? ag.name : "파트너"; }
+    if (typeof currentStaff === "function") { var s = currentStaff(); if (s && s.name) return s.name; }
+    if (MODE === "admin") return isOwner() ? "본사(총괄)" : "본사 직원";
+    return "관리자";
+  }
+
+  /* 상부점이 단계를 찍었을 때 화면 안내 + 하부점 문자 버튼 */
+  var PROGRESS_ALERT = null;
+  function renderProgressAlerts(lead, stage, on) {
+    var box = $("progressAlert");
+    PROGRESS_ALERT = { lead: lead, stage: stage, on: !!on };
+    if (!box) return;
+    if (!on) { box.hidden = true; box.innerHTML = ""; return; }
+    var p = partnerOfLead(lead);
+    var link = stageSmsLink(lead, stage);
+    var phone = partnerPhoneOf(lead);
+    box.innerHTML =
+      '<div class="pa-head"><b>' + esc(stage.label) + '</b> 단계를 기록했습니다 · ' + progressDoneCount(lead) + '/6</div>' +
+      '<p class="pa-sub">' + esc(lead.customerName || "고객") + " · " + esc(lead.detail || lead.carrier || "") + "</p>" +
+      '<p class="pa-sub">하부점: <b>' + esc(p ? p.name : (lead.agentName || "미지정")) + "</b>" +
+        (phone ? " · " + esc(phone) : " · 연락처 없음") + "</p>" +
+      (link
+        ? '<a class="sms-btn" id="progressAlertSms" href="' + esc(link) + '">하부점 문자 발송 (진행단계 자동입력)</a>'
+        : '<p class="pa-sub">하부점 연락처가 없어 문자 링크를 만들지 못했습니다. 협력점 관리에서 연락처를 확인하세요.</p>') +
+      '<button type="button" class="pa-close" id="progressAlertClose">닫기</button>';
+    box.hidden = false;
+    if ($("progressAlertClose")) $("progressAlertClose").addEventListener("click", function () { box.hidden = true; });
+  }
+
+  function progressStageCounts(list) {
+    var out = { all: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, none: 0 };
+    (list || []).forEach(function (l) {
+      out.all++;
+      var cur = progressCurrentStage(l);
+      if (cur) out[cur.key]++; else out.none++;
+    });
+    return out;
+  }
+
+  /* 관리자 접수·정산 감독 상단 진행 요약 + 필터 */
+  function renderAdminProgress() {
+    var box = $("adminProgressFilter");
+    var sum = $("adminProgressSummary");
+    var counts = progressStageCounts(LEADS);
+    var done6 = LEADS.filter(function (l) { return progressDoneCount(l) === 6; }).length;
+    if (sum) {
+      sum.innerHTML = '<b>전체 진행현황</b> · 접수 ' + counts.all + "건 · 6단계 완료 <b>" + done6 + '</b>건 · 진행 전 ' + counts.none + "건";
+    }
+    if (!box) return;
+    var chips = [["all", "전체", counts.all], ["none", "진행 전", counts.none]];
+    PROGRESS_STAGES.forEach(function (st) { chips.push([st.key, st.label, counts[st.key] || 0]); });
+    box.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-ap-filter="' + c[0] + '" aria-pressed="' + (ADMIN_PROGRESS_FILTER === c[0] ? "true" : "false") + '">' +
+        esc(c[1]) + " " + c[2] + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ap-filter]"), function (b) {
+      b.addEventListener("click", function () {
+        ADMIN_PROGRESS_FILTER = b.getAttribute("data-ap-filter");
+        renderAdminLeads();
+      });
+    });
+  }
+
+  function leadMatchesProgress(lead) {
+    if (ADMIN_PROGRESS_FILTER === "all") return true;
+    if (ADMIN_PROGRESS_FILTER === "none") return progressDoneCount(lead) === 0;
+    return stageDone(lead, ADMIN_PROGRESS_FILTER);
+  }
+
+  /* ============================================================
+     ④ 고객 접수 안내 문자(SMS) · 알림톡 설정
+     ============================================================ */
+  var ALIMTALK_DEFAULT = {
+    provider: "solapi",
+    apiKey: "",
+    apiSecret: "",
+    pfId: "",
+    templateCode: "",
+    partnerTemplateCode: "",
+    senderKey: "",
+    senderPhone: "",
+    channelUrl: "",
+    useNotify: true
+  };
+  var ALIMTALK_TEMPLATES = [
+    {
+      key: "customer",
+      title: "고객 접수 안내",
+      body: "[한성정보통신] #{고객명}님, 접수가 완료되었습니다.\n" +
+        "접수번호: #{접수번호}\n" +
+        "신청 상품: #{상품}\n" +
+        "통신사: #{통신사}\n" +
+        "예상 월 요금: #{요금}\n" +
+        "담당: #{담당자} #{연락처}\n" +
+        "상담 후 최종 조건을 안내드립니다."
+    },
+    {
+      key: "partner",
+      title: "하부점 진행단계 안내",
+      body: "[한성정보통신] #{협력점명}님, 접수하신 #{고객명}(#{상품명}) 건이 [#{진행단계}] 처리되었습니다. (#{진행순서}/6단계)"
+    }
+  ];
+
+  function alimtalkDefaults() {
+    return {
+      provider: "solapi", apiKey: "", apiSecret: "", pfId: "", templateCode: "",
+      partnerTemplateCode: "", senderKey: "", senderPhone: "", channelUrl: "", useNotify: true
+    };
+  }
+  function alimtalkCfg() {
+    if (!CONFIG.alimtalk || typeof CONFIG.alimtalk !== "object") CONFIG.alimtalk = alimtalkDefaults();
+    var def = alimtalkDefaults();
+    Object.keys(def).forEach(function (k) {
+      if (CONFIG.alimtalk[k] == null) CONFIG.alimtalk[k] = def[k];
+    });
+    return CONFIG.alimtalk;
+  }
+  function alimtalkTemplateOf(key) {
+    for (var i = 0; i < ALIMTALK_TEMPLATES.length; i++) if (ALIMTALK_TEMPLATES[i].key === key) return ALIMTALK_TEMPLATES[i];
+    return ALIMTALK_TEMPLATES[0];
+  }
+  function alimtalkTemplateText(key) { return alimtalkTemplateOf(key).body; }
+
+  /* 고객 접수 요약 문구 — 접수증·문자·알림톡에 같이 씁니다 */
+  function customerSummaryFor(lead) {
+    if (!lead) return "";
+    var lines = [];
+    lines.push("[한성정보통신] " + String(lead.customerName || "고객") + "님 접수 안내");
+    lines.push("접수번호 " + String(lead.id || ""));
+    if (lead.carrier) lines.push("통신사 " + String(lead.carrier));
+    if (lead.detail) lines.push("상품 " + String(lead.detail));
+    if (num(lead.rooms) > 1) lines.push("회선 " + num(lead.rooms) + "회선");
+    if (num(lead.monthly) > 0) lines.push("예상 월 요금 " + fmt(num(lead.monthly)) + "원(VAT 포함)");
+    if (lead.quoteSummary) lines.push("조건 " + String(lead.quoteSummary));
+    lines.push("진행 " + progressTextOf(lead));
+    lines.push("문의 1833-8859");
+    return lines.join("\n");
+  }
+  function customerSmsLink(lead) {
+    if (!lead) return "";
+    var phone = digits(String(lead.customerPhone || ""));
+    if (!phone) return "";
+    return "sms:" + phone + "?body=" + encodeURIComponent(customerSummaryFor(lead));
+  }
+  function customerSmsBtnHtml(lead) {
+    var link = customerSmsLink(lead);
+    if (!link) return "";
+    return '<a class="sms-btn" data-sms-customer="' + esc(lead.id) + '" href="' + esc(link) + '">고객 접수안내 문자(SMS) 보내기</a>';
+  }
+
+  /* 알림톡 발송 요청 형태 — 서버(Apps Script·노는 폰 게이트웨이)가 그대로 읽습니다 */
+  function alimtalkPayloadFor(lead) {
+    var c = alimtalkCfg();
+    return {
+      provider: c.provider,
+      apiKeySet: !!c.apiKey,
+      pfId: c.pfId,
+      templateCode: c.templateCode,
+      to: digits(String(lead && lead.customerPhone || "")),
+      variables: {
+        "고객명": String(lead && lead.customerName || ""),
+        "접수번호": String(lead && lead.id || ""),
+        "상품": String(lead && lead.detail || ""),
+        "통신사": String(lead && lead.carrier || ""),
+        "요금": lead && num(lead.monthly) > 0 ? fmt(num(lead.monthly)) + "원" : "상담 후 안내",
+        "담당자": "한성정보통신",
+        "연락처": String((CONFIG.company && CONFIG.company.phone) || "1833-8859")
+      }
+    };
+  }
+
+  function wireAlimtalk() {
+    var c = alimtalkCfg();
+    ["provider", "apiKey", "apiSecret", "pfId", "templateCode", "partnerTemplateCode", "senderKey", "senderPhone", "channelUrl"].forEach(function (k) {
+      var el = $("at_" + k);
+      if (el) el.value = String(c[k] == null ? "" : c[k]);
+    });
+    if ($("at_useNotify")) $("at_useNotify").checked = !!c.useNotify;
+    ALIMTALK_TEMPLATES.forEach(function (t) {
+      var pre = $("atTpl_" + t.key);
+      if (pre) pre.textContent = t.body;
+    });
+    if ($("atSave")) {
+      $("atSave").addEventListener("click", function () {
+        var cfg = alimtalkCfg();
+        ["provider", "apiKey", "apiSecret", "pfId", "templateCode", "partnerTemplateCode", "senderKey", "senderPhone", "channelUrl"].forEach(function (k) {
+          var el = $("at_" + k);
+          cfg[k] = el ? String(el.value || "").trim() : cfg[k];
+        });
+        if ($("at_useNotify")) cfg.useNotify = !!$("at_useNotify").checked;
+        saveConfig();
+        var msg = $("atMsg");
+        if (msg) msg.textContent = "알림톡 설정을 저장했습니다. 실제 발송은 Apps Script·문자 API 연동 후 시작됩니다.";
+        toast("알림톡 설정을 저장했습니다");
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-at-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-at-copy");
+        copyOut(alimtalkTemplateText(key), $("atCopyBox"));
+        toast(key === "partner" ? "하부점 진행단계 템플릿을 복사했습니다" : "고객 접수 안내 템플릿을 복사했습니다");
+      });
+    });
+  }
+
+
+  /* ============================================================
+     ① 환수·제재 정책 — 두 트랙으로 분리
+        A) 일반 조기해지·미납·정지 환수 (개통일 기준 365일, 이용정지 기간 제외)
+        B) 이상영업·명의도용·오영업 제재 (귀책사유 있음 · 전액 환수 + 실손해 + 위약벌)
+     · 대법원 2024. 12. 12. 선고 2024다232721: 귀책·기간과 무관한 '일률적 전액 환수'는
+       약관규제법 제6조 제1항(신의성실 위반)으로 무효 소지 → 두 트랙 분리 근거
+     ============================================================ */
+  var CLAWBACK_TRACKS = {
+    normal: {
+      key: "normal",
+      label: "일반 조기해지 · 미납 · 정지 환수",
+      badge: "A",
+      basis: "실사용 1년(365일) 이내 100% 환수 · 통신사 본사·상부점 정책 준용",
+      items: [
+        "<b>개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내</b> 해지·직권해지·장기정지: 지급 수수료 <b>100% 전액 환수</b>",
+        "같은 기간 내 <b>요금제 하향</b>·<b>9개월 내 동일장소 해지</b>·<b>국가지원 요금감면 등록</b>도 <b>100% 전액 환수</b>",
+        "<b>10개월 이내 무트래픽(허수개통)</b> 미소명: 수수료 <b>전액 환수</b> + 본사 패널티 실비 청구",
+        "통신사 본사·상부점 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다(위탁약정서에 명시)."
+      ],
+      note: "1년 이내 100% 환수는 업계 관례입니다. 다만 귀책·기간과 무관한 일률적 전액 환수로 다투어지지 않도록, 가입 시 위탁약정서에 이 기준과 통신사 본사·상부점 정책 준용 조항을 구체적으로 적고 사전 서명·동의를 받아 둡니다."
+    },
+    abnormal: {
+      key: "abnormal",
+      label: "이상영업 · 명의도용 · 오영업 제재",
+      badge: "B",
+      basis: "귀책사유 있음 · 위약벌 별도 약정",
+      items: [
+        "대상: <b>명의도용</b>, 고객 미동의·<b>허위개통</b>, 사은품·위약금 대납 <b>허위약속</b>, 이중과금 유도 등",
+        "제재: 기지급 수수료 <b>100% 전액 환수</b> + 본사 패널티·고객 피해보상 <b>실손해 전액 배상</b>",
+        "약정 <b>위약벌</b>(지급 수수료 × <b>{배수}</b>배) 별도 징수 — 약정서에 별도 조항으로 명시",
+        "<b>즉시 영구 제명</b> 및 민·형사상 법적 조치(사기·사문서위조·업무방해 등 손해배상·지급명령·형사고소)",
+        "소명 기한 <b>{기한}일</b> — 기한 내 소명이 없으면 제재가 확정됩니다."
+      ],
+      note: "기지급 수수료 100% 환수 + 실손해 전액 + 위약벌 2배 + 영구 제명·민형사 조치를 함께 적용합니다. 위약벌은 법원이 직권으로 감액할 수 있어(민법 제398조 제2항) 실무 표준인 2배를 기본값으로 두고 0~3배 범위에서 정합니다."
+    }
+  };
+
+  function penaltyMultiplier() {
+    var v = num((CONFIG.policy || {}).penaltyMultiplier);
+    if (!(v > 0) && String((CONFIG.policy || {}).penaltyMultiplier == null ? "" : CONFIG.policy.penaltyMultiplier) === "") v = 2;
+    if (!isFinite(v) || v < 0) v = 2;
+    if (v > 3) v = 3;
+    return Math.round(v * 100) / 100;
+  }
+  function explainDeadlineDays() {
+    var v = Math.round(num((CONFIG.policy || {}).explainDeadlineDays));
+    if (!v || v < 1) v = 7;
+    if (v > 60) v = 60;
+    return v;
+  }
+
+  function clawbackTrackText(trackKey) {
+    var t = CLAWBACK_TRACKS[trackKey] || CLAWBACK_TRACKS.normal;
+    var mult = fmt(penaltyMultiplier()) + "배";
+    var days = explainDeadlineDays() + "일";
+    var lines = ["[" + t.badge + "] " + t.label];
+    t.items.forEach(function (it) {
+      var plain = String(it)
+        .replace(/<[^>]+>/g, "")
+        .replace(/\{배수\}/g, mult)
+        .replace(/\{기한\}/g, days);
+      lines.push("· " + plain);
+    });
+    lines.push("· " + t.note);
+    return lines.join("\n");
+  }
+  function clawbackPolicyText() {
+    return clawbackTrackText("normal") + "\n\n" + clawbackTrackText("abnormal");
+  }
+
+  /* 통신사별 환수 단계표 — 상부점 12월 통합정책 '참고'용. 자동 환수율은 1년 이내 100% 기준입니다. */
+  var CARRIER_CLAWBACK_TIERS = {
+    lg: { label: "LG U+", tiers: [[90, 100, "90일(요금완납 3회) 이내 전액"], [210, 100, "요금완납 7회(약 210일) 이하 전액"], [365, 0, "7회 초과 · 본사 환수 없음(실비 확인)"]] },
+    sk: { label: "SK브로드밴드", tiers: [[90, 100, "90일 이하 100%"], [120, 80, "120일 이하 80%"], [150, 60, "150일 이하 60%"], [180, 40, "180일 이하 40%"], [270, 20, "270일 이하 20%"], [360, 10, "360일 이하 10%"], [3650, 0, "360일 초과 0%"]] },
+    kt: { label: "KT", tiers: [[90, 100, "90일 이하 100%"], [270, 100, "지니셋탑 9개월(270일) 이내 전액"], [365, 0, "그 이후 0%(실비 확인)"]] },
+    sky: { label: "KT스카이라이프", tiers: [[90, 100, "90일 이하 100%"], [365, 0, "이후 0%(실비 확인)"]] },
+    hello: { label: "LG헬로비전", tiers: [[90, 100, "90일 이하 100%"], [365, 0, "이후 0%(실비 확인)"]] }
+  };
+  function carrierKeyOfName(name) {
+    var s = String(name || "");
+    if (/LG\s*U\+|엘지|유플러스/i.test(s)) return "lg";
+    if (/SK|에스케이/i.test(s)) return "sk";
+    if (/헬로/i.test(s)) return "hello";
+    if (/스카이/i.test(s)) return "sky";
+    if (/KT|케이티/i.test(s)) return "kt";
+    return "";
+  }
+  /* 1년(365일, 실사용 기준) 이내는 통신사와 무관하게 100% 전액 환수 (확정 기준) */
+  var CLAWBACK_WINDOW_DAYS = 365;
+  function suggestClawbackRate(carrierKey, days) {
+    var d = Math.max(0, Math.round(num(days)));
+    return d <= CLAWBACK_WINDOW_DAYS ? 100 : 0;
+  }
+  function clawbackRateNote(carrierKey, days) {
+    var d = Math.max(0, Math.round(num(days)));
+    if (d <= CLAWBACK_WINDOW_DAYS) return "실사용 " + d + "일 · 1년 이내 100% 환수";
+    return "실사용 " + d + "일 · 1년 경과(환수 대상 아님) — 본사 통지서 확인";
+  }
+  function clawbackTierRows() {
+    var rows = [];
+    Object.keys(CARRIER_CLAWBACK_TIERS).forEach(function (k) {
+      CARRIER_CLAWBACK_TIERS[k].tiers.forEach(function (t) {
+        rows.push({ carrier: CARRIER_CLAWBACK_TIERS[k].label, days: t[0], rate: t[1], note: t[2] });
+      });
+    });
+    return rows;
+  }
+
+  /* ============================================================
+     ② 민사 청구 · 내용증명 폼
+     ============================================================ */
+  var CIVIL_KEY = "hansung.quote.civil.v1";
+  var CIVIL_STATUS = ["준비중", "내용증명발송", "지급명령신청", "회수완료"];
+  var CIVIL_VIOLATIONS = [
+    { key: "identity", label: "명의도용", track: "abnormal", text: "타인의 명의를 도용하여 통신서비스를 개통" },
+    { key: "ghost", label: "허수개통(무트래픽)", track: "abnormal", text: "실사용 의사 없이 개통만 진행하여 무트래픽(허수개통) 상태로 방치" },
+    { key: "misconduct", label: "오영업·허위약속", track: "abnormal", text: "사은품·위약금 대납 등 허위 약속으로 고객을 유인하거나 이중과금을 유도" },
+    { key: "early", label: "90일 이내 조기해지", track: "normal", text: "개통일로부터 90일(요금완납 3회) 이내 해지·직권해지" },
+    { key: "unpaid", label: "미납 직권해지", track: "normal", text: "요금 미납으로 인한 이용정지 후 직권해지" },
+    { key: "downsell", label: "91~365일 해지·하향", track: "normal", text: "91~365일 이내 해지·요금제 하향·동일장소 재가입·국가지원 요금감면 등록" }
+  ];
+  var CIVIL_EVIDENCE = [
+    { key: "contract", label: "위탁계약서 · 협력점 가입 신청서" },
+    { key: "consent", label: "환수·위약벌 동의 로그(가입 일시·동의 항목)" },
+    { key: "idcard", label: "신분증 사본" },
+    { key: "bankbook", label: "정산 통장 사본" },
+    { key: "transfer", label: "수수료 이체확인증" },
+    { key: "carrier", label: "통신사 환수 통지서" },
+    { key: "complaint", label: "고객 민원·상담 녹취" },
+    { key: "explain", label: "소명 요청 발송 및 미소명 증빙" },
+    { key: "history", label: "개통·해지 이력(계약정보)" },
+    { key: "post", label: "내용증명 발송증(우체국)" }
+  ];
+  var CIVIL_RECORDS = loadCivilRecords();
+  var LEGAL_DRAFT = null;
+  var LEGAL_CASE_SEQ = 1;
+
+  function loadCivilRecords() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(CIVIL_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try { var a = JSON.parse(raw); return (a instanceof Array) ? a : []; } catch (e) { return []; }
+  }
+  function persistCivilRecords() {
+    try { window.localStorage.setItem(CIVIL_KEY, JSON.stringify(CIVIL_RECORDS)); return true; } catch (e) { return false; }
+  }
+
+  function violationOf(key) {
+    for (var i = 0; i < CIVIL_VIOLATIONS.length; i++) if (CIVIL_VIOLATIONS[i].key === key) return CIVIL_VIOLATIONS[i];
+    return CIVIL_VIOLATIONS[0];
+  }
+  function ymdShift(ymd, days) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+    if (!m) return "";
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    d.setDate(d.getDate() + Math.round(num(days)));
+    return ymdOf(d);
+  }
+  function daysBetween(a, b) {
+    var ma = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(a || ""));
+    var mb = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b || ""));
+    if (!ma || !mb) return 0;
+    var da = new Date(Number(ma[1]), Number(ma[2]) - 1, Number(ma[3]));
+    var db = new Date(Number(mb[1]), Number(mb[2]) - 1, Number(mb[3]));
+    var n = Math.round((db.getTime() - da.getTime()) / 86400000);
+    return n > 0 ? n : 0;
+  }
+  function wonKor(n) {
+    n = Math.max(0, Math.round(num(n)));
+    return fmt(n) + "원";
+  }
+
+  function newLegalDraft() {
+    return {
+      partnerId: "", name: "", birth: "", phone: "", addr: "", bank: "", account: "", holder: "",
+      joinedAt: "", ceo: String((CONFIG.company && CONFIG.company.ceo) || "황해진"),
+      claimDate: todayYmd(), dueDays: explainDeadlineDays(), multiplier: penaltyMultiplier(),
+      cases: [], evidence: {}, memo: "", explainSent: "", explainMissing: true
+    };
+  }
+  function legalDraft() {
+    if (!LEGAL_DRAFT) LEGAL_DRAFT = newLegalDraft();
+    return LEGAL_DRAFT;
+  }
+  function legalLoadPartner(id, keepCases) {
+    var d = legalDraft();
+    d.partnerId = String(id || "");
+    var p = id ? partnerById(id) : null;
+    if (p) {
+      d.name = String(p.name || "");
+      d.birth = String(p.birth || "");
+      d.phone = String(p.phone || "");
+      d.bank = String(p.bank || "");
+      d.account = String(p.account || "");
+      d.holder = String(p.holder || p.name || "");
+      d.joinedAt = String(p.agreedAt || p.at || "");
+      d.addr = String(p.area || "");
+    }
+    if (!keepCases) d.cases = [];
+    return d;
+  }
+  function legalCaseId() { LEGAL_CASE_SEQ++; return "lc" + String(Date.now()).slice(-6) + String(LEGAL_CASE_SEQ); }
+
+  function legalAddCase(o) {
+    o = o || {};
+    var d = legalDraft();
+    var reason = violationOf(o.reasonKey || "identity");
+    var usedDays = o.usedDays != null && String(o.usedDays) !== "" ? Math.max(0, Math.round(num(o.usedDays))) : daysBetween(o.openDate, o.endDate);
+    var rate = o.rate != null && String(o.rate) !== "" ? Math.max(0, Math.min(100, num(o.rate))) : suggestClawbackRate(carrierKeyOfName(o.carrier), usedDays);
+    var c = {
+      id: legalCaseId(),
+      leadId: String(o.leadId || ""),
+      customerName: String(o.customerName || ""),
+      carrier: String(o.carrier || ""),
+      product: String(o.product || ""),
+      openDate: String(o.openDate || ""),
+      endDate: String(o.endDate || ""),
+      usedDays: usedDays,
+      reasonKey: reason.key,
+      paidFee: Math.max(0, Math.round(num(o.paidFee))),
+      loss: Math.max(0, Math.round(num(o.loss))),
+      rate: rate,
+      multiplier: o.multiplier != null ? num(o.multiplier) : penaltyMultiplier(),
+      memo: String(o.memo || "")
+    };
+    d.cases.push(c);
+    return c;
+  }
+  function legalRemoveCase(id) {
+    var d = legalDraft();
+    d.cases = d.cases.filter(function (c) { return c.id !== id; });
+    return d.cases.length;
+  }
+  function legalUpdateCase(id, field, value) {
+    var d = legalDraft();
+    for (var i = 0; i < d.cases.length; i++) {
+      if (d.cases[i].id !== id) continue;
+      var c = d.cases[i];
+      if (field === "paidFee" || field === "loss") c[field] = Math.max(0, Math.round(num(value)));
+      else if (field === "rate") c[field] = Math.max(0, Math.min(100, num(value)));
+      else if (field === "usedDays") c[field] = Math.max(0, Math.round(num(value)));
+      else if (field === "multiplier") c[field] = Math.max(0, Math.min(3, num(value)));
+      else if (field === "reasonKey") { c.reasonKey = violationOf(value).key; }
+      else c[field] = String(value == null ? "" : value);
+      return c;
+    }
+    return null;
+  }
+  /* 접수·정산 목록의 환수/문제 건을 그대로 가져오기 */
+  function legalCaseFromLead(leadId) {
+    var lead = findLeadById(leadId);
+    if (!lead) return null;
+    var reasonKey = lead.status === "clawback" ? "early" : (lead.status === "cancelled" ? "downsell" : "identity");
+    var openDate = leadInstalledAtOf ? leadInstalledAtOf(lead) : String(lead.installedAt || "");
+    return legalAddCase({
+      leadId: lead.id,
+      customerName: lead.customerName || "",
+      carrier: lead.carrier || "",
+      product: lead.detail || "",
+      openDate: openDate,
+      endDate: todayYmd(),
+      usedDays: openDate ? daysBetween(openDate, todayYmd()) : "",
+      reasonKey: reasonKey,
+      paidFee: num(lead.fee) || num(lead.baseFee),
+      loss: 0
+    });
+  }
+
+  function legalCalcCase(c) {
+    var v = violationOf(c.reasonKey);
+    var days = c.usedDays != null && String(c.usedDays) !== "" ? Math.max(0, Math.round(num(c.usedDays))) : daysBetween(c.openDate, c.endDate);
+    var rate = c.rate == null || String(c.rate) === "" ? suggestClawbackRate(carrierKeyOfName(c.carrier), days) : Math.max(0, Math.min(100, num(c.rate)));
+    var fee = Math.max(0, Math.round(num(c.paidFee)));
+    var principal = Math.round(fee * rate / 100);
+    var loss = Math.max(0, Math.round(num(c.loss)));
+    var abnormal = v.track === "abnormal";
+    var mult = abnormal ? Math.max(0, Math.min(3, c.multiplier == null ? penaltyMultiplier() : num(c.multiplier))) : 0;
+    var penalty = Math.round(principal * mult);
+    return {
+      days: days, rate: rate, fee: fee, principal: principal, loss: loss,
+      abnormal: abnormal, multiple: mult, penalty: penalty,
+      total: principal + loss + penalty
+    };
+  }
+
+  function legalTotals(draft) {
+    draft = draft || legalDraft();
+    var t = { principal: 0, loss: 0, penalty: 0, total: 0, count: 0, abnormal: 0, normal: 0 };
+    draft.cases.forEach(function (c) {
+      var k = legalCalcCase(c);
+      t.principal += k.principal;
+      t.loss += k.loss;
+      t.penalty += k.penalty;
+      t.total += k.total;
+      t.count++;
+      if (k.abnormal) t.abnormal++; else t.normal++;
+    });
+    return t;
+  }
+  function civilInterest(base, fromYmd, toYmd, ratePct) {
+    var n = daysBetween(fromYmd, toYmd);
+    if (!n || n <= 0) return 0;
+    return Math.round(Math.max(0, num(base)) * (num(ratePct) / 100) * n / 365);
+  }
+  function civilDueDate(draft) {
+    draft = draft || legalDraft();
+    return ymdShift(draft.claimDate || todayYmd(), num(draft.dueDays) || explainDeadlineDays());
+  }
+
+  function civilCompany() {
+    var co = CONFIG.company || {};
+    return {
+      name: String(co.name || "한성정보통신"),
+      ceo: String(co.ceo || "황해진"),
+      bizNo: String(co.bizNo || "163-75-00390"),
+      address: String(co.address || ""),
+      phone: String(co.phone || "1833-8859")
+    };
+  }
+
+  function civilRowsText(draft) {
+    var lines = [];
+    draft.cases.forEach(function (c, i) {
+      var k = legalCalcCase(c);
+      var v = violationOf(c.reasonKey);
+      lines.push("  " + (i + 1) + ") " + (c.customerName || "(고객명 미입력)") + " · " + (c.carrier || "-") +
+        " · 개통 " + (c.openDate || "-") + " · 해지/적발 " + (c.endDate || "-") +
+        " · 실사용 " + k.days + "일");
+      lines.push("     위반: " + v.label + " — " + v.text);
+      lines.push("     기지급 수수료 " + wonKor(k.fee) + " × 환수율 " + k.rate + "% = 환수 " + wonKor(k.principal) +
+        (k.loss ? " · 실손해 " + wonKor(k.loss) : "") +
+        (k.penalty ? " · 위약벌(" + k.multiple + "배) " + wonKor(k.penalty) : ""));
+    });
+    if (!lines.length) lines.push("  (위반 건이 입력되지 않았습니다)");
+    return lines.join("\n");
+  }
+
+  function civilEvidenceText(draft) {
+    var lines = [];
+    CIVIL_EVIDENCE.forEach(function (e) {
+      lines.push("  [" + (draft.evidence && draft.evidence[e.key] ? "O" : " ") + "] " + e.label);
+    });
+    var p = draft.partnerId ? partnerById(draft.partnerId) : null;
+    if (p) lines.push(civilEvidenceAuditText(draft, p));
+    return lines.join("\n");
+  }
+
+  function civilNoticeText(draft) {
+    draft = draft || legalDraft();
+    var t = legalTotals(draft);
+    var co = civilCompany();
+    var mult = fmt(penaltyMultiplier());
+    var due = civilDueDate(draft);
+    var L = [];
+    L.push("내 용 증 명 서");
+    L.push("");
+    L.push("[수신인]");
+    L.push("  성명: " + (draft.name || "(이름 미입력)") + (draft.birth ? "  (생년월일 " + draft.birth + ")" : ""));
+    L.push("  주소: " + (draft.addr || "(주소 미입력)"));
+    L.push("  연락처: " + (draft.phone || "(연락처 미입력)"));
+    L.push("");
+    L.push("[발신인]");
+    L.push("  상호: " + co.name);
+    L.push("  대표자: " + (draft.ceo || co.ceo));
+    L.push("  사업자등록번호: " + co.bizNo);
+    L.push("  주소: " + (co.address || "(주소 미입력)"));
+    L.push("  연락처: " + co.phone);
+    L.push("");
+    L.push("제 목: 협력점 위탁계약 수수료 환수금 및 약정 위약벌 지급 청구");
+    L.push("");
+    L.push("1. 사실관계");
+    L.push("  1) 귀하는 " + (draft.joinedAt || "(가입일 미입력)") + " 발신인과 인터넷·TV 가입 영업 위탁(협력점) 계약을 체결하고,");
+    L.push("     발신인으로부터 영업 수수료를 지급받아 왔습니다.");
+    L.push("  2) 귀하는 위탁 영업 과정에서 아래와 같이 계약상 의무를 위반하거나 이상영업을 하였습니다.");
+    L.push("");
+    L.push(civilRowsText(draft));
+    L.push("");
+    if (draft.explainMissing) {
+      L.push("  3) 발신인은 " + (draft.explainSent || "(소명 요청일 미입력)") + " 귀하에게 소명을 요청하였으나,");
+      L.push("     소명 기한(" + (num(draft.dueDays) || explainDeadlineDays()) + "일) 내에 소명하지 않았습니다.");
+      L.push("");
+    }
+    L.push("2. 청구 금액");
+    L.push("  ① 기지급 수수료 환수금: " + wonKor(t.principal));
+    L.push("  ② 본사 패널티 및 고객 피해보상 실손해: " + wonKor(t.loss));
+    L.push("  ③ 약정 위약벌(지급 수수료의 " + mult + "배): " + wonKor(t.penalty));
+    L.push("  합계: " + wonKor(t.total) + "  (VAT 별도)");
+    L.push("");
+    L.push("  ※ 위 금액은 1년(365일) 이내 100% 환수 기준과 지급 내역·본사 통지서를 근거로 산정하였으며,");
+    L.push("     구체적인 산출 내역은 위 1. 사실관계와 같습니다. 일부 금액은 지급 후 정산에서 상계될 수 있습니다.");
+    L.push("");
+    L.push("3. 이행 최고");
+    L.push("  귀하는 이 내용증명서를 받은 날로부터 " + (num(draft.dueDays) || explainDeadlineDays()) + "일 이내(" + (due || "(기한 미산정)") + "까지)에");
+    L.push("  위 금액 " + wonKor(t.total) + "을(를) 아래 계좌로 지급하시기 바랍니다.");
+    L.push("  계좌: " + (draft.bank || "(은행 미입력)") + " " + (draft.account || "(계좌 미입력)") + " 예금주 " + (draft.holder || draft.name || ""));
+    L.push("");
+    L.push("4. 미이행 시 조치");
+    L.push("  기한 내 지급이 없으면 대법원 전자소송(ecfs.scourt.go.kr)을 통한 지급명령 신청 및 민사소송,");
+    L.push("  형사고소(사기·사문서위조·업무방해 등)를 진행할 예정임을 알려드립니다.");
+    L.push("  이 경우 이행기 다음 날부터 다 갚는 날까지 상법상 연 6%의 지연손해금과 소송비용이 함께 청구됩니다.");
+    L.push("");
+    L.push("5. 첨부 서류");
+    L.push(civilEvidenceText(draft));
+    L.push("");
+    L.push("발신일: " + (draft.claimDate || todayYmd()));
+    L.push("발신인: " + co.name + " 대표 " + (draft.ceo || co.ceo) + "  (직인생략)");
+    return L.join("\n");
+  }
+
+  function civilOrderText(draft) {
+    draft = draft || legalDraft();
+    var t = legalTotals(draft);
+    var co = civilCompany();
+    var due = civilDueDate(draft);
+    var interest6 = civilInterest(t.total, due, todayYmd(), 6);
+    var L = [];
+    L.push("[대법원 전자소송 ecfs.scourt.go.kr — 지급명령·소장 청구원인]");
+    L.push("");
+    L.push("◇ 채권자");
+    L.push("  " + co.name + " (대표자 " + (draft.ceo || co.ceo) + ")");
+    L.push("  사업자등록번호 " + co.bizNo);
+    L.push("  주소 " + (co.address || "(주소 미입력)"));
+    L.push("  연락처 " + co.phone);
+    L.push("");
+    L.push("◇ 채무자");
+    L.push("  " + (draft.name || "(이름 미입력)") + (draft.birth ? " (생년월일 " + draft.birth + ")" : ""));
+    L.push("  주소 " + (draft.addr || "(주소 미입력)"));
+    L.push("  연락처 " + (draft.phone || "(연락처 미입력)"));
+    L.push("");
+    L.push("◇ 청구취지");
+    L.push("  1. 채무자는 채권자에게 금 " + wonKor(t.total) + " 및 이에 대하여 " + (due || "(기한)") +
+      "부터 다 갚는 날까지 연 6%의 비율로 계산한 돈을 지급하라.");
+    L.push("  2. 소송비용은 채무자가 부담한다.");
+    L.push("  3. 제1항은 가집행할 수 있다.");
+    L.push("");
+    L.push("◇ 청구원인");
+    L.push("  1. 당사자의 관계");
+    L.push("     채권자는 인터넷·TV 가입 영업을 위탁하는 회사이고, 채무자는 " + (draft.joinedAt || "(가입일)") +
+      " 채권자와 협력점(영업 위탁) 계약을 체결하고");
+    L.push("     가입 영업을 수행한 개인사업자입니다.");
+    L.push("  2. 수수료 환수 및 위약벌 약정");
+    L.push("     위 계약과 협력점 가입 동의서에는 아래와 같이 정하고 있습니다.");
+    L.push("     ① 일반 조기해지·미납·정지의 경우: 개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내 해지·직권해지·장기정지·요금제 하향 시 지급 수수료 100% 전액 환수");
+    L.push("     ② 명의도용·허위개통·허위약속 등 이상영업의 경우: 기지급 수수료 전액 환수 + 본사 패널티·고객 피해보상");
+    L.push("        실손해 배상 + 지급 수수료의 " + fmt(penaltyMultiplier()) + "배에 해당하는 약정 위약벌 지급");
+    L.push("     ③ 소명 기한 " + explainDeadlineDays() + "일, 기한 내 미소명 시 제재 확정 및 법적 조치");
+    L.push("");
+    L.push("  3. 채무의 발생");
+    L.push(civilRowsText(draft));
+    L.push("");
+    L.push("  4. 이행 최고 및 미이행");
+    L.push("     채권자는 " + (draft.claimDate || todayYmd()) + " 내용증명으로 이행을 최고하였으나 채무자는 " +
+      (due || "(기한)") + "까지 지급하지 않았습니다.");
+    L.push("     따라서 청구취지 기재 금원의 지급을 구합니다.");
+    L.push("");
+    L.push("  5. 법적 근거");
+    L.push("     민법 제390조(채무불이행과 손해배상), 제398조(손해배상액의 예정), 상법 제54조(상사법정이율 연 6%),");
+    L.push("     소송촉진 등에 관한 특례법 제3조(지연손해금 연 12%)");
+    L.push("     ※ 대법원 2024. 12. 12. 선고 2024다232721 판결은 귀책사유·기간과 무관한 일률적 전액 환수 약관이");
+    L.push("       약관규제법 제6조 제1항에 반하여 무효가 될 수 있음을 설시하였습니다. 이에 채권자는 위와 같이");
+    L.push("       일반 환수(실사용 기간·본사 통지 기준)와 이상영업 제재(귀책사유 있음)를 구분하여 청구합니다.");
+    L.push("");
+    L.push("◇ 지연손해금 참고 (자동 계산)");
+    L.push("  이행기 " + (due || "(기한)") + " ~ " + todayYmd() + " · 원금 " + wonKor(t.total));
+    L.push("  상법 연 6%: " + wonKor(interest6) + "   /   소송촉진법 연 12%: " + wonKor(civilInterest(t.total, due, todayYmd(), 12)));
+    L.push("");
+    L.push("◇ 첨부서류");
+    L.push(civilEvidenceText(draft));
+    return L.join("\n");
+  }
+
+  /* 인쇄용 A4 문서 */
+  function civilNoticeSheetHtml(draft) {
+    draft = draft || legalDraft();
+    var t = legalTotals(draft);
+    var co = civilCompany();
+    var rows = draft.cases.map(function (c, i) {
+      var k = legalCalcCase(c);
+      var v = violationOf(c.reasonKey);
+      return "<tr><td>" + (i + 1) + "</td><td>" + esc(c.customerName || "-") + "</td><td>" + esc(c.carrier || "-") +
+        "</td><td>" + esc(c.openDate || "-") + "<br>" + esc(c.endDate || "-") + "</td><td>" + k.days + "일</td><td>" +
+        esc(v.label) + "</td><td class=\"ls-right\">" + fmt(k.principal) + "</td><td class=\"ls-right\">" + fmt(k.loss + k.penalty) + "</td></tr>";
+    }).join("");
+    return '<div class="legal-sheet">' +
+      "<h1>내 용 증 명 서</h1>" +
+      '<p class="ls-sub">CONTENT CERTIFIED MAIL · ' + esc(draft.claimDate || todayYmd()) + "</p>" +
+      "<h2>수신인</h2>" +
+      '<p class="ls-party">성명 <b>' + esc(draft.name || "(이름 미입력)") + "</b>" + (draft.birth ? " (생년월일 " + esc(draft.birth) + ")" : "") +
+        "<br>주소 " + esc(draft.addr || "(주소 미입력)") + "<br>연락처 " + esc(draft.phone || "-") + "</p>" +
+      "<h2>발신인</h2>" +
+      '<p class="ls-party"><b>' + esc(co.name) + "</b> 대표 " + esc(draft.ceo || co.ceo) +
+        "<br>사업자등록번호 " + esc(co.bizNo) + "<br>" + esc(co.address || "") + "<br>대표번호 " + esc(co.phone) + "</p>" +
+      "<h2>제목</h2><p>협력점 위탁계약 수수료 환수금 및 약정 위약벌 지급 청구</p>" +
+      "<h2>1. 사실관계</h2>" +
+      "<p>귀하는 " + esc(draft.joinedAt || "(가입일)") + " 발신인과 인터넷·TV 가입 영업 위탁(협력점) 계약을 체결하고 영업 수수료를 지급받아 왔습니다. " +
+        "귀하는 아래와 같이 계약상 의무를 위반하거나 이상영업을 하였습니다.</p>" +
+      "<table><thead><tr><th>No</th><th>고객</th><th>통신사</th><th>개통/해지</th><th>실사용</th><th>위반</th><th>환수원금</th><th>실손해·위약벌</th></tr></thead><tbody>" +
+        (rows || '<tr><td colspan="8">위반 건이 입력되지 않았습니다.</td></tr>') + "</tbody></table>" +
+      (draft.explainMissing ? "<p>발신인은 " + esc(draft.explainSent || "(소명 요청일)") + " 소명을 요청하였으나 소명 기한(" + (num(draft.dueDays) || explainDeadlineDays()) + "일) 내에 소명하지 않았습니다.</p>" : "") +
+      "<h2>2. 청구 금액</h2>" +
+      "<table><tbody>" +
+        "<tr><th>① 기지급 수수료 환수금</th><td class=\"ls-right\">" + wonKor(t.principal) + "</td></tr>" +
+        "<tr><th>② 본사 패널티·고객 피해보상 실손해</th><td class=\"ls-right\">" + wonKor(t.loss) + "</td></tr>" +
+        "<tr><th>③ 약정 위약벌 (지급 수수료 × " + fmt(penaltyMultiplier()) + "배)</th><td class=\"ls-right\">" + wonKor(t.penalty) + "</td></tr>" +
+        "<tr><th>합계 (VAT 별도)</th><td class=\"ls-right\"><b>" + wonKor(t.total) + "</b></td></tr>" +
+      "</tbody></table>" +
+      "<p>※ 위 금액은 통신사 환수 통지서와 실제 지급 내역을 기준으로 산정하였으며, 일부 금액은 지급 후 정산에서 상계될 수 있습니다.</p>" +
+      "<h2>3. 이행 최고</h2>" +
+      "<p>귀하는 본 내용증명서를 받은 날로부터 " + (num(draft.dueDays) || explainDeadlineDays()) + "일 이내(" + esc(civilDueDate(draft)) + "까지)에 위 금액 " +
+        wonKor(t.total) + "을(를) 아래 계좌로 지급하시기 바랍니다.<br>계좌 " + esc(draft.bank || "(은행)") + " " + esc(draft.account || "(계좌)") + " 예금주 " + esc(draft.holder || draft.name || "") + "</p>" +
+      "<h2>4. 미이행 시 조치</h2>" +
+      "<p>기한 내 지급이 없으면 대법원 전자소송(ecfs.scourt.go.kr)을 통한 지급명령 신청 및 민사소송, 형사고소(사기·사문서위조·업무방해 등)를 진행합니다. " +
+        "이행기 다음 날부터 다 갚는 날까지 상법상 연 6%의 지연손해금과 소송비용이 함께 청구됩니다.</p>" +
+      "<h2>5. 첨부 서류</h2>" +
+      "<ul>" + CIVIL_EVIDENCE.map(function (e) {
+        return "<li>[" + (draft.evidence && draft.evidence[e.key] ? "O" : " ") + "] " + esc(e.label) + "</li>";
+      }).join("") + "</ul>" +
+      '<p class="ls-sign">' + esc(draft.claimDate || todayYmd()) + "<br><b>" + esc(co.name) + "</b> 대표 " + esc(draft.ceo || co.ceo) + " (직인생략)</p>" +
+      '<p class="ls-foot">' + esc(co.name) + " · " + esc(co.address || "") + " · " + esc(co.phone) + "</p>" +
+    "</div>";
+  }
+
+  function legalSaveDraft() {
+    var d = legalDraft();
+    if (!d.name) return { ok: false, msg: "대상 협력점 이름을 먼저 입력하세요." };
+    if (!d.cases.length) return { ok: false, msg: "위반·환수 건을 하나 이상 추가하세요." };
+    var t = legalTotals(d);
+    var rec = {
+      id: "civ" + String(Date.now()).slice(-8),
+      at: stampNow(),
+      partnerId: d.partnerId, name: d.name, birth: d.birth, phone: d.phone, addr: d.addr,
+      bank: d.bank, account: d.account, holder: d.holder, joinedAt: d.joinedAt,
+      claimDate: d.claimDate, dueDays: d.dueDays, multiplier: penaltyMultiplier(),
+      cases: clone(d.cases), evidence: clone(d.evidence || {}),
+      memo: d.memo, explainSent: d.explainSent, explainMissing: d.explainMissing,
+      totals: t, status: "준비중"
+    };
+    CIVIL_RECORDS.unshift(rec);
+    persistCivilRecords();
+    hsIngest("civil", {
+      at: rec.at,
+      name: rec.name,
+      phone: rec.phone,
+      addr: rec.addr,
+      product: "[민사청구] " + rec.cases.length + "건 · " + rec.cases.map(function (c) { return violationOf(c.reasonKey).label; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join("/"),
+      memo: "총 청구 " + wonKor(t.total) + " (환수 " + wonKor(t.principal) + " · 실손해 " + wonKor(t.loss) + " · 위약벌 " + wonKor(t.penalty) + ")",
+      agent: "관리자 민사청구",
+      fee: String(t.total),
+      channel: "민사청구기록"
+    });
+    renderLegal();
+    return { ok: true, msg: "민사 청구 기록을 저장했습니다 · " + wonKor(t.total), record: rec };
+  }
+  function legalSetStatus(id, status) {
+    for (var i = 0; i < CIVIL_RECORDS.length; i++) {
+      if (CIVIL_RECORDS[i].id !== id) continue;
+      if (CIVIL_STATUS.indexOf(status) < 0) return false;
+      CIVIL_RECORDS[i].status = status;
+      CIVIL_RECORDS[i].statusAt = stampNow();
+      persistCivilRecords();
+      renderLegal();
+      return true;
+    }
+    return false;
+  }
+  function legalRemoveRecord(id) {
+    var before = CIVIL_RECORDS.length;
+    CIVIL_RECORDS = CIVIL_RECORDS.filter(function (r) { return r.id !== id; });
+    persistCivilRecords();
+    renderLegal();
+    return before !== CIVIL_RECORDS.length;
+  }
+
+
+  /* ---------- 민사 청구 화면 ---------- */
+  function legalPartnerOptions(sel) {
+    var h = '<option value="">— 협력점 선택 —</option>';
+    PARTNERS.forEach(function (p) {
+      var tag = p.status === "active" ? "승인" : (p.status === "banned" ? "추방" : "대기");
+      h += '<option value="' + esc(p.id) + '"' + (sel === p.id ? " selected" : "") + ">" + esc(p.name) + " · " + esc(tag) + (p.code ? " · " + esc(p.code) : "") + "</option>";
+    });
+    return h;
+  }
+
+  function legalCaseHtml(c) {
+    var k = legalCalcCase(c);
+    var v = violationOf(c.reasonKey);
+    var reasonOpts = CIVIL_VIOLATIONS.map(function (x) {
+      return '<option value="' + x.key + '"' + (c.reasonKey === x.key ? " selected" : "") + ">" + esc(x.label) + "</option>";
+    }).join("");
+    return '<div class="legal-case" data-lc="' + esc(c.id) + '">' +
+      '<div class="legal-case-top"><b>' + esc(c.customerName || "(고객명 미입력)") + "</b>" +
+        '<span class="legal-case-tag' + (k.abnormal ? "" : " normal") + '">' + esc(v.track === "abnormal" ? "이상영업" : "일반해지") + "</span>" +
+        '<span class="legal-case-tag normal">' + esc(c.carrier || "-") + "</span>" +
+        '<button type="button" class="lc-del" data-lc-del="' + esc(c.id) + '">삭제</button></div>' +
+      '<p>실사용 <b>' + k.days + '일</b> · 환수율 <b>' + k.rate + '%</b> · 기지급 ' + wonKor(k.fee) + " · 실손해 " + wonKor(k.loss) +
+        (k.penalty ? " · 위약벌(" + k.multiple + "배) " + wonKor(k.penalty) : "") + "</p>" +
+      '<div class="lc-nums">청구 합계 <b>' + wonKor(k.total) + "</b> (환수 " + wonKor(k.principal) + " + 실손해 " + wonKor(k.loss) + " + 위약벌 " + wonKor(k.penalty) + ")</div>" +
+      '<div class="lc-fields">' +
+        '<label><span>고객명</span><input type="text" data-lc-field="customerName" data-lc-id="' + esc(c.id) + '" value="' + esc(c.customerName) + '"></label>' +
+        '<label><span>통신사</span><input type="text" data-lc-field="carrier" data-lc-id="' + esc(c.id) + '" value="' + esc(c.carrier) + '"></label>' +
+        '<label><span>개통일</span><input type="date" data-lc-field="openDate" data-lc-id="' + esc(c.id) + '" value="' + esc(c.openDate) + '"></label>' +
+        '<label><span>해지/적발일</span><input type="date" data-lc-field="endDate" data-lc-id="' + esc(c.id) + '" value="' + esc(c.endDate) + '"></label>' +
+        '<label><span>실사용일수</span><input type="number" min="0" step="1" data-lc-field="usedDays" data-lc-id="' + esc(c.id) + '" value="' + esc(c.usedDays) + '"></label>' +
+        '<label><span>기지급 수수료</span><input type="number" min="0" step="10000" data-lc-field="paidFee" data-lc-id="' + esc(c.id) + '" value="' + num(c.paidFee) + '"></label>' +
+        '<label><span>실손해·패널티</span><input type="number" min="0" step="10000" data-lc-field="loss" data-lc-id="' + esc(c.id) + '" value="' + num(c.loss) + '"></label>' +
+        '<label><span>환수율 %</span><input type="number" min="0" max="100" step="1" data-lc-field="rate" data-lc-id="' + esc(c.id) + '" value="' + num(c.rate) + '"></label>' +
+        '<label><span>위반 유형</span><select data-lc-field="reasonKey" data-lc-id="' + esc(c.id) + '">' + reasonOpts + "</select></label>" +
+      "</div></div>";
+  }
+
+  function legalTotalsHtml() {
+    var t = legalTotals();
+    var due = civilDueDate();
+    var i6 = civilInterest(t.total, due, todayYmd(), 6);
+    var i12 = civilInterest(t.total, due, todayYmd(), 12);
+    return '<div class="legal-kpi">' +
+      '<div><span>건수</span><b>' + t.count + "건</b></div>" +
+      '<div><span>① 환수원금</span><b>' + wonKor(t.principal) + "</b></div>" +
+      '<div><span>② 실손해</span><b>' + wonKor(t.loss) + "</b></div>" +
+      '<div><span>③ 위약벌</span><b>' + wonKor(t.penalty) + "</b></div>" +
+      '<div class="sum" style="grid-column:1/-1"><span>총 청구 금액 (VAT 별도)</span><b>' + wonKor(t.total) + "</b></div>" +
+      '<div style="grid-column:1/-1"><span>지연손해금 안내 · 이행기 ' + esc(due || "-") + " ~ " + todayYmd() + "</span><b>" +
+        "상법 6% " + wonKor(i6) + " · 소송촉진법 12% " + wonKor(i12) + "</b></div>" +
+      "</div>";
+  }
+
+  function legalRecordsHtml() {
+    if (!CIVIL_RECORDS.length) return '<p class="admin-note">저장된 민사 청구 기록이 없습니다. 위에서 계산한 뒤 [민사 청구 기록 저장]을 누르면 여기에 쌓입니다.</p>';
+    return CIVIL_RECORDS.map(function (r) {
+      var chips = CIVIL_STATUS.map(function (s) {
+        return '<button type="button" data-civ-status="' + esc(s) + '" data-civ-id="' + esc(r.id) + '" aria-pressed="' + (r.status === s ? "true" : "false") + '">' + esc(s) + "</button>";
+      }).join("");
+      var tot = r.totals && r.totals.total != null ? r.totals.total : 0;
+      return '<div class="legal-rec-item" data-civ-rec="' + esc(r.id) + '">' +
+        '<div class="lri-top"><b>' + esc(r.name) + "</b>" +
+          '<span class="legal-case-tag normal">' + esc(r.cases ? r.cases.length + "건" : "0건") + "</span>" +
+          '<span class="when">' + esc(r.at) + "</span>" +
+          '<span class="lri-amt">' + wonKor(tot) + "</span></div>" +
+        "<p>이행기 " + esc(civilDueDate(r)) + " · 상태 " + esc(r.status || "준비중") +
+          (r.cases && r.cases.length ? " · " + esc(r.cases.map(function (c) { return violationOf(c.reasonKey).label; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" · ")) : "") + "</p>" +
+        '<div class="lri-acts">' + chips +
+          '<button type="button" data-civ-print="' + esc(r.id) + '">내용증명 인쇄</button>' +
+          '<button type="button" data-civ-copy="' + esc(r.id) + '">내용증명 복사</button>' +
+          '<button type="button" data-civ-del="' + esc(r.id) + '">삭제</button></div>' +
+      "</div>";
+    }).join("");
+  }
+
+  function legalSignatureNoteHtml(d) {
+    var p = d && d.partnerId ? partnerById(d.partnerId) : null;
+    if (!p) return '<p class="admin-note">대상 협력점을 선택하면 <b>위탁계약서 서명일시·자필서명·무결성 해시</b>가 청구 증빙에 함께 인용됩니다.</p>';
+    var snaps = partnerContractsOf(p.id);
+    var snap = snaps.length ? snaps[0] : null;
+    return '<div class="legal-doc" id="legalSignatureNote"><h4>위탁계약서 · 자필서명 증빙</h4>' +
+      "<p style=\"margin:0;font-size:10.8px;line-height:1.7\">" +
+        "서명 일시 <b>" + esc(p.signedAt || (snap ? snap.signedAt : "") || "기록 없음") + "</b> · " +
+        "계약서 버전 <b>" + esc(p.contractVersion || (snap ? snap.contractVersion : CONTRACT_VERSION)) + "</b> · " +
+        "체결일 <b>" + esc(p.contractDateKor || (snap ? snap.contractDateKor : "-")) + "</b>" +
+        (snap || p.integrityHash ? "<br>무결성 해시(SHA-256) <span style=\"font-family:monospace;word-break:break-all\">" + esc((snap && snap.integrityHash) || p.integrityHash || "") + "</span>" : "") +
+      "</p>" +
+      ((p.signatureDataUrl || (snap && snap.signatureDataUrl))
+        ? '<img decoding="async" src="' + esc(p.signatureDataUrl || snap.signatureDataUrl) + '" alt="자필 서명" style="max-height:70px;margin-top:6px;background:#fff;border-radius:6px">'
+        : '<p class="admin-note" style="color:#A32626">자필서명 이미지가 없습니다. 계약서 보관함을 확인하세요.</p>') +
+      (snap ? '<div class="admin-actions"><button type="button" class="btn btn-outline btn-sm" id="legalSnapView">서명된 계약서 보기/인쇄</button></div>' : "") +
+      "</div>";
+  }
+
+  function renderLegal() {
+    var box = $("legalPaneBody");
+    if (!box) return false;
+    var d = legalDraft();
+    var mult = penaltyMultiplier();
+    var leadOpts = '<option value="">— 접수 건 선택 —</option>' + LEADS.map(function (l) {
+      return '<option value="' + esc(l.id) + '">' + esc((l.status === "clawback" ? "[환수] " : l.status === "cancelled" ? "[취소] " : "") +
+        (l.customerName || "(고객명)") + " · " + (l.carrier || "") + " · " + (l.detail || "")) + "</option>";
+    }).join("");
+    var reasonOpts = CIVIL_VIOLATIONS.map(function (x) {
+      return '<option value="' + x.key + '">' + esc(x.label) + "</option>";
+    }).join("");
+    var html = "" +
+      '<div class="legal-warn"><b>법적 검토 기준</b> — 귀책사유·기간과 무관한 일률적 전액 환수는 약관규제법 제6조 제1항 위반으로 무효가 될 수 있습니다(대법원 2024. 12. 12. 선고 2024다232721). ' +
+        "그래서 <b>일반 조기해지·미납 환수(A)</b>와 <b>이상영업·명의도용 제재(B)</b>를 분리하고, B에만 약정 위약벌을 붙입니다. " +
+        "위약벌은 민법 제398조 제2항에 따라 법원이 감액할 수 있어 실무 표준인 2배를 기본값으로 둡니다.</div>" +
+      '<div class="pol-two">' +
+        '<div class="pol-track normal"><h4><em>' + CLAWBACK_TRACKS.normal.badge + "</em>" + esc(CLAWBACK_TRACKS.normal.label) + "</h4><ul>" +
+          CLAWBACK_TRACKS.normal.items.map(function (it) { return "<li>" + it.replace(/\{배수\}/g, fmt(mult) + "배").replace(/\{기한\}/g, explainDeadlineDays() + "일") + "</li>"; }).join("") +
+          "</ul><p>" + esc(CLAWBACK_TRACKS.normal.note) + "</p></div>" +
+        '<div class="pol-track abnormal"><h4><em>' + CLAWBACK_TRACKS.abnormal.badge + "</em>" + esc(CLAWBACK_TRACKS.abnormal.label) + "</h4><ul>" +
+          CLAWBACK_TRACKS.abnormal.items.map(function (it) { return "<li>" + it.replace(/\{배수\}/g, fmt(mult) + "배").replace(/\{기한\}/g, explainDeadlineDays() + "일") + "</li>"; }).join("") +
+          "</ul><p>" + esc(CLAWBACK_TRACKS.abnormal.note) + "</p></div>" +
+      "</div>" +
+      '<details class="admin-group" open><summary>위약벌 배수 · 소명 기한 (협력점 가입 동의서·정책서에 함께 반영)</summary>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field"><span>위약벌 배수 (0~3배)</span><input type="number" id="legalMultiplier" min="0" max="3" step="0.5" inputmode="decimal" value="' + mult + '"></label>' +
+          '<label class="admin-field"><span>소명 기한 (일)</span><input type="number" id="legalDeadline" min="1" max="60" step="1" inputmode="numeric" value="' + explainDeadlineDays() + '"></label>' +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="legalPolicySave">정책 저장</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="legalPolicyCopy">환수·제재 문구 복사</button></div>' +
+        '<p class="admin-note" id="legalPolicyMsg">배수를 바꾸면 민사 청구 위약벌과 정책서 문구에 함께 적용됩니다.</p>' +
+      "</details>" +
+      '<details class="admin-group" open><summary>1) 대상 협력점 · 발신 정보</summary>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field col"><span>대상 협력점 (승인·추방 포함)</span><select id="legalPartner">' + legalPartnerOptions(d.partnerId) + "</select></label>" +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-outline btn-sm" id="legalPartnerLoad">선택한 협력점 정보 채우기</button></div>' +
+        '<div class="legal-form-grid">' +
+          '<label><span>이름</span><input type="text" id="legalName" value="' + esc(d.name) + '"></label>' +
+          '<label><span>생년월일</span><input type="text" id="legalBirth" value="' + esc(d.birth) + '"></label>' +
+          '<label><span>연락처</span><input type="tel" id="legalPhone" value="' + esc(d.phone) + '"></label>' +
+          '<label><span>가입(동의) 일시</span><input type="text" id="legalJoinedAt" value="' + esc(d.joinedAt) + '"></label>' +
+          '<label><span>정산 은행</span><input type="text" id="legalBank" value="' + esc(d.bank) + '"></label>' +
+          '<label><span>정산 계좌</span><input type="text" id="legalAccount" value="' + esc(d.account) + '"></label>' +
+          '<label><span>예금주</span><input type="text" id="legalHolder" value="' + esc(d.holder) + '"></label>' +
+          '<label><span>주소 (송달지)</span><input type="text" id="legalAddr" value="' + esc(d.addr) + '"></label>' +
+          '<label><span>발신인 대표자</span><input type="text" id="legalCeo" value="' + esc(d.ceo) + '"></label>' +
+          '<label><span>청구(발신) 기준일</span><input type="date" id="legalClaimDate" value="' + esc(d.claimDate) + '"></label>' +
+          '<label><span>이행 기한 (일)</span><input type="number" id="legalDueDays" min="1" max="60" value="' + num(d.dueDays) + '"></label>' +
+          '<label><span>소명 요청일</span><input type="date" id="legalExplainSent" value="' + esc(d.explainSent) + '"></label>' +
+        "</div>" +
+        '<label class="legal-ev" style="margin-top:6px"><label><input type="checkbox" id="legalExplainMissing"' + (d.explainMissing ? " checked" : "") + "> 기한 내 소명하지 않음 (미소명 사실을 문서에 넣습니다)</label></label>" +
+      "</details>" +
+      '<details class="admin-group" open><summary>2) 위반 유형 · 해당 건 추가</summary>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field col"><span>기존 접수·정산 건에서 가져오기</span><select id="legalLeadPick">' + leadOpts + "</select></label>" +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-outline btn-sm" id="legalLeadAdd">선택한 접수 건 추가</button></div>' +
+        '<div class="legal-form-grid">' +
+          '<label><span>고객명</span><input type="text" id="lcCustomer" placeholder="김OO"></label>' +
+          '<label><span>통신사</span><input type="text" id="lcCarrier" placeholder="LG U+"></label>' +
+          '<label><span>상품</span><input type="text" id="lcProduct" placeholder="원룸 다회선 500M"></label>' +
+          '<label><span>위반 유형</span><select id="lcReason">' + reasonOpts + "</select></label>" +
+          '<label><span>개통일</span><input type="date" id="lcOpen"></label>' +
+          '<label><span>해지/적발일</span><input type="date" id="lcEnd"></label>' +
+          '<label><span>실사용일수 (비우면 자동)</span><input type="number" id="lcDays" min="0" step="1"></label>' +
+          '<label><span>기지급 수수료 (원)</span><input type="number" id="lcFee" min="0" step="10000"></label>' +
+          '<label><span>본사 패널티·실손해 (원)</span><input type="number" id="lcLoss" min="0" step="10000"></label>' +
+          '<label><span>환수율 % (비우면 자동)</span><input type="number" id="lcRate" min="0" max="100" step="1"></label>' +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="legalCaseAdd">위반 건 추가</button></div>' +
+        '<p class="admin-note">환수율을 비우면 <b>1년(365일, 실사용) 이내 100% 전액 환수</b> 기준으로 자동 산정합니다. 1년을 넘긴 건은 0%로 두고 본사 통지서를 직접 확인하세요.</p>' +
+        '<details class="admin-group"><summary>상부점 12월 통합정책 참고 (통신사별 환수 단계)</summary>' +
+          '<div style="padding:0 12px 12px">' +
+            '<p class="admin-note" style="margin:0">' + clawbackTierRows().map(function (r) {
+            return esc(r.carrier) + " · " + r.days + "일 이하 " + r.rate + "% — " + esc(r.note);
+          }).join("<br>") + "</p>" +
+          '<p class="admin-note">위 표는 본사·상부점 정책을 확인할 때 쓰는 <b>참고</b>입니다. 실제 청구는 1년 이내 100% 기준과 본사 환수 통지액으로 확정합니다.</p></div>' +
+        "</details>" +
+        '<div class="legal-cases" id="legalCases">' + (d.cases.length ? d.cases.map(legalCaseHtml).join("") : '<p class="admin-note">추가된 위반 건이 없습니다.</p>') + "</div>" +
+      "</details>" +
+      '<div id="legalTotals">' + legalTotalsHtml() + "</div>" +
+      legalSignatureNoteHtml(d) +
+      '<details class="admin-group"><summary>3) 입증자료 체크리스트</summary><div class="legal-ev" id="legalEvidence">' +
+        CIVIL_EVIDENCE.map(function (e) {
+          return '<label><input type="checkbox" data-lc-ev="' + e.key + '"' + (d.evidence && d.evidence[e.key] ? " checked" : "") + "> " + esc(e.label) + "</label>";
+        }).join("") + "</div></details>" +
+      '<div class="legal-acts">' +
+        '<button type="button" class="btn btn-solid btn-sm" id="legalNoticeCopy">내용증명 전체 복사</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="legalNoticePrint">내용증명 A4 인쇄/PDF</button>' +
+        '<button type="button" class="btn btn-solid btn-sm" id="legalOrderCopy">지급명령 청구원인 복사</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="legalOrderPrint">청구원인 A4 인쇄/PDF</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" id="legalSave">민사 청구 기록 저장</button>' +
+      "</div>" +
+      '<p class="admin-note" id="legalMsg"></p>' +
+      '<div class="legal-doc"><h4>내용증명서 (미리보기)</h4><pre id="legalNoticeText">' + esc(civilNoticeText(d)) + "</pre></div>" +
+      '<div class="legal-doc"><h4>지급명령 · 소장 청구원인 (전자소송 복사용)</h4><pre id="legalOrderText">' + esc(civilOrderText(d)) + "</pre></div>" +
+      '<div class="copy-box" id="legalCopyBox" hidden><p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>' +
+      '<p class="admin-desc" style="margin-top:16px"><b>민사 청구 기록 · 상태 관리</b></p>' +
+      '<div class="legal-rec" id="legalRecords">' + legalRecordsHtml() + "</div>";
+    box.innerHTML = html;
+    wireLegalPane();
+    return true;
+  }
+
+  function legalRefreshPreview() {
+    var d = legalDraft();
+    if ($("legalTotals")) $("legalTotals").innerHTML = legalTotalsHtml();
+    if ($("legalCases")) $("legalCases").innerHTML = d.cases.length ? d.cases.map(legalCaseHtml).join("") : '<p class="admin-note">추가된 위반 건이 없습니다.</p>';
+    if ($("legalNoticeText")) $("legalNoticeText").textContent = civilNoticeText(d);
+    if ($("legalOrderText")) $("legalOrderText").textContent = civilOrderText(d);
+    wireLegalCaseFields();
+    wireLegalCaseDelete();
+  }
+
+  function legalBindField(id, key, isNum) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("change", function () {
+      var d = legalDraft();
+      if (key === "evidence") return;
+      d[key] = isNum ? num(el.value) : String(el.value || "").trim();
+      legalRefreshPreview();
+    });
+  }
+
+  function wireLegalCaseDelete() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lc-del]"), function (b) {
+      b.addEventListener("click", function () {
+        legalRemoveCase(b.getAttribute("data-lc-del"));
+        legalRefreshPreview();
+      });
+    });
+  }
+  function wireLegalCaseFields() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lc-field]"), function (el) {
+      el.addEventListener("change", function () {
+        legalUpdateCase(el.getAttribute("data-lc-id"), el.getAttribute("data-lc-field"), el.value);
+        legalRefreshPreview();
+      });
+    });
+  }
+
+  function wireLegalPane() {
+    var box = $("legalPaneBody");
+    if (!box) return;
+    legalBindField("legalName", "name");
+    legalBindField("legalBirth", "birth");
+    legalBindField("legalPhone", "phone");
+    legalBindField("legalJoinedAt", "joinedAt");
+    legalBindField("legalBank", "bank");
+    legalBindField("legalAccount", "account");
+    legalBindField("legalHolder", "holder");
+    legalBindField("legalAddr", "addr");
+    legalBindField("legalCeo", "ceo");
+    legalBindField("legalClaimDate", "claimDate");
+    legalBindField("legalDueDays", "dueDays", true);
+    legalBindField("legalExplainSent", "explainSent");
+    if ($("legalExplainMissing")) {
+      $("legalExplainMissing").addEventListener("change", function () {
+        legalDraft().explainMissing = !!$("legalExplainMissing").checked;
+        legalRefreshPreview();
+      });
+    }
+    if ($("legalPartnerLoad")) {
+      $("legalPartnerLoad").addEventListener("click", function () {
+        var sel = $("legalPartner");
+        var id = sel ? sel.value : "";
+        if (!id) { toast("협력점을 먼저 선택하세요"); return; }
+        legalLoadPartner(id, true);
+        renderLegal();
+        toast("협력점 정보를 채웠습니다");
+      });
+    }
+    if ($("legalMultiplier") || $("legalDeadline")) {
+      if ($("legalPolicySave")) {
+        $("legalPolicySave").addEventListener("click", function () {
+          var m = $("legalMultiplier") ? Math.max(0, Math.min(3, num($("legalMultiplier").value))) : penaltyMultiplier();
+          var dd = $("legalDeadline") ? Math.max(1, Math.min(60, Math.round(num($("legalDeadline").value)))) : explainDeadlineDays();
+          CONFIG.policy.penaltyMultiplier = m;
+          CONFIG.policy.explainDeadlineDays = dd;
+          saveConfig();
+          renderLegal();
+          if ($("legalPolicyMsg")) $("legalPolicyMsg").textContent = "위약벌 " + fmt(m) + "배 · 소명 기한 " + dd + "일로 저장했습니다. 정책서·가입 동의서 문구에 함께 반영됩니다.";
+          toast("환수·제재 정책을 저장했습니다");
+        });
+      }
+      if ($("legalPolicyCopy")) {
+        $("legalPolicyCopy").addEventListener("click", function () {
+          copyOut(clawbackPolicyText(), $("legalCopyBox"));
+          toast("환수·제재 문구를 복사했습니다");
+        });
+      }
+    }
+    if ($("legalLeadAdd")) {
+      $("legalLeadAdd").addEventListener("click", function () {
+        var sel = $("legalLeadPick");
+        var id = sel ? sel.value : "";
+        if (!id) { toast("접수 건을 먼저 선택하세요"); return; }
+        var c = legalCaseFromLead(id);
+        if (!c) { toast("접수 건을 찾지 못했습니다"); return; }
+        legalRefreshPreview();
+        toast("접수 건을 위반 내역에 추가했습니다");
+      });
+    }
+    if ($("legalCaseAdd")) {
+      $("legalCaseAdd").addEventListener("click", function () {
+        var c = legalAddCase({
+          customerName: $("lcCustomer") ? $("lcCustomer").value : "",
+          carrier: $("lcCarrier") ? $("lcCarrier").value : "",
+          product: $("lcProduct") ? $("lcProduct").value : "",
+          reasonKey: $("lcReason") ? $("lcReason").value : "identity",
+          openDate: $("lcOpen") ? $("lcOpen").value : "",
+          endDate: $("lcEnd") ? $("lcEnd").value : "",
+          usedDays: $("lcDays") ? $("lcDays").value : "",
+          paidFee: $("lcFee") ? $("lcFee").value : 0,
+          loss: $("lcLoss") ? $("lcLoss").value : 0,
+          rate: $("lcRate") ? $("lcRate").value : ""
+        });
+        ["lcCustomer", "lcCarrier", "lcProduct", "lcOpen", "lcEnd", "lcDays", "lcFee", "lcLoss", "lcRate"].forEach(function (id) {
+          if ($(id)) $(id).value = "";
+        });
+        legalRefreshPreview();
+        toast("위반 건을 추가했습니다 · " + wonKor(legalCalcCase(c).total));
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lc-ev]"), function (el) {
+      el.addEventListener("change", function () {
+        var d = legalDraft();
+        d.evidence = d.evidence || {};
+        d.evidence[el.getAttribute("data-lc-ev")] = !!el.checked;
+        legalRefreshPreview();
+      });
+    });
+    if ($("legalNoticeCopy")) {
+      $("legalNoticeCopy").addEventListener("click", function () {
+        copyOut(civilNoticeText(), $("legalCopyBox"));
+        toast("내용증명서를 복사했습니다");
+      });
+    }
+    if ($("legalOrderCopy")) {
+      $("legalOrderCopy").addEventListener("click", function () {
+        copyOut(civilOrderText(), $("legalCopyBox"));
+        toast("지급명령 청구원인을 복사했습니다");
+      });
+    }
+    if ($("legalNoticePrint")) {
+      $("legalNoticePrint").addEventListener("click", function () { printLegalSheet("notice"); });
+    }
+    if ($("legalOrderPrint")) {
+      $("legalOrderPrint").addEventListener("click", function () { printLegalSheet("order"); });
+    }
+    if ($("legalSnapView")) {
+      $("legalSnapView").addEventListener("click", function () {
+        var d = legalDraft();
+        var snaps = d.partnerId ? partnerContractsOf(d.partnerId) : [];
+        if (!snaps.length) { toast("보관된 계약서가 없습니다"); return; }
+        openContractSnapshot(snaps[0].id);
+      });
+    }
+    if ($("legalSave")) {
+      $("legalSave").addEventListener("click", function () {
+        var res = legalSaveDraft();
+        if ($("legalMsg")) $("legalMsg").textContent = res.msg;
+        toast(res.msg);
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-civ-status]"), function (b) {
+      b.addEventListener("click", function () {
+        legalSetStatus(b.getAttribute("data-civ-id"), b.getAttribute("data-civ-status"));
+        toast("상태를 " + b.getAttribute("data-civ-status") + "로 바꿨습니다");
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-civ-del]"), function (b) {
+      b.addEventListener("click", function () { legalRemoveRecord(b.getAttribute("data-civ-del")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-civ-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var rec = civilRecordById(b.getAttribute("data-civ-copy"));
+        if (!rec) return;
+        copyOut(civilNoticeText(rec), $("legalCopyBox"));
+        toast("저장된 기록으로 내용증명을 복사했습니다");
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-civ-print]"), function (b) {
+      b.addEventListener("click", function () {
+        var rec = civilRecordById(b.getAttribute("data-civ-print"));
+        if (!rec) return;
+        printLegalSheet("notice", rec);
+      });
+    });
+    wireLegalCaseDelete();
+    wireLegalCaseFields();
+  }
+
+  function civilRecordById(id) {
+    for (var i = 0; i < CIVIL_RECORDS.length; i++) if (CIVIL_RECORDS[i].id === id) return CIVIL_RECORDS[i];
+    return null;
+  }
+
+  function civilOrderSheetHtml(draft) {
+    draft = draft || legalDraft();
+    var t = legalTotals(draft);
+    var co = civilCompany();
+    var due = civilDueDate(draft);
+    return '<div class="legal-sheet">' +
+      '<h1 style="letter-spacing:.14em">지급명령 신청 · 청구원인</h1>' +
+      '<p class="ls-sub">대법원 전자소송 ecfs.scourt.go.kr</p>' +
+      "<h2>채권자</h2><p class=\"ls-party\"><b>" + esc(co.name) + "</b> 대표 " + esc(draft.ceo || co.ceo) +
+        " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address || "") + " · " + esc(co.phone) + "</p>" +
+      "<h2>채무자</h2><p class=\"ls-party\"><b>" + esc(draft.name || "(이름)") + "</b> " + esc(draft.birth ? "(" + draft.birth + ")" : "") +
+        " · " + esc(draft.addr || "") + " · " + esc(draft.phone || "") + "</p>" +
+      "<h2>청구취지</h2><p>1. 채무자는 채권자에게 금 <b>" + wonKor(t.total) + "</b> 및 이에 대하여 " + esc(due || "(이행기)") +
+        "부터 다 갚는 날까지 연 6%의 비율로 계산한 돈을 지급하라.<br>2. 소송비용은 채무자가 부담한다.<br>3. 제1항은 가집행할 수 있다.</p>" +
+      "<h2>청구원인</h2>" +
+      "<p>1. 당사자 관계 — 채권자는 인터넷·TV 가입 영업을 위탁하는 회사이고, 채무자는 " + esc(draft.joinedAt || "(가입일)") + " 협력점 계약을 체결한 개인사업자입니다.</p>" +
+      "<p>2. 환수·위약벌 약정 — 일반 조기해지·미납은 본사 환수 기준에 따라, 명의도용·허위개통·허위약속 등 이상영업은 기지급 수수료 전액 + 실손해 + 지급 수수료의 " +
+        fmt(penaltyMultiplier()) + "배 위약벌을 지급하기로 약정하였습니다(소명 기한 " + explainDeadlineDays() + "일).</p>" +
+      "<p>3. 채무의 발생</p>" +
+      "<table><thead><tr><th>No</th><th>고객</th><th>통신사</th><th>실사용</th><th>위반</th><th>환수</th><th>실손해·위약벌</th></tr></thead><tbody>" +
+        (draft.cases.length ? draft.cases.map(function (c, i) {
+          var k = legalCalcCase(c);
+          return "<tr><td>" + (i + 1) + "</td><td>" + esc(c.customerName || "-") + "</td><td>" + esc(c.carrier || "-") + "</td><td>" + k.days + "일</td><td>" +
+            esc(violationOf(c.reasonKey).label) + "</td><td class=\"ls-right\">" + fmt(k.principal) + "</td><td class=\"ls-right\">" + fmt(k.loss + k.penalty) + "</td></tr>";
+        }).join("") : '<tr><td colspan="7">건 없음</td></tr>') + "</tbody></table>" +
+      "<p>4. 이행 최고 — " + esc(draft.claimDate || todayYmd()) + " 내용증명으로 최고하였으나 " + esc(due || "") + "까지 지급하지 않았습니다.</p>" +
+      "<p>5. 법적 근거 — 민법 제390조·제398조, 상법 제54조, 소송촉진 등에 관한 특례법 제3조. 대법원 2024. 12. 12. 선고 2024다232721 참조.</p>" +
+      '<p class="ls-foot">' + esc(co.name) + " · " + esc(co.phone) + "</p></div>";
+  }
+
+  function printLegalSheet(kind, draftOrRecord) {
+    var draft = draftOrRecord || legalDraft();
+    var html = kind === "order" ? civilOrderSheetHtml(draft) : civilNoticeSheetHtml(draft);
+    if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = html;
+    if (document.body && document.body.classList) {
+      document.body.classList.remove("print-notice", "print-invoice");
+      document.body.classList.add("print-legal");
+    }
+    var done = false;
+    if (typeof window.print === "function") {
+      try { window.print(); done = true; } catch (e) { done = false; }
+    }
+    if (document.body && document.body.classList) document.body.classList.remove("print-legal");
+    if (!done) toast("인쇄를 지원하지 않는 화면입니다. 미리보기를 캡쳐해 저장하세요");
+    return done;
+  }
+
+
+  /* ============================================================
+     ③ 구비서류 · 계약서
+     ============================================================ */
+  var CONTRACT_KEY = "hansung.quote.contracts.v1";
+  var CONTRACT_CARRIERS = [
+    { key: "lg", label: "LG U+" },
+    { key: "sk", label: "SK브로드밴드" },
+    { key: "kt", label: "KT" },
+    { key: "sky", label: "KT스카이라이프" },
+    { key: "hello", label: "LG헬로비전" }
+  ];
+  var CONTRACT_PRODUCTS = [
+    { key: "home", label: "가정용 1가구" },
+    { key: "multi", label: "다회선" },
+    { key: "soho", label: "소호" },
+    { key: "office", label: "오피스넷·기업" }
+  ];
+  var CONTRACT_JOINS = [
+    { key: "new", label: "신규" },
+    { key: "renew", label: "재약정" },
+    { key: "name", label: "명의변경" }
+  ];
+  var OFFICIAL_FORMS = {
+    lg: { label: "LG U+ 기업 서식실", url: "https://www.lguplus.com/biz/support/document", tel: "1544-0001" },
+    sk: { label: "SK브로드밴드 기업 신청서 양식", url: "https://biz.skbroadband.com/customer/support/application_form_list.do?menu_id=C04000000", tel: "1670-0099" },
+    kt: { label: "KT Enterprise 신청서 · 구비서류", url: "https://enterprise.kt.com/cs/P_CS_AF_001.do", tel: "1588-0114" },
+    sky: { label: "KT스카이라이프 고객센터", url: "https://www.skylife.co.kr/", tel: "1600-2000" },
+    hello: { label: "LG헬로비전 고객센터", url: "https://www.lghellovision.net/", tel: "1855-1000" }
+  };
+  var DOC_TYPES = [
+    { key: "self", label: "개인 · 본인" },
+    { key: "agent", label: "개인 · 대리인" },
+    { key: "biz_self", label: "개인사업자 · 대표" },
+    { key: "biz_agent", label: "개인사업자 · 대리인" },
+    { key: "corp_self", label: "법인 · 대표" },
+    { key: "corp_agent", label: "법인 · 대리인" },
+    { key: "foreign", label: "외국인" },
+    { key: "gov", label: "국가기관·지자체" }
+  ];
+  var DOC_CHECKLIST = {
+    self: { title: "개인 (본인 가입)", items: ["신분증 사본 — 주민등록증·운전면허증·여권 중 1", "주민등록번호 <em>뒷자리는 반드시 마스킹</em> 후 제출", "자필 서명(신청서)"] },
+    agent: { title: "개인 (대리인 가입)", items: ["위임인(본인) 신분증 사본", "대리인 신분증 사본", "위임장 — 인감도장 날인", "인감증명서 — <em>3개월 이내 발급분</em>"] },
+    biz_self: { title: "개인사업자 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본", "사업자 직인 날인(신청서)"] },
+    biz_agent: { title: "개인사업자 (대리인)", items: ["대표자 신분증 사본", "대리인 신분증 사본", "사업자등록증 사본", "인감도장이 날인된 위임장", "인감증명서 — <em>3개월 이내 발급분</em>"] },
+    corp_self: { title: "법인 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "법인 직인 날인(신청서)"] },
+    corp_agent: { title: "법인 (대리인)", items: ["대리인 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "법인인감증명서", "법인인감도장이 날인된 위임장 또는 공문"] },
+    foreign: { title: "외국인", items: ["외국인등록증 또는 외국인등록사실증명", "여권 사본", "국내 체류지(거소) 확인 서류", "본인 서명(신청서)"] },
+    gov: { title: "국가기관 · 지자체", items: ["대리인 신분증 사본", "기관장 명의 위임 공문", "사업자등록증 사본 또는 고유번호증 중 1"] }
+  };
+
+  function loadContracts() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(CONTRACT_KEY); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try { var a = JSON.parse(raw); return (a instanceof Array) ? a : []; } catch (e) { return []; }
+  }
+  var CONTRACTS = loadContracts();
+  function persistContracts() {
+    try { window.localStorage.setItem(CONTRACT_KEY, JSON.stringify(CONTRACTS)); return true; } catch (e) { return false; }
+  }
+  function carrierLabelOf(key) {
+    for (var i = 0; i < CONTRACT_CARRIERS.length; i++) if (CONTRACT_CARRIERS[i].key === key) return CONTRACT_CARRIERS[i].label;
+    return String(key || "");
+  }
+  function productLabelOf(key) {
+    for (var i = 0; i < CONTRACT_PRODUCTS.length; i++) if (CONTRACT_PRODUCTS[i].key === key) return CONTRACT_PRODUCTS[i].label;
+    return String(key || "");
+  }
+  function joinLabelOf(key) {
+    for (var i = 0; i < CONTRACT_JOINS.length; i++) if (CONTRACT_JOINS[i].key === key) return CONTRACT_JOINS[i].label;
+    return String(key || "");
+  }
+  function docTypeOf(key) {
+    for (var i = 0; i < DOC_TYPES.length; i++) if (DOC_TYPES[i].key === key) return DOC_TYPES[i];
+    return DOC_TYPES[0];
+  }
+  function docChecklist(typeKey) { return DOC_CHECKLIST[docTypeOf(typeKey).key] || DOC_CHECKLIST.self; }
+  function officialFormOf(carrierKey) { return OFFICIAL_FORMS[carrierKey] || null; }
+
+  function normalizeContract(o) {
+    o = o || {};
+    return {
+      id: String(o.id || ("cd" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100))),
+      carrier: String(o.carrier || "lg"),
+      product: String(o.product || "multi"),
+      join: String(o.join || "new"),
+      name: String(o.name || "").trim(),
+      url: String(o.url || "").trim(),
+      fileName: String(o.fileName || ""),
+      fileType: String(o.fileType || ""),
+      dataUrl: String(o.dataUrl || ""),
+      at: String(o.at || stampNow()),
+      memo: String(o.memo || "")
+    };
+  }
+  function addContractDoc(o) {
+    var c = normalizeContract(o);
+    if (!c.name) return { ok: false, msg: "문서명을 입력하세요." };
+    if (!c.url && !c.dataUrl) return { ok: false, msg: "외부 URL(구글 드라이브 등)을 넣거나 파일을 올려 주세요." };
+    CONTRACTS.unshift(c);
+    persistContracts();
+    try { renderContractAdmin(); } catch (e) {}
+    try { renderDocGuide(); } catch (e2) {}
+    return { ok: true, msg: "계약서를 등록했습니다 · " + carrierLabelOf(c.carrier) + " / " + productLabelOf(c.product) + " / " + joinLabelOf(c.join), doc: c };
+  }
+  function removeContractDoc(id) {
+    var before = CONTRACTS.length;
+    CONTRACTS = CONTRACTS.filter(function (c) { return c.id !== id; });
+    persistContracts();
+    try { renderContractAdmin(); } catch (e) {}
+    try { renderDocGuide(); } catch (e2) {}
+    return before !== CONTRACTS.length;
+  }
+  function contractDocsOf(carrier, product, join) {
+    return CONTRACTS.filter(function (c) {
+      if (carrier && carrier !== "all" && c.carrier !== carrier) return false;
+      if (product && product !== "all" && c.product !== product) return false;
+      if (join && join !== "all" && c.join !== join) return false;
+      return true;
+    });
+  }
+  function contractHrefOf(c) {
+    if (c.dataUrl) return c.dataUrl;
+    return c.url || "";
+  }
+  function contractFileOk(f) {
+    if (!f) return false;
+    var name = String(f.name || "").toLowerCase();
+    if (/\.(pdf|hwp|hwpx|docx|doc|xlsx|xls|jpg|jpeg|png|gif)$/.test(name)) return true;
+    var t = String(f.type || "");
+    return /pdf|image|word|hwp|haansoft|spreadsheet|excel/.test(t);
+  }
+
+  /* 고객·협력점 — 구비서류·계약서 안내 창 */
+  var DOC_GUIDE = { carrier: "all", product: "all", join: "all", type: "self" };
+
+  function renderDocGuide() {
+    var body = $("docGuideBody");
+    if (!body) return false;
+    var carSel = $("dgCarrier"), prodSel = $("dgProduct"), joinSel = $("dgJoin"), typeSel = $("dgType");
+    if (carSel) DOC_GUIDE.carrier = carSel.value || "all";
+    if (prodSel) DOC_GUIDE.product = prodSel.value || "all";
+    if (joinSel) DOC_GUIDE.join = joinSel.value || "all";
+    if (typeSel) DOC_GUIDE.type = typeSel.value || "self";
+    var cl = docChecklist(DOC_GUIDE.type);
+    var docs = contractDocsOf(DOC_GUIDE.carrier, DOC_GUIDE.product, DOC_GUIDE.join);
+    var off = [];
+    if (DOC_GUIDE.carrier === "all") {
+      CONTRACT_CARRIERS.forEach(function (c) { if (OFFICIAL_FORMS[c.key]) off.push({ key: c.key, label: OFFICIAL_FORMS[c.key].label + " (서식실)", url: OFFICIAL_FORMS[c.key].url }); });
+    } else if (OFFICIAL_FORMS[DOC_GUIDE.carrier]) {
+      off.push({ key: DOC_GUIDE.carrier, label: OFFICIAL_FORMS[DOC_GUIDE.carrier].label + " (서식실)", url: OFFICIAL_FORMS[DOC_GUIDE.carrier].url });
+    }
+    var html = "" +
+      '<div class="dg-filter">' +
+        '<label>통신사 <select id="dgCarrier">' + '<option value="all">전체</option>' + CONTRACT_CARRIERS.map(function (c) {
+          return '<option value="' + c.key + '"' + (DOC_GUIDE.carrier === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>";
+        }).join("") + "</select></label>" +
+        '<label>상품군 <select id="dgProduct">' + '<option value="all">전체</option>' + CONTRACT_PRODUCTS.map(function (c) {
+          return '<option value="' + c.key + '"' + (DOC_GUIDE.product === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>";
+        }).join("") + "</select></label>" +
+        '<label>가입유형 <select id="dgJoin">' + '<option value="all">전체</option>' + CONTRACT_JOINS.map(function (c) {
+          return '<option value="' + c.key + '"' + (DOC_GUIDE.join === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>";
+        }).join("") + "</select></label>" +
+        '<label>서류 대상 <select id="dgType">' + DOC_TYPES.map(function (c) {
+          return '<option value="' + c.key + '"' + (DOC_GUIDE.type === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>";
+        }).join("") + "</select></label>" +
+      "</div>" +
+      '<div class="dg-cl" id="dgChecklist"><div class="dg-cl-item"><b>필요 서류 · ' + esc(cl.title) + "</b>" +
+        cl.items.map(function (it) { return "· " + it; }).join("<br>") + "</div>" +
+        '<p class="dg-note">모든 사본은 글자가 잘리지 않게 촬영하고, 신분증은 <b>뒷자리를 가린 뒤</b> 제출합니다. 위임장·인감증명서는 <b>3개월 이내 발급분</b>만 인정됩니다.</p></div>' +
+      '<p class="admin-desc" style="margin-top:12px"><b>계약서 다운로드</b> — ' + esc(carrierLabelOf(DOC_GUIDE.carrier) === "" ? "전체" : (DOC_GUIDE.carrier === "all" ? "전체 통신사" : carrierLabelOf(DOC_GUIDE.carrier))) +
+        " · " + esc(DOC_GUIDE.product === "all" ? "전체 상품" : productLabelOf(DOC_GUIDE.product)) + " · " + esc(DOC_GUIDE.join === "all" ? "전체" : joinLabelOf(DOC_GUIDE.join)) + " · " + docs.length + "건</p>" +
+      '<div class="dg-list" id="dgContractList">' + (docs.length ? docs.map(function (c) {
+        var href = contractHrefOf(c);
+        var dl = c.fileName ? ' download="' + esc(c.fileName) + '"' : "";
+        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(c.name) + "</b><span>" +
+          esc(carrierLabelOf(c.carrier) === "" ? carrierLabelOf(c.carrier) : carrierLabelOf(c.carrier)) + " · " + esc(productLabelOf(c.product)) + " · " + esc(joinLabelOf(c.join)) +
+          (c.fileName ? " · " + esc(c.fileName) : (c.url ? " · 링크" : "")) + (c.at ? " · " + esc(c.at) : "") + "</span></div>" +
+          (href ? '<a class="btn btn-solid btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener"' + dl + ">다운로드</a>" : "") + "</div>";
+      }).join("") : '<p class="dg-empty">등록된 계약서가 없습니다. 아래 통신사 공식 서식실에서 받으시거나, 협력점·관리자에게 양식 등록을 요청하세요.</p>') + "</div>" +
+      '<div class="dg-off" id="dgOfficial">' + off.map(function (o) {
+        return '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.label) + "<span>공식 사이트 ↗</span></a>";
+      }).join("") + "</div>" +
+      '<p class="dg-note">계약서 파일은 관리자 [계약서·구비서류 관리]에 등록한 양식입니다. 등록되지 않은 조합은 통신사 공식 서식실에서 내려받아 사용하세요. 최종 제출 서류는 통신사 심사 기준에 따라 달라질 수 있습니다.</p>';
+    body.innerHTML = html;
+    ["dgCarrier", "dgProduct", "dgJoin", "dgType"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("change", function () { renderDocGuide(); });
+    });
+    return true;
+  }
+
+  function openDocGuide() {
+    renderDocGuide();
+    if ($("docGuideModal")) $("docGuideModal").hidden = false;
+    return true;
+  }
+  function closeDocGuide() {
+    if ($("docGuideModal")) $("docGuideModal").hidden = true;
+  }
+
+  /* 관리자 — 계약서·구비서류 관리 */
+  function renderContractAdmin() {
+    var box = $("contractAdminBody");
+    if (!box) return false;
+    var list = CONTRACTS;
+    var opt = function (arr, sel) {
+      return arr.map(function (c) { return '<option value="' + c.key + '"' + (sel === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>"; }).join("");
+    };
+    box.innerHTML = "" +
+      '<p class="admin-desc"><b>계약서 · 구비서류 등록</b> — 통신사 · 상품군 · 가입유형별 양식을 등록하면 고객·협력점 화면의 [구비서류 및 계약서 다운로드]에 바로 나타납니다.</p>' +
+      '<div class="admin-grid">' +
+        '<label class="admin-field"><span>통신사</span><select id="cdCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
+        '<label class="admin-field"><span>상품군</span><select id="cdProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
+        '<label class="admin-field"><span>가입유형</span><select id="cdJoin">' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
+        '<label class="admin-field"><span>문서명 *</span><input type="text" id="cdName" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+        '<label class="admin-field wide"><span>외부 URL (구글 드라이브·통신사 서식 링크)</span><input type="url" id="cdUrl" placeholder="https://drive.google.com/..."></label>' +
+        '<label class="admin-field wide"><span>파일 업로드 (PDF·HWP·DOCX·이미지 · 400KB 이하)</span><input type="file" id="cdFile" accept=".pdf,.hwp,.hwpx,.docx,.doc,.xlsx,.xls,image/*"></label>' +
+      "</div>" +
+      '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="cdAdd">계약서 등록</button>' +
+        '<span class="admin-note" id="cdMsg" style="margin-left:8px"></span></div>' +
+      '<p class="admin-note">파일을 400KB 이하로 올리면 이 브라우저에 저장되어 다른 기기에서도 링크 없이 열립니다. 그보다 큰 파일은 <b>구글 드라이브에 올린 뒤 링크를 등록</b>하세요(정적 사이트라 대용량 파일은 사이트에 담을 수 없습니다).</p>' +
+      '<p class="admin-desc" style="margin-top:14px"><b>등록된 계약서</b> · ' + list.length + "건</p>" +
+      '<div class="dg-list">' + (list.length ? list.map(function (c) {
+        var href = contractHrefOf(c);
+        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(c.name) + "</b><span>" + esc(carrierLabelOf(c.carrier)) + " · " + esc(productLabelOf(c.product)) + " · " + esc(joinLabelOf(c.join)) +
+          (c.fileName ? " · " + esc(c.fileName) : "") + (c.url ? " · 링크" : "") + " · " + esc(c.at) + "</span></div>" +
+          (href ? '<a class="btn btn-outline btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">열기</a>' : "") +
+          '<button type="button" class="admin-io-btn" data-cd-del="' + esc(c.id) + '">삭제</button></div>';
+      }).join("") : '<p class="dg-empty">아직 등록된 계약서가 없습니다. 위에서 통신사·상품·가입유형을 고르고 양식을 등록하세요.</p>') + "</div>";
+    if ($("cdAdd")) {
+      $("cdAdd").addEventListener("click", function () {
+        var name = $("cdName") ? $("cdName").value.trim() : "";
+        var url = $("cdUrl") ? $("cdUrl").value.trim() : "";
+        var f = $("cdFile") && $("cdFile").files ? $("cdFile").files[0] : null;
+        function save(dataUrl, fileName, fileType) {
+          var res = addContractDoc({
+            carrier: $("cdCarrier") ? $("cdCarrier").value : "lg",
+            product: $("cdProduct") ? $("cdProduct").value : "multi",
+            join: $("cdJoin") ? $("cdJoin").value : "new",
+            name: name, url: url, dataUrl: dataUrl || "", fileName: fileName || "", fileType: fileType || ""
+          });
+          if ($("cdMsg")) $("cdMsg").textContent = res.msg;
+          toast(res.msg);
+        }
+        if (!name) { if ($("cdMsg")) $("cdMsg").textContent = "문서명을 입력하세요."; return; }
+        if (f && contractFileOk(f)) {
+          if (f.size > 400 * 1024 && !url) {
+            if ($("cdMsg")) $("cdMsg").textContent = "파일이 400KB를 넘습니다. 구글 드라이브에 올려 URL을 등록하세요.";
+            return;
+          }
+          if (f.size <= 400 * 1024 && typeof FileReader === "function") {
+            var fr = new FileReader();
+            fr.onload = function () { save(String(fr.result || ""), f.name, f.type); };
+            fr.onerror = function () { save("", "", ""); };
+            try { fr.readAsDataURL(f); } catch (e) { save("", "", ""); }
+            return;
+          }
+          save("", "", "");
+          return;
+        }
+        save("", "", "");
+      });
+    }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-cd-del]"), function (b) {
+      b.addEventListener("click", function () {
+        removeContractDoc(b.getAttribute("data-cd-del"));
+        toast("계약서를 삭제했습니다");
+      });
+    });
+    return true;
+  }
+
+  function wireDocGuide() {
+    if ($("docGuideOpen")) $("docGuideOpen").addEventListener("click", openDocGuide);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-docguide-open]"), function (b) {
+      b.addEventListener("click", openDocGuide);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-docguide-close]"), function (b) {
+      b.addEventListener("click", closeDocGuide);
+    });
+    if ($("docGuideModal")) renderDocGuide();
+  }
+
+
+  /* ============================================================
+     ⑥ 약정기간 3년 / 5년 분류 · 약정만료
+     ============================================================ */
+  var TERM_OPTIONS = [3, 5];
+  function leadTermYears(lead) {
+    var y = Math.round(num(lead && lead.contractTermYears));
+    if (y === 3 || y === 5) return y;
+    return null;
+  }
+  function leadTermLabel(lead) {
+    var y = leadContractYears(lead);
+    return (y === 5 ? "5년" : (y === 3 ? "3년" : y + "년"));
+  }
+  function leadTermBadge(lead) {
+    var y = leadContractYears(lead);
+    return '<span class="term-badge t' + y + '">' + esc(y === 5 ? "5년 약정" : y + "년 약정") + "</span>";
+  }
+  function setLeadContractTerm(id, years) {
+    var y = Math.round(num(years));
+    if (!(y >= 1 && y <= 10)) return false;
+    for (var i = 0; i < LEADS.length; i++) {
+      if (LEADS[i].id !== id) continue;
+      LEADS[i].contractTermYears = y;
+      LEADS[i].contractYears = y;
+      LEADS[i].term = y;
+      persistLeads();
+      try { renderStaff(); } catch (e) {}
+      try { if (MODE === "admin") renderAdminLeads(); } catch (e2) {}
+      return true;
+    }
+    return false;
+  }
+  function leadTermForCsv(lead) { return leadContractYears(lead) + "년 약정"; }
+
+  /* ============================================================
+     진행상태 · 약정기간 — 관리자/하부점/상부점 목록에 덧붙이기
+     (기존 렌더 함수는 그대로 두고, 렌더 뒤에 필요한 것만 붙입니다)
+     ============================================================ */
+  function decorateLeadRow(row, lead, opts) {
+    if (!row || !lead) return;
+    opts = opts || {};
+    var wrap = document.createElement("div");
+    wrap.className = "pg-wrap";
+    wrap.innerHTML =
+      progressBarHtml(lead, {}) +
+      (opts.term ? '<div class="pg-term">' + leadTermBadge(lead) + "<span class=\"pg-expiry\">만기 " + esc(leadExpiryInfo(lead).expiryAt || "-") + " · " + esc(leadExpiryInfo(lead).label) + "</span></div>" : "") +
+      (opts.toggle ? progressToggleHtml(lead, { editable: true }) : "") +
+      (opts.sms ? customerSmsBtnHtml(lead) : "");
+    row.appendChild(wrap);
+    if (opts.toggle) wireProgressToggles(wrap);
+  }
+
+  function decorateAdminLeads() {
+    var box = $("adminLeadList");
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-row]"), function (row) {
+      var lead = findLeadById(row.getAttribute("data-al-row"));
+      if (!lead) return;
+      if (row.querySelector(".pg-wrap")) return;
+      decorateLeadRow(row, lead, { toggle: true, sms: true, term: true });
+    });
+  }
+  function decorateStaffLeads() {
+    var box = $("leadList");
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll(".lead-item"), function (row, i) {
+      if (row.querySelector(".pg-wrap")) return;
+      var lead = null;
+      var idEl = row.getAttribute("data-lead-id");
+      if (idEl) lead = findLeadById(idEl);
+      if (!lead) {
+        var list = filteredLeads();
+        lead = list[i] || null;
+      }
+      if (!lead) return;
+      decorateLeadRow(row, lead, { sms: false, term: true });
+    });
+  }
+  function decoratePartnerLeads() {
+    var box = $("partnerLeadList");
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ag-card]"), function (card) {
+      var lead = findLeadById(card.getAttribute("data-ag-card"));
+      if (!lead) return;
+      if (card.querySelector(".pg-wrap")) return;
+      decorateLeadRow(card, lead, { toggle: true, sms: true, term: true });
+    });
+  }
+  function wireProgressToggles(scope) {
+    Array.prototype.forEach.call((scope || document).querySelectorAll("[data-pg-set]"), function (b) {
+      b.addEventListener("click", function () {
+        var res = setProgressStage(b.getAttribute("data-pg-id"), b.getAttribute("data-pg-set"), null, currentOperatorName());
+        if (!res.ok) { toast(res.msg); return; }
+        if (!res.changed) return;
+        var stage = res.stage;
+        var on = stageDone(res.lead, stage.key);
+        toast((on ? "✓ " : "해제 ") + stage.label + " · " + progressDoneCount(res.lead) + "/6");
+        if (on) renderProgressAlerts(res.lead, stage, true);
+      });
+    });
+  }
+
+  /* ============================================================
+     초기 연결
+     ============================================================ */
+  function wireLegalExtras() {
+    if ($("legalPaneBody")) renderLegal();
+    if ($("contractAdminBody")) renderContractAdmin();
+    wireDocGuide();
+    renderAdminProgress();
+    if ($("expiryTermFilter")) renderExpiryTermFilter();
+  }
+
+  /* 약정만료 3년/5년 필터 */
+  var EXPIRY_TERM_FILTER = "all";
+  function expiryTermOf(lead) { return leadContractYears(lead) === 5 ? "5" : "3"; }
+  function renderExpiryTermFilter() {
+    var box = $("expiryTermFilter");
+    if (!box) return;
+    var all = expiryLeadRows("all");
+    var c3 = 0, c5 = 0;
+    all.forEach(function (r) { if (expiryTermOf(r.lead) === "5") c5++; else c3++; });
+    var chips = [["all", "전체", all.length], ["3", "3년 약정", c3], ["5", "5년 약정", c5]];
+    box.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip" data-term-filter="' + c[0] + '" aria-pressed="' + (EXPIRY_TERM_FILTER === c[0] ? "true" : "false") + '">' +
+        esc(c[1]) + " " + c[2] + "</button>";
+    }).join("") + '<span class="pg-expiry" style="margin-left:6px">3년 만기 = 개통일+3년 · 5년 만기 = 개통일+5년</span>';
+    Array.prototype.forEach.call(box.querySelectorAll("[data-term-filter]"), function (b) {
+      b.addEventListener("click", function () {
+        EXPIRY_TERM_FILTER = b.getAttribute("data-term-filter");
+        renderExpiry();
+      });
+    });
+  }
+
+
+  /* ============================================================
+     ⑦ 협력점 업무위탁 계약서 전문 · 자필 전자서명 · 서류 필수 검증
+     ============================================================ */
+  var CONTRACT_VERSION = "2026-12-10 v1";
+  var CONTRACT_CLAUSES = [
+    { no: "제1조 (목적)", body: "이 계약은 한성정보통신(이하 \"갑\")이 인터넷·TV·기업 회선 가입 영업을 개인사업자 또는 개인(이하 \"을\")에게 위탁하고, 을이 이에 따라 수행한 업무의 수수료 지급과 책임 범위를 정하는 것을 목적으로 합니다." },
+    { no: "제2조 (위탁업무의 범위)", body: "① 을은 갑이 정한 상품(가정용·다회선·소호·오피스넷·기업)에 대해 고객 상담, 가입 접수, 구비서류 수집·전달, 설치 일정 조율, 개통 확인 및 사후 안내 업무를 수행합니다. ② 을은 갑의 사전 승인 없이 가격·사은품·위약금 대납 등 조건을 임의로 약속할 수 없습니다." },
+    { no: "제3조 (수수료 지급 기준)", body: "① 수수료는 상품·통신사별 단가표에 따르며 모두 부가세 별도입니다. ② 정산 시기(주정산·익월정산 등), 지급 기준 및 공제 항목은 각 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전)·상품·상부점의 정산 규율과 단가표 정책에 따르며, 정산 확정 시 3.3% 원천징수 또는 세금계산서 발행 중 을이 정한 방식으로 지급합니다. ③ 고객 지원금·구내공사비·본사 대면계약 차감은 지급 전에 상계합니다." },
+    { no: "제3조의2 (고객 사은품 — 회사 직접 입금 원칙)", key: true, body: "① 고객에게 지급되는 사은품(현금 지원금 등)은 회사(갑)가 고객 계좌로 직접 입금하는 것을 원칙으로 하며, 영업자(을)에게는 고객 사은품을 제외한 순수 영업자 마진(수수료)만 지급합니다. ② 을이 요청하는 경우 갑은 고객 사은품 입금증(이체확인증)을 제공할 수 있습니다. ③ 을은 고객 사은품을 임의로 수령하거나 약정 외 금액을 임의로 약속할 수 없으며, 이를 위반한 경우 제5조의 제재를 적용합니다." },
+    { no: "제4조 (수수료 환수 — 1년 이내 100%)", key: true, body: "① 개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내에 해지·직권해지·장기정지가 발생하거나, 같은 기간 내 요금제 하향·9개월 내 동일장소 해지·국가지원 요금감면 등록이 확인되면 을이 지급받은 수수료 전액(100%)을 반환합니다. ② 통신사 본사 또는 상부점의 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다. ③ 반환금은 미지급 수수료와 상계할 수 있고, 환수금이 발생하면 차기 지급될 을의 정산 수수료에서 우선 상계(공제)하여 정산합니다." },
+    { no: "제5조 (이상영업·명의도용·오영업 제재)", key: true, body: "① 명의도용, 고객 미동의·허위개통, 사은품·위약금 대납 허위약속, 이중과금 유도 등이 적발되면 을은 기지급 수수료 전액을 반환하고, 갑이 부담한 통신사 패널티와 고객 피해보상금 등 실손해 전액을 배상합니다. ② 갑은 같은 위반에 대하여 지급 수수료의 2배에 해당하는 약정 위약벌을 청구할 수 있습니다. ③ 갑은 소명 요청일로부터 7일 이내 소명이 없으면 제재를 확정하고, 계약을 즉시 해지하며 영구 제명합니다. ④ 갑은 사기·사문서위조·업무방해 등에 대하여 형사고소, 지급명령 신청, 민사소송 등 법적 조치를 할 수 있습니다." },
+    { no: "제6조 (고객 개인정보 · 비밀유지)", body: "① 을은 업무 중 알게 된 고객의 이름·연락처·주민등록번호·계좌정보를 해당 가입 업무 외에 사용하거나 제3자에게 제공할 수 없습니다. ② 개인정보는 가입 완료 또는 위탁 종료 시 지체 없이 파기하며, 명의도용·유출이 발생하면 그로 인한 모든 손해를 배상합니다." },
+    { no: "제7조 (손해배상·상계)", body: "을의 귀책사유로 갑 또는 고객에게 손해가 발생한 경우 을은 이를 배상하며, 갑은 미지급 수수료와 상계할 수 있습니다. 위약벌은 손해배상액의 예정과 별개로 청구될 수 있습니다." },
+    { no: "제8조 (계약기간·해지)", body: "이 계약은 가입 승인일부터 효력이 발생하며, 어느 일방이 해지 의사를 통지하면 종료됩니다. 다만 종료 전에 발생한 환수·제재 의무는 종료 후에도 유지됩니다." },
+    { no: "제9조 (분쟁의 해결 · 관할)", key: true, body: "이 계약에 관한 분쟁은 갑의 본점 소재지를 관할하는 대전지방법원 천안지원을 제1심 전속적 합의관할 법원으로 하며, 대한민국 법을 적용합니다." },
+    { no: "부칙 (전자서명)", body: "이 계약은 전자문서로 체결될 수 있고, 가입 신청 화면에서 을이 직접 서명한 자필 전자서명 이미지와 서명 일시는 「전자문서 및 전자거래 기본법」 제4조에 따라 서면 서명과 같은 효력을 가집니다. 동의한 계약서 버전(" + CONTRACT_VERSION + ")과 서명 일시는 가입 기록에 함께 보관됩니다." }
+  ];
+
+  function contractVersionLabel() { return "업무위탁(협력점) 계약서 " + CONTRACT_VERSION; }
+  var CONTRACT_PREAMBLE = "정상적으로 개통되어 유지되는 건에는 어떠한 불이익도 없습니다. 환수·이상영업 의심이 있는 경우에도 일방적으로 조치하지 않고, 소명 요청일로부터 7일간 소명할 기회를 보장합니다.";
+  function contractClausesText() {
+    var L = ["한성정보통신 " + contractVersionLabel(), "", "[기본 원칙] " + CONTRACT_PREAMBLE, ""];
+    CONTRACT_CLAUSES.forEach(function (c) { L.push(c.no); L.push("  " + c.body); L.push(""); });
+    return L.join("\n");
+  }
+  function contractClausesHtml() {
+    return '<div class="ct-clause"><p><b>[기본 원칙]</b> ' + esc(CONTRACT_PREAMBLE) + "</p></div>" +
+      CONTRACT_CLAUSES.map(function (c) {
+      return '<div class="ct-clause' + (c.key ? " key" : "") + '">' +
+        (c.key ? '<span class="ct-key">중요</span>' : "") +
+        "<b>" + esc(c.no) + '</b><p>' + (c.key ? "<b>" + esc(c.body) + "</b>" : esc(c.body)) + "</p></div>";
+    }).join("");
+  }
+
+  /* 자필 전자서명 (canvas) */
+  var SIGN_STATE = { drawn: false, dataUrl: "", at: "" };
+  var SIGN_PAD_READY = false;
+
+  function setSignature(dataUrl, at) {
+    SIGN_STATE.dataUrl = String(dataUrl || "");
+    SIGN_STATE.drawn = !!SIGN_STATE.dataUrl;
+    SIGN_STATE.at = String(at || (SIGN_STATE.dataUrl ? stampNow() : ""));
+    var box = $("signPreview");
+    if (box) {
+      if (SIGN_STATE.dataUrl) {
+        box.innerHTML = '<img src="' + esc(SIGN_STATE.dataUrl) + '" alt="서명 미리보기" style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)">' +
+          '<span class="sign-ok">서명 완료 · ' + esc(SIGN_STATE.at) + "</span>";
+        box.hidden = false;
+      } else {
+        box.innerHTML = "";
+        box.hidden = true;
+      }
+    }
+    var msg = $("signMsg");
+    if (msg) msg.textContent = SIGN_STATE.dataUrl ? "서명이 저장되었습니다." : "서명란에 직접 서명해 주세요(필수).";
+    return SIGN_STATE.dataUrl;
+  }
+  function clearSignature() {
+    SIGN_STATE.dataUrl = ""; SIGN_STATE.drawn = false; SIGN_STATE.at = "";
+    var c = $("signPad");
+    if (c && c.getContext) {
+      try {
+        var ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+      } catch (e) {}
+    }
+    setSignature("");
+    return true;
+  }
+  function readSignPad() {
+    var c = $("signPad");
+    if (!c || !SIGN_STATE.drawn) return "";
+    try { return String(c.toDataURL ? c.toDataURL("image/png") : ""); } catch (e) { return ""; }
+  }
+  function initSignPad() {
+    var c = $("signPad");
+    if (!c || typeof c.getContext !== "function") return false;
+    var ctx = null;
+    try { ctx = c.getContext("2d"); } catch (e) { return false; }
+    if (!ctx) return false;
+    try {
+      c.width = 600; c.height = 200;
+      ctx.lineWidth = 2.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#111827";
+    } catch (e2) {}
+    var drawing = false, last = null;
+    function pointOf(ev) {
+      var r = c.getBoundingClientRect ? c.getBoundingClientRect() : { left: 0, top: 0, width: 600, height: 200 };
+      var cx = ev && ev.clientX != null ? ev.clientX : (ev && ev.touches && ev.touches[0] ? ev.touches[0].clientX : 0);
+      var cy = ev && ev.clientY != null ? ev.clientY : (ev && ev.touches && ev.touches[0] ? ev.touches[0].clientY : 0);
+      return { x: (cx - r.left) * (r.width ? c.width / r.width : 1), y: (cy - r.top) * (r.height ? c.height / r.height : 1) };
+    }
+    function start(ev) {
+      if (ev && ev.preventDefault && ev.cancelable) ev.preventDefault();
+      drawing = true;
+      last = pointOf(ev);
+      if (!SIGN_STATE.drawn) {
+        SIGN_STATE.drawn = true;
+        var msg = $("signMsg");
+        if (msg) msg.textContent = "서명 중… 손을 떼면 저장됩니다.";
+      }
+    }
+    function move(ev) {
+      if (!drawing || !last) return;
+      if (ev && ev.preventDefault && ev.cancelable) ev.preventDefault();
+      var p = pointOf(ev);
+      try {
+        ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      } catch (e) {}
+      last = p;
+    }
+    function end(ev) {
+      if (!drawing) return;
+      drawing = false; last = null;
+      var url = readSignPad();
+      if (url) setSignature(url, stampNow());
+    }
+    if (c.addEventListener) {
+      c.addEventListener("mousedown", start);
+      c.addEventListener("mousemove", move);
+      c.addEventListener("mouseup", end);
+      c.addEventListener("mouseleave", end);
+      c.addEventListener("touchstart", start);
+      c.addEventListener("touchmove", move);
+      c.addEventListener("touchend", end);
+    }
+    SIGN_PAD_READY = true;
+    return true;
+  }
+
+  function signatureEvidenceText(p) {
+    if (!p) return "(서명 기록 없음)";
+    if (!p.signedAt && !p.signatureDataUrl) return "(자필 서명 기록 없음 — 서명 전 가입자)";
+    return "자필 서명 " + (p.signedAt || "(일시 없음)") + " · " + (p.contractVersion || CONTRACT_VERSION) + (p.signatureDataUrl ? " · 서명 이미지 보관" : "");
+  }
+  function partnerSignatureHtml(p) {
+    if (!p) return "";
+    var img = p.signatureDataUrl
+      ? '<img decoding="async" class="partner-sign-img" src="' + esc(p.signatureDataUrl) + '" alt="자필 서명">'
+      : '<span class="partner-sign-none">자필 서명 없음</span>';
+    return '<div class="partner-sign">' +
+      '<div class="partner-sign-in"><b>위탁계약 자필서명</b><span>' + esc(p.signedAt || "서명 전") + (p.contractVersion ? " · " + esc(p.contractVersion) : "") + "</span></div>" +
+      img +
+      '<button type="button" class="partner-sign-print" data-sign-print="' + esc(p.id) + '">계약서 확인·인쇄</button>' +
+      "</div>";
+  }
+  function printPartnerContract(p) {
+    if (!p) { toast("협력점을 찾지 못했습니다"); return false; }
+    var co = civilCompany();
+    var html = '<div class="legal-sheet">' +
+      "<h1 style=\"font-size:15pt;letter-spacing:.06em\">업무위탁(협력점) 계약서</h1>" +
+      '<p class="ls-sub">' + esc(contractVersionLabel()) + "</p>" +
+      '<p class="ls-party">위탁인(갑) <b>' + esc(co.name) + "</b> 대표 " + esc(co.ceo) + " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address) + "<br>" +
+        "수탁인(을) <b>" + esc(p.name) + "</b> · 생년월일 " + esc(p.birth || "-") + " · 연락처 " + esc(p.phone || "-") +
+        "<br>정산계좌 " + esc((p.bank || "") + " " + (p.account || "")) + " · 가입(동의) " + esc(p.agreedAt || p.at || "-") + "</p>" +
+      contractClausesHtmlAsPrint() +
+      '<p class="ls-sign">' + esc((p.signedAt || "").slice(0, 10) || todayYmd()) + "<br>수탁인(을) " + esc(p.name) + " (자필 전자서명)</p>" +
+      (p.signatureDataUrl ? '<div style="text-align:center"><img src="' + esc(p.signatureDataUrl) + '" alt="자필 서명" style="max-height:90px"></div>' : "") +
+      '<p class="ls-foot">' + esc(co.name) + " · " + esc(co.phone) + " · 동의 계약서 버전 " + esc(p.contractVersion || CONTRACT_VERSION) + "</p></div>";
+    if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = html;
+    if (document.body && document.body.classList) {
+      document.body.classList.remove("print-notice", "print-invoice");
+      document.body.classList.add("print-legal");
+    }
+    var ok = false;
+    if (typeof window.print === "function") { try { window.print(); ok = true; } catch (e) {} }
+    if (document.body && document.body.classList) document.body.classList.remove("print-legal");
+    if (!ok) toast("인쇄를 지원하지 않는 화면입니다. 미리보기를 캡쳐해 저장하세요");
+    return ok;
+  }
+  function contractClausesHtmlAsPrint() {
+    return CONTRACT_CLAUSES.map(function (c) {
+      return "<h2>" + esc(c.no) + "</h2><p>" + esc(c.body) + "</p>";
+    }).join("");
+  }
+  function wireContractSignup() {
+    if ($("contractFull")) $("contractFull").innerHTML = contractClausesHtml();
+    syncContractDateText();
+    if ($("contractOpen")) {
+      $("contractOpen").addEventListener("click", function () {
+        var box = $("contractFull");
+        if (box) box.hidden = !box.hidden;
+      });
+    }
+    if ($("contractCopy")) {
+      $("contractCopy").addEventListener("click", function () {
+        copyOut(contractClausesText(), null);
+        toast("계약서 전문을 복사했습니다");
+      });
+    }
+    if ($("signClear")) $("signClear").addEventListener("click", function () { clearSignature(); toast("서명을 지웠습니다"); });
+    initSignPad();
+  }
+
+
+  /* ============================================================
+     ⑧ 계약서 체결일 자동 기입 + 관리자 [위탁계약서·서명 보관함]
+     ============================================================ */
+  var PARTNER_CONTRACT_KEY = "hansung.quote.partnerContracts.v1";
+  var PARTNER_CONTRACTS = loadPartnerContracts();
+  var CV_SEARCH = "";
+
+  function loadPartnerContracts() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(CONTRACT_VS_KEY_FALLBACK()); } catch (e) { raw = null; }
+    if (!raw) return [];
+    try { var a = JSON.parse(raw); return (a instanceof Array) ? a : []; } catch (e) { return []; }
+  }
+  /* 저장 키는 한 곳에서만 정의합니다(오래된 이름과 섞이지 않도록) */
+  function CONTRACT_VS_KEY_FALLBACK() { return "hansung.quote.partnerContracts.v1"; }
+  function persistPartnerContracts() {
+    try { window.localStorage.setItem(PARTNER_CONTRACT_KEY, JSON.stringify(PARTNER_CONTRACTS)); return true; } catch (e) { return false; }
+  }
+
+  /* Asia/Seoul 기준 오늘 (기기 시간대와 무관하게 한국 날짜) */
+  function kstNow() {
+    var now = new Date();
+    var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utc + 9 * 3600000);
+  }
+  function contractDateKor(d) {
+    var x = d || kstNow();
+    return x.getFullYear() + "년 " + pad2(x.getMonth() + 1) + "월 " + pad2(x.getDate()) + "일";
+  }
+  function contractDateYmd(d) { var x = d || kstNow(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
+
+  function syncContractDateText() {
+    var el = $("contractDateText");
+    if (el) el.textContent = contractDateKor();
+    var el2 = $("contractDateYmd");
+    if (el2) el2.textContent = contractDateYmd();
+    return contractDateKor();
+  }
+
+  function taxTypeLabelOf(t) {
+    if (t === "tax_invoice") return "세금계산서 발행 (+10% VAT)";
+    return "3.3% 원천징수";
+  }
+  function docsSummaryOf(p) {
+    var bits = [];
+    var map = { idCard: "신분증", bankbook: "통장사본", bizReg: "사업자등록증", autoTransferCard: "자동이체카드" };
+    Object.keys(map).forEach(function (k) {
+      if (p && p.docs && p.docs[k] && p.docs[k].dataUrl) bits.push(map[k]);
+    });
+    return bits.length ? bits.join(" · ") + " 첨부" : "첨부 없음";
+  }
+
+  /* 가입 신청 시 완성된 계약서 스냅샷을 보관함에 저장 */
+  function savePartnerContractSnapshot(p, signedAt) {
+    if (!p) return null;
+    var snap = {
+      id: "pc" + String(Date.now()).slice(-8),
+      partnerId: String(p.id || ""),
+      name: String(p.name || ""),
+      birth: String(p.birth || ""),
+      phone: String(p.phone || ""),
+      taxType: String(p.taxType || "withholding_33"),
+      taxLabel: taxTypeLabelOf(p.taxType),
+      bank: String(p.bank || ""),
+      account: String(p.account || ""),
+      holder: String(p.holder || p.name || ""),
+      joinedAt: String(p.agreedAt || p.at || ""),
+      contractDate: contractDateYmd(),
+      contractDateKor: contractDateKor(),
+      signedAt: String(signedAt || p.signedAt || stampNow()),
+      contractVersion: String(p.contractVersion || CONTRACT_VERSION),
+      clausesText: contractClausesText(),
+      signatureDataUrl: String(p.signatureDataUrl || ""),
+      docsSummary: docsSummaryOf(p),
+      userAgent: String(p.userAgent || userAgentText()),
+      integrityHash: "",
+      at: stampNow()
+    };
+    snap.integrityHash = contractIntegrityHash(snap);
+    PARTNER_CONTRACTS.unshift(snap);
+    persistPartnerContracts();
+    try { renderContractVault(); } catch (e) {}
+    return snap;
+  }
+  function partnerContractsOf(partnerId) {
+    return PARTNER_CONTRACTS.filter(function (s) { return s.partnerId === partnerId; });
+  }
+  function contractSnapshotById(id) {
+    for (var i = 0; i < PARTNER_CONTRACTS.length; i++) if (PARTNER_CONTRACTS[i].id === id) return PARTNER_CONTRACTS[i];
+    return null;
+  }
+  function contractSnapshotCsv() {
+    var head = ["보관번호", "협력점", "생년월일", "연락처", "정산구분", "서명일시", "체결일", "계약서버전", "서명이미지", "증빙"];
+    var rows = [head];
+    PARTNER_CONTRACTS.forEach(function (s) {
+      rows.push([s.id, s.name, s.birth, s.phone, s.taxLabel, s.signedAt, s.contractDateKor, s.contractVersion, s.signatureDataUrl ? "보관" : "없음", s.docsSummary]);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+  }
+
+  function renderContractVault() {
+    var box = $("contractVaultBody");
+    if (!box) return false;
+    var q = CV_SEARCH.toLowerCase();
+    var list = PARTNER_CONTRACTS.filter(function (s) {
+      if (!q) return true;
+      return [s.name, s.phone, s.birth, s.signedAt, s.contractDateKor, s.contractDate, s.contractVersion].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    box.innerHTML = "" +
+      '<p class="admin-desc"><b>위탁계약서 · 서명 보관함</b> — 협력점이 서명·등록을 마치면 <b>자동으로</b> 이곳에 완성된 계약서(계약서 전문 + 체결일 + 협력점 정보 + 자필 서명)가 보관됩니다.</p>' +
+      '<div class="admin-grid"><label class="admin-field wide"><span>검색 (이름 · 연락처 · 서명일 · 체결일)</span>' +
+        '<input type="text" id="cvSearch" value="' + esc(CV_SEARCH) + '" placeholder="예: 김OO / 010-1234 / 2026-12"></label></div>' +
+      '<div class="admin-actions"><button type="button" class="btn btn-outline btn-sm" id="cvCsv">계약서 보관함 CSV</button>' +
+        '<span class="admin-note" style="margin-left:8px">보관 ' + PARTNER_CONTRACTS.length + "건 · 표시 " + list.length + "건</span></div>" +
+      '<div class="dg-list">' + (list.length ? list.map(function (s) {
+        return '<div class="dg-item" data-cv-row="' + esc(s.id) + '"><div class="dg-meta"><b>' + esc(s.name) + "</b><span>" +
+          esc(s.phone || "-") + " · " + esc(s.birth || "-") + " · " + esc(s.taxLabel) + " · 서명 " + esc(s.signedAt) + " · 체결 " + esc(s.contractDateKor) + "</span></div>" +
+          '<button type="button" class="btn btn-solid btn-sm" data-cv-view="' + esc(s.id) + '">서명된 계약서 보기/인쇄</button></div>';
+      }).join("") : '<p class="dg-empty">아직 보관된 계약서가 없습니다. 협력점이 가입 신청 화면에서 계약서에 동의하고 자필 서명을 하면 자동으로 저장됩니다.</p>') + "</div>";
+    if ($("cvSearch")) {
+      $("cvSearch").addEventListener("input", function () {
+        CV_SEARCH = String($("cvSearch").value || "");
+        renderContractVault();
+        var s = $("cvSearch");
+        if (s) { try { s.focus(); } catch (e) {} }
+      });
+    }
+    if ($("cvCsv")) {
+      $("cvCsv").addEventListener("click", function () {
+        downloadTextFile("hansung-partner-contracts-" + stampNow().replace(/[^0-9]/g, "").slice(0, 12) + ".csv", contractSnapshotCsv(), "text/csv;charset=utf-8");
+        toast("계약서 보관함 CSV를 내려받았습니다");
+      });
+    }
+    Array.prototype.forEach.call(box.querySelectorAll("[data-cv-view]"), function (b) {
+      b.addEventListener("click", function () { openContractSnapshot(b.getAttribute("data-cv-view")); });
+    });
+    return true;
+  }
+
+  function contractSnapshotHtml(snap) {
+    if (!snap) return "";
+    var co = civilCompany();
+    var clauses = String(snap.clausesText || contractClausesText()).split("\n").filter(function (l) { return l.replace(/\s/g, "") !== ""; });
+    var body = "";
+    clauses.forEach(function (line) {
+      if (/^제\d+조|^부칙/.test(line)) body += '<p style="margin:8px 0 2px;font-weight:800">' + esc(line) + "</p>";
+      else if (/^한성정보통신 업무위탁/.test(line)) body += '<p style="margin:0;font-weight:800">' + esc(line) + "</p>";
+      else body += "<p style=\"margin:0 0 4px\">" + esc(line.replace(/^  /, "")) + "</p>";
+    });
+    return '<div class="legal-sheet">' +
+      '<h1 style="font-size:15pt;letter-spacing:.06em">업무위탁(협력점) 계약서</h1>' +
+      '<p class="ls-sub">' + esc(snap.contractVersion) + " · 체결일 " + esc(snap.contractDateKor) + "</p>" +
+      '<table><tbody>' +
+        '<tr><th>위탁인(갑)</th><td>' + esc(co.name) + " 대표 " + esc(co.ceo) + " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address) + " · " + esc(co.phone) + "</td></tr>" +
+        '<tr><th>수탁인(을)</th><td><b>' + esc(snap.name) + "</b> · 생년월일 " + esc(snap.birth || "-") + " · 연락처 " + esc(snap.phone || "-") + "</td></tr>" +
+        '<tr><th>정산 구분</th><td>' + esc(snap.taxLabel) + " · " + esc((snap.bank || "") + " " + (snap.account || "")) + " 예금주 " + esc(snap.holder || snap.name) + "</td></tr>" +
+        '<tr><th>증빙 서류</th><td>' + esc(snap.docsSummary) + "</td></tr>" +
+        '<tr><th>체결일</th><td><b>' + esc(snap.contractDateKor) + "</b> (Asia/Seoul 자동 기입)</td></tr>" +
+      "</tbody></table>" +
+      '<div style="margin-top:10px">' + body + "</div>" +
+      '<p class="ls-sign">' + esc(snap.contractDateKor) + "<br>수탁인(을) " + esc(snap.name) + " (자필 전자서명)</p>" +
+      (snap.signatureDataUrl ? '<div style="text-align:center"><img src="' + esc(snap.signatureDataUrl) + '" alt="자필 서명" style="max-height:90px"></div>' : "") +
+      '<p class="ls-foot">서명 일시 ' + esc(snap.signedAt) + " · " + esc(co.name) + " · " + esc(co.phone) + "</p>" +
+      contractAuditHtml(snap) + "</div>";
+  }
+
+  function openContractSnapshot(id) {
+    var snap = contractSnapshotById(id);
+    if (!snap) { toast("보관된 계약서를 찾지 못했습니다"); return false; }
+    if ($("contractViewBody")) $("contractViewBody").innerHTML = contractSnapshotHtml(snap);
+    if ($("contractViewTitle")) $("contractViewTitle").textContent = snap.name + " · 위탁계약서";
+    if ($("contractViewModal")) $("contractViewModal").hidden = false;
+    return true;
+  }
+  function printContractSnapshot(id) {
+    var snap = contractSnapshotById(id) || id;
+    if (!snap) return false;
+    if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = contractSnapshotHtml(snap);
+    if (document.body && document.body.classList) {
+      document.body.classList.remove("print-notice", "print-invoice");
+      document.body.classList.add("print-legal");
+    }
+    var ok = false;
+    if (typeof window.print === "function") { try { window.print(); ok = true; } catch (e) {} }
+    if (document.body && document.body.classList) document.body.classList.remove("print-legal");
+    if (!ok) toast("인쇄를 지원하지 않는 화면입니다. 미리보기를 캡쳐해 저장하세요");
+    return ok;
+  }
+
+
+  /* ============================================================
+     ⑨ 전자서명 감사추적 · 무결성 해시(SHA-256) · 민사 증빙 박스
+     ============================================================ */
+  function utf8BytesOf(s) {
+    var out = [], i, c, c2, cp;
+    s = String(s == null ? "" : s);
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+        c2 = s.charCodeAt(++i);
+        cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+    }
+    return out;
+  }
+  function sha256Hex(input) {
+    var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    var bytes = utf8BytesOf(input);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var w = new Array(64), i, t, a, b, c, d, e, f, g, h, s0, s1, S0, S1, ch, maj, t1, t2;
+    for (i = 0; i < bytes.length; i += 64) {
+      for (t = 0; t < 16; t++) w[t] = ((bytes[i + t * 4] << 24) | (bytes[i + t * 4 + 1] << 16) | (bytes[i + t * 4 + 2] << 8) | bytes[i + t * 4 + 3]) | 0;
+      for (t = 16; t < 64; t++) {
+        s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) | 0;
+        s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) | 0;
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for (t = 0; t < 64; t++) {
+        S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) | 0;
+        ch = ((e & f) ^ (~e & g)) | 0;
+        t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+        S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) | 0;
+        maj = ((a & b) ^ (a & c) ^ (b & c)) | 0;
+        t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = "";
+    for (i = 0; i < 8; i++) {
+      var v = (H[i] >>> 0).toString(16);
+      hex += ("00000000" + v).slice(-8);
+    }
+    return hex;
+  }
+
+  function kstStampWithSeconds() {
+    var x = kstNow();
+    return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()) + " " +
+      pad2(x.getHours()) + ":" + pad2(x.getMinutes()) + ":" + pad2(x.getSeconds());
+  }
+  function userAgentText() {
+    try {
+      if (typeof navigator !== "undefined" && navigator && navigator.userAgent) return String(navigator.userAgent).slice(0, 400);
+    } catch (e) {}
+    return "(기기 정보 없음)";
+  }
+  /* 계약서 스냅샷 원문 + 성명 + 생년월일 + 체결일시 → SHA-256 무결성 해시 */
+  function contractIntegrityHash(snap) {
+    if (!snap) return "";
+    var payload = [
+      String(snap.clausesText || contractClausesText()),
+      String(snap.name || ""),
+      String(snap.birth || ""),
+      String(snap.signedAt || ""),
+      String(snap.contractVersion || CONTRACT_VERSION),
+      String(snap.contractDate || "")
+    ].join("\n---\n");
+    return sha256Hex(payload);
+  }
+  function contractAuditHtml(snap) {
+    if (!snap) return "";
+    return '<div class="audit-box">' +
+      '<p class="audit-title">전자서명 감사로그 (Audit Trail)</p>' +
+      '<table class="audit-table"><tbody>' +
+        "<tr><th>서명 일시</th><td>" + esc(snap.signedAt || "-") + " (Asia/Seoul · 초 단위)</td></tr>" +
+        "<tr><th>체결일</th><td>" + esc(snap.contractDateKor || "-") + "</td></tr>" +
+        "<tr><th>계약서 버전</th><td>" + esc(snap.contractVersion || CONTRACT_VERSION) + "</td></tr>" +
+        "<tr><th>접속 기기</th><td style=\"word-break:break-all\">" + esc(snap.userAgent || userAgentText()) + "</td></tr>" +
+        "<tr><th>무결성 해시<br>(SHA-256)</th><td style=\"word-break:break-all;font-family:monospace\">" + esc(snap.integrityHash || contractIntegrityHash(snap)) + "</td></tr>" +
+        "<tr><th>증빙 서류</th><td>" + esc(snap.docsSummary || "-") + "</td></tr>" +
+        "<tr><th>확인 체크</th><td>" + esc(snap.checkSummary || "실사용 1년 100% 환수 · 이상영업 제재 · 천안지원 관할 모두 확인") + "</td></tr>" +
+      "</tbody></table>" +
+      '<p class="audit-note">위 해시는 계약서 원문·성명·생년월일·체결일시를 조합해 계산한 값입니다. 출력물과 보관함 값이 같으면 계약 내용이 바뀌지 않았음을 확인할 수 있습니다.</p>' +
+      "</div>";
+  }
+  function civilEvidenceAuditText(draft, p) {
+    var L = [];
+    L.push("  · 위탁계약서 자필서명: " + (p && p.signedAt ? p.signedAt : "(서명 기록 없음)") + (p && p.contractVersion ? " · " + p.contractVersion : ""));
+    if (p && p.integrityHash) L.push("    무결성 해시(SHA-256): " + p.integrityHash);
+    return L.join("\n");
+  }
+
+
+
+  /* ---------- 알림톡 설정 카드 · 약정 선택 도우미 ---------- */
+  function alimtalkCardHtml() {
+    var c = alimtalkCfg();
+    return '<details class="admin-group" id="alimtalkGroup" open><summary>알림톡 · 자동문자 설정 (고객 접수 안내 / 하부점 진행단계)</summary>' +
+      '<div style="padding:0 12px 12px">' +
+        '<p class="admin-note">카카오 알림톡은 <b>카카오 비즈니스 채널 개설 + 템플릿 심사(영업일 1~3일)</b> 후 발송됩니다. 그 전에도 아래 <b>[고객 접수안내 문자(SMS)]</b> 버튼으로 휴대폰 문자를 바로 보낼 수 있습니다(요금제에 따라 무료).</p>' +
+        '<div class="at-grid">' +
+          '<label><span>발송 대행사</span><select id="at_provider">' +
+            '<option value="solapi">솔라피 (SOLAPI)</option><option value="aligo">알리고 (Aligo)</option><option value="none">사용 안 함</option>' +
+          "</select></label>" +
+          '<label><span>API Key</span><input type="text" id="at_apiKey" autocomplete="off" placeholder="발송 대행사 API Key"></label>' +
+          '<label><span>API Secret</span><input type="text" id="at_apiSecret" autocomplete="off" placeholder="API Secret (알리고는 비밀번호)"></label>' +
+          '<label><span>발신프로필 PFID</span><input type="text" id="at_pfId" autocomplete="off" placeholder="카카오 채널 발신프로필 ID"></label>' +
+          '<label><span>템플릿 코드 (고객 접수 안내)</span><input type="text" id="at_templateCode" placeholder="예: KA01TP..."></label>' +
+          '<label><span>템플릿 코드 (하부점 진행단계)</span><input type="text" id="at_partnerTemplateCode" placeholder="예: KA01TP..."></label>' +
+          '<label><span>발신번호</span><input type="tel" id="at_senderPhone" placeholder="1833-8859 / 010-..."></label>' +
+          '<label><span>카카오 채널 주소</span><input type="url" id="at_channelUrl" placeholder="https://pf.kakao.com/_xxxx"></label>' +
+        "</div>" +
+        '<div class="admin-toggle" style="margin-top:8px"><div class="admin-toggle-txt"><b>접수 즉시 고객 알림 발송</b><small>켜면 접수 payload에 customerNotify=true 와 요약문(summaryText)이 함께 전송됩니다.</small></div>' +
+          '<input type="checkbox" id="at_useNotify"></div>' +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="atSave">알림톡 설정 저장</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-at-copy="customer">고객 접수 템플릿 복사</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-at-copy="partner">하부점 진행단계 템플릿 복사</button></div>' +
+        '<p class="admin-note" id="atMsg">설정을 저장하면 사이트에 보관됩니다. 실제 발송 API 호출은 Apps Script(또는 문자 게이트웨이)에 연결합니다.</p>' +
+        '<p class="admin-desc" style="margin-top:10px"><b>① 고객 접수 안내 템플릿</b> (카카오 심사 제출용)</p>' +
+        '<div class="at-tpl" id="atTpl_customer"></div>' +
+        '<p class="admin-desc" style="margin-top:10px"><b>② 하부점 진행단계 안내 템플릿</b></p>' +
+        '<div class="at-tpl" id="atTpl_partner"></div>' +
+        '<p class="admin-note">알림톡 API 연동 전에는 목록의 <b>[하부점 문자 발송]</b>·<b>[고객 접수안내 문자]</b> 버튼으로 문자 앱을 열어 바로 보낼 수 있습니다.</p>' +
+        '<div class="copy-box" id="atCopyBox" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>' +
+      "</div></details>";
+  }
+
+  function termOptionsHtml(lead) {
+    var y = leadContractYears(lead);
+    var out = "";
+    [3, 5].forEach(function (v) {
+      out += '<option value="' + v + '"' + (y === v ? " selected" : "") + ">" + v + "년 약정</option>";
+    });
+    if (y !== 3 && y !== 5) out += '<option value="' + y + '" selected>' + y + "년 약정(직접입력)</option>";
+    return out;
+  }
+
+  function wireContractModal() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-contractview-close]"), function (b) {
+      b.addEventListener("click", function () { if ($("contractViewModal")) $("contractViewModal").hidden = true; });
+    });
+    if ($("contractViewPrint")) {
+      $("contractViewPrint").addEventListener("click", function () {
+        var t = $("contractViewTitle") ? $("contractViewTitle").textContent : "";
+        var name = String(t || "").split(" · ")[0];
+        var hit = null;
+        for (var i = 0; i < PARTNER_CONTRACTS.length; i++) {
+          if (PARTNER_CONTRACTS[i].name === name) { hit = PARTNER_CONTRACTS[i]; break; }
+        }
+        if (hit) printContractSnapshot(hit.id);
+      });
+    }
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("click", function (ev) {
+        var t = ev && ev.target;
+        var guard = 0;
+        while (t && t.getAttribute && guard++ < 6) {
+          var pid = t.getAttribute && t.getAttribute("data-sign-print");
+          if (pid) { printPartnerContract(partnerById(pid)); return; }
+          t = t.parentNode;
+        }
+      });
+    }
+  }
+
+
+
+  /* ---------- 영업자(협력점) 본인 계약서 PDF 저장/인쇄 ---------- */
+  function currentRepPartner() {
+    if (ACTIVE_REP && ACTIVE_REP.id) return partnerById(ACTIVE_REP.id) || ACTIVE_REP;
+    return null;
+  }
+  function latestContractOf(p) {
+    if (!p) return null;
+    var list = partnerContractsOf(p.id);
+    if (list.length) return list[0];
+    if (p.signedAt || p.signatureDataUrl) {
+      return {
+        id: "live" + String(p.id || ""),
+        partnerId: p.id, name: p.name, birth: p.birth, phone: p.phone,
+        taxType: p.taxType, taxLabel: taxTypeLabelOf(p.taxType),
+        bank: p.bank, account: p.account, holder: p.holder || p.name,
+        joinedAt: p.agreedAt || p.at || "",
+        contractDate: p.contractDate || contractDateYmd(),
+        contractDateKor: p.contractDateKor || contractDateKor(),
+        signedAt: p.signedAt || "", contractVersion: p.contractVersion || CONTRACT_VERSION,
+        clausesText: contractClausesText(), signatureDataUrl: p.signatureDataUrl || "",
+        docsSummary: docsSummaryOf(p), integrityHash: p.integrityHash || "", at: p.at || "",
+        userAgent: p.userAgent || ""
+      };
+    }
+    return null;
+  }
+  function renderMyContract() {
+    var card = $("myContractCard");
+    var p = currentRepPartner();
+    if (card) card.hidden = !p;
+    var meta = $("myContractMeta");
+    if (meta && p) {
+      var snap = latestContractOf(p);
+      meta.textContent = snap
+        ? "체결일 " + (snap.contractDateKor || "-") + " · 서명 " + (snap.signedAt || "-") + " · " + (snap.contractVersion || CONTRACT_VERSION)
+        : "아직 서명한 계약서가 없습니다. 본사(1833-8859)로 문의해 주세요.";
+    }
+    return p;
+  }
+  function printMyContract() {
+    var p = currentRepPartner();
+    if (!p) { toast("협력점으로 입장하면 내 계약서를 열 수 있습니다"); return false; }
+    var snap = latestContractOf(p);
+    if (!snap) { toast("서명한 계약서가 아직 없습니다 · 본사 1833-8859"); return false; }
+    var id = snap.id;
+    if (contractSnapshotById(id)) return printContractSnapshot(id);
+    if ($("quotePrintSheet")) $("quotePrintSheet").innerHTML = contractSnapshotHtml(snap);
+    if (document.body && document.body.classList) {
+      document.body.classList.remove("print-notice", "print-invoice");
+      document.body.classList.add("print-legal");
+    }
+    var ok = false;
+    if (typeof window.print === "function") { try { window.print(); ok = true; } catch (e) {} }
+    if (document.body && document.body.classList) document.body.classList.remove("print-legal");
+    return ok;
+  }
+  function wireMyContract() {
+    if ($("myContractPrint")) $("myContractPrint").addEventListener("click", function () { printMyContract(); });
+    if ($("signupContractPrint")) $("signupContractPrint").addEventListener("click", function () {
+      var p = PARTNERS.length ? PARTNERS[0] : null;
+      var snap = p ? latestContractOf(p) : null;
+      if (!snap) { toast("서명한 계약서가 없습니다"); return; }
+      if (contractSnapshotById(snap.id)) printContractSnapshot(snap.id);
+      else if ($("quotePrintSheet")) {
+        $("quotePrintSheet").innerHTML = contractSnapshotHtml(snap);
+        if (document.body && document.body.classList) document.body.classList.add("print-legal");
+        try { if (typeof window.print === "function") window.print(); } catch (e) {}
+        if (document.body && document.body.classList) document.body.classList.remove("print-legal");
+      }
+    });
+    renderMyContract();
+  }
+
+  try { wireLegalExtras(); } catch (eL) {}
+  try { wireContractSignup(); syncContractDateText(); wireContractModal(); wireMyContract(); } catch (eC) {}
+  try { renderContractVault(); } catch (eV) {}
+  /* 초기 렌더로 채워진 입력값을 타이핑 감지 기준값으로 다시 잡습니다 */
+  try { FIELD_SNAPSHOT = null; snapshotFormFields(); } catch (eFS) {}
+
   /* expose a tiny hook for the DOM test harness (no effect on the page) */
   if (typeof window !== "undefined") {
     window.__hansung = {
@@ -21210,6 +24126,111 @@ body.is-work-mode #workHead{display:block}
       sohoBundlePrice: function () { return sohoBundlePrice(SOHO_VIEW); },
       officePrice: officePrice,
       getSohoView: function () { return SOHO_VIEW; },
+      /* 2026-12-10 — 환수·제재 / 민사 청구 / 구비서류·계약서 / 알림톡 / 진행단계 / 약정 3·5년 / 위탁계약 서명 */
+      progressStages: function () { return PROGRESS_STAGES; },
+      stageLabelOf: stageLabelOf,
+      stageByKey: stageByKey,
+      leadProgress: leadProgress,
+      stageDone: stageDone,
+      setProgressStage: setProgressStage,
+      progressDoneCount: progressDoneCount,
+      progressTextOf: progressTextOf,
+      progressBarHtml: progressBarHtml,
+      progressToggleHtml: progressToggleHtml,
+      progressNotifyBody: progressNotifyBody,
+      stageSmsBody: stageSmsBody,
+      stageSmsLink: stageSmsLink,
+      progressStageCounts: progressStageCounts,
+      setAdminProgressFilter: function (v) { ADMIN_PROGRESS_FILTER = v || "all"; renderAdminLeads(); return ADMIN_PROGRESS_FILTER; },
+      clawbackTracks: function () { return CLAWBACK_TRACKS; },
+      clawbackPolicyText: clawbackPolicyText,
+      clawbackTrackText: clawbackTrackText,
+      clawbackTierRows: clawbackTierRows,
+      suggestClawbackRate: suggestClawbackRate,
+      penaltyMultiplier: penaltyMultiplier,
+      explainDeadlineDays: explainDeadlineDays,
+      civilViolations: function () { return CIVIL_VIOLATIONS; },
+      civilEvidence: function () { return CIVIL_EVIDENCE; },
+      legalDraft: legalDraft,
+      legalResetDraft: function () { LEGAL_DRAFT = newLegalDraft(); return LEGAL_DRAFT; },
+      legalLoadPartner: legalLoadPartner,
+      legalAddCase: legalAddCase,
+      legalRemoveCase: legalRemoveCase,
+      legalUpdateCase: legalUpdateCase,
+      legalCaseFromLead: legalCaseFromLead,
+      legalCalcCase: legalCalcCase,
+      legalTotals: legalTotals,
+      civilInterest: civilInterest,
+      civilDueDate: civilDueDate,
+      civilNoticeText: civilNoticeText,
+      civilOrderText: civilOrderText,
+      civilNoticeSheetHtml: civilNoticeSheetHtml,
+      civilOrderSheetHtml: civilOrderSheetHtml,
+      legalSaveDraft: legalSaveDraft,
+      legalSetStatus: legalSetStatus,
+      legalRecords: function () { return CIVIL_RECORDS; },
+      legalRemoveRecord: legalRemoveRecord,
+      civilRecordById: civilRecordById,
+      printLegalSheet: printLegalSheet,
+      contractCarriers: function () { return CONTRACT_CARRIERS; },
+      contractProducts: function () { return CONTRACT_PRODUCTS; },
+      contractJoins: function () { return CONTRACT_JOINS; },
+      docTypes: function () { return DOC_TYPES; },
+      docChecklist: docChecklist,
+      officialFormOf: officialFormOf,
+      addContractDoc: addContractDoc,
+      removeContractDoc: removeContractDoc,
+      contractDocsOf: contractDocsOf,
+      getContracts: function () { return CONTRACTS; },
+      contractFileOk: contractFileOk,
+      renderDocGuide: renderDocGuide,
+      openDocGuide: openDocGuide,
+      renderContractAdmin: renderContractAdmin,
+      alimtalkCfg: alimtalkCfg,
+      alimtalkTemplates: function () { return ALIMTALK_TEMPLATES; },
+      alimtalkTemplateText: alimtalkTemplateText,
+      alimtalkPayloadFor: alimtalkPayloadFor,
+      customerSummaryFor: customerSummaryFor,
+      customerSmsLink: customerSmsLink,
+      customerSmsBtnHtml: customerSmsBtnHtml,
+      contractVersion: function () { return CONTRACT_VERSION; },
+      contractPreamble: function () { return CONTRACT_PREAMBLE; },
+      contractClauses: function () { return CONTRACT_CLAUSES; },
+      contractClausesText: contractClausesText,
+      contractClausesHtml: contractClausesHtml,
+      setSignature: setSignature,
+      clearSignature: clearSignature,
+      getSignature: function () { return SIGN_STATE; },
+      contractDateKor: contractDateKor,
+      contractDateYmd: contractDateYmd,
+      kstStampWithSeconds: kstStampWithSeconds,
+      sha256Hex: sha256Hex,
+      contractIntegrityHash: contractIntegrityHash,
+      savePartnerContractSnapshot: savePartnerContractSnapshot,
+      partnerContractsOf: partnerContractsOf,
+      getPartnerContracts: function () { return PARTNER_CONTRACTS; },
+      contractSnapshotById: contractSnapshotById,
+      contractSnapshotHtml: contractSnapshotHtml,
+      contractAuditHtml: contractAuditHtml,
+      printContractSnapshot: printContractSnapshot,
+      openContractSnapshot: openContractSnapshot,
+      renderContractVault: renderContractVault,
+      partnerSignatureHtml: partnerSignatureHtml,
+      printPartnerContract: printPartnerContract,
+      leadTermYears: leadTermYears,
+      leadTermLabel: leadTermLabel,
+      leadTermBadge: leadTermBadge,
+      setLeadContractTerm: setLeadContractTerm,
+      expiryTermOf: expiryTermOf,
+      setExpiryTermFilter: function (v) { EXPIRY_TERM_FILTER = v || "all"; renderExpiry(); return EXPIRY_TERM_FILTER; },
+      renderExpiryTermFilter: renderExpiryTermFilter,
+      decorateAdminLeads: decorateAdminLeads,
+      renderLegal: renderLegal,
+      renderAdminProgress: renderAdminProgress,
+      currentRepPartner: currentRepPartner,
+      latestContractOf: latestContractOf,
+      printMyContract: printMyContract,
+      renderMyContract: renderMyContract,
     };
   }
 })();
