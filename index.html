@@ -8792,9 +8792,11 @@ body.is-work-mode #workHead{display:block}
       var adminNow = (MODE === "admin") ? currentStaff() : null;
       if (role && adminNow) role.textContent = "본사 " + adminNow.role;
       if (title && adminNow) title.textContent = adminNow.name + " " + adminNow.role + " 대시보드";
-      if (desc) desc.textContent = adminNow
-        ? "총괄 관리자가 허용한 업무 탭만 열려 있습니다: " + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ")
-        : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.";
+      if (desc) desc.textContent = isSettleScope()
+        ? "본사 정산 계정입니다. 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 한 곳에서 처리합니다."
+        : (adminNow
+          ? "총괄 관리자가 허용한 업무 탭만 열려 있습니다: " + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ")
+          : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.");
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["오늘 접수", todayLeadCount() + "건"],
         ["전체 접수", LEADS.length + "건"],
@@ -19217,7 +19219,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T06:45:00+09:00";
+  var BUILD_VERSION = "2026-12-10T07:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
