@@ -1350,6 +1350,8 @@ body.modal-open{overflow:hidden}
 [data-carrier="lg"]{--c:var(--lg);--c-soft:var(--lg-soft);--c-line:var(--lg-line);--c-bright:#FF5CAE;--c-ink:#AD005E}
 [data-carrier="sk"]{--c:var(--sk);--c-soft:var(--sk-soft);--c-line:var(--sk-line);--c-bright:#FF934D;--c-ink:#BC3F00}
 [data-carrier="kt"]{--c:var(--kt);--c-soft:var(--kt-soft);--c-line:var(--kt-line);--c-bright:#5AB0EB;--c-ink:#0369A1}
+[data-carrier="sky"]{--c:#7C3AED;--c-soft:#F2ECFF;--c-line:#DDD0FA;--c-bright:#A78BFA;--c-ink:#5B21B6}
+[data-carrier="hello"]{--c:#0F766E;--c-soft:#E6F5F2;--c-line:#BBE7DF;--c-bright:#2DD4BF;--c-ink:#115E59}
 @media (prefers-color-scheme: dark){
   [data-carrier="lg"]{--c-ink:#FF5CAE}
   [data-carrier="sk"]{--c-ink:#FF934D}
@@ -1850,6 +1852,29 @@ body{font-variant-numeric:tabular-nums}
 .res-name.has-brand::before,.res-card[data-carrier] .res-name.has-brand::before{content:none;display:none}
 .res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
+
+/* 추가 비교 후보 — KT스카이라이프 · LG헬로비전 */
+.res-extra{margin-top:16px}
+.res-extra .x-head{display:flex;flex-direction:column;gap:3px;margin:0 0 9px}
+.res-extra .x-head b{font:800 13px/1.3 var(--font);color:var(--ink);letter-spacing:-.01em}
+.res-extra .x-head span{font:500 11.5px/1.45 var(--font);color:var(--muted)}
+.res-extra .xcard{background:#F8FAFC;border:1px solid rgba(15,23,42,.08);border-radius:16px;padding:13px 14px 12px}
+.res-extra .xcard+.xcard{margin-top:8px}
+.res-extra .x-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.res-extra .x-top b{font:800 13.5px/1.3 var(--font);color:var(--ink);letter-spacing:-.02em}
+.res-extra .x-flag{font:700 10px/1 var(--font);color:#B45309;background:#FEF3C7;border-radius:999px;padding:4px 7px;font-style:normal}
+.res-extra .x-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin:7px 0 0}
+.res-extra .x-price b{font:800 21px/1.2 var(--font);color:var(--ink);letter-spacing:-.03em}
+.res-extra .x-price span{font:600 11px/1.3 var(--font);color:var(--muted)}
+.res-extra .x-price small{font:600 11px/1.3 var(--font);color:var(--muted);margin-left:auto}
+.res-extra .x-rows{margin:9px 0 0;display:grid;gap:5px}
+.res-extra .x-rows>div{display:flex;justify-content:space-between;gap:10px;font:600 11px/1.45 var(--font)}
+.res-extra .x-rows dt{color:var(--muted);flex:0 0 auto}
+.res-extra .x-rows dd{margin:0;color:var(--ink);text-align:right}
+.res-extra .x-note{margin:8px 0 0;font:500 10.5px/1.5 var(--font);color:var(--muted)}
+.res-extra .x-call{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;height:30px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid rgba(15,23,42,.12);color:var(--ink);font:800 11px/1 var(--font);text-decoration:none}
+.res-card.blocked{opacity:.72}
+.res-card.blocked .res-price b{color:#B91C1C}
 
 /* 최저가 — crisp white card with a refined coral frame */
 .res-card.best{color:var(--ink);
@@ -3837,11 +3862,12 @@ body.is-work-mode #workHead{display:block}
           <span class="gd-badge"><span class="gd-spark"></span>최저가 자동 비교 · 30초 무료 견적</span>
           <span class="gd-live"><i></i>LIVE</span>
         </div>
-        <p class="gd-title">3사 월 요금, 한눈에 비교<span>같은 조건으로 나란히 놓고 안내합니다</span></p>
+        <p class="gd-title">통신사 월 요금, 한눈에 비교<span>같은 조건으로 나란히 놓고 안내합니다</span></p>
         <div class="gd-pills">
           <span class="cpill lg"><i></i>LG U+ 핑크</span>
           <span class="cpill sk"><i></i>SK 주황</span>
           <span class="cpill kt"><i></i>KT 블루</span>
+          <span class="cpill">스카이라이프 · 헬로비전</span>
         </div>
         <ul class="gd-rows">
           <li class="gd-row lg" style="--c:#E6007E">
@@ -3855,9 +3881,19 @@ body.is-work-mode #workHead{display:block}
             <span class="gd-price">213,400<em>원</em></span>
           </li>
           <li class="gd-row sk best" style="--c:#FF6B00">
-            <span class="gd-name"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK</span>
-            <span class="gd-bar"><span style="width:78%"></span></span>
-            <span class="gd-price">166,100<em>원</em></span>
+            <span class="gd-name"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK브로드밴드</span>
+            <span class="gd-bar"><span style="width:77%"></span></span>
+            <span class="gd-price">163,900<em>원</em></span>
+          </li>
+          <li class="gd-row" style="--c:#7C3AED">
+            <span class="gd-name">KT스카이라이프</span>
+            <span class="gd-bar"><span style="width:75%"></span></span>
+            <span class="gd-price">160,600<em>원</em></span>
+          </li>
+          <li class="gd-row" style="--c:#0F766E">
+            <span class="gd-name">LG헬로비전</span>
+            <span class="gd-bar"><span style="width:72%"></span></span>
+            <span class="gd-price">154,000<em>원</em></span>
           </li>
         </ul>
         <div class="gd-foot">
@@ -3876,7 +3912,7 @@ body.is-work-mode #workHead{display:block}
     <ul class="trust-card reveal">
       <li class="trust-item">
         <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-compare"/></svg></span>
-        <span class="trust-txt"><b>전 통신사 3사 비교</b></span>
+        <span class="trust-txt"><b>전 통신사 5개 비교</b></span>
       </li>
       <li class="trust-item">
         <span class="trust-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span>
@@ -4213,6 +4249,8 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" data-multi-carrier="lg" aria-pressed="false"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
                 <button type="button" data-multi-carrier="kt" aria-pressed="false"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</button>
                 <button type="button" data-multi-carrier="sk" aria-pressed="false"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK브로드밴드</button>
+                <button type="button" data-multi-carrier="sky" aria-pressed="false">KT스카이라이프</button>
+                <button type="button" data-multi-carrier="hello" aria-pressed="false">LG헬로비전</button>
               </div>
               <p class="contract-note" id="productNameNote"></p>
             </div>
@@ -4289,6 +4327,7 @@ body.is-work-mode #workHead{display:block}
           <div class="calc-col">
             <p class="res-label"><span>월 청구 금액 비교</span><span class="hint">VAT 포함</span></p>
             <div id="resList"></div>
+            <div id="resListExtra" class="res-extra" hidden></div>
             <p class="lg-lead-line" id="lgLeadLine"><b>주력 추천은 LG U+</b> — 설치비 무상(공사비 포함)에 지원금 조건이 가장 유리해 원룸·다회선에서 가장 많이 선택합니다. KT는 기업·안정성(월 요금은 높은 편), SK는 보조 옵션으로 같은 조건에서 함께 비교합니다. 표시 금액은 3사 모두 실제 단가표 그대로입니다.</p>
             <p class="calc-note">
               약정 기간 안에 해지하면 위약금과 할인 반환금이 청구되니 상담 때 함께 확인하세요.
@@ -5583,7 +5622,7 @@ body.is-work-mode #workHead{display:block}
      · 1순위 LG U+ (주력 · 설치비 무상) → 2순위 KT → 3순위 SK
      · 순서·안내 문구만 바꾸고 요금 계산 숫자는 그대로 둡니다.
      ============================================================ */
-  var CARRIER_RANK = { lg: 0, kt: 1, sk: 2 };
+  var CARRIER_RANK = { lg: 0, kt: 1, sk: 2, sky: 3, hello: 4 };
   var LG_PICK_LINE = "원룸·다회선은 설치비 무상에 지원금 조건이 가장 유리한 LG U+를 가장 많이 선택합니다.";
   var KT_PICK_LINE = "KT는 기업·안정성이 강점이지만 월 요금은 높은 편이라 규모와 조건을 함께 따져 보세요.";
   var SK_PICK_LINE = "SK브로드밴드는 월 요금이 낮은 경우가 있어 보조 옵션으로 함께 비교해 드립니다.";
@@ -5640,7 +5679,7 @@ body.is-work-mode #workHead{display:block}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 5,
+    version: 7,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560",
@@ -5724,12 +5763,38 @@ body.is-work-mode #workHead{display:block}
         iptv: 7000,
         stb4k: 1500
       },
+      /* 2026-12 검증 기준 · 3년 약정 · VAT 별도
+         인터넷 500M 30,000원/회선(1:8) · TV 7,000원/실 + 최초 TV 추가금 5,000원(사업장 월 1회)
+         공유기 포함(별도 Wi-Fi 추가금 없음) · 설치비 TV 1대당 16,000원 */
       sk: {
-        inet: { "100M": 30000, "500M": 35000, "1G": 35000 },
-        tv: { value: [9000, 6000], basic: [12000, 7000], premium: [12000, 7000] },
-        wifi: { "100M": 0, "500M": 500, "1G": 500 },
-        stb4: 1000,
-        install: { perLine: 17600, base: 4400 }
+        inet: { "100M": 30000, "500M": 30000, "1G": 30000 },
+        tv: { value: [7000, 7000], basic: [7000, 7000], premium: [7000, 7000] },
+        tvAddFlat: 5000,
+        /* 가정용 1회선 간편견적 보정 — 다회선 단가와 홈 단가 차이 (500M 34,100 / 500+이코노미 42,900 기준) */
+        homeInetAdd: 1000,
+        homeTvAdd: 1000,
+        wifi: { "100M": 0, "500M": 0, "1G": 0 },
+        stb4: 0,
+        install: { perLine: 17600, base: 0 }
+      },
+      /* KT스카이라이프 · 3년 약정 · 1:8
+         인터넷 500M 25,000원/회선 + 스카이TV 8,000원/실 · 공유기 포함(기가WiFi 선택 시 2,000원/대)
+         설치비 인터넷 20,000원/회선 + TV 10,000원/대 (VAT 포함) */
+      sky: {
+        inet: 25000,
+        tv: 8000,
+        giWifi: 2000,
+        install: { inet: 20000, tv: 10000 }
+      },
+      /* LG헬로비전(케이블) · 3년·4년 동일 단가 · 6실당 1회선 · 설치비 무료 · 설치 가능 권역 확인 필수
+         인터넷 1G 16,000원/회선(160M 15,000) + TV 9,000원/실 + 무상 AP(유료 기가AP +2,000원/대) */
+      hello: {
+        inet: 16000,
+        inet160: 15000,
+        tv: 9000,
+        giAp: 2000,
+        install: 0,
+        roomsPerLine: 6
       },
       kt: {
         inet: 25000,
@@ -5803,8 +5868,8 @@ body.is-work-mode #workHead{display:block}
         cash: 480000, voucher: 0, base: 12, commission: 0,
         commissionNote: "수수료 추후 확인 (본사 문의) · VAT 별도",
         payout: "1회성 / 일시불 / 3.3% 공제 후 익월 말일 입금",
-        install: "1회성 설치비 215,600원 고객부담",
-        note: "본사 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.",
+        install: "1회성 설치비 17,600원/실 (12실 211,200원) 고객부담",
+        note: "2026-12 검증 · 36개월 약정 · 인터넷 500M 30,000원/회선 + TV 7,000원/실 + 최초 TV 추가금 5,000원(사업장 월 1회) · 공유기 포함 · 설치비 TV 1대당 16,000원. 원룸은 18실까지(19실 접수 확인, 20실 이상 가입 불가) · 숙박·고시원은 제한 없음.",
         prepay: [1000, 2000, 3000, 4000],
         prepayNote: "",
         sohoInstall: "",
@@ -5873,7 +5938,8 @@ body.is-work-mode #workHead{display:block}
       swap("soho.install.tv", 19800, 20000);
       if (getPath(s, "multi.kt.wifi") == null) { ensure("multi.kt.wifi"); setPath(s, "multi.kt.wifi", 1000); }
       swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 19,800원 (VAT 포함, 1회성)", "인터넷 회선당 36,300원 · TV 대당 20,000원 (VAT 포함, 1회성 · 본사 기준)");
-      swapText("sales.sk.note", "26년 10월 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.", "본사 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.");
+      swapText("sales.sk.note", "26년 10월 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.", DEFAULTS.sales.sk.note);
+      swapText("sales.sk.install", "1회성 설치비 215,600원 고객부담", DEFAULTS.sales.sk.install);
       s.version = 2;
     }
     /* v3: LG 홈 다회선(원룸 전용) / LG 기업 다회선(원룸 외) 단가 분리 */
@@ -5947,6 +6013,28 @@ body.is-work-mode #workHead{display:block}
         });
       }
       s.version = 6;
+    }
+    /* v7: SK 다회선 2026-12 검증 단가 + KT스카이라이프·LG헬로비전 추가 (기존 저장값은 옛 기본값일 때만 교체) */
+    if (num(s.version) < 7) {
+      var swapNum = function (path, oldV, newV) {
+        if (num(getPath(s, path)) === Number(oldV)) setPath(s, path, newV);
+      };
+      swapNum("multi.sk.inet.500M", 35000, 30000);
+      swapNum("multi.sk.inet.1G", 35000, 30000);
+      ["value", "basic", "premium"].forEach(function (g) {
+        swapNum("multi.sk.tv." + g + ".0", g === "value" ? 9000 : 12000, 7000);
+        swapNum("multi.sk.tv." + g + ".1", g === "value" ? 6000 : 7000, 7000);
+      });
+      swapNum("multi.sk.wifi.500M", 500, 0);
+      swapNum("multi.sk.wifi.1G", 500, 0);
+      swapNum("multi.sk.stb4", 1000, 0);
+      swapNum("multi.sk.install.base", 4400, 0);
+      if (getPath(s, "multi.sk.tvAddFlat") == null) { ensure("multi.sk.tvAddFlat"); setPath(s, "multi.sk.tvAddFlat", 5000); }
+      if (getPath(s, "multi.sky") == null) { ensure("multi.sky"); setPath(s, "multi.sky", clone(DEFAULTS.multi.sky)); }
+      if (getPath(s, "multi.hello") == null) { ensure("multi.hello"); setPath(s, "multi.hello", clone(DEFAULTS.multi.hello)); }
+      swapText("sales.sk.install", "1회성 설치비 215,600원 고객부담", DEFAULTS.sales.sk.install);
+      swapText("sales.sk.note", "본사 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.", DEFAULTS.sales.sk.note);
+      s.version = 7;
     }
     return s;
   }
@@ -7529,7 +7617,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  function calcMulti() {
+  function calcMultiFull() {
     var n = MULTI.n;
     var L = Math.ceil(n / 8);
     var t = MULTI.term;
@@ -7577,23 +7665,30 @@ body.is-work-mode #workHead{display:block}
       notes: lgNotes
     });
 
-    /* ---- SK브로드밴드 (26년 10월 기준, 3년) ---- */
+    /* ---- SK브로드밴드 (2026-12 검증 기준 · 3년) ---- */
     var skWifiUnit = num(C.sk.wifi[MULTI.speed]);
-    var skPair = C.sk.tv[MULTI.grade];
+    var skPair = C.sk.tv[MULTI.grade] || C.sk.tv.value;
     var skStb4 = (MULTI.skStb === "uhd4") ? num(C.sk.stb4) * n : 0;
-    var skSupply = num(C.sk.inet[MULTI.speed]) * L + num(skPair[0]) + num(skPair[1]) * (n - 1) + skWifiUnit * n + skStb4;
-    var skNotes = ["본사 기준 · 3년(36개월) 약정"];
-    if (MULTI.speed === "1G") skNotes.push("1G는 500M 기준으로 산정");
-    if (MULTI.grade === "premium") skNotes.push("프리미엄은 라이트(스탠다드) 기준");
-    skNotes.push(skWifiUnit === 0 ? "Wi-Fi 100M 무료" : "Wi-Fi 1대당 500원");
-    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 · +1,100원/실 (VAT 포함)" : "셋탑 UHD3 · OTT 불가 · 임대료 0원");
+    var skFlat = num(C.sk.tvAddFlat);
+    var skSupply = num(C.sk.inet[MULTI.speed]) * L + num(skPair[0]) * L + num(skPair[1]) * (n - L) + skWifiUnit * n + skStb4 + skFlat;
+    var skBlocked = (MULTI.type === "rent" && n >= 20);
+    var skCheck = (MULTI.type === "rent" && n === 19);
+    var skNotes = ["3년(36개월) 약정 · 공유기 포함"];
+    if (MULTI.speed !== "500M") skNotes.push("SK 다회선은 500M 단일 단가로 산정");
+    skNotes.push("TV 7,700원/실 (VAT 포함) · 최초 TV 추가금 5,500원 사업장 월 1회 (VAT 포함)");
+    skNotes.push("설치비 17,600원/실 (1회성 · VAT 포함)");
+    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 (조건 상담)" : "셋탑 UHD3 · OTT 불가 · 공유기 기본 포함");
+    if (skBlocked) skNotes.push("원룸은 20실 이상 가입 불가 (18실까지 · 19실 접수 여부 확인)");
+    else if (skCheck) skNotes.push("원룸 19실 — 접수 가능 여부 확인 필요");
     res.push({
       key: "sk",
       name: "SK브로드밴드",
       supply: skSupply,
       monthly: Math.round(skSupply * 1.1),
       install: n * num(C.sk.install.perLine) + num(C.sk.install.base),
-      parts: "인터넷 " + L + "회선 · TV " + SK_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "UHD4" : "UHD3") + " " + n + "대 · Wi-Fi " + n + "대",
+      blocked: skBlocked,
+      check: skCheck,
+      parts: "인터넷 " + L + "회선 · TV " + SK_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "UHD4" : "UHD3") + " " + n + "대 · 공유기 포함",
       notes: skNotes
     });
 
@@ -7620,8 +7715,99 @@ body.is-work-mode #workHead{display:block}
       notes: ktNotes
     });
 
+    /* ---- KT스카이라이프 (3년 약정 · 1:8) ---- */
+    var skyCfg = C.sky || DEFAULTS.multi.sky;
+    var skyInstall = skyCfg.install || {};
+    var skySupply = num(skyCfg.inet) * L + num(skyCfg.tv) * n;
+    res.push({
+      key: "sky",
+      name: "KT스카이라이프",
+      supply: skySupply,
+      monthly: Math.round(skySupply * 1.1),
+      install: L * num(skyInstall.inet) + n * num(skyInstall.tv),
+      parts: "인터넷 " + L + "회선 · 스카이TV " + n + "대 · 공유기 포함",
+      notes: [
+        "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +2,200원/대 VAT 포함)",
+        "설치비 인터넷 20,000원/회선 + TV 10,000원/대 (VAT 포함)",
+        "KT 회선 기반 · SKY 베이직 채널 기준"
+      ]
+    });
+
+    /* ---- LG헬로비전 (케이블 · 3년·4년 동일 단가 · 6실당 1회선) ---- */
+    var hlCfg = C.hello || DEFAULTS.multi.hello;
+    var hlPer = num(hlCfg.roomsPerLine) || 6;
+    var hlL = Math.ceil(n / hlPer);
+    var hlInet = (MULTI.speed === "100M" && num(hlCfg.inet160) > 0) ? num(hlCfg.inet160) : num(hlCfg.inet);
+    var hlSupply = hlInet * hlL + num(hlCfg.tv) * n;
+    res.push({
+      key: "hello",
+      name: "LG헬로비전",
+      supply: hlSupply,
+      monthly: Math.round(hlSupply * 1.1),
+      install: num(hlCfg.install),
+      parts: "인터넷 " + (MULTI.speed === "100M" ? "160M" : "1G") + " " + hlL + "회선 (6실당 1회선) · 케이블TV " + n + "대 · 무상 AP",
+      notes: [
+        "3년·4년 동일 단가 · 설치비 무료",
+        "설치 가능 권역 확인 필요 (전국 설치 불가)",
+        "유료 기가AP 선택 시 +2,200원/대 (VAT 포함)"
+      ]
+    });
+
     res.forEach(function (r) { r.perRoom = Math.round(r.monthly / n); });
     return res;
+  }
+
+  /* 결과 카드에 쓰는 기본 3사(주력 비교) — 스카이라이프·헬로비전은 추가 후보로 따로 그립니다 */
+  function calcMulti() {
+    return calcMultiFull().filter(function (r) {
+      return r.key === "lg" || r.key === "sk" || r.key === "kt";
+    });
+  }
+
+  /* 조건을 직접 넣어 5사 요금을 뽑는 순수 계산 (두 사이트 대조·페이지 표 생성용) */
+  function calcMultiFor(opts) {
+    opts = opts || {};
+    var prev = { type: MULTI.type, n: MULTI.n, speed: MULTI.speed, term: MULTI.term, grade: MULTI.grade, skStb: MULTI.skStb, contract: MULTI.contract };
+    MULTI.type = opts.type || "rent";
+    MULTI.n = clampN(opts.n || 12);
+    MULTI.speed = opts.speed || "500M";
+    MULTI.term = Number(opts.term) === 5 ? 5 : 3;
+    MULTI.grade = opts.grade || "value";
+    MULTI.skStb = opts.skStb || "uhd3";
+    MULTI.contract = "new";
+    var out = calcMultiFull().map(function (r) {
+      return { key: r.key, name: r.name, supply: r.supply, monthly: r.monthly, install: r.install, perRoom: r.perRoom, blocked: !!r.blocked, check: !!r.check, parts: r.parts, notes: r.notes };
+    });
+    MULTI.type = prev.type; MULTI.n = prev.n; MULTI.speed = prev.speed; MULTI.term = prev.term;
+    MULTI.grade = prev.grade; MULTI.skStb = prev.skStb; MULTI.contract = prev.contract;
+    return out;
+  }
+
+  /* 스카이라이프 · LG헬로비전 — 4·5번째 비교 후보 (요약 카드) */
+  function renderMultiExtra(resAll) {
+    var host = $("resListExtra");
+    if (!host) return;
+    var keys = ["sky", "hello"];
+    if (MULTI_CARRIER !== "all" && keys.indexOf(MULTI_CARRIER) < 0) { host.innerHTML = ""; host.hidden = true; return; }
+    var list = (resAll || []).filter(function (r) {
+      return keys.indexOf(r.key) >= 0 && (MULTI_CARRIER === "all" || MULTI_CARRIER === r.key);
+    });
+    if (!list.length) { host.innerHTML = ""; host.hidden = true; return; }
+    host.hidden = false;
+    host.innerHTML = '<p class="x-head"><b>추가 비교 후보 · KT스카이라이프 · LG헬로비전</b>' +
+        '<span>조건이 맞으면 위 3사보다 낮게 나오는 경우가 있습니다. 헬로비전은 설치 가능 권역 확인이 필요합니다.</span></p>' +
+      list.map(function (r) {
+        return '<article class="xcard" data-extra="' + r.key + '">' +
+          '<div class="x-top"><b>' + esc(r.name) + "</b>" +
+            (r.key === "hello" ? '<em class="x-flag">권역 확인 필요</em>' : "") + "</div>" +
+          '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span>' +
+            '<small>객실당 ' + fmt(r.perRoom) + "원</small></p>" +
+          '<dl class="x-rows"><div><dt>회선 구성</dt><dd>' + esc(r.parts) + "</dd></div>" +
+            "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install)) + "</dd></div></dl>" +
+          '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
+          '<a class="x-call" href="tel:18338859">1833-8859 상담</a>' +
+        "</article>";
+      }).join("");
   }
 
   /* ---------- staff sales figures ---------- */
@@ -7856,8 +8042,9 @@ body.is-work-mode #workHead{display:block}
   }
 
   function renderMulti(writeNum) {
-    var res = calcMulti();
-    var min = Math.min.apply(null, res.map(function (r) { return r.monthly; }));
+    var resAll = calcMultiFull();
+    var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
+    var min = Math.min.apply(null, res.filter(function (r) { return !r.blocked; }).map(function (r) { return r.monthly; }));
     var staff = isStaff();
     /* 표시 순서만 LG U+ → KT → SK (요금 계산·금액은 그대로) */
     var resShown = res.slice().sort(function (a, b) {
@@ -7872,16 +8059,17 @@ body.is-work-mode #workHead{display:block}
 
     $("resList").innerHTML = resShown.map(function (r) {
       if (MULTI.contract === "renew") return renewCardHtml(r);
-      var best = (r.monthly === min);
+      var best = (!r.blocked && r.monthly === min);
       var bKey = brandKeyOfName(r.name);
-      return '<article class="res-card' + (best ? " best" : "") + '" data-carrier="' + r.key + '">' +
+      return '<article class="res-card' + (best ? " best" : "") + (r.blocked ? " blocked" : "") + '" data-carrier="' + r.key + '">' +
         '<div class="res-top"><h3 class="res-name' + (bKey ? " has-brand" : "") + '">' +
           (bKey ? brandSvg(bKey, { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
           (r.key === "lg" ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
           (r.key === "lg" ? '<span class="res-tier wide">' + esc(lgPlanLabel()) + '</span>' : "") +
           (best ? '<span class="res-badge">최저가</span>' : "") +
+          (r.blocked ? '<span class="res-badge off">원룸 20실↑ 가입 불가</span>' : (r.check ? '<span class="res-badge off">19실 접수 확인</span>' : "")) +
         "</div>" +
-        '<p class="res-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
+        '<p class="res-price"><b>' + (r.blocked ? "가입 불가" : fmt(r.monthly)) + '</b><span>' + (r.blocked ? "숙박·고시원은 가능" : "원 / 월 · VAT 포함") + '</span></p>' +
         '<p class="res-sub">객실당 ' + fmt(r.perRoom) + "원 (VAT 포함) · " + MULTI.n + "실 기준</p>" +
         '<p class="res-prod">' + multiProductLineHtml(r) + "</p>" +
         carrierSpecHtml(r.key) +
@@ -7901,6 +8089,7 @@ body.is-work-mode #workHead{display:block}
     if (staff) wireSalesPanels();
     wireCardQuotes();
     wireSupportButtons();
+    renderMultiExtra(resAll);
     syncCarrierProductUi();
 
     $("scaleValue").textContent = String(MULTI.n);
@@ -8924,12 +9113,12 @@ body.is-work-mode #workHead{display:block}
 
     if (withInet) {
       if (key === "lg") inet = num(C.lg.inet[QUICK.speed][QUICK.term]);
-      else if (key === "sk") { inet = num(C.sk.inet[QUICK.speed]); add += num(C.sk.wifi[QUICK.speed]); }
+      else if (key === "sk") { inet = num(C.sk.inet[QUICK.speed]) + num(C.sk.homeInetAdd); add += num(C.sk.wifi[QUICK.speed]); }
       else { inet = num(C.kt.inet); add += num(C.kt.wifi); }
     }
     if (withTv) {
       if (key === "lg") tv = num(C.lg.tv[QUICK.grade][QUICK.term][0]);
-      else if (key === "sk") tv = num(C.sk.tv[QUICK.grade][0]);
+      else if (key === "sk") tv = num(C.sk.tv[QUICK.grade][0]) + num(C.sk.homeTvAdd);
       else {
         tv = num(C.kt.tvMain);
         if (QUICK.stb !== "none") add += num(C.kt.stbMain);
@@ -12017,15 +12206,37 @@ body.is-work-mode #workHead{display:block}
       ]
     },
     {
-      pane: "multi", title: "다회선 · SK브로드밴드", carrier: "sk",
+      pane: "multi", title: "다회선 · SK브로드밴드 (2026-12 검증 · VAT 별도)", carrier: "sk",
       fields: [
-        ["multi.sk.inet.100M", "인터넷 100M"], ["multi.sk.inet.500M", "인터넷 500M"], ["multi.sk.inet.1G", "인터넷 1G"],
-        ["multi.sk.wifi.100M", "Wi-Fi 100M (대당)"], ["multi.sk.wifi.500M", "Wi-Fi 500M (대당)"], ["multi.sk.wifi.1G", "Wi-Fi 1G (대당)"],
-        ["multi.sk.tv.value.0", "실속 · 주회선"], ["multi.sk.tv.value.1", "실속 · 부회선"],
-        ["multi.sk.tv.basic.0", "라이트 · 주회선"], ["multi.sk.tv.basic.1", "라이트 · 부회선"],
-        ["multi.sk.tv.premium.0", "프리미엄 · 주회선"], ["multi.sk.tv.premium.1", "프리미엄 · 부회선"],
-        ["multi.sk.stb4", "UHD4 셋탑 (실당 · VAT 별도)"],
-        ["multi.sk.install.perLine", "설치비 · 회선당"], ["multi.sk.install.base", "설치비 · 기본"]
+        ["multi.sk.inet.100M", "인터넷 100M (500M 단일가)"], ["multi.sk.inet.500M", "인터넷 500M · 회선당"], ["multi.sk.inet.1G", "인터넷 1G (500M 단일가)"],
+        ["multi.sk.tv.value.0", "TV · 주회선 (실당)"], ["multi.sk.tv.value.1", "TV · 부회선 (실당)"],
+        ["multi.sk.tv.basic.0", "TV 라이트 · 주회선"], ["multi.sk.tv.basic.1", "TV 라이트 · 부회선"],
+        ["multi.sk.tv.premium.0", "TV 프리미엄 · 주회선"], ["multi.sk.tv.premium.1", "TV 프리미엄 · 부회선"],
+        ["multi.sk.tvAddFlat", "최초 TV 추가금 (사업장 월 1회)"],
+        ["multi.sk.wifi.500M", "Wi-Fi (공유기 포함 · 0원)"],
+        ["multi.sk.stb4", "UHD4 셋탑 (실당)"],
+        ["multi.sk.install.perLine", "설치비 · 실당"], ["multi.sk.install.base", "설치비 · 기본"]
+      ]
+    },
+    {
+      pane: "multi", title: "다회선 · KT스카이라이프 (3년 · 1:8 · VAT 별도)", carrier: "sky",
+      fields: [
+        ["multi.sky.inet", "인터넷 500M (회선당)"],
+        ["multi.sky.tv", "스카이TV (실당)"],
+        ["multi.sky.giWifi", "기가WiFi 선택 (대당)"],
+        ["multi.sky.install.inet", "설치비 · 인터넷 (회선당 · VAT 포함)"],
+        ["multi.sky.install.tv", "설치비 · TV (대당 · VAT 포함)"]
+      ]
+    },
+    {
+      pane: "multi", title: "다회선 · LG헬로비전 (케이블 · 6실당 1회선 · 설치비 무료)", carrier: "hello",
+      fields: [
+        ["multi.hello.inet", "인터넷 1G (회선당)"],
+        ["multi.hello.inet160", "인터넷 160M (회선당)"],
+        ["multi.hello.tv", "케이블TV (실당)"],
+        ["multi.hello.giAp", "유료 기가AP (대당)"],
+        ["multi.hello.install", "설치비 (무료)"],
+        ["multi.hello.roomsPerLine", "회선당 실수 (6)"]
       ]
     },
     {
@@ -17197,9 +17408,44 @@ body.is-work-mode #workHead{display:block}
       multi: "SKB 다회선(기가비즈형)",
       multiTv: "B tv 단체형",
       addon: "ADT캡스"
+    },
+    sky: {
+      label: "KT스카이라이프",
+      inet: {
+        "100M": "스카이라이프 인터넷 100M",
+        "500M": "스카이라이프 인터넷 500M",
+        "1G": "스카이라이프 인터넷 1G"
+      },
+      inetShort: { "100M": "인터넷 100M", "500M": "인터넷 500M", "1G": "인터넷 1G" },
+      tvBrand: "스카이TV",
+      tv: { value: "스카이TV 베이직", basic: "스카이TV 베이직", premium: "스카이TV 베이직" },
+      tvCh: { value: "SKY 베이직", basic: "SKY 베이직", premium: "SKY 베이직" },
+      soho: "스카이라이프 인터넷",
+      office: { label: "스카이라이프 기업 인터넷", tiers: {} },
+      multi: "스카이라이프 다회선",
+      multiTv: "스카이TV 단체형",
+      addon: "KT 회선 기반"
+    },
+    hello: {
+      label: "LG헬로비전",
+      inet: {
+        "100M": "헬로비전 160M",
+        "500M": "헬로비전 1G",
+        "1G": "헬로비전 1G"
+      },
+      inetShort: { "100M": "160M", "500M": "1G", "1G": "1G" },
+      tvBrand: "헬로TV",
+      tv: { value: "헬로TV 뉴베이직", basic: "헬로TV 뉴베이직", premium: "헬로TV 뉴베이직" },
+      tvCh: { value: "UHD", basic: "UHD", premium: "UHD" },
+      soho: "헬로비전 인터넷",
+      office: { label: "헬로비전 기업 인터넷", tiers: {} },
+      multi: "헬로비전 다회선(케이블)",
+      multiTv: "헬로TV 단체형",
+      addon: "설치 가능 권역 확인 필요"
     }
   };
   var CP_KEYS = ["lg", "kt", "sk"];
+  var CP_KEYS_ALL = ["lg", "kt", "sk", "sky", "hello"];
   var MULTI_CARRIER = "all";
 
   /* ============================================================
@@ -17224,13 +17470,30 @@ body.is-work-mode #workHead{display:block}
       feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
     },
     sk: {
-      wifi: "Giga WiFi 7 포함형 선택 시 월 +2,200원 (일반 Giga WiFi는 월 +1,100원)",
-      wifiFee: "3년 약정 모뎀 임대료 면제",
-      stb: "Smart 3 / Smart 3 mini 월 4,400원 · AI 5 케어 월 5,500원 · AI Sound Max 월 8,800원",
-      stbNote: "B tv 이코노미·스탠다드·All (183 / 235 / 255채널)",
-      install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원",
-      feat: "B tv · ADT캡스 · 인터넷전화 결합"
+      wifi: "공유기 기본 포함 (별도 Wi-Fi 추가금 없음)",
+      wifiFee: "3년 약정 · TV 1대당 설치비 17,600원 (VAT 포함)",
+      stb: "UHD3 셋탑 기본 포함 (UHD4는 조건 상담)",
+      stbNote: "B tv 단체형 · TV 7,700원/실 (VAT 포함) + 최초 TV 추가금 5,500원 사업장 월 1회",
+      install: "TV 1대당 17,600원 (VAT 포함)",
+      feat: "원룸은 18실까지 · 19실 접수 확인 · 20실 이상 가입 불가 (숙박·고시원은 가능)"
+    },
+    sky: {
+      wifi: "공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)",
+      wifiFee: "3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
+      stb: "스카이라이프 UHD 셋탑 기본 포함",
+      stbNote: "SKY 베이직 채널 기준 · 설치비 TV 10,000원/대 (VAT 포함)",
+      install: "인터넷 20,000원/회선 + TV 10,000원/대 (VAT 포함)",
+      feat: "KT 회선 기반 · 채널 단가가 낮아 TV 대수가 많은 건물에 유리"
+    },
+    hello: {
+      wifi: "무상 AP 기본 (유료 기가AP 선택 시 대당 +2,000원 · VAT 별도)",
+      wifiFee: "3년·4년 동일 단가 · 6실당 1회선",
+      stb: "헬로TV UHD 셋탑 기본 포함",
+      stbNote: "케이블 방식 · 설치비 무료",
+      install: "무료 (설치비 없음)",
+      feat: "설치 가능 권역 확인 필요 — 전국 설치 불가 · 권역이면 가장 낮은 단가"
     }
+
   };
 
   function specOf(key) { return CARRIER_SPEC[key] || CARRIER_SPEC.lg; }
@@ -17648,7 +17911,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function setMultiCarrier(key) {
-    MULTI_CARRIER = (key === "lg" || key === "kt" || key === "sk") ? key : "all";
+    MULTI_CARRIER = (key === "lg" || key === "kt" || key === "sk" || key === "sky" || key === "hello") ? key : "all";
     renderMulti(false);
     return MULTI_CARRIER;
   }
@@ -18194,7 +18457,7 @@ body.is-work-mode #workHead{display:block}
       return {
         ok: true, kind: "info",
         text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원(VAT 포함)이에요. OTT 앱도 사용할 수 있습니다.\n" +
-          "다회선 쪽은 SK 셋탑을 UHD3(임대료 0원·OTT 불가)와 UHD4(실당 1,100원·OTT 가능 · VAT 포함) 중에 고르실 수 있어요.",
+          "다회선 쪽은 SK도 셋탑과 공유기가 기본 포함이고, UHD4(OTT 가능)는 조건 상담으로 안내합니다.",
         actions: aiActions("soho", { type: "soho", lines: c.lines }, "soho")
       };
     }
@@ -18203,8 +18466,8 @@ body.is-work-mode #workHead{display:block}
     for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "sk") sk = q.res[i];
     return {
       ok: true, kind: "info",
-      text: "SK 셋탑은 두 가지예요.\n· UHD3: 임대료 0원 · OTT 앱 불가 (기본)\n· UHD4: 실당 1,100원(VAT 포함) · 넷플릭스·웨이브 같은 OTT 사용 가능\n" +
-        aiCondLabel(q) + " 기준으로 UHD4로 바꾸면 월 " + won(Math.round(num((CONFIG.multi.sk || {}).stb4) * q.n * 1.1)) + " 정도가 더 붙어요." +
+      text: "SK 셋탑·공유기는 기본 포함입니다.\n· UHD3: 기본 · OTT 앱 불가\n· UHD4: OTT(넷플릭스·웨이브) 사용 가능 — 조건 상담\n" +
+        aiCondLabel(q) + " 기준으로 UHD4 조건은 상담에서 확인해 드립니다." +
         (sk ? "\n현재 UHD3 기준 SK 월 요금은 " + won(sk.monthly) + "입니다." : ""),
       condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
       actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
@@ -19702,6 +19965,8 @@ body.is-work-mode #workHead{display:block}
       getMode: function () { return MODE; },
       config: function () { return CONFIG; },
       calcMulti: calcMulti,
+      calcMultiFull: calcMultiFull,
+      calcMultiFor: calcMultiFor,
       sohoData: sohoData,
       salesInfo: salesInfo,
       setMode: setMode,
