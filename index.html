@@ -17987,7 +17987,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T01:50:00+09:00";
+  var BUILD_VERSION = "2026-12-10T02:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -18672,6 +18672,25 @@ body.is-work-mode #workHead{display:block}
         });
       }
       html += "</div>";
+    });
+    /* 가정용 1가구 간편견적 요금 — 여기서 바꾸면 간편견적 카드에 바로 반영 */
+    html += '<p class="admin-note" style="margin-top:14px"><b>가정용 1가구 간편견적</b> (VAT 포함 · 3년 약정 · 와이파이·대표 셋탑 포함)</p>';
+    [["lg", "LG U+"], ["kt", "KT"], ["sk", "SK브로드밴드"]].forEach(function (pair) {
+      var k = pair[0], h = (c.home && c.home[k]) || (DEFAULTS.home && DEFAULTS.home[k]) || {};
+      var hi = h.inet || {}, ht = h.tv || {}, hinst = h.install || {};
+      html += '<p class="admin-note" style="margin-top:6px"><b>' + esc(pair[1]) + ' — 인터넷 단독</b></p><div class="admin-grid">';
+      ["100M", "500M", "1G"].forEach(function (sp) { html += inpText("home." + k + ".inet." + sp, sp + " 단독", hi[sp]); });
+      html += "</div>";
+      ["100M", "500M", "1G"].forEach(function (sp) {
+        var row = ht[sp] || {};
+        html += '<p class="admin-note"><b>' + esc(pair[1]) + " " + sp + ' — 인터넷+TV 1대</b></p><div class="admin-grid">';
+        ["value", "basic", "premium"].forEach(function (g) { html += inpText("home." + k + ".tv." + sp + "." + g, sp + " " + (GRADE_LABEL[g] || g), row[g]); });
+        html += "</div>";
+      });
+      html += '<div class="admin-grid">' +
+        inpText("home." + k + ".install.inet", "설치비 인터넷 단독", hinst.inet) +
+        inpText("home." + k + ".install.tv", "설치비 인터넷+TV", hinst.tv) +
+        "</div>";
     });
     html += "</div></details>";
     return html;
