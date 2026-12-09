@@ -1709,7 +1709,10 @@ button.doc-badge.miss{cursor:default}
   --qp:#E6007E;
   background:#fff;color:#111827;padding:0;
   font-family:inherit;line-height:1.5;
+  position:relative;
 }
+/* 견적서 오른쪽 아래 흐릿한 회사 워터마크 (인쇄에도 유지) */
+.qp-wm{position:absolute;right:10px;bottom:22px;font-size:8.6px;font-weight:800;letter-spacing:.16em;color:#14284a;opacity:.16;pointer-events:none;user-select:none;white-space:nowrap;z-index:3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qp-sheet[data-theme="lg"]{--qp:#E6007E}
 .qp-sheet[data-theme="sk"]{--qp:#FF6B00}
 .qp-sheet[data-theme="kt"]{--qp:#0284C7}
@@ -1954,6 +1957,7 @@ body{font-variant-numeric:tabular-nums}
   body.print-notice .np-sheet{width:100% !important;min-height:0 !important;margin:0 !important;padding:0 !important;box-shadow:none !important;border-radius:0 !important}
   .np-sheet{break-inside:avoid}
   .qp-sheet{box-shadow:none !important;padding:0 !important}
+  .qp-wm{opacity:.17 !important;color:#14284a !important}
   .qp-logo,.inv-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qp-table tr,.qp-price{break-inside:avoid}
   .inv-sheet{box-shadow:none !important;border:0 !important;padding:0 !important;margin:0 !important}
@@ -3850,6 +3854,17 @@ body.is-work-mode #workHead{display:block}
 .audit-note{margin:5px 0 0;font-size:7.8pt;color:#555;line-height:1.5}
 
 
+.cov-card{margin:10px 0 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.cov-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.cov-head b{font-size:12.5px;font-weight:900;letter-spacing:-.02em}
+.cov-head span{font-size:10.4px;color:var(--muted)}
+.cov-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cov-link{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--surface-soft);text-decoration:none;color:var(--ink);transition:transform .16s,box-shadow .16s,border-color .16s}
+.cov-link:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);border-color:var(--c)}
+.cov-link b{font-size:11.5px;font-weight:900;color:var(--c)}
+.cov-link small{font-size:9.8px;color:var(--muted)}
+.cov-link.lg{--c:#E6007E}.cov-link.kt{--c:#0284C7}.cov-link.sk{--c:#FF6B00}.cov-link.hello{--c:#7C3AED}
+@media (max-width:640px){.cov-links{grid-template-columns:1fr 1fr}.cov-link b{font-size:11px}}
 .my-contract-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
 .my-contract-card .mc-in{flex:1 1 220px;min-width:0}
 .my-contract-card b{display:block;font-size:12px;font-weight:900}
@@ -3977,7 +3992,7 @@ body.is-work-mode #workHead{display:block}
   <div class="mode-bar" id="modeBar" hidden>
     <div class="wrap mode-bar-in">
       <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">협력점(영업·정산)</span></span>
-      <span class="mode-bar-note" id="modeBarNote">지원금·선납권 참고와 카톡 견적 도구가 표시됩니다.</span>
+      <span class="mode-bar-note" id="modeBarNote">지원금·선납권 참고가 표시됩니다.</span>
       <button type="button" class="mode-exit" id="modeExit" data-mode-exit>고객 화면으로 돌아가기</button>
     </div>
   </div>
@@ -4832,6 +4847,15 @@ body.is-work-mode #workHead{display:block}
           <li><b>④</b>정산담당자 직통 연결</li>
         </ul>
       </div>
+      <div class="cov-card" id="covCard" aria-label="통신사별 설치가능지역 조회">
+        <div class="cov-head"><b>통신사별 설치가능지역 조회</b><span>영업 전에 주소로 설치 가능 여부를 바로 확인하세요 · 새 창으로 열립니다</span></div>
+        <div class="cov-links">
+          <a class="cov-link lg" href="https://m.lguplus.com/support/online/coverage-check" target="_blank" rel="noopener noreferrer"><b>LG U+</b><small>설치가능지역 조회</small></a>
+          <a class="cov-link kt" href="https://help.kt.com/serviceinfo/SearchServiceAreaByAddr.do" target="_blank" rel="noopener noreferrer"><b>KT</b><small>서비스 가능지역 조회</small></a>
+          <a class="cov-link sk" href="https://www.bworld.co.kr/support/guide/service-availability" target="_blank" rel="noopener noreferrer"><b>SK브로드밴드</b><small>설치가능지역 조회</small></a>
+          <a class="cov-link hello" href="https://www.lghellovision.net/customer/area/joinAreaList.do" target="_blank" rel="noopener noreferrer"><b>LG헬로비전</b><small>가입가능지역 조회</small></a>
+        </div>
+      </div>
       <div class="my-contract-card" id="myContractCard">
         <div class="mc-in"><b>내 위탁계약서</b><span id="myContractMeta">서명한 계약서를 확인하고 PDF로 저장할 수 있습니다.</span></div>
         <button type="button" class="btn btn-outline btn-sm" id="myContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
@@ -5081,6 +5105,8 @@ body.is-work-mode #workHead{display:block}
         <div class="stat-card"><span>등록 고객</span><b id="adminSumCustomers">0명</b><small id="adminSumCustomersSub">접수 기준</small></div>
         <div class="stat-card"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
       </div>
+
+      <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. <b>접수·정산 감독 · 파트너 정산 · 물량·수수료 비교</b>만 열립니다. 협력점 관리·단가표·약정만료·정책·보안·민사·법적조치·계약서 탭은 <b>대표 마스터 코드</b>로 입장해야 열립니다.</p>
 
       <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
@@ -5373,10 +5399,10 @@ body.is-work-mode #workHead{display:block}
       <p class="sec-desc">가입 유형만 알려 주시면 필요한 서류를 담당자가 정리해 드립니다. 서류 준비부터 계약서 작성까지 함께 도와드려요.</p>
     </div>
     <div class="dg-cards">
-      <div class="dg-card"><b>개인</b><small>신분증 사본(뒷자리 마스킹) · 자필 서명<br>대리인은 위임장 + 인감증명서(3개월 이내)</small></div>
-      <div class="dg-card"><b>개인사업자</b><small>대표자 신분증 · 사업자등록증 사본<br>대리인은 인감도장 날인 위임장 + 인감증명서</small></div>
-      <div class="dg-card"><b>법인</b><small>대표자 신분증 · 사업자등록증(또는 법인등기부등본)<br>대리인은 법인인감증명서 + 위임장 또는 공문</small></div>
-      <div class="dg-card"><b>건물주 · 사업자</b><small>원룸·모텔·호텔·펜션·고시원·상가<br>사업자등록증 + 대표자 신분증 · 건물주 본인 확인 서류</small></div>
+      <div class="dg-card"><b>개인</b><small>신분증 · 자동이체 통장사본 또는 신용카드 · 자필 서명<br>대리인은 위임장 + 인감증명서(3개월 이내)</small></div>
+      <div class="dg-card"><b>개인사업자</b><small>대표자 신분증 · 사업자등록증 사본 · 자동이체 통장사본 또는 신용카드<br>대리인은 인감도장 날인 위임장 + 인감증명서</small></div>
+      <div class="dg-card"><b>법인</b><small>대표자 신분증 · 사업자등록증(또는 법인등기부등본) · 자동이체 통장사본 또는 신용카드<br>대리인은 법인인감증명서 + 위임장 또는 공문</small></div>
+      <div class="dg-card"><b>건물주 · 사업자</b><small>원룸·모텔·호텔·펜션·고시원·상가<br>사업자등록증 + 대표자 신분증 · 자동이체 통장사본 또는 신용카드</small></div>
     </div>
     <div class="dg-cta">
       <button type="button" class="btn btn-solid" id="docGuideOpen">필수 구비서류 가이드 보기</button>
@@ -6107,7 +6133,7 @@ body.is-work-mode #workHead{display:block}
   var HSDB = {
     url: "https://zgbbatltjekyzrghsbwi.supabase.co",
     key: "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i",
-    token: "", role: "", name: "", refId: "", master: false,
+    token: "", role: "", name: "", refId: "", master: false, scope: "",
     tokenKey: "hansung.db.session.v1",
     lastError: "",
     checked: false
@@ -6134,6 +6160,7 @@ body.is-work-mode #workHead{display:block}
       var o = JSON.parse(raw) || {};
       HSDB.token = String(o.t || ""); HSDB.role = String(o.r || "");
       HSDB.name = String(o.n || ""); HSDB.refId = String(o.i || ""); HSDB.master = !!o.m;
+      HSDB.scope = String(o.s || "");
     } catch (e) {}
     return HSDB;
   }
@@ -6142,16 +6169,17 @@ body.is-work-mode #workHead{display:block}
     if (!res || !res.ok) return HSDB;
     HSDB.token = String(res.token || ""); HSDB.role = String(res.role || "");
     HSDB.name = String(res.name || ""); HSDB.refId = String(res.ref_id || ""); HSDB.master = !!res.master;
+    HSDB.scope = String(res.scope || (res.role === "admin_settle" ? "settle" : ""));
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
-        t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, at: stampNow()
+        t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope, at: stampNow()
       }));
     } catch (e) {}
     return HSDB;
   }
 
   function hsdbClearSession() {
-    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false;
+    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = "";
     try { window.sessionStorage.removeItem(HSDB.tokenKey); } catch (e) {}
     return HSDB;
   }
@@ -6203,8 +6231,15 @@ body.is-work-mode #workHead{display:block}
     }).catch(function () { return { ok: false, error: "network" }; });
   }
 
-  /* 이름없이 마스터코드(0701)만으로도 세 창 모두 입장 — 클라이언트 검사 규칙 */
-  function hsIsMasterCode(code) { return digits(String(code == null ? "" : code)) === "0701"; }
+  /* 대표 마스터 코드 — 공개 소스에 평문을 남기지 않도록 SHA-256(hex) 해시로만 맞춰 봅니다.
+     서버(public.hs_sha = sha256 hex)와 같은 방식이라, 코드를 바꾸면 이 해시 한 줄만 바꾸면 됩니다. */
+  var MASTER_CODE_SHA256 = "2388268010c142d4be6a879baa1febe3752455186f34bb632af0ebb722d57d43";
+  function hsCodeSha256(code) {
+    var c = digits(String(code == null ? "" : code));
+    if (!c) return "";
+    return typeof sha256Hex === "function" ? sha256Hex(c) : "";
+  }
+  function hsIsMasterCode(code) { return hsCodeSha256(code) === MASTER_CODE_SHA256; }
 
   function hsdbLogin(role, name, code) {
     var r = (role === "admin" || role === "agency") ? role : "partner";
@@ -7202,25 +7237,25 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* 역할별 입장 창 — 통합 자동분기 없이 각 창은 자기 역할 코드만 받습니다.
-     대표 마스터 코드(관리자 PIN · 기본 0701)만 세 창 모두에서 통합니다. */
+     대표 마스터 코드는 세 창 모두, 본사 정산 코드는 본사 창에서만 통합니다. */
   var ROLE_HEAD = {
     sales: {
       kicker: "협력점(영업·정산)", title: "협력점(영업·정산) 입장",
-      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다.",
+      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 본사 발급 마스터 코드는 이름 없이 바로 들어갑니다.",
       name: "협력점 이름 (실명) *", ph: "등록한 실명",
-      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다."
+      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 마스터 코드는 이름 없이 바로 들어가고, 본사 정산 코드는 본사 입장 창에서만 쓸 수 있습니다."
     },
     agency: {
       kicker: "파트너(정산·정책)", title: "파트너(정산·정책) 입장",
-      desc: "파트너 이름(담당자명)과 고유코드를 입력하세요. 본사 발급 대표 코드는 이름 없이 바로 들어갑니다.",
+      desc: "파트너 이름(담당자명)과 고유코드를 입력하세요. 본사 발급 마스터 코드는 이름 없이 바로 들어갑니다.",
       name: "파트너 이름 · 담당자명 *", ph: "예: 한빛파트너 김OO",
       hint: "<b>파트너 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·직원 코드는 이 창에서 쓸 수 없습니다."
     },
     admin: {
       kicker: "본사 전용", title: "본사 입장",
-      desc: "본사·직원 이름과 고유코드를 입력하세요. 총괄은 대표 코드로 이름 없이 바로 들어옵니다.",
+      desc: "본사·직원 이름과 고유코드를 입력하세요. 마스터 코드는 전체 업무, 정산 코드는 정산 업무만 이름 없이 바로 들어옵니다.",
       name: "본사·직원 이름 *", ph: "등록한 이름",
-      hint: "<b>본사·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·파트너 코드는 이 창에서 쓸 수 없습니다."
+      hint: "<b>본사·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 마스터 코드 = 전체 업무 · 정산 코드 = 접수·정산만(협력점 관리·단가표·정책은 마스터 전용). 협력점·파트너 코드는 이 창에서 쓸 수 없습니다."
     }
   };
 
@@ -8360,7 +8395,8 @@ body.is-work-mode #workHead{display:block}
 
   /* ============================================================
      접속코드 — 이름 + 고유코드 매칭 · 역할별 창 분리
-     · 대표 마스터 코드(관리자 PIN · 기본 0701): 세 창 모두에서 이름 없이 입장
+     · 대표 마스터 코드: 세 창 모두에서 이름 없이 입장 · 본사 전 업무
+     · 본사 정산 코드(0701): 본사 창에서만 · 접수·정산 업무만
      · 협력점 고유코드 → 협력점 창 · 상부점 고유코드 → 파트너 창 · 직원 고유코드 → 관리자 창
      · 모든 개별 코드는 서로 겹치지 않습니다(codeTaken).
      ============================================================ */
@@ -8379,7 +8415,8 @@ body.is-work-mode #workHead{display:block}
     var c = digits(String(code == null ? "" : code));
     skip = skip || {};
     if (!c) return "";
-    if (pinMatches("admin", c)) return "대표 마스터 코드";
+    if (hsIsMasterCode(c)) return "대표 마스터 코드";
+    if (pinMatches("admin", c)) return "본사 정산 코드";
     if (pinMatches("sales", c)) return "협력점 공용 코드";
     if (agencyPinMatches(c)) return "파트너 공용 코드";
     var p = partnerByCode(c);
@@ -8406,33 +8443,48 @@ body.is-work-mode #workHead{display:block}
     return "";
   }
 
-  function pinMatchesMaster(v) { return pinMatches("admin", v); }
+  function pinMatchesMaster(v) { return hsIsMasterCode(v); }
+  /* 본사 정산 코드(0701) — 본사 입장 창에서만, 정산 업무만 */
+  function pinMatchesAdminCode(v) { return pinMatches("admin", v); }
 
-  function enterAsMaster(role) {
+  function enterAsMaster(role, code) {
+    setAdminScope("master");
     if (role === "admin") {
       closePin();
       clearStaffSession();
       setMode("admin");
-      try { hsdbMasterLogin("admin"); } catch (eM) {}
+      try { hsdbMasterLogin("admin", code); } catch (eM) {}
       toast("총괄 관리자(마스터) 모드로 입장했습니다");
       resumeGatePending();
       return true;
     }
     if (role === "agency") {
-      /* 마스터 0701: 등록된 상부점이 없어도 파트너 화면으로 바로 입장 */
+      /* 마스터: 등록된 상부점이 없어도 파트너 화면으로 바로 입장 */
       if (!UPSTREAMS.length) { setActiveAgency(null); }
       else if (UPSTREAMS.length > 1) return promptAgencyPick("master");
       else setActiveAgency(UPSTREAMS[0].id);
       var okA = enterAgencyMode();
-      if (okA !== false) { try { hsdbMasterLogin("agency"); } catch (eM) {} resumeGatePending(); }
+      if (okA !== false) { try { hsdbMasterLogin("agency", code); } catch (eM) {} resumeGatePending(); }
       return okA;
     }
     closePin();
     setActiveRep(null);
     clearStaffSession();
     setMode("sales");
-    try { hsdbMasterLogin("sales"); } catch (eM) {}
+    try { hsdbMasterLogin("sales", code); } catch (eM) {}
     toast("마스터 확인 모드(협력점 화면)로 입장했습니다");
+    resumeGatePending();
+    return true;
+  }
+
+  /* 본사 정산 코드 — 본사 입장 창 전용. 입장해도 정산 범위 탭만 열립니다. */
+  function enterAsAdminSettle(code) {
+    closePin();
+    clearStaffSession();
+    setAdminScope("settle");
+    setMode("admin");
+    try { hsdbMasterLogin("admin", code); } catch (eM) {}
+    toast("본사 정산 계정으로 입장했습니다 · 접수·정산 업무만 열립니다");
     resumeGatePending();
     return true;
   }
@@ -8509,6 +8561,7 @@ body.is-work-mode #workHead{display:block}
     if (!nameMatches(typedName, st.name)) { pinError("이름과 고유코드가 일치하지 않습니다."); return false; }
     closePin();
     setStaffSession(st);
+    setAdminScope("master");
     setMode("admin");
     toast(st.name + " " + st.role + " 계정으로 입장했습니다");
     resumeGatePending();
@@ -8519,13 +8572,32 @@ body.is-work-mode #workHead{display:block}
     if (!v) return false;
     var role = PIN_TARGET || "sales";
     var typedName = String(nameArg != null ? nameArg : ($("pinName") ? $("pinName").value : "")).trim();
-    if (pinMatchesMaster(v)) return enterAsMaster(role);
+    if (pinMatchesMaster(v)) return enterAsMaster(role, v);
+    if (pinMatchesAdminCode(v)) {
+      if (role !== "admin") { pinError("본사 정산 전용 코드입니다. [본사 입장] 창에서만 들어갈 수 있습니다."); return false; }
+      return enterAsAdminSettle(v);
+    }
     if (role === "admin") return enterAdminByNameCode(v, typedName);
     if (role === "agency") return enterAgencyByNameCode(v, typedName);
     return enterSalesByNameCode(v, typedName);
   }
 
-  /* 로컬에 없는 코드는 서버 DB(수파베이스)에서 검증합니다. 이름 없이 0701도 그대로 통과합니다. */
+  /* 이 브라우저가 이미 알고 있는 코드인지 — 알면서 거절한 코드는 서버에 다시 묻지 않습니다.
+     (예: 협력점 창에 넣은 0701, 이름이 틀린 협력점 코드) 서버에 묻는 것은 이 기기에 없는 코드뿐입니다. */
+  function gateCodeKnownLocally(v) {
+    var c = digits(String(v == null ? "" : v));
+    if (!c) return false;
+    if (hsIsMasterCode(c)) return true;
+    if (pinMatches("admin", c)) return true;
+    if (pinMatches("sales", c)) return true;
+    if (agencyPinMatches(c)) return true;
+    if (partnerByCode(c)) return true;
+    if (staffByCode(c)) return true;
+    if (upstreamByCode(c)) return true;
+    return false;
+  }
+
+  /* 로컬에 없는 코드는 서버 DB(수파베이스)에서 검증합니다. 마스터·본사 정산 코드는 이름 없이 그대로 통과합니다. */
   function hsdbTryLogin(role, name, code) {
     if (!hsdbOn()) return false;
     if ($("pinErr")) $("pinErr").textContent = "서버에서 접속코드를 확인하고 있어요…";
@@ -8545,7 +8617,11 @@ body.is-work-mode #workHead{display:block}
       if (r === "agency") {
         try { setActiveAgency(null); } catch (e) {}
         if (MODE !== "agency") setMode("agency"); else renderPartnerBoard();
+      } else if (r === "admin_settle") {
+        setAdminScope("settle");
+        setMode("admin");
       } else if (r === "admin") {
+        setAdminScope("master");
         setMode("admin");
       } else {
         setActiveRep(null);
@@ -8558,11 +8634,12 @@ body.is-work-mode #workHead{display:block}
     return true;
   }
 
-  /* 마스터 코드로 들어오면 서버 세션도 함께 열어 본사 보드가 DB를 바로 읽게 합니다 */
-  function hsdbMasterLogin(role) {
+  /* 코드로 들어오면 서버 세션도 함께 열어 본사 보드가 DB를 바로 읽게 합니다.
+     code는 방금 입력한 코드를 그대로 넘깁니다(마스터·본사 정산 코드 모두). */
+  function hsdbMasterLogin(role, code) {
     if (!hsdbOn()) return;
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
-    hsdbLogin(r, "", "0701").then(function (res) {
+    hsdbLogin(r, "", code || "").then(function (res) {
       if (res && res.ok) {
         hsdbStoreSession(res);
         hsdbRenderState();
@@ -8600,12 +8677,14 @@ body.is-work-mode #workHead{display:block}
     var adminStaff = (m === "admin") ? currentStaff() : null;
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
     if ($("modeBarLabel")) $("modeBarLabel").textContent = (m === "admin"
-      ? (adminStaff ? "본사 · " + adminStaff.name + "(" + adminStaff.role + ")" : "본사")
+      ? (isSettleScope() ? "본사(정산)" : (adminStaff ? "본사 · " + adminStaff.name + "(" + adminStaff.role + ")" : "본사"))
       : (agency ? "파트너(정산·정책) · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점(영업·정산)"));
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
-      ? (adminStaff
-        ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
-        : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다.")
+      ? (isSettleScope()
+        ? "본사 정산 계정입니다. 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열려 있습니다. 협력점 관리·단가표·약정만료·정책·법적조치·계약서는 마스터 코드로 입장해야 합니다."
+        : (adminStaff
+          ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
+          : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다."))
       : (agency
         ? "배정된 접수 건의 개통완료를 찍고 정산서를 올려 주세요. 본사 기준 금액과 다르면 다시 입력을 요청합니다."
         : (ACTIVE_REP ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
@@ -8627,7 +8706,7 @@ body.is-work-mode #workHead{display:block}
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
     if (m === "admin") {
       fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); renderMasterCodeNote();
-      /* 본사 보드 진입 시 서버 DB 접수를 바로 당겨옵니다 (0701 마스터 포함) */
+      /* 본사 보드 진입 시 서버 DB 접수를 바로 당겨옵니다 (마스터·정산 계정 포함) */
       try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eD) {}
       try { updateAdminNewBadge(); } catch (eN) {}
     }
@@ -9161,7 +9240,6 @@ body.is-work-mode #workHead{display:block}
         '<p class="sp-out" data-sp-out>' + spOutHtml(info, r) + "</p>" +
         chipHtml +
         '<div class="sp-actions">' +
-          '<button type="button" class="sp-kakao" data-sp-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 견적 복사</button>' +
           '<label class="sp-toggle"><input type="checkbox" data-sp-toggle' + (info.includeSupport ? " checked" : "") + "> 지원금 포함</label>" +
         "</div>" +
         '<div class="copy-box sp-copy" data-sp-copy hidden><p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>' +
@@ -9211,30 +9289,7 @@ body.is-work-mode #workHead{display:block}
           SALES[key].includeSupport = !!this.checked;
         });
       }
-      var kakao = panel.querySelector("[data-sp-kakao]");
-      if (kakao) {
-        kakao.addEventListener("click", function () {
-          var r = findRes(key);
-          if (!r) return;
-          copyOut(kakaoText(key, r), panel.querySelector("[data-sp-copy]"));
-        });
-      }
     });
-  }
-
-  function kakaoText(key, r) {
-    var info = salesInfo(key, r);
-    var lines = [];
-    lines.push("[한성정보통신] 다회선 인터넷·TV 견적");
-    lines.push("· " + TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + r.name);
-    if (info.prepay > 0) lines.push("· 월 " + won(info.after) + " (VAT 포함 · 선납 할인 적용)");
-    else lines.push("· 월 " + won(r.monthly) + " (VAT 포함)");
-    lines.push("· 설치비 " + (r.install === 0 ? "무상" : won(r.install) + " (1회성)"));
-    if (info.includeSupport && info.support > 0) lines.push("· 지원금 " + won(info.support) + " (1회성)");
-    lines.push("· " + r.parts);
-    if (r.notes && r.notes.length) lines.push("· " + r.notes[0]);
-    lines.push("문의 " + CONFIG.company.phone);
-    return lines.join("\n");
   }
 
   function tvTierLabel(key) {
@@ -9597,7 +9652,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* 시작 시 코드 정리 — 협력점·직원·상부점 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
-     (0701 · 1225 · 8859 같은 마스터·공용 코드는 codeTaken이 먼저 막습니다) */
+     (마스터·본사 정산·1225·8859 같은 코드는 codeTaken이 먼저 막습니다) */
   function repairDuplicateCodes() {
     var seen = {};
     var changedP = false, changedS = false, changedU = false;
@@ -9809,7 +9864,6 @@ body.is-work-mode #workHead{display:block}
           support + '" data-soho-support aria-label="소호 제안 지원금"><span>원</span></span></div>' +
         '<p class="sp-out" data-soho-out>' + sohoSalesOut(d, support, net) + "</p>" +
         '<div class="sp-actions">' +
-          '<button type="button" class="sp-kakao" data-soho-kakao><svg class="ic" aria-hidden="true"><use href="#i-kakao"/></svg>고객 발송용 카톡 견적</button>' +
           '<label class="sp-toggle"><input type="checkbox" data-soho-toggle' + (SOHO_SALES.includeSupport ? " checked" : "") + "> 지원금 포함</label>" +
         "</div>" +
         '<div class="copy-box sp-copy" data-soho-copy hidden><p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>' +
@@ -9831,27 +9885,6 @@ body.is-work-mode #workHead{display:block}
     if (toggle) {
       toggle.addEventListener("change", function () { SOHO_SALES.includeSupport = !!this.checked; });
     }
-    var kakao = box.querySelector("[data-soho-kakao]");
-    if (kakao) {
-      kakao.addEventListener("click", function () {
-        copyOut(sohoKakaoText(), box.querySelector("[data-soho-copy]"));
-      });
-    }
-  }
-
-  function sohoKakaoText() {
-    var d = sohoData();
-    var lines = ["[한성정보통신] 소호·기업 통신 견적"];
-    lines.push("· 3년 약정 기준");
-    d.rows.forEach(function (r) {
-      lines.push("· " + r.name + " " + r.qty + "개");
-    });
-    if (d.tvOff) lines.push("· IP-TV 미포함");
-    lines.push("· 월 " + won(d.total) + " (VAT 포함)");
-    lines.push("· 설치비 " + won(d.install) + " (1회성 · VAT 포함)");
-    if (SOHO_SALES.includeSupport && SOHO_SALES.support > 0) lines.push("· 지원금 " + won(SOHO_SALES.support) + " (1회성)");
-    lines.push("문의 " + CONFIG.company.phone);
-    return lines.join("\n");
   }
 
   function sohoCopyText() {
@@ -10111,6 +10144,7 @@ body.is-work-mode #workHead{display:block}
       '<div class="qp-notes">' + notes.map(function (n) { return "<p>· " + esc(n) + "</p>"; }).join("") + '</div>' +
       '<div class="qp-sign">' + esc(co.name) + ' 대표 이한성 (직인생략)</div>' +
       '<div class="qp-foot"><span>' + esc(co.name) + ' · 대표번호 ' + esc(co.phone) + '</span><span>사업자번호 ' + esc(co.bizNo) + ' · ' + esc(co.address) + '</span></div>' +
+      '<div class="qp-wm" aria-hidden="true">' + esc(co.name) + '</div>' +
     '</div>';
   }
 
@@ -11970,7 +12004,7 @@ body.is-work-mode #workHead{display:block}
     if ($("modeBarNote") && isStaff() && MODE === "sales") {
       $("modeBarNote").textContent = ACTIVE_REP
         ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
-        : "지원금·선납권 참고와 카톡 견적 도구가 표시됩니다.";
+        : "지원금·선납권 참고가 표시됩니다.";
     }
   }
 
@@ -14530,12 +14564,13 @@ body.is-work-mode #workHead{display:block}
     }
   }
 
-  /* 관리자 화면에만 표시 — 공개 화면 텍스트에는 마스터 코드를 남기지 않습니다 */
+  /* 관리자 화면에만 표시 — 공개 화면 텍스트·소스에는 마스터 코드 평문을 남기지 않습니다 */
   function renderMasterCodeNote() {
     var el = $("masterCodeNote");
     if (!el) return;
-    el.innerHTML = "대표 마스터 코드 <b>0701</b> — 협력점·파트너·관리자 <b>세 창 모두에서 이름 없이</b> 바로 입장합니다. " +
-      "기본값 0701이며 아래 [비밀번호(PIN) 변경]의 관리자 PIN을 바꾸면 함께 바뀝니다. 협력점·상부점·직원 고유코드로는 자기 역할 창에서만, 이름이 맞아야 입장됩니다.";
+    el.innerHTML = "대표 마스터 코드(별도 보관) — 협력점·파트너·본사 <b>세 창 모두에서 이름 없이</b> 바로 입장하고 <b>본사 전 업무</b>를 총괄합니다. " +
+      "<b>본사 정산 코드 0701</b>은 <b>본사 입장 창에서만</b> 들어가며 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열립니다(협력점 관리·단가표·약정만료·정책·법적조치·계약서는 마스터 전용). " +
+      "마스터 코드는 서버 설정(master_pin)의 SHA-256 해시로만 보관되므로 화면·소스에 적히지 않고, 바꾸려면 서버 hs_settings.master_pin 해시를 교체합니다.";
   }
 
   function codeDupReport() {
@@ -17186,8 +17221,8 @@ body.is-work-mode #workHead{display:block}
         if (v.length < 4 || v.length > 8) { pinError("접속코드 4~8자리를 입력하세요."); return; }
         var typed = String($("pinName") ? $("pinName").value : "").trim();
         var ok = enterWithCode(v, typed);
-        /* 로컬에 없는 코드는 서버 DB에서 확인 (이름 없이 0701도 통과) */
-        if (!ok) hsdbTryLogin(PIN_TARGET || "sales", typed, v);
+        /* 로컬에 없는 코드만 서버 DB에서 확인합니다. (알고 있는데 거절된 코드는 다시 묻지 않음) */
+        if (!ok && !gateCodeKnownLocally(v)) hsdbTryLogin(PIN_TARGET || "sales", typed, v);
         else try { hsdbSilentLogin(PIN_TARGET || "sales", typed, v); } catch (eS) {}
       });
     }
@@ -17257,7 +17292,7 @@ body.is-work-mode #workHead{display:block}
      2026-12-09 확장 기능
      ① 상부점 수수료 정책서 업로드(.xlsx/.csv/.json) · 표준 양식
      ② 관리자 물량 현황판 · 수수료 비교 · 본사 AI 배분 추천 · 요약 바
-     ③ 본사 직원별 권한 관리 (총괄 0701 + 직원 전용 코드)
+     ③ 본사 직원별 권한 관리 (마스터 + 본사 정산 코드 + 직원 전용 코드)
      ④ 협력점 모집 홍보 공유 카드
      ⑤ 기업·브랜드 제휴 문의 (B2B)
      ⑥ 배포 버전 감지 (열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게)
@@ -18643,11 +18678,65 @@ body.is-work-mode #workHead{display:block}
     if (!s) return { ok: false, msg: "등록되지 않은 접속코드입니다." };
     if (s.active === false) return { ok: false, msg: "사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요." };
     setStaffSession(s);
+    setAdminScope("master");
     setMode("admin");
     return { ok: true, staff: STAFF_SESSION };
   }
 
+  /* ============================================================
+     본사 두 단계 — 마스터(모든 업무) · 정산(접수·정산만)
+     · 대표 마스터 코드: 협력점·파트너·본사 세 창 + 본사 전체 탭
+     · 본사 정산 코드: 본사 창에서만, 접수·파트너 정산·물량 비교 탭만
+     ============================================================ */
+  var ADMIN_SCOPE = "master";
+  var ADMIN_SCOPE_KEY = "hansung.quote.adminscope.v1";
+  var SETTLE_TABS = { leads: true, upstream: true, agency: true };
+  var ADMIN_MASTER_ONLY_TABS = ["partners", "expiry", "inquiry", "multi", "soho", "policy", "legal", "vault", "docs"];
+  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport"];
+
+  function adminScope() { return ADMIN_SCOPE === "settle" ? "settle" : "master"; }
+  function isSettleScope() { return adminScope() === "settle"; }
+
+  function setAdminScope(s) {
+    ADMIN_SCOPE = (s === "settle") ? "settle" : "master";
+    try {
+      if (ADMIN_SCOPE === "settle") window.sessionStorage.setItem(ADMIN_SCOPE_KEY, "settle");
+      else window.sessionStorage.removeItem(ADMIN_SCOPE_KEY);
+    } catch (e) {}
+    try { locksAdminButtons(); } catch (e1) {}
+    if (MODE === "admin") { try { applyAdminPermissions(); } catch (e2) {} }
+    return ADMIN_SCOPE;
+  }
+
+  function restoreAdminScope() {
+    var s = "";
+    try { s = String(window.sessionStorage.getItem(ADMIN_SCOPE_KEY) || ""); } catch (e) { s = ""; }
+    if (!s && typeof HSDB !== "undefined" && HSDB && HSDB.scope === "settle") s = "settle";
+    ADMIN_SCOPE = (s === "settle") ? "settle" : "master";
+    return ADMIN_SCOPE;
+  }
+
+  /* 정산 계정에서 마스터 전용 업무를 눌렀을 때 */
+  function adminMasterOnlyBlocked(what) {
+    if (!isSettleScope()) return false;
+    toast((what || "이 업무") + "는 마스터 전용입니다 · 대표 마스터 코드로 입장하세요");
+    return true;
+  }
+
+  function locksAdminButtons() {
+    var master = !isSettleScope();
+    ADMIN_MASTER_ONLY_BUTTONS.forEach(function (id) {
+      if (!$(id)) return;
+      $(id).hidden = !master;
+      if (master) $(id).removeAttribute("data-master-only");
+      else $(id).setAttribute("data-master-only", "1");
+    });
+    if ($("adminMasterOnlyNotice")) $("adminMasterOnlyNotice").hidden = master;
+    return master;
+  }
+
   function adminCan(tab) {
+    if (isSettleScope()) return !!SETTLE_TABS[tab];
     if (isOwner()) return true;
     var need = TAB_NEEDS[tab];
     if (!need) return false;
@@ -18665,7 +18754,7 @@ body.is-work-mode #workHead{display:block}
 
   function applyAdminPermissions() {
     if (MODE !== "admin") return false;
-    var owner = isOwner();
+    var owner = isOwner() && !isSettleScope();
     Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
       var t = b.getAttribute("data-admin-tab");
       var ok = adminCan(t);
@@ -18679,6 +18768,7 @@ body.is-work-mode #workHead{display:block}
     if ($("adminJsonGroup")) $("adminJsonGroup").hidden = !owner;
     if ($("adminSummaryBar")) $("adminSummaryBar").hidden = false;
     if ($("adminPanePolicy")) $("adminPanePolicy").hidden = (ADMIN_TAB !== "policy") || !owner;
+    try { locksAdminButtons(); } catch (eL) {}
     return true;
   }
 
@@ -19115,7 +19205,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T07:45:00+09:00";
+  var BUILD_VERSION = "2026-12-10T06:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -19956,6 +20046,8 @@ body.is-work-mode #workHead{display:block}
   repairDuplicateCodes();
   loadBizPartners();
   restoreStaffSession();
+  restoreAdminScope();
+  try { locksAdminButtons(); } catch (eLK) {}
   wireUpstreamStatic();
 
   buildAllOptions();
@@ -21754,7 +21846,7 @@ body.is-work-mode #workHead{display:block}
     if (/6단계|육단계|품의|공사진행|센터일정|개통 ?확인/.test(t) || (/서류/.test(t) && /체크|확인|어떤|준비/.test(t))) {
       return "진행은 6단계로 관리해요 😊\n" +
         "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료\n\n" +
-        "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증(뒷자리 마스킹)+자필서명, 개인사업자는 사업자등록증+대표자 신분증, " +
+        "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증+자동이체 통장사본 또는 신용카드+자필서명, 개인사업자는 사업자등록증+대표자 신분증+자동이체 통장사본 또는 신용카드, " +
         "법인은 법인인감증명서·위임장, 건물주는 사업자등록증+본인 확인서입니다.\n" +
         "[협력점 접수]에서 건을 열면 단계 버튼이 있어요. 체크하면 하부점 알림 문자까지 바로 이어집니다.";
     }
@@ -23628,15 +23720,15 @@ body.is-work-mode #workHead{display:block}
     { key: "owner", label: "건물주·사업자(원룸·모텔·고시원)" }
   ];
   var DOC_CHECKLIST = {
-    self: { title: "개인 (본인 가입)", items: ["신분증 사본 — 주민등록증·운전면허증·여권 중 1", "주민등록번호 <em>뒷자리는 반드시 마스킹</em> 후 제출", "자필 서명(신청서)"] },
-    agent: { title: "개인 (대리인 가입)", items: ["위임인(본인) 신분증 사본", "대리인 신분증 사본", "위임장 — 인감도장 날인", "인감증명서 — <em>3개월 이내 발급분</em>"] },
-    biz_self: { title: "개인사업자 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본", "사업자 직인 날인(신청서)"] },
-    biz_agent: { title: "개인사업자 (대리인)", items: ["대표자 신분증 사본", "대리인 신분증 사본", "사업자등록증 사본", "인감도장이 날인된 위임장", "인감증명서 — <em>3개월 이내 발급분</em>"] },
-    corp_self: { title: "법인 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "법인 직인 날인(신청서)"] },
-    corp_agent: { title: "법인 (대리인)", items: ["대리인 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "법인인감증명서", "법인인감도장이 날인된 위임장 또는 공문"] },
+    self: { title: "개인 (본인 가입)", items: ["신분증 사본 — 주민등록증·운전면허증·여권 중 1", "자동이체 통장사본 또는 신용카드 사본", "자필 서명(신청서)"] },
+    agent: { title: "개인 (대리인 가입)", items: ["위임인(본인) 신분증 사본", "대리인 신분증 사본", "위임인(본인) 자동이체 통장사본 또는 신용카드 사본", "위임장 — 인감도장 날인", "인감증명서 — <em>3개월 이내 발급분</em>"] },
+    biz_self: { title: "개인사업자 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본", "자동이체 통장사본 또는 신용카드 사본", "사업자 직인 날인(신청서)"] },
+    biz_agent: { title: "개인사업자 (대리인)", items: ["대표자 신분증 사본", "대리인 신분증 사본", "사업자등록증 사본", "자동이체 통장사본 또는 신용카드 사본", "인감도장이 날인된 위임장", "인감증명서 — <em>3개월 이내 발급분</em>"] },
+    corp_self: { title: "법인 (대표자 본인)", items: ["대표자 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "자동이체 통장사본 또는 신용카드(법인카드) 사본", "법인 직인 날인(신청서)"] },
+    corp_agent: { title: "법인 (대리인)", items: ["대리인 신분증 사본", "사업자등록증 사본 · 법인등기부등본 · 사업자등록증명원 중 1", "자동이체 통장사본 또는 신용카드(법인카드) 사본", "법인인감증명서", "법인인감도장이 날인된 위임장 또는 공문"] },
     foreign: { title: "외국인", items: ["외국인등록증 또는 외국인등록사실증명", "여권 사본", "국내 체류지(거소) 확인 서류", "본인 서명(신청서)"] },
-    gov: { title: "국가기관 · 지자체", items: ["대리인 신분증 사본", "기관장 명의 위임 공문", "사업자등록증 사본 또는 고유번호증 중 1"] },
-    owner: { title: "건물주 · 사업자 (원룸·모텔·호텔·펜션·고시원·상가)", items: ["건물주(대표자) 신분증 사본", "사업자등록증 사본 — 없으면 임대차계약서·건축물대장", "건물주 본인 확인서(자필 서명)", "공용부 도면·단자함 위치 메모(있으면 시공이 빨라집니다)"] }
+    gov: { title: "국가기관 · 지자체", items: ["대리인 신분증 사본", "기관장 명의 위임 공문", "사업자등록증 사본 또는 고유번호증 중 1", "기관 계좌 자동이체 통장사본 또는 법인카드 사본"] },
+    owner: { title: "건물주 · 사업자 (원룸·모텔·호텔·펜션·고시원·상가)", items: ["건물주(대표자) 신분증 사본", "사업자등록증 사본 — 없으면 임대차계약서·건축물대장", "자동이체 통장사본 또는 신용카드 사본", "건물주 본인 확인서(자필 서명)", "공용부 도면·단자함 위치 메모(있으면 시공이 빨라집니다)"] }
   };
 
   function loadContracts() {
@@ -23753,7 +23845,7 @@ body.is-work-mode #workHead{display:block}
       '<div class="dg-filter"><label>가입 유형 <select id="dgType">' + typeOpts + "</select></label></div>" +
       '<div class="dg-cl" id="dgChecklist"><div class="dg-cl-item"><b>필요 서류 · ' + esc(cl.title) + "</b>" +
         cl.items.map(function (it) { return "· " + it; }).join("<br>") + "</div>" +
-        '<p class="dg-note">모든 사본은 글자가 잘리지 않게 찍고, 신분증은 <b>뒷자리를 가린 뒤</b> 보내 주세요. 위임장·인감증명서는 <b>3개월 이내 발급분</b>만 인정됩니다.</p></div>' +
+        '<p class="dg-note">모든 사본은 글자가 잘리지 않게 찍어 보내 주세요. 신분증과 자동이체 통장사본(또는 신용카드)만 있으면 되고, 위임장·인감증명서는 <b>3개월 이내 발급분</b>만 인정됩니다.</p></div>' +
       '<div class="dg-hint">계약서·서식 파일은 <b>협력점·파트너·본사 화면</b>에서만 열람·다운로드하고, 고객님께는 따로 보내드리지 않습니다. 담당자가 가입 유형에 맞는 서류만 골라 안내드리고, 계약서 작성·자필서명도 상담 자리에서 함께 진행합니다.</div>' +
       '<div class="dg-actions">' +
         '<button type="button" class="btn btn-solid btn-sm" data-consult-open>바로 상담신청하기</button>' +
@@ -25267,7 +25359,16 @@ body.is-work-mode #workHead{display:block}
       hsdbLeadPayload: hsdbLeadPayload,
       hsdbLeadIntoLocal: hsdbLeadIntoLocal,
       hsIsMasterCode: hsIsMasterCode,
-      hsdbState: function () { return { token: HSDB.token, role: HSDB.role, name: HSDB.name, refId: HSDB.refId, master: HSDB.master }; },
+      hsCodeSha256: hsCodeSha256,
+      adminScope: adminScope,
+      isSettleScope: isSettleScope,
+      setAdminScope: setAdminScope,
+      restoreAdminScope: restoreAdminScope,
+      adminCan: adminCan,
+      adminTabsAllowed: adminTabsAllowed,
+      settleTabs: function () { return Object.keys(SETTLE_TABS); },
+      masterOnlyTabs: function () { return ADMIN_MASTER_ONLY_TABS.slice(); },
+      hsdbState: function () { return { token: HSDB.token, role: HSDB.role, name: HSDB.name, refId: HSDB.refId, master: HSDB.master, scope: HSDB.scope }; },
       dbUrl: function () { return HSDB.url; },
       dbHeaders: hsdbHeaders,
       hsdbOn: hsdbOn,
