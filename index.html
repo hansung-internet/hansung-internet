@@ -5618,6 +5618,51 @@ body.is-work-mode #workHead{display:block}
   function isObj(v) { return !!v && typeof v === "object" && !(v instanceof Array); }
 
   /* ============================================================
+     INGEST — 접수·문의 영구 저장 + 네이버 메일 알림
+     · 고객 상담신청 / 협력점 접수 / 기업 제휴 문의 / 고객 소개가 들어오면
+       구글 스프레드시트(한성정보통신_접수문의DB)에 한 줄 저장하고
+       babysochun@naver.com 으로 즉시 알림 메일을 보내는 Apps Script 웹앱으로
+       조용히 전송합니다.
+     · 응답을 읽지 않는 no-cors 전송이라 실패해도 화면 동작은 그대로입니다.
+       (mini-app·file:// 처럼 http(s)가 아니면 보내지 않습니다)
+     ============================================================ */
+  var HS_INGEST_URL = "https://script.google.com/macros/s/AKfycbyZj9QhaJgVLM1udTw4ecFge7nlFi5oAM1XPpST6PIn7OqDJYhonVqLAJotuawnrkS5/exec";
+  var HS_INGEST_KEY = "hs-ingest-2026";
+
+  var HS_INGEST_FIELDS = ["at", "name", "phone", "addr", "product", "memo", "agent", "fee", "channel"];
+
+  /* 전송 본문(application/x-www-form-urlencoded) — 테스트에서 그대로 검사합니다 */
+  function hsIngestBody(type, data) {
+    var parts = [];
+    function add(k, v) {
+      if (v == null) v = "";
+      parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v).slice(0, 1200)));
+    }
+    add("type", type);
+    add("key", HS_INGEST_KEY);
+    add("page", window.location.href);
+    data = data || {};
+    HS_INGEST_FIELDS.forEach(function (k) { add(k, data[k]); });
+    return parts.join("&");
+  }
+
+  function hsIngest(type, data) {
+    try {
+      if (!HS_INGEST_URL || HS_INGEST_URL.indexOf("script.google.com") < 0) return false;
+      if (typeof fetch !== "function") return false;
+      if (!/^https?:$/.test(String(window.location.protocol))) return false;
+      fetch(HS_INGEST_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: hsIngestBody(type, data),
+        keepalive: true
+      }).catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ============================================================
      통신사 표시 순서와 주력 상품
      · 1순위 LG U+ (주력 · 설치비 무상) → 2순위 KT → 3순위 SK
      · 순서·안내 문구만 바꾸고 요금 계산 숫자는 그대로 둡니다.
@@ -6464,6 +6509,17 @@ body.is-work-mode #workHead{display:block}
     };
     LEADS.unshift(lead);
     persistLeads();
+    hsIngest("consult", {
+      at: lead.at,
+      name: name,
+      phone: phone,
+      addr: "",
+      product: (lead.consultTopic ? "[" + lead.consultTopic + "] " : "") + (lead.detail || "") + " · " + (lead.quoteSummary || ""),
+      memo: lead.memo,
+      agent: "견적 계산기 상담신청",
+      fee: "",
+      channel: lead.channel === "phone_hours" ? "상담시간 내 신청" : "상담시간 외 신청"
+    });
     markGateUnlocked(name, phone);
     /* 잠겨 있던 상세 견적서·지원금 버튼의 자물쇠를 바로 풀어 줍니다 */
     renderMulti(true);
@@ -9864,6 +9920,17 @@ body.is-work-mode #workHead{display:block}
     if ($("refDone")) $("refDone").hidden = false;
     if (err) err.textContent = "";
     toast("고객 소개가 접수되었습니다 · 본사 상담 후 안내");
+    hsIngest("referral", {
+      at: lead.at,
+      name: lead.referrerName,
+      phone: lead.referrerPhone,
+      addr: "",
+      product: "고객 소개 · 소개 고객 연락처 " + lead.customerPhone,
+      memo: lead.referrerNote,
+      agent: "고객소개",
+      fee: "",
+      channel: "고객 소개 접수"
+    });
     return { ok: true, lead: lead };
   }
 
@@ -10306,6 +10373,17 @@ body.is-work-mode #workHead{display:block}
     renderSettledTicker();
     toast("접수 저장 완료 · 정산 현황에 반영했습니다");
     sendNetlify(lead);
+    hsIngest("lead", {
+      at: lead.at,
+      name: lead.customerName,
+      phone: lead.customerPhone,
+      addr: lead.address,
+      product: [lead.carrier, lead.detail, lead.rooms ? lead.rooms + "실" : ""].filter(Boolean).join(" · "),
+      memo: lead.memo,
+      agent: [lead.agentName, lead.agentOrg].filter(Boolean).join(" / ") + (lead.agentCode ? " (" + lead.agentCode + ")" : ""),
+      fee: "정산 수수료 " + lead.fee + "원 · 고객부담 " + lead.customerFee + "원",
+      channel: lead.handlingLabel || ""
+    });
     resetLeadCustomer();
   }
 
@@ -17156,6 +17234,17 @@ body.is-work-mode #workHead{display:block}
     if ($("bizpForm")) $("bizpForm").hidden = true;
     if ($("bizpDone")) $("bizpDone").hidden = false;
     toast("제휴 문의가 접수되었습니다 · 담당자가 확인 후 연락드립니다");
+    hsIngest("biz", {
+      at: res.item.at,
+      name: res.item.company,
+      phone: res.item.phone,
+      addr: "",
+      product: res.item.type,
+      memo: [res.item.memo, res.item.email].filter(Boolean).join(" · "),
+      agent: res.item.contact,
+      fee: "",
+      channel: "기업·브랜드 제휴 문의"
+    });
     return res;
   }
 
@@ -20101,6 +20190,7 @@ body.is-work-mode #workHead{display:block}
       openConsult: openConsult,
       closeConsult: closeConsult,
       submitConsult: submitConsult,
+      saveLead: saveLead,
       consultSummaryText: consultSummaryText,
       setConsultTopic: setConsultTopic,
       getConsultTopic: function () { return CONSULT_TOPIC; },
@@ -20263,6 +20353,9 @@ body.is-work-mode #workHead{display:block}
       recruitJoinLink: recruitJoinLink,
       renderRecruitCards: renderRecruitCards,
       getBizPartners: function () { return BIZP; },
+      hsIngest: hsIngest,
+      hsIngestBody: hsIngestBody,
+      hsIngestUrl: function () { return HS_INGEST_URL; },
       addBizPartner: addBizPartner,
       updateBizPartner: updateBizPartner,
       removeBizPartner: removeBizPartner,
