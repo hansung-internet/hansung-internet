@@ -17276,13 +17276,22 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-09T03:15:00+09:00";
+  var BUILD_VERSION = "2026-12-09T19:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
   var VERSION_RELOADING = false;
 
   function versionJsonUrl() { return "./version.json?t=" + Date.now(); }
+
+  /* 주소에 이미 붙어 있는 버전 값 — 이 값과 같은 버전으로는 다시 새로고침하지 않습니다
+     (version.json 만 올리고 HTML 빌드 값을 못 올린 경우 무한 새로고침이 되던 문제 방지) */
+  function currentUrlVersion() {
+    try {
+      var m = String((window.location && window.location.search) || "").match(/[?&]v=([^&]*)/);
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch (e) { return ""; }
+  }
 
   function versionFetchSupported() {
     try { return typeof fetch === "function"; } catch (e) { return false; }
@@ -17408,6 +17417,8 @@ body.is-work-mode #workHead{display:block}
         if (!v || v === BUILD_VERSION) return;
         VERSION_PENDING = v;
         if (isTypingNow()) { showUpdateBanner(v); return; }
+        /* 이미 이 버전으로 새로고침했는데도 화면이 옛 빌드라면 반복하지 않고 안내만 합니다 */
+        if (currentUrlVersion() === v) { showUpdateBanner(v); return; }
         toast("새 버전이 나왔습니다 · 최신 화면으로 새로고침합니다");
         try {
           if (typeof window.setTimeout === "function") { window.setTimeout(function () { reloadToLatest(v); }, 1100); }
@@ -20308,6 +20319,7 @@ body.is-work-mode #workHead{display:block}
       isWorkMode: function () { return MODE !== "customer"; },
       /* 2026-12-09 상부점 수수료·물량·직원 권한·제휴 문의·배포 버전 */
       buildVersion: function () { return BUILD_VERSION; },
+      currentUrlVersion: currentUrlVersion,
       feeCats: function () { return FEE_CATS; },
       feeCatOf: feeCatOf,
       feeCatKeyOf: feeCatKeyOf,
