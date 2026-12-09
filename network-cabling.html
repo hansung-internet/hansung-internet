@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>네트워크 공사·구내 배선·UTP 랜선 공사 | 한성정보통신</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon.png">
+<link rel="apple-touch-icon" href="./favicon.png">
+<meta name="description" content="건물·사무실 네트워크 공사와 구내 배선(UTP 랜선) 안내. Cat5e·Cat6 차이, 100M와 1기가를 가르는 배선, 단자함 정리와 스위치·PoE 구성, 포설 순서와 자주 하는 실수 5가지. 인터넷 가입과 함께 진행하면 일정이 한 번에 끝납니다. 전국 설치 · 1833-8859.">
+<meta name="keywords" content="네트워크 공사, 구내 배선, UTP 공사, 랜선 공사, 단자함 공사, 통신 공사, 사무실 네트워크, 건물 배선, Cat5e, Cat6, PoE 스위치, 랙 정리, 한성정보통신">
+<meta name="author" content="한성정보통신">
+<meta name="robots" content="index,follow">
+<meta name="naver-site-verification" content="f369365e2ac4af2df2251631bfc187338ec20994">
+<link rel="canonical" href="https://hansung-telecom.netlify.app/network-cabling.html">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hansung-telecom.netlify.app/network-cabling.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="한성정보통신">
+<meta property="og:title" content="네트워크 공사·구내 배선, 1기가를 살리는 배선 정리 | 한성정보통신">
+<meta property="og:description" content="Cat5e·Cat6 차이, 단자함 정리, PoE 스위치, 포설 순서와 실수 5가지. 인터넷 가입과 함께.">
+<meta property="og:image" content="https://hansung-telecom.netlify.app/img/cabling-angled.jpg">
+<meta property="og:image:alt" content="건물 복도 단자함 내부 배선 작업 — 한성정보통신 현장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="네트워크 공사·구내 배선·UTP 랜선 공사 | 한성정보통신">
+<meta name="twitter:description" content="배선이 1기가를 결정합니다. 단자함 정리부터 포설까지. 1833-8859.">
+<meta name="twitter:image" content="https://hansung-telecom.netlify.app/img/cabling-angled.jpg">
+<link rel="stylesheet" href="./subpage.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://hansung-telecom.netlify.app/#organization",
+      "name": "한성정보통신",
+      "alternateName": "Hansung Telecom",
+      "url": "https://hansung-telecom.netlify.app/",
+      "image": "https://hansung-telecom.netlify.app/logo.png",
+      "telephone": "+82-1833-8859",
+      "description": "건물·사무실 구내 배선과 단자함 정리, 인터넷·TV·CCTV 다회선 설치를 전국에서 진행하는 통신 업체입니다.",
+      "address": { "@type": "PostalAddress", "streetAddress": "봉서산샛길 65", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR" },
+      "areaServed": { "@type": "Country", "name": "대한민국" }
+    },
+    {
+      "@type": "Service",
+      "name": "구내 네트워크 공사·UTP 배선",
+      "serviceType": "건물·사무실 구내 배선 및 단자함 정리",
+      "provider": { "@id": "https://hansung-telecom.netlify.app/#organization" },
+      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "audience": { "@type": "Audience", "audienceType": "건물주, 시설 관리자, 사업자" },
+      "description": "UTP 케이블 포설, 단자함 교체·정리, 스위치·PoE 구성, 라벨링과 통과 테스트까지 진행합니다."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "한성정보통신", "item": "https://hansung-telecom.netlify.app/" },
+        { "@type": "ListItem", "position": 2, "name": "네트워크 공사·구내 배선", "item": "https://hansung-telecom.netlify.app/network-cabling.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="sp-top">
+  <div class="wrap sp-top-in">
+    <a class="sp-brand" href="./">
+      <span class="sp-brand-mark"><img src="./logo-128.png" alt="한성정보통신 로고"></span>
+      <span class="sp-brand-txt"><b>한성정보통신</b><small>전국 다회선 · 기업 인터넷</small></span>
+    </a>
+    <nav class="sp-nav" aria-label="주요 페이지">
+      <a href="./wonroom-multiline.html">원룸·오피스텔</a>
+      <a href="./motel-gosiwon-multiline.html">모텔·고시원</a>
+      <a href="./group-internet-faq.html">단체인터넷 Q&amp;A</a>
+      <a href="./corp-soho-internet.html">기업·소호</a>
+      <a href="./network-cabling.html" aria-current="page">네트워크 공사</a>
+    </nav>
+    <a class="sp-calc" href="./">3사 요금 계산기</a>
+    <a class="sp-call" href="tel:1833-8859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg><b>1833-8859</b></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="sp-hero">
+  <div class="wrap sp-hero-in">
+    <div>
+      <nav class="crumb" aria-label="위치">
+        <a href="./">한성정보통신</a><span>/</span>네트워크 공사·구내 배선
+      </nav>
+      <span class="eyebrow"><i></i>UTP 배선 · 단자함 · 랙 · PoE</span>
+      <h1>1기가를 넣어도 <em>방에서 100M</em>이 나오는 이유</h1>
+      <p class="sp-hero-sub">
+        회선은 통신사가 바꿔 주지만, 건물 안 배선은 아무도 바꿔 주지 않습니다.
+        단자함과 랜선을 먼저 정리하면 같은 요금으로 체감 속도가 달라집니다.
+      </p>
+      <div class="sp-hero-cta">
+        <a class="btn btn-primary" href="./">인터넷 가입과 함께 견적 받기</a>
+        <a class="btn btn-ghost" href="tel:1833-8859">현장 상담 1833-8859</a>
+      </div>
+      <div class="sp-hero-facts">
+        <span class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>단자함 정리</span>
+        <span class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>라벨링·통과 테스트</span>
+        <span class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>전국 현장</span>
+      </div>
+    </div>
+    <div class="sp-hero-art">
+      <figure>
+        <span class="tag">현장 스냅샷</span>
+        <img src="./img/cabling-angled.jpg" alt="건물 복도 단자함 내부 — 랜선과 단자 정리 작업" loading="eager" width="1000" height="1333">
+        <figcaption>복도 단자함. 배선이 이렇게 모여 있으면 회선 교체도, AS도 훨씬 빨라집니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sp-summary" aria-label="핵심 요약">
+  <div class="wrap sp-summary-in">
+    <div class="sum-item"><span class="sum-num">01</span><div><b>2쌍 전화선은 100M 한계</b><p>4가닥만 연결된 랜선은 1기가를 넣어도 100M까지만 나옵니다.</p></div></div>
+    <div class="sum-item"><span class="sum-num">02</span><div><b>구간 길이 90m</b><p>단자함에서 콘센트까지 90m를 넘으면 속도가 떨어집니다.</p></div></div>
+    <div class="sum-item"><span class="sum-num">03</span><div><b>라벨이 AS 비용을 줄입니다</b><p>호실별 라벨 하나로 장애 찾는 시간이 30분에서 5분으로 줄어듭니다.</p></div></div>
+  </div>
+</section>
+
+<div class="sp-body">
+  <div class="wrap">
+
+    <section class="sec" id="why">
+      <div class="sec-head"><span class="sec-no">01</span><h2>속도를 결정하는 건 회선보다 배선입니다</h2></div>
+      <div class="prose">
+        <p class="lead">통신사에서 1기가 회선을 넣어도, 건물 안 배선이 2쌍(4가닥) 전화선이면 방에서는 100M로 떨어집니다. <b>회선 요금은 1기가를 내면서 속도는 100M를 쓰는 구조</b>가 됩니다.</p>
+        <p>배선에서 성능을 결정하는 것은 세 가지입니다.</p>
+        <ul>
+          <li><b>케이블 등급</b> — Cat5e는 1기가까지, Cat6는 10기가를 짧은 구간에서 지원합니다. 신축·증설이라면 Cat6를 권합니다.</li>
+          <li><b>연결된 가닥 수</b> — 8가닥 전부 연결되어야 1기가가 나옵니다. 4가닥만 물린 포트는 100M 한계입니다.</li>
+          <li><b>구간 길이</b> — 단자함에서 콘센트까지 90m를 넘으면 감쇠가 생깁니다. 층마다 허브를 두는 이유가 여기에 있습니다.</li>
+        </ul>
+        <div class="warn"><b>흔한 오해:</b> "공유기를 좋은 걸로 바꾸면 빨라진다." 공유기가 아무리 좋아도 들어오는 배선이 100M면 결과는 100M입니다. 순서는 <b>배선 → 스위치 → 공유기</b>입니다.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="cabinet">
+      <div class="sec-head"><span class="sec-no">02</span><h2>단자함에 무엇이 들어가야 하나</h2></div>
+      <div class="prose">
+        <p class="lead">단자함은 건물의 심장입니다. 여기에 무엇이 들어가느냐에 따라 <b>호실별 장애 격리</b>가 가능한지가 결정됩니다.</p>
+        <ul>
+          <li><b>인입 구분</b> — 통신사 인입선과 건물 내부 배선을 분리해 표시합니다. 어느 회선이 어디로 가는지 적어 두면 이후 교체가 쉬워집니다.</li>
+          <li><b>스위치(허브)</b> — 호실 수가 포트보다 많으면 스위치가 필요합니다. 8포트·16포트·24포트 중 호실 수에 맞춰 고릅니다.</li>
+          <li><b>PoE</b> — CCTV·무선 AP·출입 단말은 전원도 함께 보내는 PoE로 배선하면 콘센트 공사가 줄어듭니다.</li>
+          <li><b>라벨</b> — 호실 번호를 케이블과 포트 양쪽에 붙입니다. 이 작업 하나가 이후 모든 AS를 빠르게 만듭니다.</li>
+          <li><b>통풍</b> — 밀폐된 함 안에 공유기를 넣으면 여름에 다운됩니다. 발열이 있는 장비는 환기 구멍 위치를 확인합니다.</li>
+        </ul>
+      </div>
+      <div class="fig2">
+        <figure>
+          <img src="./img/hall-cabinet.jpg" alt="복도 벽면 단자함 내부 — 스위치와 랜선, 단자 정리" loading="lazy" width="900" height="1200">
+          <figcaption>층별 단자함에 스위치를 두면 한 호실 장애가 전관으로 번지지 않습니다.</figcaption>
+        </figure>
+        <figure>
+          <img src="./img/cabling-closed.jpg" alt="복도에 설치된 스테인리스 단자함 외함" loading="lazy" width="900" height="1044">
+          <figcaption>외함 크기가 여유 있어야 스위치·공유기를 안전하게 넣을 수 있습니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <h3>단자함 사진 3장이면 공사 범위가 나옵니다</h3>
+      <p>외함·내부·호실 단자를 보내 주시면 필요한 자재와 일정을 먼저 정리해 드립니다. 인터넷 가입과 함께 진행하면 방문이 한 번으로 끝납니다.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="./">인터넷·공사 함께 견적</a>
+        <a class="btn btn-ghost" href="tel:1833-8859">1833-8859 상담</a>
+      </div>
+      <p class="tel">상담 10:00~21:00 · <b>1833-8859</b></p>
+    </div>
+
+    <section class="sec" id="order">
+      <div class="sec-head"><span class="sec-no">03</span><h2>공사 순서 — 답사에서 테스트까지</h2></div>
+      <div class="prose">
+        <ol>
+          <li><b>현장 답사·도면 확인</b> — 호실 수, 층수, 배관 유무, 기존 단자함 위치를 확인합니다. 도면이 없으면 사진과 실측으로 대체합니다.</li>
+          <li><b>배관·몰딩 계획</b> — 기존 배관을 쓸 수 있으면 그대로, 없으면 몰딩이나 천장 배관을 잡습니다. 인테리어 일정과 맞추는 것이 중요합니다.</li>
+          <li><b>케이블 포설</b> — 호실별로 케이블을 넣고 단자함까지 모읍니다. 이때 호실 번호를 케이블에 미리 적습니다.</li>
+          <li><b>단자 작업·라벨링</b> — 콘센트와 단자함 양쪽을 종단하고 라벨을 붙입니다.</li>
+          <li><b>통과 테스트</b> — 케이블 테스터로 8가닥 연결과 속도를 확인합니다. 1기가가 안 나오는 포트는 이 단계에서 잡아냅니다.</li>
+          <li><b>장비 세팅</b> — 스위치·공유기·AP를 배치하고 SSID·채널·속도 상한을 설정합니다.</li>
+        </ol>
+        <div class="note"><b>공사 기간은 규모에 따라 다릅니다.</b> 10호실 이하 단자함 정리는 반나절~하루, 20호실 이상 전관 포설은 2~5일이 일반적입니다. 인테리어와 함께 진행하면 천장·벽 마감 전에 끝낼 수 있어 비용이 줄어듭니다.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="mistakes">
+      <div class="sec-head"><span class="sec-no">04</span><h2>현장에서 자주 보는 실수 5가지</h2></div>
+      <div class="prose">
+        <ol>
+          <li><b>4가닥만 연결된 포트</b> — 전화선 2쌍을 그대로 랜선으로 쓴 경우입니다. 1기가 회선을 넣어도 100M가 나옵니다. 단자 작업만 다시 해도 해결되는 경우가 많습니다.</li>
+          <li><b>단자함에 공유기만 넣고 스위치를 안 둔 경우</b> — 포트가 모자라 호실 일부가 빠집니다. 8포트 공유기 하나로 20호실을 감당하려다 생기는 문제입니다.</li>
+          <li><b>라벨 없는 배선</b> — 한 호실을 고치려면 전관을 다시 따야 합니다. AS 시간이 몇 배로 늘어납니다.</li>
+          <li><b>복도 AP 하나로 전 층 덮기</b> — 콘크리트 벽과 문 때문에 객실 안 신호가 절반으로 떨어집니다. 객실별 AP가 답입니다.</li>
+          <li><b>전원·통신 같은 배관 사용</b> — 전기 노이즈로 속도가 떨어지고 화재 위험도 있습니다. 통신은 별도 배관이 원칙입니다.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="cost">
+      <div class="sec-head"><span class="sec-no">05</span><h2>비용은 무엇으로 정해지나</h2></div>
+      <div class="prose">
+        <p class="lead">구내 배선 공사는 정찰제가 아닙니다. 같은 20호실이라도 <b>층수, 배관 유무, 케이블 길이, 단자함 교체 여부</b>에 따라 금액이 달라집니다.</p>
+        <ul>
+          <li><b>포인트 수</b> — 콘센트(단자) 하나를 기준으로 계산합니다. 호실당 1~2포인트가 일반적입니다.</li>
+          <li><b>배관·몰딩</b> — 기존 배관을 쓸 수 있으면 비용이 크게 줄고, 새로 뚫어야 하면 늘어납니다.</li>
+          <li><b>자재</b> — Cat5e와 Cat6, PoE 스위치 유무에 따라 차이가 납니다.</li>
+          <li><b>단자함 교체</b> — 외함을 새로 달면 자재·철거 비용이 추가됩니다.</li>
+        </ul>
+        <p>그래서 견적은 답사 후에 확정하는 것이 정확합니다. 다만 사진과 호실 수만으로도 <b>예상 범위</b>는 먼저 알려 드릴 수 있습니다.</p>
+        <div class="note"><b>인터넷 가입과 공사를 함께 하면</b> 통신사 설치 기사 방문과 배선 공사가 한 번에 끝나고, 문제가 생겼을 때 책임 소재도 한 곳으로 모입니다. 회선 교체 예정이 있다면 공사 일정을 먼저 잡는 편이 좋습니다.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="sec-head"><span class="sec-no">06</span><h2>공사 전에 자주 받는 질문</h2></div>
+      <div class="qa">
+        <details open>
+          <summary><span class="q">Q</span>기존 랜선을 그대로 쓰고 회선만 바꿀 수 있나요?<svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>됩니다. 단, 8가닥이 모두 연결되어 있고 Cat5e 이상이어야 1기가가 나옵니다. 단자함 사진과 콘센트 사진을 보내 주시면 교체 없이 가능한지 먼저 판단해 드립니다.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>영업·거주 중에 공사할 수 있나요?<svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>대부분 가능합니다. 층별·호실별로 나눠 진행하고, 소음이 큰 작업은 오전 시간대에 배치합니다. 객실·매장 사용 시간을 미리 알려 주시면 그에 맞춰 순서를 짭니다.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>공사만 따로 의뢰할 수 있나요?<svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>가능합니다. 기존 통신사를 그대로 쓰시면서 배선·단자함만 정리하는 경우도 많습니다. 다만 회선 교체 예정이 있으면 함께 하는 편이 방문 횟수와 비용 면에서 유리합니다.</p></div>
+        </details>
+        <details>
+          <summary><span class="q">Q</span>CCTV·출입 단말도 같이 배선할 수 있나요?<svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="a"><p>가능합니다. 카메라·AP는 PoE로 배선하면 전원 콘센트를 따로 만들 필요가 없습니다. 카메라 대수와 위치를 알려 주시면 스위치 용량과 배선 계획을 함께 잡습니다.</p></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="related">
+      <h2>함께 보면 좋은 페이지</h2>
+      <div class="rel-grid">
+        <a class="rel" href="./wonroom-multiline.html"><b>원룸·오피스텔 다회선</b><small>단자함 점검부터 교체 일정까지</small></a>
+        <a class="rel" href="./corp-soho-internet.html"><b>기업용·오피스넷·소호</b><small>사무실 상품과 고정IP</small></a>
+        <a class="rel" href="./"><b>3사 요금 계산기</b><small>회선 요금 바로 계산</small></a>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="sp-foot">
+  <div class="wrap sp-foot-in">
+    <div>
+      <b>한성정보통신</b>
+      원룸·오피스텔·모텔·호텔·펜션·고시원 다회선 인터넷·TV<br>
+      공장·회사·사무실 기업용 인터넷 · 전국 설치 · 전 통신사
+      <p class="fine">사업자등록번호 163-75-00390 · 충남 천안시 서북구 봉서산샛길 65<br>상담 10:00~21:00 · 대표전화 <span class="tel">1833-8859</span></p>
+    </div>
+    <div>
+      <b>키워드 페이지</b>
+      <div class="fnav">
+        <a href="./wonroom-multiline.html">원룸·오피스텔 다회선</a>
+        <a href="./motel-gosiwon-multiline.html">모텔·고시원·기숙사</a>
+        <a href="./group-internet-faq.html">단체인터넷 Q&amp;A</a>
+        <a href="./corp-soho-internet.html">기업용·오피스넷·소호</a>
+        <a href="./network-cabling.html">네트워크 공사·구내 배선</a>
+      </div>
+    </div>
+    <div>
+      <b>바로가기</b>
+      <div class="fnav">
+        <a href="./">3사 요금 계산기</a>
+        <a href="tel:1833-8859">전화 상담 1833-8859</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sp-dock">
+  <a class="d1" href="tel:1833-8859"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>전화 상담</a>
+  <a class="d2" href="./">요금 계산기</a>
+</div>
+</body>
+</html>

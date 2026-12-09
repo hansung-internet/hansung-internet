@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hansung-internet.github.io/hansung-internet/sitemap.xml
+Sitemap: https://hansung-telecom.netlify.app/sitemap.xml
