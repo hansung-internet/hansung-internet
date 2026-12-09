@@ -5291,12 +5291,7 @@ body.is-work-mode #workHead{display:block}
     <button type="button" class="modal-x" data-pin-close aria-label="닫기">×</button>
     <p class="modal-kicker" id="pinKicker">협력점 모드</p>
     <h2 id="pinTitle">협력점 모드 입장</h2>
-    <p class="modal-desc" id="pinDesc">협력점 코드를 입력하세요. 파트너·관리자 코드도 자동으로 구분됩니다.</p>
-    <div class="gate-tabs pin-roles" id="pinRoles" role="group" aria-label="관계자 선택">
-      <button type="button" role="tab" data-pin-role="sales" aria-selected="true">협력점</button>
-      <button type="button" role="tab" data-pin-role="agency" aria-selected="false">파트너</button>
-      <button type="button" role="tab" data-pin-role="admin" aria-selected="false">관리자</button>
-    </div>
+    <p class="modal-desc" id="pinDesc">협력점 이름(실명)과 부여받은 고유코드를 입력하세요.</p>
     <div class="conv-strip compact" aria-label="한성정보통신 협력점·파트너 편의 시스템">
       <p class="conv-title"><span class="conv-dot" aria-hidden="true"></span>한성정보통신 협력점·파트너 전용 편의 시스템</p>
       <ul class="conv-list">
@@ -5314,30 +5309,26 @@ body.is-work-mode #workHead{display:block}
 
     <div class="gate-view" id="gateLogin">
       <form id="pinForm" novalidate>
-        <label class="lead-field" id="pinNameField" style="margin-top:12px"><span>이름 (선택 · 등록된 실명 확인)</span>
-          <input type="text" id="pinName" autocomplete="name" placeholder="가입한 실명"></label>
+        <label class="lead-field" id="pinNameField" style="margin-top:12px"><span id="pinNameLabel">이름 (실명) *</span>
+          <input type="text" id="pinName" autocomplete="name" placeholder="등록한 실명"></label>
         <div class="pin-field">
-          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="접속코드 4~8자리" aria-label="접속코드 4~8자리">
+          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="부여받은 고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
         </div>
-        <p class="pin-hint" id="pinHint"><b>협력점</b> · <b>파트너</b> · <b>관리자</b> 코드 중 어느 것을 넣어도 자동으로 맞는 화면으로 들어갑니다.</p>
+        <p class="pin-hint" id="pinHint"><b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 대표 마스터 코드는 이름 없이 바로 들어갑니다.</p>
         <p class="pin-err" id="pinErr" role="alert"></p>
-        <button type="submit" class="btn btn-solid">입장하기</button>
+        <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
       <button type="button" class="rep-apply-link" id="repApplyOpen">처음이신가요? 신규 협력점 회원가입</button>
-      <p class="modal-foot">승인된 개인 접속코드만 입장할 수 있습니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+      <p class="modal-foot">승인된 본인 고유코드만 입장할 수 있습니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
-      <form id="agencyForm" novalidate>
-        <label class="lead-field" style="margin-top:12px"><span>파트너 선택</span>
-          <select id="agencyPickSelect"></select></label>
-        <label class="lead-field" style="margin-top:8px"><span>파트너 PIN (4자리)</span>
-          <input type="password" id="agencyPin" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="파트너 PIN"></label>
-        <p class="pin-err" id="agencyPinErr" role="alert"></p>
-        <button type="submit" class="btn btn-solid">파트너 모드 입장</button>
-      </form>
-      <button type="button" class="rep-apply-link" id="agencyBackLogin">협력점 로그인으로 돌아가기</button>
-      <p class="modal-foot">파트너 PIN은 관리자 [정책·보안 설정]에서 바꿀 수 있습니다. 기본 PIN은 <b>8859</b>입니다.</p>
+      <p class="pin-hint" id="agencyPickHint">대표 마스터 코드로 입장합니다. 어느 상부점(파트너)으로 들어갈지 선택하세요.</p>
+      <label class="lead-field" style="margin-top:8px"><span>상부점(파트너) 선택 *</span>
+        <select id="agencyPickSelect"></select></label>
+      <p class="pin-err" id="agencyPinErr" role="alert"></p>
+      <button type="button" class="btn btn-solid" id="agencyPickGo">이 상부점으로 입장</button>
+      <button type="button" class="rep-apply-link" id="agencyBackLogin">이전 화면으로</button>
     </div>
 
     <div class="gate-view" id="gateSignup" hidden>
@@ -5522,7 +5513,7 @@ body.is-work-mode #workHead{display:block}
     </ul>
     <div class="detail-gate-actions">
       <button type="button" class="btn btn-solid" id="gateConsult">연락처 남기고 바로 보기</button>
-      <button type="button" class="btn btn-outline" id="gateLogin">협력점·관리자 로그인</button>
+      <button type="button" class="btn btn-outline" id="gateLoginOpenBtn">협력점·관리자 로그인</button>
     </div>
     <p class="modal-foot">남긴 연락처는 견적 안내 목적으로만 사용합니다 · 대표번호 1833-8859</p>
   </div>
@@ -5816,6 +5807,47 @@ body.is-work-mode #workHead{display:block}
       notice: "표시 요금은 3년 약정·VAT 포함 기준입니다. 설치비와 지원금은 현장 조건과 상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.",
       sohoNotice: "표시 요금은 LG U+ SOHO·오피스넷 3년 약정 VAT 포함 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다."
     },
+    /* 가정용 1가구 간편견적 요금 — 3년 약정 · VAT 포함 · 와이파이(AP) 포함 기준
+       · 본사 공식 요율표(2026-12) 그대로입니다. 다회선(multi) 단가와 섞지 마세요.
+       · inet = 인터넷 단독, tv[속도][등급] = 인터넷 + TV 1대(대표 셋탑 포함)
+       · install = 신규 설치 1회성 출동비(VAT 포함) — 인터넷 단독 / 인터넷+TV
+       · phone = 070 일반형 월 요금(VAT 포함) — 고급형(센트릭스)은 3,300원
+       · stb = 대표 셋탑 포함가에서 4K 셋탑으로 올릴 때 더하는 금액 */
+    home: {
+      lg: {
+        inet: { "100M": 22000, "500M": 33000, "1G": 38500 },
+        tv: {
+          "100M": { value: 39600, basic: 40700, premium: 42900 },
+          "500M": { value: 45100, basic: 46200, premium: 48400 },
+          "1G": { value: 50600, basic: 51700, premium: 53900 }
+        },
+        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        phone: 2200,
+        install: { inet: 36300, tv: 56100 }
+      },
+      sk: {
+        inet: { "100M": 23100, "500M": 34100, "1G": 39600 },
+        tv: {
+          "100M": { value: 36300, basic: 39600, premium: 42900 },
+          "500M": { value: 42900, basic: 46200, premium: 49500 },
+          "1G": { value: 48400, basic: 51700, premium: 55000 }
+        },
+        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        phone: 0,
+        install: { inet: 36300, tv: 56100 }
+      },
+      kt: {
+        inet: { "100M": 23100, "500M": 34100, "1G": 38500 },
+        tv: {
+          "100M": { value: 41800, basic: 42900, premium: 46200 },
+          "500M": { value: 47300, basic: 48400, premium: 51700 },
+          "1G": { value: 51700, basic: 52800, premium: 56100 }
+        },
+        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        phone: 0,
+        install: { inet: 36000, tv: 60200 }
+      }
+    },
     /* 소호 · 오피스넷 상품별 요금 (VAT 포함 · 3년 약정) — 관리자 화면에서 수정 */
     sohoCompare: {
       /* LG U+ 소호 — 일반 / 결제안심 / 안심보상 (VAT 포함 · 3년 약정) */
@@ -5832,7 +5864,7 @@ body.is-work-mode #workHead{display:block}
         safe: { "100M": 30800, "500M": 36300, "1G": 41800 },
         bundle: { "100M": 25300, "500M": 30800, "1G": 36300 }
       },
-      phone: { "일반형": 2200, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 8800 },
+      phone: { "일반형": 2200, "고급형": 3300, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 8800 },
       tv: { "실속형": 12000, "기본형": 13000, "프리미엄": 15000 },
       cctv: 13200
     },
@@ -5840,12 +5872,13 @@ body.is-work-mode #workHead{display:block}
       lg: {
         "100M": { flow: 30800, fixed: 41800 }, "500M": { flow: 44000, fixed: 49500 },
         "1G": { flow: 49500, fixed: 60500 }, "2.5G": { flow: 55000, fixed: 60500 },
-        "5G": { flow: 77000, fixed: 77000 }, "10G": { flow: 110000, fixed: 110000 },
+        "5G": { flow: 77000, fixed: 77000 }, "10G": { flow: 110000, fixed: 115500 },
         "100M_2": { flow: 27500, fixed: 38500 }, "500M_2": { flow: 38500, fixed: 44000 }, "1G_2": { flow: 44000, fixed: 55000 }
       },
       kt: {
         "100M": { flow: 30800, fixed: 41800 }, "500M": { flow: 44000, fixed: 49500 },
-        "1G": { flow: 49500, fixed: 55000 }, "2.5G": { flow: 55000, fixed: 60500 }
+        "1G": { flow: 49500, fixed: 55000 }, "2.5G": { flow: 55000, fixed: 60500 },
+        "5G": { flow: 77000, fixed: 82500 }, "10G": { flow: 110000, fixed: 115500 }
       },
       sk: {
         "100M": { flow: 30800, fixed: 44000 }, "500M": { flow: 44000, fixed: 49500 },
@@ -6261,50 +6294,57 @@ body.is-work-mode #workHead{display:block}
     return !(CONFIG.policy && CONFIG.policy.allowMasterSalesPin === false);
   }
 
-  function applyGateHead() {
-    var admin = (PIN_TARGET === "admin");
-    var agency = (PIN_TARGET === "agency");
-    if ($("pinKicker")) $("pinKicker").textContent = admin ? "관리자 전용" : (agency ? "파트너 전용" : "협력점 모드");
-    if ($("pinTitle")) $("pinTitle").textContent = admin
-      ? "관리자 모드 입장"
-      : (agency ? "파트너(상부점) 입장"
-        : (GATE_TAB === "signup" ? "신규 협력점 회원가입" : "협력점 모드 입장"));
-    if ($("pinDesc")) $("pinDesc").textContent = admin
-      ? "관리자 코드를 입력하세요. 본사 총괄 관리 콘솔이 열립니다."
-      : (agency
-        ? "파트너 코드를 입력하세요. 배정된 접수 건과 정산서를 바로 확인할 수 있습니다."
-        : (GATE_TAB === "signup"
-          ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
-          : "협력점 코드 또는 승인된 개인코드를 입력하세요. 어느 코드든 자동으로 맞는 화면으로 들어갑니다."));
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pin-role]"), function (b) {
-      var r = b.getAttribute("data-pin-role");
-      var on = admin ? r === "admin" : (agency ? r === "agency" : r === "sales");
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    if ($("pinHint")) {
-      $("pinHint").innerHTML = admin
-        ? "<b>관리자 코드</b>를 입력하세요. 본사에서 안내받은 코드만 열립니다."
-        : (agency
-          ? "<b>파트너 코드</b>를 입력하세요. 상부점으로 바로 입장합니다."
-          : "<b>협력점 코드</b>(공용 또는 승인된 개인코드)를 입력하세요. <b>파트너·관리자</b> 코드를 넣어도 자동으로 맞는 화면으로 들어갑니다.");
+  /* 역할별 입장 창 — 통합 자동분기 없이 각 창은 자기 역할 코드만 받습니다.
+     대표 마스터 코드(관리자 PIN · 기본 0701)만 세 창 모두에서 통합니다. */
+  var ROLE_HEAD = {
+    sales: {
+      kicker: "협력점 모드", title: "협력점(하부점) 입장",
+      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 대표 마스터 코드는 이름 없이 바로 들어갑니다.",
+      name: "협력점 이름 (실명) *", ph: "등록한 실명",
+      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 대표 마스터 코드는 이름 없이 바로 들어갑니다."
+    },
+    agency: {
+      kicker: "파트너(상부점) 전용", title: "파트너(상부점) 입장",
+      desc: "상부점 이름(담당자명)과 상부점 고유코드를 입력하세요. 대표 마스터 코드는 이름 없이 바로 들어갑니다.",
+      name: "상부점 이름 · 담당자명 *", ph: "예: 한빛상부점 김OO",
+      hint: "<b>상부점 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·직원 코드는 이 창에서 쓸 수 없습니다."
+    },
+    admin: {
+      kicker: "관리자 전용", title: "관리자 입장",
+      desc: "관리자·직원 이름과 고유코드를 입력하세요. 총괄 관리자는 대표 마스터 코드로 이름 없이 바로 들어옵니다.",
+      name: "관리자·직원 이름 *", ph: "등록한 이름",
+      hint: "<b>관리자·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·상부점 코드는 이 창에서 쓸 수 없습니다."
     }
+  };
+
+  function applyGateHead() {
+    var role = PIN_TARGET || "sales";
+    var h = ROLE_HEAD[role] || ROLE_HEAD.sales;
+    var signup = (role === "sales" && GATE_TAB === "signup");
+    if ($("pinKicker")) $("pinKicker").textContent = signup ? "협력점 모드" : h.kicker;
+    if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 협력점 회원가입" : h.title;
+    if ($("pinDesc")) $("pinDesc").textContent = signup
+      ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
+      : h.desc;
+    if ($("pinNameLabel")) $("pinNameLabel").textContent = h.name;
+    if ($("pinName")) $("pinName").setAttribute("placeholder", h.ph);
+    if ($("pinHint")) $("pinHint").innerHTML = signup
+      ? "이름·연락처·정산계좌·증빙서류를 등록하면 관리자 확인 후 고유코드가 부여됩니다."
+      : h.hint;
   }
 
   function selectGateTab(name) {
-    GATE_TAB = (name === "signup") ? "signup" : "login";
+    var role = PIN_TARGET || "sales";
+    GATE_TAB = (name === "signup" && role === "sales") ? "signup" : "login";
     Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-gate-tab") === GATE_TAB ? "true" : "false");
     });
-    var admin = (PIN_TARGET === "admin");
-    var agencyNow = (PIN_TARGET === "agency");
-    if ($("gateTabs")) $("gateTabs").hidden = admin || agencyNow;
+    if ($("gateTabs")) $("gateTabs").hidden = (role !== "sales");
     if ($("gateAgency")) $("gateAgency").hidden = true;
-    if ($("gateLogin")) $("gateLogin").hidden = admin ? false : (GATE_TAB !== "login");
-    if ($("gateSignup")) $("gateSignup").hidden = admin ? true : (GATE_TAB !== "signup");
-    if ($("pinCard")) $("pinCard").classList.toggle("wide", !admin && GATE_TAB === "signup");
-    if ($("repApplyOpen")) $("repApplyOpen").hidden = admin || agencyNow;
-    if ($("pinRoles")) $("pinRoles").hidden = admin;
-    if ($("pinNameField")) $("pinNameField").hidden = admin || agencyNow;
+    if ($("gateLogin")) $("gateLogin").hidden = (GATE_TAB !== "login");
+    if ($("gateSignup")) $("gateSignup").hidden = (GATE_TAB !== "signup");
+    if ($("pinCard")) $("pinCard").classList.toggle("wide", GATE_TAB === "signup");
+    if ($("repApplyOpen")) $("repApplyOpen").hidden = (GATE_TAB === "signup");
     applyGateHead();
   }
 
@@ -6313,13 +6353,14 @@ body.is-work-mode #workHead{display:block}
     GATE_TAB = "login";
     selectGateTab("login");
     if ($("pinErr")) $("pinErr").textContent = "";
+    if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     if ($("pinInput")) $("pinInput").value = "";
     if ($("pinName")) $("pinName").value = "";
     if ($("pinModal")) $("pinModal").hidden = false;
     document.body.classList.add("modal-open");
     setTimeout(function () {
       try {
-        var f = (GATE_TAB === "login") ? $("pinInput") : $("applyName");
+        var f = (GATE_TAB === "login") ? $("pinName") : $("applyName");
         if (f) f.focus();
       } catch (e) {}
     }, 40);
@@ -7399,61 +7440,170 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  /* 접속코드 한 칸에서 자동 분기 — 관리자(0701) · 파트너(8859) · 협력점(1225/개인코드) */
-  function enterWithCode(v) {
-    v = digits(String(v || ""));
-    if (!v) return false;
-    if (pinMatches("admin", v)) {
+  /* ============================================================
+     접속코드 — 이름 + 고유코드 매칭 · 역할별 창 분리
+     · 대표 마스터 코드(관리자 PIN · 기본 0701): 세 창 모두에서 이름 없이 입장
+     · 협력점 고유코드 → 협력점 창 · 상부점 고유코드 → 파트너 창 · 직원 고유코드 → 관리자 창
+     · 모든 개별 코드는 서로 겹치지 않습니다(codeTaken).
+     ============================================================ */
+  function normName(s) {
+    return String(s == null ? "" : s).replace(/\s+/g, "").toLowerCase();
+  }
+
+  function nameMatches(input, stored) {
+    var a = normName(input), b = normName(stored);
+    if (!a || !b) return false;
+    return a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+  }
+
+  /* 이 코드를 이미 누가 쓰고 있는지 — skip: { type:'partner'|'staff'|'upstream', id } */
+  function codeTaken(code, skip) {
+    var c = digits(String(code == null ? "" : code));
+    skip = skip || {};
+    if (!c) return "";
+    if (pinMatches("admin", c)) return "대표 마스터 코드";
+    if (pinMatches("sales", c)) return "협력점 공용 코드";
+    if (agencyPinMatches(c)) return "파트너 공용 코드";
+    var p = partnerByCode(c);
+    if (p && !(skip.type === "partner" && skip.id === p.id)) return "협력점 " + p.name;
+    var st = staffByCode(c);
+    if (st && !(skip.type === "staff" && skip.id === st.id)) return "직원 " + st.name;
+    var u = upstreamByCode(c);
+    if (u && !(skip.type === "upstream" && skip.id === u.id)) return "상부점 " + u.name;
+    return "";
+  }
+
+  function genUniqueCode(len, skip) {
+    len = Math.max(4, Math.min(8, Number(len) || 4));
+    for (var i = 0; i < 500; i++) {
+      var n = "";
+      for (var j = 0; j < len; j++) n += String(Math.floor(Math.random() * 10));
+      if (n.charAt(0) === "0") n = "2" + n.slice(1);
+      if (!codeTaken(n, skip)) return n;
+    }
+    for (var k = 1001; k < 99999999; k++) {
+      var s = String(k);
+      if (s.length >= len && !codeTaken(s, skip)) return s.slice(-Math.max(len, 4));
+    }
+    return "";
+  }
+
+  function pinMatchesMaster(v) { return pinMatches("admin", v); }
+
+  function enterAsMaster(role) {
+    if (role === "admin") {
       closePin();
       clearStaffSession();
       setMode("admin");
-      toast("관리자 모드로 입장했습니다");
+      toast("총괄 관리자(마스터) 모드로 입장했습니다");
       resumeGatePending();
       return true;
     }
-    var st = staffByCode(v);
-    if (st) {
-      if (st.active === false) { pinError("사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요."); return false; }
-      closePin();
-      setStaffSession(st);
-      setMode("admin");
-      toast(st.name + " " + st.role + " 계정으로 입장했습니다");
-      resumeGatePending();
-      return true;
+    if (role === "agency") {
+      if (!UPSTREAMS.length) { pinError("등록된 상부점(파트너)이 없습니다. 관리자에게 등록을 요청하세요."); return false; }
+      if (UPSTREAMS.length > 1) return promptAgencyPick("master");
+      setActiveAgency(UPSTREAMS[0].id);
+      var okA = enterAgencyMode();
+      if (okA !== false) resumeGatePending();
+      return okA;
     }
-    if (agencyPinMatches(v)) {
-      PIN_TARGET = "agency";
-      if (UPSTREAMS.length > 1) return promptAgencyPick(v);
-      setActiveAgency(UPSTREAMS.length ? UPSTREAMS[0].id : "");
-      var okAgency = enterAgencyMode();
-      if (okAgency !== false) resumeGatePending();
-      return okAgency;
-    }
-    var rep = null;
+    closePin();
+    setActiveRep(null);
+    clearStaffSession();
+    setMode("sales");
+    toast("마스터 확인 모드(협력점 화면)로 입장했습니다");
+    resumeGatePending();
+    return true;
+  }
+
+  function enterSalesByNameCode(v, typedName) {
+    if (staffByCode(v)) { pinError("직원(관리자) 고유코드는 관리자 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (upstreamByCode(v)) { pinError("상부점 고유코드는 파트너 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (agencyPinMatches(v)) { pinError("파트너 공용 코드는 파트너 입장 창에서만 쓸 수 있습니다."); return false; }
     if (pinMatches("sales", v)) {
       if (!masterSalesPinAllowed()) {
         pinError("공용 협력점 코드 사용이 중지되었습니다. 관리자에게 승인받은 개인 접속코드를 입력하세요.");
         return false;
       }
-    } else {
-      rep = partnerByCode(v);
-      if (!rep) {
-        pinError("등록되지 않은 접속코드입니다. 코드를 다시 확인하거나 [신규 협력점 회원가입]으로 신청하세요.");
-        return false;
-      }
-      var typedName = String($("pinName") ? $("pinName").value : "").trim();
-      if (typedName && String(rep.name || "").indexOf(typedName) < 0) {
-        pinError("이름과 접속코드가 일치하지 않습니다. 이름을 비우거나 가입한 실명을 정확히 입력하세요.");
-        return false;
-      }
-      if (rep.status !== "active") { pinError(partnerBlockText(rep)); return false; }
+      closePin();
+      setActiveRep(null);
+      setMode("sales");
+      toast("협력점 모드로 입장했습니다");
+      resumeGatePending();
+      return true;
+    }
+    var rep = partnerByCode(v);
+    if (!rep) {
+      pinError("등록되지 않은 협력점 고유코드입니다. 코드를 다시 확인하거나 [신규 협력점 회원가입]으로 신청하세요.");
+      return false;
+    }
+    if (rep.status !== "active") { pinError(partnerBlockText(rep)); return false; }
+    if (!typedName) { pinError("협력점 이름(실명)을 함께 입력해 주세요."); return false; }
+    if (!nameMatches(typedName, rep.name)) {
+      pinError("이름과 고유코드가 일치하지 않습니다. 가입한 실명을 정확히 입력하세요.");
+      return false;
     }
     closePin();
-    setActiveRep(rep || null);
+    setActiveRep(rep);
     setMode("sales");
-    toast(rep ? rep.name + " 계정으로 입장했습니다" : "협력점 모드로 입장했습니다");
+    toast(rep.name + " 계정으로 입장했습니다");
     resumeGatePending();
     return true;
+  }
+
+  function enterAgencyByNameCode(v, typedName) {
+    if (staffByCode(v)) { pinError("직원(관리자) 고유코드는 관리자 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (partnerByCode(v)) { pinError("협력점 고유코드는 협력점 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (pinMatches("sales", v)) { pinError("협력점 공용 코드는 협력점 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (agencyPinMatches(v)) {
+      if (!UPSTREAMS.length) { pinError("등록된 상부점(파트너)이 없습니다. 관리자에게 등록을 요청하세요."); return false; }
+      if (UPSTREAMS.length > 1) return promptAgencyPick("shared");
+      setActiveAgency(UPSTREAMS[0].id);
+      var okS = enterAgencyMode();
+      if (okS !== false) resumeGatePending();
+      return okS;
+    }
+    var u = upstreamByCode(v);
+    if (!u) { pinError("등록되지 않은 상부점 고유코드입니다. 본사에 코드를 확인하세요."); return false; }
+    if (!typedName) { pinError("상부점 이름(담당자명)을 함께 입력해 주세요."); return false; }
+    if (!nameMatches(typedName, u.name) && !nameMatches(typedName, u.contact)) {
+      pinError("상부점 이름과 고유코드가 일치하지 않습니다.");
+      return false;
+    }
+    setActiveAgency(u.id);
+    var okU = enterAgencyMode();
+    if (okU !== false) resumeGatePending();
+    return okU;
+  }
+
+  function enterAdminByNameCode(v, typedName) {
+    if (partnerByCode(v) || upstreamByCode(v) || agencyPinMatches(v) || pinMatches("sales", v)) {
+      pinError("이 창은 관리자 전용입니다. 관리자·직원 고유코드를 입력하세요.");
+      return false;
+    }
+    var st = staffByCode(v);
+    if (!st) { pinError("등록되지 않은 관리자·직원 고유코드입니다."); return false; }
+    if (st.active === false) { pinError("사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요."); return false; }
+    if (!typedName) { pinError("관리자·직원 이름을 함께 입력해 주세요."); return false; }
+    if (!nameMatches(typedName, st.name)) { pinError("이름과 고유코드가 일치하지 않습니다."); return false; }
+    closePin();
+    setStaffSession(st);
+    setMode("admin");
+    toast(st.name + " " + st.role + " 계정으로 입장했습니다");
+    resumeGatePending();
+    return true;
+  }
+
+  /* 입장 — 역할 창(PIN_TARGET)에 따라 검사 규칙이 다릅니다 */
+  function enterWithCode(v, nameArg) {
+    v = digits(String(v || ""));
+    if (!v) return false;
+    var role = PIN_TARGET || "sales";
+    var typedName = String(nameArg != null ? nameArg : ($("pinName") ? $("pinName").value : "")).trim();
+    if (pinMatchesMaster(v)) return enterAsMaster(role);
+    if (role === "admin") return enterAdminByNameCode(v, typedName);
+    if (role === "agency") return enterAgencyByNameCode(v, typedName);
+    return enterSalesByNameCode(v, typedName);
   }
 
   function setMode(m) {
@@ -7501,7 +7651,7 @@ body.is-work-mode #workHead{display:block}
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
-    if (m === "admin") { fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); }
+    if (m === "admin") { fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); renderMasterCodeNote(); }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
     if ($("partnerBoard")) $("partnerBoard").hidden = !agency;
@@ -9172,7 +9322,7 @@ body.is-work-mode #workHead{display:block}
       closeGate();
       openConsult(null);
     });
-    if ($("gateLogin")) $("gateLogin").addEventListener("click", function () {
+    if ($("gateLoginOpenBtn")) $("gateLoginOpenBtn").addEventListener("click", function () {
       closeGate();
       openPin("sales");
     });
@@ -9239,45 +9389,65 @@ body.is-work-mode #workHead{display:block}
   var STB_LABEL = { "uhd4": "UHD4", "4k3": "4K3", "hd": "HD", "none": "없음" };
   var INSTALL_LABEL = { "new": "신규 설치", "move": "이전 설치", "change": "통신사 변경" };
 
+  function homeCfg(key) {
+    var h = (CONFIG && CONFIG.home) || DEFAULTS.home;
+    return (h && h[key]) || (DEFAULTS.home && DEFAULTS.home[key]) || {};
+  }
+
+  /* 가정용 1가구 — 본사 공식 요금(3년 약정 · VAT 포함 · 와이파이·대표 셋탑 포함)
+     다회선(CONFIG.multi) 단가와 완전히 분리된 home 표만 봅니다. */
   function quickCarrier(key) {
-    var C = CONFIG.multi;
+    var H = homeCfg(key);
     var name = CARRIER_NAME[key] || key;
     var withInet = QUICK.product !== "tv";
     var withTv = QUICK.product !== "inet";
-    var inet = 0, tv = 0, add = 0, notes = [], complete = true;
+    var sp = QUICK.speed, grade = QUICK.grade;
+    var notes = [], complete = true, tag = "";
 
-    if (withInet) {
-      if (key === "lg") inet = num(C.lg.inet[QUICK.speed][QUICK.term]);
-      else if (key === "sk") { inet = num(C.sk.inet[QUICK.speed]) + num(C.sk.homeInetAdd); add += num(C.sk.wifi[QUICK.speed]); }
-      else { inet = num(C.kt.inet); add += num(C.kt.wifi); }
+    var inetUnit = num(H.inet && H.inet[sp]);
+    var bundleUnit = num(H.tv && H.tv[sp] && H.tv[sp][grade]);
+    var monthly;
+    if (withInet && withTv) {
+      monthly = bundleUnit;
+    } else if (withInet) {
+      monthly = inetUnit;
+    } else {
+      monthly = Math.max(0, bundleUnit - inetUnit);
+      complete = false;
+      tag = "(상담 확인)";
+      notes.push("TV 단독은 인터넷+TV 결합가에서 인터넷 요금을 뺀 금액으로 보여드립니다 · 단독 가입은 상담으로 확정됩니다");
     }
-    if (withTv) {
-      if (key === "lg") tv = num(C.lg.tv[QUICK.grade][QUICK.term][0]);
-      else if (key === "sk") tv = num(C.sk.tv[QUICK.grade][0]) + num(C.sk.homeTvAdd);
-      else {
-        tv = num(C.kt.tvMain);
-        if (QUICK.stb !== "none") add += num(C.kt.stbMain);
+
+    if (withTv && monthly > 0 && QUICK.stb !== "none") {
+      var stbAdd = num(H.stb && H.stb[QUICK.stb]);
+      if (stbAdd > 0) {
+        monthly += stbAdd;
+        if (QUICK.stb === "4k3") notes.push("4K 셋탑 월 " + fmt(stbAdd) + "원 포함");
       }
     }
+
     if (QUICK.product === "inet_tv_phone") {
-      if (key === "lg") add += num(CONFIG.soho.phone[2].price);
-      else { complete = false; notes.push("인터넷 전화는 LG U+ 상담"); }
+      var ph = num(H.phone);
+      if (ph > 0) {
+        monthly += ph;
+        notes.push("070 일반형 " + fmt(ph) + "원 포함 · 고급형(센트릭스)은 3,300원");
+      } else {
+        complete = false;
+        tag = "(전화 별도)";
+        notes.push("인터넷 전화는 LG U+ 상담으로 확정됩니다");
+      }
     }
-    if (key === "kt" && QUICK.speed !== "500M") notes.push("KT는 500M 기준");
-    if (key === "sk" && QUICK.term === 5) notes.push("SK는 3년 약정 기준");
-    if (key === "kt" && QUICK.term === 5) notes.push("KT는 3년 약정 기준");
-    if (QUICK.product === "tv") notes.push("TV 단독은 인터넷 결합 조건 확인");
+    if (QUICK.term === 5) notes.push("5년 약정은 3년 약정 요금 기준 · 5년 할인분은 상담으로 확정됩니다");
+    if (QUICK.product === "tv") notes.push("TV 단독은 위성·케이블 대안과 함께 비교해 드립니다");
 
     var install;
     if (QUICK.install !== "new") install = null;
-    else if (key === "lg") install = 0;
-    else if (key === "sk") install = num(C.sk.install.perLine) + num(C.sk.install.base);
-    else install = Math.round((withInet ? num(C.kt.install.inet) : 0) + (withTv ? num(C.kt.install.tvMain) : 0)) * 1.1;
+    else install = num(withTv ? (H.install && H.install.tv) : (H.install && H.install.inet));
 
-    var supply = inet + tv + add;
+    var monthlyVat = Math.round(monthly);
     return {
-      key: key, name: name, supply: supply, monthly: Math.round(supply * 1.1),
-      install: install, complete: complete, notes: notes,
+      key: key, name: name, supply: Math.round(monthlyVat / 1.1), monthly: monthlyVat,
+      install: install, complete: complete, tag: tag, notes: notes,
       parts: [PRODUCT_LABEL[QUICK.product], QUICK.speed, withTv ? GRADE_LABEL[QUICK.grade] : "", QUICK.term + "년"].filter(Boolean).join(" · ")
     };
   }
@@ -9330,7 +9500,7 @@ body.is-work-mode #workHead{display:block}
       return '<div class="ai-cmp' + (r.key === rec.key ? " on" : "") + '" data-carrier="' + r.key + '"><span>' + esc(r.name) +
         (QUICK.product === "tv" ? '<small class="pname-inline">' + esc(productTvLine(r.key, QUICK.grade)) + "</small>"
           : '<small class="pname-inline">' + esc(productInetShort(r.key, QUICK.speed)) + (QUICK.product === "inet" ? "" : " · " + esc(productTvName(r.key, QUICK.grade))) + "</small>") +
-        (r.complete ? "" : " <small>(전화 별도)</small>") + "</span><b>" + fmt(r.monthly) + "원</b></div>";
+        (r.tag ? " <small>" + esc(r.tag) + "</small>" : "") + "</span><b>" + fmt(r.monthly) + "원</b></div>";
     }).join("");
 
     card.innerHTML =
@@ -9343,7 +9513,7 @@ body.is-work-mode #workHead{display:block}
           '<p class="ai-rec-price"><b data-ai-price>' + fmt(rec.monthly) + "</b><span>원 / 월 · VAT 포함</span></p>" +
           '<p class="ai-rec-sub">' + esc(installText(rec)) + " · 최대 지원금 별도 상담</p>" +
           '<p class="ai-prod">' + quickProductLineHtml(rec.key) + "</p>" +
-          '<p class="ai-spec">' + esc(carrierSpecLine(rec.key)) + "</p>" +
+          '<p class="ai-spec">' + esc(homeSpecLine(rec.key)) + "</p>" +
         "</div>" +
         '<div class="ai-lines">' +
           lines.map(function (t) {
@@ -10601,11 +10771,36 @@ body.is-work-mode #workHead{display:block}
   }
 
   function nextPartnerCode() {
-    var used = {};
-    PARTNERS.forEach(function (p) { used[String(p.code)] = 1; });
     var n = 1001;
-    while (used[String(n)] || n === 1225 || n === 701) n++;
-    return String(n);
+    while (n < 100000000) {
+      if (!codeTaken(String(n))) return String(n);
+      n++;
+    }
+    return genUniqueCode(4);
+  }
+
+  /* 접속코드 재부여(재발급) — 다른 협력점·상부점·직원·마스터 코드와 겹치지 않게 */
+  function regenPartnerCode(id) {
+    var p = partnerById(id);
+    if (!p) return { ok: false, msg: "협력점을 찾지 못했습니다." };
+    var code = genUniqueCode(4, { type: "partner", id: p.id });
+    p.code = code;
+    persistPartners();
+    renderPartners();
+    return { ok: true, msg: p.name + " 새 접속코드 " + code + "로 재부여했습니다", code: code };
+  }
+
+  function setPartnerCode(id, codeIn) {
+    var p = partnerById(id);
+    if (!p) return { ok: false, msg: "협력점을 찾지 못했습니다." };
+    var code = digits(String(codeIn || ""));
+    if (code.length < 4 || code.length > 8) return { ok: false, msg: "접속코드는 4~8자리 숫자로 정해 주세요." };
+    var owner = codeTaken(code, { type: "partner", id: p.id });
+    if (owner) return { ok: false, msg: "이미 " + owner + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
+    p.code = code;
+    persistPartners();
+    renderPartners();
+    return { ok: true, msg: p.name + " 접속코드를 " + code + "로 저장했습니다", code: code };
   }
 
   var QUOTA_MSG = "저장 공간이 부족해 신청을 저장하지 못했습니다. 사진을 더 작게 다시 올리거나 브라우저 저장 공간을 정리한 뒤 다시 시도하세요.";
@@ -10620,6 +10815,8 @@ body.is-work-mode #workHead{display:block}
     if (code && (code.length < 4 || code.length > 8)) return { ok: false, msg: "개인 코드는 4~8자리 숫자로 입력하세요." };
     if (!code) code = nextPartnerCode();
     if (partnerByCode(code)) return { ok: false, msg: "이미 사용 중인 코드입니다. 다른 코드를 입력하세요." };
+    var codeOwner = codeTaken(code);
+    if (codeOwner) return { ok: false, msg: "이미 " + codeOwner + "이(가) 쓰는 코드입니다. 다른 번호를 입력하세요." };
     var p = {
       id: newPartnerId(),
       name: name,
@@ -11296,8 +11493,7 @@ body.is-work-mode #workHead{display:block}
     if (account.length < 8 || account.length > 16) return fail("계좌번호를 숫자 8~16자리로 입력하세요.", "applyAccount");
     if (holder.length < 2) return fail("예금주 실명을 입력하세요.", "applyHolder");
     if (code.length < 4 || code.length > 8) return fail("희망 접속코드는 숫자 4~8자리로 입력하세요.", "applyCode");
-    if (pinMatches("admin", code) || pinMatches("sales", code)) return fail("공용 코드로 쓰이는 번호는 접속코드로 사용할 수 없습니다. 다른 번호를 입력하세요.", "applyCode");
-    if (partnerByCode(code)) return fail("이미 사용 중인 접속코드입니다. 다른 번호를 입력하세요.", "applyCode");
+    if (codeTaken(code)) return fail("이미 사용 중인 코드입니다(" + codeTaken(code) + "). 다른 번호를 입력하세요.", "applyCode");
     if (!docIsAttached(SIGNUP_DOCS, "idCard")) return fail("신분증 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-idCard");
     if (!docIsAttached(SIGNUP_DOCS, "bankbook")) return fail("정산 통장 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-bankbook");
     if (SIGNUP_TAX === "tax_invoice") {
@@ -12906,6 +13102,11 @@ body.is-work-mode #workHead{display:block}
         '<div class="admin-toggle-txt"><b>공용 협력점 코드(1225) 허용 · 승인된 개인 회원만 허용</b><small>켜면 공용 코드 1225(또는 변경한 공용 코드)로도 협력점 모드에 들어올 수 있습니다. 끄면 관리자가 수락한 <b>활동중</b> 개인 접속코드로만 입장할 수 있습니다. (기본값 켜짐)</small></div>' +
         '<input type="checkbox" id="allowMasterSalesPin" data-cfg-toggle="policy.allowMasterSalesPin">' +
       "</div>" +
+      '<details class="admin-group" open><summary>대표 마스터 코드 · 역할별 입장 창</summary>' +
+        '<p class="admin-note" id="masterCodeNote"></p>' +
+        '<div class="admin-actions"><button type="button" class="btn btn-outline" id="codeCheckAll">전체 코드 중복검사</button></div>' +
+        '<p class="admin-note" id="codeCheckMsg">협력점·상부점·직원 고유코드는 서로 겹치지 않습니다. 아래 협력점 관리 · 파트너 정산 · 직원·권한 관리에서 각자 코드를 확인하고 [코드 재부여]할 수 있습니다.</p>' +
+      "</details>" +
       '<details class="admin-group"><summary>비밀번호(PIN) 변경</summary>' +
         '<div class="admin-grid">' +
           '<label class="admin-field col"><span>새 협력점 PIN 4자리</span><input type="password" id="newSalesPin" maxlength="4" inputmode="numeric" placeholder="변경할 때만 입력"></label>' +
@@ -13174,6 +13375,17 @@ body.is-work-mode #workHead{display:block}
         toast("PIN을 기본값으로 재설정했습니다");
       });
     }
+    if ($("codeCheckAll")) {
+      $("codeCheckAll").addEventListener("click", function () {
+        var dups = codeDupReport();
+        if ($("codeCheckMsg")) {
+          $("codeCheckMsg").innerHTML = dups.length
+            ? "⚠️ 중복 코드: " + esc(dups.join(" · ")) + " — [코드 재부여]로 풀어 주세요."
+            : "✅ 협력점 " + PARTNERS.length + " · 상부점 " + UPSTREAMS.length + " · 직원 " + STAFF.length + "명 코드가 모두 겹치지 않습니다.";
+        }
+        toast(dups.length ? "중복 코드 " + dups.length + "건을 찾았습니다" : "코드 중복이 없습니다");
+      });
+    }
     if ($("adminBackupExport")) {
       $("adminBackupExport").addEventListener("click", function () {
         var text = JSON.stringify(backupObject(), null, 2);
@@ -13191,6 +13403,28 @@ body.is-work-mode #workHead{display:block}
         toast(res.msg);
       });
     }
+  }
+
+  /* 관리자 화면에만 표시 — 공개 화면 텍스트에는 마스터 코드를 남기지 않습니다 */
+  function renderMasterCodeNote() {
+    var el = $("masterCodeNote");
+    if (!el) return;
+    el.innerHTML = "대표 마스터 코드 <b>0701</b> — 협력점·파트너·관리자 <b>세 창 모두에서 이름 없이</b> 바로 입장합니다. " +
+      "기본값 0701이며 아래 [비밀번호(PIN) 변경]의 관리자 PIN을 바꾸면 함께 바뀝니다. 협력점·상부점·직원 고유코드로는 자기 역할 창에서만, 이름이 맞아야 입장됩니다.";
+  }
+
+  function codeDupReport() {
+    var seen = {}, dups = [];
+    function add(type, name, code) {
+      code = digits(String(code || ""));
+      if (!code) return;
+      if (seen[code]) dups.push(code + " — " + seen[code] + " / " + type + " " + name);
+      else seen[code] = type + " " + name;
+    }
+    PARTNERS.forEach(function (p) { add("협력점", p.name, p.code); });
+    STAFF.forEach(function (s) { add("직원", s.name, s.code); });
+    UPSTREAMS.forEach(function (u) { add("상부점", u.name, u.code); });
+    return dups;
   }
 
   function buildAdminForm() {
@@ -13431,6 +13665,12 @@ body.is-work-mode #workHead{display:block}
         '<span class="p-status ' + esc(p.status) + '">' + esc(partnerStatusLabel(p.status)) + '</span>' +
         '<span class="when">' + esc(p.at || "") + "</span></div>" +
       partnerInfoHtml(p) +
+      '<div class="partner-code-row">' +
+        '<span class="partner-code-now">접속코드 <b>' + esc(p.code || "-") + '</b></span>' +
+        '<input type="text" inputmode="numeric" maxlength="8" data-p-code data-p-id="' + id + '" value="' + esc(p.code || "") + '" placeholder="접속코드 4~8자리">' +
+        '<button type="button" data-p-act="savecode" data-p-id="' + id + '">코드 저장</button>' +
+        '<button type="button" class="primary" data-p-act="regencode" data-p-id="' + id + '">코드 재부여</button>' +
+      "</div>" +
       '<div class="partner-doc-line">' + partnerDocBadges(p) + "</div>" +
       partnerThumbs(p) +
       partnerDocMetaHtml(p) +
@@ -13517,6 +13757,13 @@ body.is-work-mode #workHead{display:block}
           persistPartners();
           renderPartners();
           toast("개별 수수료 메모를 저장했습니다");
+        } else if (act === "savecode") {
+          var codeEl = box.querySelector('[data-p-code][data-p-id="' + id + '"]');
+          var res = setPartnerCode(id, codeEl ? codeEl.value : "");
+          toast(res.msg);
+        } else if (act === "regencode") {
+          var rres = regenPartnerCode(id);
+          toast(rres.msg);
         } else if (act === "delete") {
           if (b.getAttribute("data-armed") !== "1") {
             b.setAttribute("data-armed", "1");
@@ -13578,11 +13825,27 @@ body.is-work-mode #workHead{display:block}
         name: String(u.name || "").trim(),
         carrier: String(u.carrier || "").trim(),
         contact: String(u.contact || "").trim(),
+        code: digits(String(u.code || "")),
         memo: String(u.memo || "").trim(),
         at: String(u.at || stampNow())
       };
     }).filter(function (u) { return !!u.name; });
+    var changed = false;
+    UPSTREAMS.forEach(function (u) {
+      if (!u.code || codeTaken(u.code, { type: "upstream", id: u.id })) {
+        u.code = genUniqueCode(4, { type: "upstream", id: u.id });
+        changed = true;
+      }
+    });
+    if (changed) persistUpstreams();
     return UPSTREAMS;
+  }
+
+  function upstreamByCode(code) {
+    var c = digits(String(code == null ? "" : code));
+    if (!c) return null;
+    for (var i = 0; i < UPSTREAMS.length; i++) if (String(UPSTREAMS[i].code) === c) return UPSTREAMS[i];
+    return null;
   }
 
   function persistUpstreams() {
@@ -13608,11 +13871,16 @@ body.is-work-mode #workHead{display:block}
   function addUpstream(o) {
     o = o || {};
     var name = String(o.name || "").trim();
-    if (name.length < 1) return { ok: false, msg: "파트너명을 입력해 주세요." };
+    if (name.length < 1) return { ok: false, msg: "상부점(파트너) 이름을 입력해 주세요." };
+    var code = digits(String(o.code || ""));
+    if (code && (code.length < 4 || code.length > 8)) return { ok: false, msg: "상부점 고유코드는 4~8자리 숫자로 정해 주세요." };
+    if (code && codeTaken(code)) return { ok: false, msg: "이미 다른 사람이 쓰는 코드입니다(" + codeTaken(code) + "). 다른 번호로 정해 주세요." };
+    if (!code) code = genUniqueCode(4);
     var u = {
       id: newUpstreamId(), name: name,
       carrier: String(o.carrier || "").trim(),
       contact: String(o.contact || "").trim(),
+      code: code,
       memo: String(o.memo || "").trim(),
       at: stampNow()
     };
@@ -13621,7 +13889,7 @@ body.is-work-mode #workHead{display:block}
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
     updateAdminBadge();
-    return { ok: true, msg: "파트너 " + name + "을(를) 등록했습니다.", id: u.id };
+    return { ok: true, msg: "상부점 " + name + "을(를) 등록했습니다. 고유코드 " + code, id: u.id, code: code };
   }
 
   function updateUpstream(id, o) {
@@ -13635,11 +13903,29 @@ body.is-work-mode #workHead{display:block}
     }
     if (o.carrier != null) u.carrier = String(o.carrier).trim();
     if (o.contact != null) u.contact = String(o.contact).trim();
+    if (o.code != null && String(o.code) !== "") {
+      var code = digits(String(o.code));
+      if (code.length < 4 || code.length > 8) return { ok: false, msg: "상부점 고유코드는 4~8자리 숫자로 정해 주세요." };
+      var owner = codeTaken(code, { type: "upstream", id: u.id });
+      if (owner) return { ok: false, msg: "이미 " + owner + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
+      u.code = code;
+    }
+    if (!u.code || codeTaken(u.code, { type: "upstream", id: u.id })) u.code = genUniqueCode(4, { type: "upstream", id: u.id });
     if (o.memo != null) u.memo = String(o.memo).trim();
     persistUpstreams();
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
     return { ok: true, msg: "파트너 정보를 저장했습니다." };
+  }
+
+  function regenUpstreamCode(id) {
+    var u = upstreamById(id);
+    if (!u) return { ok: false, msg: "상부점을 찾지 못했습니다." };
+    var code = genUniqueCode(4, { type: "upstream", id: u.id });
+    u.code = code;
+    persistUpstreams();
+    renderUpstream();
+    return { ok: true, msg: u.name + " 새 상부점 코드 " + code + "로 재부여했습니다", code: code };
   }
 
   function removeUpstream(id) {
@@ -14082,9 +14368,11 @@ body.is-work-mode #workHead{display:block}
         return '<div class="up-item" data-up-id="' + esc(u.id) + '">' +
           '<div class="up-item-top"><b>' + esc(u.name) + "</b>" +
             (u.carrier ? '<span class="up-tag">' + esc(u.carrier) + "</span>" : "") +
+            '<span class="up-tag">접속코드 ' + esc(u.code || "-") + "</span>" +
             '<span class="up-sum">접수 ' + t.total + "건 · 완료 " + t.done + "건 · 받을 " + won(t.due) + " · 미수 " + won(t.left) + " · " + esc(invoiceStatusLabel("upstream", u.id)) + "</span></div>" +
           '<div class="up-fields">' +
             upFieldHtml(u.id, "name", "파트너명", u.name) +
+            upFieldHtml(u.id, "code", "상부점 고유코드", u.code) +
             upFieldHtml(u.id, "carrier", "통신사", u.carrier) +
             upFieldHtml(u.id, "contact", "담당 연락처", u.contact, "tel") +
             upFieldHtml(u.id, "memo", "메모", u.memo) +
@@ -14094,6 +14382,7 @@ body.is-work-mode #workHead{display:block}
             upFieldHtml(u.id, "email", "계산서 이메일", info.email, "email") +
             '<div class="up-btns">' +
               '<button type="button" class="up-btn" data-up-save="' + esc(u.id) + '">저장</button>' +
+              '<button type="button" class="up-btn" data-up-regen="' + esc(u.id) + '">코드 재부여</button>' +
               '<button type="button" class="up-btn" data-inv-open="upstream" data-inv-id="' + esc(u.id) + '">🧾 거래명세표</button>' +
               '<button type="button" class="up-btn' + (issued ? " pay" : "") + '" data-inv-issue="upstream" data-inv-id="' + esc(u.id) + '">' + (issued ? "발행완료 취소" : "발행완료") + "</button>" +
               '<button type="button" class="up-btn del" data-up-del="' + esc(u.id) + '">삭제</button>' +
@@ -14115,11 +14404,17 @@ body.is-work-mode #workHead{display:block}
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-up-save");
         var o = {};
-        ["name", "carrier", "contact", "memo", "bizNo", "bizName", "ceo", "email"].forEach(function (k) {
+        ["name", "code", "carrier", "contact", "memo", "bizNo", "bizName", "ceo", "email"].forEach(function (k) {
           var inp = pane.querySelector('[data-up-field="' + k + '"][data-up-id="' + id + '"]');
           if (inp) o[k] = inp.value;
         });
         var res = updateUpstream(id, o);
+        toast(res.msg);
+      });
+    });
+    Array.prototype.forEach.call(pane.querySelectorAll("[data-up-regen]"), function (b) {
+      b.addEventListener("click", function () {
+        var res = regenUpstreamCode(b.getAttribute("data-up-regen"));
         toast(res.msg);
       });
     });
@@ -15387,17 +15682,16 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* 8859 확인 후 파트너가 여러 곳이면 어느 상부점인지 고르게 합니다. */
-  function promptAgencyPick(pin) {
+  function promptAgencyPick(reason) {
     PIN_TARGET = "agency";
     fillAgencyPick();
-    if ($("agencyPin")) $("agencyPin").value = digits(String(pin || ""));
     if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     if ($("gateLogin")) $("gateLogin").hidden = true;
     if ($("gateSignup")) $("gateSignup").hidden = true;
     if ($("gateTabs")) $("gateTabs").hidden = true;
     if ($("gateAgency")) $("gateAgency").hidden = false;
     if ($("pinTitle")) $("pinTitle").textContent = "파트너(상부점) 입장";
-    if ($("pinDesc")) $("pinDesc").textContent = "파트너 코드가 확인되었습니다. 어느 상부점으로 들어갈지 선택하세요.";
+    if ($("pinDesc")) $("pinDesc").textContent = "대표 마스터 코드가 확인되었습니다. 들어갈 상부점을 선택하세요.";
     if ($("pinModal")) $("pinModal").hidden = false;
     document.body.classList.add("modal-open");
     return true;
@@ -15413,23 +15707,24 @@ body.is-work-mode #workHead{display:block}
   function fillAgencyPick() {
     var sel = $("agencyPickSelect");
     if (!sel) return;
-    var html = '<option value="">파트너 선택 (필수)</option>';
+    var html = '<option value="">상부점 선택 (필수)</option>';
     UPSTREAMS.forEach(function (u) {
-      html += '<option value="' + esc(u.id) + '">' + esc(u.name + (u.carrier ? " · " + u.carrier : "")) + "</option>";
+      html += '<option value="' + esc(u.id) + '">' + esc(u.name + (u.carrier ? " · " + u.carrier : "") + (u.code ? " (코드 " + u.code + ")" : "")) + "</option>";
     });
     sel.innerHTML = html;
   }
 
-  function submitAgencyGate() {
+  /* 마스터 코드로 들어올 때 상부점 선택 후 입장 */
+  function confirmAgencyPick() {
     var sel = $("agencyPickSelect");
     var id = sel ? String(sel.value || "") : "";
-    var pin = digits(String($("agencyPin") ? $("agencyPin").value : ""));
-    if (!UPSTREAMS.length) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "등록된 파트너가 없습니다. 관리자에게 등록을 요청하세요."; return false; }
-    if (!id) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "파트너를 선택해 주세요."; return false; }
-    if (!agencyPinMatches(pin)) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "파트너 PIN이 맞지 않습니다."; return false; }
+    if (!UPSTREAMS.length) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "등록된 상부점이 없습니다. 관리자에게 등록을 요청하세요."; return false; }
+    if (!id) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "상부점을 선택해 주세요."; return false; }
     setActiveAgency(id);
     return enterAgencyMode();
   }
+
+  function submitAgencyGate() { return confirmAgencyPick(); }
 
   /* ---------- admin tab switching ---------- */
   var ADMIN_TAB = "leads";
@@ -15713,16 +16008,6 @@ body.is-work-mode #workHead{display:block}
         openPin(role);
       });
     });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-pin-role]"), function (b) {
-      b.addEventListener("click", function () {
-        var r = b.getAttribute("data-pin-role");
-        PIN_TARGET = (r === "admin") ? "admin" : (r === "agency" ? "agency" : "sales");
-        GATE_TAB = "login";
-        selectGateTab("login");
-        if ($("pinErr")) $("pinErr").textContent = "";
-        if ($("pinInput")) { $("pinInput").value = ""; try { $("pinInput").focus(); } catch (e) {} }
-      });
-    });
     if ($("modeCustomer")) {
       $("modeCustomer").addEventListener("click", function () {
         if (MODE !== "customer") { setMode("customer"); toast("고객 화면으로 돌아왔습니다"); }
@@ -15741,13 +16026,10 @@ body.is-work-mode #workHead{display:block}
       $("agencyGateOpen").addEventListener("click", function () { openAgencyGate(); });
     }
     if ($("agencyBackLogin")) {
-      $("agencyBackLogin").addEventListener("click", function () { PIN_TARGET = "sales"; selectGateTab("login"); });
+      $("agencyBackLogin").addEventListener("click", function () { PIN_TARGET = "agency"; selectGateTab("login"); });
     }
-    if ($("agencyForm")) {
-      $("agencyForm").addEventListener("submit", function (e) {
-        if (e && e.preventDefault) e.preventDefault();
-        submitAgencyGate();
-      });
+    if ($("agencyPickGo")) {
+      $("agencyPickGo").addEventListener("click", function () { confirmAgencyPick(); });
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-pin-close]"), function (b) {
       b.addEventListener("click", closePin);
@@ -17101,10 +17383,8 @@ body.is-work-mode #workHead{display:block}
     var code = digits(String(o.code || ""));
     if (!name) return { ok: false, msg: "직원 이름을 입력해 주세요." };
     if (code.length < 4 || code.length > 8) return { ok: false, msg: "전용 접속코드는 4~8자리 숫자로 정해 주세요." };
-    if (pinMatches("admin", code)) return { ok: false, msg: "총괄 관리자(대표) 코드는 직원 코드로 쓸 수 없습니다." };
-    if (agencyPinMatches(code)) return { ok: false, msg: "파트너 PIN과 같은 코드는 쓸 수 없습니다." };
-    if (partnerByCode(code)) return { ok: false, msg: "이미 협력점이 쓰는 접속코드입니다. 다른 번호로 정해 주세요." };
-    if (staffByCode(code)) return { ok: false, msg: "이미 다른 직원이 쓰는 접속코드입니다." };
+    var ownerAdd = codeTaken(code);
+    if (ownerAdd) return { ok: false, msg: "이미 " + ownerAdd + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
     var perms = {};
     STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(o.perms && o.perms[k]); });
     if (!staffPermCount(perms)) return { ok: false, msg: "허용할 업무 탭을 하나 이상 체크해 주세요." };
@@ -17132,11 +17412,8 @@ body.is-work-mode #workHead{display:block}
     if (patch.code != null) {
       var code = digits(String(patch.code));
       if (code.length < 4 || code.length > 8) return { ok: false, msg: "전용 접속코드는 4~8자리 숫자로 정해 주세요." };
-      if (pinMatches("admin", code) || agencyPinMatches(code)) return { ok: false, msg: "관리자·파트너 코드와 겹치지 않는 번호로 정해 주세요." };
-      var other = staffByCode(code);
-      if (other && other.id !== s.id) return { ok: false, msg: "이미 다른 직원이 쓰는 접속코드입니다." };
-      var pr = partnerByCode(code);
-      if (pr) return { ok: false, msg: "이미 협력점이 쓰는 접속코드입니다." };
+      var ownerCode = codeTaken(code, { type: "staff", id: s.id });
+      if (ownerCode) return { ok: false, msg: "이미 " + ownerCode + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
       s.code = code;
     }
     if (patch.perms) {
@@ -17153,14 +17430,24 @@ body.is-work-mode #workHead{display:block}
     return { ok: true, msg: s.name + " " + s.role + " 권한을 저장했습니다" };
   }
 
-  function removeStaff(id) {
-    var s = staffById(id);
+  function removeStaff(id) {    var s = staffById(id);
     if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
     STAFF = STAFF.filter(function (x) { return x.id !== s.id; });
     persistStaff();
     if (STAFF_SESSION && STAFF_SESSION.id === s.id) clearStaffSession();
     renderStaffAdmin();
     return { ok: true, msg: s.name + " 계정을 삭제했습니다" };
+  }
+
+  /* 직원·관리자 접속코드 재부여 — 마스터·협력점·상부점 코드와 겹치지 않게 */
+  function regenStaffCode(id) {
+    var s = staffById(id);
+    if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
+    var code = genUniqueCode(4, { type: "staff", id: s.id });
+    s.code = code;
+    persistStaff();
+    renderStaffAdmin();
+    return { ok: true, msg: s.name + " 새 접속코드 " + code + "로 재부여했습니다", code: code };
   }
 
   function currentStaff() { return STAFF_SESSION; }
@@ -17266,6 +17553,7 @@ body.is-work-mode #workHead{display:block}
         '<div class="staff-item-top"><b>' + esc(s.name) + "</b>" +
           '<span class="staff-tag">' + esc(s.role) + "</span>" +
           '<span class="staff-code">코드 ' + esc(s.code) + "</span>" +
+          '<button type="button" class="up-btn" data-staff-regen="' + esc(s.id) + '">코드 재부여</button>' +
           (me ? '<span class="staff-me">로그인 중</span>' : "") +
           (s.active === false ? '<span class="bizp-status">사용중지</span>' : "") +
           '<span class="up-sum">' + esc(s.at || "") + "</span></div>" +
@@ -17301,6 +17589,12 @@ body.is-work-mode #workHead{display:block}
             o.perms[cb.getAttribute("data-staff-perm")] = !!cb.checked;
           });
           var res = updateStaff(id, o);
+          toast(res.msg);
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-staff-regen]"), function (b) {
+        b.addEventListener("click", function () {
+          var res = regenStaffCode(b.getAttribute("data-staff-regen"));
           toast(res.msg);
         });
       });
@@ -17668,7 +17962,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T01:20:00+09:00";
+  var BUILD_VERSION = "2026-12-10T01:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -17862,7 +18156,7 @@ body.is-work-mode #workHead{display:block}
       tv: { value: "U+tv 실속형", basic: "U+tv 기본형", premium: "U+tv 프리미엄" },
       tvCh: { value: "216채널", basic: "222채널", premium: "251채널" },
       soho: "U+ 소호 인터넷",
-      office: { label: "U+ 오피스넷", tiers: { "100M": "U+ 오피스넷 100M", "500M": "U+ 오피스넷 500M", "1G": "U+ 오피스넷 1G", "2.5G": "U+ 오피스넷 2.5G" } },
+      office: { label: "U+ 오피스넷", tiers: { "100M": "U+ 오피스넷 100M", "500M": "U+ 오피스넷 500M", "1G": "U+ 오피스넷 1G", "2.5G": "U+ 오피스넷 2.5G", "5G": "U+ 오피스넷 5G", "10G": "U+ 오피스넷 10G" } },
       multi: "U+ 다회선 오피스넷",
       multiTv: "U+tv 단체형",
       addon: "프리미엄 안심 보상"
@@ -17879,7 +18173,7 @@ body.is-work-mode #workHead{display:block}
       tv: { value: "지니 TV 베이직", basic: "지니 TV 라이트", premium: "지니 TV 에센스" },
       tvCh: { value: "239채널", basic: "243채널", premium: "269채널" },
       soho: "KT 소호성공팩",
-      office: { label: "KT 오피스넷 (오피스IP넷)", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G" } },
+      office: { label: "KT 오피스넷 (오피스IP넷)", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G", "5G": "오피스넷 프리미엄 5G", "10G": "오피스넷 프리미엄 10G" } },
       multi: "KT 다회선(비즈형)",
       multiTv: "지니TV 단체형",
       addon: "기가아이즈 CCTV"
@@ -17958,7 +18252,7 @@ body.is-work-mode #workHead{display:block}
       wifiFee: "단품 대비 월 +1,100~2,200원 수준 · 3년 약정 모뎀 임대료 면제",
       stb: "기본 셋톱박스 A 월 3,300원 · 지니 TV 셋톱3(UHD) 월 4,400원 · 올인원 사운드바 월 8,800원",
       stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
-      install: "인터넷 단독 36,000원 · 인터넷+TV 56,200원 (다회선 동시 출동 시 2회선부터 할인)",
+      install: "인터넷 단독 36,000원 · 인터넷+TV 60200원 (동시 설치 기준 · 주말·야간 별도)",
       feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
     },
     sk: {
@@ -18005,6 +18299,14 @@ body.is-work-mode #workHead{display:block}
   function carrierSpecLine(key) {
     var s = specOf(key);
     return "WiFi " + s.wifi.replace(/^[^·]*·\s*/, "") + " · 셋탑 " + s.stb.split(" · ")[0] + " · 설치비 " + s.install.split(" · ")[0];
+  }
+
+  /* 간편견적(가정용 1가구) 카드용 한 줄 요약 — home 요금표 기준 */
+  function homeSpecLine(key) {
+    var wifi = { lg: "기가 WiFi6 포함", sk: "공유기(WiFi) 포함", kt: "WiFi 포함(1G 무료)" }[key] || "WiFi 포함";
+    var stb = { lg: "UHD4", sk: "스마트3", kt: "지니 TV 셋톱박스 4" }[key] || "대표 셋탑";
+    if (QUICK.product === "inet") return wifi + " · 셋탑 미포함 · 3년 약정 · VAT 포함";
+    return wifi + " · 셋탑 " + stb + " · 3년 약정 · VAT 포함";
   }
 
   /* 관리자 [단가표] — LG U+ 하부(협력점) 수수료 등급표 · 현재 저장값 그대로 */
@@ -18136,7 +18438,7 @@ body.is-work-mode #workHead{display:block}
           name: cpOf(k).label,
           product: spName + (SOHO_VIEW.lines > 1 ? " × " + SOHO_VIEW.lines + "회선" : " 1회선"),
           price: officePrice(k, SOHO_VIEW.speed, SOHO_VIEW.ip, SOHO_VIEW.link),
-          note: (SOHO_VIEW.ip === "fixed" ? "고정IP" : "유동IP") + " · VAT 포함" +
+          note: (SOHO_VIEW.ip === "fixed" ? "고정IP · 같은 속도 유동IP 1회선 필수" : "유동IP") + " · VAT 포함" +
             (SOHO_VIEW.link === "two" ? (k === "lg" ? " · 2개 결합" : " · 결합 요금 미제공") : " · 단독")
         });
       });
@@ -18218,6 +18520,9 @@ body.is-work-mode #workHead{display:block}
         html += '<div class="sc-opt"><span>결합</span><div class="chips">' +
           sohoViewChip("soho-link", "single", "단독", SOHO_VIEW.link === "single") +
           sohoViewChip("soho-link", "two", "2개 결합(LG)", SOHO_VIEW.link === "two") + "</div></div>";
+        if (SOHO_VIEW.ip === "fixed") {
+          html += '<p class="sc-note" style="margin:8px 0 0">고정IP는 같은 속도의 <b>유동IP 회선이 있어야</b> 신청할 수 있는 부가서비스입니다 — 유동IP 회선 요금은 별도로 함께 정산됩니다.</p>';
+        }
       } else if (SOHO_VIEW.mode === "bundle") {
         html += '<div class="sc-opt"><span>속도</span><div class="chips">' + ["100M", "500M", "1G"].map(function (s) {
           return sohoViewChip("soho-speed", s, s, SOHO_VIEW.speed === s);
@@ -20741,6 +21046,18 @@ body.is-work-mode #workHead{display:block}
       pickSummary: pickSummary,
       /* 2026-12-09 역할·실시간 차트·협력업체 */
       enterWithCode: enterWithCode,
+      quickResults: quickResults,
+      quickCarrier: quickCarrier,
+      getQuick: function () { return QUICK; },
+      regenPartnerCode: regenPartnerCode,
+      setPartnerCode: setPartnerCode,
+      regenStaffCode: regenStaffCode,
+      regenUpstreamCode: regenUpstreamCode,
+      codeTaken: codeTaken,
+      codeDupReport: codeDupReport,
+      getUpstreams: function () { return UPSTREAMS; },
+      nameMatches: nameMatches,
+      confirmAgencyPick: confirmAgencyPick,
       renderWorkHead: renderWorkHead,
       renderPartnerStrip: renderPartnerStrip,
       partnersCfgText: partnersCfgText,
