@@ -19115,7 +19115,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T07:20:00+09:00";
+  var BUILD_VERSION = "2026-12-10T07:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -23953,7 +23953,61 @@ body.is-work-mode #workHead{display:block}
         toast("계약서를 삭제했습니다");
       });
     });
+    try { renderDbFormAdmin(box); } catch (eDbForm) {}
     return true;
+  }
+
+  /* 본사 → 비공개 저장소에 계약서·서식 PDF 업로드 (협력점·파트너가 내려받음) */
+  function renderDbFormAdmin(box) {
+    if (!box || $("dbfWrap")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "hsdb-card";
+    wrap.id = "dbfWrap";
+    function opt(arr, sel) {
+      return arr.map(function (c) { return '<option value="' + c.key + '"' + (sel === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>"; }).join("");
+    }
+    wrap.innerHTML = '<div class="hsdb-head"><b>🔐 서버 보관함에 계약서·서식 올리기</b><span id="dbfState">' + (hsdbHasSession() ? "본사 세션 확인" : "로그인 필요") + '</span></div>' +
+      '<p class="hsdb-desc">PDF·HWP·이미지를 비공개 저장소(<b>hansung-private</b>)에 올리고, 협력점·파트너 화면의 [계약서·서식 열기]에 바로 나타납니다. 고객 화면에는 보이지 않습니다.</p>' +
+      '<div class="admin-grid">' +
+        '<label class="admin-field"><span>통신사</span><select id="dbfCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
+        '<label class="admin-field"><span>상품군</span><select id="dbfProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
+        '<label class="admin-field"><span>가입유형</span><select id="dbfJoin"><option value="all">전체</option>' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
+        '<label class="admin-field"><span>문서명 *</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+        '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
+      "</div>" +
+      '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="dbfAdd">서버에 올리기</button>' +
+        '<span class="admin-note" id="dbfMsg" style="margin-left:8px"></span></div>';
+    box.appendChild(wrap);
+    if ($("dbfAdd")) {
+      $("dbfAdd").addEventListener("click", function () {
+        var title = $("dbfTitle") ? String($("dbfTitle").value || "").trim() : "";
+        var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
+        function say(t) { if ($("dbfMsg")) $("dbfMsg").textContent = t; }
+        if (!hsdbHasSession()) { say("본사(마스터)로 입장한 뒤 올릴 수 있습니다."); return; }
+        if (!title) { say("문서명을 입력하세요."); return; }
+        if (!f) { say("파일을 골라 주세요."); return; }
+        if (f.size > 8 * 1024 * 1024) { say("8MB를 넘습니다. 나누거나 압축해 주세요."); return; }
+        var fr = new FileReader();
+        fr.onload = function () {
+          var path = "forms/" + String($("dbfCarrier") ? $("dbfCarrier").value : "lg") + "/" +
+            String(Date.now()) + "-" + String(f.name || "form").replace(/[^\w.\-가-힣]/g, "_");
+          say("올리는 중…");
+          hsdbFileCall({ action: "upload", path: path, dataUrl: String(fr.result || "") }).then(function (res) {
+            if (!res || !res.ok) { say("저장 실패 · " + ((res && res.error) || "")); return; }
+            hsdbCall("hs_form_add", { p_token: HSDB.token, p_row: {
+              carrier: $("dbfCarrier") ? $("dbfCarrier").value : "lg",
+              product: $("dbfProduct") ? $("dbfProduct").value : "multi",
+              join: $("dbfJoin") ? $("dbfJoin").value : "all",
+              title: title, file_path: path, file_name: f.name, file_type: f.type, size_bytes: String(f.size)
+            } }).then(function (r2) {
+              if (r2 && r2.ok) { say("서버에 올렸습니다 · 협력점 화면에 바로 보입니다"); toast("계약서를 서버에 올렸습니다"); }
+              else say("목록 등록 실패 · " + ((r2 && r2.error) || ""));
+            });
+          });
+        };
+        try { fr.readAsDataURL(f); } catch (eR) { say("파일을 읽지 못했습니다"); }
+      });
+    }
   }
 
   function wireDocGuide() {
@@ -25214,6 +25268,9 @@ body.is-work-mode #workHead{display:block}
       hsdbLeadIntoLocal: hsdbLeadIntoLocal,
       hsIsMasterCode: hsIsMasterCode,
       hsdbState: function () { return { token: HSDB.token, role: HSDB.role, name: HSDB.name, refId: HSDB.refId, master: HSDB.master }; },
+      dbUrl: function () { return HSDB.url; },
+      dbHeaders: hsdbHeaders,
+      hsdbOn: hsdbOn,
       hsdbExportRowOf: hsdbExportRowOf,
       hsdbExportHead: function () { return HSDB_EXPORT_HEAD; },
       aiFirstHello: aiFirstHello,
