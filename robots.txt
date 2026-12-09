@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hansung-telecom.netlify.app/sitemap.xml
+Sitemap: https://18338859.co.kr/sitemap.xml
