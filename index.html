@@ -1712,7 +1712,7 @@ button.doc-badge.miss{cursor:default}
   position:relative;
 }
 /* 견적서 오른쪽 아래 흐릿한 회사 워터마크 (인쇄에도 유지) */
-.qp-wm{position:absolute;right:10px;bottom:22px;font-size:8.6px;font-weight:800;letter-spacing:.16em;color:#14284a;opacity:.16;pointer-events:none;user-select:none;white-space:nowrap;z-index:3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qp-wm{position:absolute;right:10px;bottom:6px;font-size:8.6px;font-weight:800;letter-spacing:.16em;color:#14284a;opacity:.16;pointer-events:none;user-select:none;white-space:nowrap;z-index:3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qp-sheet[data-theme="lg"]{--qp:#E6007E}
 .qp-sheet[data-theme="sk"]{--qp:#FF6B00}
 .qp-sheet[data-theme="kt"]{--qp:#0284C7}
@@ -5086,12 +5086,12 @@ body.is-work-mode #workHead{display:block}
 
     <section class="admin-panel" id="adminPanel" hidden aria-label="관리자 설정">
       <div class="admin-head">
-        <h3>총괄 관리 콘솔</h3>
+        <h3 id="adminPaneTitle">총괄 관리 콘솔</h3>
         <span class="admin-badge">본사 전용</span>
         <span class="admin-badge" id="adminVisitBadge">오늘 방문 1명</span>
         <span class="admin-badge new" id="adminNewBadge" hidden>🔔 새 알림</span>
       </div>
-      <p class="admin-desc">
+      <p class="admin-desc" id="adminPaneDesc">
         접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
         저장 값은 이 브라우저(<b>localStorage</b>)에 보관되며 고객 화면에는 노출되지 않습니다.
       </p>
@@ -8814,9 +8814,14 @@ body.is-work-mode #workHead{display:block}
     if (MODE === "agency") return [
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
     ];
-    if (MODE === "admin") return [
-      ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
-    ];
+    if (MODE === "admin") {
+      if (isSettleScope()) return [
+        ["leads", "접수·정산"], ["upstream", "파트너 정산"], ["agency", "물량·수수료 비교"]
+      ];
+      return [
+        ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
+      ];
+    }
     return [];
   }
 
@@ -8847,7 +8852,7 @@ body.is-work-mode #workHead{display:block}
     }
     if (act === "agency-ai") { if ($("partnerAiInput")) { try { $("partnerAiInput").focus(); } catch (e) {} } return; }
     if (act === "agency-call") { workQuickCall(); return; }
-    if (["leads", "partners", "upstream", "expiry", "policy", "multi", "soho"].indexOf(act) >= 0) {
+    if (["leads", "partners", "upstream", "agency", "expiry", "policy", "multi", "soho"].indexOf(act) >= 0) {
       selectAdminTab(act);
       if ($("adminPanel")) { try { $("adminPanel").scrollIntoView(); } catch (e) {} }
     }
@@ -18768,6 +18773,13 @@ body.is-work-mode #workHead{display:block}
     if ($("adminJsonGroup")) $("adminJsonGroup").hidden = !owner;
     if ($("adminSummaryBar")) $("adminSummaryBar").hidden = false;
     if ($("adminPanePolicy")) $("adminPanePolicy").hidden = (ADMIN_TAB !== "policy") || !owner;
+    if ($("adminPaneTitle")) $("adminPaneTitle").textContent = isSettleScope() ? "본사 정산 콘솔" : "총괄 관리 콘솔";
+    try { renderWorkQuick(); } catch (eQ) {}
+    if ($("adminPaneDesc")) {
+      $("adminPaneDesc").innerHTML = isSettleScope()
+        ? "접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열려 있습니다. 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정은 <b>대표 마스터 코드</b>로 입장해야 합니다."
+        : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저(<b>localStorage</b>)에 보관되며 고객 화면에는 노출되지 않습니다.";
+    }
     try { locksAdminButtons(); } catch (eL) {}
     return true;
   }
@@ -19205,7 +19217,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T06:20:00+09:00";
+  var BUILD_VERSION = "2026-12-10T06:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
