@@ -5335,6 +5335,7 @@ body.is-work-mode #workHead{display:block}
       <!-- 7) 위탁계약서·서명 보관함 -->
       <div class="admin-pane" id="adminPaneVault" data-admin-pane="vault" hidden>
         <div id="contractVaultBody"></div>
+        <div id="contractVaultDb"></div>
       </div>
 
       <!-- 8) 계약서·구비서류 관리 -->
@@ -12626,6 +12627,17 @@ body.is-work-mode #workHead{display:block}
         integrityHash: snap ? snap.integrityHash : ""
       });
     } catch (eIng) {}
+    /* 서버(수파베이스)에도 협력점 가입 신청을 남깁니다 (승인 대기) */
+    try {
+      hsdbCall("hs_partner_signup", { p_row: {
+        site_id: "pt:" + (res.id || ""), name: name, org: org, phone: phone,
+        code: digits((res.partner || {}).code || ""), birth: String($("applyBirth") ? $("applyBirth").value : ""),
+        area: area, bank: bank, holder: holder,
+        agreedAt: stampNow(), signedAt: signedAt, contractVersion: CONTRACT_VERSION
+      } }).then(function (dbRes) {
+        if (dbRes && dbRes.ok && dbRes.id && res.partner) { res.partner.dbId = dbRes.id; try { persistPartners(); } catch (eP) {} }
+      });
+    } catch (eDbSignup) {}
     res.msg = "회원가입 신청이 완료되었습니다. 서명한 위탁계약서가 보관되었고, 관리자 승인 후 발급/설정한 코드로 협력점 모드에 입장할 수 있습니다.";
     if ($("signupContractDone")) $("signupContractDone").hidden = false;
     try { clearSignature(); } catch (eSig) {}
@@ -16879,7 +16891,7 @@ body.is-work-mode #workHead{display:block}
     if (name === "inquiry") renderBizInquiry();
     if (name === "partners") { renderPartners(); updateAdminBadge(); }
     if (name === "legal") { try { renderLegal(); } catch (e1) {} }
-    if (name === "vault") { try { renderContractVault(); } catch (e2) {} }
+    if (name === "vault") { try { renderContractVault(); } catch (e2) {} try { renderDbContracts(); } catch (e2b) {} }
     if (name === "docs") { try { renderContractAdmin(); } catch (e3) {} }
     return true;
   }
@@ -19103,7 +19115,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T06:55:00+09:00";
+  var BUILD_VERSION = "2026-12-10T07:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24386,6 +24398,28 @@ body.is-work-mode #workHead{display:block}
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
   }
 
+  /* 서버(수파베이스)에 보관된 위탁계약서 서명 기록 */
+  function renderDbContracts() {
+    var box = $("contractVaultDb");
+    if (!box) return;
+    if (!hsdbOn() || !hsdbHasSession()) {
+      box.innerHTML = '<p class="dg-empty">본사·협력점으로 입장하면 <b>서버에 보관된 계약서 서명 기록</b>도 여기에서 확인할 수 있습니다.</p>';
+      return;
+    }
+    box.innerHTML = '<p class="dg-empty">서버 계약서를 불러오는 중…</p>';
+    hsdbCall("hs_contracts", { p_token: HSDB.token }).then(function (res) {
+      var rows = (res && res.ok && res.rows) ? res.rows : [];
+      box.innerHTML = '<p class="admin-desc" style="margin-top:12px"><b>서버 보관 계약서</b> — 자필서명·무결성 해시·서명 시각이 함께 저장됩니다 · '
+        + rows.length + '건</p>' +
+        '<div class="dg-list">' + (rows.length ? rows.map(function (c) {
+          return '<div class="dg-item"><div class="dg-meta"><b>' + esc(c.partner_name || c.partner_ref || "협력점") + "</b><span>" +
+            "서명 " + esc(String(c.signed_at || "").replace("T", " ").slice(0, 16)) + " · " + esc(c.contract_ver || "v1") +
+            " · 해시 " + esc(String(c.sha256 || "").slice(0, 12)) + "…" +
+            (c.device ? " · " + esc(String(c.device).slice(0, 24)) : "") + "</span></div></div>";
+        }).join("") : '<p class="dg-empty">서버에 보관된 계약서가 아직 없습니다.</p>') + "</div>";
+    });
+  }
+
   function renderContractVault() {
     var box = $("contractVaultBody");
     if (!box) return false;
@@ -24740,6 +24774,7 @@ body.is-work-mode #workHead{display:block}
   try { wireLegalExtras(); } catch (eL) {}
   try { wireContractSignup(); syncContractDateText(); wireContractModal(); wireMyContract(); } catch (eC) {}
   try { renderContractVault(); } catch (eV) {}
+  try { renderDbContracts(); } catch (eVDb) {}
   /* 초기 렌더로 채워진 입력값을 타이핑 감지 기준값으로 다시 잡습니다 */
   try { FIELD_SNAPSHOT = null; snapshotFormFields(); } catch (eFS) {}
 
