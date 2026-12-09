@@ -8608,6 +8608,31 @@ body.is-work-mode #workHead{display:block}
     renderSoho();
   }
 
+  /* 시작 시 코드 정리 — 협력점·직원·상부점 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
+     (0701 · 1225 · 8859 같은 마스터·공용 코드는 codeTaken이 먼저 막습니다) */
+  function repairDuplicateCodes() {
+    var seen = {};
+    var changedP = false, changedS = false, changedU = false;
+    PARTNERS.forEach(function (p) {
+      var c = digits(String(p.code || ""));
+      if (!c || seen[c]) { p.code = genUniqueCode(4, { type: "partner", id: p.id }); changedP = true; }
+      seen[p.code] = 1;
+    });
+    STAFF.forEach(function (s) {
+      var c = digits(String(s.code || ""));
+      if (!c || seen[c]) { s.code = genUniqueCode(4, { type: "staff", id: s.id }); changedS = true; }
+      seen[s.code] = 1;
+    });
+    UPSTREAMS.forEach(function (u) {
+      var c = digits(String(u.code || ""));
+      if (!c || seen[c]) { u.code = genUniqueCode(4, { type: "upstream", id: u.id }); changedU = true; }
+      seen[u.code] = 1;
+    });
+    if (changedP) persistPartners();
+    if (changedS) persistStaff();
+    if (changedU) persistUpstreams();
+  }
+
   function buildAllOptions() {
     var inet = CONFIG.soho.inet, tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
     if (!(SOHO.inet < inet.length)) SOHO.inet = 0;
@@ -17962,7 +17987,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T01:30:00+09:00";
+  var BUILD_VERSION = "2026-12-10T01:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -18781,6 +18806,7 @@ body.is-work-mode #workHead{display:block}
   loadPolicyDocs();
   loadAgencyFees();
   loadStaff();
+  repairDuplicateCodes();
   loadBizPartners();
   restoreStaffSession();
   wireUpstreamStatic();
