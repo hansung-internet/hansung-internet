@@ -4365,6 +4365,7 @@ body.is-work-mode #workHead{display:block}
           <li class="tag">모텔·호텔</li>
           <li class="tag">펜션</li>
           <li class="tag">고시원</li>
+          <li class="tag">병원·요양원</li>
         </ul>
       </article>
 
@@ -4610,7 +4611,7 @@ body.is-work-mode #workHead{display:block}
       <div class="calc-tabs" role="tablist" aria-label="견적 종류 선택">
         <button type="button" role="tab" id="tabMulti" aria-controls="paneMulti" aria-selected="true" data-tab="multi">
           다회선 비교
-          <span class="t-sub">원룸·모텔·호텔·펜션·고시원</span>
+          <span class="t-sub">원룸·모텔·호텔·펜션·고시원·병원</span>
         </button>
         <button type="button" role="tab" id="tabSoho" aria-controls="paneSoho" aria-selected="false" tabindex="-1" data-tab="soho">
           소호·기업
@@ -5578,7 +5579,7 @@ body.is-work-mode #workHead{display:block}
       <div class="dg-card"><b>개인</b><small>신분증 · 자동이체 통장사본 또는 신용카드 · 자필 서명<br>대리인은 위임장 + 인감증명서(3개월 이내)</small></div>
       <div class="dg-card"><b>개인사업자</b><small>대표자 신분증 · 사업자등록증 사본 · 자동이체 통장사본 또는 신용카드<br>대리인은 인감도장 날인 위임장 + 인감증명서</small></div>
       <div class="dg-card"><b>법인</b><small>대표자 신분증 · 사업자등록증(또는 법인등기부등본) · 자동이체 통장사본 또는 신용카드<br>대리인은 법인인감증명서 + 위임장 또는 공문</small></div>
-      <div class="dg-card"><b>건물주 · 사업자</b><small>원룸·모텔·호텔·펜션·고시원·상가<br>사업자등록증 + 대표자 신분증 · 자동이체 통장사본 또는 신용카드</small></div>
+      <div class="dg-card"><b>건물주 · 사업자</b><small>원룸·모텔·호텔·펜션·고시원·병원·상가<br>사업자등록증 + 대표자 신분증 · 자동이체 통장사본 또는 신용카드</small></div>
     </div>
     <div class="dg-cta">
       <button type="button" class="btn btn-solid" id="docGuideOpen">필수 구비서류 가이드 보기</button>
@@ -19769,7 +19770,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T01:55:00+09:00";
+  var BUILD_VERSION = "2026-12-11T02:41:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -20062,7 +20063,7 @@ body.is-work-mode #workHead{display:block}
       stb: "홈 다회선(원룸·빌라) 4K4 셋탑 실당 월 2,200원 (VAT 포함) · 기업 다회선 4K4 셋탑 실당 월 1,650원",
       stbNote: "다회선 전용 기준 · 인터넷 1회선당 TV 8대(1:8)",
       install: "공사비·설치비 무상",
-      feat: "원룸·빌라 홈 다회선(실속형·기본형·프리미엄) / 숙박·고시원·오피스텔 기업 다회선(IPTV 219ch)"
+      feat: "원룸·빌라 홈 다회선(실속형·기본형·프리미엄) / 숙박·고시원·오피스텔·병원 기업 다회선(IPTV 219ch)"
     },
     kt: {
       wifi: "객실 Wi-Fi 실당 월 1,100원",
@@ -20070,7 +20071,7 @@ body.is-work-mode #workHead{display:block}
       stb: "기본 셋탑 포함 · 4K 추가 실당 1,100원(30회선↑ 550원)",
       stbNote: "지니 TV 베이직·라이트·에센스 (단체형)",
       install: "설치비 회선·현장 조건 별도",
-      feat: "숙박·고시원·오피스텔 기업 다회선 · 단체형 TV"
+      feat: "숙박·고시원·오피스텔·병원 등 전 업종 기업 다회선 · 단체형 TV"
     },
     sk: {
       wifi: "공유기 기본 포함 (별도 Wi-Fi 추가금 없음)",
@@ -20078,7 +20079,7 @@ body.is-work-mode #workHead{display:block}
       stb: "UHD3 셋탑 기본 포함 (UHD4는 조건 상담)",
       stbNote: "B tv 단체형 · TV 7,700원/실 (VAT 포함) + 최초 TV 추가금 5,500원 사업장 월 1회",
       install: "TV 1대당 17,600원 (VAT 포함)",
-      feat: "원룸은 18실까지 · 19실 접수 확인 · 20실 이상 가입 불가 (숙박·고시원은 가능)"
+      feat: "원룸은 18실까지 · 19실 접수 확인 · 20실 이상 가입 불가 (숙박·고시원·병원 등 전 업종 가능)"
     },
     sky: {
       wifi: "공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)",
@@ -20857,7 +20858,7 @@ body.is-work-mode #workHead{display:block}
     var t = aiNorm(query);
     var c = { type: null, rooms: null, lines: null, speed: null, term: null, carrier: null, product: null };
     if (/고시원|오피스텔|기숙사|원룸텔/.test(t)) c.type = "gosiwon";
-    else if (/호텔|모텔|펜션|리조트|숙박|게스트하우스|여관/.test(t)) c.type = "stay";
+    else if (/호텔|모텔|펜션|리조트|숙박|게스트하우스|여관|병원|요양원|의원|클리닉/.test(t)) c.type = "stay";
     else if (/원룸|빌라|투룸|쓰리룸|오피스텔?.*원룸/.test(t)) c.type = "rent";
     if (!c.type && /사무실|공장|매장|상가|소호|법인|사업장|회사|창고/.test(t)) c.type = "soho";
     /* 5개 상품 구분 — 가정용 / 홈 다회선 / 기업 다회선 / 소호 / 오피스넷 */
@@ -21109,7 +21110,7 @@ body.is-work-mode #workHead{display:block}
     }
     lines.push("설치비는 LG U+ 무상(공사비 포함)" + (inst.length ? ", " + inst.join(", ") : "") + "입니다.");
     if (q.type !== "rent") {
-      lines.push("원룸 외 모텔·호텔·펜션 등은 LG U+ 기업 다회선으로만 진행되고 보증보험이 필수예요.");
+      lines.push("원룸 외 모텔·호텔·펜션·병원 등은 LG U+ 기업 다회선으로 진행되고 보증보험이 필수예요. (SK·KT는 전 업종 가능)");
     }
     if (extraNote) lines.push(extraNote);
     lines.push("계산기에서 조건만 바꾸면 바로 확인되니, 아래 '계산기 바로 적용'을 눌러 계산기에서 확인해 보세요.");
@@ -21289,7 +21290,7 @@ body.is-work-mode #workHead{display:block}
   function aiProductLabelOf(tab) {
     if (tab === "soho" || AI_CTX.type === "soho") return "상품은 소호(SOHO · 상가·매장·사무실)예요.";
     var type = (AI_CTX.type && AI_CTX.type !== "soho") ? AI_CTX.type : (AI_LEAD.btype || "");
-    if (type === "stay" || type === "gosiwon") return "상품은 기업 다회선(모텔·호텔·펜션·고시원 · 보증보험 필수)이에요.";
+    if (type === "stay" || type === "gosiwon") return "상품은 기업 다회선(모텔·호텔·펜션·고시원·병원 등 · LG U+ 보증보험 필수 / SK·KT 전 업종 가능)이에요.";
     if (type) return "상품은 홈 다회선(원룸·빌라)이에요.";
     return "";
   }
@@ -21330,7 +21331,7 @@ body.is-work-mode #workHead{display:block}
   function aiPriceDetailText() {
     return "설계는 이렇게 나뉩니다.\n" +
       "· 원룸·빌라 — 홈 다회선(인터넷+TV 기본)\n" +
-      "· 모텔·호텔·펜션·고시원 — 기업 다회선(LG U+ · 보증보험 필요)\n" +
+      "· 모텔·호텔·펜션·고시원·병원 — 기업 다회선(LG U+ 보증보험 필요 · SK·KT 전 업종 가능)\n" +
       "· 사무실·매장·공장 — 소호·오피스넷(속도·고정IP·회선 수)\n" +
       AI_PRICE_CONSULT_TEXT;
   }
@@ -21471,7 +21472,7 @@ body.is-work-mode #workHead{display:block}
 
   function aiIndustryKey(t) {
     if (/원룸|빌라|다가구|오피스텔|투룸|원룸텔/.test(t)) return "rent";
-    if (/모텔|호텔|펜션|게스트하우스|숙박|리조트/.test(t)) return "stay";
+    if (/모텔|호텔|펜션|게스트하우스|숙박|리조트|병원|요양원|의원|클리닉/.test(t)) return "stay";
     if (/고시원|셰어하우스|쉐어하우스/.test(t)) return "gosiwon";
     if (/공장|사무실|기업|회사|오피스넷|빌딩|물류|창고/.test(t)) return "biz";
     if (/매장|상가|가게|카페|식당|편의점|소상공인|소호/.test(t)) return "store";
