@@ -4079,6 +4079,15 @@ body.is-work-mode #workHead{display:block}
     </details>
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
+    <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
+      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·6단계 체크</a>
+      <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
+      <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 정책서 올리기</a>
+      <a class="btn btn-outline btn-sm" href="#partnerAi">💬 파트너 AI</a>
+    </div>
+    <div class="lead-stats" id="partnerKpi"></div>
+    <p class="ag-note" id="partnerBoardNote"></p>
+    <div class="ag-list" id="partnerLeadList"></div>
     <!-- ① 상부점 정산서 업로드 창 (정책서 창과 따로 분리) -->
     <section class="sdz-card" id="partnerSettleCard" aria-label="상부점 정산서 업로드">
       <div class="sdz-head">
@@ -4132,17 +4141,6 @@ body.is-work-mode #workHead{display:block}
         <button type="submit">보내기</button>
       </form>
     </div>
-    <div class="conv-strip" aria-label="한성정보통신 파트너 전용 편의 시스템">
-      <p class="conv-title"><span class="conv-dot" aria-hidden="true"></span>한성정보통신 파트너 전용 편의 시스템</p>
-      <ul class="conv-list">
-        <li><b>①</b>30초 3사 비교 &amp; PDF 견적서</li>
-        <li><b>②</b>계산서·3.3% 자동 정산 확인</li>
-        <li><b>③</b>정산서 업로드 &amp; 원클릭 개통완료</li>
-        <li><b>④</b>정산담당자 직통 연결</li>
-      </ul>
-    </div>
-    <div class="lead-stats" id="partnerKpi"></div>
-    <p class="ag-note" id="partnerBoardNote"></p>    <div class="ag-list" id="partnerLeadList"></div>
     <p class="ag-note">
       정산서(이미지·PDF)를 올리고 <b>공급가·세금유형</b>을 입력하면 부가세 10%와 <b>총 받을 정산금·기입금액·잔여 미수금</b>이 자동 계산되어
       관리자 [파트너 정산 관리] 표에 그대로 반영됩니다. 실제 세금계산서 자동 발행은 팝빌·바로빌·볼타 API 연동 후 연결됩니다.
@@ -6520,6 +6518,7 @@ body.is-work-mode #workHead{display:block}
       persistLeads();
       try { renderAdminLeads(); } catch (e1) {}
       try { renderStaff(); } catch (e2) {}
+      try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (e2b) {}
       try { renderAdminSummaryBar(); } catch (e3) {}
       try { updateAdminNewBadge(); } catch (e4) {}
       hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
@@ -8831,7 +8830,10 @@ body.is-work-mode #workHead{display:block}
     /* 협력점 사용 설명서는 협력점 화면에서만 (본사·파트너·고객 화면 비노출) */
     if ($("staffGuide")) $("staffGuide").hidden = !(staff && m === "sales");
     if ($("partnerBoard")) $("partnerBoard").hidden = !agency;
-    if (agency) renderPartnerBoard();
+    if (agency) {
+      try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eA) {}
+      renderPartnerBoard();
+    }
 
     renderWorkHead();
     applyPolicy();
@@ -16827,7 +16829,7 @@ body.is-work-mode #workHead{display:block}
 
   function agencyLeads() {
     var id = String(ACTIVE_AGENCY || "");
-    if (!id) return [];
+    if (!id) return HSDB.master ? LEADS.slice() : [];
     return LEADS.filter(function (l) { return String(l.upstreamId || "") === id; });
   }
 
@@ -16992,19 +16994,21 @@ body.is-work-mode #workHead{display:block}
   function renderPartnerBoard() {
     var ag = currentAgency();
     renderPartnerSettleDock();
-    if (!ag) {
+    if (!ag && !HSDB.master) {
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
       if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
       if ($("partnerKpi")) $("partnerKpi").innerHTML = "";
       renderPartnerFeePanel();
       return;
     }
-    if ($("partnerBoardName")) $("partnerBoardName").textContent = ag.name + (ag.carrier ? " · " + ag.carrier : "") + " 파트너 보드";
+    var agName = ag ? ag.name : "전체 개소(마스터)";
+    var agCarrier = (ag && ag.carrier) ? " · " + ag.carrier : "";
+    if ($("partnerBoardName")) $("partnerBoardName").textContent = agName + agCarrier + " 파트너 보드";
     if ($("partnerBoardDesc")) {
-      $("partnerBoardDesc").innerHTML = "배정된 접수 건의 <b>개통완료</b>를 찍고, <b>정산서</b>를 올리면 받을 금액과 미수금이 자동으로 계산됩니다.";
+      $("partnerBoardDesc").innerHTML = "배정된 개소마다 <b>6단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·하부점에 실시간 반영됩니다.";
     }
     var list = agencyLeads();
-    var t = upstreamTotalsFor(ag.id);
+    var t = ag ? upstreamTotalsFor(ag.id) : { done: list.filter(function (l) { return upstreamDoneOf(l); }).length, due: 0, paid: 0, left: 0 };
     if ($("partnerKpi")) {
       var cards = [
         ["배정 접수", list.length + "건", false],
@@ -17018,12 +17022,12 @@ body.is-work-mode #workHead{display:block}
       }).join("");
     }
     if ($("partnerBoardNote")) {
-      $("partnerBoardNote").textContent = "파트너 " + ag.name + " · 배정 " + list.length + "건 · 입금 " + won(t.paid) + " / 청구 " + won(t.due) + " · 잔여 " + won(t.left);
+      $("partnerBoardNote").textContent = "파트너 " + agName + " · 배정 " + list.length + "건 · 입금 " + won(t.paid) + " / 청구 " + won(t.due) + " · 잔여 " + won(t.left);
     }
     var box = $("partnerLeadList");
     if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<p class="ag-empty">아직 배정된 접수 건이 없습니다.</p>';
+      box.innerHTML = '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에서 개소별 6단계를 체크할 수 있습니다.</p>';
       return;
     }
     box.innerHTML = list.map(function (l) {
@@ -19490,7 +19494,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T11:05:00+09:00";
+  var BUILD_VERSION = "2026-12-10T13:25:32+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
