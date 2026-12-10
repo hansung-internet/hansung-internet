@@ -2508,7 +2508,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .lt-half{display:flex;flex-wrap:nowrap;align-items:center;flex:0 0 auto}
 .lt-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:600;color:#C3CFE3;letter-spacing:-.01em}
 .lt-item::after{content:"";width:4px;height:4px;border-radius:50%;background:rgba(255,140,100,.42);margin:0 22px}
-.lt-chk{width:12px;height:12px;flex:0 0 auto;fill:none;stroke:#4ADE9B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(74,222,155,.45))}
+.lt-chk{width:12px;height:12px;flex:0 0 auto;fill:none;stroke:#4ADE9B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .lt-place{color:#FFFFFF;font-weight:800}
 .lt-sep{color:#4E5D77}
 .lt-cust b{color:#FFC7B1;font-weight:800}
@@ -3239,12 +3239,15 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
    대체해 스크롤이 프레임을 놓치지 않게 합니다. (정지 화면 인상은 동일)
    ============================================================ */
 @media (max-width:900px){
-  .topbar,.callbar,.eyebrow,.fact,.glass-deck,.cpill,.btn-ghost,.promo-sub,.modal-back{
+  .topbar,.callbar,.eyebrow,.fact,.glass-deck,.cpill,.btn-ghost,.promo-sub,.modal-back,.live-tabs,.prod-tabs{
     -webkit-backdrop-filter:none !important;
     backdrop-filter:none !important;
   }
   .modal-back{background:rgba(6,12,24,.74)}
+  /* 모바일 스크롤 랙 방지: 거대 레이어·SVG 반복 애니메이션 정지 */
+  .hero::after,.hero-aurora,.deck-wrap::before,.glass-deck,.live-end,.live-pulse,.live-now-line{animation:none !important}
 }
+.trend-card,.share-card,.calc-card,.live-ticker,.partner-strip{contain:layout style}
 
 /* ============================================================
    2026.12.09 · 역할별 업무 화면 (협력점 · 파트너 · 관리자)
@@ -3348,10 +3351,10 @@ body.is-work-mode #workHead{display:block}
 .live-grid{stroke:rgba(255,255,255,.08);stroke-width:1}
 .live-ylab{fill:#7D8CA6;font-size:10px;font-weight:700;font-family:var(--font-num)}
 .live-xlab{fill:#6F7E97;font-size:9.6px;font-weight:700;font-family:var(--font-num)}
-.live-line{fill:none;stroke:var(--lc,#FF5A2C);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:d .9s linear}
-.live-area{transition:d .9s linear,fill .3s,opacity .3s}
-.live-end{filter:drop-shadow(0 0 6px var(--lc,#FF5A2C));animation:liveEndBeat 2.4s ease-in-out infinite}
-@keyframes liveEndBeat{0%,100%{r:4.2}50%{r:5.6}}
+.live-line{fill:none;stroke:var(--lc,#FF5A2C);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.live-area{transition:fill .3s,opacity .3s}
+.live-end{animation:liveEndBeat 2.4s ease-in-out infinite}
+@keyframes liveEndBeat{0%,100%{r:4.2}50%{r:5.4}}
 .live-pulse{transform-box:fill-box;transform-origin:center;animation:livePulseRing 2.4s cubic-bezier(.22,.61,.24,1) infinite}
 @keyframes livePulseRing{0%{transform:scale(.5);opacity:.6}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
 .live-now-line{animation:liveNowBreath 3.2s ease-in-out infinite}
@@ -3359,7 +3362,7 @@ body.is-work-mode #workHead{display:block}
 .live-tabs{
   position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
   margin-top:14px;padding:4px;border-radius:14px;
-  background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(8px)
+  background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.09)
 }
 .live-tab{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
@@ -4648,7 +4651,7 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" data-type="stay" aria-pressed="false">호텔·모텔·펜션</button>
                 <button type="button" data-type="gosiwon" aria-pressed="false">고시원·오피스텔</button>
               </div>
-              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 홈 다회선</b>, <b>모텔·호텔·펜션·고시원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다.</p>
+              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 홈 다회선</b>, <b>모텔·호텔·펜션·고시원·병원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다. (SK·KT는 전 업종 가능)</p>
             </div>
 
             <div class="q-block">
@@ -5058,7 +5061,7 @@ body.is-work-mode #workHead{display:block}
           <p class="lead-fee-note wide" id="leadPayoutNote">3.3% 공제(-0원) → 실입금 0원</p>
           <p class="lead-fee-note wide" id="leadCustomerWarn" data-tone="warn" hidden>고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요)</p>
           <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
-          <p class="lead-fee-note wide" id="leadTrustNote">※ LG U+ 보증보험 안내: <b>멀티라인(홈 다회선)</b>은 신탁사 건물일 경우 보증보험 가입 필수 · <b>기업 단체형 TV</b>는 보증보험 가입 필수입니다.</p>
+          <p class="lead-fee-note wide" id="leadTrustNote">※ LG U+ 보증보험 안내: <b>멀티라인(홈 다회선)</b>은 신탁사 건물일 경우 보증보험 가입 필수 · <b>기업 단체형 TV(숙박·병원 등)</b>는 보증보험 가입 필수입니다.</p>
           <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
           <label class="gate-agree" style="margin-top:8px"><input type="checkbox" id="leadGuideCheck">
             <span><b>고객에게 요금·약정기간(3년/5년)·사은품(회사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
@@ -9198,7 +9201,7 @@ body.is-work-mode #workHead{display:block}
       " · " + esc(MULTI.speed) + " 회선";
   }
   function lgBizNote() {
-    return "원룸 외 모텔·호텔·펜션 등은 LG 기업 다회선 적용 · 보증보험 발행 필수";
+    return "원룸 외 모텔·호텔·펜션·병원 등은 LG 기업 다회선 적용 · 보증보험 발행 필수 (SK·KT 전 업종 가능)";
   }
 
   /* per-carrier quick state for the staff panel */
@@ -21964,12 +21967,12 @@ body.is-work-mode #workHead{display:block}
     },
     corp: {
       label: "기업 단체형 TV",
-      spec: "LG 기업 단체형 IPTV · SK 기업 B tv(복수단말 50%↓) · KT 지니TV Biz 벌크(8회선↑)",
+      spec: "LG 기업 단체형 IPTV(숙박·병원 등) · SK 기업 B tv(전 업종) · KT 지니TV Biz 벌크(전 업종)",
       bases: { lg: 90, kt: 78, sk: 65 },
       tags: [
-        { k: "lg", text: "LG U+ · 기업 단체형 IPTV(9대↑)" },
-        { k: "kt", text: "KT · 지니TV Biz 벌크(8회선↑)" },
-        { k: "sk", text: "SK · 기업 B tv(2대째 50% 할인)" }
+        { k: "lg", text: "LG U+ · 기업 단체형 IPTV(숙박·병원 가능)" },
+        { k: "kt", text: "KT · 지니TV Biz 벌크(전 업종 가능)" },
+        { k: "sk", text: "SK · 기업 B tv(전 업종 가능)" }
       ]
     },
     soho: {
@@ -22418,25 +22421,28 @@ body.is-work-mode #workHead{display:block}
     if (needRebuild) {
       svg.innerHTML = liveSvgHtml(keys, ref);
       svg.setAttribute("data-sig", sig);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-trend-carrier") === TREND_CARRIER ? "true" : "false");
+      });
+      var legend = $("supportTrendLegend");
+      var lk = keys.join(",");
+      if (legend && legend.getAttribute("data-keys") !== lk) {
+        legend.setAttribute("data-keys", lk);
+        legend.innerHTML = keys.map(function (k) {
+          var se = TREND_SERIES[k], lKey = brandKeyOfName(se.label);
+          var lMark = lKey ? brandSvg(lKey, { kind: "mark", h: 11, mono: true })
+            : '<i aria-hidden="true" style="background:' + se.color + '"></i>';
+          return "<span>" + lMark + se.label + "</span>";
+        }).join("");
+      }
     } else {
       /* 이미 그려진 선을 제자리에서 부드럽게 이동시킵니다 */
       liveUpdatePaths(svg, keys, ref);
     }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-trend-carrier") === TREND_CARRIER ? "true" : "false");
-    });
     renderLiveNow();
-    renderLiveTip();
-    var legend = $("supportTrendLegend");
-    if (legend) {
-      legend.innerHTML = trendVisibleKeys().map(function (k) {
-        var se = TREND_SERIES[k], lKey = brandKeyOfName(se.label);
-        var lMark = lKey ? brandSvg(lKey, { kind: "mark", h: 11, mono: true })
-          : '<i aria-hidden="true" style="background:' + se.color + '"></i>';
-        return "<span>" + lMark + se.label + "</span>";
-      }).join("");
-    }
-    return trendVisibleKeys().length;
+    var tipEl = $("supportTrendTip");
+    if (tipEl && !tipEl.hidden) renderLiveTip();
+    return keys.length;
   }
 
   /* ---------- 통신사 선호·비교 비중 (10초마다 부드럽게 갱신) ---------- */
@@ -22553,14 +22559,16 @@ body.is-work-mode #workHead{display:block}
   }
 
   var LIVE_LAST_HOUR = null;
+  var CHART_IN_VIEW = true;
   function liveTick() {
+    if (typeof document !== "undefined" && document.hidden) return null;
+    if (!CHART_IN_VIEW) return null;
     var now = new Date(), hour = now.getHours();
     if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); LIVE_LAST_HOUR = null; }
     if (LIVE_LAST_HOUR !== hour) { LIVE_LAST_HOUR = hour; LIVE_PHASE = 0.4; }
     else LIVE_PHASE += 0.95;
     liveReset();
     renderSupportTrend();
-    renderCarrierShare();
     return hour;
   }
 
@@ -22601,7 +22609,20 @@ body.is-work-mode #workHead{display:block}
       plot.addEventListener("mouseenter", showTip);
       plot.addEventListener("mousemove", showTip);
       plot.addEventListener("mouseleave", function () { if ($("supportTrendTip")) $("supportTrendTip").hidden = true; });
-      plot.addEventListener("touchstart", showTip);
+      try { plot.addEventListener("touchstart", showTip, { passive: true }); }
+      catch (eTouch) { plot.addEventListener("touchstart", showTip); }
+    }
+    var chartSec = $("supportChartSection");
+    if (chartSec && typeof IntersectionObserver === "function") {
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          var vis = !!(entries && entries[0] && entries[0].isIntersecting);
+          var was = CHART_IN_VIEW;
+          CHART_IN_VIEW = vis;
+          if (vis && !was) liveTick();
+        }, { rootMargin: "120px 0px" });
+        io.observe(chartSec);
+      } catch (eIo) {}
     }
     liveReset();
     renderSupportTrend();
