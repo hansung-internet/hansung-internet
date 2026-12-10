@@ -4948,13 +4948,13 @@ body.is-work-mode #workHead{display:block}
       <div class="staff-panel" id="staffLead">
         <div class="staff-head">
           <h3>협력점 접수</h3>
-          <span class="staff-note">부동산·보험설계사 등 외부 협력점 접수 · 저장 후 정산 현황에 바로 반영</span>
+          <span class="staff-note">협력점(영업·정산) 접수 · 저장 후 정산 현황에 바로 반영</span>
         </div>
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
           <p hidden><label>봇 방지 <input name="bot-field"></label></p>
           <label class="lead-field"><span>협력점 이름 *</span><input type="text" id="leadAgentName" name="agent_name" autocomplete="name" placeholder="김OO"></label>
-          <label class="lead-field"><span>소속</span><input type="text" id="leadAgentOrg" name="agent_org" autocomplete="organization" placeholder="OO부동산 / OO보험"></label>
+          <label class="lead-field"><span>소속</span><input type="text" id="leadAgentOrg" name="agent_org" autocomplete="organization" placeholder="소속 / 상호명"></label>
           <label class="lead-field"><span>고객명 / 상호 *</span><input type="text" id="leadCustomerName" name="customer_name" placeholder="OO모텔 / 김OO"></label>
           <label class="lead-field"><span>고객 연락처 *</span><input type="tel" id="leadCustomerPhone" name="customer_phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
           <label class="lead-field wide"><span>설치 주소</span><input type="text" id="leadAddress" name="address" autocomplete="street-address" placeholder="시·도 / 건물명·호수"></label>
@@ -5441,7 +5441,7 @@ body.is-work-mode #workHead{display:block}
           <summary>협력점 직접 등록</summary>
           <div class="admin-grid">
             <label class="admin-field col"><span>이름 *</span><input type="text" id="partnerAddName" placeholder="김OO"></label>
-            <label class="admin-field col"><span>소속</span><input type="text" id="partnerAddOrg" placeholder="OO부동산"></label>
+            <label class="admin-field col"><span>소속</span><input type="text" id="partnerAddOrg" placeholder="소속 / 상호명"></label>
             <label class="admin-field col"><span>연락처 *</span><input type="tel" id="partnerAddPhone" placeholder="010-0000-0000"></label>
             <label class="admin-field col"><span>개인 코드 4자리</span><input type="text" id="partnerAddCode" maxlength="4" inputmode="numeric" placeholder="미입력 시 자동 발급"></label>
             <label class="admin-field col"><span>관리 메모</span><input type="text" id="partnerAddMemo" placeholder="추천인·계약 조건 등"></label>
@@ -5822,16 +5822,15 @@ body.is-work-mode #workHead{display:block}
           <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
           <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
           <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701 / 19830701"></label>
-          <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="부동산 중개 · 보험설계사"></label>
+          <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점"></label>
           <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 충남 천안 · 서울 강남 · 경기 수원"></label>
           <label class="lead-field wide"><span>추천인 (소개한 협력점 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
         </div>
         <datalist id="orgSuggest">
-          <option value="부동산 중개"></option>
-          <option value="보험설계사"></option>
-          <option value="프리랜서"></option>
           <option value="통신영업"></option>
+          <option value="프리랜서"></option>
           <option value="법인·대리점"></option>
+          <option value="건물·시설관리"></option>
         </datalist>
 
         <p class="signup-sec">2. 정산 계좌 · 세금계산서</p>
@@ -12934,7 +12933,7 @@ body.is-work-mode #workHead{display:block}
     if (findBannedPartner(phone, name, birth)) {
       return fail("추방 이력이 확인되어 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
     }
-    if (!org) return fail("소속/업종을 입력하세요. 예: 부동산 중개, 보험설계사, 프리랜서, 통신영업", "applyOrg");
+    if (!org) return fail("소속/업종을 입력하세요. 예: 통신영업, 프리랜서, 법인·대리점", "applyOrg");
     if (!area) return fail("주요 활동지역을 입력하세요. 예: 충남 천안, 서울 강남", "applyArea");
     if (!bank) return fail("정산 받을 은행명을 입력하세요.", "applyBank");
     if (account.length < 8 || account.length > 16) return fail("계좌번호를 숫자 8~16자리로 입력하세요.", "applyAccount");
@@ -19673,7 +19672,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T16:47:01+09:00";
+  var BUILD_VERSION = "2026-12-10T16:50:53+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
