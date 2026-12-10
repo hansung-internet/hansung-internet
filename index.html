@@ -4055,6 +4055,29 @@ body.is-work-mode #workHead{display:block}
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
       </div>
     </div>
+    <!-- 📖 파트너(상부점) 사용 설명서 — 파트너 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
+    <details class="admin-group admin-guide" id="partnerGuide">
+      <summary>📖 파트너(상부점) 사용 설명서</summary>
+      <div class="admin-guide-body">
+        <p class="admin-guide-lead">상부점(파트너)이 쓰는 네 가지만 정리했습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+        <ol class="admin-guide-list">
+          <li><b>① 상부점 입장 · 배정된 개소 확인</b>
+            <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·받을 정산금·잔여 미수금</b>을 확인합니다.</p>
+          </li>
+          <li><b>② 개소별 6단계 진행 체크</b>
+            <p>개소마다 ① 서류접수 → ⑥ 센터일정완료 단계를 눌러 체크합니다. 체크하면 <b>본사와 하부점에 실시간으로 반영</b>되고, 영업자에게 진행 알림 문자가 발송됩니다.</p>
+          </li>
+          <li><b>③ 정산서 업로드 · 수수료 정책서 업로드</b>
+            <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기입금</b>을 넣으면 총 정산금과 잔여 미수금이 계산되어 본사로 제출됩니다.</p>
+            <p>② 정책서 업로드 창에 <b>우리 회사 수수료 정책서</b>(.xlsx·.csv·.json·PDF·이미지)를 올리면 단가표가 자동으로 채워집니다.</p>
+          </li>
+          <li><b>④ 파트너 AI 활용법</b>
+            <p>[파트너 AI]에 “공급가 1200000 기입금 500000”처럼 물으면 <b>부가세 10%·미수금 계산</b>, <b>정산서 증빙 검수</b>, 본사 단가와의 금액 불일치까지 짚어 줍니다.</p>
+          </li>
+        </ol>
+      </div>
+    </details>
+
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <!-- ① 상부점 정산서 업로드 창 (정책서 창과 따로 분리) -->
     <section class="sdz-card" id="partnerSettleCard" aria-label="상부점 정산서 업로드">
@@ -4830,6 +4853,32 @@ body.is-work-mode #workHead{display:block}
     </div>
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
+      <!-- 📖 협력점(하부점) 사용 설명서 — 협력점 보드 안에서만 보입니다 (고객·파트너 화면 비노출) -->
+      <details class="admin-group admin-guide" id="staffGuide" hidden>
+        <summary>📖 협력점(하부점) 사용 설명서</summary>
+        <div class="admin-guide-body">
+          <p class="admin-guide-lead">처음 쓰시는 협력점도 이 다섯 가지만 보면 됩니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+          <ol class="admin-guide-list">
+            <li><b>① 내 코드로 입장 · 위탁계약서·서식 내려받기</b>
+              <p>상단 <b>[협력점]</b> 버튼을 누르고 본사에서 받은 <b>내 코드</b>로 입장합니다. [내 위탁계약서 PDF 저장/인쇄]와 [계약서·서식 열기]에서 통신사·상품·가입유형별 최신 계약서와 정산서를 내려받습니다.</p>
+            </li>
+            <li><b>② 다회선·소호 견적 계산 · 설치가능지역 조회 · 세입자 안내문</b>
+              <p>다회선·소호 견적 계산기에 호실 수와 상품을 넣으면 LG U+·KT·SK브로드밴드 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 <b>LG·KT·SK·헬로비전</b> 설치 가능 여부를 확인하세요.</p>
+              <p>[세입자 안내문] 탭에서 건물명·설치일을 넣으면 세입자 안내문과 문자 문구가 만들어집니다.</p>
+            </li>
+            <li><b>③ 고객 접수 등록</b>
+              <p>[접수 등록] 탭에서 고객·주소·상품을 넣고 접수하면 본사로 전달됩니다. <b>고객 사은품은 본사가 고객 계좌로 직접 입금</b>하고, 협력점은 정해진 <b>마진 수수료</b>를 받습니다.</p>
+            </li>
+            <li><b>④ 정산 현황 · 6단계 초록색 진행상태</b>
+              <p>[정산 현황] 탭에서 개소마다 ① 서류접수 → ⑥ 센터일정완료 6단계가 초록색으로 표시됩니다.</p>
+              <p><b>개통·정산이 끝난 건은 완료 후 30일이 지나면 목록에서 자동 정리</b>되고, 모든 자료는 본사에 그대로 보관됩니다. 약정만료·재약정 연락은 본사에서 이어갑니다.</p>
+            </li>
+            <li><b>⑤ 협력점 AI 활용법</b>
+              <p>[협력점 AI]에 “원룸 15실 500M, 월 3만원대 설득 멘트”처럼 물으면 <b>건물주 설득 멘트·수수료/실입금 계산·안내문 다듬기</b>를 바로 해 줍니다.</p>
+            </li>
+          </ol>
+        </div>
+      </details>
       <div class="role-ai" id="staffAi">
         <div class="role-ai-head">
           <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
@@ -4988,6 +5037,7 @@ body.is-work-mode #workHead{display:block}
           <h3>협력점 정산 현황</h3>
           <span class="staff-note" id="ledgerModeNote">본사 확인 후 상태가 업데이트됩니다.</span>
         </div>
+        <p class="staff-note" id="ledgerArchiveNote" hidden>개통·정산 완료 후 30일이 지난 건은 목록에서 자동 정리되며 본사에 보관됩니다.</p>
         <div class="lead-filter-row">
           <span class="lead-filter-label">협력점 필터</span>
           <div class="lead-filter" id="leadFilter" role="group" aria-label="협력점 필터"></div>
@@ -8778,6 +8828,8 @@ body.is-work-mode #workHead{display:block}
     }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
+    /* 협력점 사용 설명서는 협력점 화면에서만 (본사·파트너·고객 화면 비노출) */
+    if ($("staffGuide")) $("staffGuide").hidden = !(staff && m === "sales");
     if ($("partnerBoard")) $("partnerBoard").hidden = !agency;
     if (agency) renderPartnerBoard();
 
@@ -11358,18 +11410,109 @@ body.is-work-mode #workHead{display:block}
     return "multi";
   }
 
-  function filteredLeads() {
+  /* ============================================================
+     하부점(협력점) 목록 자동 정리 — 개통·정산이 끝난 건은 완료 후
+     30일이 지나면 협력점 목록에서만 감춥니다. (2026-12-10 이한성 요청)
+     · LEADS 배열 · 서버(Supabase) · 본사 보드 · 약정만료 · 통계에는
+       그대로 영구 보관합니다. 데이터는 절대 지우지 않습니다.
+     ============================================================ */
+  var PARTNER_DONE_HIDE_DAYS = 30;
+  var PARTNER_DONE_HIDE_MS = PARTNER_DONE_HIDE_DAYS * 24 * 60 * 60 * 1000;
+  var LEAD_DONE_STATUSES = {
+    opened: 1, settled: 1, done: 1, installed: 1,
+    "개통완료": 1, "정산완료": 1, "완료": 1
+  };
+
+  /* 완료 건인지 — 상태가 완료 계열이거나 6단계 센터일정완료(s6)가 끝난 건. 취소·환수는 완료로 보지 않습니다 */
+  function leadIsDone(l) {
+    if (!l) return false;
+    var s = String(l.status == null ? "" : l.status).trim();
+    if (s === "cancelled" || s === "clawback" || s === "취소" || s === "환수") return false;
+    if (LEAD_DONE_STATUSES[s] === 1) return true;
+    return stageDone(l, "s6");
+  }
+
+  /* 날짜 표기(YYYY-MM-DD · YYYY-MM-DD HH:MM:SS · YY.MM.DD HH:MM · timestamp) → 밀리초 */
+  function dateMsOf(v) {
+    if (v == null || v === "" || v === false) return null;
+    if (typeof v === "number") {
+      if (!isFinite(v) || v <= 0) return null;
+      return v > 1e11 ? Math.round(v) : (v >= 1e9 ? Math.round(v * 1000) : null);
+    }
+    var s = String(v).trim();
+    if (!s) return null;
+    if (/^\d{9,}$/.test(s)) {
+      var n = Number(s);
+      return n > 1e11 ? n : n * 1000;
+    }
+    if (s.indexOf("T") >= 0 && /([zZ]|[+-]\d{2}:?\d{2})$/.test(s)) {
+      var tIso = Date.parse(s);
+      if (!isNaN(tIso)) return tIso;
+    }
+    var y = 0, parts = null;
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+    if (m) { y = Number(m[1]); parts = [m[2], m[3], m[4], m[5], m[6]]; }
+    else {
+      var m2 = /^(\d{2})\.(\d{1,2})\.(\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+      if (m2) { y = 2000 + Number(m2[1]); parts = [m2[2], m2[3], m2[4], m2[5], m2[6]]; }
+    }
+    if (!parts) return null;
+    var d = new Date(y, Number(parts[0]) - 1, Number(parts[1]), Number(parts[2] || 0), Number(parts[3] || 0), Number(parts[4] || 0));
+    return isNaN(d.getTime()) ? null : d.getTime();
+  }
+
+  /* 완료 기준일 — 개통일·정산일·6단계 센터일정완료 시각 중 가장 늦은 날
+     (개통 40일 전이라도 정산금을 오늘 받은 건이 바로 사라지지 않게)
+     → 완료 날짜가 하나도 없으면 수정일 → 등록일 순으로 대신 봅니다 */
+  function leadCompletedAtMs(l) {
+    if (!l) return null;
+    var best = null;
+    var marks = [l.installedAt, l.settledAt, stageAtOf(l, "s6")];
+    for (var i = 0; i < marks.length; i++) {
+      var t = dateMsOf(marks[i]);
+      if (t != null && (best == null || t > best)) best = t;
+    }
+    if (best != null) return best;
+    var fallback = [l.updatedAt, l.createdAt];
+    for (var j = 0; j < fallback.length; j++) {
+      var t2 = dateMsOf(fallback[j]);
+      if (t2 != null) return t2;
+    }
+    return null;
+  }
+
+  /* 완료 후 30일(>= 30일)이 지나 협력점 목록에서 감출 건인지 — 날짜를 못 읽으면 감추지 않습니다 */
+  function leadArchivedForPartner(l, nowMs) {
+    if (!leadIsDone(l)) return false;
+    var doneAt = leadCompletedAtMs(l);
+    if (doneAt == null) return false;
+    var now = (nowMs == null || !isFinite(nowMs)) ? Date.now() : Number(nowMs);
+    return (now - doneAt) >= PARTNER_DONE_HIDE_MS;
+  }
+
+  /* 현재 필터에 맞는 접수 목록 — includeArchived=true 면 30일 경과 완료건까지 포함 */
+  function leadsMatchingFilters(includeArchived) {
     return LEADS.filter(function (l) {
       if (LEAD_FILTER !== "all" && l.agentName !== LEAD_FILTER) return false;
       if (LEAD_GROUP_FILTER !== "all" && leadGroupOf(l) !== LEAD_GROUP_FILTER) return false;
+      /* 하부점 화면에서만 완료 30일 경과 건을 제외 (본사·파트너는 전체 보관) */
+      if (!includeArchived && MODE === "sales" && leadArchivedForPartner(l)) return false;
       return true;
     });
+  }
+
+  function filteredLeads() {
+    return leadsMatchingFilters(false);
   }
 
   function renderLeadGroupFilter() {
     var box = $("leadGroupFilter");
     if (!box) return;
-    var pool = LEADS.filter(function (l) { return LEAD_FILTER === "all" || l.agentName === LEAD_FILTER; });
+    var pool = LEADS.filter(function (l) {
+      if (LEAD_FILTER !== "all" && l.agentName !== LEAD_FILTER) return false;
+      if (MODE === "sales" && leadArchivedForPartner(l)) return false;
+      return true;
+    });
     var m = pool.filter(function (l) { return leadGroupOf(l) === "multi"; }).length;
     var b = pool.length - m;
     var defs = [["all", "전체", pool.length], ["multi", "다회선", m], ["biz", "기업", b]];
@@ -11579,7 +11722,10 @@ body.is-work-mode #workHead{display:block}
     var box = $("leadList");
     if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<p class="lead-empty">아직 접수된 건이 없습니다. 협력점 접수 탭에서 첫 접수를 등록해 보세요.</p>';
+      var archived = (MODE === "sales") ? leadsMatchingFilters(true).length : 0;
+      box.innerHTML = archived > 0
+        ? '<p class="lead-empty">완료 후 30일이 지난 ' + archived + '건은 목록에서 정리되어 본사에 보관 중입니다.</p>'
+        : '<p class="lead-empty">아직 접수된 건이 없습니다. 협력점 접수 탭에서 첫 접수를 등록해 보세요.</p>';
       return;
     }
     var admin = MODE === "admin";
@@ -11813,14 +11959,19 @@ body.is-work-mode #workHead{display:block}
   function renderStaff() {
     var area = $("staffArea");
     if (!area) return;
-    area.hidden = !isStaff();
-    if (!isStaff()) return;
+    var staffNow = isStaff();
+    area.hidden = !staffNow;
+    /* 협력점 사용 설명서는 협력점 화면에서만 — 본사·파트너·고객 화면에는 보이지 않습니다 */
+    if ($("staffGuide")) $("staffGuide").hidden = !(staffNow && MODE === "sales");
+    if (!staffNow) return;
     syncLeadQuote();
     renderLeadFilter();
     renderLeadGroupFilter();
     var list = filteredLeads();
     renderLeadStats(list);
     renderLeadList(list);
+    /* 협력점 사용 설명서 · 30일 자동정리 안내는 협력점 화면에서만 (본사·파트너·고객 화면 비노출) */
+    if ($("ledgerArchiveNote")) $("ledgerArchiveNote").hidden = MODE !== "sales";
     Array.prototype.forEach.call(document.querySelectorAll("[data-staff-tab]"), function (b) {
       var on = b.getAttribute("data-staff-tab") === STAFF_TAB;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -19339,7 +19490,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T10:33:35+09:00";
+  var BUILD_VERSION = "2026-12-10T11:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -25937,6 +26088,13 @@ body.is-work-mode #workHead{display:block}
       policyMonthLabel: policyMonthLabel,
       policySentMap: policySentMap,
       leadGroupOf: leadGroupOf,
+      filteredLeads: filteredLeads,
+      persistLeads: persistLeads,
+      leadsMatchingFilters: leadsMatchingFilters,
+      leadIsDone: leadIsDone,
+      leadCompletedAtMs: leadCompletedAtMs,
+      leadArchivedForPartner: leadArchivedForPartner,
+      partnerDoneHideDays: PARTNER_DONE_HIDE_DAYS,
       openReferral: openReferral,
       closeReferral: closeReferral,
       submitReferral: submitReferral,
