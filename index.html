@@ -17035,16 +17035,16 @@ body.is-work-mode #workHead{display:block}
       var cards = [
         ["배정 접수", list.length + "건", false],
         ["개통완료", t.done + "건", false],
-        ["받을 정산금", won(t.due), true],
-        ["기입금", won(t.paid), false],
-        ["잔여 미수금", won(t.left), true]
+        ["지급할 정산금", won(t.due), true],
+        ["기지급액", won(t.paid), false],
+        ["잔여 미지급금", won(t.left), true]
       ];
       $("partnerKpi").innerHTML = cards.map(function (c) {
         return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
       }).join("");
     }
     if ($("partnerBoardNote")) {
-      $("partnerBoardNote").textContent = "파트너 " + agName + " · 배정 " + list.length + "건 · 입금 " + won(t.paid) + " / 청구 " + won(t.due) + " · 잔여 " + won(t.left);
+      $("partnerBoardNote").textContent = "파트너 " + agName + " · 배정 " + list.length + "건 · 지급 " + won(t.paid) + " / 총 정산 " + won(t.due) + " · 잔여 미지급 " + won(t.left);
     }
     var box = $("partnerLeadList");
     if (!box) return;
@@ -17094,8 +17094,8 @@ body.is-work-mode #workHead{display:block}
           '<p class="ag-guide">' + partnerExpectedGuideHtml(l) + "</p>" +
           '<p class="ag-err" data-ag-err="' + esc(l.id) + '"' + (s.mismatch ? "" : " hidden") + ">" +
             (s.mismatch ? esc(partnerFeeErrorMsg(check)) + " " + settleContactLinkHtml("ag-call") : "") + "</p>" +
-          '<p class="ag-calc" data-ag-calc="' + esc(l.id) + '">공급가 <b>' + fmt(s.supply) + '</b> · 부가세 <b>' + fmt(s.vat) + '</b> · 총 받을 금액 <b>' + fmt(s.total) +
-            '</b> · 기입금 <b>' + fmt(s.paid) + '</b> · <span class="left">잔여 미수금 <b>' + fmt(s.left) + "</b></span>" +
+          '<p class="ag-calc" data-ag-calc="' + esc(l.id) + '">공급가 <b>' + fmt(s.supply) + '</b> · 부가세 <b>' + fmt(s.vat) + '</b> · 총 지급할 금액 <b>' + fmt(s.total) +
+            '</b> · 기지급액 <b>' + fmt(s.paid) + '</b> · <span class="left">잔여 미지급금 <b>' + fmt(s.left) + "</b></span>" +
             (s.fileName ? " · 첨부 " + esc(s.fileName) : "") + "</p>" +
         "</div>" +
       "</article>";
@@ -19537,7 +19537,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:52:05+09:00";
+  var BUILD_VERSION = "2026-12-10T13:53:42+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
