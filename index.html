@@ -7638,7 +7638,6 @@ body.is-work-mode #workHead{display:block}
      ============================================================ */
   var NOTICE_KEY = "hansung.quote.notice.v1";
   var NOTICE_SMS_KEY = "hansung.quote.notice.smsapi.v1";
-  var NOTICE_HQ_PHONE = "010-6324-4229";
   var NOTICE_AGENT_FALLBACK = "010-7773-0200";
   var NOTICE_DEFAULT_PRODUCT = "500M 인터넷, UHD 셋탑(모든 OTT계정은 사용자 본인 계정 사용), WIFI";
   var NOTICE_DEFAULT_TIME = "10시30분~14시";
@@ -8006,7 +8005,7 @@ body.is-work-mode #workHead{display:block}
     return {
       address: n.address, carrier: n.carrier, date: n.date, dateText: n.dateText,
       weekday: n.weekday, time: n.time, product: n.product,
-      hqPhone: n.hqPhone, agentPhone: n.agentPhone, contactMode: n.contactMode,
+      carrierName: n.carrierName, agentPhone: n.agentPhone,
       tenants: clone(n.tenants), at: stampNow()
     };
   }
@@ -8035,9 +8034,8 @@ body.is-work-mode #workHead{display:block}
     n.weekday = s.weekday !== false;
     n.time = String(s.time || "");
     n.product = String(s.product || NOTICE_DEFAULT_PRODUCT);
-    n.hqPhone = String(s.hqPhone || NOTICE_HQ_PHONE);
+    n.carrierName = String(s.carrierName || "");
     n.agentPhone = String(s.agentPhone || "");
-    n.contactMode = ["both", "agent", "hq"].indexOf(s.contactMode) >= 0 ? s.contactMode : "both";
     n.tenants = (s.tenants instanceof Array) ? clone(s.tenants) : [];
     n.seq = false;
     persistNotice();
@@ -19273,7 +19271,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T09:05:00+09:00";
+  var BUILD_VERSION = "2026-12-10T09:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
