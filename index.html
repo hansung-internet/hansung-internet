@@ -4982,7 +4982,7 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" class="chip" data-lead-const-pay="agent" aria-pressed="true">영업자 수수료에서 차감</button>
                 <button type="button" class="chip" data-lead-const-pay="customer" aria-pressed="false">고객 지원금에서 차감</button>
               </div>
-              <p class="lead-fee-note" id="leadConstructionNote">구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 실당 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만</b></p>
+              <p class="lead-fee-note" id="leadConstructionNote">구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만</b></p>
             </div>
           </div>
           <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
@@ -11314,7 +11314,7 @@ body.is-work-mode #workHead{display:block}
       $("leadConstructionNote").innerHTML = (LEAD_CONST_PAY === "customer"
         ? "구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 고객 지원금에서 차감</b>합니다."
         : "구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.") +
-        "<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 실당 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만</b>";
+        "<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만</b>";
     }
     if ($("leadConstructionField")) $("leadConstructionField").value = LEAD_CONSTRUCTION;
   }
@@ -19708,7 +19708,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T17:09:20+09:00";
+  var BUILD_VERSION = "2026-12-10T17:11:44+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
