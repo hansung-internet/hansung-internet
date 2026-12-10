@@ -5175,7 +5175,7 @@ body.is-work-mode #workHead{display:block}
           <p class="admin-guide-lead">처음 쓰시는 분도 이 다섯 가지만 보면 본사 화면을 다 쓸 수 있습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
           <ol class="admin-guide-list">
             <li><b>접수·진행현황 7단계 보는 법</b>
-              <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 → ⑦ 개통완료 순서입니다.</p>
+              <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터 일정 협의완료 → ⑦ 개통완료 순서입니다.</p>
               <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 초록색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
             </li>
             <li><b>협력점 승인 · 코드 재발급과 0701(정산 전용) / 마스터 코드 차이</b>
@@ -19537,7 +19537,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:55:18+09:00";
+  var BUILD_VERSION = "2026-12-10T13:56:43+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22382,7 +22382,7 @@ body.is-work-mode #workHead{display:block}
     staff: {
       log: "staffAiLog", chips: "staffAiChips", form: "staffAiForm", input: "staffAiInput",
       chipsList: ["원룸 15실 건물주 설득 멘트", "수수료 실입금 계산", "세입자 안내문 다듬기", "이번 달 내 정산"],
-      greet: "어서 오세요 😊 협력점 AI예요. 건물주 설득 멘트, 호실당 수수료·세금계산서(+10% VAT)와 3.3% 실입금, 세입자 안내문, 6단계 서류 체크까지 같이 봐 드릴게요. 편하게 말씀하세요."
+      greet: "어서 오세요 😊 협력점 AI예요. 건물주 설득 멘트, 호실당 수수료·세금계산서(+10% VAT)와 3.3% 실입금, 세입자 안내문, 7단계 서류 체크까지 같이 봐 드릴게요. 편하게 말씀하세요."
     },
     partner: {
       log: "partnerAiLog", chips: "partnerAiChips", form: "partnerAiForm", input: "partnerAiInput",
@@ -22420,7 +22420,7 @@ body.is-work-mode #workHead{display:block}
   var ROLE_AI_STATE = {};
   var AI_TOPIC_LABEL = {
     briefing: "오늘 브리핑", expiry: "약정만료", risk: "정산·환수 위험", rates: "단가표",
-    perm: "권한·코드", docs: "계약서·서식", progress: "6단계 진행", partners: "협력점",
+    perm: "권한·코드", docs: "계약서·서식", progress: "7단계 진행", partners: "협력점",
     settle: "정산서·정책서", market: "시장 리포트", quote: "수수료 계산", notice: "세입자 안내문",
     pitch: "건물주 설득", checklist: "서류 체크", compare: "단가 비교", money: "정산 금액",
     help: "도움말", greeting: "인사", thanks: "감사"
@@ -22622,7 +22622,7 @@ body.is-work-mode #workHead{display:block}
     var done6 = 0;
     try { done6 = LEADS.filter(function (l) { return progressDoneCount(l) === 6; }).length; } catch (e) { done6 = 0; }
     return "진행현황 7단계 (지금 접수 " + LEADS.length + "건 기준)\n" +
-      "① 서류접수 " + (counts.s1 || 0) + "건 → ② 품의진행 " + (counts.s2 || 0) + "건 → ③ 품의완료 " + (counts.s3 || 0) + "건 → ④ 공사진행 " + (counts.s4 || 0) + "건 → ⑤ 공사완료 " + (counts.s5 || 0) + "건 → ⑥ 센터일정완료 " + (counts.s6 || 0) + "건 → ⑦ 개통완료 " + (counts.s7 || 0) + "건\n" +
+      "① 서류접수 " + (counts.s1 || 0) + "건 → ② 품의진행 " + (counts.s2 || 0) + "건 → ③ 품의완료 " + (counts.s3 || 0) + "건 → ④ 공사진행 " + (counts.s4 || 0) + "건 → ⑤ 공사완료 " + (counts.s5 || 0) + "건 → ⑥ 센터 일정 협의완료 " + (counts.s6 || 0) + "건 → ⑦ 개통완료 " + (counts.s7 || 0) + "건\n" +
       "· 7단계 모두 끝난 건: " + done6 + "건 · 아직 진행 전: " + (counts.none || 0) + "건\n" +
       "· [접수·정산 감독] 탭에서 건을 열고 단계 버튼을 누르면 저장되고, 협력점 알림 문자 문구도 같이 나옵니다."; 
   }
@@ -22678,7 +22678,7 @@ body.is-work-mode #workHead{display:block}
       "· \"정산 위험\" · \"환수 위험\" — 금액 불일치·환수 대상\n" +
       "· \"LG 단가\" · \"KT 수수료\" — 5개 통신사 다회선·소호 단가표\n" +
       "· \"0701이랑 마스터 차이\" — 권한·코드 안내\n" +
-      "· \"계약서 현황\" · \"6단계 진행\" — 서식 보관·진행현황\n" +
+      "· \"계약서 현황\" · \"7단계 진행\" — 서식 보관·진행현황\n" +
       "· \"시장 동향\" — 관리자가 저장한 시장 리포트\n" +
       "궁금한 것을 편하게 말씀하세요. 짧게 물어도 알아서 이어서 답합니다.";
   }
@@ -22795,7 +22795,7 @@ body.is-work-mode #workHead{display:block}
       guess + "본사 화면에서는 이런 것을 바로 답해 드릴 수 있어요.\n" +
       "· 오늘 몇 건? / 오늘 브리핑 · 약정만료 · 정산 위험 · 환수 위험\n" +
       "· LG·KT·SK·스카이라이프·헬로비전 단가와 수수료\n" +
-      "· 0701과 마스터 코드 차이 · 계약서·서식 현황 · 6단계 진행현황\n" +
+      "· 0701과 마스터 코드 차이 · 계약서·서식 현황 · 7단계 진행현황\n" +
       "원하시는 쪽을 말씀해 주시면 바로 숫자로 답하겠습니다.";
   }
 
@@ -22833,7 +22833,7 @@ body.is-work-mode #workHead{display:block}
     ctx.carrier = carrier; ctx.rooms = rooms; ctx.speed = speed; ctx.term = term;
     ctx.turns++;
 
-    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "어서 오세요 😊 협력점 AI예요. 수수료 계산, 세입자 안내문, 건물주 설득 멘트, 6단계 서류 체크를 편하게 물어보세요."; }
+    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "어서 오세요 😊 협력점 AI예요. 수수료 계산, 세입자 안내문, 건물주 설득 멘트, 7단계 서류 체크를 편하게 물어보세요."; }
     if (aiIsThanks(t)) { ctx.topic = "thanks"; return "도움이 되셨다니 다행이에요 😊 다음 건도 바로 물어보세요."; }
     if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 협력점 업무를 돕는 AI예요. 저장된 단가표와 접수 자료로 수수료·실입금을 계산하고, 안내문·영업 멘트·서류 체크를 도와드립니다."; }
     if (aiIsHelp(t) && !/수수료|정산|안내문|멘트/.test(t)) { ctx.topic = "help"; return staffHelpText(); }
@@ -22866,12 +22866,12 @@ body.is-work-mode #workHead{display:block}
       "· \"수수료 실입금 얼마?\" — VAT·3.3%까지 계산\n" +
       "· \"세입자 안내문 다듬어 줘\" — 통신사·일정 넣은 문구\n" +
       "· \"건물주 설득 멘트\" — 절감액 숫자로\n" +
-      "· \"6단계 서류 체크\" — 가입 유형별 준비물\n" +
+      "· \"7단계 서류 체크\" — 가입 유형별 준비물\n" +
       "통신사나 실수만 바꿔서 다시 말해 주셔도 됩니다.";
   }
 
   function staffHelpText() {
-    return "협력점 AI가 도와드리는 일이에요.\n· 수수료·실입금 계산 (세금계산서 +10% VAT / 3.3% 원천징수)\n· 세입자 안내문·문자 문구\n· 건물주 설득 멘트(월 절감액 계산)\n· 6단계 진행과 가입 유형별 서류 체크\n· 내 접수·정산 현황\n\"15실 수수료 실입금\"처럼 편하게 물어보세요.";
+    return "협력점 AI가 도와드리는 일이에요.\n· 수수료·실입금 계산 (세금계산서 +10% VAT / 3.3% 원천징수)\n· 세입자 안내문·문자 문구\n· 건물주 설득 멘트(월 절감액 계산)\n· 7단계 진행과 가입 유형별 서류 체크\n· 내 접수·정산 현황\n\"15실 수수료 실입금\"처럼 편하게 물어보세요.";
   }
 
   function staffQuoteText(carrier, rooms, term, detail) {
@@ -22928,7 +22928,7 @@ body.is-work-mode #workHead{display:block}
 
   function staffDocsText(rooms, detail) {
     var text = "진행은 7단계로 관리해요 😊\n" +
-      "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 → ⑦ 개통완료\n\n" +
+      "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터 일정 협의완료 → ⑦ 개통완료\n\n" +
       "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증+자동이체 통장사본 또는 신용카드+자필서명, 개인사업자는 사업자등록증+대표자 신분증+자동이체 통장사본 또는 신용카드, " +
       "법인은 법인인감증명서·위임장, 건물주는 사업자등록증+본인 확인서입니다.\n" +
       "[협력점 접수]에서 건을 열면 단계 버튼이 있어요. 체크하면 하부점 알림 문자까지 바로 이어집니다.";
@@ -23579,7 +23579,7 @@ body.is-work-mode #workHead{display:block}
     var link = stageSmsLink(lead, stage);
     var phone = partnerPhoneOf(lead);
     box.innerHTML =
-      '<div class="pa-head"><b>' + esc(stage.label) + '</b> 단계를 기록했습니다 · ' + progressDoneCount(lead) + '/6</div>' +
+      '<div class="pa-head"><b>' + esc(stage.label) + '</b> 단계를 기록했습니다 · ' + progressDoneCount(lead) + '/' + PROGRESS_STAGES.length + '</div>' +
       '<p class="pa-sub">' + esc(lead.customerName || "고객") + " · " + esc(lead.detail || lead.carrier || "") + "</p>" +
       '<p class="pa-sub">하부점: <b>' + esc(p ? p.name : (lead.agentName || "미지정")) + "</b>" +
         (phone ? " · " + esc(phone) : " · 연락처 없음") + "</p>" +
