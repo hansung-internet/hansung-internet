@@ -1197,6 +1197,14 @@ body.modal-open{overflow:hidden}
 .admin-group summary::-webkit-details-marker{display:none}
 .admin-group summary::after{content:"+";color:var(--muted);font-weight:700}
 .admin-group[open] summary::after{content:"−"}
+.admin-guide{margin-top:12px;border-color:rgba(230,0,126,.28);background:linear-gradient(180deg,rgba(230,0,126,.06),rgba(255,255,255,.5))}
+.admin-guide summary{font-size:14px;font-weight:800;color:#8a0050}
+.admin-guide-body{padding:4px 14px 14px}
+.admin-guide-lead{margin:2px 0 10px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.admin-guide-list{margin:0;padding-left:20px;display:grid;gap:12px}
+.admin-guide-list>li{font-size:13px;line-height:1.62;color:var(--ink)}
+.admin-guide-list>li>b{display:block;margin-bottom:3px;font-size:13.5px;color:#15203a}
+.admin-guide-list p{margin:2px 0 0;font-size:12.8px;line-height:1.65;color:#3d4761}
 .admin-grid{display:grid;gap:7px;padding:2px 12px 12px}
 @media (min-width:640px){ .admin-grid{grid-template-columns:1fr 1fr} .admin-field.wide{grid-column:1/-1} }
 .admin-field{
@@ -4524,10 +4532,6 @@ body.is-work-mode #workHead{display:block}
           소호·기업
           <span class="t-sub">공장·회사·사무실·매장</span>
         </button>
-        <button type="button" role="tab" id="tabQuick" aria-controls="paneQuick" aria-selected="false" tabindex="-1" data-tab="quick">
-          간편 견적
-          <span class="t-sub">AI 견적 도우미</span>
-        </button>
       </div>
 
       <!-- ---------- tab 1 : 다회선 3사 비교 ---------- -->
@@ -4781,7 +4785,7 @@ body.is-work-mode #workHead{display:block}
               <div class="quick-label">셋톱박스</div>
               <div class="chips" role="group" aria-label="셋톱박스">
                 <button type="button" class="chip" data-q="stb" data-v="uhd4" aria-pressed="true">UHD4</button>
-                <button type="button" class="chip" data-q="stb" data-v="4k3">4K3</button>
+                <button type="button" class="chip" data-q="stb" data-v="4k4">4K4</button>
                 <button type="button" class="chip" data-q="stb" data-v="hd">HD</button>
                 <button type="button" class="chip" data-q="stb" data-v="none">없음</button>
               </div>
@@ -5097,9 +5101,37 @@ body.is-work-mode #workHead{display:block}
       </div>
       <p class="admin-desc" id="adminPaneDesc">
         접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
-        저장 값은 이 브라우저(<b>localStorage</b>)에 보관되며 고객 화면에는 노출되지 않습니다.
+        저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.
       </p>
-      <p class="admin-note" id="visitNote">오늘 방문 수는 <b>현재는 접속 브라우저 기준 카운트</b>입니다. 추후 서버 DB 연동 시 전체 방문자 합산으로 전환됩니다.</p>
+      <p class="admin-note" id="visitNote">오늘 방문 수는 <b>현재는 접속 브라우저 기준 카운트</b>입니다. 추후 서버 저장소와 연결하면 전체 방문자 합산으로 전환됩니다.</p>
+
+      <!-- 📖 본사 사용 설명서 — 접고 펼치는 쉬운 가이드 -->
+      <details class="admin-group admin-guide" id="adminGuide">
+        <summary>📖 본사 사용 설명서 (쉬운 가이드)</summary>
+        <div class="admin-guide-body">
+          <p class="admin-guide-lead">처음 쓰시는 분도 이 다섯 가지만 보면 본사 화면을 다 쓸 수 있습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+          <ol class="admin-guide-list">
+            <li><b>접수·진행현황 6단계 보는 법</b>
+              <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 순서입니다.</p>
+              <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
+            </li>
+            <li><b>협력점 승인 · 코드 재발급과 0701(정산 전용) / 마스터 코드 차이</b>
+              <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
+              <p><b>0701</b>은 대표님이 어느 창에 넣어도 들어가는 통합 코드이고, 본사 <b>정산 계정</b>으로 들어오면 정산 업무만 열립니다. <b>마스터 코드</b>는 협력점 관리·단가표·약정만료·정책·보안까지 모든 탭이 열립니다.</p>
+            </li>
+            <li><b>파트너 정산서 · 정책서 확인 및 엑셀 받기</b>
+              <p>[파트너 정산] 탭에서 파트너가 올린 정산서·정책서를 확인하고, <b>[엑셀 파일(.csv)로 받기]</b>를 누르면 홈택스·팝빌에 올릴 수 있는 파일이 내려받아집니다. 금액이 본사 단가와 다르면 빨간 안내가 뜹니다.</p>
+            </li>
+            <li><b>계약서 · 서식 올리기 (협력점이 내려받는 자료)</b>
+              <p>[계약서·구비서류] 탭에서 통신사·상품·가입유형을 고르고 파일을 올리면 협력점 화면의 자료실에 바로 나타납니다. PDF·이미지·한글 파일 모두 올릴 수 있습니다.</p>
+            </li>
+            <li><b>약정만료 · 환수 · 민사 서식 쓰는 법</b>
+              <p>[약정만료 임박] 탭은 만기 7개월 전(214일)부터 자동으로 목록에 올려 재약정 연락 대상을 보여 줍니다. [⚖️ 민사·법적조치] 탭에서는 환수·미수금 건을 골라 내용증명·지급명령 서식을 채우고 인쇄할 수 있습니다.</p>
+              <p>환수는 개통 1년 이내 해지 시 100% 전액 환수가 기준입니다.</p>
+            </li>
+          </ol>
+        </div>
+      </details>
 
       <!-- 관리자 상단 요약 바 — 계약·정산·협력점·고객·상부점 -->
       <div class="admin-summary" id="adminSummaryBar" aria-label="관리자 요약">
@@ -5177,25 +5209,25 @@ body.is-work-mode #workHead{display:block}
         <div class="lead-list" id="adminLeadList"></div>
         <div class="admin-io">
           <div class="admin-io-row">
-            <button type="button" class="admin-io-btn" id="adminLeadCsv">CSV 내보내기</button>
-            <button type="button" class="admin-io-btn" id="adminLeadJson">JSON 내보내기</button>
+            <button type="button" class="admin-io-btn" id="adminLeadCsv">엑셀 파일(.csv) 받기</button>
+            <button type="button" class="admin-io-btn" id="adminLeadJson">전체 자료 백업 파일 받기</button>
             <label class="admin-file">파일 불러오기<input type="file" id="adminLeadFile" accept=".json,.csv,text/csv,application/json"></label>
           </div>
-          <textarea id="adminLeadText" spellcheck="false" aria-label="접수 내역 JSON/CSV" placeholder="여기에 JSON 또는 CSV를 붙여 넣고 아래 [붙여 넣은 내역 불러오기]를 누르세요."></textarea>
+          <textarea id="adminLeadText" spellcheck="false" aria-label="접수 내역 붙여넣기" placeholder="여기에 백업 파일 내용 또는 엑셀(.csv) 내용을 붙여 넣고 아래 [붙여 넣은 내역 불러오기]를 누르세요."></textarea>
           <div class="admin-io-row">
             <button type="button" class="admin-io-btn" id="adminLeadImport">붙여 넣은 내역 불러오기</button>
           </div>
           <p class="admin-note" id="adminLeadIoMsg">내보낸 파일은 그대로 백업용으로 보관하고, 다른 기기에서 불러오면 접수 내역이 합쳐집니다.</p>
           <div class="hsdb-card" id="hsDbCard">
-            <div class="hsdb-head"><b>🔐 보안 DB(수파베이스) 연동</b><span id="hsDbState">확인 중…</span></div>
-            <p class="hsdb-desc">고객·협력점·진행상황·계약서·서류를 서버 DB에 저장합니다. 서버는 <b>이름+고유코드(또는 본사 마스터 코드)</b>로만 검증하고, 테이블은 RLS로 잠겨 있어 공개키만으로는 아무도 읽을 수 없습니다.</p>
+            <div class="hsdb-head"><b>🔐 서버 저장소 연동 (수파베이스)</b><span id="hsDbState">확인 중…</span></div>
+            <p class="hsdb-desc">고객·협력점·진행상황·계약서·서류를 서버에 저장합니다. 서버는 <b>이름+고유코드(또는 본사 마스터 코드)</b>로만 확인하고, 저장 공간은 잠겨 있어 공개 열쇠만으로는 아무도 읽을 수 없습니다.</p>
             <div class="hsdb-actions">
-              <button type="button" class="admin-io-btn" id="hsDbSyncLeads">DB로 접수 올리기</button>
-              <button type="button" class="admin-io-btn" id="hsDbPullLeads">DB에서 접수 가져오기</button>
-              <button type="button" class="admin-io-btn" id="hsDbSyncPartners">DB로 협력점 올리기</button>
-              <button type="button" class="admin-io-btn" id="hsDbExport">엑셀(.xls) 내려받기</button>
-              <button type="button" class="admin-io-btn" id="hsDbExportCsv">CSV 내려받기</button>
-              <button type="button" class="admin-io-btn" id="hsDbStats">DB 현황 보기</button>
+              <button type="button" class="admin-io-btn" id="hsDbSyncLeads">서버에 접수 저장</button>
+              <button type="button" class="admin-io-btn" id="hsDbPullLeads">서버에서 접수 불러오기</button>
+              <button type="button" class="admin-io-btn" id="hsDbSyncPartners">서버에 협력점 저장</button>
+              <button type="button" class="admin-io-btn" id="hsDbExport">엑셀(.xls)로 받기</button>
+              <button type="button" class="admin-io-btn" id="hsDbExportCsv">엑셀 파일(.csv)로 받기</button>
+              <button type="button" class="admin-io-btn" id="hsDbStats">서버 저장 현황 보기</button>
             </div>
             <p class="admin-note" id="hsDbMsg">접수·협력점·진행상황·계약서·서류 메타데이터가 서버에 보관되고, 엑셀에는 <b>가입일자(개통일)·만기일·약정(3년/5년)</b>이 함께 들어갑니다.</p>
             <div class="hsdb-kpi" id="hsDbKpi"></div>
@@ -5378,9 +5410,9 @@ body.is-work-mode #workHead{display:block}
         <button type="button" class="btn btn-outline" id="adminReset">단가·정책 기본값으로</button>
       </div>
       <details class="admin-group" id="adminJsonGroup">
-        <summary>설정 JSON 내보내기 · 불러오기 (단가·정책)</summary>
+        <summary>단가·정책 백업 파일 내려받기 · 불러오기</summary>
         <div style="padding:0 12px 12px">
-          <textarea class="admin-json" id="adminJson" spellcheck="false" aria-label="설정 JSON"></textarea>
+          <textarea class="admin-json" id="adminJson" spellcheck="false" aria-label="설정 백업 내용"></textarea>
           <div class="admin-actions" style="margin-top:8px">
             <button type="button" class="btn btn-outline" id="adminExport">현재 설정 내보내기</button>
             <button type="button" class="btn btn-outline" id="adminApply">붙여 넣은 설정 적용</button>
@@ -6403,10 +6435,10 @@ body.is-work-mode #workHead{display:block}
   /* DB에서 접수 가져오기 — 본사 보드 목록에 그대로 합칩니다 */
   function hsdbPullLeads(silent) {
     if (!hsdbOn()) { hsdbSetMsg("서버 연결 정보가 없습니다."); return false; }
-    if (!hsdbHasSession()) { hsdbSetMsg("본사·협력점 로그인 후 DB 접수를 볼 수 있습니다."); if (!silent) toast("로그인 후 사용할 수 있습니다"); return false; }
+    if (!hsdbHasSession()) { hsdbSetMsg("본사·협력점 로그인 후 서버 접수를 볼 수 있습니다."); if (!silent) toast("로그인 후 사용할 수 있습니다"); return false; }
     hsdbSetMsg("DB에서 접수를 가져오는 중…");
     hsdbCall("hs_leads", { p_token: HSDB.token, p_limit: 500 }).then(function (res) {
-      if (!res || !res.ok) { hsdbSetMsg("DB 접수를 가져오지 못했습니다 · " + ((res && res.error) || "알 수 없음")); return; }
+      if (!res || !res.ok) { hsdbSetMsg("서버 접수를 가져오지 못했습니다 · " + ((res && res.error) || "알 수 없음")); return; }
       var rows = res.rows || [], added = 0, merged = 0;
       rows.forEach(function (row) {
         var key = String(row.site_id || "");
@@ -6431,8 +6463,8 @@ body.is-work-mode #workHead{display:block}
       try { renderStaff(); } catch (e2) {}
       try { renderAdminSummaryBar(); } catch (e3) {}
       try { updateAdminNewBadge(); } catch (e4) {}
-      hsdbSetMsg("DB 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
-      if (!silent) toast("DB 접수 " + added + "건을 불러왔습니다");
+      hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
+      if (!silent) toast("서버 접수 " + added + "건을 불러왔습니다");
       /* 진행상황(개통일·만기일·약정·6단계)도 함께 당겨옵니다 */
       hsdbMergeOrders();
     });
@@ -6527,7 +6559,7 @@ body.is-work-mode #workHead{display:block}
     return true;
   }
 
-  /* DB 현황 */
+  /* 서버 저장 현황 */
   function hsdbFetchStats() {
     if (!hsdbHasSession()) { hsdbSetMsg("로그인 후 사용할 수 있습니다."); return false; }
     hsdbCall("hs_stats", { p_token: HSDB.token }).then(function (res) {
@@ -6542,7 +6574,7 @@ body.is-work-mode #workHead{display:block}
       if (box) box.innerHTML = items.map(function (it) {
         return "<div><b>" + fmt(num(it[1]) || 0) + "</b><span>" + esc(it[0]) + "</span></div>";
       }).join("");
-      hsdbSetMsg("DB 현황을 불러웠습니다 · " + stampNow());
+      hsdbSetMsg("서버 저장 현황을 불러왔습니다 · " + stampNow());
       renderAdminNewBadge(s);
     });
     return true;
@@ -6590,12 +6622,12 @@ body.is-work-mode #workHead{display:block}
 
   function hsdbPullForExport(kind) {
     if (!hsdbHasSession()) { hsdbSetMsg("로그인 후 내려받을 수 있습니다."); return false; }
-    hsdbSetMsg("DB 내역을 준비하는 중…");
+    hsdbSetMsg("내려받을 자료를 준비하는 중…");
     hsdbCall("hs_export", { p_token: HSDB.token }).then(function (res) {
       if (!res || !res.ok) { hsdbSetMsg("내보내기 실패 · " + ((res && res.error) || "")); return; }
       var rows = res.rows || [];
       if (kind === "xls") hsdbExportXls(rows); else hsdbExportCsv(rows);
-      hsdbSetMsg("DB " + rows.length + "건을 " + (kind === "xls" ? "엑셀(.xls)" : "CSV") + "로 내려받았습니다");
+      hsdbSetMsg(rows.length + "건을 " + (kind === "xls" ? "엑셀(.xls) 파일" : "엑셀(.csv) 파일") + "로 내려받았습니다");
     });
     return true;
   }
@@ -6769,7 +6801,7 @@ body.is-work-mode #workHead{display:block}
           "500M": { value: 45100, basic: 46200, premium: 48400 },
           "1G": { value: 50600, basic: 51700, premium: 53900 }
         },
-        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        stb: { uhd4: 0, "4k4": 2200, "4k3": 2200, hd: 0, none: 0 },
         phone: 2200,
         install: { inet: 36300, tv: 56100 }
       },
@@ -6780,7 +6812,7 @@ body.is-work-mode #workHead{display:block}
           "500M": { value: 42900, basic: 46200, premium: 49500 },
           "1G": { value: 48400, basic: 51700, premium: 55000 }
         },
-        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        stb: { uhd4: 0, "4k4": 2200, "4k3": 2200, hd: 0, none: 0 },
         phone: 0,
         install: { inet: 36300, tv: 56100 }
       },
@@ -6791,7 +6823,7 @@ body.is-work-mode #workHead{display:block}
           "500M": { value: 47300, basic: 48400, premium: 51700 },
           "1G": { value: 51700, basic: 52800, premium: 56100 }
         },
-        stb: { uhd4: 0, "4k3": 2200, hd: 0, none: 0 },
+        stb: { uhd4: 0, "4k4": 2200, "4k3": 2200, hd: 0, none: 0 },
         phone: 0,
         install: { inet: 36000, tv: 60200 }
       }
@@ -7185,6 +7217,8 @@ body.is-work-mode #workHead{display:block}
   var panes = { multi: $("paneMulti"), soho: $("paneSoho"), quick: $("paneQuick") };
 
   function selectTab(name) {
+    /* 가정용 1가구 간편견적은 화면에서 뺐습니다 — 요청이 와도 다회선으로 보냅니다 */
+    if (name === "quick") name = "multi";
     tabBtns.forEach(function (b) {
       var on = b.getAttribute("data-tab") === name;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -8909,9 +8943,9 @@ body.is-work-mode #workHead{display:block}
     if (!r) return "";
     var key = r.key;
     if (key === "lg" && !r.lgBiz) {
-      return "인터넷 <b>" + esc(productInetName("lg", MULTI.speed)) + "</b> · TV <b>" + esc(productTvLine("lg", MULTI.grade)) + "</b>";
+      return "인터넷 <b>" + esc(productMultiInetName("lg", MULTI.speed, false)) + "</b> · TV <b>" + esc(productTvLine("lg", MULTI.grade)) + "</b>";
     }
-    return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productInetName(key, MULTI.speed)) +
+    return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productMultiInetName(key, MULTI.speed, key === "lg")) +
       (key === "lg" ? " · " + esc(cpOf(key).addon) : "") +
       " · " + esc(MULTI.speed) + " 회선";
   }
@@ -10113,7 +10147,7 @@ body.is-work-mode #workHead{display:block}
     o = o || {};
     var co = qpCompany();
     var accent = QP_CARRIER_ACCENT[model.theme] || "#E6007E";
-    var planLine = esc(model.plan) + (model.kind === "quick" ? " · 가정용" : "");
+    var planLine = esc(model.plan) + (model.kind === "quick" ? " · 가정용" : ""); /* legacy 내부 견적 */
     var rows = model.rows.map(function (r) {
       return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
     }).join("");
@@ -10480,7 +10514,8 @@ body.is-work-mode #workHead{display:block}
   var QUICK = { product: "inet_tv", speed: "500M", grade: "value", carrier: "auto", stb: "uhd4", term: 3, install: "new" };
   var QUICK_PICK = null;
   var PRODUCT_LABEL = { "inet": "인터넷만", "inet_tv": "인터넷+TV", "inet_tv_phone": "인터넷+TV+전화", "tv": "TV만" };
-  var STB_LABEL = { "uhd4": "UHD4", "4k3": "4K3", "hd": "HD", "none": "없음" };
+  /* 4K3 셋탑은 판매 종료 → 4K4로 통합 (옛 저장값 4k3도 4K4로 표시) */
+  var STB_LABEL = { "uhd4": "UHD4", "4k4": "4K4", "4k3": "4K4", "hd": "HD", "none": "없음" };
   /* 단순 이전설치는 통신사 고객센터 업무 — 우리는 신규 설치·통신사 변경만 다룹니다 */
   var INSTALL_LABEL = { "new": "신규 설치", "change": "통신사 변경" };
 
@@ -10514,10 +10549,12 @@ body.is-work-mode #workHead{display:block}
     }
 
     if (withTv && monthly > 0 && QUICK.stb !== "none") {
-      var stbAdd = num(H.stb && H.stb[QUICK.stb]);
+      var stbKey = (QUICK.stb === "4k3") ? "4k4" : QUICK.stb;
+      var stbRaw = (H.stb && H.stb[stbKey] != null) ? H.stb[stbKey] : (H.stb && H.stb[QUICK.stb]);
+      var stbAdd = num(stbRaw);
       if (stbAdd > 0) {
         monthly += stbAdd;
-        if (QUICK.stb === "4k3") notes.push("4K 셋탑 월 " + fmt(stbAdd) + "원 포함");
+        if (stbKey === "4k4") notes.push("4K4 셋탑 월 " + fmt(stbAdd) + "원 포함");
       }
     }
 
@@ -10703,6 +10740,8 @@ body.is-work-mode #workHead{display:block}
     try { window.localStorage.setItem(LEAD_KEY, JSON.stringify(LEADS)); } catch (e) { ok = false; }
     /* 접수·개통이 생기면 선호도 차트 두 개가 바로 반응합니다 */
     try { if (typeof refreshTrendCharts === "function") refreshTrendCharts(); } catch (e2) {}
+    /* 서버에도 바로 저장되는 접수라면 서버 집계까지 당겨옵니다 */
+    try { if (typeof refreshChartsFromServer === "function") refreshChartsFromServer(true); } catch (e4) {}
     try { if (typeof renderAdminSummaryBar === "function") renderAdminSummaryBar(); } catch (e3) {}
     return ok;
   }
@@ -13636,7 +13675,7 @@ body.is-work-mode #workHead{display:block}
     var items = null, added = 0, updated = 0;
     if (text.charAt(0) === "[" || text.charAt(0) === "{") {
       var obj;
-      try { obj = JSON.parse(text); } catch (e) { return { ok: false, msg: "JSON 형식이 올바르지 않습니다." }; }
+      try { obj = JSON.parse(text); } catch (e) { return { ok: false, msg: "백업 파일 형식이 올바르지 않습니다." }; }
       if (obj instanceof Array) items = obj;
       else if (obj && obj.leads instanceof Array) items = obj.leads;
     } else {
@@ -14307,9 +14346,9 @@ body.is-work-mode #workHead{display:block}
           '<button type="button" class="btn btn-outline" id="pinReset">기본 PIN으로 재설정</button></div>' +
         '<p class="admin-note" id="pinMsg">협력점·관리자 PIN은 각 4자리 숫자입니다. 변경한 PIN을 잊었다면 기본 PIN으로 재설정한 뒤 다시 바꾸세요.</p>' +
       "</details>" +
-      '<details class="admin-group"><summary>전체 설정 백업 · 불러오기 (JSON)</summary>' +
+      '<details class="admin-group"><summary>전체 설정 백업 파일 받기 · 되살리기</summary>' +
         '<div style="padding:0 12px 12px">' +
-          '<textarea class="admin-json" id="adminBackupJson" spellcheck="false" aria-label="전체 백업 JSON" placeholder="[전체 백업 내보내기]를 누르면 단가·정책·협력점 명단이 담긴 JSON이 여기에 표시됩니다."></textarea>' +
+          '<textarea class="admin-json" id="adminBackupJson" spellcheck="false" aria-label="전체 백업 JSON" placeholder="[전체 백업 내보내기]를 누르면 단가·정책·협력점 명단이 담긴 백업 내용이 여기에 표시됩니다."></textarea>' +
           '<div class="admin-actions">' +
             '<button type="button" class="btn btn-outline" id="adminBackupExport">전체 백업 내보내기</button>' +
             '<button type="button" class="btn btn-outline" id="adminBackupApply">붙여 넣은 백업 불러오기</button>' +
@@ -17003,7 +17042,7 @@ body.is-work-mode #workHead{display:block}
 
   function applyBackup(text) {
     var obj;
-    try { obj = JSON.parse(text); } catch (e) { return { ok: false, msg: "JSON 형식이 올바르지 않습니다." }; }
+    try { obj = JSON.parse(text); } catch (e) { return { ok: false, msg: "백업 파일 형식이 올바르지 않습니다." }; }
     if (!obj || typeof obj !== "object") return { ok: false, msg: "백업 데이터를 찾지 못했습니다." };
     var cfg = obj.config || obj;
     CONFIG = merge(DEFAULTS, cfg);
@@ -17362,8 +17401,7 @@ body.is-work-mode #workHead{display:block}
     { key: "multi", label: "홈다회선", unit: "실당", hint: "원룸·빌라·숙박 홈 다회선" },
     { key: "biz", label: "기업다회선", unit: "건당", hint: "모텔·호텔·펜션 기업 다회선" },
     { key: "soho", label: "소호", unit: "건당", hint: "상가·매장·사무실 소호" },
-    { key: "office", label: "오피스넷", unit: "건당", hint: "기업전용 오피스넷" },
-    { key: "home", label: "가정용", unit: "건당", hint: "가정용 단독 회선" }
+    { key: "office", label: "오피스넷", unit: "건당", hint: "기업전용 오피스넷" }
   ];
   var FEE_CAT_BY_KEY = {};
   FEE_CATS.forEach(function (c) { FEE_CAT_BY_KEY[c.key] = c; });
@@ -17380,7 +17418,6 @@ body.is-work-mode #workHead{display:block}
     if (/홈다회선|홈인터넷|원룸|빌라|숙박/.test(s)) return "multi";
     if (/오피스넷/.test(s)) return "office";
     if (/소호|사무실|매장|상가|공장/.test(s)) return "soho";
-    if (/가정용|가정인터넷|단독주택|아파트/.test(s)) return "home";
     return "";
   }
 
@@ -17743,7 +17780,7 @@ body.is-work-mode #workHead{display:block}
 
   function commissionItemsFromJson(text) {
     var o = null;
-    try { o = JSON.parse(String(text == null ? "" : text).replace(/^\uFEFF/, "")); } catch (e) { return { ok: false, msg: "JSON 형식이 올바르지 않습니다." }; }
+    try { o = JSON.parse(String(text == null ? "" : text).replace(/^\uFEFF/, "")); } catch (e) { return { ok: false, msg: "백업 파일 형식이 올바르지 않습니다." }; }
     var list = null;
     if (o instanceof Array) list = o;
     else if (o && o.items instanceof Array) list = o.items;
@@ -18498,7 +18535,7 @@ body.is-work-mode #workHead{display:block}
       rows.push([r.label, r.unit].concat(r.cells.map(function (c) { return c.fee || ""; })).concat([best ? best.name : "", r.diff || ""]));
     });
     rows.push([]);
-    rows.push(["상부점", "홈다회선", "기업다회선", "소호", "오피스넷", "가정용", "합계 접수", "합계 개통", "합계 정산금"]);
+    rows.push(["상부점", "홈다회선", "기업다회선", "소호", "오피스넷", "합계 접수", "합계 개통", "합계 정산금"]);
     adminVolumeData().forEach(function (r) {
       rows.push([r.name].concat(FEE_CATS.map(function (c) { return r.c.total[c.key]; }))
         .concat([r.c.sum.total, r.c.sum.done, r.c.sum.settle]));
@@ -18832,7 +18869,7 @@ body.is-work-mode #workHead{display:block}
     if ($("adminPaneDesc")) {
       $("adminPaneDesc").innerHTML = isSettleScope()
         ? "접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열려 있습니다. 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정은 <b>대표 마스터 코드</b>로 입장해야 합니다."
-        : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저(<b>localStorage</b>)에 보관되며 고객 화면에는 노출되지 않습니다.";
+        : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.";
     }
     try { locksAdminButtons(); } catch (eL) {}
     return true;
@@ -19271,7 +19308,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T09:22:00+09:00";
+  var BUILD_VERSION = "2026-12-10T09:45:02+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -19461,6 +19498,10 @@ body.is-work-mode #workHead{display:block}
         "1G": "와이파이기본_기가안심 1G"
       },
       inetShort: { "100M": "광랜안심 100M", "500M": "기가슬림안심 500M", "1G": "기가안심 1G" },
+      /* 다회선 전용 상품명 — 가정용 1가구 상품명(와이파이기본_…)과 섞지 않습니다 */
+      multiInet: { "100M": "멀티라인(홈 다회선) 인터넷 100M", "500M": "멀티라인(홈 다회선) 인터넷 500M", "1G": "멀티라인(홈 다회선) 인터넷 1G" },
+      multiInetBiz: { "100M": "기업 다회선 인터넷 100M", "500M": "기업 다회선 인터넷 500M", "1G": "기업 다회선 인터넷 1G" },
+      multiInetShort: { "100M": "홈 다회선 100M", "500M": "홈 다회선 500M", "1G": "홈 다회선 1G" },
       tvBrand: "U+tv",
       tv: { value: "U+tv 실속형", basic: "U+tv 기본형", premium: "U+tv 프리미엄" },
       tvCh: { value: "216채널", basic: "222채널", premium: "251채널" },
@@ -19478,6 +19519,8 @@ body.is-work-mode #workHead{display:block}
         "1G": "인터넷 에센스 (1G)"
       },
       inetShort: { "100M": "슬림 100M", "500M": "베이직 500M", "1G": "에센스 1G" },
+      multiInet: { "100M": "KT 다회선 인터넷 100M", "500M": "KT 다회선 인터넷 500M", "1G": "KT 다회선 인터넷 1G" },
+      multiInetShort: { "100M": "다회선 100M", "500M": "다회선 500M", "1G": "다회선 1G" },
       tvBrand: "지니 TV",
       tv: { value: "지니 TV 베이직", basic: "지니 TV 라이트", premium: "지니 TV 에센스" },
       tvCh: { value: "239채널", basic: "243채널", premium: "269채널" },
@@ -19495,6 +19538,8 @@ body.is-work-mode #workHead{display:block}
         "1G": "기가인터넷 (1G)"
       },
       inetShort: { "100M": "광랜인터넷 100M", "500M": "기가라이트 500M", "1G": "기가인터넷 1G" },
+      multiInet: { "100M": "SK 다회선(단체형) 인터넷 100M", "500M": "SK 다회선(단체형) 인터넷 500M", "1G": "SK 다회선(단체형) 인터넷 1G" },
+      multiInetShort: { "100M": "단체형 100M", "500M": "단체형 500M", "1G": "단체형 1G" },
       tvBrand: "B tv",
       tv: { value: "B tv 이코노미", basic: "B tv 스탠다드", premium: "B tv All" },
       tvCh: { value: "183채널", basic: "235채널", premium: "255채널" },
@@ -19512,6 +19557,8 @@ body.is-work-mode #workHead{display:block}
         "1G": "스카이라이프 인터넷 1G"
       },
       inetShort: { "100M": "인터넷 100M", "500M": "인터넷 500M", "1G": "인터넷 1G" },
+      multiInet: { "100M": "스카이라이프 다회선 인터넷 100M", "500M": "스카이라이프 다회선 인터넷 500M", "1G": "스카이라이프 다회선 인터넷 1G" },
+      multiInetShort: { "100M": "다회선 100M", "500M": "다회선 500M", "1G": "다회선 1G" },
       tvBrand: "스카이TV",
       tv: { value: "스카이TV 베이직", basic: "스카이TV 베이직", premium: "스카이TV 베이직" },
       tvCh: { value: "SKY 베이직", basic: "SKY 베이직", premium: "SKY 베이직" },
@@ -19529,6 +19576,8 @@ body.is-work-mode #workHead{display:block}
         "1G": "헬로비전 1G"
       },
       inetShort: { "100M": "160M", "500M": "1G", "1G": "1G" },
+      multiInet: { "100M": "헬로비전 다회선 인터넷 160M", "500M": "헬로비전 다회선 인터넷 1G", "1G": "헬로비전 다회선 인터넷 1G" },
+      multiInetShort: { "100M": "다회선 160M", "500M": "다회선 1G", "1G": "다회선 1G" },
       tvBrand: "헬로TV",
       tv: { value: "헬로TV 뉴베이직", basic: "헬로TV 뉴베이직", premium: "헬로TV 뉴베이직" },
       tvCh: { value: "UHD", basic: "UHD", premium: "UHD" },
@@ -19547,22 +19596,24 @@ body.is-work-mode #workHead{display:block}
      통신사별 장비 · 임대료 · 설치비 · 상품 특성 (부가세 포함 · 3년 약정 기준)
      · 표시용 안내입니다. 요금 계산은 기존 단가표(CONFIG) 그대로입니다.
      ============================================================ */
+  /* 다회선(홈 다회선 · 기업 다회선) 전용 스펙 — 가정용 1가구 상품 용어는 넣지 않습니다.
+     가정용 1가구 안내는 아래 HOME_SPEC 만 씁니다. */
   var CARRIER_SPEC = {
     lg: {
-      wifi: "와이파이기본 · WiFi 6 공유기 + 유해사이트·악성코드 차단 기본 포함",
-      wifiFee: "500M·1G + U+tv 동시 가입 시 공유기 3년 무료 (별도 임대 시 월 3,300원)",
-      stb: "UHD4 셋탑 월 4,400원 · 사운드바 블랙 월 6,600원",
-      stbNote: "가정용 월 청구액은 UHD4 + 와이파이 포함 기준으로 안내합니다",
-      install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원",
-      feat: "프리미엄 안심 보상 · U+tv 실속형·기본형·프리미엄 (216 / 222 / 251채널)"
+      wifi: "GIGA Wi-Fi 무상 제공 (다회선 기본 포함)",
+      wifiFee: "3년·5년 약정 모두 Wi-Fi 무상 · 별도 임대료 없음",
+      stb: "홈 다회선(원룸·빌라) 4K4 셋탑 실당 월 2,200원 (VAT 포함) · 기업 다회선 4K4 셋탑 실당 월 1,650원",
+      stbNote: "다회선 전용 기준 · 인터넷 1회선당 TV 8대(1:8)",
+      install: "공사비·설치비 무상",
+      feat: "원룸·빌라 홈 다회선(실속형·기본형·프리미엄) / 숙박·고시원·오피스텔 기업 다회선(IPTV 219ch)"
     },
     kt: {
-      wifi: "인터넷 와이파이 선택 시 KT WiFi 7D 포함",
-      wifiFee: "단품 대비 월 +1,100~2,200원 수준 · 3년 약정 모뎀 임대료 면제",
-      stb: "기본 셋톱박스 A 월 3,300원 · 지니 TV 셋톱3(UHD) 월 4,400원 · 올인원 사운드바 월 8,800원",
-      stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
-      install: "인터넷 단독 36,000원 · 인터넷+TV 60200원 (동시 설치 기준 · 주말·야간 별도)",
-      feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
+      wifi: "객실 Wi-Fi 실당 월 1,100원",
+      wifiFee: "다회선 전용 · 인터넷 1회선당 TV 8대(1:8)",
+      stb: "기본 셋탑 포함 · 4K 추가 실당 1,100원(30회선↑ 550원)",
+      stbNote: "지니 TV 베이직·라이트·에센스 (단체형)",
+      install: "설치비 회선·현장 조건 별도",
+      feat: "숙박·고시원·오피스텔 기업 다회선 · 단체형 TV"
     },
     sk: {
       wifi: "공유기 기본 포함 (별도 Wi-Fi 추가금 없음)",
@@ -19591,7 +19642,36 @@ body.is-work-mode #workHead{display:block}
 
   };
 
+  /* 가정용 1가구(홈인터넷) 전용 스펙 — WiFi 6 · 사운드바 등 개별 홈상품 안내는 여기에만 둡니다. */
+  var HOME_SPEC = {
+    lg: {
+      wifi: "기가 WiFi6 공유기 포함",
+      wifiFee: "500M·1G + U+tv 동시 가입 시 공유기 3년 무료 (별도 임대 시 월 3,300원)",
+      stb: "UHD4 셋탑 월 4,400원 · 사운드바 블랙 월 6,600원",
+      stbNote: "가정용 월 청구액은 UHD4 + 와이파이 포함 기준으로 안내합니다",
+      install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원",
+      feat: "프리미엄 안심 보상 · U+tv 실속형·기본형·프리미엄 (216 / 222 / 251채널)"
+    },
+    kt: {
+      wifi: "인터넷 와이파이 선택 시 KT WiFi 7D 포함",
+      wifiFee: "단품 대비 월 +1,100~2,200원 수준 · 3년 약정 모뎀 임대료 면제",
+      stb: "기본 셋톱박스 A 월 3,300원 · 지니 TV 셋톱3(UHD) 월 4,400원 · 올인원 사운드바 월 8,800원",
+      stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
+      install: "인터넷 단독 36,000원 · 인터넷+TV 60,200원 (동시 설치 기준 · 주말·야간 별도)",
+      feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
+    },
+    sk: {
+      wifi: "공유기(WiFi) 포함",
+      wifiFee: "3년 약정 · 별도 공유기 임대료 없음",
+      stb: "스마트3 셋탑 기본 포함 (UHD4는 조건 상담)",
+      stbNote: "가정용 1가구 기준 · B tv 일반형",
+      install: "인터넷·TV 동시 설치 시 조건 상담",
+      feat: "가정용 1가구 · 인터넷+TV 결합"
+    }
+  };
+
   function specOf(key) { return CARRIER_SPEC[key] || CARRIER_SPEC.lg; }
+  function homeSpecOf(key) { return HOME_SPEC[key] || HOME_SPEC.lg; }
 
   /* 결과 카드 안의 장비·특성 요약 */
   function carrierSpecHtml(key) {
@@ -19610,12 +19690,24 @@ body.is-work-mode #workHead{display:block}
     return "WiFi " + s.wifi.replace(/^[^·]*·\s*/, "") + " · 셋탑 " + s.stb.split(" · ")[0] + " · 설치비 " + s.install.split(" · ")[0];
   }
 
-  /* 간편견적(가정용 1가구) 카드용 한 줄 요약 — home 요금표 기준 */
+  /* 간편견적(가정용 1가구) 카드용 한 줄 요약 — HOME_SPEC(가정용)만 사용합니다 */
   function homeSpecLine(key) {
-    var wifi = { lg: "기가 WiFi6 포함", sk: "공유기(WiFi) 포함", kt: "WiFi 포함(1G 무료)" }[key] || "WiFi 포함";
-    var stb = { lg: "UHD4", sk: "스마트3", kt: "지니 TV 셋톱박스 4" }[key] || "대표 셋탑";
+    var s = homeSpecOf(key);
+    var wifi = { lg: "기가 WiFi6 포함", sk: "공유기(WiFi) 포함", kt: "WiFi 포함(1G 무료)" }[key] || s.wifi;
+    var stb = { lg: "UHD4", sk: "스마트3", kt: "지니 TV 셋톱박스 4" }[key] || s.stb.split(" · ")[0];
     if (QUICK.product === "inet") return wifi + " · 셋탑 미포함 · 3년 약정 · VAT 포함";
     return wifi + " · 셋탑 " + stb + " · 3년 약정 · VAT 포함";
+  }
+
+  /* 가정용 1가구 상세 안내(간편견적 카드) — 가정용 화면에만 나옵니다 */
+  function homeSpecHtml(key) {
+    var s = homeSpecOf(key);
+    return '<dl class="res-spec home-spec">' +
+      "<div><dt>WiFi</dt><dd>" + esc(s.wifi) + '<span>' + esc(s.wifiFee) + "</span></dd></div>" +
+      "<div><dt>셋탑</dt><dd>" + esc(s.stb) + '<span>' + esc(s.stbNote) + "</span></dd></div>" +
+      "<div><dt>설치비</dt><dd>" + esc(s.install) + "</dd></div>" +
+      "<div><dt>특성</dt><dd>" + esc(s.feat) + "</dd></div>" +
+    "</dl>";
   }
 
   /* 관리자 [단가표] — LG U+ 하부(협력점) 수수료 등급표 · 현재 저장값 그대로 */
@@ -19957,25 +20049,6 @@ body.is-work-mode #workHead{display:block}
       }
       html += "</div>";
     });
-    /* 가정용 1가구 간편견적 요금 — 여기서 바꾸면 간편견적 카드에 바로 반영 */
-    html += '<p class="admin-note" style="margin-top:14px"><b>가정용 1가구 간편견적</b> (VAT 포함 · 3년 약정 · 와이파이·대표 셋탑 포함)</p>';
-    [["lg", "LG U+"], ["kt", "KT"], ["sk", "SK브로드밴드"]].forEach(function (pair) {
-      var k = pair[0], h = (c.home && c.home[k]) || (DEFAULTS.home && DEFAULTS.home[k]) || {};
-      var hi = h.inet || {}, ht = h.tv || {}, hinst = h.install || {};
-      html += '<p class="admin-note" style="margin-top:6px"><b>' + esc(pair[1]) + ' — 인터넷 단독</b></p><div class="admin-grid">';
-      ["100M", "500M", "1G"].forEach(function (sp) { html += inpText("home." + k + ".inet." + sp, sp + " 단독", hi[sp]); });
-      html += "</div>";
-      ["100M", "500M", "1G"].forEach(function (sp) {
-        var row = ht[sp] || {};
-        html += '<p class="admin-note"><b>' + esc(pair[1]) + " " + sp + ' — 인터넷+TV 1대</b></p><div class="admin-grid">';
-        ["value", "basic", "premium"].forEach(function (g) { html += inpText("home." + k + ".tv." + sp + "." + g, sp + " " + (GRADE_LABEL[g] || g), row[g]); });
-        html += "</div>";
-      });
-      html += '<div class="admin-grid">' +
-        inpText("home." + k + ".install.inet", "설치비 인터넷 단독", hinst.inet) +
-        inpText("home." + k + ".install.tv", "설치비 인터넷+TV", hinst.tv) +
-        "</div>";
-    });
     html += "</div></details>";
     return html;
   }
@@ -19990,6 +20063,21 @@ body.is-work-mode #workHead{display:block}
   function productInetShort(key, speed) {
     var p = cpOf(key), sp = String(speed || "500M");
     return (p.inetShort && p.inetShort[sp]) || sp;
+  }
+
+  /* ---- 다회선 전용 상품명 (가정용 1가구 상품명과 분리) ---- */
+  function productMultiInetName(key, speed, biz) {
+    var p = cpOf(key), sp = String(speed || "500M");
+    if (key === "lg") {
+      var m = (biz && p.multiInetBiz) ? p.multiInetBiz : p.multiInet;
+      return (m && m[sp]) || (p.label + (biz ? " 기업 다회선" : " 멀티라인(홈 다회선)") + " 인터넷 " + sp);
+    }
+    return (p.multiInet && p.multiInet[sp]) || (p.label + " 다회선 인터넷 " + sp);
+  }
+
+  function productMultiInetShort(key, speed) {
+    var p = cpOf(key), sp = String(speed || "500M");
+    return (p.multiInetShort && p.multiInetShort[sp]) || ("다회선 " + sp);
   }
 
   function productTvName(key, grade) {
@@ -20036,8 +20124,8 @@ body.is-work-mode #workHead{display:block}
       var base = b.getAttribute("data-base") || sp;
       b.setAttribute("data-base", base);
       var sub = "";
-      if (sel === "all") sub = CP_KEYS.map(function (k) { return productInetShort(k, sp); }).join(" · ");
-      else sub = productInetShort(sel, sp);
+      if (sel === "all") sub = CP_KEYS.map(function (k) { return productMultiInetShort(k, sp); }).join(" · ");
+      else sub = productMultiInetShort(sel, sp);
       b.innerHTML = esc(base) + '<em class="pname">' + esc(sub) + "</em>";
       if (b.classList) b.classList.add("has-pname");
     });
@@ -20053,11 +20141,11 @@ body.is-work-mode #workHead{display:block}
     if (note) {
       if (sel === "all") {
         note.innerHTML = CP_KEYS.map(function (k) {
-          return "<b>" + esc(cpOf(k).label) + "</b> " + esc(productInetName(k, MULTI.speed)) +
+          return "<b>" + esc(cpOf(k).label) + "</b> " + esc(productMultiInetName(k, MULTI.speed, k === "lg" && lgBizNow())) +
             (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(k, MULTI.grade)));
         }).join(" &nbsp;·&nbsp; ");
       } else {
-        note.innerHTML = "<b>" + esc(cpOf(sel).label) + "</b> " + esc(productInetName(sel, MULTI.speed)) +
+        note.innerHTML = "<b>" + esc(cpOf(sel).label) + "</b> " + esc(productMultiInetName(sel, MULTI.speed, sel === "lg" && lgBizNow())) +
           (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(sel, MULTI.grade))) +
           " · 다회선 " + esc(productMultiLine(sel));
       }
@@ -20091,7 +20179,6 @@ body.is-work-mode #workHead{display:block}
       rows.push(["기업다회선", p.label, p.multi, "", "건당 · VAT 별도"]);
       rows.push(["소호", p.label, p.soho, "", "건당 · VAT 별도"]);
       rows.push(["오피스넷", p.label, p.office.label, "", "건당 · VAT 별도"]);
-      rows.push(["가정용", p.label, p.inet["500M"], "", "1회선 · VAT 별도"]);
     });
     return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
@@ -20182,13 +20269,12 @@ body.is-work-mode #workHead{display:block}
     "원룸 15실이에요",
     "모텔 20객실 상담",
     "사무실 이전·신규 회선",
-    "가정용 500M 요금",
+    "오피스넷 500M 요금",
     "고시원 와이파이",
     "바로 상담신청할래요"
   ];
   var AI_CARRIER_LABEL = { lg: "LG U+", sk: "SK브로드밴드", kt: "KT" };
   var AI_PRODUCT_LABEL = {
-    home: "가정용 인터넷(1가구)",
     homeMulti: "홈 다회선(원룸·빌라)",
     bizMulti: "기업 다회선(모텔·호텔·펜션·고시원)",
     soho: "소호(SOHO · 상가·매장·사무실)",
@@ -20239,6 +20325,18 @@ body.is-work-mode #workHead{display:block}
     return (c && c.speed) ? c.speed : "500M";
   }
 
+  /* 가정용 1가구는 한성정보통신에서 다루지 않습니다 (견적왕 담당) */
+  function aiHomeMovedAnswer() {
+    return {
+      ok: true, kind: "info",
+      text: "가정용 1가구(아파트·주택) 인터넷은 저희 한성정보통신이 하는 상품이 아니에요.\n" +
+        "저희는 원룸·모텔·호텔·펜션·고시원 다회선과 기업 소호·오피스넷만 전문으로 합니다.\n" +
+        "가정용은 준비 중인 견적왕에서 따로 다룰 예정이고, 지금은 다회선·기업 상담으로 연결해 드릴게요.\n" +
+        "건물에 여러 호실이 있거나 사무실·매장이시면 실수와 지역만 알려 주세요. 바로 계산해 드립니다.",
+      actions: [aiConsultAction()]
+    };
+  }
+
   function aiHomeAnswer(c, wantTv, asksInstallFee) {
     var speed = aiHomeSpeed(c);
     var tv = !!wantTv;
@@ -20250,7 +20348,7 @@ body.is-work-mode #workHead{display:block}
       var k = keys[i], t = HOME_RATES[k];
       var row = tv ? t.tv[speed] : t.inet[speed];
       if (!row) continue;
-      lines.push("· " + t.name + " " + (tv ? productTvLine(k, "value") : productInetName(k, speed)) + " 월 " + won(row.m) + (tv ? " (" + row.plan + ")" : "") + " · 설치비 " + won(row.inst) + " · 사은품 " + row.gift);
+      lines.push("· " + t.name + " " + (tv ? productTvLine(k, "value") : productMultiInetName(k, speed, false)) + " 월 " + won(row.m) + (tv ? " (" + row.plan + ")" : "") + " · 설치비 " + won(row.inst) + " · 사은품 " + row.gift);
       if (!best || row.m < best.m) best = { name: t.name, m: row.m, inst: row.inst };
     }
     if (best) lines.push("월 요금이 가장 낮은 곳은 " + best.name + " " + won(best.m) + "이에요.");
@@ -20310,7 +20408,7 @@ body.is-work-mode #workHead{display:block}
     else if (c.type === "soho") c.product = "soho";
     else if (c.type === "rent") c.product = "homeMulti";
     else if (c.type === "stay" || c.type === "gosiwon") c.product = "bizMulti";
-    else if (/가정용|우리\s*집|집에서\s*쓰|아파트|주택|1\s*가구|한\s*가구|개인\s*인터넷|자취|신혼|입주|우리집/.test(t)) c.product = "home";
+    else if (/가정용|우리\s*집|집에서\s*쓰|아파트|주택|1\s*가구|한\s*가구|개인\s*인터넷|자취|신혼|입주|우리집/.test(t)) c.homeWanted = true;
     var m = /(\d{1,3})\s*(?:개)?\s*(?:실|호실|객실|룸|세대)/.exec(t);
     if (m) c.rooms = clampN(m[1]);
     var lm = /(\d{1,2})\s*(?:개)?\s*(?:회선|라인)/.exec(t);
@@ -20765,12 +20863,12 @@ body.is-work-mode #workHead{display:block}
   function aiDecorateAnswer(answer) {
     if (!answer || !answer.text) return answer;
     if (answer.kind !== "quote" && answer.kind !== "info" && answer.kind !== "calcguide" && answer.kind !== "fallback") return answer;
-    if (AI_CTX.product === "home" || AI_CTX.product === "officenet") {
+    if (AI_CTX.product === "officenet") {
       answer.text += "\n상담에서 설치 가능 여부와 사은품·설치 일정까지 확정해 드려요. 아래 '상담 신청하기'로 연락처만 남겨 주세요.";
       var hacts = answer.actions ? answer.actions.slice() : [];
       var hConsult = false;
       for (var h = 0; h < hacts.length; h++) if (hacts[h].act === "consult") hConsult = true;
-      if (!hConsult) hacts.push(aiActions(AI_CTX.product === "officenet" ? "soho" : "quick", { speed: AI_CTX.speed }, AI_CTX.product)[1]);
+      if (!hConsult) hacts.push(aiActions("soho", { speed: AI_CTX.speed }, AI_CTX.product)[1]);
       answer.actions = hacts;
       return answer;
     }
@@ -20851,16 +20949,6 @@ body.is-work-mode #workHead{display:block}
         "개통 후 A/S도 본사에서 바로 연결해 드려요"
       ],
       ask: "매장 규모나 쓰고 계신 회선이 어떻게 되세요?"
-    },
-    home: {
-      label: "가정용(아파트·주택)", short: "가정", topic: "other",
-      worry: "가정용은 사은품 조건이 복잡해서 헷갈리기 쉬워요",
-      points: [
-        "3사 요금을 같은 기준으로 비교해 드려요",
-        "사은품은 본사에서 고객님께 직접 입금하고 입금증을 드려요",
-        "설치비·약정 조건까지 한 번에 정리해 드려요"
-      ],
-      ask: "사시는 지역과 원하시는 속도(100M·500M·1G)가 어떻게 되세요?"
     }
   };
 
@@ -20870,13 +20958,12 @@ body.is-work-mode #workHead{display:block}
     if (/고시원|셰어하우스|쉐어하우스/.test(t)) return "gosiwon";
     if (/공장|사무실|기업|회사|오피스넷|빌딩|물류|창고/.test(t)) return "biz";
     if (/매장|상가|가게|카페|식당|편의점|소상공인|소호/.test(t)) return "store";
-    if (/아파트|주택|가정|우리집|전세|자가/.test(t)) return "home";
     return "";
   }
 
   function aiFlowActions(extra) {
     var p = AI_INDUSTRY[AI_FLOW.industry] || {};
-    var c = { type: AI_FLOW.industry === "home" ? "rent" : (AI_FLOW.industry === "soho" ? "soho" : "rent"), rooms: AI_FLOW.rooms || "", term: 3 };
+    var c = { type: AI_FLOW.industry === "soho" ? "soho" : "rent", rooms: AI_FLOW.rooms || "", term: 3 };
     var acts = [];
     if (extra) acts = acts.concat(extra);
     acts.push(aiActions(AI_FLOW.industry === "biz" || AI_FLOW.industry === "store" ? "soho" : "multi", c, p.topic || "")[1]);
@@ -20894,8 +20981,7 @@ body.is-work-mode #workHead{display:block}
         { act: "flow", flow: "industry", flowValue: "stay", label: "모텔·호텔·펜션" },
         { act: "flow", flow: "industry", flowValue: "gosiwon", label: "고시원·셰어하우스" },
         { act: "flow", flow: "industry", flowValue: "biz", label: "기업·공장·사무실" },
-        { act: "flow", flow: "industry", flowValue: "store", label: "소상공인·매장" },
-        { act: "flow", flow: "industry", flowValue: "home", label: "가정용" }
+        { act: "flow", flow: "industry", flowValue: "store", label: "소상공인·매장" }
       ]
     };
   }
@@ -20975,9 +21061,77 @@ body.is-work-mode #workHead{display:block}
     return aiFlowAskIndustry();
   }
 
+  /* 고객 AI 후속 질문 — "왜?", "자세히", "그럼 다른 건?"을 앞 대화 조건에 이어 답합니다 */
+  function aiCustomerFollowUp(t) {
+    var hasCond = !!(AI_CTX.type || AI_LEAD.btype || AI_CTX.product);
+    if (!hasCond) return null;
+    var upd = aiContextFromQuery(t);
+    aiMergeContext(upd);
+    /* 왜 이렇게 나오는지 */
+    if (aiIsWhy(t)) {
+      if (AI_CTX.product === "officenet") {
+        return {
+          ok: true, kind: "info",
+          text: "오피스넷 요금이 속도와 IP 종류에 따라 달라지는 이유입니다.\n· 유동IP와 고정IP는 같은 속도라도 요금이 다르고, 고정IP는 같은 속도 유동IP 1회선을 반드시 함께 가입해야 합니다.\n· 기업 회선은 보증보험 발급이 필요할 수 있고, 설치비는 회선당 36,300원(VAT 포함)입니다.\n속도와 IP를 알려 주시면 정확한 합계를 계산해 드릴게요.",
+          actions: [aiConsultAction()]
+        };
+      }
+      if (AI_CTX.type === "soho") {
+        var sq = aiSohoQuote(aiCond());
+        return {
+          ok: true, kind: "info",
+          text: "소호 요금이 이렇게 나오는 이유입니다.\n· 회선 " + sq.qty + "개 × 상품 단가로 계산하고, 부가세를 포함해 표시합니다.\n· TV·전화·CCTV를 더하면 각 단가가 따로 붙습니다.\n· 기업 회선은 보증보험이 필요할 수 있습니다.\n지금 " + sq.qty + "회선 기준 월 " + won(sq.d.total) + "입니다.",
+          actions: aiActions("soho", { type: "soho", lines: sq.qty }, "soho")
+        };
+      }
+      var q = aiMultiQuote(aiCond());
+      var lines = ["요금이 이렇게 나오는 이유입니다.",
+        "· 회선 구성: 인터넷 1회선당 TV 8대(1:8) 기준이라 " + q.n + "실이면 인터넷 " + Math.ceil(q.n / 8) + "회선 + TV " + q.n + "대입니다.",
+        "· TV 등급(실속형·기본형·프리미엄)과 약정(3년·5년)에 따라 호실당 요금이 달라집니다.",
+        "· LG U+는 설치비 무상(공사비 포함)이라 초기 비용이 없고, SK·KT는 설치비가 따로 있습니다.",
+        "· 지금 조건(" + aiCondLabel(q) + ")에서 가장 저렴한 곳은 " + q.res[0].name + " " + won(q.res[0].monthly) + "입니다."];
+      return { ok: true, kind: "info", text: lines.join("\n"), actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type) };
+    }
+    /* 더 자세히 — 통신사별 호실당·설치비까지 */
+    if (aiIsDetail(t)) {
+      if (AI_CTX.product === "officenet") return aiOfficenetAnswer({});
+      if (AI_CTX.type === "soho") return aiSohoAnswer(aiCond());
+      var q2 = aiMultiQuote(aiCond());
+      var out = ["자세히 보시면 (" + aiCondLabel(q2) + " · VAT 포함)", "· 인터넷 " + Math.ceil(q2.n / 8) + "회선 · TV " + q2.n + "대 구성입니다."];
+      var ord = q2.res.slice().sort(function (a, b) { return ((CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9) - ((CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9); });
+      for (var i = 0; i < ord.length; i++) out.push("· " + ord[i].name + ": 월 " + won(ord[i].monthly) + " · 호실당 " + won(ord[i].perRoom) + " · 설치비 " + (ord[i].install === 0 ? "무상" : won(ord[i].install)));
+      out.push("· 지원금(사은품)은 조건에 따라 달라서 상담에서 확정해 드립니다.");
+      out.push("· 세입자 안내문·설치 일정까지 함께 준비해 드려요.");
+      return { ok: true, kind: "info", text: out.join("\n"), actions: aiActions("multi", { type: q2.type, rooms: q2.n, speed: q2.speed, term: q2.term }, q2.type) };
+    }
+    /* 그럼 다른 건? — 다른 통신사 비교 */
+    if (aiIsOther(t)) {
+      if (AI_CTX.type === "soho") {
+        var s2 = aiSohoAnswer(aiCond());
+        s2.text = "다른 상품도 이어서 볼 수 있어요.\n" + s2.text;
+        return s2;
+      }
+      var q3 = aiMultiQuote(aiCond());
+      var lines2 = ["다른 통신사도 같은 조건(" + aiCondLabel(q3) + ")으로 계산했습니다."];
+      var ord2 = q3.res.slice().sort(function (a, b) { return ((CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9) - ((CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9); });
+      for (var j = 0; j < ord2.length; j++) lines2.push("· " + ord2[j].name + ": 월 " + won(ord2[j].monthly) + " · 호실당 " + won(ord2[j].perRoom));
+      lines2.push("추천은 설치비 무상인 LG U+이고, 최저가는 " + q3.res[0].name + "입니다.");
+      return { ok: true, kind: "info", text: lines2.join("\n"), actions: aiActions("multi", { type: q3.type, rooms: q3.n, speed: q3.speed, term: q3.term }, q3.type) };
+    }
+    return null;
+  }
+
   function aiBuildAnswer(query) {
     var t = aiNorm(query);
     aiMergeLead(aiLeadFromQuery(query));
+    /* 가정용(1가구) 문의 — 사이트는 다회선·기업만 다룹니다 */
+    if (/가정용|아파트|주택|우리\s*집|자취|신혼|1\s*가구|한\s*가구/.test(t) &&
+        !/다회선|원룸|모텔|호텔|펜션|고시원|오피스텔|사무실|매장|소호|오피스넷|세대|호실|실\b/.test(t)) {
+      return aiHomeMovedAnswer();
+    }
+    /* 이어지는 질문(왜·자세히·다른 건)은 앞 대화 조건으로 답합니다 */
+    var cf = aiCustomerFollowUp(t);
+    if (cf) return cf;
     /* 이전 설치 — 통신사 고객센터 업무 */
     if (/이전\s*설치|이전설치|이사/.test(t) && !/재약정|만기|변경|증설/.test(t)) return aiMoveAnswer();
     /* 인사·잡담·정체성 질문은 사람 대하듯 먼저 받아 줍니다 (요금 질문이 섮여 있으면 계산 우선) */
@@ -21047,9 +21201,7 @@ body.is-work-mode #workHead{display:block}
 
     /* 5개 상품을 먼저 구분해서 알맞은 계산으로 보냅니다. */
     if (AI_CTX.product === "officenet") return aiOfficenetAnswer(upd);
-    if (AI_CTX.product === "home" && (asksPrice || asksInstallFee || asksSupport || hasCond || /가정용|아파트|주택/.test(t))) {
-      return aiHomeAnswer({ speed: (upd && upd.speed) || AI_CTX.speed }, /tv|티비|iptv|셋톱|tv/.test(t), asksInstallFee);
-    }
+    if (upd && upd.homeWanted) return aiHomeMovedAnswer();
 
     if (asksThanks && !hasCond) {
       return { ok: true, kind: "thanks", text: "도움이 되었다니 다행이에요 😊 더 궁금한 점 있으면 언제든 말씀해 주세요.", actions: [] };
@@ -21305,7 +21457,17 @@ body.is-work-mode #workHead{display:block}
   var LIVE_HIST = { lg: [], kt: [], sk: [] };
   var LIVE_PREV = { lg: 0, kt: 0, sk: 0 };
   var LIVE_TICK = 0;
-  var LIVE_PHASE = 0;                   /* 미세 변동 위상 — 시간이 흐르며 자연스럽게 오르내립니다 */
+  /* 오늘 날짜·현재 시각으로 시작 위상을 잡습니다 — 날마다 같은 그림이 되지 않게 */
+  function livePhaseSeed() {
+    var d = new Date();
+    var day = Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
+    return (day * 7.3 + d.getHours() * 1.7 + d.getMinutes() * 0.11) % (Math.PI * 2);
+  }
+  function liveDayIndex() {
+    var d = new Date();
+    return Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 86400000);
+  }
+  var LIVE_PHASE = livePhaseSeed();     /* 미세 변동 위상 — 시간이 흐르며 자연스럽게 오르내립니다 */
   var LIVE_TIMER = null;
   var SHARE_TIMER = null;
 
@@ -21321,7 +21483,11 @@ body.is-work-mode #workHead{display:block}
     var se = TREND_SERIES[k];
     var v = se && se.values ? se.values[TREND_MONTH] : 60;
     v = num(v);
-    return isFinite(v) ? v : 60;
+    if (!isFinite(v)) v = 60;
+    /* 날짜가 바뀌면 기준값도 조금씩 달라집니다 (±1.8점) */
+    var seed = (k === "lg") ? 0.7 : (k === "kt" ? 2.3 : 4.1);
+    v += Math.sin(liveDayIndex() * 0.7 + seed) * 1.8;
+    return Math.max(1, Math.min(100, v));
   }
 
   function liveFocusKey() {
@@ -21369,13 +21535,69 @@ body.is-work-mode #workHead{display:block}
       out.count++;
       if (w > 1) out.opened++;
     }
+    /* 서버(수파베이스) 집계와 겹치지 않게 통신사별로 큰 값을 씁니다 */
+    var sv = serverChartCounts();
+    if (sv) {
+      ["lg", "kt", "sk"].forEach(function (k) { out[k] = Math.max(out[k] || 0, sv[k] || 0); });
+      out.total = (out.lg || 0) + (out.kt || 0) + (out.sk || 0);
+      out.count = Math.max(out.count, sv.count);
+      out.opened = Math.max(out.opened, sv.opened);
+    }
     return out;
+  }
+
+  /* 서버(수파베이스) 공개 집계 — 개인정보 없이 통신사별 건수만 옵니다 */
+  var HSDB_CHART = { at: 0, data: null, error: "", tries: 0 };
+  function serverChartCounts() {
+    var d = HSDB_CHART.data;
+    if (!d || !d.carriers) return null;
+    var out = { lg: 0, kt: 0, sk: 0, total: 0, count: 0, opened: 0, received: 0, today: 0 };
+    ["lg", "kt", "sk"].forEach(function (k) {
+      var c = d.carriers[k] || {};
+      var received = Math.max(0, Math.round(num(c.received)));
+      var opened = Math.max(0, Math.round(num(c.opened)));
+      var today = Math.max(0, Math.round(num(c.today)));
+      if (opened > received) opened = received;
+      out[k] = opened * 3 + Math.max(0, received - opened);
+      out.received += received;
+      out.opened += opened;
+      out.today += today;
+      out.count += received;
+    });
+    out.total = out.lg + out.kt + out.sk;
+    return out;
+  }
+
+  function hsdbPublicChart(silent) {
+    if (!hsdbOn()) return null;
+    HSDB_CHART.tries++;
+    return hsdbCall("hs_public_chart_stats", {}).then(function (res) {
+      if (res && res.ok && res.carriers) {
+        HSDB_CHART.data = res;
+        HSDB_CHART.at = Date.now();
+        HSDB_CHART.error = "";
+      } else {
+        HSDB_CHART.error = String((res && (res.error || res.message)) || "empty");
+        if (!silent) HSDB.lastError = HSDB_CHART.error;
+      }
+      return HSDB_CHART.data;
+    });
+  }
+
+  /* 서버 집계를 반영해 차트를 다시 그립니다 (접수 제출 즉시 · 45초마다) */
+  function refreshChartsFromServer(silent) {
+    var pr = hsdbPublicChart(silent);
+    if (!pr || !pr.then) return null;
+    return pr.then(function (d) {
+      if (d) refreshTrendCharts();
+      return d;
+    });
   }
 
   /* 접수·개통이 생기면 두 차트를 바로 다시 그립니다 (열자마자 반응) */
   function refreshTrendCharts() {
     if (!$("supportTrendSvg") && !$("carrierShareChart")) return false;
-    LIVE_PHASE = 0;
+    LIVE_PHASE = livePhaseSeed();
     liveReset();
     renderSupportTrend();
     renderCarrierShare();
@@ -21658,6 +21880,14 @@ body.is-work-mode #workHead{display:block}
       total += w;
       leadCount++;
     }
+    /* 서버 집계 반영 — 같은 건을 두 번 세지 않도록 통신사별 max */
+    var sv2 = serverChartCounts();
+    if (sv2) {
+      ["lg", "kt", "sk"].forEach(function (k) {
+        if ((sv2[k] || 0) > (weights[k] || 0)) { total += (sv2[k] - weights[k]); weights[k] = sv2[k]; }
+      });
+      leadCount = Math.max(leadCount, sv2.count);
+    }
     var rows = [], j;
     for (j = 0; j < SHARE_BASE.length; j++) {
       var b = SHARE_BASE[j];
@@ -21769,8 +21999,20 @@ body.is-work-mode #workHead{display:block}
       try { LIVE_TIMER = setInterval(liveTick, LIVE_TICK_MS); } catch (e) { LIVE_TIMER = null; }
     }
     if (!SHARE_TIMER && typeof setInterval === "function") {
-      try { SHARE_TIMER = setInterval(function () { renderCarrierShare(); }, SHARE_REFRESH_MS); } catch (e) { SHARE_TIMER = null; }
+      try {
+        SHARE_TIMER = setInterval(function () {
+          /* 45초마다 서버 접수·개통 집계를 다시 받아 두 그래프에 반영 */
+          var pr = hsdbPublicChart(true);
+          if (pr && pr.then) pr.then(function (d) { if (d) { liveReset(); renderSupportTrend(); renderCarrierShare(); } else { renderCarrierShare(); } });
+          else renderCarrierShare();
+        }, SHARE_REFRESH_MS);
+      } catch (e) { SHARE_TIMER = null; }
     }
+    /* 화면을 열면 서버 집계를 한 번 받아 바로 반영 */
+    try {
+      var first = hsdbPublicChart(true);
+      if (first && first.then) first.then(function (d) { if (d) { LIVE_PHASE = livePhaseSeed(); liveReset(); renderSupportTrend(); renderCarrierShare(); } });
+    } catch (e5) {}
   }
 
   /* ============================================================
@@ -21906,76 +22148,565 @@ body.is-work-mode #workHead{display:block}
     return m ? num(m[1]) : 0;
   }
 
-  function staffAiReply(q) {
-    var t = aiNorm(q);
-    /* 6단계·서류 체크 */
-    if (/6단계|육단계|품의|공사진행|센터일정|개통 ?확인/.test(t) || (/서류/.test(t) && /체크|확인|어떤|준비/.test(t))) {
-      return "진행은 6단계로 관리해요 😊\n" +
-        "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료\n\n" +
-        "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증+자동이체 통장사본 또는 신용카드+자필서명, 개인사업자는 사업자등록증+대표자 신분증+자동이체 통장사본 또는 신용카드, " +
-        "법인은 법인인감증명서·위임장, 건물주는 사업자등록증+본인 확인서입니다.\n" +
-        "[협력점 접수]에서 건을 열면 단계 버튼이 있어요. 체크하면 하부점 알림 문자까지 바로 이어집니다.";
+  /* ============================================================
+     역할별 AI 대화 기억 — 직전 주제·통신사·실수·약정·금액을 이어서 답합니다.
+     · 4~5개 키워드에만 걸리던 답변을 없애고, 인사·잡담·후속 질문에도 답합니다.
+     · 숫자는 항상 지금 화면의 실제 자료(LEADS·PARTNERS·UPSTREAMS·단가표)에서 읽습니다.
+     ============================================================ */
+  var ROLE_AI_STATE = {};
+  var AI_TOPIC_LABEL = {
+    briefing: "오늘 브리핑", expiry: "약정만료", risk: "정산·환수 위험", rates: "단가표",
+    perm: "권한·코드", docs: "계약서·서식", progress: "6단계 진행", partners: "협력점",
+    settle: "정산서·정책서", market: "시장 리포트", quote: "수수료 계산", notice: "세입자 안내문",
+    pitch: "건물주 설득", checklist: "서류 체크", compare: "단가 비교", money: "정산 금액",
+    help: "도움말", greeting: "인사", thanks: "감사"
+  };
+
+  function roleCtx(kind) {
+    if (!ROLE_AI_STATE[kind]) {
+      ROLE_AI_STATE[kind] = { topic: "", carrier: "", rooms: null, speed: null, term: null, supply: 0, paid: 0, turns: 0, lastQ: "" };
     }
-    var rm = /(\d{1,3})\s*(?:개)?\s*(?:실|호실|객실)/.exec(t);
-    var rooms = rm ? Math.max(1, Math.min(100, Math.round(num(rm[1])))) : (MULTI.n || 12);
-    if (/안내문|문구|세입자|문자|공지/.test(t)) {
-      var c = noticeCarrier ? noticeCarrier() : { name: "LG U+" };
-      return "세입자 안내문 문구를 이렇게 다듬어 보세요.\n\n" +
-        "[ 통신사 교체 설치 안내 ]\n" +
-        "안녕하십니까, " + (c.name || "LG U+") + " 인터넷 설치팀입니다.\n" +
-        "인터넷 약정이 종료되어 건물 전체를 신규 회선으로 교체 설치할 예정입니다.\n" +
-        "설치일정: O월 O일 (오전 11시~오후 5시)\n" +
-        "▶ 개통·문의: 1833-8859\n" +
-        "· 기존 통신사 철거가 함께 진행되어, 미설치 시 인터넷·IPTV·WIFI 사용이 어렵습니다.\n" +
-        "· 댁에 계실 때: [건물명, 101호-11시]처럼 시간을 남겨 주세요.\n" +
-        "· 부재 시: [건물명, 101호-현관비밀번호]로 남겨 주세요.\n" +
-        "· 12시~13시는 점심시간이라 방문이 어렵습니다.\n\n" +
-        "문구는 [세입자 안내문] 탭에서 건물명·호실·일정을 넣고 그대로 인쇄·문자 발송할 수 있어요.";
-    }
-    if (/수수료|실입금|정산|세금|vat|3\.3|원천|계산서/.test(t)) {
-      var carrier = /(?:^|[^a-z])sk|에스케이/.test(t) ? "sk" : (/(?:^|[^a-z])kt|케이티/.test(t) ? "kt" : "lg");
-      var per = num((CONFIG.sales[carrier] || {}).commission) || 270000;
-      var gross = per * rooms;
-      var hq = /대면|본사\s*계약/.test(t) ? 20000 * rooms : 0;
-      var net = Math.max(0, gross - hq);
-      var p33 = payoutFor(net, "withholding_33");
-      var pVat = payoutFor(net, "tax_invoice");
-      return "수수료 시뮬레이션 · " + CARRIER_NAME[carrier] + " " + rooms + "실 (VAT 별도)\n" +
-        "· 기준 수수료: " + won(per) + "/실 × " + rooms + "실 = " + won(gross) + "\n" +
-        (hq ? "· 본사 대면 차감(-2만/실): -" + won(hq) + "\n" : "") +
-        "· 지급액(공급가): " + won(net) + "\n" +
-        "· 3.3% 원천징수 → 실입금 " + won(p33) + "\n" +
-        "· 세금계산서 발행(+10% VAT) → " + won(net) + " + VAT " + won(pVat - net) + " = " + won(pVat) + "\n" +
-        "사업자 정산이면 사업자등록증과 홈택스 이메일을 [내 계정·사업자 정보]에 먼저 저장해 두세요.";
-    }
-    if (/설득|멘트|건물주|절감|위약|교체|바꾸|영업/.test(t)) {
-      var q2 = aiMultiQuote({ type: "rent", rooms: rooms, speed: "500M", term: 3 });
-      var cheapest = q2.res[0];
-      for (var i = 1; i < q2.res.length; i++) if (q2.res[i].monthly < cheapest.monthly) cheapest = q2.res[i];
-      var cur = /(\d{1,3})\s*만\s*원/.exec(t);
-      var curMonthly = cur ? num(cur[1]) * 10000 : 0;
-      var text = "건물주 설득 멘트 예시입니다.\n\n" +
-        "\"" + rooms + "실을 한 번에 정리하면 호실당 " + won(cheapest.perRoom) + "(" + cheapest.name + " · 500M)로 맞출 수 있습니다. ";
-      if (curMonthly) {
-        text += "지금 호실당 " + won(curMonthly) + "씩 내고 계시면 " + rooms + "실 기준 월 " + won(curMonthly * rooms) + "인데, " +
-          won(cheapest.monthly) + "로 줄어 월 " + won(Math.max(0, curMonthly * rooms - cheapest.monthly)) + "이 절약됩니다. ";
-      }
-      text += "위약금은 남은 약정 기간만큼만 발생하니, 만기 시점에 맞춰 교체하면 부담이 거의 없습니다. " +
-        "설치·철거는 하루에 끝내고, 세입자 안내문도 본사에서 준비해 드립니다.\"\n\n" +
-        "· 포인트: ① 월 절감액을 숫자로 ② 위약금은 만기 맞춰 정리 ③ 하루 설치·철거 ④ 세입자 안내문 제공\n" +
-        "상담에서 지원금까지 확정해 드리면 설득이 훨씬 쉬워집니다.";
-      return text;
-    }
-    return "협력점 AI에게 이렇게 물어보세요.\n· \"원룸 15실 건물주 설득 멘트\"\n· \"15실인데 수수료 실입금 얼마?\"\n· \"세입자 안내문 다듬어 줘\"\n· \"이번 달 내 정산 현황\"";
+    return ROLE_AI_STATE[kind];
   }
 
+  function roleCtxReset(kind) { ROLE_AI_STATE[kind] = null; return roleCtx(kind); }
+
+  function aiCarrierKeyOf(t) {
+    if (/(?:^|[^a-z])lg(?:\s*u\+?)?(?:[^a-z]|$)|엘지|유플러스|유플/.test(t)) return "lg";
+    if (/(?:^|[^a-z])kt(?:[^a-z]|$)|케이티/.test(t)) return "kt";
+    if (/(?:^|[^a-z])sk(?:[^a-z]|$)|에스케이|브로드밴드|skb/.test(t)) return "sk";
+    if (/스카이|sky/.test(t)) return "sky";
+    if (/헬로/.test(t)) return "hello";
+    return "";
+  }
+
+  function aiRoomsIn(t) {
+    var m = /(\d{1,3})\s*(?:개)?\s*(?:실|호실|객실|룸|세대)/.exec(t);
+    if (m) return Math.max(1, Math.min(200, Math.round(num(m[1]))));
+    return null;
+  }
+
+  function aiSpeedIn(t) {
+    if (/(?:^|\s)1\s*g(?:bps)?(?:\s|$)|1기가|기가급/.test(t)) return "1G";
+    if (/500\s*(?:m|메가)/.test(t)) return "500M";
+    if (/100\s*(?:m|메가)/.test(t)) return "100M";
+    return "";
+  }
+
+  function aiTermIn(t) {
+    if (/5\s*년|오년|60개월/.test(t)) return 5;
+    if (/3\s*년|삼년|36개월/.test(t)) return 3;
+    return null;
+  }
+
+  /* 금액: 1200000 · 1,200,000 · 120만 · 120만원 */
+  function aiAmountIn(t) {
+    var m = /(\d[\d,]{2,})\s*원?/.exec(t);
+    if (m) return num(m[1]);
+    var man = /(\d{1,4})\s*만\s*(?:원)?/.exec(t);
+    if (man) return num(man[1]) * 10000;
+    return 0;
+  }
+
+  function aiIsGreeting(t) { return /^(안녕|안뇽|하이|헬로|hello|hi|반가|반갑|좋은\s*(?:아침|점심|저녁|하루)|수고|고생)/.test(t); }
+  function aiIsThanks(t) { return /고마워|고맙|감사|땡큐|thank/.test(t); }
+  function aiIsIdentity(t) { return /누구(세요|야|인가)|사람이야|사람인가|ai야|에이아이|봇이야|기계|로봇|어떻게\s*동작|무슨\s*ai/.test(t); }
+  function aiIsWhy(t) { return /^(왜|왜요|왜죠|어째서|무슨\s*이유)|왜\s*(그래|그런|이래|죠|요)/.test(t); }
+  function aiIsDetail(t) { return /자세히|자세하게|더\s*알려|구체적|풀어서|설명해|어떻게\s*(계산|되는|나오)|근거/.test(t); }
+  function aiIsOther(t) { return /^(그럼|그러면|그건|그거|다른|나머지|그\s*외)|다른\s*(건|거|통신사|상품)|나머지\s*(건|통신사|상품)|또\s*(뭐|있어|다른)/.test(t); }
+  function aiIsHelp(t) { return /뭐\s*(할\s*수|가능|도와|해줄)|무엇을\s*(할|도와)|도움말|사용법|어떻게\s*쓰|기능|뭐뭐/.test(t); }
+  function aiIsFollow(t) { return aiIsWhy(t) || aiIsDetail(t) || aiIsOther(t) || /^(그래서|그러니까|그럼\s*요|음|아\s*그|방금|아까|위에|이어서|계속|더)/.test(t); }
+
+  function aiCarrierLabel(k) { return CARRIER_NAME[k] || (k === "lg" ? "LG U+" : (k === "kt" ? "KT" : (k === "sk" ? "SK브로드밴드" : k))); }
+
+  /* ============================================================
+     본사(관리자) AI — 실제 저장 자료를 그때그때 읽어 숫자로 답합니다.
+     ============================================================ */
+  /* 접수일 표기(26.12.10 / 2026-12-10)를 모두 YYYY-MM-DD로 맞춥니다 */
+  function aiYmdOf(v) {
+    var m = /^(\d{2,4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/.exec(String(v == null ? "" : v).trim());
+    if (!m) return "";
+    var y = Number(m[1]); if (y < 100) y += 2000;
+    return y + "-" + pad2(Number(m[2])) + "-" + pad2(Number(m[3]));
+  }
+
+  function adminLeadsSnapshot() {
+    var today = ymdOf(new Date());
+    var out = { total: 0, today: 0, pending: 0, consulting: 0, opened: 0, settled: 0, cancelled: 0, clawback: 0, hold: 0, rooms: 0, byCarrier: { lg: 0, kt: 0, sk: 0, sky: 0, hello: 0 }, todayByCarrier: { lg: 0, kt: 0, sk: 0, sky: 0, hello: 0 } };
+    for (var i = 0; i < LEADS.length; i++) {
+      var l = LEADS[i];
+      if (!l) continue;
+      out.total++;
+      var st = String(l.status || "pending");
+      if (out[st] == null) out[st] = 0;
+      out[st]++;
+      var ck = carrierKeyOf(l.carrier) || "";
+      if (ck && out.byCarrier[ck] != null) out.byCarrier[ck]++;
+      var atYmd = aiYmdOf(l.at || l.createdAt || "");
+      if (atYmd === today) {
+        out.today++;
+        if (ck && out.todayByCarrier[ck] != null) out.todayByCarrier[ck]++;
+      }
+      out.rooms += num(l.rooms) || 0;
+    }
+    return out;
+  }
+
+  function adminPartnerSnapshot() {
+    var out = { total: PARTNERS.length, active: 0, pending: 0, paused: 0, banned: 0, recent: [] };
+    for (var i = 0; i < PARTNERS.length; i++) {
+      var p = PARTNERS[i] || {};
+      var st = String(p.status || "pending");
+      if (out[st] != null) out[st]++;
+      if (st === "pending" && out.recent.length < 5) out.recent.push(p.name || p.org || "이름 없음");
+    }
+    return out;
+  }
+
+  function adminSettleDocSnapshot() {
+    var out = { total: SETTLE_DOCS.length, settlement: 0, policy: 0, fee: 0, latest: "" };
+    for (var i = 0; i < SETTLE_DOCS.length; i++) {
+      var d = SETTLE_DOCS[i] || {};
+      if (out[d.kind] != null) out[d.kind]++;
+      if (!out.latest && d.title) out.latest = String(d.title);
+    }
+    return out;
+  }
+
+  function adminExpiryRows() {
+    try { return expiryLeadRows("all") || []; } catch (e) { return []; }
+  }
+
+  function adminRiskScan() {
+    var out = { mismatch: 0, openedWithinYear: 0, clawback: 0, cancelled: 0, examples: [] };
+    for (var i = 0; i < LEADS.length; i++) {
+      var l = LEADS[i];
+      if (!l) continue;
+      var st = String(l.status || "");
+      if (st === "clawback") out.clawback++;
+      if (st === "cancelled") out.cancelled++;
+      if (l.upstreamId) {
+        var chk = null;
+        try { chk = partnerFeeCheckOf(l); } catch (e) { chk = null; }
+        if (chk && chk.mismatch) {
+          out.mismatch++;
+          if (out.examples.length < 4) out.examples.push((l.customerName || "고객") + " — 본사 " + won(chk.expected) + " / 입력 " + won(chk.submitted));
+        }
+      }
+      if (st === "opened") {
+        var info = leadExpiryInfo(l);
+        if (info && info.installedAt && info.daysLeft != null) {
+          var daysSince = info.years * 365 - info.daysLeft;
+          if (daysSince >= 0 && daysSince <= 365) out.openedWithinYear++;
+        }
+      }
+    }
+    return out;
+  }
+
+  function adminRateLines(carrierKey) {
+    var m = (CONFIG && CONFIG.multi) || {};
+    var lines = [];
+    function add(k, txt) { if (!carrierKey || carrierKey === k) lines.push(txt); }
+    var lg = m.lg || {};
+    var i500 = (lg.inet && lg.inet["500M"]) || {};
+    add("lg", "· LG U+ 홈 다회선 500M — 3년 " + won(i500[3]) + "원/회선 · 5년 " + won(i500[5]) + "원/회선 (VAT 별도) · TV 실속형 3년 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][0] : 0)) + "원/실 · 추가 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][1] : 0)) + "원/실 · 4K4 셋탑 " + won(num(lg.stb)) + "원/실");
+    var biz = m.lgBiz || {};
+    add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "원/회선 · IPTV " + won(num(biz.iptv)) + "원/실 · 4K 셋탑 " + won(num(biz.stb4k)) + "원/실 (VAT 별도)");
+    var kt = m.kt || {};
+    add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "원/회선 · TV 메인 " + won(num(kt.tvMain)) + "원/실 · 추가 " + won(num(kt.tvAdd)) + "원/실 (30회선↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + "원 · 객실 Wi-Fi " + won(num(kt.wifi)) + "원/실");
+    var sk = m.sk || {};
+    add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "원/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "원/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "원(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)) + "원");
+    var sky = m.sky || {};
+    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "원/회선 · 스카이TV " + won(num(sky.tv)) + "원/실 · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "원/회선 + TV " + won(num(sky.install && sky.install.tv)) + "원/대 (VAT 포함)");
+    var hello = m.hello || {};
+    add("hello", "· LG헬로비전 — 인터넷 1G " + won(num(hello.inet)) + "원/회선(160M " + won(num(hello.inet160)) + ") · TV " + won(num(hello.tv)) + "원/실 · 6실당 1회선 · 설치비 무료 (권역 확인 필수)");
+    var s = (CONFIG && CONFIG.sales) || {};
+    if (!carrierKey || carrierKey === "lg") lines.push("· LG 협력점 수수료 " + won(num(s.lg && s.lg.commission)) + "원/실 (VAT 별도) · 본사 대면계약 차감 " + won(num(s.hqVisitDeductPerRoom)) + "원/실");
+    if (!carrierKey || carrierKey === "kt") lines.push("· KT 협력점 수수료 " + won(num(s.kt && s.kt.commission)) + "원/실");
+    if (!carrierKey || carrierKey === "sk") lines.push("· SK 협력점 수수료 " + (num(s.sk && s.sk.commission) > 0 ? won(num(s.sk.commission)) + "원/실" : "추후 확인(미정)"));
+    lines.push("· 공통: 다회선은 인터넷 1회선당 TV 8대(1:8) · 설치비 LG U+ 무상 · 소호는 정상가 기준입니다.");
+    return lines;
+  }
+
+  function adminPermText() {
+    var tabText = "";
+    try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).join(" · ") : ""; } catch (e) { tabText = ""; }
+    return "권한은 두 가지로 나뉩니다.\n" +
+      "· 0701 — 대표 전용 통합 코드. 협력점·파트너·본사 어느 창에 넣어도 들어가고, 본사 정산 계정으로 들어오면 접수·정산 감독·파트너 정산·물량 비교만 열립니다.\n" +
+      "· 마스터 코드 — 협력점 관리·단가표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
+      (tabText ? "· " + tabText + "\n" : "") +
+      "협력점은 이름 + 고유코드로 들어오고, 코드는 [협력점 관리]에서 재발급할 수 있습니다. 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.";
+  }
+
+  function adminDocsText() {
+    var docs = SETTLE_DOCS.length;
+    var sd = adminSettleDocSnapshot();
+    var contracts = 0;
+    try { contracts = (CONTRACTS || []).length; } catch (e) { contracts = 0; }
+    return "서류 보관 현황 (지금 저장된 자료 기준)\n" +
+      "· 파트너 정산서·정책서: " + docs + "건 (정산서 " + sd.settlement + " · 정책서 " + sd.policy + " · 수수료 " + sd.fee + ")\n" +
+      "· 계약서·구비서류 보관함: " + contracts + "건\n" +
+      "· 협력점이 내려받는 서식은 [계약서·구비서류] 탭에서 통신사·상품·가입유형을 골라 올리면 바로 보입니다.\n" +
+      "· 파일을 올릴 때 PDF·이미지·한글 모두 가능하고, 올린 뒤에는 협력점 화면 자료실에 즉시 나타납니다.";
+  }
+
+  function adminProgressText() {
+    var counts = {};
+    try { counts = progressStageCounts(LEADS); } catch (e) { counts = {}; }
+    var done6 = 0;
+    try { done6 = LEADS.filter(function (l) { return progressDoneCount(l) === 6; }).length; } catch (e) { done6 = 0; }
+    return "진행현황 6단계 (지금 접수 " + LEADS.length + "건 기준)\n" +
+      "① 서류접수 " + (counts.s1 || 0) + "건 → ② 품의진행 " + (counts.s2 || 0) + "건 → ③ 품의완료 " + (counts.s3 || 0) + "건 → ④ 공사진행 " + (counts.s4 || 0) + "건 → ⑤ 공사완료 " + (counts.s5 || 0) + "건 → ⑥ 센터일정완료 " + (counts.s6 || 0) + "건\n" +
+      "· 6단계 모두 끝난 건: " + done6 + "건 · 아직 진행 전: " + (counts.none || 0) + "건\n" +
+      "· [접수·정산 감독] 탭에서 건을 열고 단계 버튼을 누르면 저장되고, 협력점 알림 문자 문구도 같이 나옵니다."; 
+  }
+
+  function adminBriefingText() {
+    var s = adminLeadsSnapshot();
+    var p = adminPartnerSnapshot();
+    var up = { due: 0, left: 0, paid: 0 };
+    try { up = upstreamSummary() || up; } catch (e) { up = { due: 0, left: 0, paid: 0 }; }
+    var ex = adminExpiryRows();
+    var risk = adminRiskScan();
+    var sd = adminSettleDocSnapshot();
+    var head = s.today + "건 접수 · 전체 " + s.total + "건 · 개통 " + s.opened + "건 · 정산 " + s.settled + "건";
+    return "오늘 업무 브리핑 (" + ymdOf(new Date()) + ")\n" +
+      "· 오늘 접수: " + s.today + "건 (LG " + s.todayByCarrier.lg + " · KT " + s.todayByCarrier.kt + " · SK " + s.todayByCarrier.sk + ")\n" +
+      "· 전체 접수 " + s.total + "건 — 접수대기 " + s.pending + " · 상담중 " + s.consulting + " · 개통완료 " + s.opened + " · 정산완료 " + s.settled + " · 취소 " + s.cancelled + " · 환수 " + s.clawback + "\n" +
+      "· 오늘 할 일 1순위: " + (p.pending ? "승인대기 협력점 " + p.pending + "명 처리" : (s.pending ? "접수대기 " + s.pending + "건 연락" : "신규 접수 없음 — 만료 임박 재약정 연락")) + "\n" +
+      "· 협력점: 활동 " + p.active + "명 · 승인대기 " + p.pending + "명 · 정지 " + p.paused + "명 · 추방 " + p.banned + "명" + (p.recent.length ? " (대기: " + p.recent.join(", ") + ")" : "") + "\n" +
+      "· 파트너 정산: 받을 금액 " + won(up.due) + " · 입금완료 " + won(up.paid) + " · 미수금 " + won(up.left) + "\n" +
+      "· 약정만료 7개월 이내: " + ex.length + "건 · 정산 금액 불일치 " + risk.mismatch + "건 · 개통 1년 이내(환수 대상) " + risk.openedWithinYear + "건\n" +
+      "· 정산서·정책서 보관: " + sd.total + "건" + (sd.latest ? " (최근: " + sd.latest + ")" : "") + "\n" +
+      "요약: " + head;
+  }
+
+  function adminExpiryText(limit) {
+    var rows = adminExpiryRows();
+    if (!rows.length) return "7개월(214일) 이내 약정만료 건이 없습니다. 접수 건에 개통일·약정기간이 입력되면 자동으로 잡힙니다.";
+    var out = ["약정만료 우선순위 (214일 이내 · " + rows.length + "건)"];
+    for (var i = 0; i < Math.min(limit || 7, rows.length); i++) {
+      var r = rows[i];
+      out.push((i + 1) + ". " + (r.lead.customerName || "고객") + " · " + r.info.label + " (" + r.info.expiryAt + ") · " + expiryProductLabel(r.product) + (r.info.daysLeft != null ? " · D-" + r.info.daysLeft : ""));
+    }
+    if (rows.length > (limit || 7)) out.push("… 외 " + (rows.length - (limit || 7)) + "건 더 있습니다. [약정만료 임박] 탭에서 전체를 보세요.");
+    out.push("가까운 순서대로 재약정 문자를 보내고, 1년 이내 해지 환수 조건을 함께 확인하세요.");
+    return out.join("\n");
+  }
+
+  function adminRiskText() {
+    var risk = adminRiskScan();
+    var out = ["정산·환수 위험 점검 (지금 자료 기준)"];
+    out.push("· 파트너 정산 금액 불일치: " + risk.mismatch + "건");
+    for (var i = 0; i < risk.examples.length; i++) out.push("   - " + risk.examples[i]);
+    out.push("· 개통 1년 이내(환수 규정 적용): " + risk.openedWithinYear + "건");
+    out.push("· 환수 처리된 건: " + risk.clawback + "건 · 취소: " + risk.cancelled + "건");
+    out.push("불일치 건은 파트너에게 다시 입력을 요청하고, 1년 이내 해지 시 수수료 100% 환수 조건을 안내하세요.");
+    return out.join("\n");
+  }
+
+  function adminHelpText() {
+    return "본사 AI입니다. 지금 자료를 읽어서 바로 답할 수 있어요.\n" +
+      "· \"오늘 몇 건?\" · \"오늘 브리핑\" — 오늘 접수·개통·정산·협력점 숫자\n" +
+      "· \"약정만료\" — 7개월 이내 재약정 우선순위\n" +
+      "· \"정산 위험\" · \"환수 위험\" — 금액 불일치·환수 대상\n" +
+      "· \"LG 단가\" · \"KT 수수료\" — 5개 통신사 다회선·소호 단가표\n" +
+      "· \"0701이랑 마스터 차이\" — 권한·코드 안내\n" +
+      "· \"계약서 현황\" · \"6단계 진행\" — 서식 보관·진행현황\n" +
+      "· \"시장 동향\" — 관리자가 저장한 시장 리포트\n" +
+      "궁금한 것을 편하게 말씀하세요. 짧게 물어도 알아서 이어서 답합니다.";
+  }
+
+  function adminAiReply(q) {
+    var t = aiNorm(q);
+    var ctx = roleCtx("admin");
+    var carrier = aiCarrierKeyOf(t);
+    var rooms = aiRoomsIn(t);
+    var speed = aiSpeedIn(t);
+    var term = aiTermIn(t);
+    if (carrier) ctx.carrier = carrier;
+    if (rooms) ctx.rooms = rooms;
+    if (speed) ctx.speed = speed;
+    if (term) ctx.term = term;
+    if (t) ctx.lastQ = t;
+    ctx.turns++;
+
+    /* 인사·감사·정체성 — 딱딱한 키워드 안내 대신 사람처럼 받아 줍니다 */
+    if (aiIsGreeting(t) && t.length <= 12) {
+      ctx.topic = "greeting";
+      return "안녕하세요 😊 본사 AI입니다. 오늘 접수·개통·정산 숫자부터 단가표·권한·약정만료까지 바로 확인해 드릴게요. 지금 궁금한 것을 말씀해 주세요.";
+    }
+    if (aiIsThanks(t)) {
+      ctx.topic = "thanks";
+      return "도움이 되었다니 다행입니다 😊 이어서 궁금한 건 바로 물어보세요.";
+    }
+    if (aiIsIdentity(t)) {
+      ctx.topic = "help";
+      return "저는 한성정보통신 본사 화면을 돕는 AI입니다. 화면에 저장된 접수·정산·협력점·단가표를 그때그때 읽어서 숫자로 답합니다. 없는 자료는 지어내지 않고 확인이 필요하다고 말씀드려요.";
+    }
+    if (aiIsHelp(t) && !/(단가|요금|수수료)/.test(t)) { ctx.topic = "help"; return adminHelpText(); }
+
+    /* 시장 리포트 */
+    if (/시장|동향|시세|단가\s*리포트|시장\s*리포트/.test(t)) {
+      ctx.topic = "market";
+      if (MARKET_REPORT.text) return marketReportSummary();
+      if (aiIsDetail(t) || aiIsWhy(t)) return "지금은 저장된 시장 리포트가 없습니다. [시장 동향·단가 리포트] 칸에 백원(AI) 브리핑을 붙여넣어 저장하면 그 내용으로 답합니다. 확인되지 않은 수치는 지어내지 않습니다.";
+      return "저장된 시장 동향 리포트가 없습니다. 관리자 AI 패널의 [시장 동향·단가 리포트]에 브리핑을 붙여넣어 저장해 주세요. 확인되지 않은 수치는 지어내지 않습니다.";
+    }
+
+    /* 왜? / 자세히 — 직전 주제를 이어서 더 깊게 답합니다 */
+    if ((aiIsWhy(t) || aiIsDetail(t)) && ctx.topic && ctx.topic !== "greeting" && ctx.topic !== "thanks") {
+      var topic = ctx.topic;
+      if (topic === "rates") {
+        return "단가표 근거입니다 (지금 저장된 단가표 그대로)\n" + adminRateLines(ctx.carrier).join("\n") +
+          "\n· 고객에게 보이는 월 요금은 VAT 포함, 협력점 수수료·정산은 VAT 별도입니다.\n" +
+          "· 다회선은 인터넷 1회선당 TV 8대(1:8) 기준이고, 10실이면 2회선(메인 TV 2 + 추가 TV 8), 20실이면 3회선(메인 3 + 추가 17)입니다.";
+      }
+      if (topic === "briefing") return adminBriefingText() + "\n\n왜 이렇게 나오는지: 숫자는 [접수·정산 감독]의 접수 상태(접수대기·상담중·개통완료·정산완료·취소·환수)를 그대로 센 값입니다. 상태를 바꾸면 다음 질문부터 바로 반영됩니다.";
+      if (topic === "expiry") return adminExpiryText(12) + "\n\n기준: 개통일 + 약정년수로 만기일을 계산해 214일(7개월) 이내만 올립니다. 개통일이 비어 있으면 목록에 잡히지 않습니다.";
+      if (topic === "risk") return adminRiskText() + "\n\n기준: 파트너가 입력한 정산서 공급가와 본사 단가가 다르면 불일치, 개통 1년 이내 해지는 100% 전액 환수입니다.";
+      if (topic === "perm") return adminPermText();
+      if (topic === "docs") return adminDocsText();
+      if (topic === "progress") return adminProgressText();
+      if (topic === "partners") return adminPartnerText();
+      if (topic === "settle") return adminSettleText();
+      if (topic === "market") return MARKET_REPORT.text ? marketReportSummary() : "저장된 시장 리포트가 없습니다.";
+      if (topic === "help") return adminHelpText();
+    }
+
+    /* 그럼 다른 건? — 다른 통신사 단가로 이어서 */
+    if (aiIsOther(t) && ctx.topic === "rates") {
+      var order = ["lg", "kt", "sk", "sky", "hello"];
+      var idx = order.indexOf(ctx.carrier);
+      var next = carrier || order[(idx + 1 + order.length) % order.length];
+      ctx.carrier = next;
+      return aiCarrierLabel(next) + " 단가입니다 (지금 저장된 단가표)\n" + adminRateLines(next).join("\n") +
+        "\n다른 통신사도 보시려면 \"KT 단가\"처럼 통신사 이름만 말씀해 주세요.";
+    }
+
+    /* 약정만료 */
+    if (/만료|약정|재약정|우선/.test(t)) { ctx.topic = "expiry"; return adminExpiryText(aiIsDetail(t) ? 12 : 7); }
+
+    /* 위험·불일치·환수 */
+    if (/불일치|위험|환수|경고|점검/.test(t)) { ctx.topic = "risk"; return adminRiskText(); }
+
+    /* 권한·코드 */
+    if (/0701|마스터|권한|코드|정산\s*전용|정산계정|계정\s*권한/.test(t)) { ctx.topic = "perm"; return adminPermText(); }
+
+    /* 계약서·서식·구비서류 */
+    if (/계약서|서식|구비서류|양식|자료실|다운로드/.test(t)) { ctx.topic = "docs"; return adminDocsText(); }
+
+    /* 6단계 진행 */
+    if (/6단계|육단계|진행현황|진행\s*단계|품의|공사진행|센터일정|단계별/.test(t)) { ctx.topic = "progress"; return adminProgressText(); }
+
+    /* 협력점 */
+    if (/협력점|영업자|하부점|승인|추방|재가입|코드\s*재발급/.test(t)) { ctx.topic = "partners"; return adminPartnerText(); }
+
+    /* 정산서·정책서 */
+    if (/정산서|정책서|수수료\s*정책|정책\s*파일/.test(t)) { ctx.topic = "settle"; return adminSettleText(); }
+
+    /* 단가표·요금·수수료 */
+    if (/단가|요금|가격|수수료|원가|마진|지원금|설치비|셋탑|요율|정산금/.test(t)) {
+      ctx.topic = "rates";
+      var head = carrier ? aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 단가표)\n" : "5개 통신사 다회선·소호 단가입니다 (지금 저장된 단가표)\n";
+      return head + adminRateLines(carrier || "").join("\n") +
+        "\n· 특정 통신사만 보시려면 \"LG 단가\", \"KT 수수료\"처럼 물어보세요.";
+    }
+
+    /* 오늘·브리핑·몇 건·현황 */
+    if (/오늘|브리핑|요약|현황|몇\s*건|건수|접수\s*수|실적|매출/.test(t)) { ctx.topic = "briefing"; return adminBriefingText(); }
+
+    /* 통신사 이름만 말한 경우 — 직전 주제(단가)로 이어서 */
+    if (carrier && (!ctx.topic || ctx.topic === "rates")) {
+      ctx.topic = "rates";
+      return aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 단가표)\n" + adminRateLines(carrier).join("\n");
+    }
+
+    /* 알아듣지 못한 질문 — 딱딱한 한 줄 대신 의도를 짚어 가장 가까운 정보로 이어 줍니다 */
+    var snap = adminLeadsSnapshot();
+    var guess = "지금 자료 기준으로는 접수 " + snap.total + "건 · 개통 " + snap.opened + "건 · 정산 " + snap.settled + "건입니다. ";
+    return "질문을 이렇게 이해했습니다: \"" + String(q).trim().slice(0, 60) + "\"\n" +
+      guess + "본사 화면에서는 이런 것을 바로 답해 드릴 수 있어요.\n" +
+      "· 오늘 몇 건? / 오늘 브리핑 · 약정만료 · 정산 위험 · 환수 위험\n" +
+      "· LG·KT·SK·스카이라이프·헬로비전 단가와 수수료\n" +
+      "· 0701과 마스터 코드 차이 · 계약서·서식 현황 · 6단계 진행현황\n" +
+      "원하시는 쪽을 말씀해 주시면 바로 숫자로 답하겠습니다.";
+  }
+
+  function adminPartnerText() {
+    var p = adminPartnerSnapshot();
+    var out = ["협력점 현황 (지금 저장된 명단 기준)"];
+    out.push("· 전체 " + p.total + "명 — 활동 " + p.active + " · 승인대기 " + p.pending + " · 정지 " + p.paused + " · 추방 " + p.banned);
+    if (p.recent.length) out.push("· 승인대기: " + p.recent.join(", ") + (p.pending > p.recent.length ? " 외 " + (p.pending - p.recent.length) + "명" : ""));
+    out.push("· 승인은 [협력점 관리]에서 신분증·통장·사업자등록증을 확인하고 [수락]을 누르면 됩니다.");
+    out.push("· 코드 재발급도 같은 자리에서 가능하고, 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.");
+    return out.join("\n");
+  }
+
+  function adminSettleText() {
+    var sd = adminSettleDocSnapshot();
+    var up = { due: 0, left: 0, paid: 0 };
+    try { up = upstreamSummary() || up; } catch (e) { up = { due: 0, left: 0, paid: 0 }; }
+    return "정산서·정책서 현황 (지금 저장된 자료)\n" +
+      "· 보관 " + sd.total + "건 — 정산서 " + sd.settlement + " · 정책서 " + sd.policy + " · 수수료표 " + sd.fee + "\n" +
+      (sd.latest ? "· 최근 올라온 자료: " + sd.latest + "\n" : "") +
+      "· 파트너 정산: 받을 금액 " + won(up.due) + " · 입금완료 " + won(up.paid) + " · 미수금 " + won(up.left) + "\n" +
+      "· [파트너 정산] 탭에서 확인하고 [엑셀 파일(.csv)로 받기]를 누르면 홈택스·팝빌용 파일이 내려받아집니다.";
+  }
+
+  /* ============================================================
+     협력점 AI — 접수·수수료·안내문·설득을 대화로 이어서 돕습니다.
+     ============================================================ */
+  function staffAiReply(q) {
+    var t = aiNorm(q);
+    var ctx = roleCtx("staff");
+    var carrier = aiCarrierKeyOf(t) || ctx.carrier || "lg";
+    var rooms = aiRoomsIn(t) || ctx.rooms || (MULTI.n || 12);
+    var speed = aiSpeedIn(t) || ctx.speed || "500M";
+    var term = aiTermIn(t) || ctx.term || 3;
+    ctx.carrier = carrier; ctx.rooms = rooms; ctx.speed = speed; ctx.term = term;
+    ctx.turns++;
+
+    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "어서 오세요 😊 협력점 AI예요. 수수료 계산, 세입자 안내문, 건물주 설득 멘트, 6단계 서류 체크를 편하게 물어보세요."; }
+    if (aiIsThanks(t)) { ctx.topic = "thanks"; return "도움이 되셨다니 다행이에요 😊 다음 건도 바로 물어보세요."; }
+    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 협력점 업무를 돕는 AI예요. 저장된 단가표와 접수 자료로 수수료·실입금을 계산하고, 안내문·영업 멘트·서류 체크를 도와드립니다."; }
+    if (aiIsHelp(t) && !/수수료|정산|안내문|멘트/.test(t)) { ctx.topic = "help"; return staffHelpText(); }
+
+    if ((aiIsWhy(t) || aiIsDetail(t)) && ctx.topic) {
+      if (ctx.topic === "quote") return staffQuoteText(carrier, rooms, term, true);
+      if (ctx.topic === "checklist") return staffDocsText(rooms, true);
+      if (ctx.topic === "notice") return staffNoticeText(carrier, true);
+      if (ctx.topic === "pitch") return staffPitchText(rooms, true);
+    }
+    if (aiIsOther(t) && ctx.topic === "quote") {
+      var order = ["lg", "kt", "sk"];
+      var next = aiCarrierKeyOf(t) || order[(order.indexOf(carrier) + 1 + order.length) % order.length];
+      ctx.carrier = next;
+      return staffQuoteText(next, rooms, term, false);
+    }
+
+    if (/6단계|육단계|품의|공사진행|센터일정|개통 ?확인/.test(t) || (/서류/.test(t) && /체크|확인|어떤|준비/.test(t))) {
+      ctx.topic = "checklist";
+      return staffDocsText(rooms, aiIsDetail(t));
+    }
+    if (/안내문|문구|세입자|문자|공지/.test(t)) { ctx.topic = "notice"; return staffNoticeText(carrier, aiIsDetail(t)); }
+    if (/수수료|실입금|정산|세금|vat|3\.3|원천|계산서|입금/.test(t)) { ctx.topic = "quote"; return staffQuoteText(carrier, rooms, term, aiIsDetail(t)); }
+    if (/설득|멘트|건물주|절감|위약|교체|바꿔|영업|상담/.test(t)) { ctx.topic = "pitch"; return staffPitchText(rooms, aiIsDetail(t)); }
+    if (/오늘|내\s*접수|실적|현황|몇\s*건/.test(t)) { ctx.topic = "stats"; return staffStatsText(); }
+    if (carrier && /(?:^|[^a-z])(?:lg|kt|sk)(?:[^a-z]|$)|엘지|케이티|에스케이/.test(t)) { ctx.topic = "quote"; return staffQuoteText(carrier, rooms, term, false); }
+
+    return "질문을 이렇게 이해했어요: \"" + String(q).trim().slice(0, 50) + "\"\n" +
+      "지금 " + aiCarrierLabel(carrier) + " " + rooms + "실 기준으로 보고 있어요. 이런 것도 바로 도와드려요.\n" +
+      "· \"수수료 실입금 얼마?\" — VAT·3.3%까지 계산\n" +
+      "· \"세입자 안내문 다듬어 줘\" — 통신사·일정 넣은 문구\n" +
+      "· \"건물주 설득 멘트\" — 절감액 숫자로\n" +
+      "· \"6단계 서류 체크\" — 가입 유형별 준비물\n" +
+      "통신사나 실수만 바꿔서 다시 말해 주셔도 됩니다.";
+  }
+
+  function staffHelpText() {
+    return "협력점 AI가 도와드리는 일이에요.\n· 수수료·실입금 계산 (세금계산서 +10% VAT / 3.3% 원천징수)\n· 세입자 안내문·문자 문구\n· 건물주 설득 멘트(월 절감액 계산)\n· 6단계 진행과 가입 유형별 서류 체크\n· 내 접수·정산 현황\n\"15실 수수료 실입금\"처럼 편하게 물어보세요.";
+  }
+
+  function staffQuoteText(carrier, rooms, term, detail) {
+    var per = num((CONFIG.sales[carrier] || {}).commission) || 270000;
+    var gross = per * rooms;
+    var net = gross;
+    var p33 = payoutFor(net, "withholding_33");
+    var pVat = payoutFor(net, "tax_invoice");
+    var lines = ["수수료 시뮬레이션 · " + aiCarrierLabel(carrier) + " " + rooms + "실 · " + term + "년 (VAT 별도)",
+      "· 기준 수수료: " + won(per) + "/실 × " + rooms + "실 = " + won(gross),
+      "· 지급액(공급가): " + won(net),
+      "· 3.3% 원천징수 → 실입금 " + won(p33),
+      "· 세금계산서 발행(+10% VAT) → " + won(net) + " + VAT " + won(pVat - net) + " = " + won(pVat)];
+    if (detail) {
+      lines.push("· 계산 근거: [단가표]의 " + aiCarrierLabel(carrier) + " 협력점 수수료 " + won(per) + "/실을 실수만큼 곱했습니다.");
+      lines.push("· 본사 대면계약이면 실당 " + won(num(CONFIG.sales.hqVisitDeductPerRoom)) + "원이 차감되고, 구내공사비를 협력점이 부담하면 그만큼 더 빠집니다.");
+      lines.push("· 사업자 정산이면 사업자등록증과 홈택스 이메일을 [내 계정·사업자 정보]에 먼저 저장해 두세요.");
+    }
+    if (carrier === "sk" && !(num((CONFIG.sales.sk || {}).commission) > 0)) lines.push("· SK 수수료는 아직 '추후 확인' 상태라 실제 금액은 본사 확인이 필요합니다.");
+    return lines.join("\n");
+  }
+
+  function staffNoticeText(carrier, detail) {
+    var c = aiCarrierLabel(carrier);
+    var text = "세입자 안내문 문구를 이렇게 다듬어 보세요.\n\n" +
+      "[ 통신사 교체 설치 안내 ]\n" +
+      "안녕하십니까, " + c + " 인터넷 설치팀입니다.\n" +
+      "인터넷 약정이 종료되어 건물 전체를 신규 회선으로 교체 설치할 예정입니다.\n" +
+      "설치일정: O월 O일 (오전 11시~오후 5시)\n" +
+      "▶ 개통·문의: 1833-8859\n" +
+      "· 기존 통신사 철거가 함께 진행되어, 미설치 시 인터넷·IPTV·WIFI 사용이 어렵습니다.\n" +
+      "· 댁에 계실 때: [건물명, 101호-11시]처럼 시간을 남겨 주세요.\n" +
+      "· 부재 시: [건물명, 101호-현관비밀번호]로 남겨 주세요.\n" +
+      "· 12시~13시는 점심시간이라 방문이 어렵습니다.\n\n" +
+      "문구는 [세입자 안내문] 탭에서 건물명·호실·일정을 넣고 그대로 인쇄·문자 발송할 수 있어요.";
+    if (detail) text += "\n\n· 통신사 고객센터 번호는 자동으로 바뀝니다(LG U+ 1644-1774 / KT 100 / SK브로드밴드 106).\n· 호실·연락처를 [세입자 안내문]에 한 번 저장해 두면 다음 건물에서도 불러올 수 있습니다.";
+    return text;
+  }
+
+  function staffPitchText(rooms, detail) {
+    var q = aiMultiQuote({ type: "rent", rooms: rooms, speed: "500M", term: 3 });
+    var cheapest = q.res[0];
+    for (var i = 1; i < q.res.length; i++) if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
+    var text = "건물주 설득 멘트 예시입니다.\n\n" +
+      "\"" + rooms + "실을 한 번에 정리하면 호실당 " + won(cheapest.perRoom) + "(" + cheapest.name + " · 500M)로 맞출 수 있습니다. " +
+      "위약금은 남은 약정 기간만큼만 발생하니, 만기 시점에 맞춰 교체하면 부담이 거의 없습니다. " +
+      "설치·철거는 하루에 끝내고, 세입자 안내문도 본사에서 준비해 드립니다.\"\n\n" +
+      "· 포인트: ① 월 절감액을 숫자로 ② 위약금은 만기 맞춰 정리 ③ 하루 설치·철거 ④ 세입자 안내문 제공\n" +
+      "상담에서 지원금까지 확정해 드리면 설득이 훨씬 쉬워집니다.";
+    if (detail) text += "\n\n· 지금 호실당 요금을 알려 주시면(\"지금 3만원이야\") 절감액까지 계산해 드립니다.\n· 모텔·호텔은 LG U+ 기업 다회선으로만 진행되고 보증보험이 필요합니다.";
+    return text;
+  }
+
+  function staffDocsText(rooms, detail) {
+    var text = "진행은 6단계로 관리해요 😊\n" +
+      "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료\n\n" +
+      "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증+자동이체 통장사본 또는 신용카드+자필서명, 개인사업자는 사업자등록증+대표자 신분증+자동이체 통장사본 또는 신용카드, " +
+      "법인은 법인인감증명서·위임장, 건물주는 사업자등록증+본인 확인서입니다.\n" +
+      "[협력점 접수]에서 건을 열면 단계 버튼이 있어요. 체크하면 하부점 알림 문자까지 바로 이어집니다.";
+    if (detail) text += "\n\n· " + rooms + "실 건이면 계약서·건물주 확인서·통장사본을 한 번에 묶어 두면 품의가 빨리 넘어갑니다.\n· 서류가 빠지면 ②품의진행에서 멈추니, 접수 단계에서 체크리스트를 먼저 확인하세요.";
+    return text;
+  }
+
+  function staffStatsText() {
+    var mine = LEADS;
+    var today = ymdOf(new Date());
+    var t = 0, opened = 0, settled = 0;
+    for (var i = 0; i < mine.length; i++) {
+      var l = mine[i] || {};
+      if (aiYmdOf(l.at || "") === today) t++;
+      if (l.status === "opened") opened++;
+      if (isSettledStatus(l.status)) settled++;
+    }
+    return "내 접수 현황 (지금 화면 자료 기준)\n· 오늘 접수 " + t + "건 · 전체 " + mine.length + "건\n· 개통완료 " + opened + "건 · 정산완료 " + settled + "건\n· 미처리 " + (mine.length - opened - settled) + "건\n정산 대상은 [내 정산] 탭에서 확인하세요.";
+  }
+
+  /* ============================================================
+     파트너 AI — 정산 금액·검수·단가 비교를 대화로 이어서.
+     ============================================================ */
   function partnerAiReply(q) {
     var t = aiNorm(q);
+    var ctx = roleCtx("partner");
+    ctx.turns++;
+    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "반가워요 😊 파트너 AI예요. 정산 금액 검수, 부가세·미수금, 본사 단가 비교를 편하게 물어보세요."; }
+    if (aiIsThanks(t)) { ctx.topic = "thanks"; return "도움이 되셨다면 다행이에요 😊 또 물어보세요."; }
+    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 파트너 정산을 돕는 AI예요. 올린 정산서와 본사 단가를 비교해 금액이 맞는지, 미수금이 얼마인지 계산해 드립니다."; }
+    if (aiIsHelp(t) && !/금액|공급가|정산/.test(t)) { ctx.topic = "help"; return "파트너 AI가 도와드리는 일이에요.\n· \"공급가 1200000 기입금 500000\" — 부가세·미수금 계산\n· \"정산서 검수 체크\" — 누락 증빙 확인\n· \"본사 단가와 비교\" — 금액 불일치 표시\n· \"미수금 계산\" — 남은 금액\n금액을 말하면 바로 계산합니다."; }
+
     var supplyM = /공급가?\s*([\d,]{3,})/.exec(t);
     var paidM = /기입금\s*([\d,]{3,})/.exec(t);
     var supply = supplyM ? num(supplyM[1]) : 0;
     var paid = paidM ? num(paidM[1]) : 0;
+    var moneyAsk = /공급가|기입금|미수|남은|잔금|정산금|얼마|받을/.test(t);
+    if (!supply && ctx.supply && moneyAsk) supply = ctx.supply;
+    if (!paid && ctx.paid && moneyAsk) paid = ctx.paid;
+    if (supply) ctx.supply = supply;
+    if (paid) ctx.paid = paid;
+
     if (supply || paid) {
+      ctx.topic = "money";
       if (!supply) supply = paid;
       var vat = Math.round(supply * 0.1);
       var total = supply + vat;
@@ -21999,85 +22730,65 @@ body.is-work-mode #workHead{display:block}
         "· 잔여 미수금: " + won(left) + check +
         "\n\n증빙 체크: 정산서 파일 첨부 → 공급가·세금유형 선택 → 기입금 입력 → [정산 반영] → 개통완료 체크 순서로 진행하세요.";
     }
-    if (/체크|검수|증빙|누락|개통/.test(t)) {
-      var rows = agencyLeads();
-      var noFile = 0, notDone = 0;
+
+    if (aiIsWhy(t) || aiIsDetail(t)) {
+      if (ctx.topic === "money" && ctx.supply) return partnerMoneyExplain(ctx.supply, ctx.paid);
+      if (ctx.topic === "compare") return partnerCompareText(true);
+      if (ctx.topic === "check") return partnerCheckText(true);
+    }
+
+    if (/체크|검수|증빙|누락|개통/.test(t)) { ctx.topic = "check"; return partnerCheckText(aiIsDetail(t)); }
+    if (/단가|비교|본사|불일치/.test(t)) { ctx.topic = "compare"; return partnerCompareText(aiIsDetail(t)); }
+    if (/미수|남은|잔금|받을|정산금/.test(t)) {
+      ctx.topic = "money";
+      var rows = agencyLeads(), due = 0, paidSum = 0;
       for (var j = 0; j < rows.length; j++) {
-        if (!agencySettleOf(rows[j]).fileName) noFile++;
-        if (!upstreamDoneOf(rows[j])) notDone++;
+        var st = agencySettleOf(rows[j]);
+        due += num(st.expected);
+        paidSum += num(st.paid);
       }
-      return "정산서 검수 체크리스트\n" +
-        "· 배정 접수 " + rows.length + "건 / 개통완료 미처리 " + notDone + "건 / 정산서 미첨부 " + noFile + "건\n" +
-        "· 공급가가 본사 기준 단가와 같은지 (다르면 빨간 안내가 뜹니다)\n" +
-        "· 세금유형(세금계산서 +10% / 면세·별도) 확인\n" +
-        "· 기입금액 입력 후 잔여 미수금 확인\n" +
-        "· 개통완료를 먼저 찍어야 정산 표에 반영됩니다.";
+      return "배정 받은 접수 " + rows.length + "건 기준\n· 본사 기준 공급가 합계 " + won(due) + "\n· 기입금 합계 " + won(paidSum) + "\n· 남은 미수금 " + won(Math.max(0, due - paidSum)) + "\n[파트너 정산] 탭에서 건별로 확인할 수 있습니다.";
     }
-    if (/단가|비교|본사/.test(t)) {
-      var list2 = agencyLeads();
-      if (!list2.length) return "배정된 접수 건이 없어 비교할 금액이 아직 없습니다. 관리자에게 배정을 요청하세요.";
-      var out = ["본사 기준 단가와 내 입력 금액 비교"];
-      for (var k = 0; k < Math.min(5, list2.length); k++) {
-        var s2 = agencySettleOf(list2[k]);
-        out.push("· " + (list2[k].customerName || "고객") + ": 본사 " + won(s2.expected) + " / 입력 " + won(s2.supply) + (s2.mismatch ? " ⚠" : " ✓"));
-      }
-      return out.join("\n");
-    }
-    return "파트너 AI에게 이렇게 물어보세요.\n· \"공급가 1200000 기입금 500000\"\n· \"정산서 검수 체크\"\n· \"본사 단가와 비교\"\n· \"미수금 계산\"";
+
+    return "질문을 이렇게 이해했어요: \"" + String(q).trim().slice(0, 50) + "\"\n" +
+      "파트너 AI는 이렇게 도와드려요.\n· \"공급가 1200000 기입금 500000\" — 부가세·미수금 계산\n· \"정산서 검수 체크\" · \"본사 단가와 비교\" · \"미수금 계산\"\n금액을 말씀해 주시면 바로 계산해 드릴게요.";
   }
 
-  function adminAiReply(q) {
-    var t = aiNorm(q);
-    if (/시장|동향|시세|단가\s*리포트|시장\s*리포트/.test(t)) {
-      return MARKET_REPORT.text ? marketReportSummary()
-        : "저장된 시장 동향 리포트가 없습니다. 관리자 AI 패널의 [시장 동향·단가 리포트]에 백원 브리핑을 붙여넣어 저장해 주세요. 확인되지 않은 수치는 지어내지 않습니다.";
+  function partnerMoneyExplain(supply, paid) {
+    var vat = Math.round(supply * 0.1);
+    var total = supply + vat;
+    return "계산 이유입니다.\n· 공급가는 부가세를 뺀 금액이라, 세금계산서를 발행하면 10% 부가세가 더 붙습니다.\n· " + won(supply) + " × 10% = " + won(vat) + " → 총 " + won(total) + "\n· 여기서 기입금 " + won(paid) + "을 빼면 미수금 " + won(Math.max(0, total - paid)) + "입니다.\n· 면세·별도로 받는 건이면 세금유형을 [면세·별도]로 바꿔 주세요.";
+  }
+
+  function partnerCheckText(detail) {
+    var rows = agencyLeads();
+    var noFile = 0, notDone = 0, mismatch = 0;
+    for (var j = 0; j < rows.length; j++) {
+      var st = agencySettleOf(rows[j]);
+      if (!st.fileName) noFile++;
+      if (!upstreamDoneOf(rows[j])) notDone++;
+      if (st.mismatch) mismatch++;
     }
-    if (/만료|약정|재약정|우선/.test(t)) {
-      var rows = expiryLeadRows("all");
-      if (!rows.length) return "7개월(214일) 이내 약정만료 건이 없습니다. 접수 건에 개통일·약정기간이 입력되면 자동으로 잡힙니다.";
-      var out = ["약정만료 우선순위 (214일 이내 · " + rows.length + "건)"];
-      for (var i = 0; i < Math.min(7, rows.length); i++) {
-        var r = rows[i];
-        out.push((i + 1) + ". " + (r.lead.customerName || "고객") + " · " + r.info.label + " (" + r.info.expiryAt + ") · " + expiryProductLabel(r.product));
-      }
-      out.push("가까운 순서대로 재약정 문자를 보내고, 1년 이내 해지 환수 조건을 함께 확인하세요.");
-      return out.join("\n");
+    var out = ["정산서 검수 체크리스트",
+      "· 배정 접수 " + rows.length + "건 / 개통완료 미처리 " + notDone + "건 / 정산서 미첨부 " + noFile + "건 / 금액 불일치 " + mismatch + "건",
+      "· 공급가가 본사 기준 단가와 같은지 (다르면 빨간 안내가 뜹니다)",
+      "· 세금유형(세금계산서 +10% / 면세·별도) 확인",
+      "· 기입금액 입력 후 잔여 미수금 확인",
+      "· 개통완료를 먼저 찍어야 정산 표에 반영됩니다."];
+    if (detail) out.push("· 정산서 파일은 PDF·이미지 모두 되고, 올리면 본사(관리자)로 제출 요약이 전송됩니다.\n· 금액이 다르면 파트너가 직접 고쳐 다시 올리는 것이 가장 빠릅니다.");
+    return out.join("\n");
+  }
+
+  function partnerCompareText(detail) {
+    var list2 = agencyLeads();
+    if (!list2.length) return "배정된 접수 건이 없어 비교할 금액이 아직 없습니다. 관리자에게 배정을 요청하세요.";
+    var out = ["본사 기준 단가와 내 입력 금액 비교"];
+    for (var k = 0; k < Math.min(detail ? 10 : 5, list2.length); k++) {
+      var s2 = agencySettleOf(list2[k]);
+      out.push("· " + (list2[k].customerName || "고객") + ": 본사 " + won(s2.expected) + " / 입력 " + won(s2.supply) + (s2.mismatch ? " ⚠" : " ✓"));
     }
-    if (/불일치|위험|환수|경고|정산/.test(t)) {
-      var risk = [], claw = 0, mismatch = 0;
-      for (var j = 0; j < LEADS.length; j++) {
-        var l = LEADS[j];
-        if (!l) continue;
-        var chk = partnerFeeCheckOf(l);
-        if (l.upstreamId && chk && chk.mismatch) { mismatch++; if (risk.length < 5) risk.push("· " + (l.customerName || "고객") + " 정산 불일치 (본사 " + won(chk.expected) + " / 입력 " + won(chk.submitted) + ")"); }
-        var info = leadExpiryInfo(l);
-        if (l.status === "opened" && info.installedAt && info.daysLeft != null) {
-          var daysSince = info.years * 365 - info.daysLeft;
-          if (daysSince >= 0 && daysSince <= 365) claw++;
-        }
-      }
-      var out2 = ["정산·환수 위험 점검"];
-      out2.push("· 파트너 정산 금액 불일치: " + mismatch + "건");
-      if (risk.length) out2 = out2.concat(risk);
-      out2.push("· 개통 1년 이내(환수 규정 적용) 건: " + claw + "건");
-      out2.push("불일치 건은 파트너에게 다시 입력을 요청하고, 1년 이내 해지 시 수수료 환수 조건을 안내하세요.");
-      return out2.join("\n");
-    }
-    if (/오늘|브리핑|요약|현황/.test(t)) {
-      var today = ymdOf(new Date());
-      var todayLeads = LEADS.filter(function (l) { return String(l.at || "").slice(0, 10) === today; });
-      var opened = LEADS.filter(function (l) { return l.status === "opened"; }).length;
-      var pending = LEADS.filter(function (l) { return l.status === "new" || l.status === "contacted"; }).length;
-      var s = upstreamSummary();
-      var active = PARTNERS.filter(function (p) { return p.status === "active"; }).length;
-      return "오늘 업무 브리핑 (" + today + ")\n" +
-        "· 오늘 접수: " + todayLeads.length + "건 / 전체 접수 " + LEADS.length + "건\n" +
-        "· 미처리(신규·연락): " + pending + "건 · 개통완료 " + opened + "건\n" +
-        "· 활동 협력점: " + active + "명 · 승인대기 " + PARTNERS.filter(function (p) { return p.status === "pending"; }).length + "명\n" +
-        "· 파트너 받을 정산금 " + won(s.due) + " · 미수금 " + won(s.left) + "\n" +
-        "오늘 할 일: 승인대기 협력점 처리 → 신규 접수 연락 → 만료 임박 재약정 문자 순서를 권합니다.";
-    }
-    return "관리자 AI에게 이렇게 물어보세요.\n· \"오늘 브리핑\"\n· \"약정만료 우선순위\"\n· \"정산 불일치 경고\"\n· \"환수 위험 건\"";
+    if (detail) out.push("· ⚠ 표시는 본사 단가와 입력 금액이 다르다는 뜻입니다. 정산서를 다시 확인해 주세요.\n· 일치(✓) 건은 기입금만 확인하면 정산이 끝납니다.");
+    return out.join("\n");
   }
 
   function roleAiReply(kind, q) {
@@ -23757,7 +24468,6 @@ body.is-work-mode #workHead{display:block}
     { key: "hello", label: "LG헬로비전" }
   ];
   var CONTRACT_PRODUCTS = [
-    { key: "home", label: "가정용 1가구" },
     { key: "multi", label: "다회선" },
     { key: "soho", label: "소호" },
     { key: "office", label: "오피스넷·기업" }
@@ -24322,7 +25032,7 @@ body.is-work-mode #workHead{display:block}
   var CONTRACT_VERSION = "2026-12-10 v1";
   var CONTRACT_CLAUSES = [
     { no: "제1조 (목적)", body: "이 계약은 한성정보통신(이하 \"갑\")이 인터넷·TV·기업 회선 가입 영업을 개인사업자 또는 개인(이하 \"을\")에게 위탁하고, 을이 이에 따라 수행한 업무의 수수료 지급과 책임 범위를 정하는 것을 목적으로 합니다." },
-    { no: "제2조 (위탁업무의 범위)", body: "① 을은 갑이 정한 상품(가정용·다회선·소호·오피스넷·기업)에 대해 고객 상담, 가입 접수, 구비서류 수집·전달, 설치 일정 조율, 개통 확인 및 사후 안내 업무를 수행합니다. ② 을은 갑의 사전 승인 없이 가격·사은품·위약금 대납 등 조건을 임의로 약속할 수 없습니다." },
+    { no: "제2조 (위탁업무의 범위)", body: "① 을은 갑이 정한 상품(다회선·소호·오피스넷·기업)에 대해 고객 상담, 가입 접수, 구비서류 수집·전달, 설치 일정 조율, 개통 확인 및 사후 안내 업무를 수행합니다. ② 을은 갑의 사전 승인 없이 가격·사은품·위약금 대납 등 조건을 임의로 약속할 수 없습니다." },
     { no: "제3조 (수수료 지급 기준)", body: "① 수수료는 상품·통신사별 단가표에 따르며 모두 부가세 별도입니다. ② 정산 시기(주정산·익월정산 등), 지급 기준 및 공제 항목은 각 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전)·상품·상부점의 정산 규율과 단가표 정책에 따르며, 정산 확정 시 3.3% 원천징수 또는 세금계산서 발행 중 을이 정한 방식으로 지급합니다. ③ 고객 지원금·구내공사비·본사 대면계약 차감은 지급 전에 상계합니다." },
     { no: "제3조의2 (고객 사은품 — 회사 직접 입금 원칙)", key: true, body: "① 고객에게 지급되는 사은품(현금 지원금 등)은 회사(갑)가 고객 계좌로 직접 입금하는 것을 원칙으로 하며, 영업자(을)에게는 고객 사은품을 제외한 순수 영업자 마진(수수료)만 지급합니다. ② 을이 요청하는 경우 갑은 고객 사은품 입금증(이체확인증)을 제공할 수 있습니다. ③ 을은 고객 사은품을 임의로 수령하거나 약정 외 금액을 임의로 약속할 수 없으며, 이를 위반한 경우 제5조의 제재를 적용합니다." },
     { no: "제4조 (수수료 환수 — 1년 이내 100%)", key: true, body: "① 개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내에 해지·직권해지·장기정지가 발생하거나, 같은 기간 내 요금제 하향·9개월 내 동일장소 해지·국가지원 요금감면 등록이 확인되면 을이 지급받은 수수료 전액(100%)을 반환합니다. ② 통신사 본사 또는 상부점의 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다. ③ 반환금은 미지급 수수료와 상계할 수 있고, 환수금이 발생하면 차기 지급될 을의 정산 수수료에서 우선 상계(공제)하여 정산합니다." },
@@ -25348,6 +26058,16 @@ body.is-work-mode #workHead{display:block}
       versionJsonUrl: versionJsonUrl,
       liveWeightStats: liveWeightStats,
       refreshTrendCharts: refreshTrendCharts,
+      hsdbPublicChart: hsdbPublicChart,
+      refreshChartsFromServer: refreshChartsFromServer,
+      serverChartCounts: serverChartCounts,
+      getChartDb: function () { return HSDB_CHART; },
+      livePhaseSeed: livePhaseSeed,
+      getLivePhase: function () { return LIVE_PHASE; },
+      liveBaseOf: liveBaseOf,
+      roleAiState: function () { return ROLE_AI_STATE; },
+      aiRoleContext: roleCtx,
+      aiRoleReset: roleCtxReset,
       /* 통신사 공식 상품명 · 장비 안내 */
       setMultiCarrier: setMultiCarrier,
       getMultiCarrier: function () { return MULTI_CARRIER; },
