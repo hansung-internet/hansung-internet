@@ -17026,11 +17026,24 @@ body.is-work-mode #workHead{display:block}
     }
     var box = $("partnerLeadList");
     if (!box) return;
+    var stageSteps = [
+      "① 서류접수", "② 품의진행", "③ 품의완료",
+      "④ 공사진행", "⑤ 공사완료", "⑥ 센터일정완료"
+    ];
+    var stageHeadHtml = '<div class="hsdb-card" id="partnerStageBoard" style="margin-bottom:12px">' +
+      '<div class="hsdb-head"><b>📋 개통개소 6단계 진행 체크 보드</b><span>' + list.length + '건</span></div>' +
+      '<p class="hsdb-desc" style="margin-bottom:8px">개소 목록을 보고 각 단계를 누르면 <b>초록색 ✓</b>으로 바뀌며 본사·하부점에 실시간 반영됩니다.</p>' +
+      '<div class="pg-bar" role="group" aria-label="6단계 진행 기준">' +
+        stageSteps.map(function (st) { return '<span class="pg-step">' + esc(st) + '</span>'; }).join("") +
+      '</div></div>';
     if (!list.length) {
-      box.innerHTML = '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에서 개소별 6단계를 체크할 수 있습니다.</p>';
+      box.innerHTML = stageHeadHtml +
+        '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에 개소 목록이 일렬로 뜨고, 위 6단계를 바로 체크할 수 있습니다.</p>';
+      renderPartnerFeePanel();
+      renderRecruitCards();
       return;
     }
-    box.innerHTML = list.map(function (l) {
+    box.innerHTML = stageHeadHtml + list.map(function (l) {
       var s = agencySettleOf(l);
       var check = { expected: s.expected, submitted: s.supply, diff: s.diff };
       return '<article class="ag-card' + (s.mismatch ? " ag-error" : "") + '" data-ag-card="' + esc(l.id) + '">' +
@@ -19494,7 +19507,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:25:32+09:00";
+  var BUILD_VERSION = "2026-12-10T13:31:13+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
