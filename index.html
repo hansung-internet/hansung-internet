@@ -2938,8 +2938,12 @@ body.mode-agency .topbar-call{display:none}
 .ag-head-actions{display:flex;gap:6px;flex-wrap:wrap}
 .ag-note{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6}
 .ag-list{display:grid;gap:10px;margin-top:14px}
-.ag-card{padding:13px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.ag-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ag-card{padding:11px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.ag-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;user-select:none}
+.ag-card-top::after{content:"펼쳐서 6단계 체크 ▾";margin-left:auto;font-size:10.5px;font-weight:800;color:var(--brand);padding:2px 8px;border-radius:999px;background:rgba(255,90,38,.08)}
+.ag-card.is-open .ag-card-top::after{content:"접기 ▴";color:var(--muted);background:var(--surface-soft)}
+.ag-card:not(.is-open) .ag-meta,.ag-card:not(.is-open) .ag-actions,.ag-card:not(.is-open) .ag-settle,.ag-card:not(.is-open) .pg-toggle{display:none}
+.ag-card:not(.is-open) .pg-wrap{margin-top:6px;padding-top:6px}
 .ag-card-top b{font-size:14px;font-weight:900}
 .ag-meta{margin-top:6px;font-size:11.8px;line-height:1.65;color:var(--ink-2)}
 .ag-meta .c-carrier{font-weight:800}
@@ -6527,6 +6531,16 @@ body.is-work-mode #workHead{display:block}
       hsdbMergeOrders();
     });
     return true;
+  }
+  /* 본사·협력점·상부점이 여러 곳에서 동시에 체크해도 새로고침 없이 실시간 동기화 (20초 간격) */
+  if (typeof window !== "undefined" && typeof setInterval === "function" && !window.__hsdbLiveSyncTimer) {
+    window.__hsdbLiveSyncTimer = setInterval(function () {
+      try {
+        if (typeof document !== "undefined" && document.hidden) return;
+        if (MODE === "customer" || !hsdbHasSession()) return;
+        hsdbPullLeads(true);
+      } catch (eSync) {}
+    }, 20000);
   }
 
   /* 서버 진행상황 → 화면 접수 건에 반영 (개통일·만기일·약정·6단계) */
@@ -17080,6 +17094,14 @@ body.is-work-mode #workHead{display:block}
     }).join("");
     wirePartnerBoard();
     try { decoratePartnerLeads(); } catch (eD3) {}
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ag-card]"), function (card, idx) {
+      var top = card.querySelector(".ag-card-top");
+      if (!top) return;
+      if (idx === 0) card.classList.add("is-open");
+      top.addEventListener("click", function () {
+        card.classList.toggle("is-open");
+      });
+    });
     renderPartnerFeePanel();
     renderRecruitCards();
   }
@@ -19507,7 +19529,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:31:13+09:00";
+  var BUILD_VERSION = "2026-12-10T13:36:27+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
