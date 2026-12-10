@@ -5420,7 +5420,7 @@ body.is-work-mode #workHead{display:block}
         </div>
       </details>
       <p class="admin-hint" id="adminHint">
-        저장 위치: 이 브라우저(<b>localStorage</b>) · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·VAT 별도)입니다.
+        저장 위치: 이 브라우저의 <b>보관함</b> · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·VAT 별도)입니다.
       </p>
     </section>
   </div>
@@ -13363,7 +13363,7 @@ body.is-work-mode #workHead{display:block}
     var box = $("adminLeadList");
     if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<p class="lead-empty">조건에 맞는 접수 건이 없습니다. 협력점 모드에서 접수하거나 아래에서 JSON·CSV를 불러오세요.</p>';
+      box.innerHTML = '<p class="lead-empty">조건에 맞는 접수 건이 없습니다. 협력점 모드에서 접수하거나 아래에서 백업 파일·엑셀(.csv) 내용을 불러오세요.</p>';
       return;
     }
     box.innerHTML = list.map(function (l) {
@@ -19308,7 +19308,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T09:45:02+09:00";
+  var BUILD_VERSION = "2026-12-10T09:48:25+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22128,7 +22128,7 @@ body.is-work-mode #workHead{display:block}
     admin: {
       log: "adminAiLog", chips: "adminAiChips", form: "adminAiForm", input: "adminAiInput",
       chipsList: ["오늘 브리핑", "약정만료 우선순위", "정산 불일치 경고", "환수 위험 건"],
-      greet: "안녕하세요 😊 본사 AI예요. 오늘 접수·개통·정산 브리핑, 약정만료 우선순위, 정산 불일치·환수 위험, DB 백업 상태까지 한 번에 정리해 드릴게요."
+      greet: "안녕하세요 😊 본사 AI예요. 오늘 접수·개통·정산 브리핑, 약정만료 우선순위, 정산 불일치·환수 위험, 서버 저장 현황까지 한 번에 정리해 드릴게요."
     }
   };
 
