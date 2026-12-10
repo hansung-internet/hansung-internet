@@ -19664,7 +19664,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T15:20:14+09:00";
+  var BUILD_VERSION = "2026-12-10T16:10:09+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -25235,16 +25235,24 @@ body.is-work-mode #workHead{display:block}
   function loadPdfJs(cb) {
     if (typeof window !== "undefined" && window.pdfjsLib) { cb(window.pdfjsLib); return; }
     if (typeof document === "undefined") { cb(null); return; }
-    var s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    s.onload = function () {
-      if (window.pdfjsLib) {
-        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
-        cb(window.pdfjsLib);
-      } else { cb(null); }
-    };
-    s.onerror = function () { cb(null); };
-    document.head.appendChild(s);
+    var srcs = [
+      ["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"],
+      ["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js", "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"]
+    ];
+    function tryLoad(idx) {
+      if (idx >= srcs.length) { cb(null); return; }
+      var s = document.createElement("script");
+      s.src = srcs[idx][0];
+      s.onload = function () {
+        if (window.pdfjsLib) {
+          try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = srcs[idx][1]; } catch (e) {}
+          cb(window.pdfjsLib);
+        } else { tryLoad(idx + 1); }
+      };
+      s.onerror = function () { tryLoad(idx + 1); };
+      document.head.appendChild(s);
+    }
+    tryLoad(0);
   }
 
   /* 비공개 저장소 파일 미리보기 */
@@ -25284,7 +25292,17 @@ body.is-work-mode #workHead{display:block}
                 if (stage) stage.innerHTML = '<p class="dg-empty">이 화면에서는 바로 그릴 수 없어 위 <b>새 창 열기</b>로 확인해 주세요.</p>';
                 return;
               }
-              pdfjs.getDocument(res.url).promise.then(function (pdf) {
+              fetch(res.url).then(function (r) {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.arrayBuffer();
+              }).then(function (buf) {
+                return pdfjs.getDocument({
+                  data: new Uint8Array(buf),
+                  cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
+                  cMapPacked: true,
+                  disableWorker: true
+                }).promise;
+              }).then(function (pdf) {
                 stage.innerHTML = "";
                 var total = Math.min(pdf.numPages || 1, 10);
                 function renderPage(n) {
@@ -25326,20 +25344,24 @@ body.is-work-mode #workHead{display:block}
     toast("다운로드를 준비하고 있어요");
     hsdbFileCall({ action: "url", path: path }).then(function (res) {
       if (res && res.ok && res.url) {
-        try {
+        var dlName = name || String(path).split("/").pop() || "document.pdf";
+        fetch(res.url).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.blob();
+        }).then(function (blob) {
+          var blobUrl = URL.createObjectURL(blob);
           var a = document.createElement("a");
-          a.href = res.url;
-          a.target = "_blank";
-          a.rel = "noopener";
-          if (name) a.download = name;
+          a.href = blobUrl;
+          a.download = dlName;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-        } catch (e) {
-          try { window.open(res.url, "_blank", "noopener"); } catch (e2) {}
-        }
+          setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 10000);
+        }).catch(function () {
+          try { window.location.href = res.url; } catch (e2) {}
+        });
       } else {
-        toast("파일을 열 수 없습니다 · " + ((res && res.error) || "권한 확인") );
+        toast("파일을 열 수 없습니다 · " + ((res && res.error) || "권한 확인"));
       }
     });
     return true;
