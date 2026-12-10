@@ -8680,8 +8680,19 @@ body.is-work-mode #workHead{display:block}
 
   /* 코드로 들어오면 서버 세션도 함께 열어 본사 보드가 DB를 바로 읽게 합니다.
      code는 방금 입력한 코드를 그대로 넘깁니다(마스터·본사 정산 코드 모두). */
+  /* 같은 코드로 같은 순간에 두 번 로그인하지 않도록 (입장 경로가 둘러서 중복 호출될 때) */
+  var HSDB_LOGIN_AT = 0, HSDB_LOGIN_KEY = "";
+  function hsdbLoginDup(role, name, code) {
+    var key = String(role || "") + "|" + digits(String(code || "")) + "|" + String(name || "");
+    var now = Date.now();
+    if (HSDB_LOGIN_KEY === key && (now - HSDB_LOGIN_AT) < 3000) return true;
+    HSDB_LOGIN_KEY = key; HSDB_LOGIN_AT = now;
+    return false;
+  }
+
   function hsdbMasterLogin(role, code) {
     if (!hsdbOn()) return;
+    if (hsdbLoginDup(role, "", code)) return;
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
     hsdbLogin(r, "", code || "").then(function (res) {
       if (res && res.ok) {
@@ -8696,6 +8707,7 @@ body.is-work-mode #workHead{display:block}
   /* 로컬 코드로 입장한 경우에도 서버 세션을 조용히 확보 (있으면 DB 기능 사용) */
   function hsdbSilentLogin(role, name, code) {
     if (!hsdbOn()) return;
+    if (hsdbLoginDup(role, name, code)) return;
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
     hsdbLogin(r, name || "", code).then(function (res) {
       if (res && res.ok) {
@@ -19327,7 +19339,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T10:31:18+09:00";
+  var BUILD_VERSION = "2026-12-10T10:33:35+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
