@@ -19750,7 +19750,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T01:19:14+09:00";
+  var BUILD_VERSION = "2026-12-11T01:24:18+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -21929,7 +21929,7 @@ body.is-work-mode #workHead{display:block}
     all: {
       label: "전체 상품",
       spec: "다회선 · 기업 단체형 TV · 소호 통합 접수 기준",
-      bases: { lg: 88, kt: 74, sk: 76 },
+      bases: { lg: 91, kt: 75, sk: 64 },
       tags: [
         { k: "lg", text: "LG U+ · 멀티라인·단체형·우리가게패키지" },
         { k: "kt", text: "KT · 지니TV Biz·오피스넷·가정용" },
@@ -21939,7 +21939,7 @@ body.is-work-mode #workHead{display:block}
     multi: {
       label: "다회선 (멀티라인)",
       spec: "LG 전용 멀티라인 · SK 다회선(19세대 이하 원룸/모텔) · KT 지니TV Biz 멀티룸",
-      bases: { lg: 92, kt: 71, sk: 77 },
+      bases: { lg: 93, kt: 74, sk: 63 },
       tags: [
         { k: "lg", text: "LG U+ · 전용 멀티라인(홈·원룸·모텔)" },
         { k: "sk", text: "SK · 다회선(보증보험 없음)" },
@@ -21949,7 +21949,7 @@ body.is-work-mode #workHead{display:block}
     corp: {
       label: "기업 단체형 TV",
       spec: "LG 기업 단체형 IPTV · SK 기업 B tv(복수단말 50%↓) · KT 지니TV Biz 벌크(8회선↑)",
-      bases: { lg: 87, kt: 80, sk: 74 },
+      bases: { lg: 90, kt: 78, sk: 65 },
       tags: [
         { k: "lg", text: "LG U+ · 기업 단체형 IPTV(9대↑)" },
         { k: "kt", text: "KT · 지니TV Biz 벌크(8회선↑)" },
@@ -21959,7 +21959,7 @@ body.is-work-mode #workHead{display:block}
     soho: {
       label: "소호 (상가·매장)",
       spec: "LG 우리가게패키지 · SK 든든 인터넷 · KT 일반 소호는 가정용 요금제 동일 적용",
-      bases: { lg: 86, kt: 69, sk: 81 },
+      bases: { lg: 89, kt: 73, sk: 67 },
       tags: [
         { k: "lg", text: "LG U+ · 우리가게패키지(소호 전용)" },
         { k: "sk", text: "SK · 든든 인터넷(피해·수리보상)" },
@@ -21980,7 +21980,7 @@ body.is-work-mode #workHead{display:block}
   /* 시간대별 일일 추이 — 상담시간 09시~21시 (개통완료 건 기준 만족도) */
   var LIVE_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
   var LIVE_TICKS = LIVE_HOURS.length;
-  var LIVE_TICK_MS = 2200;              /* 2.2초마다 비트코인 차트처럼 실시간 등락 갱신 */
+  var LIVE_TICK_MS = 1400;              /* 2.2초마다 비트코인 차트처럼 실시간 등락 갱신 */
   var SHARE_REFRESH_MS = 45000;         /* 고객 선호 비중 주기 갱신 (접수·개통은 즉시 반영) */
   var LIVE_HIST = { lg: [], kt: [], sk: [] };
   var LIVE_PREV = { lg: 0, kt: 0, sk: 0 };
@@ -22161,7 +22161,7 @@ body.is-work-mode #workHead{display:block}
     var wob = 0;
     if (phase != null) {
       var seed = key === "lg" ? 0.0 : (key === "kt" ? 2.1 : 4.3);
-      wob = Math.sin(phase + i * 0.62 + seed) * 0.85 + Math.cos(phase * 0.73 + i * 0.31 + seed) * 0.32;
+      wob = Math.sin(phase + i * 0.72 + seed) * 2.8 + Math.cos(phase * 0.83 + i * 0.41 + seed) * 1.1;
     }
     var v = base * f + boost + wob;
     return Math.round(Math.max(1, Math.min(100, v)) * 10) / 10;
@@ -22434,10 +22434,11 @@ body.is-work-mode #workHead{display:block}
   var SHARE_PRIOR = 10;
   function carrierShareRows() {
     var counts = { lg: 0, sk: 0, kt: 0 }, weights = { lg: 0, sk: 0, kt: 0 }, total = 0, leadCount = 0;
-    var all = loadLeads();
+    var all = loadLeads(), prod = TREND_PRODUCT || "all";
     for (var i = 0; i < all.length; i++) {
       var l = all[i];
       if (!l) continue;
+      if (prod !== "all" && leadProductOf(l) !== prod) continue;
       var st = String(l.status || "");
       if (st === "cancel" || st === "clawback") continue;
       var ck = carrierKeyOf(l.carrier);
@@ -22450,7 +22451,7 @@ body.is-work-mode #workHead{display:block}
       leadCount++;
     }
     /* 서버 집계 반영 — 같은 건을 두 번 세지 않도록 통신사별 max */
-    var sv2 = serverChartCounts();
+    var sv2 = (prod === "all") ? serverChartCounts() : null;
     if (sv2) {
       ["lg", "kt", "sk"].forEach(function (k) {
         if ((sv2[k] || 0) > (weights[k] || 0)) { total += (sv2[k] - weights[k]); weights[k] = sv2[k]; }
@@ -22539,7 +22540,7 @@ body.is-work-mode #workHead{display:block}
     var now = new Date(), hour = now.getHours();
     if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); LIVE_LAST_HOUR = null; }
     if (LIVE_LAST_HOUR !== hour) { LIVE_LAST_HOUR = hour; LIVE_PHASE = 0.4; }
-    else LIVE_PHASE += 0.65;
+    else LIVE_PHASE += 0.95;
     liveReset();
     renderSupportTrend();
     renderCarrierShare();
