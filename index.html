@@ -10314,12 +10314,16 @@ body.is-work-mode #workHead{display:block}
   function qpCarrierHead(model) {
     var h = QP_CARRIER_HEAD[model.theme];
     var accent = QP_CARRIER_ACCENT[model.theme] || "#E6007E";
+    var bKey = brandKeyOfName(model.carrier) || (QP_CARRIER_HEAD[model.theme] && ["lg", "kt", "sk"].indexOf(model.theme) >= 0 ? model.theme : "");
     if (!h) {
       var nm = String(model.carrier || "").trim() || "견적";
       h = { mark: nm.replace(/\s+/g, "").slice(0, 2).toUpperCase(), name: nm, sub: "다회선 · 기업 견적" };
     }
-    return '<div class="qp-brand"><span class="qp-cmark' + (h.mark.length > 2 ? " wide" : "") + '" style="background:' + accent + '">' +
-      esc(h.mark) + '</span><div class="qp-brand-txt"><b>' + esc(h.name) + '</b><span>' + esc(h.sub) + '</span></div></div>';
+    var markHtml = bKey
+      ? '<span class="qp-cmark-svg" aria-hidden="true" style="display:inline-flex;align-items:center">' + brandSvg(bKey, { h: 30 }) + '</span>'
+      : '<span class="qp-cmark' + (h.mark.length > 2 ? " wide" : "") + '" style="background:' + accent + '">' + esc(h.mark) + '</span>';
+    return '<div class="qp-brand">' + markHtml +
+      '<div class="qp-brand-txt"><b>' + esc(h.name) + '</b><span>' + esc(h.sub) + '</span></div></div>';
   }
 
   function quoteSheetHtml(model, o) {
@@ -19612,7 +19616,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T15:13:36+09:00";
+  var BUILD_VERSION = "2026-12-10T15:15:33+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
