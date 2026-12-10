@@ -4423,6 +4423,7 @@ body.is-work-mode #workHead{display:block}
           <span class="live-score"><span class="live-idx" id="liveIndex">—</span><span class="live-unit">pt<em>/ 100</em></span></span>
           <span class="live-delta flat" id="liveDelta">• 0.0</span>
         </div>
+        <div id="liveTickerStrip" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px"></div>
         <div class="live-meta">
           <span class="live-chip"><i aria-hidden="true"></i><span class="live-dot"></span><b id="liveMonth">이번 달</b> · 100점 만점</span>
           <span class="live-chip" id="liveUpdated">기준</span>
@@ -5183,7 +5184,7 @@ body.is-work-mode #workHead{display:block}
         접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
         저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.
       </p>
-      <p class="admin-note" id="visitNote">오늘 방문 수는 <b>현재는 접속 브라우저 기준 카운트</b>입니다. 추후 서버 저장소와 연결하면 전체 방문자 합산으로 전환됩니다.</p>
+      <p class="admin-note" id="visitNote">서버(수파베이스)에 실시간 기록되는 <b>방문자·유입 검색어·지역·접속 IP</b>를 관리자 보드 안에서 바로 확인할 수 있습니다.</p>
 
       <!-- 📖 본사 사용 설명서 — 접고 펼치는 쉬운 가이드 -->
       <details class="admin-group admin-guide" id="adminGuide">
@@ -5237,6 +5238,7 @@ body.is-work-mode #workHead{display:block}
         <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
         <button type="button" role="tab" data-admin-tab="vault" aria-selected="false">📜 위탁계약서 보관함 <span class="admin-tab-count" id="adminVaultCount"></span></button>
         <button type="button" role="tab" data-admin-tab="docs" aria-selected="false">계약서·구비서류</button>
+        <button type="button" role="tab" data-admin-tab="visits" aria-selected="false">📊 방문·검색어 로그</button>
       </div>
       <div class="role-ai" id="adminAi">
         <div class="role-ai-head">
@@ -5485,6 +5487,17 @@ body.is-work-mode #workHead{display:block}
         <div id="contractAdminBody"></div>
       </div>
 
+      <!-- 1k) 방문·검색어·지역 로그 -->
+      <div class="admin-pane" id="adminPaneVisits" data-admin-pane="visits" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <p class="admin-desc" style="margin:0">방문·상담접수·협력점 가입 시점의 <b>접속 시각 · 유입 검색어 · 지역 · IP · 기기</b>를 다른 페이지 이동 없이 바로 확인합니다.</p>
+          <button type="button" class="admin-io-btn" id="visitLogsRefreshBtn">🔄 새로고침</button>
+        </div>
+        <div class="hsdb-kpi" id="visitLogsKpi"></div>
+        <div id="visitLogsTop" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 14px"></div>
+        <div id="visitLogsList" style="overflow-x:auto"></div>
+      </div>
+
       <div class="admin-actions admin-savebar">
         <button type="button" class="btn btn-solid" id="adminSave">저장하고 적용</button>
         <button type="button" class="btn btn-outline" id="adminReset">단가·정책 기본값으로</button>
@@ -5696,7 +5709,7 @@ body.is-work-mode #workHead{display:block}
     </nav>
     <p class="f-legal">
       본 페이지의 요금·사은품·설치 조건은 통신사 정책과 상담 시점에 따라 달라질 수 있으며, 실제 가입 조건은 상담을 통해 확정됩니다.
-      표시된 통신사명은 각 사의 상표입니다.
+      표시된 통신사명은 각 사의 상표입니다. · 서비스 통계 및 보안 점검을 위해 접속 시 IP, 대략적 지역(시/도), 유입 경로·검색어, 기기 정보가 기록될 수 있습니다.
     </p>
     <div class="f-mode">
       <span class="f-mode-label">화면 모드 · 관계자 전용</span>
@@ -17412,7 +17425,7 @@ body.is-work-mode #workHead{display:block}
       expiry: $("adminPaneExpiry"), upstream: $("adminPaneUpstream"),
       agency: $("adminPaneAgency"), inquiry: $("adminPaneInquiry"),
       multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy"),
-      legal: $("adminPaneLegal"), vault: $("adminPaneVault"), docs: $("adminPaneDocs")
+      legal: $("adminPaneLegal"), vault: $("adminPaneVault"), docs: $("adminPaneDocs"), visits: $("adminPaneVisits")
     };
     Object.keys(map).forEach(function (k) {
       if (map[k]) map[k].hidden = (k !== name);
@@ -17426,6 +17439,7 @@ body.is-work-mode #workHead{display:block}
     if (name === "legal") { try { renderLegal(); } catch (e1) {} }
     if (name === "vault") { try { renderContractVault(); } catch (e2) {} try { renderDbContracts(); } catch (e2b) {} }
     if (name === "docs") { try { renderContractAdmin(); } catch (e3) {} }
+    if (name === "visits") { try { renderVisitLogs(); } catch (e4) {} }
     return true;
   }
 
@@ -19708,7 +19722,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T17:11:44+09:00";
+  var BUILD_VERSION = "2026-12-10T23:04:54+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -21887,7 +21901,7 @@ body.is-work-mode #workHead{display:block}
   /* 시간대별 일일 추이 — 상담시간 09시~21시 (개통완료 건 기준 만족도) */
   var LIVE_HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
   var LIVE_TICKS = LIVE_HOURS.length;
-  var LIVE_TICK_MS = 9000;              /* 9초마다 차트가 살아 움직입니다 (부드러운 흐름) */
+  var LIVE_TICK_MS = 2200;              /* 2.2초마다 비트코인 차트처럼 실시간 등락 갱신 */
   var SHARE_REFRESH_MS = 45000;         /* 고객 선호 비중 주기 갱신 (접수·개통은 즉시 반영) */
   var LIVE_HIST = { lg: [], kt: [], sk: [] };
   var LIVE_PREV = { lg: 0, kt: 0, sk: 0 };
@@ -22163,6 +22177,18 @@ body.is-work-mode #workHead{display:block}
       var vals = LIVE_HIST[k] || [];
       if (!vals.length) continue;
       var calc = livePoints(vals, ref.min, ref.max), pts = calc.pts;
+      if (s === 0) {
+        for (var ci = 0; ci < pts.length; ci++) {
+          var py = pts[ci][1];
+          var prevPy = ci > 0 ? pts[ci - 1][1] : py + 3;
+          var isUp = py <= prevPy;
+          var cCol = isUp ? "#EF4444" : "#38BDF8";
+          var topY = Math.min(py, prevPy), botY = Math.max(py, prevPy);
+          var bodyH = Math.max(4, botY - topY);
+          html += '<line x1="' + pts[ci][0].toFixed(1) + '" y1="' + Math.max(TREND_PT, topY - 6).toFixed(1) + '" x2="' + pts[ci][0].toFixed(1) + '" y2="' + Math.min(baseY, botY + 6).toFixed(1) + '" stroke="' + cCol + '" stroke-width="1.2" opacity="0.38"/>';
+          html += '<rect x="' + (pts[ci][0] - 4.5).toFixed(1) + '" y="' + topY.toFixed(1) + '" width="9" height="' + bodyH.toFixed(1) + '" rx="2" fill="' + cCol + '" opacity="0.28"/>';
+        }
+      }
       var line = trendLinePath(pts);
       var last = pts[liveNowIndex()] || pts[pts.length - 1];
       var area = line + "L" + last[0].toFixed(1) + "," + baseY + "L" + pts[0][0].toFixed(1) + "," + baseY + "Z";
@@ -22231,9 +22257,27 @@ body.is-work-mode #workHead{display:block}
     }
     var dEl = $("liveDelta");
     if (dEl) {
+      var pct = prev > 0 ? ((diff / prev) * 100) : 0;
       var arrow = diff > 0 ? "▲" : (diff < 0 ? "▼" : "•");
-      dEl.textContent = arrow + " " + (diff > 0 ? "+" : (diff < 0 ? "-" : "")) + Math.abs(diff).toFixed(1);
+      dEl.textContent = arrow + " " + (diff > 0 ? "+" : (diff < 0 ? "-" : "")) + Math.abs(diff).toFixed(1) + " (" + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%)";
       dEl.className = "live-delta " + (diff > 0 ? "up" : (diff < 0 ? "down" : "flat"));
+    }
+    var strip = $("liveTickerStrip");
+    if (strip) {
+      strip.innerHTML = TREND_KEYS.map(function (tk) {
+        var se = TREND_SERIES[tk], arr = LIVE_HIST[tk] || [];
+        var cVal = arr[idx] != null ? arr[idx] : liveBaseOf(tk);
+        var pVal = (LIVE_PREV[tk] != null) ? LIVE_PREV[tk] : cVal;
+        var df = Math.round((cVal - pVal) * 10) / 10;
+        var ar = df > 0 ? "▲" : (df < 0 ? "▼" : "•");
+        var dc = df > 0 ? "#4ADE80" : (df < 0 ? "#F87171" : "#94A3B8");
+        return '<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:800;color:#F8FAFC">' +
+          '<i style="width:7px;height:7px;border-radius:50%;background:' + se.color + '"></i>' +
+          '<span>' + se.label + '</span>' +
+          '<span style="font-family:var(--font-num)">' + cVal.toFixed(1) + '</span>' +
+          '<span style="color:' + dc + ';font-family:var(--font-num)">' + ar + (df > 0 ? "+" : (df < 0 ? "-" : "")) + Math.abs(df).toFixed(1) + '</span>' +
+        '</span>';
+      }).join("");
     }
     var mEl = $("liveMonth");
     if (mEl) mEl.textContent = (TREND_MONTH + 1) + "월";
@@ -22405,7 +22449,7 @@ body.is-work-mode #workHead{display:block}
     var now = new Date(), hour = now.getHours();
     if (now.getMonth() !== TREND_MONTH) { TREND_MONTH = now.getMonth(); LIVE_LAST_HOUR = null; }
     if (LIVE_LAST_HOUR !== hour) { LIVE_LAST_HOUR = hour; LIVE_PHASE = 0.4; }
-    else LIVE_PHASE += 0.85;
+    else LIVE_PHASE += 0.65;
     liveReset();
     renderSupportTrend();
     renderCarrierShare();
@@ -26384,6 +26428,148 @@ body.is-work-mode #workHead{display:block}
   try { FIELD_SNAPSHOT = null; snapshotFormFields(); } catch (eFS) {}
 
   /* expose a tiny hook for the DOM test harness (no effect on the page) */
+  /* ---------- 방문자 · 유입 검색어 · 지역 로그 (수파베이스 실시간) ---------- */
+  function parseVisitMeta() {
+    var ref = (typeof document !== "undefined" && document.referrer) ? String(document.referrer) : "";
+    var srch = (typeof location !== "undefined" && location.search) ? String(location.search) : "";
+    var source = "직접 접속", keyword = "";
+    try {
+      var up = new URLSearchParams(srch);
+      if (up.get("utm_term")) keyword = up.get("utm_term");
+      if (up.get("utm_source")) source = up.get("utm_source");
+      if (ref) {
+        var u = new URL(ref);
+        var host = (u.hostname || "").toLowerCase();
+        var q = u.searchParams.get("query") || u.searchParams.get("q") || u.searchParams.get("keyword") || "";
+        if (q && !keyword) keyword = q;
+        if (!up.get("utm_source")) {
+          if (host.indexOf("naver.com") >= 0) {
+            source = host.indexOf("blog") >= 0 ? "네이버 블로그" : (host.indexOf("map") >= 0 || host.indexOf("place") >= 0 ? "네이버 지도" : "네이버 검색");
+          } else if (host.indexOf("google.") >= 0) source = "구글 검색";
+          else if (host.indexOf("daum.net") >= 0) source = "다음 검색";
+          else if (host.indexOf("kakao") >= 0) source = "카카오톡/채널";
+          else if (host.indexOf("18338859") >= 0) source = "내부 이동";
+          else source = host || "외부 링크";
+        }
+      }
+    } catch (e) {}
+    var ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+    var dev = /iphone|ipad/i.test(ua) ? "모바일 (iPhone)" : (/android/i.test(ua) ? "모바일 (Android)" : (/mac/i.test(ua) ? "PC (Mac)" : (/windows/i.test(ua) ? "PC (Windows)" : "기타 기기")));
+    return {
+      source: source,
+      keyword: keyword,
+      referrer: ref.slice(0, 300),
+      page_path: (typeof location !== "undefined" ? (location.pathname || "/") : "/"),
+      device: dev
+    };
+  }
+
+  function trackVisitEvent(evType) {
+    if (!hsdbOn() || typeof fetch !== "function") return;
+    if (typeof window !== "undefined" && window.__HS_TEST__) return;
+    evType = evType || "visit";
+    if (evType === "visit") {
+      try {
+        if (sessionStorage.getItem("hs_visit_logged") === "1") return;
+        sessionStorage.setItem("hs_visit_logged", "1");
+      } catch (e) {}
+    }
+    var meta = parseVisitMeta();
+    meta.event_type = evType;
+    var cachedReg = "";
+    try { cachedReg = sessionStorage.getItem("hs_visit_reg") || ""; } catch (e) {}
+    var send = function (reg) {
+      meta.region = reg || "";
+      hsdbCall("hs_visit_log", { p_row: meta });
+    };
+    if (cachedReg) { send(cachedReg); return; }
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; send(""); } }, 1800);
+    try {
+      fetch("https://ipwho.is/?fields=region,city,country_code").then(function (r) { return r.json(); }).then(function (d) {
+        clearTimeout(timer);
+        if (done) return;
+        done = true;
+        var reg = d && (d.region || d.city) ? [d.country_code === "KR" ? "" : d.country_code, d.region, d.city].filter(Boolean).join(" ") : "";
+        try { if (reg) sessionStorage.setItem("hs_visit_reg", reg); } catch (e) {}
+        send(reg);
+      }).catch(function () {
+        clearTimeout(timer);
+        if (!done) { done = true; send(""); }
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      if (!done) { done = true; send(""); }
+    }
+  }
+
+  function renderVisitLogs() {
+    var kpiEl = $("visitLogsKpi"), topEl = $("visitLogsTop"), listEl = $("visitLogsList");
+    if (!kpiEl || !listEl) return;
+    if (!hsdbOn() || !HSDB.token) {
+      listEl.innerHTML = '<p class="admin-note">본사 관리자 로그인 후 방문·검색어 로그를 조회할 수 있습니다.</p>';
+      return;
+    }
+    listEl.innerHTML = '<p class="admin-note">방문·검색어 로그 불러오는 중…</p>';
+    hsdbCall("hs_visit_logs", { p_token: HSDB.token, p_limit: 100 }).then(function (res) {
+      if (!res || !res.ok) {
+        listEl.innerHTML = '<p class="admin-note">로그 조회 실패: ' + esc((res && (res.error || res.message)) || "권한 확인 필요") + "</p>";
+        return;
+      }
+      var rows = Array.isArray(res.rows) ? res.rows : [];
+      var evCnt = rows.filter(function (r) { return r.event_type === "lead" || r.event_type === "signup"; }).length;
+      if ($("adminVisitBadge")) $("adminVisitBadge").textContent = "오늘 방문 " + num(res.today_visits) + "건 · 순IP " + num(res.unique_ips_today) + "명";
+      kpiEl.innerHTML = [
+        ["오늘 방문", num(res.today_visits) + "건"],
+        ["오늘 순 IP", num(res.unique_ips_today) + "명"],
+        ["누적 방문", num(res.total_visits) + "건"],
+        ["최근 접수/가입", evCnt + "건"]
+      ].map(function (it) {
+        return '<div class="hsdb-kpi-item"><span>' + esc(it[0]) + "</span><b>" + esc(it[1]) + "</b></div>";
+      }).join("");
+      var topBox = function (title, arr, keyName) {
+        var items = Array.isArray(arr) ? arr : [];
+        var body = items.length ? items.map(function (x) {
+          return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12.5px"><span>' + esc(x[keyName] || "-") + '</span><b>' + num(x.cnt) + "건</b></div>";
+        }).join("") : '<p class="admin-note" style="margin:4px 0 0">아직 기록 없음</p>';
+        return '<div class="hsdb-card" style="margin:0;padding:10px 12px"><b style="font-size:13px">' + title + "</b>" + body + "</div>";
+      };
+      if (topEl) {
+        topEl.innerHTML =
+          topBox("🔍 유입 검색어 TOP", res.top_keywords, "keyword") +
+          topBox("📍 접속 지역 TOP", res.top_regions, "region") +
+          topBox("🌐 유입 경로 TOP", res.top_sources, "source");
+      }
+      if (!rows.length) {
+        listEl.innerHTML = '<p class="admin-note">아직 기록된 방문 로그가 없습니다. 사이트 접속 시 자동으로 쌓입니다.</p>';
+        return;
+      }
+      var evLabel = { visit: "방문", lead: "상담·접수", signup: "협력점 가입" };
+      listEl.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px">' +
+        '<thead><tr style="text-align:left;border-bottom:2px solid var(--line);color:var(--muted)">' +
+        '<th style="padding:7px 6px">시각</th><th style="padding:7px 6px">구분</th><th style="padding:7px 6px">지역</th><th style="padding:7px 6px">유입 경로</th><th style="padding:7px 6px">검색어</th><th style="padding:7px 6px">IP</th><th style="padding:7px 6px">기기</th>' +
+        "</tr></thead><tbody>" +
+        rows.map(function (r) {
+          var dt = r.created_at ? new Date(r.created_at).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "-";
+          return '<tr style="border-bottom:1px solid var(--line)">' +
+            '<td style="padding:7px 6px;white-space:nowrap">' + esc(dt) + "</td>" +
+            '<td style="padding:7px 6px"><b>' + esc(evLabel[r.event_type] || r.event_type || "방문") + "</b></td>" +
+            '<td style="padding:7px 6px">' + esc(r.region || "-") + "</td>" +
+            '<td style="padding:7px 6px">' + esc(r.source || "-") + "</td>" +
+            '<td style="padding:7px 6px"><b>' + esc(r.keyword || "-") + "</b></td>" +
+            '<td style="padding:7px 6px;font-family:var(--font-num)">' + esc(r.ip || "-") + "</td>" +
+            '<td style="padding:7px 6px">' + esc(r.device || "-") + "</td>" +
+          "</tr>";
+        }).join("") +
+        "</tbody></table>";
+    });
+  }
+
+  if ($("visitLogsRefreshBtn")) $("visitLogsRefreshBtn").addEventListener("click", renderVisitLogs);
+  if (typeof window !== "undefined" && !window.__HS_TEST__) {
+    try { setTimeout(function () { trackVisitEvent("visit"); }, 600); } catch (e) {}
+  }
+
   if (typeof window !== "undefined") {
     window.__hansung = {
       getMode: function () { return MODE; },
