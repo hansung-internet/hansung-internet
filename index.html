@@ -19535,7 +19535,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T14:34:03+09:00";
+  var BUILD_VERSION = "2026-12-10T14:39:09+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -25234,7 +25234,7 @@ body.is-work-mode #workHead{display:block}
         '<label class="admin-field"><span>통신사</span><select id="dbfCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
         '<label class="admin-field"><span>상품군</span><select id="dbfProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
         '<label class="admin-field"><span>가입유형</span><select id="dbfJoin"><option value="all">전체</option>' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
-        '<label class="admin-field"><span>문서명 *</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+        '<label class="admin-field"><span>문서명 (비워두면 통신사·상품 기준 자동 생성)</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
         '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
       "</div>" +
       '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="dbfAdd">서버에 올리기</button>' +
@@ -25242,27 +25242,34 @@ body.is-work-mode #workHead{display:block}
     box.appendChild(wrap);
     if ($("dbfAdd")) {
       $("dbfAdd").addEventListener("click", function () {
+        var car = $("dbfCarrier") ? $("dbfCarrier").value : "lg";
+        var prod = $("dbfProduct") ? $("dbfProduct").value : "multi";
+        var jn = $("dbfJoin") ? $("dbfJoin").value : "all";
         var title = $("dbfTitle") ? String($("dbfTitle").value || "").trim() : "";
         var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
         function say(t) { if ($("dbfMsg")) $("dbfMsg").textContent = t; }
         if (!hsdbHasSession()) { say("본사(마스터)로 입장한 뒤 올릴 수 있습니다."); return; }
-        if (!title) { say("문서명을 입력하세요."); return; }
         if (!f) { say("파일을 골라 주세요."); return; }
+        if (!title) {
+          title = carrierLabelOf(car) + " " + productLabelOf(prod) + (jn && jn !== "all" ? " " + joinLabelOf(jn) : "") + " 신청서";
+          if ($("dbfTitle")) $("dbfTitle").value = title;
+        }
         if (f.size > 8 * 1024 * 1024) { say("8MB를 넘습니다. 나누거나 압축해 주세요."); return; }
         var fr = new FileReader();
         fr.onload = function () {
-          var path = "forms/" + String($("dbfCarrier") ? $("dbfCarrier").value : "lg") + "/" +
-            String(Date.now()) + "-" + String(f.name || "form").replace(/[^\w.\-가-힣]/g, "_");
+          var extM = String(f.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
+          var ext = extM ? extM[1].toLowerCase() : "pdf";
+          var path = "forms/" + String(car) + "/" + String(Date.now()) + "-form." + ext;
           say("올리는 중…");
           hsdbFileCall({ action: "upload", path: path, dataUrl: String(fr.result || "") }).then(function (res) {
             if (!res || !res.ok) { say("저장 실패 · " + ((res && res.error) || "")); return; }
             hsdbCall("hs_form_add", { p_token: HSDB.token, p_row: {
-              carrier: $("dbfCarrier") ? $("dbfCarrier").value : "lg",
-              product: $("dbfProduct") ? $("dbfProduct").value : "multi",
-              join: $("dbfJoin") ? $("dbfJoin").value : "all",
-              title: title, file_path: path, file_name: f.name, file_type: f.type, size_bytes: String(f.size)
+              carrier: car,
+              product: prod,
+              join: jn,
+              title: title, file_path: path, file_name: title + "." + ext, file_type: f.type, size_bytes: String(f.size)
             } }).then(function (r2) {
-              if (r2 && r2.ok) { say("서버에 올렸습니다 · 협력점 화면에 바로 보입니다"); toast("계약서를 서버에 올렸습니다"); }
+              if (r2 && r2.ok) { say("서버에 올렸습니다 · 협력점 화면에 바로 보입니다"); toast("계약서를 서버에 올렸습니다"); DG_REMOTE.loaded = false; }
               else say("목록 등록 실패 · " + ((r2 && r2.error) || ""));
             });
           });
