@@ -3815,14 +3815,19 @@ body.is-work-mode #workHead{display:block}
 .pg-bar{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .pg-step{display:inline-flex;align-items:center;gap:3px;font-size:9.2px;font-weight:800;padding:2px 6px 2px 3px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pg-step i{display:inline-flex;width:13px;height:13px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:8px;font-style:normal;font-weight:900}
-.pg-step.on{background:color-mix(in srgb,var(--brand) 12%,var(--surface));border-color:color-mix(in srgb,var(--brand) 45%,transparent);color:var(--brand-strong,#C2410C)}
-.pg-step.on i{background:var(--brand);color:#fff;border-color:var(--brand)}
-.pg-step.cur{box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 22%,transparent)}
+.pg-step.on{background:#DCFCE7;border-color:rgba(22,163,74,.45);color:#15803D}
+.pg-step.on i{background:#16A34A;color:#fff;border-color:#16A34A}
+.pg-step.cur{box-shadow:0 0 0 2px rgba(22,163,74,.22)}
 .pg-count{margin-left:auto;font-family:var(--font-num);font-size:9.6px;font-weight:900;color:var(--muted);font-style:normal}
 .pg-toggle{display:flex;flex-wrap:wrap;gap:4px}
 .pg-btn{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);border-radius:999px;padding:4px 8px;font-size:9.6px;font-weight:800;cursor:pointer}
-.pg-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pg-btn.on{background:#16A34A;border-color:#16A34A;color:#fff}
 .pg-btn:disabled{opacity:.55;cursor:default}
+@media (prefers-color-scheme:dark){
+  .pg-step.on{background:rgba(22,163,74,.20);border-color:rgba(22,163,74,.55);color:#86EFAC}
+  .pg-step.on i{background:#16A34A;color:#F0FDF4;border-color:#16A34A}
+  .pg-step.cur{box-shadow:0 0 0 2px rgba(74,222,128,.28)}
+}
 .pg-term{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pg-expiry{font-size:9.6px;font-weight:700;color:var(--muted)}
 .term-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.4px;font-weight:900;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2)}
@@ -5113,7 +5118,7 @@ body.is-work-mode #workHead{display:block}
           <ol class="admin-guide-list">
             <li><b>접수·진행현황 6단계 보는 법</b>
               <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 순서입니다.</p>
-              <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
+              <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 초록색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
             </li>
             <li><b>협력점 승인 · 코드 재발급과 0701(정산 전용) / 마스터 코드 차이</b>
               <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
@@ -6484,7 +6489,7 @@ body.is-work-mode #workHead{display:block}
         if (!o) return;
         l.orderDbId = o.id;
         if (o.activated_on) l.installedAt = String(o.activated_on);
-        if (o.contract_years) l.contractYears = Number(o.contract_years);
+        if (o.contract_years) { l.contractYears = Number(o.contract_years); l.contractTermYears = Number(o.contract_years); l.term = Number(o.contract_years); }
         if (o.expires_on) l.expiresOn = String(o.expires_on);
         if (o.stage) hsdbApplyStage(l, o.stage);
         touched++;
@@ -8679,6 +8684,7 @@ body.is-work-mode #workHead{display:block}
         hsdbStoreSession(res);
         hsdbRenderState();
         if (MODE === "admin") { hsdbPullLeads(true); updateAdminNewBadge(); }
+        else if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
       }
     });
   }
@@ -8688,7 +8694,12 @@ body.is-work-mode #workHead{display:block}
     if (!hsdbOn()) return;
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
     hsdbLogin(r, name || "", code).then(function (res) {
-      if (res && res.ok) { hsdbStoreSession(res); hsdbRenderState(); }
+      if (res && res.ok) {
+        hsdbStoreSession(res);
+        hsdbRenderState();
+        /* 세션이 열린 뒤 협력점 화면이면 본인 접수·진행상황을 자동으로 당겨옵니다 */
+        if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
+      }
     });
   }
 
@@ -8744,6 +8755,10 @@ body.is-work-mode #workHead{display:block}
       /* 본사 보드 진입 시 서버 DB 접수를 바로 당겨옵니다 (마스터·정산 계정 포함) */
       try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eD) {}
       try { updateAdminNewBadge(); } catch (eN) {}
+    }
+    /* 협력점(하부점) 화면 진입 시에도 본인 접수·6단계 진행상황을 서버에서 바로 당겨옵니다 */
+    if (m === "sales") {
+      try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eS) {}
     }
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
@@ -11563,7 +11578,7 @@ body.is-work-mode #workHead{display:block}
           '<button type="button" class="lb-apply" data-lead-apply="' + esc(l.id) + '">정산금 적용</button>' +
         "</div>";
       }
-      return '<div class="lead-item">' +
+      return '<div class="lead-item" data-lead-id="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
           (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
@@ -19308,7 +19323,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T10:16:11+09:00";
+  var BUILD_VERSION = "2026-12-10T10:29:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
