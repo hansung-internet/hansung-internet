@@ -2940,7 +2940,7 @@ body.mode-agency .topbar-call{display:none}
 .ag-list{display:grid;gap:10px;margin-top:14px}
 .ag-card{padding:11px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .ag-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;user-select:none}
-.ag-card-top::after{content:"펼쳐서 6단계 체크 ▾";margin-left:auto;font-size:10.5px;font-weight:800;color:var(--brand);padding:2px 8px;border-radius:999px;background:rgba(255,90,38,.08)}
+.ag-card-top::after{content:"펼쳐서 7단계 체크 ▾";margin-left:auto;font-size:10.5px;font-weight:800;color:var(--brand);padding:2px 8px;border-radius:999px;background:rgba(255,90,38,.08)}
 .ag-card.is-open .ag-card-top::after{content:"접기 ▴";color:var(--muted);background:var(--surface-soft)}
 .ag-card:not(.is-open) .ag-meta,.ag-card:not(.is-open) .ag-actions,.ag-card:not(.is-open) .ag-settle,.ag-card:not(.is-open) .pg-toggle{display:none}
 .ag-card:not(.is-open) .pg-wrap{margin-top:6px;padding-top:6px}
@@ -4068,8 +4068,8 @@ body.is-work-mode #workHead{display:block}
           <li><b>① 상부점 입장 · 배정된 개소 확인</b>
             <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·받을 정산금·잔여 미수금</b>을 확인합니다.</p>
           </li>
-          <li><b>② 개소별 6단계 진행 체크</b>
-            <p>개소마다 ① 서류접수 → ⑥ 센터일정완료 단계를 눌러 체크합니다. 체크하면 <b>본사와 하부점에 실시간으로 반영</b>되고, 영업자에게 진행 알림 문자가 발송됩니다.</p>
+          <li><b>② 개소별 7단계 진행 체크</b>
+            <p>개소마다 ① 서류접수 → ⑦ 개통완료 단계를 눌러 체크합니다. 체크하면 <b>본사와 하부점에 실시간으로 반영</b>되고, 영업자에게 진행 알림 문자가 발송됩니다.</p>
           </li>
           <li><b>③ 정산서 업로드 · 수수료 정책서 업로드</b>
             <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기입금</b>을 넣으면 총 정산금과 잔여 미수금이 계산되어 본사로 제출됩니다.</p>
@@ -4084,7 +4084,7 @@ body.is-work-mode #workHead{display:block}
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
-      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·6단계 체크</a>
+      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·7단계 체크</a>
       <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
       <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 정책서 올리기</a>
       <a class="btn btn-outline btn-sm" href="#partnerAi">💬 파트너 AI</a>
@@ -4871,8 +4871,8 @@ body.is-work-mode #workHead{display:block}
             <li><b>③ 고객 접수 등록</b>
               <p>[접수 등록] 탭에서 고객·주소·상품을 넣고 접수하면 본사로 전달됩니다. <b>고객 사은품은 본사가 고객 계좌로 직접 입금</b>하고, 협력점은 정해진 <b>마진 수수료</b>를 받습니다.</p>
             </li>
-            <li><b>④ 정산 현황 · 6단계 초록색 진행상태</b>
-              <p>[정산 현황] 탭에서 개소마다 ① 서류접수 → ⑥ 센터일정완료 6단계가 초록색으로 표시됩니다.</p>
+            <li><b>④ 정산 현황 · 7단계 초록색 진행상태</b>
+              <p>[정산 현황] 탭에서 개소마다 ① 서류접수 → ⑦ 개통완료 7단계가 초록색으로 표시됩니다.</p>
               <p><b>개통·정산이 끝난 건은 완료 후 30일이 지나면 목록에서 자동 정리</b>되고, 모든 자료는 본사에 그대로 보관됩니다. 약정만료·재약정 연락은 본사에서 이어갑니다.</p>
             </li>
             <li><b>⑤ 협력점 AI 활용법</b>
@@ -5168,8 +5168,8 @@ body.is-work-mode #workHead{display:block}
         <div class="admin-guide-body">
           <p class="admin-guide-lead">처음 쓰시는 분도 이 다섯 가지만 보면 본사 화면을 다 쓸 수 있습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
           <ol class="admin-guide-list">
-            <li><b>접수·진행현황 6단계 보는 법</b>
-              <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 순서입니다.</p>
+            <li><b>접수·진행현황 7단계 보는 법</b>
+              <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 → ⑦ 개통완료 순서입니다.</p>
               <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 초록색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
             </li>
             <li><b>협력점 승인 · 코드 재발급과 0701(정산 전용) / 마스터 코드 차이</b>
@@ -6450,9 +6450,9 @@ body.is-work-mode #workHead{display:block}
     hsdbRenderState();
   }
 
-  /* 단계키 매핑: 화면 6단계 ↔ DB stage */
+  /* 단계키 매핑: 화면 7단계 ↔ DB stage (s7 개통완료는 stage='center' + activated_on/status='opened'로 동기화) */
   function hsdbStageFromLocal(key) {
-    var map = { s1: "docs", s2: "approval", s3: "approved", s4: "install", s5: "installed", s6: "center" };
+    var map = { s1: "docs", s2: "approval", s3: "approved", s4: "install", s5: "installed", s6: "center", s7: "center" };
     return map[key] || "docs";
   }
 
@@ -6573,10 +6573,11 @@ body.is-work-mode #workHead{display:block}
 
   function hsdbApplyStage(lead, stage) {
     var map = { docs: "s1", approval: "s2", approved: "s3", install: "s4", installed: "s5", center: "s6" };
-    var order = ["s1", "s2", "s3", "s4", "s5", "s6"];
+    var order = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
     var key = map[String(stage || "")];
     if (!key) return false;
     var idx = order.indexOf(key);
+    if (key === "s6" && (lead.status === "opened" || lead.status === "settled" || lead.installedAt)) idx = 6;
     var p = leadProgress(lead);
     for (var i = 0; i <= idx; i++) {
       if (!p[order[i]] || !p[order[i]].done) p[order[i]] = { done: true, at: stampNow(), by: "서버" };
@@ -17019,7 +17020,7 @@ body.is-work-mode #workHead{display:block}
     var agCarrier = (ag && ag.carrier) ? " · " + ag.carrier : "";
     if ($("partnerBoardName")) $("partnerBoardName").textContent = agName + agCarrier + " 파트너 보드";
     if ($("partnerBoardDesc")) {
-      $("partnerBoardDesc").innerHTML = "배정된 개소마다 <b>6단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·하부점에 실시간 반영됩니다.";
+      $("partnerBoardDesc").innerHTML = "배정된 개소마다 <b>7단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·하부점에 실시간 반영됩니다.";
     }
     var list = agencyLeads();
     var t = ag ? upstreamTotalsFor(ag.id) : { done: list.filter(function (l) { return upstreamDoneOf(l); }).length, due: 0, paid: 0, left: 0 };
@@ -17042,17 +17043,17 @@ body.is-work-mode #workHead{display:block}
     if (!box) return;
     var stageSteps = [
       "① 서류접수", "② 품의진행", "③ 품의완료",
-      "④ 공사진행", "⑤ 공사완료", "⑥ 센터일정완료"
+      "④ 공사진행", "⑤ 공사완료", "⑥ 센터일정완료", "⑦ 개통완료"
     ];
     var stageHeadHtml = '<div class="hsdb-card" id="partnerStageBoard" style="margin-bottom:12px">' +
-      '<div class="hsdb-head"><b>📋 개통개소 6단계 진행 체크 보드</b><span>' + list.length + '건</span></div>' +
+      '<div class="hsdb-head"><b>📋 개통개소 7단계 진행 체크 보드</b><span>' + list.length + '건</span></div>' +
       '<p class="hsdb-desc" style="margin-bottom:8px">개소 목록을 보고 각 단계를 누르면 <b>초록색 ✓</b>으로 바뀌며 본사·하부점에 실시간 반영됩니다.</p>' +
-      '<div class="pg-bar" role="group" aria-label="6단계 진행 기준">' +
+      '<div class="pg-bar" role="group" aria-label="7단계 진행 기준">' +
         stageSteps.map(function (st) { return '<span class="pg-step">' + esc(st) + '</span>'; }).join("") +
       '</div></div>';
     if (!list.length) {
       box.innerHTML = stageHeadHtml +
-        '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에 개소 목록이 일렬로 뜨고, 위 6단계를 바로 체크할 수 있습니다.</p>';
+        '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에 개소 목록이 일렬로 뜨고, 위 7단계를 바로 체크할 수 있습니다.</p>';
       renderPartnerFeePanel();
       renderRecruitCards();
       return;
@@ -19529,7 +19530,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:36:27+09:00";
+  var BUILD_VERSION = "2026-12-10T13:40:17+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22613,9 +22614,9 @@ body.is-work-mode #workHead{display:block}
     try { counts = progressStageCounts(LEADS); } catch (e) { counts = {}; }
     var done6 = 0;
     try { done6 = LEADS.filter(function (l) { return progressDoneCount(l) === 6; }).length; } catch (e) { done6 = 0; }
-    return "진행현황 6단계 (지금 접수 " + LEADS.length + "건 기준)\n" +
-      "① 서류접수 " + (counts.s1 || 0) + "건 → ② 품의진행 " + (counts.s2 || 0) + "건 → ③ 품의완료 " + (counts.s3 || 0) + "건 → ④ 공사진행 " + (counts.s4 || 0) + "건 → ⑤ 공사완료 " + (counts.s5 || 0) + "건 → ⑥ 센터일정완료 " + (counts.s6 || 0) + "건\n" +
-      "· 6단계 모두 끝난 건: " + done6 + "건 · 아직 진행 전: " + (counts.none || 0) + "건\n" +
+    return "진행현황 7단계 (지금 접수 " + LEADS.length + "건 기준)\n" +
+      "① 서류접수 " + (counts.s1 || 0) + "건 → ② 품의진행 " + (counts.s2 || 0) + "건 → ③ 품의완료 " + (counts.s3 || 0) + "건 → ④ 공사진행 " + (counts.s4 || 0) + "건 → ⑤ 공사완료 " + (counts.s5 || 0) + "건 → ⑥ 센터일정완료 " + (counts.s6 || 0) + "건 → ⑦ 개통완료 " + (counts.s7 || 0) + "건\n" +
+      "· 7단계 모두 끝난 건: " + done6 + "건 · 아직 진행 전: " + (counts.none || 0) + "건\n" +
       "· [접수·정산 감독] 탭에서 건을 열고 단계 버튼을 누르면 저장되고, 협력점 알림 문자 문구도 같이 나옵니다."; 
   }
 
@@ -22754,8 +22755,8 @@ body.is-work-mode #workHead{display:block}
     /* 계약서·서식·구비서류 */
     if (/계약서|서식|구비서류|양식|자료실|다운로드/.test(t)) { ctx.topic = "docs"; return adminDocsText(); }
 
-    /* 6단계 진행 */
-    if (/6단계|육단계|진행현황|진행\s*단계|품의|공사진행|센터일정|단계별/.test(t)) { ctx.topic = "progress"; return adminProgressText(); }
+    /* 7단계 진행 */
+    if (/6단계|7단계|육단계|칠단계|진행현황|진행\s*단계|품의|공사진행|센터일정|개통완료|단계별/.test(t)) { ctx.topic = "progress"; return adminProgressText(); }
 
     /* 협력점 */
     if (/협력점|영업자|하부점|승인|추방|재가입|코드\s*재발급/.test(t)) { ctx.topic = "partners"; return adminPartnerText(); }
@@ -22919,8 +22920,8 @@ body.is-work-mode #workHead{display:block}
   }
 
   function staffDocsText(rooms, detail) {
-    var text = "진행은 6단계로 관리해요 😊\n" +
-      "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료\n\n" +
+    var text = "진행은 7단계로 관리해요 😊\n" +
+      "① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터일정완료 → ⑦ 개통완료\n\n" +
       "제출 서류는 가입 유형별로만 받으면 돼요. 개인은 신분증+자동이체 통장사본 또는 신용카드+자필서명, 개인사업자는 사업자등록증+대표자 신분증+자동이체 통장사본 또는 신용카드, " +
       "법인은 법인인감증명서·위임장, 건물주는 사업자등록증+본인 확인서입니다.\n" +
       "[협력점 접수]에서 건을 열면 단계 버튼이 있어요. 체크하면 하부점 알림 문자까지 바로 이어집니다.";
@@ -23358,7 +23359,8 @@ body.is-work-mode #workHead{display:block}
     { key: "s3", label: "품의완료", short: "품의완" },
     { key: "s4", label: "공사진행", short: "공사중" },
     { key: "s5", label: "공사완료", short: "공사완" },
-    { key: "s6", label: "센터일정완료", short: "센터완" }
+    { key: "s6", label: "센터일정완료", short: "센터완" },
+    { key: "s7", label: "개통완료", short: "개통완" }
   ];
   var ADMIN_PROGRESS_FILTER = "all";
 
@@ -23396,8 +23398,8 @@ body.is-work-mode #workHead{display:block}
   }
   function progressTextOf(lead) {
     var cur = progressCurrentStage(lead);
-    if (!cur) return "진행 전 (0/6)";
-    return cur.label + " (" + progressDoneCount(lead) + "/6)";
+    if (!cur) return "진행 전 (0/" + PROGRESS_STAGES.length + ")";
+    return cur.label + " (" + progressDoneCount(lead) + "/" + PROGRESS_STAGES.length + ")";
   }
   function progressPercent(lead) { return Math.round(progressDoneCount(lead) / PROGRESS_STAGES.length * 100); }
 
@@ -23407,7 +23409,7 @@ body.is-work-mode #workHead{display:block}
     var cur = progressCurrentStage(lead);
     var n = progressDoneCount(lead);
     var cls = opts.cls ? " " + opts.cls : "";
-    var h = '<div class="pg-bar' + cls + '" role="group" aria-label="6단계 진행상태">';
+    var h = '<div class="pg-bar' + cls + '" role="group" aria-label="7단계 진행상태">';
     for (var i = 0; i < PROGRESS_STAGES.length; i++) {
       var st = PROGRESS_STAGES[i];
       var on = stageDone(lead, st.key);
@@ -23415,7 +23417,7 @@ body.is-work-mode #workHead{display:block}
       h += '<span class="pg-step' + (on ? " on" : "") + (isCur ? " cur" : "") + '" title="' + esc(st.label + (on ? " · " + stageAtOf(lead, st.key) : "")) + '">' +
         '<i aria-hidden="true">' + (on ? "✓" : String(i + 1)) + "</i>" + esc(st.short) + "</span>";
     }
-    h += '<em class="pg-count">' + n + "/6</em></div>";
+    h += '<em class="pg-count">' + n + "/" + PROGRESS_STAGES.length + "</em></div>";
     return h;
   }
 
@@ -23463,7 +23465,7 @@ body.is-work-mode #workHead{display:block}
       carrier: String(lead.carrier || ""),
       product: String(lead.detail || ""),
       progressText: String(lead.customerName || "고객") + " 고객님 " + String(lead.carrier || "") + " " + String(lead.detail || "") +
-        " 건이 [" + stage.label + "] 처리되었습니다. (" + n + "/6단계)"
+        " 건이 [" + stage.label + "] 처리되었습니다. (" + n + "/7단계)"
     };
   }
 
@@ -23472,7 +23474,7 @@ body.is-work-mode #workHead{display:block}
     var n = progressDoneCount(lead);
     return "[한성정보통신] " + (p ? p.name : String(lead.agentName || "")) + "님, 접수하신 " +
       String(lead.customerName || "고객") + "(" + String(lead.detail || lead.carrier || "") + ") 건이 [" +
-      stage.label + "] 처리되었습니다. (" + n + "/6단계) · 1833-8859";
+      stage.label + "] 처리되었습니다. (" + n + "/7단계) · 1833-8859";
   }
   function stageSmsLink(lead, stage) {
     var phone = digits(String(partnerPhoneOf(lead)));
@@ -23492,11 +23494,16 @@ body.is-work-mode #workHead{display:block}
     if (want === was) return { ok: true, lead: lead, stage: stage, changed: false };
     if (want) {
       p[key] = { done: true, at: stampNow(), by: String(by || currentOperatorName()) };
+      if (key === "s7") {
+        if (lead.status !== "settled") lead.status = "opened";
+        if (!lead.installedAt) lead.installedAt = stampNow().slice(0, 10);
+      }
     } else {
       p[key] = { done: false, at: "", by: String(by || currentOperatorName()) };
     }
     persistLeads();
     try { hsdbSyncLead(lead); } catch (eD) {}
+    try { if (typeof hsdbSyncOrder === "function") hsdbSyncOrder(lead); } catch (eO) {}
     var notify = null;
     if (want) {      var body = progressNotifyBody(lead, stage);
       hsIngest("progress_notify", body);
