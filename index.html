@@ -3816,21 +3816,27 @@ body.is-work-mode #workHead{display:block}
 
 /* 진행상태 · 약정기간 배지 · 위탁계약·서명 */
 .pg-wrap{margin-top:7px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.pg-bar{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
-.pg-step{display:inline-flex;align-items:center;gap:3px;font-size:9.2px;font-weight:800;padding:2px 6px 2px 3px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pg-step i{display:inline-flex;width:13px;height:13px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:8px;font-style:normal;font-weight:900}
-.pg-step.on{background:#DCFCE7;border-color:rgba(22,163,74,.45);color:#15803D}
+.pg-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pg-step{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;padding:6px 10px 6px 6px;border-radius:10px;background:var(--surface-soft);border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.pg-step i{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:10px;font-style:normal;font-weight:900}
+.pg-step.on{background:#DCFCE7;border-color:rgba(22,163,74,.55);color:#15803D}
 .pg-step.on i{background:#16A34A;color:#fff;border-color:#16A34A}
-.pg-step.cur{box-shadow:0 0 0 2px rgba(22,163,74,.22)}
-.pg-count{margin-left:auto;font-family:var(--font-num);font-size:9.6px;font-weight:900;color:var(--muted);font-style:normal}
-.pg-toggle{display:flex;flex-wrap:wrap;gap:4px}
-.pg-btn{border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);border-radius:999px;padding:4px 8px;font-size:9.6px;font-weight:800;cursor:pointer}
-.pg-btn.on{background:#16A34A;border-color:#16A34A;color:#fff}
+.pg-step.cur{box-shadow:0 0 0 2px rgba(22,163,74,.25)}
+.pg-count{margin-left:auto;font-family:var(--font-num);font-size:11.5px;font-weight:900;color:var(--ink-2);font-style:normal}
+.pg-sched-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:10px;background:#FEF3C7;border:1.5px solid #F59E0B;color:#92400E;white-space:nowrap}
+.pg-toggle{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:7px;margin-top:8px}
+.pg-btn{border:1.5px solid var(--line);background:var(--surface-soft);color:var(--ink-2);border-radius:10px;padding:10px 10px;min-height:42px;font-size:12px;font-weight:900;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
+.pg-btn.on{background:#16A34A;border-color:#15803D;color:#fff;box-shadow:0 2px 6px rgba(22,163,74,.24)}
 .pg-btn:disabled{opacity:.55;cursor:default}
+.pg-date-row{margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--surface-soft);border:1.5px dashed rgba(245,158,11,.55);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pg-date-row label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink)}
+.pg-date-row input[type="date"]{padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800}
+.pg-date-hint{font-size:11px;font-weight:700;color:var(--muted)}
 @media (prefers-color-scheme:dark){
   .pg-step.on{background:rgba(22,163,74,.20);border-color:rgba(22,163,74,.55);color:#86EFAC}
   .pg-step.on i{background:#16A34A;color:#F0FDF4;border-color:#16A34A}
   .pg-step.cur{box-shadow:0 0 0 2px rgba(74,222,128,.28)}
+  .pg-sched-badge{background:rgba(245,158,11,.20);border-color:rgba(245,158,11,.6);color:#FCD34D}
 }
 .pg-term{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pg-expiry{font-size:9.6px;font-weight:700;color:var(--muted)}
@@ -6407,6 +6413,7 @@ body.is-work-mode #workHead{display:block}
       customerPhone: row.customer_phone || "",
       address: row.address || "",
       memo: row.memo || "",
+      scheduledDate: (String(row.memo || "").match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/) || [])[1] || "",
       carrier: row.carrier || "",
       detail: row.detail || "",
       productGroup: row.product_group || "",
@@ -17043,7 +17050,7 @@ body.is-work-mode #workHead{display:block}
     if (!box) return;
     var stageSteps = [
       "① 서류접수", "② 품의진행", "③ 품의완료",
-      "④ 공사진행", "⑤ 공사완료", "⑥ 센터일정완료", "⑦ 개통완료"
+      "④ 공사진행", "⑤ 공사완료", "⑥ 센터 일정 협의완료", "⑦ 개통완료"
     ];
     var stageHeadHtml = '<div class="hsdb-card" id="partnerStageBoard" style="margin-bottom:12px">' +
       '<div class="hsdb-head"><b>📋 개통개소 7단계 진행 체크 보드</b><span>' + list.length + '건</span></div>' +
@@ -19530,7 +19537,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T13:40:17+09:00";
+  var BUILD_VERSION = "2026-12-10T13:48:35+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -23359,7 +23366,7 @@ body.is-work-mode #workHead{display:block}
     { key: "s3", label: "품의완료", short: "품의완" },
     { key: "s4", label: "공사진행", short: "공사중" },
     { key: "s5", label: "공사완료", short: "공사완" },
-    { key: "s6", label: "센터일정완료", short: "센터완" },
+    { key: "s6", label: "센터 일정 협의완료", short: "일정협의" },
     { key: "s7", label: "개통완료", short: "개통완" }
   ];
   var ADMIN_PROGRESS_FILTER = "all";
@@ -23403,11 +23410,41 @@ body.is-work-mode #workHead{display:block}
   }
   function progressPercent(lead) { return Math.round(progressDoneCount(lead) / PROGRESS_STAGES.length * 100); }
 
+  function extractScheduledDate(memo) {
+    var m = String(memo || "").match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/);
+    return m ? m[1] : "";
+  }
+  function leadScheduledDateOf(lead) {
+    if (!lead) return "";
+    return String(lead.scheduledDate || extractScheduledDate(lead.memo) || "");
+  }
+  function setScheduledDate(leadId, dateStr) {
+    var lead = null;
+    for (var i = 0; i < LEADS.length; i++) if (LEADS[i].id === leadId) { lead = LEADS[i]; break; }
+    if (!lead) return { ok: false, msg: "접수 건을 찾지 못했습니다." };
+    var clean = /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || "")) ? String(dateStr) : "";
+    lead.scheduledDate = clean;
+    var baseMemo = String(lead.memo || "").replace(/\s*\[개통예정:\d{4}-\d{2}-\d{2}\]/g, "").trim();
+    lead.memo = clean ? (baseMemo ? baseMemo + " " : "") + "[개통예정:" + clean + "]" : baseMemo;
+    if (clean && !stageDone(lead, "s6")) {
+      var p = leadProgress(lead);
+      p.s6 = { done: true, at: stampNow(), by: String(currentOperatorName()) };
+    }
+    persistLeads();
+    try { hsdbSyncLead(lead); } catch (eD) {}
+    try { if (typeof hsdbSyncOrder === "function") hsdbSyncOrder(lead); } catch (eO) {}
+    try { renderStaff(); } catch (e1) {}
+    try { if (MODE === "admin") renderAdminLeads(); } catch (e2) {}
+    try { if (typeof renderPartnerBoard === "function" && isAgency()) renderPartnerBoard(); } catch (e3) {}
+    return { ok: true, lead: lead, date: clean };
+  }
+
   /* 진행바 — 하부점·관리자 목록 공통 */
   function progressBarHtml(lead, opts) {
     opts = opts || {};
     var cur = progressCurrentStage(lead);
     var n = progressDoneCount(lead);
+    var sched = leadScheduledDateOf(lead);
     var cls = opts.cls ? " " + opts.cls : "";
     var h = '<div class="pg-bar' + cls + '" role="group" aria-label="7단계 진행상태">';
     for (var i = 0; i < PROGRESS_STAGES.length; i++) {
@@ -23417,6 +23454,7 @@ body.is-work-mode #workHead{display:block}
       h += '<span class="pg-step' + (on ? " on" : "") + (isCur ? " cur" : "") + '" title="' + esc(st.label + (on ? " · " + stageAtOf(lead, st.key) : "")) + '">' +
         '<i aria-hidden="true">' + (on ? "✓" : String(i + 1)) + "</i>" + esc(st.short) + "</span>";
     }
+    if (sched) h += '<span class="pg-sched-badge">📅 개통예정 ' + esc(sched) + "</span>";
     h += '<em class="pg-count">' + n + "/" + PROGRESS_STAGES.length + "</em></div>";
     return h;
   }
@@ -23425,14 +23463,21 @@ body.is-work-mode #workHead{display:block}
   function progressToggleHtml(lead, opts) {
     opts = opts || {};
     var editable = !!opts.editable;
+    var sched = leadScheduledDateOf(lead);
     var h = '<div class="pg-toggle" data-pg-lead="' + esc(lead.id) + '">';
     for (var i = 0; i < PROGRESS_STAGES.length; i++) {
       var st = PROGRESS_STAGES[i];
       var on = stageDone(lead, st.key);
       h += '<button type="button" class="pg-btn' + (on ? " on" : "") + '" data-pg-set="' + st.key + '" data-pg-id="' + esc(lead.id) + '" aria-pressed="' + (on ? "true" : "false") + '"' +
-        (editable ? "" : " disabled") + ">" + esc(st.label) + (on ? " ✓" : "") + "</button>";
+        (editable ? "" : " disabled") + ">" + esc((i + 1) + ". " + st.label) + (on ? " ✓" : "") + "</button>";
     }
     h += "</div>";
+    h += '<div class="pg-date-row">' +
+      '<label>📅 <b>개통 예정일 (센터 일정)</b>' +
+        '<input type="date" data-pg-date="' + esc(lead.id) + '" value="' + esc(sched) + '"' + (editable ? "" : " disabled") + ">" +
+      "</label>" +
+      '<span class="pg-date-hint">날짜를 찍으면 협력점(영업자)·본사 목록에 바로 표시됩니다</span>' +
+    "</div>";
     return h;
   }
 
@@ -23547,7 +23592,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function progressStageCounts(list) {
-    var out = { all: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, none: 0 };
+    var out = { all: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0, none: 0 };
     (list || []).forEach(function (l) {
       out.all++;
       var cur = progressCurrentStage(l);
@@ -23561,9 +23606,9 @@ body.is-work-mode #workHead{display:block}
     var box = $("adminProgressFilter");
     var sum = $("adminProgressSummary");
     var counts = progressStageCounts(LEADS);
-    var done6 = LEADS.filter(function (l) { return progressDoneCount(l) === 6; }).length;
+    var done7 = LEADS.filter(function (l) { return progressDoneCount(l) === PROGRESS_STAGES.length; }).length;
     if (sum) {
-      sum.innerHTML = '<b>전체 진행현황</b> · 접수 ' + counts.all + "건 · 6단계 완료 <b>" + done6 + '</b>건 · 진행 전 ' + counts.none + "건";
+      sum.innerHTML = '<b>전체 진행현황</b> · 접수 ' + counts.all + "건 · 7단계 완료 <b>" + done7 + '</b>건 · 진행 전 ' + counts.none + "건";
     }
     if (!box) return;
     var chips = [["all", "전체", counts.all], ["none", "진행 전", counts.none]];
@@ -25270,8 +25315,15 @@ body.is-work-mode #workHead{display:block}
         if (!res.changed) return;
         var stage = res.stage;
         var on = stageDone(res.lead, stage.key);
-        toast((on ? "✓ " : "해제 ") + stage.label + " · " + progressDoneCount(res.lead) + "/6");
+        toast((on ? "✓ " : "해제 ") + stage.label + " · " + progressDoneCount(res.lead) + "/" + PROGRESS_STAGES.length);
         if (on) renderProgressAlerts(res.lead, stage, true);
+      });
+    });
+    Array.prototype.forEach.call((scope || document).querySelectorAll("[data-pg-date]"), function (inp) {
+      inp.addEventListener("change", function () {
+        var res = setScheduledDate(inp.getAttribute("data-pg-date"), inp.value);
+        if (!res.ok) { toast(res.msg); return; }
+        toast(res.date ? ("📅 개통 예정일 " + res.date + " 저장 · 협력점/본사에 반영") : "📅 개통 예정일을 지웠습니다");
       });
     });
   }
