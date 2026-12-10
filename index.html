@@ -2740,6 +2740,22 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .trend-title b{font-size:15px}
   .trend-title span{font-size:10.8px}
   .trend-tab{padding:6px 10px;font-size:10.6px}
+
+.prod-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.prod-tab{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .16s ease
+}
+.prod-tab:hover{border-color:var(--brand);color:var(--ink)}
+.prod-tab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 6px 18px rgba(15,23,42,.14)}
+.prod-compare-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin:0 0 18px;padding:11px 15px;border-radius:14px;
+  background:rgba(15,23,42,.04);border:1px solid var(--line);font-size:12.5px;color:var(--ink-2)
+}
+.prod-compare-bar b{color:var(--ink);font-weight:800}
+
   .trend-tip{font-size:10px;min-width:0;max-width:56%;white-space:normal;padding:6px 8px}
 }
 @media print{
@@ -3932,35 +3948,6 @@ body.is-work-mode #workHead{display:block}
   .gold-item .trust-txt b{color:#FBE7B0}
   .gold-item .trust-txt span{color:#D8BE7A}
 }
-.xray-sec{padding:36px 0}
-.xray-box{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(56,189,248,.28);background:#070D19;box-shadow:0 24px 60px rgba(7,13,25,.35);user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair;min-height:320px}
-.xray-base{position:relative;z-index:1;padding:28px 24px;background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);color:#F8FAFC;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.xray-reveal{position:absolute;inset:0;z-index:2;padding:28px 24px;background:radial-gradient(circle at 20% 20%,rgba(16,185,129,.24),transparent 52%),linear-gradient(135deg,#020617 0%,#064E3B 55%,#047857 100%);color:#ECFDF5;display:flex;flex-direction:column;justify-content:space-between;gap:18px;pointer-events:none;clip-path:circle(96px at var(--mx,50%) var(--my,50%));transition:clip-path .06s linear}
-.xray-box.is-full .xray-reveal{clip-path:circle(150% at 50% 50%);transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
-.xray-lens{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:192px;height:192px;margin:-96px 0 0 -96px;border-radius:50%;border:2px solid rgba(52,211,153,.92);box-shadow:0 0 0 1px rgba(16,185,129,.35),0 0 32px rgba(16,185,129,.48),inset 0 0 28px rgba(52,211,153,.22);pointer-events:none;z-index:3;transition:opacity .25s ease}
-.xray-box.is-full .xray-lens{opacity:0}
-.xray-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.xray-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em}
-.xray-base .xray-badge{background:rgba(244,63,94,.16);color:#FDA4AF;border:1px solid rgba(244,63,94,.32)}
-.xray-reveal .xray-badge{background:rgba(16,185,129,.24);color:#6EE7B7;border:1px solid rgba(52,211,153,.45)}
-.xray-rooms{display:flex;gap:6px;flex-wrap:wrap}
-.xray-rooms button{border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.72);color:#E2E8F0;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:4}
-.xray-rooms button[aria-pressed="true"]{background:#38BDF8;color:#0F172A;border-color:#38BDF8}
-.xray-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.xray-stat{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.xray-reveal .xray-stat{background:rgba(6,78,59,.58);border-color:rgba(52,211,153,.35)}
-.xray-stat small{display:block;font-size:12px;opacity:.8;margin-bottom:6px}
-.xray-stat b{display:block;font-size:23px;font-weight:900;letter-spacing:-.03em;font-family:var(--font-num)}
-.xray-base .xray-stat b{color:#FCA5A5}
-.xray-reveal .xray-stat b{color:#6EE7B7}
-.xray-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.94}
-.xray-toggle{position:relative;z-index:4;border:1px solid rgba(52,211,153,.55);background:rgba(16,185,129,.2);color:#A7F3D0;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer}
-@media (max-width:720px){
-  .xray-grid{grid-template-columns:1fr}
-  .xray-stat b{font-size:20px}
-  .xray-lens{width:156px;height:156px;margin:-78px 0 0 -78px}
-  .xray-reveal{clip-path:circle(78px at var(--mx,50%) var(--my,50%))}
-}
 </style>
 </head>
 <body id="top">
@@ -4427,53 +4414,85 @@ body.is-work-mode #workHead{display:block}
   </div>
 </section>
 
-<!-- ===== 손가락 X-RAY 다회선 절약 투시경 ===== -->
-<section class="section xray-sec" id="xraySection">
+<!-- ===== 월별 혜택 지수·통신사 선호 지표 ===== -->
+<section class="section trend-sec" id="supportChartSection">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-kicker">직접 문질러 보세요</p>
-      <h2 class="sec-title">개별 가입 vs 다회선<br>X-RAY로 투시해 보세요</h2>
+      <p class="sec-kicker">이번 달 실시간 지표</p>
+      <h2 class="sec-title">고객 선호도<br>한눈에 보입니다</h2>
       <p class="sec-desc">
-        아래 카드 위를 손가락이나 마우스로 쓱 문지르면, 일반 가정용을 호실마다 따로 넣었을 때와 한성정보통신 다회선 통합 요금의 차이가 바로 투시됩니다.
+        이번 달 시간대별 고객 선호도와 통신사 선택 비중을 한눈에 보여 드립니다.
+        선호 지수는 참고용 지표이며, 실제 지원금은 규모와 시점에 따라 상담으로 확정됩니다.
       </p>
     </div>
 
-    <div class="xray-box reveal" id="xrayBox" style="--mx:52%;--my:54%">
-      <div class="xray-base">
-        <div class="xray-top">
-          <span class="xray-badge">⚠️ 일반 개별 가입 시 (가정용 기준)</span>
-          <div class="xray-rooms" role="group" aria-label="투시경 객실 수 선택">
-            <button type="button" data-xray-n="12" aria-pressed="true">12실 원룸</button>
-            <button type="button" data-xray-n="20" aria-pressed="false">20실 모텔</button>
-            <button type="button" data-xray-n="30" aria-pressed="false">30실 숙박</button>
+    <div class="prod-tabs" id="trendProductTabs" role="group" aria-label="상품군별 선호도 분류">
+      <button type="button" class="prod-tab" data-trend-product="all" aria-pressed="true">전체 상품</button>
+      <button type="button" class="prod-tab" data-trend-product="multi" aria-pressed="false">다회선 (멀티라인)</button>
+      <button type="button" class="prod-tab" data-trend-product="corp" aria-pressed="false">기업 단체형 TV</button>
+      <button type="button" class="prod-tab" data-trend-product="soho" aria-pressed="false">소호 (상가·매장)</button>
+    </div>
+    <div class="prod-compare-bar" id="prodCompareBar">
+      <span><b id="prodCompareLabel">전체 상품</b> · LG U+ · SK · KT 통신사별 고객 선호 및 접수 반영</span>
+      <span id="prodCompareSpec">다회선 · 기업 단체형 TV · 소호 통합 기준</span>
+    </div>
+    <div class="trend-grid2">
+      <div class="trend-card reveal" id="supportTrendCard">
+        <div class="trend-head live-head">
+          <div class="trend-title">
+            <b id="liveTitle">이번 달 고객 선호도</b>
+            <span>시간별 일일 추이 · 100점 만점 · 가입·개통 가중 + 협력점 접수 즉시 반영</span>
           </div>
+          <span class="trend-flag"><i aria-hidden="true"></i>LIVE</span>
         </div>
-        <div class="xray-grid">
-          <div class="xray-stat"><small>개별 가입 월 요금 (VAT 포함)</small><b id="xrayBaseMonthly">541,200원</b></div>
-          <div class="xray-stat"><small>호실당 월 부담</small><b id="xrayBasePerRoom">45,100원</b></div>
-          <div class="xray-stat"><small>3년(36개월) 총 납부액</small><b id="xrayBase3yr">19,483,200원</b></div>
+        <div class="live-now">
+          <span class="live-score"><span class="live-idx" id="liveIndex">—</span><span class="live-unit">pt<em>/ 100</em></span></span>
+          <span class="live-delta flat" id="liveDelta">• 0.0</span>
         </div>
-        <div class="xray-foot">
-          <span>👆 카드 위를 손가락으로 문지르면 다회선 절약 요금이 드러납니다</span>
-          <button type="button" class="xray-toggle" id="xrayToggleBtn">전체 투시 보기</button>
+        <div id="liveTickerStrip" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px"></div>
+        <div class="live-meta">
+          <span class="live-chip"><i aria-hidden="true"></i><span class="live-dot"></span><b id="liveMonth">이번 달</b> · 100점 만점</span>
+          <span class="live-chip" id="liveUpdated">기준</span>
         </div>
+        <div class="live-tabs" role="group" aria-label="통신사 선택">
+          <button type="button" class="live-tab" data-trend-carrier="all" aria-pressed="true" style="--tc:#FF5A2C"><i aria-hidden="true" style="background:#FF5A2C"></i>3사 전체</button>
+          <button type="button" class="live-tab" data-trend-carrier="lg" aria-pressed="false" style="--tc:#E6007E"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
+          <button type="button" class="live-tab" data-trend-carrier="kt" aria-pressed="false" style="--tc:#0EA5E9"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</button>
+          <button type="button" class="live-tab" data-trend-carrier="sk" aria-pressed="false" style="--tc:#FF5A2C"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK</button>
+        </div>
+        <div class="trend-plot live-plot" id="supportTrendPlot">
+          <svg class="trend-svg live-svg" id="supportTrendSvg" viewBox="0 0 720 210" role="img" aria-label="이번 달 시간별 고객 선호도 차트"></svg>
+          <div class="trend-tip" id="supportTrendTip" hidden></div>
+        </div>
+        <div class="trend-legend" id="supportTrendLegend">
+          <span><i aria-hidden="true" style="background:#E6007E"></i>LG U+</span>
+          <span><i aria-hidden="true" style="background:#0EA5E9"></i>KT</span>
+          <span><i aria-hidden="true" style="background:#FF5A2C"></i>SK브로드밴드</span>
+        </div>
+        <p class="trend-note">선호 지수는 참고 지표이며 실제 지원금은 조건별 상담으로 확정됩니다 · 고객 이름·접수 정보는 표시하지 않습니다.</p>
       </div>
 
-      <div class="xray-reveal" aria-hidden="true">
-        <div class="xray-top">
-          <span class="xray-badge">✨ 한성정보통신 다회선 통합 투시 결과</span>
+      <div class="trend-card share-card reveal" id="carrierShareCard">
+        <div class="trend-head">
+          <div class="trend-title">
+            <b>고객들이 주로 신청하는 통신사</b>
+            <span>개통완료 기준 · 협력점 접수 반영 통신사 선택 비중</span>
+          </div>
+          <span class="trend-flag"><i aria-hidden="true"></i>실시간 지표</span>
         </div>
-        <div class="xray-grid">
-          <div class="xray-stat"><small>다회선 최저 월 요금 (VAT 포함)</small><b id="xraySaveMonthly">163,900원</b></div>
-          <div class="xray-stat"><small>매월 아끼는 통신비</small><b id="xraySaveDiff">-377,300원/월</b></div>
-          <div class="xray-stat"><small>3년(36개월) 누적 절약액</small><b id="xraySave3yr">13,582,800원 절약</b></div>
+        <div class="share-body">
+          <div class="share-donut">
+            <svg id="carrierShareChart" viewBox="0 0 140 140" role="img" aria-label="통신사별 선호·비교 비중 도넛 차트"></svg>
+          </div>
+          <div class="share-rows" id="carrierShareRows"></div>
         </div>
-        <div class="xray-foot">
-          <span id="xraySaveNote">12실 기준 · SKB 다회선(500M+TV) 적용 · 아래 계산기에서 5사 비교 가능</span>
+        <div class="share-tags">
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="lg" data-brand-h="11" data-brand-mono></i>LG U+ · 주력 추천 · 다회선·원룸 강세</span>
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="kt" data-brand-h="11" data-brand-mono></i>KT · 기업·안정성</span>
+          <span class="share-tag"><i class="brand-slot" data-brand-mark="sk" data-brand-h="11" data-brand-mono></i>SK · 가성비 최저가</span>
         </div>
+        <p class="trend-note" id="carrierShareNote">업종·규모별 선호·비교 비중 참고 지표 · 실제 지원금·요금은 조건별 상담으로 확정됩니다.</p>
       </div>
-
-      <div class="xray-lens" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -13445,9 +13464,11 @@ body.is-work-mode #workHead{display:block}
   function expiryLeadRows(productKey, ignoreTerm) {
     var all = loadLeads();
     var rows = [];
+    var prod = TREND_PRODUCT || "all";
     for (var i = 0; i < all.length; i++) {
       var l = all[i];
       if (!l || !isActiveCustomer(l)) continue;
+      if (prod !== "all" && leadProductOf(l) !== prod) continue;
       if (!ignoreTerm && typeof EXPIRY_TERM_FILTER !== "undefined" && EXPIRY_TERM_FILTER !== "all" && expiryTermOf(l) !== EXPIRY_TERM_FILTER) continue;
       var info = leadExpiryInfo(l);
       if (!info.installedAt || !info.expiryAt) continue;
@@ -19729,7 +19750,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T00:30:12+09:00";
+  var BUILD_VERSION = "2026-12-11T01:19:14+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -21903,6 +21924,57 @@ body.is-work-mode #workHead{display:block}
   };
   var TREND_KEYS = ["lg", "kt", "sk"];
   var TREND_CARRIER = "all";
+  var TREND_PRODUCT = "all";
+  var PRODUCT_META = {
+    all: {
+      label: "전체 상품",
+      spec: "다회선 · 기업 단체형 TV · 소호 통합 접수 기준",
+      bases: { lg: 88, kt: 74, sk: 76 },
+      tags: [
+        { k: "lg", text: "LG U+ · 멀티라인·단체형·우리가게패키지" },
+        { k: "kt", text: "KT · 지니TV Biz·오피스넷·가정용" },
+        { k: "sk", text: "SK · 다회선·기업 B tv·든든 인터넷" }
+      ]
+    },
+    multi: {
+      label: "다회선 (멀티라인)",
+      spec: "LG 전용 멀티라인 · SK 다회선(19세대 이하 원룸/모텔) · KT 지니TV Biz 멀티룸",
+      bases: { lg: 92, kt: 71, sk: 77 },
+      tags: [
+        { k: "lg", text: "LG U+ · 전용 멀티라인(홈·원룸·모텔)" },
+        { k: "sk", text: "SK · 다회선(보증보험 없음)" },
+        { k: "kt", text: "KT · 지니TV Biz 멀티룸(50실 이하 개인 가능)" }
+      ]
+    },
+    corp: {
+      label: "기업 단체형 TV",
+      spec: "LG 기업 단체형 IPTV · SK 기업 B tv(복수단말 50%↓) · KT 지니TV Biz 벌크(8회선↑)",
+      bases: { lg: 87, kt: 80, sk: 74 },
+      tags: [
+        { k: "lg", text: "LG U+ · 기업 단체형 IPTV(9대↑)" },
+        { k: "kt", text: "KT · 지니TV Biz 벌크(8회선↑)" },
+        { k: "sk", text: "SK · 기업 B tv(2대째 50% 할인)" }
+      ]
+    },
+    soho: {
+      label: "소호 (상가·매장)",
+      spec: "LG 우리가게패키지 · SK 든든 인터넷 · KT 일반 소호는 가정용 요금제 동일 적용",
+      bases: { lg: 86, kt: 69, sk: 81 },
+      tags: [
+        { k: "lg", text: "LG U+ · 우리가게패키지(소호 전용)" },
+        { k: "sk", text: "SK · 든든 인터넷(피해·수리보상)" },
+        { k: "kt", text: "KT · 일반 소호는 가정용 요금제 동일" }
+      ]
+    }
+  };
+  function leadProductOf(l) {
+    if (!l) return "multi";
+    var pg = String(l.productGroup || "").toLowerCase();
+    var txt = [l.detail || "", l.consultTopic || "", l.quoteSummary || "", l.memo || ""].join(" ");
+    if (pg === "soho" || /소호|상가|매장|우리가게|든든/.test(txt)) return "soho";
+    if (pg === "biz" || pg === "corp" || /기업|단체형|오피스넷|사무실|공장|벌크/.test(txt)) return "corp";
+    return "multi";
+  }
   var TREND_MONTH = new Date().getMonth();
   var TREND_W = 720, TREND_H = 210, TREND_PL = 38, TREND_PR = 16, TREND_PT = 14, TREND_PB = 26;
   /* 시간대별 일일 추이 — 상담시간 09시~21시 (개통완료 건 기준 만족도) */
@@ -21936,8 +22008,9 @@ body.is-work-mode #workHead{display:block}
   }
 
   function liveBaseOf(k) {
+    var pm = PRODUCT_META[TREND_PRODUCT] || PRODUCT_META.all;
     var se = TREND_SERIES[k];
-    var v = se && se.values ? se.values[TREND_MONTH] : 60;
+    var v = (TREND_PRODUCT !== "all" && pm.bases && pm.bases[k] != null) ? pm.bases[k] : (se && se.values ? se.values[TREND_MONTH] : 60);
     v = num(v);
     if (!isFinite(v)) v = 60;
     /* 날짜가 바뀌면 기준값도 조금씩 달라집니다 (±1.8점) */
@@ -21992,8 +22065,18 @@ body.is-work-mode #workHead{display:block}
       if (w > 1) out.opened++;
     }
     /* 서버(수파베이스) 집계와 겹치지 않게 통신사별로 큰 값을 씁니다 */
-    var sv = serverChartCounts();
-    if (sv) {
+    var sv = (prod === "all") ? serverChartCounts() : null;
+    var svProd = (HSDB_CHART.data && HSDB_CHART.data.by_product && HSDB_CHART.data.by_product[prod]) || null;
+    if (svProd) {
+      ["lg", "kt", "sk"].forEach(function (k) {
+        var c = svProd[k] || {};
+        var rec = Math.max(0, Math.round(num(c.received)));
+        var opn = Math.min(rec, Math.max(0, Math.round(num(c.opened))));
+        var w = opn * 3 + Math.max(0, rec - opn);
+        out[k] = Math.max(out[k] || 0, w);
+      });
+      out.total = (out.lg || 0) + (out.kt || 0) + (out.sk || 0);
+    } else if (sv) {
       ["lg", "kt", "sk"].forEach(function (k) { out[k] = Math.max(out[k] || 0, sv[k] || 0); });
       out.total = (out.lg || 0) + (out.kt || 0) + (out.sk || 0);
       out.count = Math.max(out.count, sv.count);
@@ -22463,7 +22546,31 @@ body.is-work-mode #workHead{display:block}
     return hour;
   }
 
+  function renderProductMetaUI() {
+    var pm = PRODUCT_META[TREND_PRODUCT] || PRODUCT_META.all;
+    var lbl = $("prodCompareLabel"), spec = $("prodCompareSpec"), lt = $("liveTitle");
+    if (lbl) lbl.textContent = pm.label;
+    if (spec) spec.textContent = pm.spec;
+    if (lt) lt.textContent = "이번 달 고객 선호도 · " + pm.label;
+    var tagsWrap = document.querySelector("#carrierShareCard .share-tags");
+    if (tagsWrap && pm.tags) {
+      tagsWrap.innerHTML = pm.tags.map(function (t) {
+        return '<span class="share-tag"><i class="brand-slot" data-brand-mark="' + t.k + '" data-brand-h="11" data-brand-mono></i>' + esc(t.text) + '</span>';
+      }).join("");
+      if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(tagsWrap);
+    }
+  }
   function wireSupportTrend() {
+    Array.prototype.forEach.call(document.querySelectorAll("#trendProductTabs .prod-tab"), function (b) {
+      b.addEventListener("click", function () {
+        TREND_PRODUCT = b.getAttribute("data-trend-product") || "all";
+        Array.prototype.forEach.call(document.querySelectorAll("#trendProductTabs .prod-tab"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderProductMetaUI();
+        refreshTrendCharts();
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-trend-carrier]"), function (b) {
       b.addEventListener("click", function () {
         TREND_CARRIER = b.getAttribute("data-trend-carrier");
@@ -26573,61 +26680,6 @@ body.is-work-mode #workHead{display:block}
   }
 
   if ($("visitLogsRefreshBtn")) $("visitLogsRefreshBtn").addEventListener("click", renderVisitLogs);
-  /* 손가락 X-RAY 다회선 절약 투시경 인터랙션 */
-  (function initXrayCard() {
-    var box = $("xrayBox");
-    if (!box) return;
-    var roomPresets = {
-      12: { basePer: 45100, saveMonthly: 163900, label: "12실 기준 · SKB 다회선(500M+TV) 적용" },
-      20: { basePer: 45100, saveMonthly: 258500, label: "20실 숙박 기준 · SKB 다회선(500M+TV) 적용" },
-      30: { basePer: 45100, saveMonthly: 368500, label: "30실 숙박 기준 · SKB 다회선(500M+TV) 적용" }
-    };
-    function applyXrayPreset(n) {
-      var p = roomPresets[n] || roomPresets[12];
-      var baseM = p.basePer * n;
-      var diff = baseM - p.saveMonthly;
-      if ($("xrayBaseMonthly")) $("xrayBaseMonthly").textContent = fmt(baseM) + "원";
-      if ($("xrayBasePerRoom")) $("xrayBasePerRoom").textContent = fmt(p.basePer) + "원";
-      if ($("xrayBase3yr")) $("xrayBase3yr").textContent = fmt(baseM * 36) + "원";
-      if ($("xraySaveMonthly")) $("xraySaveMonthly").textContent = fmt(p.saveMonthly) + "원";
-      if ($("xraySaveDiff")) $("xraySaveDiff").textContent = "-" + fmt(diff) + "원/월";
-      if ($("xraySave3yr")) $("xraySave3yr").textContent = fmt(diff * 36) + "원 절약";
-      if ($("xraySaveNote")) $("xraySaveNote").textContent = p.label + " · 아래 계산기에서 5사 비교 가능";
-      box.querySelectorAll("[data-xray-n]").forEach(function (b) {
-        b.setAttribute("aria-pressed", Number(b.getAttribute("data-xray-n")) === Number(n) ? "true" : "false");
-      });
-    }
-    function moveLens(clientX, clientY) {
-      var rect = box.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var x = Math.max(0, Math.min(rect.width, clientX - rect.left));
-      var y = Math.max(0, Math.min(rect.height, clientY - rect.top));
-      box.style.setProperty("--mx", Math.round((x / rect.width) * 100) + "%");
-      box.style.setProperty("--my", Math.round((y / rect.height) * 100) + "%");
-    }
-    box.addEventListener("pointermove", function (e) {
-      if (!box.classList.contains("is-full")) moveLens(e.clientX, e.clientY);
-    });
-    box.addEventListener("pointerdown", function (e) {
-      if (e.target && e.target.closest && e.target.closest("button")) return;
-      if (!box.classList.contains("is-full")) moveLens(e.clientX, e.clientY);
-    });
-    box.querySelectorAll("[data-xray-n]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        applyXrayPreset(Number(btn.getAttribute("data-xray-n")));
-      });
-    });
-    var tBtn = $("xrayToggleBtn");
-    if (tBtn) {
-      tBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var full = box.classList.toggle("is-full");
-        tBtn.textContent = full ? "투시경으로 다시 보기" : "전체 투시 보기";
-      });
-    }
-    applyXrayPreset(12);
-  })();
   if (typeof window !== "undefined" && !window.__HS_TEST__) {
     try { setTimeout(function () { trackVisitEvent("visit"); }, 600); } catch (e) {}
   }
