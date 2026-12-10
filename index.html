@@ -4647,10 +4647,10 @@ body.is-work-mode #workHead{display:block}
               </div>
             </div>
 
-            <div class="q-block">
-              <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 선택 시</span></div>
+            <div class="q-block" id="skStbBlock">
+              <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
-                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="true">UHD3 · OTT 불가 · 기본 포함</button>
+                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD3 · OTT 불가 · 기본 포함</button>
                 <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · 조건 상담</button>
               </div>
             </div>
@@ -6844,7 +6844,8 @@ body.is-work-mode #workHead{display:block}
     partners: [
       { name: "LG U+", sub: "엘지유플러스", mark: "LG", color: "#E6007E", on: true },
       { name: "KT", sub: "케이티", mark: "KT", color: "#0EA5E9", on: true },
-      { name: "SK브로드밴드", sub: "SK Broadband", mark: "SK", color: "#FF5A2C", on: true }
+      { name: "SK브로드밴드", sub: "SK Broadband", mark: "SK", color: "#FF5A2C", on: true },
+      { name: "KT스카이라이프", sub: "skylife", mark: "SKY", color: "#2563EB", on: true }
     ],
     policy: {
       lockPublicCalc: false,
@@ -9021,7 +9022,7 @@ body.is-work-mode #workHead{display:block}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd3", contract: "new" };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new" };
 
   var TYPE_LABEL = {
     rent: "원룸·빌라",
@@ -9265,7 +9266,7 @@ body.is-work-mode #workHead{display:block}
     MULTI.speed = opts.speed || "500M";
     MULTI.term = Number(opts.term) === 5 ? 5 : 3;
     MULTI.grade = opts.grade || "value";
-    MULTI.skStb = opts.skStb || "uhd3";
+    MULTI.skStb = opts.skStb || "";
     MULTI.contract = "new";
     var out = calcMultiFull().map(function (r) {
       return { key: r.key, name: r.name, supply: r.supply, monthly: r.monthly, install: r.install, perRoom: r.perRoom, blocked: !!r.blocked, check: !!r.check, parts: r.parts, notes: r.notes };
@@ -9589,6 +9590,7 @@ body.is-work-mode #workHead{display:block}
     setPressed("[data-term]", "data-term", MULTI.term);
     setPressed("[data-grade]", "data-grade", MULTI.grade);
     setPressed("[data-skstb]", "data-skstb", MULTI.skStb);
+    if ($("skStbBlock")) $("skStbBlock").hidden = (MULTI_CARRIER !== "all" && MULTI_CARRIER !== "sk");
 
     $("liveMulti").textContent = MULTI.contract === "renew"
       ? MULTI.n + "실 기준 LG U+ 다회선 재약정 · 별도 문의 (1833-8859) · SK·KT 재약정 미취급"
@@ -9640,7 +9642,8 @@ body.is-work-mode #workHead{display:block}
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-skstb]"), function (b) {
     b.addEventListener("click", function () {
-      MULTI.skStb = b.getAttribute("data-skstb");
+      var nextStb = b.getAttribute("data-skstb");
+      MULTI.skStb = (MULTI.skStb === nextStb) ? "" : nextStb;
       renderMulti(true);
     });
   });
@@ -9711,7 +9714,7 @@ body.is-work-mode #workHead{display:block}
       MULTI.speed = p.speed || "500M";
       MULTI.term = 3;
       MULTI.grade = "value";
-      MULTI.skStb = "uhd3";
+      MULTI.skStb = "";
     } else if (p.tab === "soho") {
       SOHO.inet = 0;
       SOHO.inetQty = Math.max(1, Math.min(20, Math.round(num(p.inetQty) || 1)));
@@ -16760,7 +16763,12 @@ body.is-work-mode #workHead{display:block}
   function partnerStripList() {
     var list = (CONFIG.partners instanceof Array) ? CONFIG.partners : (DEFAULTS.partners || []);
     var out = list.filter(function (p) { return p && p.on !== false && String(p.name || "").trim(); });
-    return out.length ? out : (DEFAULTS.partners || []);
+    if (!out.length) return (DEFAULTS.partners || []);
+    var hasSky = out.some(function (p) { return String(p.name || "").indexOf("스카이라이프") >= 0; });
+    if (!hasSky && out.length === 3 && out.some(function (p) { return String(p.name || "") === "LG U+"; })) {
+      out = out.concat([{ name: "KT스카이라이프", sub: "skylife", mark: "SKY", color: "#2563EB", on: true }]);
+    }
+    return out;
   }
 
   /* 협력사 로고 슬라이드 — 3사는 공식 로고 원본(SVG), 그 외 업체는 글자 마크 */
@@ -19535,7 +19543,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T15:00:14+09:00";
+  var BUILD_VERSION = "2026-12-10T15:02:34+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
