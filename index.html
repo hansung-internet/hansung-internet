@@ -4651,7 +4651,7 @@ body.is-work-mode #workHead{display:block}
               <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
                 <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD3 · OTT 불가 · 기본 포함</button>
-                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · 조건 상담</button>
+                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,100원/실</button>
               </div>
             </div>
           </div>
@@ -6823,7 +6823,7 @@ body.is-work-mode #workHead{display:block}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 8,
+    version: 9,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560",
@@ -6973,7 +6973,7 @@ body.is-work-mode #workHead{display:block}
         homeInetAdd: 1000,
         homeTvAdd: 1000,
         wifi: { "100M": 0, "500M": 0, "1G": 0 },
-        stb4: 0,
+        stb4: 1000,
         install: { perLine: 17600, base: 0 }
       },
       /* KT스카이라이프 · 3년 약정 · 1:8
@@ -7229,7 +7229,6 @@ body.is-work-mode #workHead{display:block}
       });
       swapNum("multi.sk.wifi.500M", 500, 0);
       swapNum("multi.sk.wifi.1G", 500, 0);
-      swapNum("multi.sk.stb4", 1000, 0);
       swapNum("multi.sk.install.base", 4400, 0);
       if (getPath(s, "multi.sk.tvAddFlat") == null) { ensure("multi.sk.tvAddFlat"); setPath(s, "multi.sk.tvAddFlat", 5000); }
       if (getPath(s, "multi.sky") == null) { ensure("multi.sky"); setPath(s, "multi.sky", clone(DEFAULTS.multi.sky)); }
@@ -7253,6 +7252,11 @@ body.is-work-mode #workHead{display:block}
       s.soho.inet = inet8;
       s.sohoCompare = clone(DEFAULTS.sohoCompare);
       s.version = 8;
+    }
+    /* v9: SK 다회선 UHD4 셋탑 임대료 실당 +1,000원(VAT 포함 +1,100원) 복원 */
+    if (num(s.version) < 9) {
+      if (num(getPath(s, "multi.sk.stb4")) === 0) setPath(s, "multi.sk.stb4", 1000);
+      s.version = 9;
     }
     return s;
   }
@@ -19543,7 +19547,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T15:06:47+09:00";
+  var BUILD_VERSION = "2026-12-10T15:08:20+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
