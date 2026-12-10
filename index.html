@@ -19535,7 +19535,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T14:39:09+09:00";
+  var BUILD_VERSION = "2026-12-10T14:40:40+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -25077,6 +25077,22 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
+  /* PDF.js 지연 로드 (삼성 브라우저 등 모바일에서 iframe 대신 페이지 직접 렌더링) */
+  function loadPdfJs(cb) {
+    if (typeof window !== "undefined" && window.pdfjsLib) { cb(window.pdfjsLib); return; }
+    if (typeof document === "undefined") { cb(null); return; }
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload = function () {
+      if (window.pdfjsLib) {
+        try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+        cb(window.pdfjsLib);
+      } else { cb(null); }
+    };
+    s.onerror = function () { cb(null); };
+    document.head.appendChild(s);
+  }
+
   /* 비공개 저장소 파일 미리보기 */
   function hsdbPreviewFile(path, title) {
     if (!path) return false;
@@ -25090,6 +25106,7 @@ body.is-work-mode #workHead{display:block}
       if (!box) return;
       if (res && res.ok && res.url) {
         var isImg = /\.(png|jpe?g|gif|webp)(\?|$)/i.test(path);
+        var isPdf = /\.pdf(\?|$)/i.test(path);
         box.innerHTML =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">' +
             '<b style="font-size:13px">' + esc(title || "서류 미리보기") + "</b>" +
@@ -25098,11 +25115,49 @@ body.is-work-mode #workHead{display:block}
               '<button type="button" class="btn btn-outline btn-sm" id="dgPrevClose">닫기</button>' +
             "</div>" +
           "</div>" +
+          '<div id="dgPrevStage">' +
           (isImg
-            ? '<img src="' + esc(res.url) + '" alt="' + esc(title || "미리보기") + '" style="width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:#fff">'
-            : '<iframe src="' + esc(res.url) + '" title="' + esc(title || "미리보기") + '" style="width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>');
+            ? '<img src="' + esc(res.url) + '" alt="' + esc(title || "미리보기") + '" style="width:100%;max-height:480px;object-fit:contain;border-radius:8px;background:#fff">'
+            : '<p class="dg-empty">문서 페이지를 그리는 중…</p>') +
+          "</div>";
         if ($("dgPrevClose")) $("dgPrevClose").addEventListener("click", function () { box.hidden = true; box.innerHTML = ""; });
         try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        if (!isImg) {
+          var stage = $("dgPrevStage");
+          if (isPdf) {
+            loadPdfJs(function (pdfjs) {
+              if (!pdfjs || !stage) {
+                if (stage) stage.innerHTML = '<p class="dg-empty">이 화면에서는 바로 그릴 수 없어 위 <b>새 창 열기</b>로 확인해 주세요.</p>';
+                return;
+              }
+              pdfjs.getDocument(res.url).promise.then(function (pdf) {
+                stage.innerHTML = "";
+                var total = Math.min(pdf.numPages || 1, 10);
+                function renderPage(n) {
+                  if (n > total) return;
+                  pdf.getPage(n).then(function (page) {
+                    var vp0 = page.getViewport({ scale: 1 });
+                    var w = Math.max(280, Math.min(stage.clientWidth || 360, 680));
+                    var vp = page.getViewport({ scale: (w / vp0.width) * 1.5 });
+                    var cv = document.createElement("canvas");
+                    cv.width = vp.width;
+                    cv.height = vp.height;
+                    cv.style.cssText = "width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#fff;margin-bottom:8px";
+                    stage.appendChild(cv);
+                    page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise.then(function () {
+                      renderPage(n + 1);
+                    });
+                  });
+                }
+                renderPage(1);
+              }).catch(function () {
+                if (stage) stage.innerHTML = '<p class="dg-empty">PDF를 불러오지 못했습니다. 위 <b>새 창 열기</b>로 확인해 주세요.</p>';
+              });
+            });
+          } else if (stage) {
+            stage.innerHTML = '<p class="dg-empty">이 형식의 문서는 위 <b>새 창 열기</b> 또는 <b>다운로드</b>로 확인해 주세요.</p>';
+          }
+        }
       } else {
         box.innerHTML = '<p class="dg-empty">미리보기를 열 수 없습니다 · ' + esc((res && res.error) || "권한 확인") + "</p>";
       }
