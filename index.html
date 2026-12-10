@@ -17131,7 +17131,55 @@ body.is-work-mode #workHead{display:block}
       "① 서류접수", "② 품의진행", "③ 품의완료",
       "④ 공사진행", "⑤ 공사완료", "⑥ 센터 일정 협의완료", "⑦ 개통완료"
     ];
-    var stageHeadHtml = '<div class="hsdb-card" id="partnerStageBoard" style="margin-bottom:12px">' +
+    var bottleneckHtml = (function () {
+      var nowMs = Date.now();
+      var urgent = [], stale = [], noDate = [];
+      list.forEach(function (l) {
+        var pg = (l && l.progress && typeof l.progress === "object") ? l.progress : {};
+        if (pg.s7 || l.status === "opened" || l.status === "cancelled") return;
+        var sDate = String(l.scheduledDate || "").trim();
+        if (!sDate && l.memo) {
+          var mD = String(l.memo).match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/);
+          if (mD) sDate = mD[1];
+        }
+        if (sDate && !pg.s6) {
+          var diffDays = Math.ceil((new Date(sDate + "T00:00:00").getTime() - nowMs) / 86400000);
+          if (diffDays <= 3) urgent.push({ l: l, days: diffDays, date: sDate });
+        }
+        if ((pg.s4 || pg.s5) && !sDate) noDate.push({ l: l });
+        var atStr = String(l.at || "").slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(atStr)) {
+          var ageDays = Math.floor((nowMs - new Date(atStr + "T00:00:00").getTime()) / 86400000);
+          if (ageDays >= 3 && !pg.s6) stale.push({ l: l, age: ageDays });
+        }
+      });
+      var totalAlert = urgent.length + stale.length + noDate.length;
+      var badges = [
+        '<span class="pg-step" style="' + (urgent.length ? 'background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;font-weight:800' : '') + '">🔴 개통 임박·미협의 ' + urgent.length + '건</span>',
+        '<span class="pg-step" style="' + (stale.length ? 'background:#FFEDD5;color:#C2410C;border-color:#FDBA74;font-weight:800' : '') + '">🟠 3일+ 정체 ' + stale.length + '건</span>',
+        '<span class="pg-step" style="' + (noDate.length ? 'background:#FEF9C3;color:#A16207;border-color:#FDE047;font-weight:800' : '') + '">🟡 예정일 미입력 ' + noDate.length + '건</span>'
+      ].join("");
+      var items = [];
+      urgent.forEach(function (x) {
+        items.push('<button type="button" class="btn btn-outline btn-sm" data-bn-jump="' + esc(x.l.id) + '" style="border-color:#FCA5A5;color:#B91C1C">🔴 ' + esc(x.l.customerName || "미상") + ' · ' + (x.days <= 0 ? "개통일 도래" : "D-" + x.days) + ' (일정 미협의)</button>');
+      });
+      stale.forEach(function (x) {
+        items.push('<button type="button" class="btn btn-outline btn-sm" data-bn-jump="' + esc(x.l.id) + '" style="border-color:#FDBA74;color:#C2410C">🟠 ' + esc(x.l.customerName || "미상") + ' · ' + x.age + '일째 정체</button>');
+      });
+      noDate.forEach(function (x) {
+        items.push('<button type="button" class="btn btn-outline btn-sm" data-bn-jump="' + esc(x.l.id) + '" style="border-color:#FDE047;color:#A16207">🟡 ' + esc(x.l.customerName || "미상") + ' · 개통예정일 미입력</button>');
+      });
+      return '<div class="hsdb-card" id="partnerBottleneckBoard" style="margin-bottom:12px;' + (totalAlert ? 'border-color:#FCA5A5;background:#FFF7F7' : '') + '">' +
+        '<div class="hsdb-head"><b>🚨 개통 지연 · 병목 자동 알람 보드</b><span>' + (totalAlert ? ('주의 ' + totalAlert + '건') : '정상 · 지연 0건') + '</span></div>' +
+        '<p class="hsdb-desc" style="margin-bottom:8px">' + (totalAlert
+          ? '개통 3일 전 센터 미협의·3일 이상 정체·예정일 누락 건을 자동으로 맨 위에 띄웠습니다. 누르면 해당 개소로 바로 이동합니다.'
+          : '모든 개소가 지연 없이 정상 진행 중입니다. 개통 3일 전 미협의나 3일 이상 정체 건이 생기면 이곳에 자동 강조됩니다.') + '</p>' +
+        '<div class="pg-bar">' + badges + '</div>' +
+        (items.length ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + items.join("") + '</div>' : '') +
+      '</div>';
+    })();
+    var stageHeadHtml = bottleneckHtml +
+      '<div class="hsdb-card" id="partnerStageBoard" style="margin-bottom:12px">' +
       '<div class="hsdb-head"><b>📋 개통개소 7단계 진행 체크 보드</b><span>' + list.length + '건</span></div>' +
       '<p class="hsdb-desc" style="margin-bottom:8px">개소 목록을 보고 각 단계를 누르면 <b>초록색 ✓</b>으로 바뀌며 본사·하부점에 실시간 반영됩니다.</p>' +
       '<div class="pg-bar" role="group" aria-label="7단계 진행 기준">' +
@@ -19616,7 +19664,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T15:17:51+09:00";
+  var BUILD_VERSION = "2026-12-10T15:20:14+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
