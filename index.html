@@ -3932,46 +3932,34 @@ body.is-work-mode #workHead{display:block}
   .gold-item .trust-txt b{color:#FBE7B0}
   .gold-item .trust-txt span{color:#D8BE7A}
 }
-.kmap-sec{padding:40px 0}
-.kmap-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
-.kmap-stage{position:relative;border-radius:24px;padding:22px;background:radial-gradient(circle at 50% 42%,rgba(230,0,126,.14),transparent 62%),linear-gradient(155deg,#070D19 0%,#0F172A 60%,#131C31 100%);border:1px solid rgba(56,189,248,.22);box-shadow:0 22px 54px rgba(7,13,25,.28);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.kmap-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.kmap-live{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(230,0,126,.2);border:1px solid rgba(230,0,126,.45);color:#F9A8D4;font-size:11.5px;font-weight:800}
-.kmap-live i{width:7px;height:7px;border-radius:50%;background:#EC4899;box-shadow:0 0 8px #EC4899;display:inline-block}
-.kmap-filters{display:flex;gap:5px;flex-wrap:wrap}
-.kmap-filters button{border:1px solid rgba(148,163,184,.28);background:rgba(15,23,42,.72);color:#CBD5E1;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer}
-.kmap-filters button[aria-pressed="true"]{background:#E6007E;color:#fff;border-color:#E6007E}
-.kmap-svg{width:100%;max-height:390px;display:block;margin:0 auto}
-.kmap-reg-shape{fill:rgba(30,41,59,.88);stroke:rgba(148,163,184,.36);stroke-width:1.4;cursor:pointer;transition:fill .2s ease,stroke .2s ease}
-.kmap-reg-shape:hover{fill:rgba(51,65,85,.95);stroke:rgba(244,114,182,.75)}
-.kmap-reg-shape.is-active{fill:rgba(230,0,126,.22);stroke:#F472B6;stroke-width:2}
-.kmap-pin{transition:opacity .2s ease,transform .2s ease;cursor:pointer}
-.kmap-pin.is-dim{opacity:.16}
-.kmap-pin-pulse{animation:kmapPulse 2.4s infinite ease-out}
-@keyframes kmapPulse{0%{r:3.2;opacity:.75}100%{r:10;opacity:0}}
-.kmap-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:11.5px;color:#CBD5E1;font-weight:700}
-.kmap-legend span{display:inline-flex;align-items:center;gap:5px}
-.kmap-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.kmap-side{display:flex;flex-direction:column;gap:12px}
-.kmap-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.kmap-kpi{padding:12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-align:center}
-.kmap-kpi b{display:block;font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.kmap-kpi span{display:block;margin-top:3px;font-size:11px;color:var(--ink-3);font-weight:700}
-.kmap-reg-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.kmap-reg-btn{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .18s ease,background .18s ease}
-.kmap-reg-btn b{display:block;font-size:13px;font-weight:800}
-.kmap-reg-btn span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
-.kmap-reg-btn[aria-pressed="true"]{border-color:#E6007E;background:rgba(230,0,126,.06)}
-.kmap-detail{padding:18px;border-radius:18px;border:1px solid rgba(230,0,126,.24);background:var(--surface);box-shadow:0 8px 24px rgba(15,23,42,.06);flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.kmap-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.kmap-detail-head b{font-size:16px;font-weight:900;color:var(--ink)}
-.kmap-detail-tag{padding:4px 10px;border-radius:999px;background:rgba(230,0,126,.1);color:#E6007E;font-size:11.5px;font-weight:800}
-.kmap-detail p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.58}
-.kmap-detail-chips{display:flex;gap:6px;flex-wrap:wrap}
-.kmap-detail-chips span{padding:4px 9px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--ink-2)}
-@media (max-width:860px){
-  .kmap-wrap{grid-template-columns:1fr}
-  .kmap-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xray-sec{padding:36px 0}
+.xray-box{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(56,189,248,.28);background:#070D19;box-shadow:0 24px 60px rgba(7,13,25,.35);user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair;min-height:320px}
+.xray-base{position:relative;z-index:1;padding:28px 24px;background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);color:#F8FAFC;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.xray-reveal{position:absolute;inset:0;z-index:2;padding:28px 24px;background:radial-gradient(circle at 20% 20%,rgba(16,185,129,.24),transparent 52%),linear-gradient(135deg,#020617 0%,#064E3B 55%,#047857 100%);color:#ECFDF5;display:flex;flex-direction:column;justify-content:space-between;gap:18px;pointer-events:none;clip-path:circle(96px at var(--mx,50%) var(--my,50%));transition:clip-path .06s linear}
+.xray-box.is-full .xray-reveal{clip-path:circle(150% at 50% 50%);transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
+.xray-lens{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:192px;height:192px;margin:-96px 0 0 -96px;border-radius:50%;border:2px solid rgba(52,211,153,.92);box-shadow:0 0 0 1px rgba(16,185,129,.35),0 0 32px rgba(16,185,129,.48),inset 0 0 28px rgba(52,211,153,.22);pointer-events:none;z-index:3;transition:opacity .25s ease}
+.xray-box.is-full .xray-lens{opacity:0}
+.xray-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.xray-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.xray-base .xray-badge{background:rgba(244,63,94,.16);color:#FDA4AF;border:1px solid rgba(244,63,94,.32)}
+.xray-reveal .xray-badge{background:rgba(16,185,129,.24);color:#6EE7B7;border:1px solid rgba(52,211,153,.45)}
+.xray-rooms{display:flex;gap:6px;flex-wrap:wrap}
+.xray-rooms button{border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.72);color:#E2E8F0;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:4}
+.xray-rooms button[aria-pressed="true"]{background:#38BDF8;color:#0F172A;border-color:#38BDF8}
+.xray-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.xray-stat{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.xray-reveal .xray-stat{background:rgba(6,78,59,.58);border-color:rgba(52,211,153,.35)}
+.xray-stat small{display:block;font-size:12px;opacity:.8;margin-bottom:6px}
+.xray-stat b{display:block;font-size:23px;font-weight:900;letter-spacing:-.03em;font-family:var(--font-num)}
+.xray-base .xray-stat b{color:#FCA5A5}
+.xray-reveal .xray-stat b{color:#6EE7B7}
+.xray-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.94}
+.xray-toggle{position:relative;z-index:4;border:1px solid rgba(52,211,153,.55);background:rgba(16,185,129,.2);color:#A7F3D0;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer}
+@media (max-width:720px){
+  .xray-grid{grid-template-columns:1fr}
+  .xray-stat b{font-size:20px}
+  .xray-lens{width:156px;height:156px;margin:-78px 0 0 -78px}
+  .xray-reveal{clip-path:circle(78px at var(--mx,50%) var(--my,50%))}
 }
 </style>
 </head>
@@ -4439,88 +4427,53 @@ body.is-work-mode #workHead{display:block}
   </div>
 </section>
 
-<!-- ===== 전국 누적 개통 권역 대한민국 지도 ===== -->
-<section class="section kmap-sec" id="koreaMapSection">
+<!-- ===== 손가락 X-RAY 다회선 절약 투시경 ===== -->
+<section class="section xray-sec" id="xraySection">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-kicker">25년+ 전국 누적 개통</p>
-      <h2 class="sec-title">전국 어디서든<br>한성정보통신이 설치했습니다</h2>
+      <p class="sec-kicker">직접 문질러 보세요</p>
+      <h2 class="sec-title">개별 가입 vs 다회선<br>X-RAY로 투시해 보세요</h2>
       <p class="sec-desc">
-        25년 넘게 전국 원룸·모텔·오피스텔·기업 현장에서 LG U+ 주력 및 SK·KT·스카이라이프까지 개통해 온 권역 지도입니다.
-        지역을 눌러 권역별 주력 상품과 출동 안내를 확인하세요. (시·군 상세 주소와 고객 정보는 비공개입니다)
+        아래 카드 위를 손가락이나 마우스로 쓱 문지르면, 일반 가정용을 호실마다 따로 넣었을 때와 한성정보통신 다회선 통합 요금의 차이가 바로 투시됩니다.
       </p>
     </div>
 
-    <div class="kmap-wrap reveal">
-      <div class="kmap-stage">
-        <div class="kmap-bar">
-          <span class="kmap-live"><i aria-hidden="true"></i>LG U+ 주력 · 전 통신사 전국 개통</span>
-          <div class="kmap-filters" role="group" aria-label="지도 통신사 필터">
-            <button type="button" data-kmap-carrier="all" aria-pressed="true">전체</button>
-            <button type="button" data-kmap-carrier="lg" aria-pressed="false">LG U+</button>
-            <button type="button" data-kmap-carrier="sk" aria-pressed="false">SK</button>
-            <button type="button" data-kmap-carrier="kt" aria-pressed="false">KT·스카이</button>
+    <div class="xray-box reveal" id="xrayBox" style="--mx:52%;--my:54%">
+      <div class="xray-base">
+        <div class="xray-top">
+          <span class="xray-badge">⚠️ 일반 개별 가입 시 (가정용 기준)</span>
+          <div class="xray-rooms" role="group" aria-label="투시경 객실 수 선택">
+            <button type="button" data-xray-n="12" aria-pressed="true">12실 원룸</button>
+            <button type="button" data-xray-n="20" aria-pressed="false">20실 모텔</button>
+            <button type="button" data-xray-n="30" aria-pressed="false">30실 숙박</button>
           </div>
         </div>
-
-        <svg class="kmap-svg" id="koreaMapSvg" viewBox="0 0 360 440" role="img" aria-label="한성정보통신 전국 개통 권역 대한민국 지도">
-          <!-- 수도권 (서울·인천·경기) -->
-          <path class="kmap-reg-shape is-active" data-kmap-reg="sudogwon" d="M108,52 L162,46 L184,78 L178,128 L138,144 L98,124 L92,86 Z"/>
-          <!-- 강원권 -->
-          <path class="kmap-reg-shape" data-kmap-reg="gangwon" d="M162,46 L236,24 L268,62 L288,122 L252,148 L178,128 L184,78 Z"/>
-          <!-- 충청·대전·세종 -->
-          <path class="kmap-reg-shape" data-kmap-reg="chungcheong" d="M98,124 L138,144 L178,128 L216,142 L206,204 L148,224 L104,202 L86,162 Z"/>
-          <!-- 대구·경북권 -->
-          <path class="kmap-reg-shape" data-kmap-reg="gyeongbuk" d="M216,142 L288,122 L302,188 L286,244 L232,252 L198,214 L206,204 Z"/>
-          <!-- 전라·광주권 -->
-          <path class="kmap-reg-shape" data-kmap-reg="jeolla" d="M104,202 L148,224 L182,252 L176,332 L118,354 L78,314 L84,254 Z"/>
-          <!-- 부산·울산·경남권 -->
-          <path class="kmap-reg-shape" data-kmap-reg="gyeongnam" d="M198,214 L232,252 L286,244 L296,294 L252,334 L184,328 L176,262 Z"/>
-          <!-- 제주권 -->
-          <path class="kmap-reg-shape" data-kmap-reg="jeju" d="M74,386 L124,376 L138,396 L112,414 L68,406 Z"/>
-          <!-- 울릉도·독도 -->
-          <circle class="kmap-reg-shape" data-kmap-reg="gyeongbuk" cx="326" cy="144" r="5"/>
-          <circle class="kmap-reg-shape" data-kmap-reg="gyeongbuk" cx="340" cy="150" r="3"/>
-          <g id="koreaMapPins"></g>
-        </svg>
-
-        <div class="kmap-legend">
-          <span><i style="background:#EC4899"></i>LG U+ (주력)</span>
-          <span><i style="background:#FF5A2C"></i>SK브로드밴드</span>
-          <span><i style="background:#38BDF8"></i>KT·스카이라이프</span>
+        <div class="xray-grid">
+          <div class="xray-stat"><small>개별 가입 월 요금 (VAT 포함)</small><b id="xrayBaseMonthly">541,200원</b></div>
+          <div class="xray-stat"><small>호실당 월 부담</small><b id="xrayBasePerRoom">45,100원</b></div>
+          <div class="xray-stat"><small>3년(36개월) 총 납부액</small><b id="xrayBase3yr">19,483,200원</b></div>
+        </div>
+        <div class="xray-foot">
+          <span>👆 카드 위를 손가락으로 문지르면 다회선 절약 요금이 드러납니다</span>
+          <button type="button" class="xray-toggle" id="xrayToggleBtn">전체 투시 보기</button>
         </div>
       </div>
 
-      <div class="kmap-side">
-        <div class="kmap-kpis">
-          <div class="kmap-kpi"><b>25년+</b><span>전국 개통 경력</span></div>
-          <div class="kmap-kpi"><b>LG U+ 중심</b><span>전 통신사 취급</span></div>
-          <div class="kmap-kpi"><b>전국 7대 권역</b><span>즉시 상담·출동</span></div>
+      <div class="xray-reveal" aria-hidden="true">
+        <div class="xray-top">
+          <span class="xray-badge">✨ 한성정보통신 다회선 통합 투시 결과</span>
         </div>
-
-        <div class="kmap-reg-btns" id="koreaMapRegBtns" role="group" aria-label="권역 선택">
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="sudogwon" aria-pressed="true"><b>수도권</b><span>서울·인천·경기</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="chungcheong" aria-pressed="false"><b>충청·대전·세종</b><span>본사 거점 · 전국 출동</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="gangwon" aria-pressed="false"><b>강원권</b><span>숙박·펜션·원룸</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="jeolla" aria-pressed="false"><b>전라·광주권</b><span>원룸·모텔·기업</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="gyeongbuk" aria-pressed="false"><b>대구·경북권</b><span>모텔·공장·사무실</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="gyeongnam" aria-pressed="false"><b>부산·울산·경남</b><span>숙박·오피스텔</span></button>
-          <button type="button" class="kmap-reg-btn" data-kmap-reg="jeju" aria-pressed="false"><b>제주권</b><span>펜션·게스트하우스</span></button>
+        <div class="xray-grid">
+          <div class="xray-stat"><small>다회선 최저 월 요금 (VAT 포함)</small><b id="xraySaveMonthly">163,900원</b></div>
+          <div class="xray-stat"><small>매월 아끼는 통신비</small><b id="xraySaveDiff">-377,300원/월</b></div>
+          <div class="xray-stat"><small>3년(36개월) 누적 절약액</small><b id="xraySave3yr">13,582,800원 절약</b></div>
         </div>
-
-        <div class="kmap-detail" id="koreaMapDetail">
-          <div class="kmap-detail-head">
-            <b id="kmapRegTitle">수도권 (서울·인천·경기)</b>
-            <span class="kmap-detail-tag" id="kmapRegTag">LG U+ 주력 권역</span>
-          </div>
-          <p id="kmapRegDesc">원룸·오피스텔·고시원 다회선과 기업 오피스넷 개통이 가장 활발한 권역입니다. LG U+ 멀티라인을 중심으로 SK·KT 조건까지 비교해 바로 설치 일정을 잡아 드립니다.</p>
-          <div class="kmap-detail-chips" id="kmapRegChips">
-            <span>원룸·오피스텔 다회선</span>
-            <span>기업 오피스넷</span>
-            <span>전 통신사 비교</span>
-          </div>
+        <div class="xray-foot">
+          <span id="xraySaveNote">12실 기준 · SKB 다회선(500M+TV) 적용 · 아래 계산기에서 5사 비교 가능</span>
         </div>
       </div>
+
+      <div class="xray-lens" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -19776,7 +19729,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T00:28:21+09:00";
+  var BUILD_VERSION = "2026-12-11T00:30:12+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -26620,149 +26573,60 @@ body.is-work-mode #workHead{display:block}
   }
 
   if ($("visitLogsRefreshBtn")) $("visitLogsRefreshBtn").addEventListener("click", renderVisitLogs);
-  /* 전국 누적 개통 권역 대한민국 지도 */
-  (function initKoreaMap() {
-    var pinsG = $("koreaMapPins");
-    var svg = $("koreaMapSvg");
-    if (!pinsG || !svg) return;
-    var REGIONS = {
-      sudogwon: {
-        title: "수도권 (서울·인천·경기)",
-        tag: "LG U+ 주력 · 최다 개통 권역",
-        desc: "원룸·오피스텔·고시원 다회선과 기업 오피스넷 개통이 가장 활발한 권역입니다. LG U+ 멀티라인을 중심으로 SK·KT 조건까지 비교해 바로 설치 일정을 잡아 드립니다.",
-        chips: ["원룸·오피스텔 다회선", "기업 오피스넷", "전 통신사 비교"]
-      },
-      chungcheong: {
-        title: "충청·대전·세종",
-        tag: "본사 직할 거점 · 빠른 출동",
-        desc: "한성정보통신 본사가 위치한 핵심 거점 권역으로, 원룸·모텔·공장·사무실 현장 상담과 구내공사 실사가 가장 빠르게 진행됩니다.",
-        chips: ["본사 거점 권역", "원룸·공장·모텔", "현장 실사·시공"]
-      },
-      gangwon: {
-        title: "강원권",
-        tag: "숙박·펜션 다회선",
-        desc: "펜션·모텔·리조트 등 숙박업소 TV+인터넷 다회선과 500M·1G 객실 와이파이 구축 이력이 풍부한 권역입니다.",
-        chips: ["펜션·모텔 TV+인터넷", "객실 Wi-Fi 최적화", "LG·SK·KT·스카이"]
-      },
-      jeolla: {
-        title: "전라·광주권",
-        tag: "원룸·숙박·기업 다회선",
-        desc: "대학가 원룸·빌라 다회선부터 모텔·공장 기업 회선까지 LG U+ 주력 및 전 통신사 조건으로 꾸준히 개통되고 있습니다.",
-        chips: ["대학가 원룸 다회선", "모텔 단체형 TV", "기업·소호 회선"]
-      },
-      gyeongbuk: {
-        title: "대구·경북권",
-        tag: "모텔·공장·기업 회선",
-        desc: "산업단지 공장·사무실 기업인터넷과 모텔·원룸 다회선 개통 이력이 넓게 분포한 권역입니다.",
-        chips: ["공장·기업 인터넷", "모텔·원룸 다회선", "LG U+ · KT · SK"]
-      },
-      gyeongnam: {
-        title: "부산·울산·경남권",
-        tag: "숙박·오피스텔 다회선",
-        desc: "해안가 숙박시설·모텔·오피스텔 다회선과 소호 매장 인터넷 개통이 활발한 권역입니다.",
-        chips: ["모텔·호텔 다회선", "오피스텔·원룸", "소호 매장 인터넷"]
-      },
-      jeju: {
-        title: "제주권",
-        tag: "펜션·게스트하우스·호텔",
-        desc: "게스트하우스·펜션·중소형 호텔 객실 인터넷+TV 다회선 및 스카이라이프 연계 시공이 가능합니다.",
-        chips: ["게스트하우스·펜션", "객실 다회선 TV", "스카이라이프·LG·KT"]
-      }
+  /* 손가락 X-RAY 다회선 절약 투시경 인터랙션 */
+  (function initXrayCard() {
+    var box = $("xrayBox");
+    if (!box) return;
+    var roomPresets = {
+      12: { basePer: 45100, saveMonthly: 163900, label: "12실 기준 · SKB 다회선(500M+TV) 적용" },
+      20: { basePer: 45100, saveMonthly: 258500, label: "20실 숙박 기준 · SKB 다회선(500M+TV) 적용" },
+      30: { basePer: 45100, saveMonthly: 368500, label: "30실 숙박 기준 · SKB 다회선(500M+TV) 적용" }
     };
-    var PINS = [
-      // 수도권 (LG 중심 빽빽하게 + SK/KT)
-      { r: "sudogwon", c: "lg", x: 124, y: 66 }, { r: "sudogwon", c: "lg", x: 138, y: 74 }, { r: "sudogwon", c: "lg", x: 148, y: 64 },
-      { r: "sudogwon", c: "lg", x: 112, y: 84 }, { r: "sudogwon", c: "lg", x: 132, y: 90 }, { r: "sudogwon", c: "lg", x: 152, y: 86 },
-      { r: "sudogwon", c: "lg", x: 164, y: 74 }, { r: "sudogwon", c: "lg", x: 142, y: 106 }, { r: "sudogwon", c: "lg", x: 122, y: 112 },
-      { r: "sudogwon", c: "lg", x: 158, y: 112 }, { r: "sudogwon", c: "sk", x: 128, y: 78 }, { r: "sudogwon", c: "sk", x: 154, y: 98 },
-      { r: "sudogwon", c: "kt", x: 118, y: 98 }, { r: "sudogwon", c: "kt", x: 146, y: 80 }, { r: "sudogwon", c: "lg", x: 168, y: 94 },
-      { r: "sudogwon", c: "lg", x: 110, y: 102 }, { r: "sudogwon", c: "lg", x: 136, y: 122 }, { r: "sudogwon", c: "lg", x: 150, y: 124 }, { r: "sudogwon", c: "sk", x: 140, y: 60 },
-      // 충청
-      { r: "chungcheong", c: "lg", x: 118, y: 148 }, { r: "chungcheong", c: "lg", x: 134, y: 156 }, { r: "chungcheong", c: "lg", x: 152, y: 152 },
-      { r: "chungcheong", c: "lg", x: 108, y: 168 }, { r: "chungcheong", c: "lg", x: 144, y: 174 }, { r: "chungcheong", c: "lg", x: 166, y: 168 },
-      { r: "chungcheong", c: "lg", x: 184, y: 158 }, { r: "chungcheong", c: "lg", x: 156, y: 194 }, { r: "chungcheong", c: "lg", x: 128, y: 192 },
-      { r: "chungcheong", c: "lg", x: 112, y: 184 }, { r: "chungcheong", c: "lg", x: 194, y: 178 }, { r: "chungcheong", c: "lg", x: 170, y: 204 },
-      { r: "chungcheong", c: "sk", x: 174, y: 186 }, { r: "chungcheong", c: "sk", x: 124, y: 164 }, { r: "chungcheong", c: "kt", x: 148, y: 164 },
-      // 강원
-      { r: "gangwon", c: "lg", x: 198, y: 68 }, { r: "gangwon", c: "lg", x: 222, y: 58 }, { r: "gangwon", c: "lg", x: 244, y: 76 },
-      { r: "gangwon", c: "lg", x: 214, y: 96 }, { r: "gangwon", c: "lg", x: 258, y: 102 }, { r: "gangwon", c: "lg", x: 234, y: 118 },
-      { r: "gangwon", c: "sk", x: 204, y: 114 }, { r: "gangwon", c: "kt", x: 246, y: 88 },
-      // 전라
-      { r: "jeolla", c: "lg", x: 118, y: 232 }, { r: "jeolla", c: "lg", x: 138, y: 246 }, { r: "jeolla", c: "lg", x: 104, y: 262 },
-      { r: "jeolla", c: "lg", x: 130, y: 278 }, { r: "jeolla", c: "lg", x: 154, y: 274 }, { r: "jeolla", c: "lg", x: 114, y: 304 },
-      { r: "jeolla", c: "lg", x: 144, y: 312 }, { r: "jeolla", c: "lg", x: 162, y: 302 }, { r: "jeolla", c: "sk", x: 122, y: 254 },
-      { r: "jeolla", c: "kt", x: 136, y: 296 },
-      // 경북
-      { r: "gyeongbuk", c: "lg", x: 232, y: 164 }, { r: "gyeongbuk", c: "lg", x: 258, y: 156 }, { r: "gyeongbuk", c: "lg", x: 278, y: 176 },
-      { r: "gyeongbuk", c: "lg", x: 242, y: 194 }, { r: "gyeongbuk", c: "lg", x: 224, y: 214 }, { r: "gyeongbuk", c: "lg", x: 264, y: 214 },
-      { r: "gyeongbuk", c: "lg", x: 282, y: 226 }, { r: "gyeongbuk", c: "sk", x: 248, y: 226 }, { r: "gyeongbuk", c: "kt", x: 268, y: 192 },
-      // 경남
-      { r: "gyeongnam", c: "lg", x: 208, y: 268 }, { r: "gyeongnam", c: "lg", x: 234, y: 274 }, { r: "gyeongnam", c: "lg", x: 258, y: 268 },
-      { r: "gyeongnam", c: "lg", x: 278, y: 278 }, { r: "gyeongnam", c: "lg", x: 222, y: 302 }, { r: "gyeongnam", c: "lg", x: 254, y: 304 },
-      { r: "gyeongnam", c: "lg", x: 198, y: 306 }, { r: "gyeongnam", c: "sk", x: 242, y: 288 }, { r: "gyeongnam", c: "kt", x: 268, y: 292 },
-      // 제주
-      { r: "jeju", c: "lg", x: 92, y: 394 }, { r: "jeju", c: "lg", x: 110, y: 392 }, { r: "jeju", c: "lg", x: 122, y: 398 },
-      { r: "jeju", c: "kt", x: 102, y: 404 }, { r: "jeju", c: "sk", x: 82, y: 400 }
-    ];
-    var COLORS = { lg: "#EC4899", sk: "#FF5A2C", kt: "#38BDF8" };
-    var activeReg = "sudogwon";
-    var activeCarrier = "all";
-
-    function renderPins() {
-      var html = "";
-      PINS.forEach(function (p) {
-        var matchReg = !activeReg || p.r === activeReg;
-        var matchCar = activeCarrier === "all" || p.c === activeCarrier;
-        var dim = !(matchReg && matchCar);
-        var col = COLORS[p.c] || "#EC4899";
-        html += '<g class="kmap-pin' + (dim ? " is-dim" : "") + '" data-kmap-pin-reg="' + p.r + '">';
-        if (!dim && p.r === activeReg) {
-          html += '<circle class="kmap-pin-pulse" cx="' + p.x + '" cy="' + p.y + '" r="3.2" fill="' + col + '"/>';
-        }
-        // 클립/핀 머리 모양 (위 동그란 헤드 + 아래 뾰족한 침)
-        html += '<path d="M' + p.x + "," + (p.y + 1) + " L" + (p.x - 3.6) + "," + (p.y - 6.5) + " A3.8,3.8 0 1,1 " + (p.x + 3.6) + "," + (p.y - 6.5) + ' Z" fill="' + col + '" stroke="#070D19" stroke-width="0.9"/>';
-        html += '<circle cx="' + p.x + '" cy="' + (p.y - 7.5) + '" r="1.3" fill="#fff"/>';
-        html += "</g>";
-      });
-      pinsG.innerHTML = html;
-      pinsG.querySelectorAll("[data-kmap-pin-reg]").forEach(function (el) {
-        el.addEventListener("click", function () { selectRegion(el.getAttribute("data-kmap-pin-reg")); });
+    function applyXrayPreset(n) {
+      var p = roomPresets[n] || roomPresets[12];
+      var baseM = p.basePer * n;
+      var diff = baseM - p.saveMonthly;
+      if ($("xrayBaseMonthly")) $("xrayBaseMonthly").textContent = fmt(baseM) + "원";
+      if ($("xrayBasePerRoom")) $("xrayBasePerRoom").textContent = fmt(p.basePer) + "원";
+      if ($("xrayBase3yr")) $("xrayBase3yr").textContent = fmt(baseM * 36) + "원";
+      if ($("xraySaveMonthly")) $("xraySaveMonthly").textContent = fmt(p.saveMonthly) + "원";
+      if ($("xraySaveDiff")) $("xraySaveDiff").textContent = "-" + fmt(diff) + "원/월";
+      if ($("xraySave3yr")) $("xraySave3yr").textContent = fmt(diff * 36) + "원 절약";
+      if ($("xraySaveNote")) $("xraySaveNote").textContent = p.label + " · 아래 계산기에서 5사 비교 가능";
+      box.querySelectorAll("[data-xray-n]").forEach(function (b) {
+        b.setAttribute("aria-pressed", Number(b.getAttribute("data-xray-n")) === Number(n) ? "true" : "false");
       });
     }
-
-    function selectRegion(regKey) {
-      if (!REGIONS[regKey]) return;
-      activeReg = regKey;
-      var info = REGIONS[regKey];
-      if ($("kmapRegTitle")) $("kmapRegTitle").textContent = info.title;
-      if ($("kmapRegTag")) $("kmapRegTag").textContent = info.tag;
-      if ($("kmapRegDesc")) $("kmapRegDesc").textContent = info.desc;
-      if ($("kmapRegChips")) $("kmapRegChips").innerHTML = info.chips.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
-      svg.querySelectorAll(".kmap-reg-shape").forEach(function (el) {
-        el.classList.toggle("is-active", el.getAttribute("data-kmap-reg") === regKey);
-      });
-      document.querySelectorAll("#koreaMapRegBtns [data-kmap-reg]").forEach(function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-kmap-reg") === regKey ? "true" : "false");
-      });
-      renderPins();
+    function moveLens(clientX, clientY) {
+      var rect = box.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      var y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      box.style.setProperty("--mx", Math.round((x / rect.width) * 100) + "%");
+      box.style.setProperty("--my", Math.round((y / rect.height) * 100) + "%");
     }
-
-    svg.querySelectorAll(".kmap-reg-shape").forEach(function (el) {
-      el.addEventListener("click", function () { selectRegion(el.getAttribute("data-kmap-reg")); });
+    box.addEventListener("pointermove", function (e) {
+      if (!box.classList.contains("is-full")) moveLens(e.clientX, e.clientY);
     });
-    document.querySelectorAll("#koreaMapRegBtns [data-kmap-reg]").forEach(function (btn) {
-      btn.addEventListener("click", function () { selectRegion(btn.getAttribute("data-kmap-reg")); });
+    box.addEventListener("pointerdown", function (e) {
+      if (e.target && e.target.closest && e.target.closest("button")) return;
+      if (!box.classList.contains("is-full")) moveLens(e.clientX, e.clientY);
     });
-    document.querySelectorAll("[data-kmap-carrier]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeCarrier = btn.getAttribute("data-kmap-carrier") || "all";
-        document.querySelectorAll("[data-kmap-carrier]").forEach(function (b) {
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
-        renderPins();
+    box.querySelectorAll("[data-xray-n]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        applyXrayPreset(Number(btn.getAttribute("data-xray-n")));
       });
     });
-    selectRegion("sudogwon");
+    var tBtn = $("xrayToggleBtn");
+    if (tBtn) {
+      tBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var full = box.classList.toggle("is-full");
+        tBtn.textContent = full ? "투시경으로 다시 보기" : "전체 투시 보기";
+      });
+    }
+    applyXrayPreset(12);
   })();
   if (typeof window !== "undefined" && !window.__HS_TEST__) {
     try { setTimeout(function () { trackVisitEvent("visit"); }, 600); } catch (e) {}
