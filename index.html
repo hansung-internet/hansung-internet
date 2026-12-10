@@ -3230,7 +3230,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
    고객용 랜딩은 고객 모드에서만 보이고, 업무 모드에서는
    그 역할이 실제로 쓰는 화면만 남깁니다. (DOM 은 그대로 유지)
    ============================================================ */
-body.is-work-mode main > section:not(#quote){display:none !important}
+body.is-work-mode main > section:not(#quote):not(#adminPanel){display:none !important}
 body.is-work-mode .callbar{display:none !important}
 body.is-work-mode .aiw{display:none !important}
 body.is-work-mode .live-ticker{display:none !important}
@@ -3248,7 +3248,7 @@ body.is-work-mode #quote > .wrap{display:flex;flex-direction:column}
 body.work-sales #staffArea{order:2;margin-top:0}
 body.is-work-mode #presetStrip{order:3;margin-top:14px}
 body.is-work-mode #calcShell{order:4;margin-top:14px}
-body.work-admin #adminPanel{order:2;margin-top:0}
+body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:0 16px;display:block !important}
 body.work-admin #staffArea{display:none !important}
 
 #workHead{display:none}
@@ -19722,7 +19722,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T23:04:54+09:00";
+  var BUILD_VERSION = "2026-12-10T23:10:04+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
