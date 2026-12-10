@@ -19308,7 +19308,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T10:01:53+09:00";
+  var BUILD_VERSION = "2026-12-10T10:14:29+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -20706,7 +20706,7 @@ body.is-work-mode #workHead{display:block}
     }
     return {
       ok: true, kind: "greeting",
-      text: "안녕하세요 😊 한성정보통신 AI 상담 비서예요. 요금은 계산기에서 바로 확인하실 수 있고, 제게 편하게 물어보셔도 됩니다.\n" + (ask || ""),
+      text: "안녕하세요 😊 한성정보통신 AI 상담 비서예요. 건물 종류와 객실 수만 알려 주시면 맞춤 설계와 지원금까지 상담에서 정확히 확정해 드려요. 제게 편하게 물어보셔도 됩니다.\n" + (ask || ""),
       actions: []
     };
   }
@@ -20818,9 +20818,69 @@ body.is-work-mode #workHead{display:block}
     var intro = lead ? lead + " 조건으로 보고 있어요. " : "";
     return {
       ok: true, kind: "fallback",
-      text: one + intro + "편하게 말씀해 주실래요. " + (ask || "요금은 계산기에서 바로 확인하실 수 있어요."),
+      text: one + intro + "편하게 말씀해 주실래요. " + (ask || "요금은 건물 정보를 주시면 상담에서 확정해 드려요."),
       actions: []
     };
+  }
+
+  /* ============================================================
+     고객 AI — 단가·요금은 채팅에서 숫자로 풀지 않고 '현장 조건 상담'으로 확정합니다.
+     (본사·협력점·파트너 AI와 답이 겹치지 않게, 고객 창은 상담 유도 전용)
+     ============================================================ */
+  var AI_PRICE_CONSULT_TEXT = "건물 유형(원룸·숙박·오피스텔), 객실 수, 넷플릭스 등 OTT 필요 여부에 따라 맞춤 설계와 지원금이 달라지기 때문에, 정확한 최종 요금과 지원금은 현장 조건 상담을 통해 확정해 드립니다. 아래 [상담 신청하기]로 건물 정보만 남겨 주시면 바로 안내해 드릴게요.";
+
+  function aiProductLabelOf(tab) {
+    if (tab === "soho" || AI_CTX.type === "soho") return "상품은 소호(SOHO · 상가·매장·사무실)예요.";
+    var type = (AI_CTX.type && AI_CTX.type !== "soho") ? AI_CTX.type : (AI_LEAD.btype || "");
+    if (type === "stay" || type === "gosiwon") return "상품은 기업 다회선(모텔·호텔·펜션·고시원 · 보증보험 필수)이에요.";
+    if (type) return "상품은 홈 다회선(원룸·빌라)이에요.";
+    return "";
+  }
+
+  function aiPriceConsultAnswer(query, tab) {
+    var t = aiNorm(query || "");
+    var lines = [];
+    if (/비싸|부담|고민|망설/.test(t)) lines.push("요금이 부담되실 수 있어요 😊");
+    var product = aiProductLabelOf(tab);
+    if (product) lines.push(product);
+    var lead = "";
+    try { lead = aiLeadLabel(); } catch (e) { lead = ""; }
+    lines.push((lead ? lead + " 조건으로 보고 있어요. " : "") + AI_PRICE_CONSULT_TEXT);
+    var type = AI_CTX.type || AI_LEAD.btype || "";
+    if (tab !== "soho" && type !== "stay" && type !== "gosiwon") {
+      lines.push("추천은 LG U+ → KT → SK브로드밴드 순서로 보고 있어요. " + LG_PICK_LINE);
+    }
+    var ask = "";
+    try { ask = aiLeadAskLine(); } catch (e) { ask = ""; }
+    if (ask) lines.push(ask);
+    return {
+      ok: true, kind: "consult",
+      text: lines.join("\n"),
+      actions: [aiConsultAction((tab === "soho") ? "soho" : (AI_CTX.type || AI_LEAD.btype || "multi"))]
+    };
+  }
+
+  function aiPriceFactorsText() {
+    return "요금이 달라지는 이유입니다.\n" +
+      "· 건물 유형(원룸·숙박·오피스텔)에 따라 상품과 회선 구성이 달라집니다.\n" +
+      "· 객실 수에 따라 인터넷 회선과 TV 대수가 정해집니다 (인터넷 1회선당 TV 8대 · 1:8).\n" +
+      "· 넷플릭스 등 OTT를 보시면 셋탑·TV 등급이 달라져 요금이 달라집니다.\n" +
+      "· 약정 기간과 현장 조건(구내 배선·공사)에 따라 지원금이 달라집니다.\n" +
+      "그래서 채팅에서는 금액을 지어내지 않고, 현장 조건을 확인한 상담에서 확정해 드립니다.\n" +
+      AI_PRICE_CONSULT_TEXT;
+  }
+
+  function aiPriceDetailText() {
+    return "설계는 이렇게 나뉩니다.\n" +
+      "· 원룸·빌라 — 홈 다회선(인터넷+TV 기본)\n" +
+      "· 모텔·호텔·펜션·고시원 — 기업 다회선(LG U+ · 보증보험 필요)\n" +
+      "· 사무실·매장·공장 — 소호·오피스넷(속도·고정IP·회선 수)\n" +
+      AI_PRICE_CONSULT_TEXT;
+  }
+
+  function aiPriceOtherText() {
+    return "다른 통신사로도 비교해 드릴 수 있어요. 다만 통신사별로 회선 구성과 지원금이 달라서, 지금 조건에서 어느 쪽이 유리한지는 상담에서 숫자로 비교해 드리는 게 정확합니다.\n" +
+      AI_PRICE_CONSULT_TEXT;
   }
 
   /* 요금을 물었는데 아직 어떤 건물인지도 모를 때 — 숫자를 지어내지 않고 계산기로 안내 */
@@ -21077,54 +21137,41 @@ body.is-work-mode #workHead{display:block}
         };
       }
       if (AI_CTX.type === "soho") {
-        var sq = aiSohoQuote(aiCond());
         return {
-          ok: true, kind: "info",
-          text: "소호 요금이 이렇게 나오는 이유입니다.\n· 회선 " + sq.qty + "개 × 상품 단가로 계산하고, 부가세를 포함해 표시합니다.\n· TV·전화·CCTV를 더하면 각 단가가 따로 붙습니다.\n· 기업 회선은 보증보험이 필요할 수 있습니다.\n지금 " + sq.qty + "회선 기준 월 " + won(sq.d.total) + "입니다.",
-          actions: aiActions("soho", { type: "soho", lines: sq.qty }, "soho")
+          ok: true, kind: "consult",
+          text: "소호 요금이 달라지는 이유입니다.\n· 회선 수에 따라 상품 단가가 곱해지고, TV·전화·CCTV를 더하면 각각 따로 붙습니다.\n· 속도와 고정IP 여부, 기업 보증보험 발급 조건에 따라 달라집니다.\n" + AI_PRICE_CONSULT_TEXT,
+          actions: [aiConsultAction("soho")]
         };
       }
-      var q = aiMultiQuote(aiCond());
-      var lines = ["요금이 이렇게 나오는 이유입니다.",
-        "· 회선 구성: 인터넷 1회선당 TV 8대(1:8) 기준이라 " + q.n + "실이면 인터넷 " + Math.ceil(q.n / 8) + "회선 + TV " + q.n + "대입니다.",
-        "· TV 등급(실속형·기본형·프리미엄)과 약정(3년·5년)에 따라 호실당 요금이 달라집니다.",
-        "· LG U+는 설치비 무상(공사비 포함)이라 초기 비용이 없고, SK·KT는 설치비가 따로 있습니다.",
-        "· 지금 조건(" + aiCondLabel(q) + ")에서 가장 저렴한 곳은 " + q.res[0].name + " " + won(q.res[0].monthly) + "입니다."];
-      return { ok: true, kind: "info", text: lines.join("\n"), actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type) };
+      return {
+        ok: true, kind: "consult",
+        text: aiPriceFactorsText(),
+        actions: [aiConsultAction(AI_CTX.type || AI_LEAD.btype || "multi")]
+      };
     }
     /* 더 자세히 — 통신사별 호실당·설치비까지 */
     if (aiIsDetail(t)) {
       if (AI_CTX.product === "officenet") return aiOfficenetAnswer({});
-      if (AI_CTX.type === "soho") return aiSohoAnswer(aiCond());
-      var q2 = aiMultiQuote(aiCond());
-      var out = ["자세히 보시면 (" + aiCondLabel(q2) + " · VAT 포함)", "· 인터넷 " + Math.ceil(q2.n / 8) + "회선 · TV " + q2.n + "대 구성입니다."];
-      var ord = q2.res.slice().sort(function (a, b) { return ((CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9) - ((CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9); });
-      for (var i = 0; i < ord.length; i++) out.push("· " + ord[i].name + ": 월 " + won(ord[i].monthly) + " · 호실당 " + won(ord[i].perRoom) + " · 설치비 " + (ord[i].install === 0 ? "무상" : won(ord[i].install)));
-      out.push("· 지원금(사은품)은 조건에 따라 달라서 상담에서 확정해 드립니다.");
-      out.push("· 세입자 안내문·설치 일정까지 함께 준비해 드려요.");
-      return { ok: true, kind: "info", text: out.join("\n"), actions: aiActions("multi", { type: q2.type, rooms: q2.n, speed: q2.speed, term: q2.term }, q2.type) };
+      return {
+        ok: true, kind: "consult",
+        text: aiPriceDetailText(),
+        actions: [aiConsultAction(AI_CTX.type || AI_LEAD.btype || "multi")]
+      };
     }
-    /* 그럼 다른 건? — 다른 통신사 비교 */
+    /* 그럼 다른 건? — 다른 통신사 비교도 상담에서 숫자로 */
     if (aiIsOther(t)) {
-      if (AI_CTX.type === "soho") {
-        var s2 = aiSohoAnswer(aiCond());
-        s2.text = "다른 상품도 이어서 볼 수 있어요.\n" + s2.text;
-        return s2;
-      }
-      var q3 = aiMultiQuote(aiCond());
-      var lines2 = ["다른 통신사도 같은 조건(" + aiCondLabel(q3) + ")으로 계산했습니다."];
-      var ord2 = q3.res.slice().sort(function (a, b) { return ((CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9) - ((CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9); });
-      for (var j = 0; j < ord2.length; j++) lines2.push("· " + ord2[j].name + ": 월 " + won(ord2[j].monthly) + " · 호실당 " + won(ord2[j].perRoom));
-      lines2.push("추천은 설치비 무상인 LG U+이고, 최저가는 " + q3.res[0].name + "입니다.");
-      return { ok: true, kind: "info", text: lines2.join("\n"), actions: aiActions("multi", { type: q3.type, rooms: q3.n, speed: q3.speed, term: q3.term }, q3.type) };
+      return {
+        ok: true, kind: "consult",
+        text: aiPriceOtherText(),
+        actions: [aiConsultAction(AI_CTX.type || AI_LEAD.btype || "multi")]
+      };
     }
     return null;
   }
 
   function aiBuildAnswer(query) {
     var t = aiNorm(query);
-    aiMergeLead(aiLeadFromQuery(query));
-    /* 가정용(1가구) 문의 — 사이트는 다회선·기업만 다룹니다 */
+    aiMergeLead(aiLeadFromQuery(query));    /* 가정용(1가구) 문의 — 사이트는 다회선·기업만 다룹니다 */
     if (/가정용|아파트|주택|우리\s*집|자취|신혼|1\s*가구|한\s*가구/.test(t) &&
         !/다회선|원룸|모텔|호텔|펜션|고시원|오피스텔|사무실|매장|소호|오피스넷|세대|호실|실\b/.test(t)) {
       return aiHomeMovedAnswer();
@@ -21144,7 +21191,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function aiFlowStep(t, query) {
-    var asksMoney = /얼마|요금|가격|비용|견적|계산/.test(t);
+    var asksMoney = /얼마|요금|가격|비용|단가|견적|계산/.test(t);
     /* 금액·추천·비교를 직접 물으면 계산 결과를 우선해 드립니다 (대화형 흐름은 그런 문의를 가로지지 않음) */
     if (asksMoney || /추천|비교|골라|어때|어떤게|나을까/.test(t)) return null;
     /* 이미 계산 조건으로 대화 중이면 계산기를 그대로 이어 갑니다 */
@@ -21192,7 +21239,7 @@ body.is-work-mode #workHead{display:block}
     var asksPartner = /협력점|수수료|정산|추천인|소개비/.test(t);
     var asksTime = /언제|며칠|얼마나 걸|기사|설치 ?일정|주말/.test(t);
     var asksInstallFee = /설치비|설치 ?비용/.test(t);
-    var asksPrice = /얼마|요금|가격|비용|견적|계산|한\s*달|월요금|부담/.test(t);
+    var asksPrice = /얼마|요금|가격|비용|단가|요금표|가격표|견적|계산|한\s*달|월요금|부담/.test(t);
     var asksSupport = /지원금|사은품|할인|비싸|고민|현금/.test(t);
     var asksArea = /서울|경기|인천|천안|아산|부산|대구|대전|광주|울산|제주|세종|충남|충북|전남|전북|경남|경북|강원|지방|전국|출장|설치 ?가능/.test(t);
     var asksConsult = /상담|전화|연락|문의|번호/.test(t);
@@ -21215,21 +21262,9 @@ body.is-work-mode #workHead{display:block}
     var tab = (AI_CTX.type === "soho") ? "soho" : "multi";
     if (asksTime && !hasCond && !asksPrice && !asksInstallFee) return aiInstallTimeAnswer();
     if (asksArea && !hasCond && !asksPrice) return aiAreaAnswer(query);
-    /* 어떤 건물인지도 모른 채 요금부터 물으면 계산기로 안내 (숫자를 지어내지 않습니다) */
-    if (asksPrice && !hasCond && !asksInstallFee && !asksSupport && !AI_LEAD.btype) return aiCalcFirstAnswer();
-
-    if (tab === "soho") {
-      if (hasCond || asksPrice || asksInstallFee || asksSupport) {
-        var sohoRes = aiSohoAnswer(aiCond());
-        if (asksSupport) return aiSupportAnswer(query);
-        return sohoRes;
-      }
-    } else if (hasCond || asksPrice || asksInstallFee || asksSupport) {
-      if (asksSupport && !hasCond) return aiSupportAnswer(query);
-      var note = "";
-      if (asksInstallFee) note = "설치비는 위 금액이 1회성이고, LG U+는 공사비 포함 무상입니다.";
-      return aiQuoteAnswer(aiCond(), focus, note);
-    }
+    /* 고객 AI는 요금·단가·지원금을 채팅에 표로 풀지 않습니다.
+       상품만 구분해 알려 드리고, 최종 금액은 현장 조건 상담에서 확정합니다. */
+    if (asksPrice || asksSupport || asksInstallFee || hasCond) return aiPriceConsultAnswer(query, tab);
 
     if (asksConsult) return aiContactAnswer();
     return aiFallbackAnswer(query);
@@ -22326,14 +22361,15 @@ body.is-work-mode #workHead{display:block}
     if (!carrierKey || carrierKey === "kt") lines.push("· KT 협력점 수수료 " + won(num(s.kt && s.kt.commission)) + "/실");
     if (!carrierKey || carrierKey === "sk") lines.push("· SK 협력점 수수료 " + (num(s.sk && s.sk.commission) > 0 ? won(num(s.sk.commission)) + "/실" : "추후 확인(미정)"));
     lines.push("· 공통: 다회선은 인터넷 1회선당 TV 8대(1:8) · 설치비 LG U+ 무상 · 소호는 정상가 기준입니다.");
+    lines.push("· 본사 원가 관점: 협력점 수수료(VAT 별도 · 개통 시 1회 지급)과 설치·구내공사비가 원가이고, 고객 월 요금은 VAT 포함입니다.");
     return lines;
   }
 
   function adminPermText() {
     var tabText = "";
-    try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).join(" · ") : ""; } catch (e) { tabText = ""; }
+    try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).map(adminTabLabel).join(" · ") : ""; } catch (e) { tabText = ""; }
     return "권한은 두 가지로 나뉩니다.\n" +
-      "· 0701 — 대표 전용 통합 코드. 협력점·파트너·본사 어느 창에 넣어도 들어가고, 본사 정산 계정으로 들어오면 접수·정산 감독·파트너 정산·물량 비교만 열립니다.\n" +
+      "· 0701 — 본사 창 정산 전용 코드. 본사 창에서 정산 계정으로 들어가면 접수·정산 감독·파트너 정산·물량 비교 3개 탭만 열립니다.\n" +
       "· 마스터 코드 — 협력점 관리·단가표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
       (tabText ? "· " + tabText + "\n" : "") +
       "협력점은 이름 + 고유코드로 들어오고, 코드는 [협력점 관리]에서 재발급할 수 있습니다. 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.";
@@ -22620,6 +22656,7 @@ body.is-work-mode #workHead{display:block}
       "· 지급액(공급가): " + won(net),
       "· 3.3% 원천징수 → 실입금 " + won(p33),
       "· 세금계산서 발행(+10% VAT) → " + won(net) + " + VAT " + won(pVat - net) + " = " + won(pVat)];
+    lines.push("· 회선 구성: 인터넷 1회선당 TV 8대(1:8)라 " + rooms + "실이면 인터넷 " + Math.ceil(rooms / 8) + "회선 + TV " + rooms + "대입니다.");
     if (detail) {
       lines.push("· 계산 근거: [단가표]의 " + aiCarrierLabel(carrier) + " 협력점 수수료 " + won(per) + "/실을 실수만큼 곱했습니다.");
       lines.push("· 본사 대면계약이면 실당 " + won(num(CONFIG.sales.hqVisitDeductPerRoom)) + "원이 차감되고, 구내공사비를 협력점이 부담하면 그만큼 더 빠집니다.");
@@ -22686,6 +22723,24 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      파트너 AI — 정산 금액·검수·단가 비교를 대화로 이어서.
      ============================================================ */
+  /* ============================================================
+     파트너 AI — 상부점 정산 관점 (공급가·부가세·총 정산금·기입금·미수금·검수)
+     ============================================================ */
+  function partnerSupplyText() {
+    var up = { due: 0, left: 0, paid: 0 };
+    try { up = upstreamSummary() || up; } catch (e) { up = { due: 0, left: 0, paid: 0 }; }
+    var due = num(up.due), paid = num(up.paid);
+    var vat = Math.round(due * 0.1);
+    return "상부점 정산 기준으로 보시면 이렇습니다.\n" +
+      "· 공급가: 본사 단가표 기준으로 계산한 금액 — 정산서에 적는 금액\n" +
+      "· 부가세: 공급가의 10% (세금계산서 발행분)\n" +
+      "· 총 정산금 = 공급가 + 부가세\n" +
+      "· 기입금 = 이미 받은 금액 · 잔여 미수금 = 총 정산금 − 기입금\n" +
+      "· 지금 배정 건: 공급가 합계 " + won(due) + " · 부가세 " + won(vat) + " · 총 정산금 " + won(due + vat) + "\n" +
+      "· 입금완료 " + won(paid) + " · 잔여 미수금 " + won(Math.max(0, num(up.left))) + "\n" +
+      "금액이 본사 단가와 다르면 검수에서 빨간 안내가 뜨니, 정산서·세금계산서 증빙과 함께 확인하세요.";
+  }
+
   function partnerAiReply(q) {
     var t = aiNorm(q);
     var ctx = roleCtx("partner");
@@ -22738,7 +22793,8 @@ body.is-work-mode #workHead{display:block}
     }
 
     if (/체크|검수|증빙|누락|개통/.test(t)) { ctx.topic = "check"; return partnerCheckText(aiIsDetail(t)); }
-    if (/단가|비교|본사|불일치/.test(t)) { ctx.topic = "compare"; return partnerCompareText(aiIsDetail(t)); }
+    if (/비교|불일치/.test(t)) { ctx.topic = "compare"; return partnerCompareText(aiIsDetail(t)); }
+    if (/단가|공급가|부가세|vat|총\s*정산|단가표/.test(t)) { ctx.topic = "compare"; return partnerSupplyText(); }
     if (/미수|남은|잔금|받을|정산금/.test(t)) {
       ctx.topic = "money";
       var rows = agencyLeads(), due = 0, paidSum = 0;
