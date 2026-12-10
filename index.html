@@ -19308,7 +19308,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T09:48:25+09:00";
+  var BUILD_VERSION = "2026-12-10T09:52:49+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22310,21 +22310,21 @@ body.is-work-mode #workHead{display:block}
     function add(k, txt) { if (!carrierKey || carrierKey === k) lines.push(txt); }
     var lg = m.lg || {};
     var i500 = (lg.inet && lg.inet["500M"]) || {};
-    add("lg", "· LG U+ 홈 다회선 500M — 3년 " + won(i500[3]) + "원/회선 · 5년 " + won(i500[5]) + "원/회선 (VAT 별도) · TV 실속형 3년 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][0] : 0)) + "원/실 · 추가 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][1] : 0)) + "원/실 · 4K4 셋탑 " + won(num(lg.stb)) + "원/실");
+    add("lg", "· LG U+ 홈 다회선 500M — 3년 " + won(i500[3]) + "/회선 · 5년 " + won(i500[5]) + "/회선 (VAT 별도) · TV 실속형 3년 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][0] : 0)) + "/실 · 추가 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][1] : 0)) + "/실 · 4K4 셋탑 " + won(num(lg.stb)) + "/실");
     var biz = m.lgBiz || {};
-    add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "원/회선 · IPTV " + won(num(biz.iptv)) + "원/실 · 4K 셋탑 " + won(num(biz.stb4k)) + "원/실 (VAT 별도)");
+    add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "/회선 · IPTV " + won(num(biz.iptv)) + "/실 · 4K 셋탑 " + won(num(biz.stb4k)) + "/실 (VAT 별도)");
     var kt = m.kt || {};
-    add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "원/회선 · TV 메인 " + won(num(kt.tvMain)) + "원/실 · 추가 " + won(num(kt.tvAdd)) + "원/실 (30회선↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + "원 · 객실 Wi-Fi " + won(num(kt.wifi)) + "원/실");
+    add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "/회선 · TV 메인 " + won(num(kt.tvMain)) + "/실 · 추가 " + won(num(kt.tvAdd)) + "/실 (30회선↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + " · 객실 Wi-Fi " + won(num(kt.wifi)) + "/실");
     var sk = m.sk || {};
-    add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "원/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "원/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "원(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)) + "원");
+    add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)));
     var sky = m.sky || {};
-    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "원/회선 · 스카이TV " + won(num(sky.tv)) + "원/실 · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "원/회선 + TV " + won(num(sky.install && sky.install.tv)) + "원/대 (VAT 포함)");
+    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "/회선 · 스카이TV " + won(num(sky.tv)) + "/실 · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "/회선 + TV " + won(num(sky.install && sky.install.tv)) + "/대 (VAT 포함)");
     var hello = m.hello || {};
-    add("hello", "· LG헬로비전 — 인터넷 1G " + won(num(hello.inet)) + "원/회선(160M " + won(num(hello.inet160)) + ") · TV " + won(num(hello.tv)) + "원/실 · 6실당 1회선 · 설치비 무료 (권역 확인 필수)");
+    add("hello", "· LG헬로비전 — 인터넷 1G " + won(num(hello.inet)) + "/회선(160M " + won(num(hello.inet160)) + ") · TV " + won(num(hello.tv)) + "/실 · 6실당 1회선 · 설치비 무료 (권역 확인 필수)");
     var s = (CONFIG && CONFIG.sales) || {};
-    if (!carrierKey || carrierKey === "lg") lines.push("· LG 협력점 수수료 " + won(num(s.lg && s.lg.commission)) + "원/실 (VAT 별도) · 본사 대면계약 차감 " + won(num(s.hqVisitDeductPerRoom)) + "원/실");
-    if (!carrierKey || carrierKey === "kt") lines.push("· KT 협력점 수수료 " + won(num(s.kt && s.kt.commission)) + "원/실");
-    if (!carrierKey || carrierKey === "sk") lines.push("· SK 협력점 수수료 " + (num(s.sk && s.sk.commission) > 0 ? won(num(s.sk.commission)) + "원/실" : "추후 확인(미정)"));
+    if (!carrierKey || carrierKey === "lg") lines.push("· LG 협력점 수수료 " + won(num(s.lg && s.lg.commission)) + "/실 (VAT 별도) · 본사 대면계약 차감 " + won(num(s.hqVisitDeductPerRoom)) + "/실");
+    if (!carrierKey || carrierKey === "kt") lines.push("· KT 협력점 수수료 " + won(num(s.kt && s.kt.commission)) + "/실");
+    if (!carrierKey || carrierKey === "sk") lines.push("· SK 협력점 수수료 " + (num(s.sk && s.sk.commission) > 0 ? won(num(s.sk.commission)) + "/실" : "추후 확인(미정)"));
     lines.push("· 공통: 다회선은 인터넷 1회선당 TV 8대(1:8) · 설치비 LG U+ 무상 · 소호는 정상가 기준입니다.");
     return lines;
   }
