@@ -4975,11 +4975,11 @@ body.is-work-mode #workHead{display:block}
           <div class="lead-field wide"><span>구내공사 여부</span>
             <div class="chips" id="leadConstructionChips" role="group" aria-label="구내공사 여부">
               <button type="button" class="chip" data-lead-construction="none" aria-pressed="true">구내공사 없음</button>
-              <button type="button" class="chip" data-lead-construction="requested" aria-pressed="false">구내공사 요청 (공사비 차감)</button>
+              <button type="button" class="chip" data-lead-construction="requested" aria-pressed="false">구내공사 요청 (현장 실사 후 수수료 차감)</button>
             </div>
-            <p class="lead-fee-note" id="leadConstructionNote" hidden>구내공사 요청 시 본사 확정 공사비 차감 후 정산</p>
+            <p class="lead-fee-note" id="leadConstructionNote" hidden>구내공사는 현장 상황에 따라 달라서 <b>실사 후 확정된 공사비를 수수료에서 차감</b>합니다.</p>
           </div>
-          <label class="lead-field" id="leadConstructionFeeField" hidden><span>구내공사비 (원 · VAT 별도)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="공사비 입력 (예: 500000)"></label>
+          <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
             <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
               <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
@@ -11231,7 +11231,7 @@ body.is-work-mode #workHead{display:block}
     if (s.construction == null) s.construction = 0;
     if ($("leadBaseOut")) $("leadBaseOut").textContent = won(s.base);
     if ($("leadHqOut")) $("leadHqOut").textContent = s.hq > 0 ? "-" + won(s.hq) : "0원";
-    if ($("leadConstructionOut")) $("leadConstructionOut").textContent = s.construction > 0 ? "-" + won(s.construction) : "0원";
+    if ($("leadConstructionOut")) $("leadConstructionOut").textContent = s.construction > 0 ? "-" + won(s.construction) : (LEAD_CONSTRUCTION === "requested" ? "실사 후 차감" : "0원");
     if ($("leadCustomerOut")) $("leadCustomerOut").textContent = won(s.customerFee);
     if ($("leadNetOut")) $("leadNetOut").textContent = won(s.net);
     var taxType = taxModeOf(s.taxType || LEAD_TAX);
@@ -19672,7 +19672,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T16:50:53+09:00";
+  var BUILD_VERSION = "2026-12-10T16:56:55+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
