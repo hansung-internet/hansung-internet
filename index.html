@@ -19535,7 +19535,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T14:24:26+09:00";
+  var BUILD_VERSION = "2026-12-10T14:32:52+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24919,7 +24919,7 @@ body.is-work-mode #workHead{display:block}
 
   /* ---------- 구비서류 가이드 / (관계자) 계약서·서식 다운로드 ---------- */
   var DOC_GUIDE = { carrier: "all", product: "all", join: "all", type: "self" };
-  var DG_REMOTE = { forms: null, settle: null, loading: false };
+  var DG_REMOTE = { forms: null, settle: null, loading: false, loaded: false };
 
   /* 고객 화면 여부 — 고객에게는 가이드만, 다운로드는 관계자만 */
   function docGuideIsStaff() { return MODE !== "customer"; }
@@ -24971,13 +24971,16 @@ body.is-work-mode #workHead{display:block}
     if (typeSel) DOC_GUIDE.type = typeSel.value || "self";
     var cl = docChecklist(DOC_GUIDE.type);
     var docs = contractDocsOf(DOC_GUIDE.carrier, DOC_GUIDE.product, DOC_GUIDE.join);
-    var remote = DG_REMOTE.forms || [];
-    var off = [];
-    if (DOC_GUIDE.carrier === "all") {
-      CONTRACT_CARRIERS.forEach(function (c) { if (OFFICIAL_FORMS[c.key]) off.push({ key: c.key, label: OFFICIAL_FORMS[c.key].label + " (서식실)", url: OFFICIAL_FORMS[c.key].url }); });
-    } else if (OFFICIAL_FORMS[DOC_GUIDE.carrier]) {
-      off.push({ key: DOC_GUIDE.carrier, label: OFFICIAL_FORMS[DOC_GUIDE.carrier].label + " (서식실)", url: OFFICIAL_FORMS[DOC_GUIDE.carrier].url });
-    }
+    var remoteAll = DG_REMOTE.forms || [];
+    var remote = remoteAll.filter(function (f) {
+      var fc = String(f.carrier || "all");
+      var fp = String(f.product || "all");
+      var fj = String(f.join_type || "all");
+      if (DOC_GUIDE.carrier !== "all" && fc !== "all" && fc !== DOC_GUIDE.carrier) return false;
+      if (DOC_GUIDE.product !== "all" && fp !== "all" && fp !== DOC_GUIDE.product) return false;
+      if (DOC_GUIDE.join !== "all" && fj !== "all" && fj !== DOC_GUIDE.join) return false;
+      return true;
+    });
     var remoteItems = remote.map(function (f) {
       return '<div class="dg-item"><div class="dg-meta"><b>' + esc(f.title || f.file_name || "계약서") + "</b><span>" +
         esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
@@ -25001,7 +25004,7 @@ body.is-work-mode #workHead{display:block}
       "</div>" +
       '<div class="dg-cl" id="dgChecklist"><div class="dg-cl-item"><b>필요 서류 · ' + esc(cl.title) + "</b>" +
         cl.items.map(function (it) { return "· " + it; }).join("<br>") + "</div></div>" +
-      '<p class="admin-desc" style="margin-top:12px"><b>계약서 다운로드</b> — ' +
+      '<p class="admin-desc" style="margin-top:12px"><b>계약서 · 신청서 다운로드</b> — ' +
         esc(DOC_GUIDE.carrier === "all" ? "전체 통신사" : carrierLabelOf(DOC_GUIDE.carrier)) + " · " +
         esc(DOC_GUIDE.product === "all" ? "전체 상품" : productLabelOf(DOC_GUIDE.product)) + " · " +
         esc(DOC_GUIDE.join === "all" ? "전체" : joinLabelOf(DOC_GUIDE.join)) + " · " + (docs.length + remote.length) + "건</p>" +
@@ -25015,12 +25018,8 @@ body.is-work-mode #workHead{display:block}
             (c.fileName ? " · " + esc(c.fileName) : (c.url ? " · 링크" : "")) + (c.at ? " · " + esc(c.at) : "") + "</span></div>" +
             (href ? '<a class="btn btn-solid btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener"' + dl + ">다운로드</a>" : "") + "</div>";
         }).join("") : "") +
-        ((remote.length + docs.length) ? "" : '<p class="dg-empty">등록된 계약서가 없습니다. 아래 통신사 공식 서식실에서 받으시거나 본사에 양식 등록을 요청하세요.</p>') +
-        (DG_REMOTE.loading ? '<p class="dg-empty">서버에서 최신 양식을 불러오는 중…</p>' : "") +
+        ((remote.length + docs.length) ? "" : (DG_REMOTE.loading ? '<p class="dg-empty">본사 등록 서류를 불러오는 중…</p>' : '<p class="dg-empty">아직 본사에서 등록한 서류가 없습니다. 본사 [계약서·구비서류 관리]에서 올려 주세요.</p>')) +
       "</div>" +
-      '<div class="dg-off" id="dgOfficial">' + off.map(function (o) {
-        return '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.label) + "<span>공식 사이트 ↗</span></a>";
-      }).join("") + "</div>" +
       '<p class="admin-desc" style="margin-top:14px"><b>정산서 · 정책서</b></p>' +
       '<div class="dg-list" id="dgSettleList">' + (DG_REMOTE.settle && DG_REMOTE.settle.length ? DG_REMOTE.settle.map(function (d) {
         return '<div class="dg-item"><div class="dg-meta"><b>' + esc(d.title || d.file_name || "정산서") + "</b><span>" +
@@ -25028,7 +25027,7 @@ body.is-work-mode #workHead{display:block}
           (d.uploaded_at ? " · " + esc(String(d.uploaded_at).slice(0, 10)) : "") + "</span></div>" +
           (d.file_path ? '<button type="button" class="btn btn-outline btn-sm" data-dg-db="' + esc(d.file_path) + '">다운로드</button>' : "") + "</div>";
       }).join("") : '<p class="dg-empty">내려받을 정산서가 아직 없습니다.</p>') + "</div>" +
-      '<p class="dg-note">계약서 파일은 본사 [계약서·구비서류 관리]에 등록한 양식이고, 파일은 비공개 저장소에 보관되어 권한을 확인한 사람에게만 5분짜리 서명 링크로 전달됩니다. 최종 제출 서류는 통신사 심사 기준에 따라 달라질 수 있습니다.</p>';
+      '<p class="dg-note">본사 [계약서·구비서류 관리]에 올라온 서류만 그대로 표시됩니다. 파일은 비공개 저장소에 보관되어 권한 확인 후 5분짜리 서명 링크로 내려받습니다.</p>';
     ["dgCarrier", "dgProduct", "dgJoin", "dgType"].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener("change", function () { renderDocGuide(); });
@@ -25036,22 +25035,33 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call(body.querySelectorAll("[data-dg-db]"), function (b) {
       b.addEventListener("click", function () { hsdbOpenFile(b.getAttribute("data-dg-db")); });
     });
-    if (!DG_REMOTE.loading) hsdbLoadDocLists();
     return true;
   }
 
-  /* 서버 양식·정산서 목록 */
-  function hsdbLoadDocLists() {
+  /* 서버 양식·정산서 목록 (무한 재렌더 방지를 위해 모달 열 때 1회만 호출) */
+  function hsdbLoadDocLists(force) {
     if (!hsdbOn() || !hsdbHasSession()) return;
+    if (DG_REMOTE.loading) return;
+    if (!force && DG_REMOTE.loaded) return;
     DG_REMOTE.loading = true;
+    var left = 2;
+    function doneOne() {
+      left -= 1;
+      if (left <= 0) {
+        DG_REMOTE.loading = false;
+        DG_REMOTE.loaded = true;
+      }
+      if (MODE !== "customer" && $("docGuideModal") && !$("docGuideModal").hidden) {
+        renderDocGuide();
+      }
+    }
     hsdbCall("hs_forms", { p_token: HSDB.token, p_carrier: null, p_product: null, p_join: null }).then(function (res) {
-      DG_REMOTE.loading = false;
       DG_REMOTE.forms = (res && res.ok && res.rows) ? res.rows : [];
-      if (MODE !== "customer") renderDocGuide();
+      doneOne();
     });
     hsdbCall("hs_settle_docs", { p_token: HSDB.token, p_kind: null }).then(function (res) {
       DG_REMOTE.settle = (res && res.ok && res.rows) ? res.rows : [];
-      if (MODE !== "customer") renderDocGuide();
+      doneOne();
     });
   }
 
@@ -25071,8 +25081,9 @@ body.is-work-mode #workHead{display:block}
   }
 
   function openDocGuide() {
-    renderDocGuide();
     if ($("docGuideModal")) $("docGuideModal").hidden = false;
+    renderDocGuide();
+    if (docGuideIsStaff()) hsdbLoadDocLists(true);
     return true;
   }
   function closeDocGuide() {
