@@ -4975,9 +4975,15 @@ body.is-work-mode #workHead{display:block}
           <div class="lead-field wide"><span>구내공사 여부</span>
             <div class="chips" id="leadConstructionChips" role="group" aria-label="구내공사 여부">
               <button type="button" class="chip" data-lead-construction="none" aria-pressed="true">구내공사 없음</button>
-              <button type="button" class="chip" data-lead-construction="requested" aria-pressed="false">구내공사 요청 (현장 실사 후 수수료 차감)</button>
+              <button type="button" class="chip" data-lead-construction="requested" aria-pressed="false">구내공사 요청 (현장 실사 후 차감)</button>
             </div>
-            <p class="lead-fee-note" id="leadConstructionNote" hidden>구내공사는 현장 상황에 따라 달라서 <b>실사 후 확정된 공사비를 수수료에서 차감</b>합니다.</p>
+            <div id="leadConstructionPayWrap" hidden style="margin-top:8px">
+              <div class="chips" id="leadConstructionPayChips" role="group" aria-label="구내공사비 차감 대상">
+                <button type="button" class="chip" data-lead-const-pay="agent" aria-pressed="true">영업자 수수료에서 차감</button>
+                <button type="button" class="chip" data-lead-const-pay="customer" aria-pressed="false">고객 지원금에서 차감</button>
+              </div>
+              <p class="lead-fee-note" id="leadConstructionNote">구내공사는 현장 상황에 따라 달라서 <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.</p>
+            </div>
           </div>
           <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
@@ -4999,7 +5005,7 @@ body.is-work-mode #workHead{display:block}
           <div class="lead-fee-split wide" id="leadFeeSplit">
             <div><span>기준 수수료 (VAT 별도)</span><b id="leadBaseOut">0원</b></div>
             <div id="leadHqRow"><span id="leadHqLabel">본사 대면 차감 (-2만/실)</span><b id="leadHqOut">0원</b></div>
-            <div id="leadConstructionRow"><span>구내공사비 차감</span><b id="leadConstructionOut">0원</b></div>
+            <div id="leadConstructionRow"><span id="leadConstructionLabel">구내공사비 차감</span><b id="leadConstructionOut">0원</b></div>
             <div><span>고객 지원금(고객 수수료)</span><b id="leadCustomerOut">0원</b></div>
             <div class="net"><span>실제 협력점 지급액</span><b id="leadNetOut">0원</b></div>
             <div class="net payout"><span id="leadTaxPayoutLabel">최종 실입금액 (3.3% 공제)</span><b id="leadPayoutOut">0원</b></div>
@@ -10914,6 +10920,7 @@ body.is-work-mode #workHead{display:block}
   var LEAD_FEE_TOUCHED = false;
   var LEAD_HANDLING = "direct";
   var LEAD_CONSTRUCTION = "none";
+  var LEAD_CONST_PAY = "agent";
   var STAFF_TAB = "lead";
 
   function loadLeads() {
@@ -11207,7 +11214,7 @@ body.is-work-mode #workHead{display:block}
     return Math.max(0, Math.round(num($("leadConstructionFee") ? $("leadConstructionFee").value : 0)));
   }
 
-  /* 실지급 = max(0, (기준수수료 - 본사대면차감) - 구내공사비 - 고객지원금) */
+  /* 실지급 = 영업자 수수료 차감 시 max(0, (기준수수료 - 본사대면차감) - 구내공사비 - 고객지원금), 고객지원금 차감 시 max(0, (기준수수료 - 본사대면차감) - 고객지원금) */
   function leadFeeSplit() {
     var base = Math.max(0, Math.round(num($("leadFee") ? $("leadFee").value : 0)));
     var cf = Math.max(0, Math.round(num($("leadCustomerFee") ? $("leadCustomerFee").value : 0)));
@@ -11215,12 +11222,15 @@ body.is-work-mode #workHead{display:block}
     var hq = leadHqDeduct(q, base);
     var build = leadConstructionFee();
     var payable = Math.max(0, base - hq);
-    var net = Math.max(0, payable - build - cf);
-    var claim = cf + build;
+    var payByCustomer = (LEAD_CONSTRUCTION === "requested" && LEAD_CONST_PAY === "customer");
+    var effectiveCf = payByCustomer ? Math.max(0, cf - build) : cf;
+    var net = payByCustomer ? Math.max(0, payable - cf) : Math.max(0, payable - build - cf);
+    var claim = payByCustomer ? cf : (cf + build);
     var payout = payoutFor(net, LEAD_TAX);
     return {
-      base: base, hq: hq, construction: build, customerFee: cf, net: net,
-      over: claim > payable, diff: Math.max(0, claim - payable),
+      base: base, hq: hq, construction: build, constructionPay: LEAD_CONST_PAY,
+      customerFee: effectiveCf, rawCustomerFee: cf, net: net,
+      over: claim > payable || (payByCustomer && build > cf), diff: Math.max(0, claim - payable),
       taxType: LEAD_TAX, payout: payout, taxAdjust: payout - net
     };
   }
@@ -11229,8 +11239,10 @@ body.is-work-mode #workHead{display:block}
     var s = split || leadFeeSplit();
     if (s.hq == null) s.hq = 0;
     if (s.construction == null) s.construction = 0;
+    var payTarget = (s.constructionPay === "customer" || (s.constructionPay == null && LEAD_CONST_PAY === "customer")) ? "customer" : "agent";
     if ($("leadBaseOut")) $("leadBaseOut").textContent = won(s.base);
     if ($("leadHqOut")) $("leadHqOut").textContent = s.hq > 0 ? "-" + won(s.hq) : "0원";
+    if ($("leadConstructionLabel")) $("leadConstructionLabel").textContent = payTarget === "customer" ? "구내공사비 (고객 지원금 차감)" : "구내공사비 (영업자 수수료 차감)";
     if ($("leadConstructionOut")) $("leadConstructionOut").textContent = s.construction > 0 ? "-" + won(s.construction) : (LEAD_CONSTRUCTION === "requested" ? "실사 후 차감" : "0원");
     if ($("leadCustomerOut")) $("leadCustomerOut").textContent = won(s.customerFee);
     if ($("leadNetOut")) $("leadNetOut").textContent = won(s.net);
@@ -11291,9 +11303,18 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-construction]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lead-construction") === LEAD_CONSTRUCTION ? "true" : "false");
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-const-pay]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-const-pay") === LEAD_CONST_PAY ? "true" : "false");
+    });
     var on = LEAD_CONSTRUCTION === "requested";
+    if ($("leadConstructionPayWrap")) $("leadConstructionPayWrap").hidden = !on;
     if ($("leadConstructionFeeField")) $("leadConstructionFeeField").hidden = !on;
-    if ($("leadConstructionNote")) $("leadConstructionNote").hidden = !on;
+    if ($("leadConstructionNote")) {
+      $("leadConstructionNote").hidden = !on;
+      $("leadConstructionNote").innerHTML = LEAD_CONST_PAY === "customer"
+        ? "구내공사는 현장 상황에 따라 달라서 <b>실사 후 확정된 공사비를 고객 지원금에서 차감</b>합니다."
+        : "구내공사는 현장 상황에 따라 달라서 <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.";
+    }
     if ($("leadConstructionField")) $("leadConstructionField").value = LEAD_CONSTRUCTION;
   }
 
@@ -11305,6 +11326,12 @@ body.is-work-mode #workHead{display:block}
 
   function setLeadConstruction(v) {
     LEAD_CONSTRUCTION = (v === "requested") ? "requested" : "none";
+    syncConstructionChips();
+    syncLeadQuote();
+  }
+
+  function setLeadConstructionPay(v) {
+    LEAD_CONST_PAY = (v === "customer") ? "customer" : "agent";
     syncConstructionChips();
     syncLeadQuote();
   }
@@ -11689,7 +11716,9 @@ body.is-work-mode #workHead{display:block}
   }
 
   function leadConstructionBadge(l) {
-    return (l && l.construction === "requested") ? '<b class="lead-handling hq">구내공사</b>' : "";
+    if (!l || l.construction !== "requested") return "";
+    var target = l.constructionPay === "customer" ? "지원금 차감" : "영업자 차감";
+    return '<b class="lead-handling hq">구내공사 · ' + target + "</b>";
   }
 
   function leadDeductLine(l) {
@@ -12025,6 +12054,7 @@ body.is-work-mode #workHead{display:block}
       handling: LEAD_HANDLING,
       handlingLabel: LEAD_HANDLING_LABEL[LEAD_HANDLING],
       construction: LEAD_CONSTRUCTION,
+      constructionPay: LEAD_CONST_PAY,
       constructionFee: split.construction,
       customerFee: split.customerFee,
       netFee: split.net,
@@ -12137,6 +12167,11 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-construction]"), function (b) {
       b.addEventListener("click", function () {
         setLeadConstruction(b.getAttribute("data-lead-construction"));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lead-const-pay]"), function (b) {
+      b.addEventListener("click", function () {
+        setLeadConstructionPay(b.getAttribute("data-lead-const-pay"));
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-tax]"), function (b) {
@@ -19672,7 +19707,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T16:56:55+09:00";
+  var BUILD_VERSION = "2026-12-10T17:00:31+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
