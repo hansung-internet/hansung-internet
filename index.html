@@ -6863,7 +6863,7 @@ body.is-work-mode #workHead{display:block}
       allowMasterSalesPin: true,
       consultStartHour: 10,
       consultEndHour: 21,
-      vatNote: "모든 정산 수수료는 VAT 별도입니다 · 기업 다회선은 보증보험료 발급 필수",
+      vatNote: "모든 정산 수수료는 VAT 별도입니다",
       sohoInsuranceNote: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)",
       payoutNote: "정산은 개통 확인 후 익주 금요일 입금 · 3.3% 공제 또는 계산서 발행 (VAT 별도)",
       clawbackNote: "오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 (VAT 별도 기준)",
@@ -11377,7 +11377,7 @@ body.is-work-mode #workHead{display:block}
         ? ((CONFIG.sales.soho || {}).note || (CONFIG.policy || {}).sohoInsuranceNote || "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)")
         : (num(fee) <= 0
           ? "SK 수수료는 추후 확인입니다. 본사 문의 후 확정하세요. (VAT 별도)"
-          : ((CONFIG.policy || {}).vatNote || "모든 정산 수수료는 VAT 별도입니다 · 기업 다회선은 보증보험료 발급 필수"));
+          : ((CONFIG.policy || {}).vatNote || "모든 정산 수수료는 VAT 별도입니다").replace(/\s*·\s*기업 다회선은 보증보험료 발급 필수/, ""));
       $("leadFeeNotice").setAttribute("data-tone", warn ? "warn" : "");
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
@@ -19673,7 +19673,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T16:44:11+09:00";
+  var BUILD_VERSION = "2026-12-10T16:47:01+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
