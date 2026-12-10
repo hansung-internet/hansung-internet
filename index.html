@@ -19769,7 +19769,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T01:27:08+09:00";
+  var BUILD_VERSION = "2026-12-11T01:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -19910,13 +19910,9 @@ body.is-work-mode #workHead{display:block}
         if (!v || v === BUILD_VERSION) return;
         VERSION_PENDING = v;
         if (isTypingNow()) { showUpdateBanner(v); return; }
-        /* 이미 이 버전으로 새로고침했는데도 화면이 옛 빌드라면 반복하지 않고 안내만 합니다 */
-        if (currentUrlVersion() === v) { showUpdateBanner(v); return; }
-        toast("새 버전이 나왔습니다 · 최신 화면으로 새로고침합니다");
-        try {
-          if (typeof window.setTimeout === "function") { window.setTimeout(function () { reloadToLatest(v); }, 1100); }
-          else reloadToLatest(v);
-        } catch (e) { reloadToLatest(v); }
+        /* 이미 이 버전으로 새로고침했는데도 CDN 캐시로 옛 빌드라면 무한 루프를 막습니다 */
+        if (currentUrlVersion() === v) return;
+        reloadToLatest(v);
       }, function () { VERSION_CHECKING = false; });
       return true;
     } catch (e) {
