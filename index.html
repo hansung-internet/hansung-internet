@@ -14708,9 +14708,8 @@ body.is-work-mode #workHead{display:block}
         '<textarea id="policyMonthlyNotice" data-cfg="policy.monthlyNotice" data-cfg-kind="text" rows="2" spellcheck="false" placeholder="예: 이번 달 프로모션 · 발송 마감일"></textarea></label>' +
       '<pre class="policy-sheet-text" id="policyMonthlyText"></pre>' +
       '<div class="admin-actions">' +
-        '<button type="button" class="btn btn-solid" id="policyShare">카톡 바로 공유</button>' +
+        '<button type="button" class="btn btn-solid" id="policyPdf">정책서 PDF 출력</button>' +
         '<button type="button" class="btn btn-outline" id="policyCopy">정책서 텍스트 복사</button>' +
-        '<button type="button" class="btn btn-outline" id="policyPdf">정책서 PDF 출력</button>' +
       '</div>' +
       '<div class="copy-box" id="policyCopyBox" hidden><p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>' +
     '</div>';
@@ -16339,7 +16338,6 @@ body.is-work-mode #workHead{display:block}
         (d.at ? '<i>' + esc(d.at) + '</i>' : '') +
         (opts.preview && settleCanPreview(d) ? '<button type="button" class="sd-link" data-settle-prev="' + esc(d.id) + '">미리보기</button>' : '') +
         '<button type="button" class="sd-link' + (opts.big ? ' main' : '') + '" data-settle-dl="' + esc(d.id) + '">내려받기</button>' +
-        (opts.share ? '<button type="button" class="sd-link share" data-settle-share="' + esc(d.id) + '">카톡으로</button>' : '') +
         (d.canDelete || opts.del ? '<button type="button" class="sd-link del" data-settle-del="' + esc(d.id) + '">삭제</button>' : '') +
       '</span>';
     }).join("");
@@ -19537,7 +19535,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T14:23:25+09:00";
+  var BUILD_VERSION = "2026-12-10T14:24:26+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
