@@ -4647,6 +4647,13 @@ body.is-work-mode #workHead{display:block}
               </div>
             </div>
 
+            <div class="q-block" id="lgTrustBlock">
+              <div class="q-label">LG 보증보험 <span class="hint" id="lgTrustHint">홈 다회선은 신탁사 건물만 해당 · 기업 다회선은 필수</span></div>
+              <div class="chips" role="group" aria-label="LG 보증보험">
+                <button type="button" class="chip" id="lgTrustBtn" data-lg-trust="1" data-carrier="lg" aria-pressed="false">신탁사 건물 · 보증보험 필수 (세대당 약 25,000원)</button>
+              </div>
+            </div>
+
             <div class="q-block" id="skStbBlock">
               <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
@@ -9091,7 +9098,20 @@ body.is-work-mode #workHead{display:block}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new" };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", lgTrust: false, contract: "new" };
+  function lgGuaranteeInfo() {
+    if (lgBizNow()) {
+      var perB = 38000;
+      var totB = MULTI.n * perB;
+      return { required: true, kind: "기업 다회선", perRoom: perB, total: totB, label: "필수 · 약 " + fmt(totB) + "원 (세대당 38,000원 × " + MULTI.n + "실)" };
+    }
+    if (MULTI.lgTrust) {
+      var perH = 25000;
+      var totH = MULTI.n * perH;
+      return { required: true, kind: "홈 다회선(신탁)", perRoom: perH, total: totH, label: "신탁 필수 · 약 " + fmt(totH) + "원 (세대당 25,000원 × " + MULTI.n + "실)" };
+    }
+    return { required: false, kind: "홈 다회선", perRoom: 0, total: 0, label: "미적용 (신탁사 건물 제외 · 신탁 시 세대당 약 25,000원)" };
+  }
 
   var TYPE_LABEL = {
     rent: "원룸·빌라",
@@ -9628,6 +9648,7 @@ body.is-work-mode #workHead{display:block}
           "<div><dt>TV 상품명</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
           "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
           "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install)) + "</dd></div>" +
+          (r.key === "lg" ? "<div><dt>보증보험료</dt><dd>" + esc(lgGuaranteeInfo().label) + "</dd></div>" : "") +
           '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
         "</dl>" +
         '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
@@ -9660,6 +9681,14 @@ body.is-work-mode #workHead{display:block}
     setPressed("[data-grade]", "data-grade", MULTI.grade);
     setPressed("[data-skstb]", "data-skstb", MULTI.skStb);
     if ($("skStbBlock")) $("skStbBlock").hidden = (MULTI_CARRIER !== "all" && MULTI_CARRIER !== "sk");
+    if ($("lgTrustBlock")) $("lgTrustBlock").hidden = (MULTI_CARRIER !== "all" && MULTI_CARRIER !== "lg") || MULTI.contract === "renew";
+    if ($("lgTrustBtn")) {
+      var bizG = lgBizNow();
+      $("lgTrustBtn").setAttribute("aria-pressed", (bizG || MULTI.lgTrust) ? "true" : "false");
+      $("lgTrustBtn").textContent = bizG
+        ? ("기업 다회선 보증보험 필수 적용 · 세대당 약 38,000원 (총 약 " + fmt(MULTI.n * 38000) + "원)")
+        : ("신탁사 건물 · 보증보험 필수 (세대당 약 25,000원" + (MULTI.lgTrust ? " · 총 약 " + fmt(MULTI.n * 25000) + "원" : "") + ")");
+    }
 
     $("liveMulti").textContent = MULTI.contract === "renew"
       ? MULTI.n + "실 기준 LG U+ 다회선 재약정 · 별도 문의 (1833-8859) · SK·KT 재약정 미취급"
@@ -9716,6 +9745,14 @@ body.is-work-mode #workHead{display:block}
       renderMulti(true);
     });
   });
+
+  if ($("lgTrustBtn")) {
+    $("lgTrustBtn").addEventListener("click", function () {
+      if (lgBizNow()) { toast("기업 다회선(모텔·호텔·고시원 등)은 보증보험 가입이 필수입니다"); return; }
+      MULTI.lgTrust = !MULTI.lgTrust;
+      renderMulti(true);
+    });
+  }
 
   $("scale").addEventListener("input", function () {
     MULTI.n = clampN(this.value);
@@ -19664,7 +19701,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T16:16:51+09:00";
+  var BUILD_VERSION = "2026-12-10T16:35:47+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
