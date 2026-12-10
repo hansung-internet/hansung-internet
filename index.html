@@ -19535,7 +19535,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-10T14:32:52+09:00";
+  var BUILD_VERSION = "2026-12-10T14:34:03+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24982,10 +24982,14 @@ body.is-work-mode #workHead{display:block}
       return true;
     });
     var remoteItems = remote.map(function (f) {
-      return '<div class="dg-item"><div class="dg-meta"><b>' + esc(f.title || f.file_name || "계약서") + "</b><span>" +
+      var ttl = f.title || f.file_name || "계약서";
+      return '<div class="dg-item"><div class="dg-meta"><b>' + esc(ttl) + "</b><span>" +
         esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
         (f.uploaded_at ? " · " + esc(String(f.uploaded_at).slice(0, 10)) : "") + "</span></div>" +
-        (f.file_path ? '<button type="button" class="btn btn-solid btn-sm" data-dg-db="' + esc(f.file_path) + '">다운로드</button>' : "") + "</div>";
+        (f.file_path ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-outline btn-sm" data-dg-prev="' + esc(f.file_path) + '" data-dg-title="' + esc(ttl) + '">미리보기</button>' +
+          '<button type="button" class="btn btn-solid btn-sm" data-dg-db="' + esc(f.file_path) + '" data-dg-name="' + esc(f.file_name || ttl) + '">다운로드</button>' +
+        "</div>" : "") + "</div>";
     }).join("");
     body.innerHTML = "" +
       '<div class="dg-filter">' +
@@ -25022,18 +25026,26 @@ body.is-work-mode #workHead{display:block}
       "</div>" +
       '<p class="admin-desc" style="margin-top:14px"><b>정산서 · 정책서</b></p>' +
       '<div class="dg-list" id="dgSettleList">' + (DG_REMOTE.settle && DG_REMOTE.settle.length ? DG_REMOTE.settle.map(function (d) {
-        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(d.title || d.file_name || "정산서") + "</b><span>" +
+        var st = d.title || d.file_name || "정산서";
+        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(st) + "</b><span>" +
           esc(d.kind === "policy" ? "정책서" : (d.kind === "fee" ? "수수료" : "정산서")) + (d.period ? " · " + esc(d.period) : "") +
           (d.uploaded_at ? " · " + esc(String(d.uploaded_at).slice(0, 10)) : "") + "</span></div>" +
-          (d.file_path ? '<button type="button" class="btn btn-outline btn-sm" data-dg-db="' + esc(d.file_path) + '">다운로드</button>' : "") + "</div>";
+          (d.file_path ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-dg-prev="' + esc(d.file_path) + '" data-dg-title="' + esc(st) + '">미리보기</button>' +
+            '<button type="button" class="btn btn-solid btn-sm" data-dg-db="' + esc(d.file_path) + '" data-dg-name="' + esc(d.file_name || st) + '">다운로드</button>' +
+          "</div>" : "") + "</div>";
       }).join("") : '<p class="dg-empty">내려받을 정산서가 아직 없습니다.</p>') + "</div>" +
+      '<div id="dgPrevBox" hidden style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)"></div>' +
       '<p class="dg-note">본사 [계약서·구비서류 관리]에 올라온 서류만 그대로 표시됩니다. 파일은 비공개 저장소에 보관되어 권한 확인 후 5분짜리 서명 링크로 내려받습니다.</p>';
     ["dgCarrier", "dgProduct", "dgJoin", "dgType"].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener("change", function () { renderDocGuide(); });
     });
+    Array.prototype.forEach.call(body.querySelectorAll("[data-dg-prev]"), function (b) {
+      b.addEventListener("click", function () { hsdbPreviewFile(b.getAttribute("data-dg-prev"), b.getAttribute("data-dg-title")); });
+    });
     Array.prototype.forEach.call(body.querySelectorAll("[data-dg-db]"), function (b) {
-      b.addEventListener("click", function () { hsdbOpenFile(b.getAttribute("data-dg-db")); });
+      b.addEventListener("click", function () { hsdbOpenFile(b.getAttribute("data-dg-db"), b.getAttribute("data-dg-name")); });
     });
     return true;
   }
@@ -25065,14 +25077,58 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
+  /* 비공개 저장소 파일 미리보기 */
+  function hsdbPreviewFile(path, title) {
+    if (!path) return false;
+    if (!hsdbHasSession()) { toast("관계자 로그인 후 미리볼 수 있습니다"); return false; }
+    var box = $("dgPrevBox");
+    if (box) {
+      box.hidden = false;
+      box.innerHTML = '<p class="dg-empty">미리보기를 불러오는 중…</p>';
+    }
+    hsdbFileCall({ action: "url", path: path }).then(function (res) {
+      if (!box) return;
+      if (res && res.ok && res.url) {
+        var isImg = /\.(png|jpe?g|gif|webp)(\?|$)/i.test(path);
+        box.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">' +
+            '<b style="font-size:13px">' + esc(title || "서류 미리보기") + "</b>" +
+            '<div style="display:flex;gap:6px">' +
+              '<a class="btn btn-solid btn-sm" href="' + esc(res.url) + '" target="_blank" rel="noopener">새 창 열기</a>' +
+              '<button type="button" class="btn btn-outline btn-sm" id="dgPrevClose">닫기</button>' +
+            "</div>" +
+          "</div>" +
+          (isImg
+            ? '<img src="' + esc(res.url) + '" alt="' + esc(title || "미리보기") + '" style="width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:#fff">'
+            : '<iframe src="' + esc(res.url) + '" title="' + esc(title || "미리보기") + '" style="width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:#fff"></iframe>');
+        if ($("dgPrevClose")) $("dgPrevClose").addEventListener("click", function () { box.hidden = true; box.innerHTML = ""; });
+        try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      } else {
+        box.innerHTML = '<p class="dg-empty">미리보기를 열 수 없습니다 · ' + esc((res && res.error) || "권한 확인") + "</p>";
+      }
+    });
+    return true;
+  }
+
   /* 비공개 저장소 파일 내려받기 (5분 서명 링크) */
-  function hsdbOpenFile(path) {
+  function hsdbOpenFile(path, name) {
     if (!path) return false;
     if (!hsdbHasSession()) { toast("관계자 로그인 후 내려받을 수 있습니다"); return false; }
-    toast("파일을 준비하고 있어요");
+    toast("다운로드를 준비하고 있어요");
     hsdbFileCall({ action: "url", path: path }).then(function (res) {
       if (res && res.ok && res.url) {
-        try { window.open(res.url, "_blank", "noopener"); } catch (e) {}
+        try {
+          var a = document.createElement("a");
+          a.href = res.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          if (name) a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (e) {
+          try { window.open(res.url, "_blank", "noopener"); } catch (e2) {}
+        }
       } else {
         toast("파일을 열 수 없습니다 · " + ((res && res.error) || "권한 확인") );
       }
