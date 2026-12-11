@@ -4497,9 +4497,9 @@ body.is-work-mode #workHead{display:block}
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>소호 CCTV·보안 상담 (에스원·캡스·텔레캅)</li>
         </ul>
         <div class="sec-brand-badges" aria-label="CCTV·보안 상담 취급 브랜드" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px">
-          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:11.5px;font-weight:800;color:#004EA2"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#004EA2;color:#fff;font-size:10px;letter-spacing:-0.02em">S1</span> 에스원 세콤</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#F0F9FF;border:1px solid #BAE6FD;font-size:11.5px;font-weight:800;color:#0057B8"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#0F172A;color:#38BDF8;font-size:10px;letter-spacing:-0.02em">CAPS</span> SK쉴더스 캡스</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#FEF2F2;border:1px solid #FECACA;font-size:11.5px;font-weight:800;color:#D90012"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#E60012;color:#fff;font-size:10px;letter-spacing:-0.02em">KT</span> KT텔레캅</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:#fff;border:1px solid #BFDBFE;box-shadow:0 1px 2px rgba(0,0,0,.04)"><img src="./brand-s1.png" alt="에스원" style="height:16px;width:auto;display:block"></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:#fff;border:1px solid #FED7AA;box-shadow:0 1px 2px rgba(0,0,0,.04)"><img src="./brand-caps.png" alt="SK쉴더스 캡스" style="height:16px;width:auto;display:block"></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:#fff;border:1px solid #FECACA;box-shadow:0 1px 2px rgba(0,0,0,.04)"><img src="./brand-telecop.png" alt="KT텔레캅" style="height:16px;width:auto;display:block"></span>
         </div>
         <ul class="tags">
           <li class="tag">공장</li>
@@ -4824,6 +4824,21 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,100원/실</button>
               </div>
             </div>
+
+            <div class="q-block" id="multiSecurityBlock" hidden>
+              <div class="q-label">CCTV · 보안 상담 (모텔·병원·기숙사 등 기업 다회선) <span class="hint">홈 멀티라인 외 가능</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px" role="group" aria-label="기업 다회선 보안 브랜드 선택">
+                <button type="button" class="pill-chip is-on" data-multi-sec="none" aria-pressed="true" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">미신청</button>
+                <button type="button" class="pill-chip" data-multi-sec="s1" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #BFDBFE;background:#fff;cursor:pointer"><img src="./brand-s1.png" alt="에스원" style="height:15px;width:auto;display:block"></button>
+                <button type="button" class="pill-chip" data-multi-sec="caps" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #FED7AA;background:#fff;cursor:pointer"><img src="./brand-caps.png" alt="SK쉴더스 캡스" style="height:15px;width:auto;display:block"></button>
+                <button type="button" class="pill-chip" data-multi-sec="telecop" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #FECACA;background:#fff;cursor:pointer"><img src="./brand-telecop.png" alt="KT텔레캅" style="height:15px;width:auto;display:block"></button>
+                <button type="button" class="pill-chip" data-multi-sec="all" aria-pressed="false" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">3사 비교 상담</button>
+              </div>
+              <div class="qty-row">
+                <span class="qty-name">CCTV 카메라 설치 대수<small>현장 맞춤 견적 상담</small></span>
+                <div class="stepper" data-key="multiCctvQty" data-min="0" data-max="64"></div>
+              </div>
+            </div>
           </div>
 
           <div class="calc-col">
@@ -4923,9 +4938,9 @@ body.is-work-mode #workHead{display:block}
               <div class="q-label">CCTV · 보안 상담 (소호·사업장) <span class="hint">설치 대수만 선택</span></div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px" role="group" aria-label="보안 브랜드 선택">
                 <button type="button" class="pill-chip is-on" data-soho-sec="none" aria-pressed="true" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">미신청</button>
-                <button type="button" class="pill-chip" data-soho-sec="s1" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #BFDBFE;background:#EFF6FF;color:#004EA2;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#004EA2;color:#fff;font-size:10px">S1</span> 에스원</button>
-                <button type="button" class="pill-chip" data-soho-sec="caps" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #BAE6FD;background:#F0F9FF;color:#0057B8;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#0F172A;color:#38BDF8;font-size:10px">CAPS</span> 캡스</button>
-                <button type="button" class="pill-chip" data-soho-sec="telecop" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #FECACA;background:#FEF2F2;color:#D90012;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#E60012;color:#fff;font-size:10px">KT</span> 텔레캅</button>
+                <button type="button" class="pill-chip" data-soho-sec="s1" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #BFDBFE;background:#fff;cursor:pointer"><img src="./brand-s1.png" alt="에스원" style="height:15px;width:auto;display:block"></button>
+                <button type="button" class="pill-chip" data-soho-sec="caps" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #FED7AA;background:#fff;cursor:pointer"><img src="./brand-caps.png" alt="SK쉴더스 캡스" style="height:15px;width:auto;display:block"></button>
+                <button type="button" class="pill-chip" data-soho-sec="telecop" aria-pressed="false" style="display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px;border:1px solid #FECACA;background:#fff;cursor:pointer"><img src="./brand-telecop.png" alt="KT텔레캅" style="height:15px;width:auto;display:block"></button>
                 <button type="button" class="pill-chip" data-soho-sec="all" aria-pressed="false" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">3사 비교 상담</button>
               </div>
               <div class="qty-row">
@@ -7248,7 +7263,10 @@ body.is-work-mode #workHead{display:block}
       { name: "LG U+", sub: "엘지유플러스", mark: "LG", color: "#E6007E", on: true },
       { name: "KT", sub: "케이티", mark: "KT", color: "#0EA5E9", on: true },
       { name: "SK브로드밴드", sub: "SK Broadband", mark: "SK", color: "#FF5A2C", on: true },
-      { name: "KT스카이라이프", sub: "skylife", mark: "SKY", color: "#2563EB", on: true }
+      { name: "KT스카이라이프", sub: "skylife", mark: "SKY", color: "#2563EB", on: true },
+      { name: "에스원", sub: "S-1 세콤", mark: "S1", color: "#004EA2", img: "./brand-s1.png", on: true },
+      { name: "SK쉴더스 캡스", sub: "ADT CAPS", mark: "CAPS", color: "#F37725", img: "./brand-caps.png", on: true },
+      { name: "KT텔레캅", sub: "kt telecop", mark: "KT", color: "#E60012", img: "./brand-telecop.png", on: true }
     ],
     policy: {
       lockPublicCalc: false,
@@ -10032,6 +10050,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function renderMulti(writeNum) {
+    if ($("multiSecurityBlock")) $("multiSecurityBlock").hidden = (MULTI.type === "rent");
     var resAll = calcMultiFull();
     var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
     var min = Math.min.apply(null, res.filter(function (r) { return !r.blocked; }).map(function (r) { return r.monthly; }));
@@ -10350,6 +10369,29 @@ body.is-work-mode #workHead{display:block}
     buildOptions($("phoneList"), phone, SOHO.phone, pickPhone);
   }
 
+  function syncMultiSecChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-multi-sec]"), function (b) {
+      var on = b.getAttribute("data-multi-sec") === (SOHO.multiCctvBrand || "none");
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.style.outline = on ? "2px solid var(--brand)" : "none";
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-multi-sec]"), function (b) {
+    b.addEventListener("click", function () {
+      var val = b.getAttribute("data-multi-sec") || "none";
+      SOHO.multiCctvBrand = val;
+      if (val === "none") SOHO.multiCctvQty = 0;
+      else if (!SOHO.multiCctvQty) SOHO.multiCctvQty = 1;
+      if (steppers.multiCctvQty) {
+        steppers.multiCctvQty.out.textContent = String(SOHO.multiCctvQty || 0);
+        steppers.multiCctvQty.dec.disabled = (SOHO.multiCctvQty || 0) <= steppers.multiCctvQty.min;
+        steppers.multiCctvQty.inc.disabled = (SOHO.multiCctvQty || 0) >= steppers.multiCctvQty.max;
+      }
+      syncMultiSecChips();
+    });
+  });
+
   function syncSohoSecChips() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-soho-sec]"), function (b) {
       var on = b.getAttribute("data-soho-sec") === SOHO.cctvBrand;
@@ -10387,8 +10429,16 @@ body.is-work-mode #workHead{display:block}
     inc.type = "button";
     inc.textContent = "+";
     inc.setAttribute("aria-label", "수량 늘리기");
-    dec.addEventListener("click", function () { bump(key, -1); if (key === "cctvQty" && SOHO.cctvQty === 0) { SOHO.cctvBrand = "none"; syncSohoSecChips(); } });
-    inc.addEventListener("click", function () { bump(key, 1); if (key === "cctvQty" && SOHO.cctvQty > 0 && SOHO.cctvBrand === "none") { SOHO.cctvBrand = "all"; syncSohoSecChips(); } });
+    dec.addEventListener("click", function () {
+      bump(key, -1);
+      if (key === "cctvQty" && SOHO.cctvQty === 0) { SOHO.cctvBrand = "none"; syncSohoSecChips(); }
+      if (key === "multiCctvQty" && (SOHO.multiCctvQty || 0) === 0) { SOHO.multiCctvBrand = "none"; syncMultiSecChips(); }
+    });
+    inc.addEventListener("click", function () {
+      bump(key, 1);
+      if (key === "cctvQty" && SOHO.cctvQty > 0 && SOHO.cctvBrand === "none") { SOHO.cctvBrand = "all"; syncSohoSecChips(); }
+      if (key === "multiCctvQty" && (SOHO.multiCctvQty || 0) > 0 && (!SOHO.multiCctvBrand || SOHO.multiCctvBrand === "none")) { SOHO.multiCctvBrand = "all"; syncMultiSecChips(); }
+    });
     el.appendChild(dec);
     el.appendChild(out);
     el.appendChild(inc);
@@ -10676,6 +10726,9 @@ body.is-work-mode #workHead{display:block}
       ["TV 상품명", tvTierLabel(key)],
       ["셋탑박스", qpStbLabel(key)]
     ];
+    if (MULTI.type !== "rent" && ((SOHO.multiCctvQty || 0) > 0 || (SOHO.multiCctvBrand && SOHO.multiCctvBrand !== "none"))) {
+      rows.push(["CCTV·보안 상담", (SOHO_SEC_LABEL[SOHO.multiCctvBrand] || "에스원·캡스·텔레캅") + ((SOHO.multiCctvQty || 0) > 0 ? (" · 카메라 " + SOHO.multiCctvQty + "대") : "")]);
+    }
     if (key === "lg") rows.splice(1, 0, ["요금제 구분", "LG " + lgPlanLabel()]);
     var note = (r.notes || []).join(" · ");
     if (key === "lg" && r.lgBiz) note += " · " + lgBizNote();
@@ -17766,6 +17819,16 @@ body.is-work-mode #workHead{display:block}
     if (!hasSky && out.length === 3 && out.some(function (p) { return String(p.name || "") === "LG U+"; })) {
       out = out.concat([{ name: "KT스카이라이프", sub: "skylife", mark: "SKY", color: "#2563EB", on: true }]);
     }
+    var secDefaults = [
+      { name: "에스원", sub: "S-1 세콤", mark: "S1", color: "#004EA2", img: "./brand-s1.png", on: true },
+      { name: "SK쉴더스 캡스", sub: "ADT CAPS", mark: "CAPS", color: "#F37725", img: "./brand-caps.png", on: true },
+      { name: "KT텔레캅", sub: "kt telecop", mark: "KT", color: "#E60012", img: "./brand-telecop.png", on: true }
+    ];
+    secDefaults.forEach(function (sd) {
+      if (!out.some(function (p) { return String(p.name || "").indexOf(sd.name.slice(0, 2)) >= 0; })) {
+        out.push(sd);
+      }
+    });
     return out;
   }
 
@@ -17777,6 +17840,12 @@ body.is-work-mode #workHead{display:block}
     var list = partnerStripList();
     var items = list.map(function (p) {
       var color = /^#[0-9a-fA-F]{3,8}$/.test(String(p.color || "")) ? p.color : "#FF5A2C";
+      if (p.img) {
+        return '<div class="ps-item is-brand" style="--pc:' + esc(color) + ';background:#fff;border-radius:12px;padding:6px 14px">' +
+          '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" style="height:24px;width:auto;display:block">' +
+          '<span class="sr-only">' + esc(p.name) + (p.sub ? " " + esc(p.sub) : "") + '</span>' +
+        '</div>';
+      }
       var bKey = brandKeyOfName(p.name);
       if (bKey) {
         return '<div class="ps-item is-brand" data-brand="' + bKey + '" style="--pc:' + esc(color) + '">' +
@@ -20646,7 +20715,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T15:50:00+09:00";
+  var BUILD_VERSION = "2026-12-11T16:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
