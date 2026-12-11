@@ -5449,6 +5449,13 @@ body.is-work-mode #workHead{display:block}
         </div>
 
         <p class="notice-sub"><i>5</i>문자 발송<span>휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (영업자 본인 휴대폰·요금으로 발송)</span></p>
+        <div class="notice-box" style="margin-bottom:8px">
+          <label class="notice-chk" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13.5px">
+            <input type="checkbox" id="noticeSaveOnCheck">
+            <span>🖼️ 안내 부착문 이미지도 같이 보내기 <small style="font-weight:500;color:var(--muted)">(체크 시 안내문 이미지가 폰에 1회 저장됩니다)</small></span>
+          </label>
+          <p id="noticeSaveOnHint" hidden style="margin:6px 0 0;font-size:12px;color:var(--ok);font-weight:700">✅ 안내문 이미지가 폰에 저장되었습니다! 아래 문자 발송을 누른 뒤 문자 창에서 사진(+)을 눌러 붙여 보내세요.</p>
+        </div>
         <div class="notice-actions">
           <a class="btn btn-solid" id="noticeAll" href="#">전체 일괄 문자 열기</a>
           <button type="button" class="btn btn-outline" id="noticeSeqBtn">순차 발송 모드</button>
@@ -9357,6 +9364,11 @@ body.is-work-mode #workHead{display:block}
       if (!f) return;
       importNoticeExcelFile(f);
       $("noticeExcelFile").value = "";
+    });
+    if ($("noticeSaveOnCheck")) $("noticeSaveOnCheck").addEventListener("change", function () {
+      var on = !!$("noticeSaveOnCheck").checked;
+      if ($("noticeSaveOnHint")) $("noticeSaveOnHint").hidden = !on;
+      if (on) downloadNoticeSheetPng();
     });
     if ($("noticeSaveImgBtn")) $("noticeSaveImgBtn").addEventListener("click", function () {
       downloadNoticeSheetPng();
@@ -21237,7 +21249,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T19:05:00+09:00";
+  var BUILD_VERSION = "2026-12-11T19:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
