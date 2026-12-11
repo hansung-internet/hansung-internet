@@ -6263,6 +6263,10 @@ body.is-work-mode #workHead{display:block}
           <input type="checkbox" id="cAgreeC">
           <span>③ 분쟁 시 <b>대전지방법원 천안지원</b>을 제1심 전속적 합의관할 법원으로 정하는 데 동의합니다 (필수)</span>
         </label>
+        <label class="gate-agree">
+          <input type="checkbox" id="cAgreeD">
+          <span>④ <b>사기·부정이력·본사 블랙리스트 대조 및 예금주 실명 일치 자동 검증</b>에 동의합니다 (필수)</span>
+        </label>
         <div class="sign-block">
           <div class="sign-head"><b>자필 전자서명 (필수)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
           <canvas id="signPad" width="600" height="200" aria-label="자필 서명 입력란"></canvas>
@@ -14485,6 +14489,7 @@ body.is-work-mode #workHead{display:block}
     var confirmA = !!($("cAgreeA") && $("cAgreeA").checked);
     var confirmB = !!($("cAgreeB") && $("cAgreeB").checked);
     var confirmC = !!($("cAgreeC") && $("cAgreeC").checked);
+    var confirmD = !!($("cAgreeD") && $("cAgreeD").checked);
     var signatureDataUrl = String((SIGN_STATE && SIGN_STATE.dataUrl) || "");
 
     if (name.length < 2) return fail("이름(실명)을 2자 이상 입력하세요.", "applyName");
@@ -14512,8 +14517,8 @@ body.is-work-mode #workHead{display:block}
       return fail("홈택스 이메일 형식을 확인하세요.", "applyHometaxEmail");
     }
     if (!contractAgreed) return fail("업무위탁(협력점) 계약서 전문을 확인하고 동의해야 신청할 수 있습니다.", "applyContractAgree");
-    if (!confirmA || !confirmB || !confirmC) {
-      return fail("계약서 중요 조항(1년 100% 환수 · 이상영업 제재 · 천안지원 관할)을 모두 확인·체크해야 신청할 수 있습니다.", "cAgreeA");
+    if (!confirmA || !confirmB || !confirmC || !confirmD) {
+      return fail("계약서 중요 조항(1년 100% 환수 · 이상영업 제재 · 천안지원 관할 · 사기/블랙리스트 자동 검증)을 모두 확인·체크해야 신청할 수 있습니다.", "cAgreeA");
     }
     if (!signatureDataUrl) return fail("자필 전자서명이 필요합니다. 서명란에 직접 서명해 주세요.", "signPad");
     var dupHit = null;
@@ -16810,18 +16815,13 @@ body.is-work-mode #workHead{display:block}
     if (clawHit > 0) {
       alerts.push("🚨 <b>환수 이력 경고</b> — 과거 환수(" + clawHit + "건) 기록이 확인되었습니다.");
     }
-    var telNum = myPhone || "없음";
-    var accNum = myAcc || "없음";
     var boxStyle = alerts.length
       ? "margin:8px 0;padding:10px 12px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:12px;line-height:1.55"
-      : "margin:8px 0;padding:9px 12px;border-radius:10px;background:#F8FAFC;border:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.55";
+      : "margin:8px 0;padding:9px 12px;border-radius:10px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:12px;line-height:1.55";
     return '<div class="partner-safety-box" style="' + boxStyle + '">' +
-      (alerts.length ? '<div style="margin-bottom:6px">' + alerts.join("<br>") + "</div>" : '<div style="color:#065F46;font-weight:700;margin-bottom:4px">✅ 본사 내부 블랙리스트·예금주 1차 이상 없음</div>') +
-      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">' +
-        '<span style="color:var(--muted);font-size:11.5px;user-select:all">조회용: <b>' + esc(telNum) + '</b> / <b>' + esc(accNum) + '</b></span>' +
-        '<a class="btn btn-outline btn-sm" href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener" style="padding:3px 8px;font-size:11px">🔍 경찰청 사기조회(무료)</a>' +
-        '<a class="btn btn-outline btn-sm" href="https://thecheat.co.kr/rb/?mod=_search" target="_blank" rel="noopener" style="padding:3px 8px;font-size:11px">🔍 더치트 조회</a>' +
-      "</div>" +
+      (alerts.length
+        ? '<div>' + alerts.join("<br>") + "</div>"
+        : '<div><b>✅ 자동 검증 통과</b> — 예금주 실명 일치 · 본사 블랙리스트 및 환수 이력 이상 없음</div>') +
     "</div>";
   }
 
@@ -21731,7 +21731,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T03:22:00+09:00";
+  var BUILD_VERSION = "2026-12-12T03:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
