@@ -11137,13 +11137,34 @@ body.is-work-mode #workHead{display:block}
     var rows = [];
     var inetList = sohoInetListFor(SOHO.carrier);
     var inet = inetList[SOHO.inet] || inetList[0] || { name: "", note: "", price: 0 };
-    rows.push({
-      name: "인터넷 · " + inet.name,
-      meta: inet.note,
-      qty: SOHO.inetQty,
-      unit: num(inet.price),
-      vatFixed: inet.vatFixed || 0
-    });
+    if (SOHO.inet >= 6 && inet.name.indexOf("고정IP") !== -1) {
+      var flowIdx = SOHO.inet - 3;
+      var flowInet = inetList[flowIdx];
+      if (flowInet) {
+        rows.push({
+          name: "인터넷(기본 필수) · " + flowInet.name,
+          meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
+          qty: SOHO.inetQty,
+          unit: num(flowInet.price),
+          vatFixed: flowInet.vatFixed || 0
+        });
+      }
+      rows.push({
+        name: "추가(고정IP) · " + inet.name,
+        meta: "유동IP 기본 회선 위 고정IP 부가 적용",
+        qty: SOHO.inetQty,
+        unit: num(inet.price),
+        vatFixed: inet.vatFixed || 0
+      });
+    } else {
+      rows.push({
+        name: "인터넷 · " + inet.name,
+        meta: inet.note,
+        qty: SOHO.inetQty,
+        unit: num(inet.price),
+        vatFixed: inet.vatFixed || 0
+      });
+    }
     if (SOHO.payRouter && SOHO.carrier !== "kt" && SOHO.carrier !== "sk") {
       rows.push({
         name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
@@ -21652,7 +21673,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T02:38:00+09:00";
+  var BUILD_VERSION = "2026-12-12T02:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
