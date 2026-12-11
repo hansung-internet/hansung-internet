@@ -21527,22 +21527,40 @@ body.is-work-mode #workHead{display:block}
       var summary = "[CCTV·보안 업체 이관 상담] " + bLabel + " · 카메라 " + qty + "대 · 지역: " + regionLabel;
       var lead = {
         id: newLeadId(),
-        createdAt: new Date().toISOString(),
-        name: cname,
-        phone: cphone,
+        at: stampNow(),
+        leadType: "consult",
+        customerName: cname,
+        customerPhone: cphone,
+        address: regionLabel,
         memo: summary,
-        topic: "cctv",
-        topicLabel: "CCTV·보안 (" + regionLabel + ")",
-        quoteName: bLabel,
-        quoteDetail: summary,
-        quoteMonthly: 0,
-        quoteRooms: qty,
-        status: "new",
-        source: "cctv"
+        carrier: bLabel,
+        detail: bLabel + " · 카메라 " + qty + "대",
+        productGroup: "cctv",
+        consultTopic: "CCTV·보안 (" + regionLabel + ")",
+        monthly: 0,
+        install: null,
+        rooms: qty,
+        fee: 0, baseFee: 0, hqDeduct: 0, hqRate: 0,
+        handling: "direct", handlingLabel: LEAD_HANDLING_LABEL.direct,
+        construction: "none", constructionFee: 0, customerFee: 0, netFee: 0,
+        contract: "new", contractYears: 3, contractTermYears: 3,
+        quoteSummary: summary,
+        channel: "cctv",
+        status: "pending"
       };
-      if (typeof saveLeadRecord === "function") saveLeadRecord(lead);
-      if (typeof hsdbSubmitLead === "function") { try { hsdbSubmitLead(lead); } catch (ex) {} }
-      if (typeof notifySheetLead === "function") { try { notifySheetLead(lead); } catch (ex2) {} }
+      LEADS.unshift(lead);
+      persistLeads();
+      if (typeof hsIngest === "function") {
+        hsIngest("consult", { at: lead.at, name: cname, phone: cphone, addr: regionLabel, product: lead.detail, memo: summary, agent: "CCTV 이관 상담", fee: "", channel: "CCTV·보안" });
+      }
+      if (typeof hsdbSubmitLead === "function") {
+        try {
+          hsdbSubmitLead(lead).then(function (res) {
+            if (res && res.ok && res.id) { lead.dbId = res.id; persistLeads(); }
+          });
+        } catch (ex) {}
+      }
+      if (typeof renderLeads === "function") renderLeads();
       $("cctvDirectForm").hidden = true;
       if ($("cctvDirectDone")) $("cctvDirectDone").hidden = false;
     });
@@ -21672,23 +21690,41 @@ body.is-work-mode #workHead{display:block}
         var fullMemo = "[비공개 제보·견적검증: " + sType + "]" + (scamFileMeta ? " [첨부: " + scamFileMeta.name + "]" : "") + (sMemo ? " " + sMemo : " (첨부 파일 확인 요청)");
         var lead = {
           id: newLeadId(),
-          createdAt: new Date().toISOString(),
-          name: sName,
-          phone: sPhone,
+          at: stampNow(),
+          leadType: "consult",
+          customerName: sName,
+          customerPhone: sPhone,
+          address: "",
           memo: fullMemo,
-          topic: "scam_verify",
-          topicLabel: "사기피해 제보·견적검증",
-          quoteName: sType,
-          quoteDetail: fullMemo,
+          carrier: "",
+          detail: sType,
+          productGroup: "scam_verify",
+          consultTopic: "사기피해 제보·견적검증",
+          monthly: 0,
+          install: null,
+          rooms: 0,
+          fee: 0, baseFee: 0, hqDeduct: 0, hqRate: 0,
+          handling: "direct", handlingLabel: LEAD_HANDLING_LABEL.direct,
+          construction: "none", constructionFee: 0, customerFee: 0, netFee: 0,
+          contract: "new", contractYears: 3, contractTermYears: 3,
+          quoteSummary: fullMemo,
           attachments: scamFileMeta && scamFileMeta.dataUrl ? [{ name: scamFileMeta.name, dataUrl: scamFileMeta.dataUrl }] : [],
-          quoteMonthly: 0,
-          quoteRooms: 0,
-          status: "new",
-          source: "scam_verify"
+          channel: "scam_verify",
+          status: "pending"
         };
-        if (typeof saveLeadRecord === "function") saveLeadRecord(lead);
-        if (typeof hsdbSubmitLead === "function") { try { hsdbSubmitLead(lead); } catch (ex) {} }
-        if (typeof notifySheetLead === "function") { try { notifySheetLead(lead); } catch (ex2) {} }
+        LEADS.unshift(lead);
+        persistLeads();
+        if (typeof hsIngest === "function") {
+          hsIngest("consult", { at: lead.at, name: sName, phone: sPhone, addr: "", product: "[사기피해 제보·견적검증] " + sType, memo: fullMemo, agent: "비공개 피해 제보·견적검증", fee: "", channel: "사기피해 제보·견적검증" });
+        }
+        if (typeof hsdbSubmitLead === "function") {
+          try {
+            hsdbSubmitLead(lead).then(function (res) {
+              if (res && res.ok && res.id) { lead.dbId = res.id; persistLeads(); }
+            });
+          } catch (ex) {}
+        }
+        if (typeof renderLeads === "function") renderLeads();
         $("scamReportForm").hidden = true;
         $("scamDone").hidden = false;
       });
@@ -21698,7 +21734,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T02:56:00+09:00";
+  var BUILD_VERSION = "2026-12-12T03:02:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
