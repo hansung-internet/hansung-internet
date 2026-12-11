@@ -4401,17 +4401,18 @@ body.is-work-mode #workHead{display:block}
           다회선이면 달라지는 할인 조건까지 비교해 드립니다.
         </p>
         <ul class="svc-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>객실 수·건물 유형 맞춤 설계</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>객실별 와이파이 구축</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>객실 IPTV 설치</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>다회선 할인 조건 비교</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>LG 일반 멀티라인(홈 다회선): 원룸·빌라 전용</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>LG 기업 다회선(기업 단체형): 병원·모텔·호텔·요양병원(요양원)·기숙사</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>객실별 와이파이 · IPTV 구축</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>전 통신사 다회선 할인 조건 비교</li>
         </ul>
         <ul class="tags">
           <li class="tag">원룸·빌라</li>
+          <li class="tag">병원</li>
           <li class="tag">모텔·호텔</li>
-          <li class="tag">펜션</li>
-          <li class="tag">고시원</li>
-          <li class="tag">병원·요양원</li>
+          <li class="tag">요양병원(요양원)</li>
+          <li class="tag">기숙사</li>
+          <li class="tag">고시원·펜션</li>
         </ul>
       </article>
 
@@ -4698,8 +4699,9 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" data-type="rent" aria-pressed="true">원룸·빌라</button>
                 <button type="button" data-type="stay" aria-pressed="false">호텔·모텔·펜션</button>
                 <button type="button" data-type="gosiwon" aria-pressed="false">고시원·오피스텔</button>
+                <button type="button" data-type="hospital" aria-pressed="false">병원·요양원·기숙사</button>
               </div>
-              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 홈 다회선</b>, <b>모텔·호텔·펜션·고시원·병원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다. (SK·KT는 전 업종 가능)</p>
+              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 일반 멀티라인(홈 다회선)</b>만 가능하며, <b>병원·모텔·호텔·요양병원(요양원)·기숙사·고시원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다. (SK·KT는 전 업종 가능)</p>
             </div>
 
             <div class="q-block">
@@ -9255,7 +9257,8 @@ body.is-work-mode #workHead{display:block}
   var TYPE_LABEL = {
     rent: "원룸·빌라",
     stay: "호텔·모텔·펜션",
-    gosiwon: "고시원·오피스텔"
+    gosiwon: "고시원·오피스텔",
+    hospital: "병원·요양원·기숙사"
   };
   var GRADE_LABEL = {
     value: "실속·베이직",
@@ -9286,7 +9289,7 @@ body.is-work-mode #workHead{display:block}
       " · " + esc(MULTI.speed) + " 회선";
   }
   function lgBizNote() {
-    return "원룸 외 모텔·호텔·펜션·병원 등은 LG 기업 다회선 적용 · 보증보험 발행 필수 (SK·KT 전 업종 가능)";
+    return "원룸·빌라는 LG 일반 멀티라인(홈 다회선) 전용 · 병원·모텔·호텔·요양병원(요양원)·기숙사는 LG 기업 다회선 적용 (보증보험 필수 · SK/KT 전 업종 가능)";
   }
 
   /* per-carrier quick state for the staff panel */
@@ -19875,7 +19878,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T12:00:00+09:00";
+  var BUILD_VERSION = "2026-12-11T12:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
