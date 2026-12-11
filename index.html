@@ -4394,7 +4394,7 @@ body.is-work-mode #workHead{display:block}
     <ul class="trust-card gold-card reveal" aria-label="한성정보통신 신뢰 배지">
       <li class="trust-item gold-item">
         <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span>
-        <span class="trust-txt"><b>5대 통신사 요금 100% 공개</b><span>LG · SK · KT · 스카이라이프 · 헬로비전</span></span>
+        <span class="trust-txt"><b>모든 통신사 요금 투명 비교</b><span>LG · SK · KT · 스카이라이프 · 헬로비전</span></span>
       </li>
       <li class="trust-item gold-item">
         <span class="gold-medal shield" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
@@ -5015,6 +5015,10 @@ body.is-work-mode #workHead{display:block}
                   <input type="text" id="cctvDirectName" placeholder="이름 또는 업체명" autocomplete="name" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
                   <input type="tel" id="cctvDirectPhone" placeholder="연락처 (010-0000-0000)" autocomplete="tel" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
                 </div>
+                <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin-top:2px">
+                  <input type="checkbox" id="cctvAgree" style="margin-top:2px;flex:0 0 auto">
+                  <span><b>[필수]</b> 상담 진행을 위한 개인정보 수집·이용 및 선택하신 <b>외부 보안 업체(제3자) 이관·제공</b>에 동의합니다. <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px">내용 보기</button></span>
+                </label>
                 <p id="cctvDirectErr" style="margin:0;color:#DC2626;font-size:12.5px;font-weight:700;min-height:16px"></p>
                 <button type="submit" class="btn btn-solid" id="cctvDirectSubmitBtn" style="width:100%;justify-content:center;font-size:15.5px;padding:14px 18px">📹 CCTV·보안 상담 신청하기</button>
               </form>
@@ -6058,11 +6062,18 @@ body.is-work-mode #workHead{display:block}
       <strong>한성정보통신</strong>
     </div>
     <p class="f-info">
+      <span>상호 <b>한성정보통신</b></span>
+      <span>대표자 <b>이한성</b></span>
+      <span>사업자등록번호 <b>163-75-00390</b></span>
       <span>대표번호 <b>1833-8859</b></span>
-      <span>서비스 지역 <b>전국</b></span>
-      <span>취급 통신사 <b>전 통신사</b></span>
-      <span>다회선·기업용 인터넷 가입 상담 및 설치</span>
+      <span>이메일 <b>nalmada0426@gmail.com</b></span>
+      <span>주소 <b>충남 천안시 서북구 봉서산샛길 65</b></span>
+      <span>취급 통신사 <b>모든 통신사 (전국 설치)</b></span>
     </p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px">
+      <button type="button" class="f-signup" onclick="window.openLegalModal('privacy')" style="font-weight:800">개인정보처리방침</button>
+      <button type="button" class="f-signup" onclick="window.openLegalModal('terms')" style="font-weight:800">이용약관</button>
+    </div>
     <nav class="f-seo" aria-label="키워드 안내 페이지" style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;font-weight:700;line-height:1.7">
       <a href="./wonroom-multiline.html" style="color:var(--muted);text-decoration:none">원룸·오피스텔 다회선 인터넷</a>
       <a href="./motel-gosiwon-multiline.html" style="color:var(--muted);text-decoration:none">모텔·호텔·고시원 다회선 인터넷</a>
@@ -6071,7 +6082,7 @@ body.is-work-mode #workHead{display:block}
       <a href="./network-cabling.html" style="color:var(--muted);text-decoration:none">네트워크 공사·구내 배선</a>
     </nav>
     <p class="f-legal">
-      본 페이지의 요금·사은품·설치 조건은 통신사 정책과 상담 시점에 따라 달라질 수 있으며, 실제 가입 조건은 상담을 통해 확정됩니다.
+      본 페이지의 요금·지원금·사은품·설치 조건은 통신사 정책·상품·약정 및 상담 시점에 따라 차등 적용될 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다. 실제 가입 조건은 상담을 통해 확정됩니다.
       표시된 통신사명은 각 사의 상표입니다. · 서비스 통계 및 보안 점검을 위해 접속 시 IP, 대략적 지역(시/도), 유입 경로·검색어, 기기 정보가 기록될 수 있습니다.
     </p>
     <div class="f-mode">
@@ -6387,6 +6398,10 @@ body.is-work-mode #workHead{display:block}
       <label class="lead-field"><span>성함 / 업체명 *</span><input type="text" id="consultName" autocomplete="name" placeholder="김OO / 한빛모텔"></label>
       <label class="lead-field"><span>연락처 *</span><input type="tel" id="consultPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
       <label class="lead-field"><span>희망 통화시간 · 문의 메모 (선택)</span><input type="text" id="consultMemo" placeholder="예: 오후 3시 이후 / 설치 가능일 문의"></label>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin:4px 0 8px">
+        <input type="checkbox" id="consultAgree" style="margin-top:2px;flex:0 0 auto">
+        <span><b>[필수]</b> 상담 안내 및 가입 진행을 위한 개인정보 수집·이용에 동의합니다. <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px">개인정보처리방침 보기</button></span>
+      </label>
       <p class="pin-err" id="consultErr" role="alert"></p>
       <button type="submit" class="btn btn-solid" id="consultSubmit">상담 신청 완료</button>
     </form>
@@ -8190,6 +8205,7 @@ body.is-work-mode #workHead{display:block}
     }
     if (name.length < 2) return fail("성함 또는 업체명을 입력해 주세요.", "consultName");
     if (!phone) return fail("연락처를 정확히 입력해 주세요.", "consultPhone");
+    if ($("consultAgree") && !$("consultAgree").checked) return fail("개인정보 수집·이용에 동의해 주세요.", "consultAgree");
 
     var q = leadQuote();
     var open = isConsultOpen();
@@ -21408,6 +21424,7 @@ body.is-work-mode #workHead{display:block}
       if (!sido || !sigungu) { if (cerr) cerr.textContent = "설치 지역(시/도 및 시/군/구)을 선택해 주세요."; if ($("cctvDirectSido") && !sido) $("cctvDirectSido").focus(); else if ($("cctvDirectSigungu")) $("cctvDirectSigungu").focus(); return; }
       if (cname.length < 2) { if (cerr) cerr.textContent = "이름 또는 업체명을 입력해 주세요."; if ($("cctvDirectName")) $("cctvDirectName").focus(); return; }
       if (!cphone) { if (cerr) cerr.textContent = "연락처를 정확히 입력해 주세요."; if ($("cctvDirectPhone")) $("cctvDirectPhone").focus(); return; }
+      if ($("cctvAgree") && !$("cctvAgree").checked) { if (cerr) cerr.textContent = "개인정보 수집·이용 및 제3자(보안업체) 제공에 동의해 주세요."; $("cctvAgree").focus(); return; }
       if (cerr) cerr.textContent = "";
       var b = SOHO.cctvBrand || "all";
       if (b === "none") b = "all";
@@ -21438,7 +21455,33 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T21:15:00+09:00";
+  window.openLegalModal = function (kind) {
+    var m = $("legalPolicyModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "legalPolicyModal";
+      m.className = "modal";
+      m.innerHTML = '<div class="modal-back" onclick="document.getElementById(\'legalPolicyModal\').hidden=true"></div>' +
+        '<div class="modal-card" role="dialog" aria-modal="true" style="max-width:560px">' +
+        '<button type="button" class="modal-x" onclick="document.getElementById(\'legalPolicyModal\').hidden=true" aria-label="닫기">×</button>' +
+        '<h2 id="legalPolicyTitle" style="margin:0 0 10px;font-size:18px"></h2>' +
+        '<div id="legalPolicyBody" style="max-height:65vh;overflow:auto;font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-line"></div>' +
+        '</div>';
+      document.body.appendChild(m);
+    }
+    var titleEl = $("legalPolicyTitle");
+    var bodyEl = $("legalPolicyBody");
+    if (kind === "terms") {
+      titleEl.textContent = "한성정보통신 서비스 이용약관";
+      bodyEl.textContent = "제1조 (목적)\n본 약관은 한성정보통신(대표 이한성, 사업자등록번호 163-75-00390)이 운영하는 웹사이트(18338859.co.kr)에서 제공하는 통신상품(인터넷·TV·기업회선·CCTV 등) 비교·상담 및 가입 안내 서비스의 이용 조건을 정합니다.\n\n제2조 (상담 및 가입 조건)\n사이트에 표시된 요금·지원금·사은품 및 설치 조건은 통신사 정책, 상품, 약정 기간, 설치 유형에 따라 달라질 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다. 최종 계약 조건은 전문 상담원의 확인을 거쳐 확정됩니다.\n\n제3조 (면책 및 지식재산권)\n표시된 각 통신사 명칭과 로고는 해당 통신사의 상표입니다. 당사의 사전 서면 동의 없이 사이트 내 견적·자료·코드를 무단 복제하거나 상업적으로 이용할 수 없습니다.";
+    } else {
+      titleEl.textContent = "한성정보통신 개인정보처리방침";
+      bodyEl.textContent = "1. 수집하는 개인정보 항목\n- 상담·접수 시: 성함/업체명, 연락처, 설치 지역·주소, 희망 상품 및 문의 내용\n- 서비스 이용 시: 접속 IP, 브라우저 정보, 유입 경로\n\n2. 수집 및 이용 목적\n- 통신사(LG U+·KT·SK브로드밴드 등) 다회선·기업·소호 상품 가입 상담, 개통 가능 여부 조회, 설치 진행 및 사은품·정산 안내\n\n3. 제3자 제공 및 위탁\n- 인터넷·TV·기업회선 개통 시 고객 동의 하에 해당 통신사 및 공식 개통센터에 전달됩니다.\n- CCTV·보안 상담 신청 시 고객이 선택한 보안 업체(에스원·ADT캡스·KT텔레캅 등)로 상담 이관을 위해 제공됩니다.\n\n4. 보유 및 파기 기간\n- 상담 완료 후 목적 달성 시 지체 없이 파기하며, 관계 법령(전자상거래법 등)에 따라 보관이 필요한 경우 해당 법정 기간 동안 안전하게 보관 후 파기합니다.\n\n5. 개인정보 보호책임자\n- 한성정보통신 대표 이한성 · 대표번호 1833-8859 · 이메일 nalmada0426@gmail.com";
+    }
+    m.hidden = false;
+  };
+
+  var BUILD_VERSION = "2026-12-12T01:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
