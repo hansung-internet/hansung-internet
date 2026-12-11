@@ -5143,6 +5143,22 @@ body.is-work-mode #workHead{display:block}
           <label class="gate-agree" style="margin-top:8px"><input type="checkbox" id="leadGuideCheck">
             <span><b>고객에게 요금·약정기간(3년/5년)·사은품(회사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
             사은품은 회사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. 이 확인은 오영업 민원 방지 증빙으로 접수 건에 함께 저장됩니다.</span></label>
+          <div class="lead-field wide" id="leadDocUploadWrap">
+            <span>고객 가입서류 업로드 <small style="color:var(--muted);font-weight:600">(신청서 · 신분증 · 사업자등록증 · 통장/카드 사본 · 여러 장 가능)</small></span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px">
+              <select id="leadDocKind" aria-label="서류 종류" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700">
+                <option value="가입신청서">가입신청서</option>
+                <option value="신분증 사본">신분증 사본</option>
+                <option value="사업자등록증">사업자등록증</option>
+                <option value="통장·카드 사본">통장·카드 사본</option>
+                <option value="기타 서류">기타 서류</option>
+              </select>
+              <label class="doc-btn" for="leadDocFiles" style="margin:0;cursor:pointer">📎 사진·PDF 선택</label>
+              <input type="file" id="leadDocFiles" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+            </div>
+            <div id="leadDocPendingList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+            <p class="lead-fee-note" style="margin-top:4px">※ 접수 저장 시 본사 서버에 암호화 보관되며, <b>정산 현황</b>에서도 언제든 추가 업로드·확인이 가능합니다.</p>
+          </div>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
           <input type="hidden" id="leadQuoteField" name="quote" value="">
@@ -12141,9 +12157,17 @@ body.is-work-mode #workHead{display:block}
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           leadPayoutLine(l) +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
-        "</p>" + adminHtml +
+        "</p>" +
+        '<div class="lead-admin" style="margin-top:8px"><button type="button" class="lb-status" data-lead-docs="' + esc(l.id) + '">📎 가입서류 확인·업로드' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button></div>" +
+        adminHtml +
       "</div>";
     }).join("");
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-lead-docs]"), function (b) {
+      b.addEventListener("click", function () {
+        if (typeof openLeadDocsModal === "function") openLeadDocsModal(b.getAttribute("data-lead-docs"));
+      });
+    });
 
     if (admin) {
       Array.prototype.forEach.call(box.querySelectorAll("[data-lead-status]"), function (b) {
@@ -12231,6 +12255,8 @@ body.is-work-mode #workHead{display:block}
     });
     if ($("leadCustomerFee")) $("leadCustomerFee").value = "0";
     if ($("leadConstructionFee")) $("leadConstructionFee").value = "0";
+    if (typeof LEAD_PENDING_DOCS !== "undefined") { LEAD_PENDING_DOCS = []; if (typeof renderLeadPendingDocs === "function") renderLeadPendingDocs(); }
+    if ($("leadDocFiles")) $("leadDocFiles").value = "";
     LEAD_FEE_TOUCHED = false;
     LEAD_HANDLING = "direct";
     LEAD_CONSTRUCTION = "none";
@@ -12257,6 +12283,175 @@ body.is-work-mode #workHead{display:block}
       if ($("leadPayoutField")) $("leadPayoutField").value = String(lead.payout);
       f.submit();
     } catch (e) {}
+  }
+
+  var LEAD_PENDING_DOCS = [];
+  function readDocFileToCompressed(file, docKind, cb) {
+    if (!file) return;
+    var mime = String(file.type || "");
+    var name = String(file.name || "서류");
+    if (mime.indexOf("image/") === 0 && typeof Image === "function") {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var max = 1280, w = img.width || 1, h = img.height || 1;
+            if (w > max || h > max) {
+              if (w >= h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            var cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            var ctx = cv.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            cb({ docKind: docKind, name: name, mime: "image/jpeg", dataUrl: cv.toDataURL("image/jpeg", 0.78) });
+          } catch (e) {
+            cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || "") });
+          }
+        };
+        img.onerror = function () { cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || "") }); };
+        img.src = String(fr.result || "");
+      };
+      fr.readAsDataURL(file);
+    } else {
+      if (file.size > 4 * 1024 * 1024) { toast(name + ": 4MB 이하 파일만 올릴 수 있습니다"); return; }
+      var fr2 = new FileReader();
+      fr2.onload = function () {
+        cb({ docKind: docKind, name: name, mime: mime || "application/pdf", dataUrl: String(fr2.result || "") });
+      };
+      fr2.readAsDataURL(file);
+    }
+  }
+  function renderLeadPendingDocs() {
+    var box = $("leadDocPendingList");
+    if (!box) return;
+    if (!LEAD_PENDING_DOCS.length) { box.innerHTML = ""; return; }
+    box.innerHTML = LEAD_PENDING_DOCS.map(function (d, idx) {
+      return '<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:12px;font-weight:700">' +
+        '<span>[' + esc(d.docKind) + '] ' + esc(d.name) + '</span>' +
+        '<button type="button" data-rm-pending-doc="' + idx + '" aria-label="삭제" style="border:0;background:transparent;color:var(--muted);font-weight:900;cursor:pointer">×</button>' +
+      '</span>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-rm-pending-doc]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = num(b.getAttribute("data-rm-pending-doc"));
+        LEAD_PENDING_DOCS.splice(i, 1);
+        renderLeadPendingDocs();
+      });
+    });
+  }
+  function uploadLeadDocsBatch(leadId, items, cb) {
+    if (!hsdbHasSession() || !items || !items.length) { if (cb) cb(0); return; }
+    var done = 0, okCnt = 0;
+    items.forEach(function (d) {
+      hsdbCall("hs_lead_doc_add", {
+        p_token: HSDB.token,
+        p_lead_site_id: String(leadId),
+        p_doc_kind: d.docKind || "가입서류",
+        p_file_name: d.name || "서류",
+        p_mime: d.mime || "",
+        p_data_url: d.dataUrl || ""
+      }).then(function (res) {
+        done++;
+        if (res && res.ok) okCnt++;
+        if (done === items.length) {
+          if (okCnt > 0) toast("가입서류 " + okCnt + "건 서버 저장 완료");
+          if (cb) cb(okCnt);
+        }
+      });
+    });
+  }
+  function openLeadDocsModal(leadId) {
+    var existing = $("leadDocsModal");
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var ov = document.createElement("div");
+    ov.id = "leadDocsModal";
+    ov.className = "modal";
+    ov.style.display = "flex";
+    ov.innerHTML =
+      '<div class="modal-card" style="max-width:560px;width:92%;max-height:86vh;overflow:auto">' +
+        '<div class="modal-head"><h3>📎 고객 가입서류 · 추가 업로드</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
+          '<select id="leadModalDocKind" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700">' +
+            '<option value="가입신청서">가입신청서</option>' +
+            '<option value="신분증 사본">신분증 사본</option>' +
+            '<option value="사업자등록증">사업자등록증</option>' +
+            '<option value="통장·카드 사본">통장·카드 사본</option>' +
+            '<option value="기타 서류">기타 서류</option>' +
+          '</select>' +
+          '<label class="doc-btn" for="leadModalDocFile" style="margin:0;cursor:pointer">📎 서류 추가 올리기 (사진·PDF)</label>' +
+          '<input type="file" id="leadModalDocFile" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">' +
+        '</div>' +
+        '<div id="leadDocsBody"><p class="admin-note">서버에서 서류 목록을 불러오는 중입니다…</p></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    function closeM() { if (ov.parentNode) ov.parentNode.removeChild(ov); }
+    if ($("leadDocsClose")) $("leadDocsClose").addEventListener("click", closeM);
+    ov.addEventListener("click", function (e) { if (e.target === ov) closeM(); });
+    function loadList() {
+      var body = $("leadDocsBody");
+      if (!hsdbHasSession()) { if (body) body.innerHTML = '<p class="admin-note">서버 로그인 후 서류를 확인할 수 있습니다.</p>'; return; }
+      hsdbCall("hs_lead_docs", { p_token: HSDB.token, p_lead_site_id: String(leadId) }).then(function (res) {
+        if (!body) return;
+        if (!res || !res.ok) { body.innerHTML = '<p class="admin-note">서류를 불러오지 못했습니다.</p>'; return; }
+        var rows = res.rows || [];
+        for (var i = 0; i < LEADS.length; i++) {
+          if (String(LEADS[i].id) === String(leadId)) { LEADS[i].docCount = rows.length; break; }
+        }
+        persistLeads();
+        try { renderStaff(); } catch (e1) {}
+        try { if (MODE === "admin") renderAdminLeads(); } catch (e2) {}
+        if (!rows.length) {
+          body.innerHTML = '<p class="admin-note">아직 등록된 가입서류가 없습니다. 위 버튼으로 사진이나 PDF를 올려 주세요.</p>';
+          return;
+        }
+        body.innerHTML = rows.map(function (r) {
+          var isImg = String(r.mime || "").indexOf("image/") === 0 || String(r.data_url || "").indexOf("data:image/") === 0;
+          return '<div style="border:1px solid var(--surface-line);border-radius:12px;padding:10px;margin-bottom:10px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">' +
+              '<b>[' + esc(r.doc_kind || "서류") + '] ' + esc(r.file_name || "첨부파일") + '</b>' +
+              '<a class="btn btn-outline btn-sm" href="' + esc(r.data_url || "#") + '" download="' + esc(r.file_name || "document") + '">내려받기</a>' +
+            '</div>' +
+            (isImg ? '<img src="' + esc(r.data_url) + '" alt="' + esc(r.file_name) + '" style="max-width:100%;max-height:260px;border-radius:8px;display:block">' : '<p class="admin-note">PDF 문서 · 오른쪽 [내려받기]를 눌러 열 수 있습니다.</p>') +
+            '<p class="admin-note" style="margin-top:6px">올린 사람: ' + esc(r.uploaded_by || "-") + ' · ' + esc(String(r.created_at || "").replace("T", " ").slice(0, 16)) + '</p>' +
+          '</div>';
+        }).join("");
+      });
+    }
+    if ($("leadModalDocFile")) {
+      $("leadModalDocFile").addEventListener("change", function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        var kind = $("leadModalDocKind") ? $("leadModalDocKind").value : "가입서류";
+        if (!files.length) return;
+        var batch = [], done = 0;
+        files.forEach(function (f) {
+          readDocFileToCompressed(f, kind, function (item) {
+            batch.push(item);
+            done++;
+            if (done === files.length) {
+              uploadLeadDocsBatch(leadId, batch, function () { loadList(); });
+            }
+          });
+        });
+      });
+    }
+    loadList();
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("change", function (e) {
+      if (e && e.target && e.target.id === "leadDocFiles") {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        var kind = $("leadDocKind") ? $("leadDocKind").value : "가입신청서";
+        files.forEach(function (f) {
+          readDocFileToCompressed(f, kind, function (item) {
+            LEAD_PENDING_DOCS.push(item);
+            renderLeadPendingDocs();
+          });
+        });
+        e.target.value = "";
+      }
+    });
   }
 
   function saveLead() {
@@ -12325,6 +12520,10 @@ body.is-work-mode #workHead{display:block}
       status: "pending"
     };
     LEADS.unshift(lead);
+    if (typeof LEAD_PENDING_DOCS !== "undefined" && LEAD_PENDING_DOCS.length) {
+      lead.docCount = LEAD_PENDING_DOCS.length;
+      if (typeof uploadLeadDocsBatch === "function") uploadLeadDocsBatch(lead.id, LEAD_PENDING_DOCS.slice());
+    }
     persistLeads();
     LEAD_FILTER = "all";
     LEAD_GROUP_FILTER = "all";
@@ -13966,7 +14165,9 @@ body.is-work-mode #workHead{display:block}
           (l.settleFileName ? "<br>정산서: " + esc(l.settleFileName) + (l.settleAt ? " · " + esc(l.settleAt) : "") : "") +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
-        '<div class="lead-admin">' + btns +
+        '<div class="lead-admin">' +
+          '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 가입서류 보기·추가' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
+          btns +
           '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
           '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
           '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
@@ -13981,6 +14182,11 @@ body.is-work-mode #workHead{display:block}
       "</div>";
     }).join("");
 
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-docs]"), function (b) {
+      b.addEventListener("click", function () {
+        if (typeof openLeadDocsModal === "function") openLeadDocsModal(b.getAttribute("data-al-docs"));
+      });
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-set]"), function (b) {
       b.addEventListener("click", function () {
         setLeadStatus(b.getAttribute("data-al-id"), b.getAttribute("data-al-set"));
@@ -19962,7 +20168,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T13:10:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:38:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
