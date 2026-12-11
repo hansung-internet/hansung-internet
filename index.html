@@ -8601,42 +8601,143 @@ body.is-work-mode #workHead{display:block}
   }
   function buildNoticeSheetPngFile() {
     try {
+      var n = currentNotice();
+      var c = noticeCarrier();
+      var bname = noticeBuildingName();
+      var addr = String(n.address || "").trim() || bname;
+      var product = String(n.product || "").trim() || NOTICE_DEFAULT_PRODUCT;
+      var sock = noticeShortDate() || "설치일";
+      var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
+      var nums = noticeContactList();
+      var tel = nums.length ? nums[0].tel : noticeHqOrCompany();
+
       var canvas = document.createElement("canvas");
       canvas.width = 900; canvas.height = 1280;
       var ctx = canvas.getContext("2d");
+
+      var accent = c.theme === "kt" ? "#d92b2b" : (c.theme === "sk" ? "#ea580c" : (c.theme === "sky" ? "#0284c7" : "#e11d74"));
+      var softBg = c.theme === "kt" ? "#fef2f2" : (c.theme === "sk" ? "#fff7ed" : (c.theme === "sky" ? "#f0f9ff" : "#fdf2f8"));
+
+      /* 전체 배경 및 A4 테두리 */
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      var c = noticeCarrier();
-      var accent = c.theme === "kt" ? "#d92b2b" : (c.theme === "sk" ? "#ea580c" : "#e11d74");
+      ctx.fillRect(0, 0, 900, 1280);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(26, 26, 848, 1228);
+
+      /* 상단 통신사 브랜드 컬러 바 */
       ctx.fillStyle = accent;
-      ctx.fillRect(0, 0, canvas.width, 22);
+      ctx.fillRect(26, 26, 848, 22);
+
+      /* 제목 */
       ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 40px sans-serif";
+      ctx.font = "bold 44px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("[ 통신사 교체 설치 안내 ]", 450, 96);
+      ctx.fillText("[ 통신사 교체 설치 안내 ]", 450, 108);
+
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillStyle = "#334155";
+      ctx.fillText("안녕하십니까, " + c.name + " 인터넷 설치팀 입니다.", 450, 158);
+
+      /* 건물 주소 배지 */
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(70, 186, 760, 52);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 25px sans-serif";
+      ctx.fillText(addr, 450, 221);
+
+      ctx.font = "24px sans-serif";
+      ctx.fillStyle = "#334155";
+      ctx.fillText("인터넷 약정이 종료되어 " + c.name + "로 신규 설치 안내 드립니다.", 450, 278);
+
+      /* 설치일정 강조 박스 */
+      ctx.fillStyle = softBg;
+      ctx.fillRect(70, 306, 760, 88);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(70, 306, 760, 88);
+      ctx.fillStyle = accent;
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("설치일정", 450, 340);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText(noticeSchedule(), 450, 379);
+
+      /* 설치 상품 */
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 25px sans-serif";
+      ctx.fillText(product + "를", 450, 444);
+      ctx.fillText("건물 내 모든 세대에 설치 방문 예정입니다.", 450, 480);
+
+      /* 개통 안내 및 문의 박스 */
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(70, 512, 760, 96);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("▶ 개통 안내 및 문의", 450, 548);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 40px sans-serif";
+      ctx.fillText(tel, 450, 594);
+
+      /* 미설치 경고 */
+      ctx.fillStyle = "#dc2626";
+      ctx.font = "bold 23px sans-serif";
+      ctx.fillText(sock + " 기존 통신사 철거로 미설치 시 인터넷·IPTV·WIFI 사용이 불가합니다.", 450, 654);
+
+      /* 방문 / 부재시 예시 박스 */
+      ctx.fillStyle = "#fef9c3";
+      ctx.fillRect(70, 682, 760, 128);
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(70, 682, 760, 128);
       ctx.textAlign = "left";
-      var raw = noticeSheetText().split("\n");
-      var y = 165;
-      for (var i = 1; i < raw.length; i++) {
-        var line = raw[i];
-        if (!line) { y += 18; continue; }
-        ctx.font = (/^(설치일정|▶|감사합니다)/.test(line) ? "bold " : "") + "25px sans-serif";
-        ctx.fillStyle = /^▶/.test(line) ? accent : "#1e293b";
-        var words = line.split(""), cur = "";
-        for (var k = 0; k < words.length; k++) {
-          var test = cur + words[k];
-          if (ctx.measureText(test).width > 780) {
-            ctx.fillText(cur, 60, y); y += 36; cur = words[k];
-          } else cur = test;
-        }
-        if (cur) { ctx.fillText(cur, 60, y); y += 38; }
-        if (y > 1220) break;
-      }
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("• 댁에 계실 때 예시 : [" + bname + ", " + roomEx + "-11시]", 96, 730);
+      ctx.fillText("• 부재이실 때 예시 : [" + bname + ", " + roomEx + "-비밀번호]", 96, 778);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#475569";
+      ctx.font = "21px sans-serif";
+      ctx.fillText("* 12시~13시는 설치매니저 점심시간으로 설치 방문이 어렵습니다.", 450, 846);
+
+      /* 하단 안내 문구 */
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "22px sans-serif";
+      ctx.fillText("상기 번호로 연락 주셔야 기존 통신사 철거 및 신규 교체가 진행되며,", 70, 902);
+      ctx.fillText("작업시간은 한 세대당 통상 20분 전후 소요됩니다.", 70, 936);
+      ctx.fillText("원활한 설치를 위한 모든 세대의 협조 감사드립니다.", 70, 974);
+
+      /* 단체 건물 강조 박스 */
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(70, 1004, 760, 74);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("단체 건물 특성상 하루에 철거 및 설치가 진행되어야", 450, 1036);
+      ctx.fillText("모든 세대 정상 사용이 가능한 점 양해 부탁드립니다.", 450, 1066);
+
+      /* A/S 및 서명 */
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("장애발생시 " + (c.as ? "A/S 고객센터: " + c.as : c.name + " A/S 고객센터로 문의"), 450, 1122);
+      ctx.fillStyle = accent;
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("감사합니다. " + c.name + " 설치팀", 450, 1172);
+
+      /* 하단 한성정보통신 바 */
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(26, 1206, 848, 48);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("한성정보통신 · 1833-8859", 450, 1238);
+
       var dataUrl = canvas.toDataURL("image/png");
       var bin = atob(dataUrl.split(",")[1]);
       var arr = new Uint8Array(bin.length);
       for (var j = 0; j < bin.length; j++) arr[j] = bin.charCodeAt(j);
-      return new File([arr], "세입자_개통안내문.png", { type: "image/png" });
+      return new File([arr], "세입자_부착용_안내문.png", { type: "image/png" });
     } catch (e) { return null; }
   }
   function sendNoticeWithOptionalImage(phones, body, onDone) {
@@ -21190,7 +21291,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T18:25:00+09:00";
+  var BUILD_VERSION = "2026-12-11T18:35:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
