@@ -4883,6 +4883,15 @@ body.is-work-mode #workHead{display:block}
         </section>
         <div class="calc-grid">
           <div class="calc-col">
+            <div class="q-block" id="sohoCarrierBlock">
+              <div class="q-label">희망 통신사 <span class="hint">3사 비교 또는 원하는 통신사 직접 선택</span></div>
+              <div class="chips" id="sohoCarrierChips" role="group" aria-label="소호·기업 통신사">
+                <button type="button" class="chip" data-soho-carrier="auto" aria-pressed="true">3사 추천 비교</button>
+                <button type="button" class="chip chip-brand" data-soho-carrier="lg" data-carrier="lg" aria-pressed="false"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
+                <button type="button" class="chip chip-brand" data-soho-carrier="kt" data-carrier="kt" aria-pressed="false"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
+                <button type="button" class="chip chip-brand" data-soho-carrier="sk" data-carrier="sk" aria-pressed="false"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
+              </div>
+            </div>
             <div class="q-block">
               <div class="q-label">인터넷 <span class="hint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
               <div class="opt-list" role="radiogroup" aria-label="인터넷 상품" id="inetList"></div>
@@ -10909,7 +10918,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { inet: 0, inetQty: 1, payRouter: false, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
+  var SOHO = { carrier: "auto", inet: 0, inetQty: 1, payRouter: false, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
   var SOHO_SEC_LABEL = { none: "미신청", s1: "에스원(세콤)", caps: "SK쉴더스 캡스", telecop: "KT텔레캅", all: "에스원·캡스·텔레캅 3사 비교" };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
@@ -11204,10 +11213,18 @@ body.is-work-mode #workHead{display:block}
       "</div>";
     }).join("");
 
+    var cMap = { auto: "3사 추천 비교", lg: "LG U+", kt: "KT", sk: "SK브로드밴드" };
+    var cName = cMap[SOHO.carrier || "auto"] || "3사 추천 비교";
+    if ($("sohoCarrierChips")) {
+      Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-soho-carrier") === (SOHO.carrier || "auto") ? "true" : "false");
+      });
+    }
+
     $("receiptBox").innerHTML =
       '<div class="receipt">' +
         '<div class="receipt-top"><b>' + esc(CONFIG.company.name || DEFAULTS.company.name) + '</b>' +
-          "<span>소호·기업 통신 견적 · 3년 약정 · VAT 포함</span></div>" +
+          "<span>소호·기업 (" + esc(cName) + ") · 3년 약정 · VAT 포함</span></div>" +
         '<div class="r-head"><span>품목 / 수량 · 단가</span><span>월 제안가</span></div>' +
         (rowsHtml || '<p class="r-empty">상품을 선택해 주세요</p>') +
         '<dl class="r-grand"><dt>월 청구 금액 (VAT 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
@@ -21481,7 +21498,16 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T01:50:00+09:00";
+  if ($("sohoCarrierChips")) {
+    Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
+      b.addEventListener("click", function () {
+        SOHO.carrier = b.getAttribute("data-soho-carrier") || "auto";
+        renderSoho();
+      });
+    });
+  }
+
+  var BUILD_VERSION = "2026-12-12T01:58:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
