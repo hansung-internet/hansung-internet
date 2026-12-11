@@ -6061,6 +6061,10 @@ body.is-work-mode #workHead{display:block}
     <p class="ps-biz-txt"><b>기업·브랜드 제휴 문의</b><span>가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다.</span></p>
     <button type="button" class="btn btn-outline btn-sm" id="bizPartnerOpen">제휴 문의하기</button>
   </div>
+  <div class="ps-biz" style="margin-top:10px;border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.03)">
+    <p class="ps-biz-txt"><b>🛡️ 타사 견적 무료 검증 · 사기 피해 비공개 제보</b><span>12개월 뒤 해지 유도·사은품 미지급·허위 약정 의심 견적을 본사가 무료 진단해 드립니다. (외부 비공개)</span></p>
+    <button type="button" class="btn btn-outline btn-sm" onclick="window.openScamModal()" style="border-color:#dc2626;color:#dc2626">무료 검증·제보</button>
+  </div>
 </section>
 
 <!-- ===== footer ===== -->
@@ -21544,7 +21548,82 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-12T02:18:00+09:00";
+  window.openScamModal = function () {
+    var m = $("scamReportModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "scamReportModal";
+      m.className = "modal";
+      m.innerHTML = '<div class="modal-back" onclick="document.getElementById(\'scamReportModal\').hidden=true"></div>' +
+        '<div class="modal-card" role="dialog" aria-modal="true" style="max-width:520px">' +
+        '<button type="button" class="modal-x" onclick="document.getElementById(\'scamReportModal\').hidden=true" aria-label="닫기">×</button>' +
+        '<p class="modal-kicker" style="color:#dc2626">피해 예방 · 본사 무료 진단</p>' +
+        '<h2 style="margin:0 0 6px;font-size:19px">🛡️ 타사 견적 무료 검증 · 피해 비공개 제보</h2>' +
+        '<p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.5">받으신 견적·약속 조건이 정상인지 본사가 무료로 확인해 드립니다. 제보 내용은 외부에 공개되지 않으며 명예훼손 등 법적 분쟁 소지 없이 본사 상담에만 사용됩니다.</p>' +
+        '<form id="scamReportForm" novalidate style="display:grid;gap:8px">' +
+          '<select id="scamType" class="input" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
+            '<option value="사은품 먹튀·미지급 의심">사은품 먹튀 · 분할 지급·미지급 의심</option>' +
+            '<option value="12개월 뒤 해지·재가입 유도">12개월 뒤 해지 · 재가입 유도 (위약금 위험)</option>' +
+            '<option value="허위 요금·과도한 위약금 대납 약속">허위 요금 · 과도한 위약금 대납 약속</option>' +
+            '<option value="기타 사기업체 피해 제보·견적 검증">기타 피해 제보 · 타사 견적서 무료 검증</option>' +
+          '</select>' +
+          '<input type="text" id="scamName" placeholder="성함 또는 업체명 *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
+          '<input type="tel" id="scamPhone" placeholder="연락처 (010-0000-0000) *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
+          '<textarea id="scamMemo" rows="3" placeholder="안내받으신 월 요금, 사은품 조건, 의심되는 내용 등을 적어주세요 *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px;resize:vertical"></textarea>' +
+          '<label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);cursor:pointer">' +
+            '<input type="checkbox" id="scamAgree" style="margin-top:2px"><span><b>[필수]</b> 검증·피해 상담을 위한 개인정보 수집·이용에 동의합니다.</span>' +
+          '</label>' +
+          '<p id="scamErr" style="margin:0;color:#dc2626;font-size:12.5px;font-weight:700"></p>' +
+          '<button type="submit" class="btn btn-solid" style="justify-content:center">비공개 검증 · 제보 접수하기</button>' +
+        '</form>' +
+        '<div id="scamDone" hidden style="padding:14px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13px;font-weight:700;line-height:1.55">' +
+          '✅ 본사로 비공개 접수되었습니다. 담당자가 확인 후 정상 조건 여부와 대응 방법을 빠르게 안내드리겠습니다.' +
+        '</div>' +
+        '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.5">' +
+          '<b>공식 피해 신고 안내:</b> <a href="https://www.ccn.go.kr" target="_blank" rel="noopener">한국소비자원(1372)</a> · <a href="https://ecrm.police.go.kr" target="_blank" rel="noopener">경찰청 사이버범죄 신고</a> · <a href="https://www.kcc.go.kr" target="_blank" rel="noopener">방송통신위원회</a>' +
+        '</div>' +
+        '</div>';
+      document.body.appendChild(m);
+      $("scamReportForm").addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var sType = $("scamType") ? $("scamType").value : "타사 견적 검증";
+        var sName = $("scamName") ? String($("scamName").value || "").trim() : "";
+        var sPhone = normalizePhone($("scamPhone") ? $("scamPhone").value : "");
+        var sMemo = $("scamMemo") ? String($("scamMemo").value || "").trim() : "";
+        var sErr = $("scamErr");
+        if (sName.length < 2) { sErr.textContent = "성함 또는 업체명을 입력해 주세요."; $("scamName").focus(); return; }
+        if (!sPhone) { sErr.textContent = "연락처를 정확히 입력해 주세요."; $("scamPhone").focus(); return; }
+        if (sMemo.length < 4) { sErr.textContent = "검증받으실 조건이나 제보 내용을 적어 주세요."; $("scamMemo").focus(); return; }
+        if (!$("scamAgree").checked) { sErr.textContent = "개인정보 수집·이용에 동의해 주세요."; $("scamAgree").focus(); return; }
+        sErr.textContent = "";
+        var lead = {
+          id: newLeadId(),
+          createdAt: new Date().toISOString(),
+          name: sName,
+          phone: sPhone,
+          memo: "[비공개 제보·견적검증: " + sType + "] " + sMemo,
+          topic: "scam_verify",
+          topicLabel: "사기피해 제보·견적검증",
+          quoteName: sType,
+          quoteDetail: sMemo,
+          quoteMonthly: 0,
+          quoteRooms: 0,
+          status: "new",
+          source: "scam_verify"
+        };
+        if (typeof saveLeadRecord === "function") saveLeadRecord(lead);
+        if (typeof hsdbSubmitLead === "function") { try { hsdbSubmitLead(lead); } catch (ex) {} }
+        if (typeof notifySheetLead === "function") { try { notifySheetLead(lead); } catch (ex2) {} }
+        $("scamReportForm").hidden = true;
+        $("scamDone").hidden = false;
+      });
+    }
+    if ($("scamReportForm")) $("scamReportForm").hidden = false;
+    if ($("scamDone")) $("scamDone").hidden = true;
+    m.hidden = false;
+  };
+
+  var BUILD_VERSION = "2026-12-12T02:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
