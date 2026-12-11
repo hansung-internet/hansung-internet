@@ -8451,10 +8451,12 @@ body.is-work-mode #workHead{display:block}
     return NOTICE_AGENT_FALLBACK;
   }
 
-  /* 영업자 연락처 한 개 — 본사 개통실·담당 구분 없이 이 번호만 안내합니다 */
+  /* 영업자 연락처 한 개 — 본사 개통실·담당 구분 없이 이 번호만 안내합니다 (하이픈 없이 입력해도 자동 포맷) */
   function noticeContactList() {
     var n = currentNotice();
-    var tel = String(n.agentPhone || "").trim() || noticeAgentDefault() || noticeHqOrCompany();
+    var rawTel = String(n.agentPhone || "").trim() || noticeAgentDefault() || noticeHqOrCompany();
+    if (!rawTel) return [];
+    var tel = normalizePhone(rawTel) || loosePhone(rawTel) || rawTel;
     return tel ? [{ label: "영업자", tel: tel }] : [];
   }
 
@@ -21435,7 +21437,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T21:05:00+09:00";
+  var BUILD_VERSION = "2026-12-11T21:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
