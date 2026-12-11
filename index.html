@@ -6972,7 +6972,7 @@ body.is-work-mode #workHead{display:block}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 10,
+    version: 11,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560",
@@ -7105,11 +7105,13 @@ body.is-work-mode #workHead{display:block}
           premium: { 3: [15000, 8500], 5: [13000, 7500] }
         }
       },
-      /* LG U+ 기업 다회선 (원룸 외 모텔·호텔·펜션·고시원·오피스텔) — 본사 기업견적서 기준 · VAT 별도 */
+      /* LG U+ 기업 다회선 · 기업 단체형 TV (병원·모텔·호텔·요양병원·기숙사·고시원) — 2026-12 공지 기준 · VAT 별도
+         인터넷 500M 35,000원/회선(1:8) + 기업 단체형 TV 7,000원/실 + L2 층장비 5,000원/회선 + 4K 셋탑 2,000원/실 */
       lgBiz: {
         inet500: 35000,
         iptv: 7000,
-        stb4k: 1500
+        l2: 5000,
+        stb4k: 2000
       },
       /* 2026-12 검증 기준 · 3년 약정 · VAT 별도
          인터넷 500M 30,000원/회선(1:8) · TV 7,000원/실 + 최초 TV 추가금 5,000원(사업장 월 1회)
@@ -7418,6 +7420,16 @@ body.is-work-mode #workHead{display:block}
       s.soho.inet = inet10;
       if (s.soho.payRouter == null) s.soho.payRouter = 3000;
       s.version = 10;
+    }
+    /* v11: LG 기업 다회선 (기업 단체형 TV) 2026-12 공지 반영 — L2 층장비 5,000원 + 4K 셋탑 2,000원 */
+    if (num(s.version) < 11) {
+      if (!s.multi) s.multi = {};
+      if (!s.multi.lgBiz) s.multi.lgBiz = {};
+      s.multi.lgBiz.inet500 = 35000;
+      s.multi.lgBiz.iptv = 7000;
+      s.multi.lgBiz.l2 = 5000;
+      s.multi.lgBiz.stb4k = 2000;
+      s.version = 11;
     }
     return s;
   }
@@ -9274,7 +9286,7 @@ body.is-work-mode #workHead{display:block}
      · 모텔·호텔·펜션·고시원·오피스텔 → LG 기업 다회선 (보증보험 발행 필수) */
   function lgBizNow() { return MULTI.type !== "rent"; }
   function lgPlanLabel() {
-    return lgBizNow() ? "기업 다회선 (보증보험 필수)" : "홈 다회선 (원룸 전용)";
+    return lgBizNow() ? "기업 다회선 · 기업 단체형 TV (보증보험 필수)" : "홈 다회선 · 멀티라인 (원룸·빌라 전용)";
   }
 
   /* 결과 카드에 통신사 공식 상품명을 그대로 보여 줍니다 */
@@ -9282,10 +9294,13 @@ body.is-work-mode #workHead{display:block}
     if (!r) return "";
     var key = r.key;
     if (key === "lg" && !r.lgBiz) {
-      return "인터넷 <b>" + esc(productMultiInetName("lg", MULTI.speed, false)) + "</b> · TV <b>" + esc(productTvLine("lg", MULTI.grade)) + "</b>";
+      return "인터넷 <b>" + esc(productMultiInetName("lg", MULTI.speed, false)) + "</b> · TV <b>홈 다회선 " + esc(productTvLine("lg", MULTI.grade)) + "</b>";
     }
-    return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productMultiInetName(key, MULTI.speed, key === "lg")) +
-      (key === "lg" ? " · " + esc(cpOf(key).addon) : "") +
+    if (key === "lg" && r.lgBiz) {
+      return "<b>기업 다회선 · 기업 단체형 TV (219ch)</b> · " + esc(productMultiInetName("lg", MULTI.speed, true)) +
+        " · " + esc(cpOf("lg").addon) + " · 500M 회선";
+    }
+    return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productMultiInetName(key, MULTI.speed, false)) +
       " · " + esc(MULTI.speed) + " 회선";
   }
   function lgBizNote() {
@@ -9356,13 +9371,14 @@ body.is-work-mode #workHead{display:block}
       var B = C.lgBiz || {};
       lgInet = num(B.inet500) * L;
       var lgIptv = num(B.iptv) * n;
-      var lgStbBiz = num(B.stb4k) * n;
-      lgSupply = lgInet + lgIptv + lgStbBiz;
-      lgParts = "인터넷 500M " + L + "회선 · IPTV 219ch " + n + "대 · 4K 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
+      var lgL2 = num(B.l2 != null ? B.l2 : 5000) * L;
+      var lgStbBiz = num(B.stb4k != null ? B.stb4k : 2000) * n;
+      lgSupply = lgInet + lgIptv + lgL2 + lgStbBiz;
+      lgParts = "기업 인터넷 500M " + L + "회선 · 기업 단체형 TV (IPTV 219ch) " + n + "대 · L2 층장비 " + L + "대 · 4K 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
       lgNotes = [
-        "LG 기업 다회선 · 3년 약정 · 공사비·설치비 무상",
+        "LG 기업 다회선 (기업 단체형 TV) · 3년 약정 · 공사비·설치비 무상",
         lgBizNote(),
-        "IPTV 219ch 단일 상품 (등급 무관) · 4K 셋탑 " + fmt(Math.round(num(B.stb4k) * 1.1)) + "원/실 (VAT 포함)"
+        "기업 단체형 TV (IPTV 219ch 단일) · L2 층장비 " + fmt(Math.round(num(B.l2 != null ? B.l2 : 5000) * 1.1)) + "원/회선 · 4K 셋탑 " + fmt(Math.round(num(B.stb4k != null ? B.stb4k : 2000) * 1.1)) + "원/실 (VAT 포함)"
       ];
       if (MULTI.speed !== "500M") lgNotes.push("선택 속도와 무관하게 500M 기준으로 산정");
       if (Number(t) !== 3) lgNotes.push("기업 다회선은 3년 약정 기준");
@@ -9371,7 +9387,7 @@ body.is-work-mode #workHead{display:block}
       var lgStb = num(C.lg.stb) * n;
       lgInet = num(C.lg.inet[MULTI.speed][t]) * L;
       lgSupply = lgInet + num(lgPair[0]) * L + num(lgPair[1]) * (n - L) + lgStb;
-      lgParts = "인터넷 " + L + "회선 · TV " + LG_GRADE_LABEL[MULTI.grade] + " " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
+      lgParts = "홈 다회선 인터넷 " + L + "회선 · 홈 다회선 TV (" + LG_GRADE_LABEL[MULTI.grade] + ") " + n + "대 · 4K4 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
       lgNotes = [
         t + "년 약정 · 공사비·설치비 무상",
         "LG 홈 다회선 (원룸·빌라 전용) · 4K4 셋탑 기본 포함 · 실당 +2,200원 (VAT 포함)",
@@ -9674,7 +9690,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function tvTierLabel(key) {
-    if (key === "lg") return lgBizNow() ? "IPTV 219ch (기업 · 등급 무관)" : LG_GRADE_LABEL[MULTI.grade] + " (LG U+)";
+    if (key === "lg") return lgBizNow() ? "LG 기업 단체형 TV (IPTV 219ch · 등급 무관)" : "LG 홈 다회선 TV · " + LG_GRADE_LABEL[MULTI.grade];
     if (key === "sk") return (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " (SK)";
     if (key === "sky") return "스카이TV (KT스카이라이프)";
     if (key === "hello") return "케이블TV (LG헬로비전)";
@@ -14276,7 +14292,8 @@ body.is-work-mode #workHead{display:block}
       pane: "multi", title: "다회선 · LG U+ 기업 다회선 (원룸 외 · VAT 별도)", carrier: "lg",
       fields: [
         ["multi.lgBiz.inet500", "인터넷 500M (회선당)"],
-        ["multi.lgBiz.iptv", "IPTV 219ch (실당)"],
+        ["multi.lgBiz.iptv", "기업 단체형 TV 219ch (실당)"],
+        ["multi.lgBiz.l2", "L2 층장비 임대 (회선당)"],
         ["multi.lgBiz.stb4k", "4K STB (실당)"],
         ["sales.lg.bizCommission", "기업 다회선 수수료 (건당 · 보증보험료 포함)"]
       ]
@@ -19878,7 +19895,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T12:52:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:02:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -20670,8 +20687,9 @@ body.is-work-mode #workHead{display:block}
     return (p.office.tiers && p.office.tiers[sp]) || (p.office.label + " " + sp);
   }
 
-  function productMultiLine(key) {
+  function productMultiLine(key, biz) {
     var p = cpOf(key);
+    if (key === "lg" && biz) return "기업 다회선 · 기업 단체형 TV (219ch)";
     return p.multi + " · " + p.multiTv;
   }
 
@@ -20704,15 +20722,18 @@ body.is-work-mode #workHead{display:block}
     });
     var note = $("productNameNote");
     if (note) {
+      var tvText = function (k) {
+        if (MULTI.contract === "renew") return "";
+        if (k === "lg" && lgBizNow()) return " + 기업 단체형 TV (219ch)";
+        return " + " + productTvLine(k, MULTI.grade);
+      };
       if (sel === "all") {
         note.innerHTML = CP_KEYS.map(function (k) {
-          return "<b>" + esc(cpOf(k).label) + "</b> " + esc(productMultiInetName(k, MULTI.speed, k === "lg" && lgBizNow())) +
-            (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(k, MULTI.grade)));
+          return "<b>" + esc(cpOf(k).label) + "</b> " + esc(productMultiInetName(k, MULTI.speed, k === "lg" && lgBizNow())) + tvText(k);
         }).join(" &nbsp;·&nbsp; ");
       } else {
         note.innerHTML = "<b>" + esc(cpOf(sel).label) + "</b> " + esc(productMultiInetName(sel, MULTI.speed, sel === "lg" && lgBizNow())) +
-          (MULTI.contract === "renew" ? "" : " + " + esc(productTvLine(sel, MULTI.grade))) +
-          " · 다회선 " + esc(productMultiLine(sel));
+          tvText(sel) + " · 다회선 " + esc(productMultiLine(sel, sel === "lg" && lgBizNow()));
       }
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-multi-carrier]"), function (b) {
