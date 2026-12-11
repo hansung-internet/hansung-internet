@@ -6855,11 +6855,12 @@ body.is-work-mode #workHead{display:block}
       try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (e2b) {}
       try { renderAdminSummaryBar(); } catch (e3) {}
       try { updateAdminNewBadge(); } catch (e4) {}
-      hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
+      hsSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
       if (!silent) toast("서버 접수 " + added + "건을 불러왔습니다");
       else if (added > 0 && HSDB.role === "admin") toast("🔔 새 상담신청 " + added + "건이 들어왔습니다!");
-      /* 진행상황(개통일·만기일·약정·6단계)도 함께 당겨옵니다 */
+      /* 진행상황(개통일·만기일·약정·6단계)과 서류 건수도 함께 당겨옵니다 */
       hsdbMergeOrders();
+      if (typeof hsdbPullDocCounts === "function") hsdbPullDocCounts();
     });
     return true;
   }
@@ -12511,7 +12512,31 @@ body.is-work-mode #workHead{display:block}
       });
     });
   }
-  function uploadLeadDocsBatch(leadId, items, cb) {
+  function hsdbPullDocCounts() {
+    if (!hsdbHasSession()) return;
+    hsdbCall("hs_lead_doc_counts", { p_token: HSDB.token }).then(function (res) {
+      if (!res || !res.ok || !res.counts) return;
+      var counts = res.counts || {};
+      var changed = false;
+      for (var i = 0; i < LEADS.length; i++) {
+        var c = counts[String(LEADS[i].id)];
+        var t = c ? Number(c.total || 0) : 0;
+        var u = c ? Number(c.upstream || 0) : 0;
+        if (LEADS[i].docCount !== t || LEADS[i].upstreamDocCount !== u) {
+          LEADS[i].docCount = t;
+          LEADS[i].upstreamDocCount = u;
+          changed = true;
+        }
+      }
+      if (changed) {
+        persistLeads();
+        try { if (MODE === "admin") renderAdminLeads(); } catch (e1) {}
+        try { if (MODE === "sales") renderStaff(); } catch (e2) {}
+        try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (e3) {}
+      }
+    });
+  }
+  function uploadLeadDocsBatch(leadId, items, cb, shareToUpstream) {
     if (!hsdbHasSession() || !items || !items.length) { if (cb) cb(0); return; }
     var done = 0, okCnt = 0;
     items.forEach(function (d) {
@@ -12521,12 +12546,16 @@ body.is-work-mode #workHead{display:block}
         p_doc_kind: d.docKind || "가입서류",
         p_file_name: d.name || "서류",
         p_mime: d.mime || "",
-        p_data_url: d.dataUrl || ""
+        p_data_url: d.dataUrl || "",
+        p_share_to_upstream: !!shareToUpstream
       }).then(function (res) {
         done++;
         if (res && res.ok) okCnt++;
         if (done === items.length) {
-          if (okCnt > 0) toast("가입서류 " + okCnt + "건 서버 저장 완료");
+          if (okCnt > 0) {
+            toast(shareToUpstream ? ("상부점 전달 서류 " + okCnt + "건 저장 완료") : ("가입서류 " + okCnt + "건 서버 저장 완료"));
+            hsdbPullDocCounts();
+          }
           if (cb) cb(okCnt);
         }
       });
@@ -12535,15 +12564,21 @@ body.is-work-mode #workHead{display:block}
   function openLeadDocsModal(leadId) {
     var existing = $("leadDocsModal");
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+    var isAdminView = (MODE === "admin");
+    var isAgencyView = (MODE === "agency");
     var ov = document.createElement("div");
     ov.id = "leadDocsModal";
     ov.className = "modal";
     ov.style.display = "flex";
     ov.innerHTML =
-      '<div class="modal-card" style="max-width:560px;width:92%;max-height:86vh;overflow:auto">' +
-        '<div class="modal-head"><h3>📎 고객 가입서류 · 현장 사진</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
-        '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br><b>📋 등기부상 공동명의 건물: 인감증명서(또는 본인서명사실확인서) + 위임장 필수</b><br><b>📸 데이터 카메라(타임스탬프)로 시간·날짜·주소가 찍히게 촬영 필수</b><br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
+      '<div class="modal-card" style="max-width:580px;width:92%;max-height:86vh;overflow:auto">' +
+        '<div class="modal-head"><h3>' + (isAgencyView ? '📥 상부점 가입서류 · 현장 사진 다운로드' : (isAdminView ? '📎 하부 서류 확인 · 다운 · 상부점 전달' : '📎 고객 가입서류 · 현장 사진')) + '</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
+        '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">' + (isAgencyView
+          ? '본사에서 확인 후 상부점으로 전달한 가입서류·현장 사진입니다. 아래에서 미리보기 후 <b>[내려받기]</b>로 바로 저장할 수 있습니다.'
+          : (isAdminView
+            ? '하부점에서 올린 서류를 미리보기·다운로드로 확인한 뒤, <b>[📤 상부점으로 전달]</b>을 누르거나 아래에서 상부점 전달용 파일을 직접 올려 주세요.'
+            : '필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br><b>📋 등기부상 공동명의 건물: 인감증명서(또는 본인서명사실확인서) + 위임장 필수</b><br><b>📸 데이터 카메라(타임스탬프)로 시간·날짜·주소가 찍히게 촬영 필수</b><br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.')) + '</p>' +
+        (isAgencyView ? '' : '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 10px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
           '<select id="leadModalDocKind" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700">' +
             '<option value="가입신청서·계약서">가입신청서·계약서</option>' +
             '<option value="신분증 사본">신분증 사본</option>' +
@@ -12556,15 +12591,18 @@ body.is-work-mode #workHead{display:block}
             '<option value="건물 전경 사진">건물 전경 사진</option>' +
             '<option value="기타 (호실·셋탑방 등)">기타 (세대 호실 / 1호실 2대 셋탑 방 등)</option>' +
           '</select>' +
-          '<label class="doc-btn" for="leadModalDocFile" style="margin:0;cursor:pointer">📎 서류 추가 올리기 (사진·PDF)</label>' +
+          (isAdminView ? '<label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="leadModalShareChk" checked> 상부점 전달용으로 바로 공개</label>' : '') +
+          '<label class="doc-btn" for="leadModalDocFile" style="margin:0;cursor:pointer">' + (isAdminView ? '📤 상부점 전달 서류 올리기' : '📎 서류 추가 올리기 (사진·PDF)') + '</label>' +
           '<input type="file" id="leadModalDocFile" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">' +
-        '</div>' +
+        '</div>') +
+        (isAdminView ? '<div id="leadModalShareAllWrap" style="margin-bottom:10px;display:none"><button type="button" class="btn btn-primary btn-sm" id="leadModalShareAllBtn">📤 하부 서류 전체 상부점으로 한 번에 전달</button></div>' : '') +
         '<div id="leadDocsBody"><p class="admin-note">서버에서 서류 목록을 불러오는 중입니다…</p></div>' +
       '</div>';
     document.body.appendChild(ov);
     function closeM() { if (ov.parentNode) ov.parentNode.removeChild(ov); }
     if ($("leadDocsClose")) $("leadDocsClose").addEventListener("click", closeM);
     ov.addEventListener("click", function (e) { if (e.target === ov) closeM(); });
+    var currentRows = [];
     function loadList() {
       var body = $("leadDocsBody");
       if (!hsdbHasSession()) { if (body) body.innerHTML = '<p class="admin-note">서버 로그인 후 서류를 확인할 수 있습니다.</p>'; return; }
@@ -12572,33 +12610,87 @@ body.is-work-mode #workHead{display:block}
         if (!body) return;
         if (!res || !res.ok) { body.innerHTML = '<p class="admin-note">서류를 불러오지 못했습니다.</p>'; return; }
         var rows = res.rows || [];
+        currentRows = rows;
+        var upCnt = rows.filter(function (x) { return !!x.share_to_upstream; }).length;
         for (var i = 0; i < LEADS.length; i++) {
-          if (String(LEADS[i].id) === String(leadId)) { LEADS[i].docCount = rows.length; break; }
+          if (String(LEADS[i].id) === String(leadId)) {
+            if (!isAgencyView) LEADS[i].docCount = rows.length;
+            LEADS[i].upstreamDocCount = upCnt;
+            break;
+          }
         }
         persistLeads();
         try { renderStaff(); } catch (e1) {}
         try { if (MODE === "admin") renderAdminLeads(); } catch (e2) {}
+        try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (e3) {}
+        var shareWrap = $("leadModalShareAllWrap");
+        if (shareWrap) shareWrap.style.display = (isAdminView && rows.some(function (x) { return !x.share_to_upstream; })) ? "block" : "none";
         if (!rows.length) {
-          body.innerHTML = '<p class="admin-note">아직 등록된 가입서류가 없습니다. 위 버튼으로 사진이나 PDF를 올려 주세요.</p>';
+          body.innerHTML = '<p class="admin-note">' + (isAgencyView ? '아직 본사에서 상부점으로 전달한 가입서류가 없습니다.' : '아직 등록된 가입서류가 없습니다. 위 버튼으로 사진이나 PDF를 올려 주세요.') + '</p>';
           return;
         }
         body.innerHTML = rows.map(function (r) {
           var isImg = String(r.mime || "").indexOf("image/") === 0 || String(r.data_url || "").indexOf("data:image/") === 0;
-          return '<div style="border:1px solid var(--surface-line);border-radius:12px;padding:10px;margin-bottom:10px">' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">' +
-              '<b>[' + esc(r.doc_kind || "서류") + '] ' + esc(r.file_name || "첨부파일") + '</b>' +
-              '<a class="btn btn-outline btn-sm" href="' + esc(r.data_url || "#") + '" download="' + esc(r.file_name || "document") + '">내려받기</a>' +
+          var shared = !!r.share_to_upstream;
+          return '<div style="border:1px solid ' + (shared ? '#86EFAC' : 'var(--surface-line)') + ';border-radius:12px;padding:10px;margin-bottom:10px">' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">' +
+              '<b>[' + esc(r.doc_kind || "서류") + '] ' + esc(r.file_name || "첨부파일") +
+                (isAdminView ? (shared ? ' <span style="color:#15803D;font-size:11.5px">· ✅ 상부점 전달됨</span>' : ' <span style="color:#B45309;font-size:11.5px">· 미전달</span>') : '') +
+              '</b>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+                '<a class="btn btn-outline btn-sm" href="' + esc(r.data_url || "#") + '" download="' + esc(r.file_name || "document") + '">📥 내려받기</a>' +
+                (isAdminView
+                  ? '<button type="button" class="btn ' + (shared ? 'btn-outline' : 'btn-primary') + ' btn-sm" data-doc-share="' + esc(r.id) + '" data-doc-next="' + (shared ? '0' : '1') + '">' +
+                      (shared ? '전달 회수' : '📤 상부점으로 전달') +
+                    '</button>'
+                  : '') +
+              '</div>' +
             '</div>' +
-            (isImg ? '<img src="' + esc(r.data_url) + '" alt="' + esc(r.file_name) + '" style="max-width:100%;max-height:260px;border-radius:8px;display:block">' : '<p class="admin-note">PDF 문서 · 오른쪽 [내려받기]를 눌러 열 수 있습니다.</p>') +
+            (isImg ? '<img src="' + esc(r.data_url) + '" alt="' + esc(r.file_name) + '" style="max-width:100%;max-height:260px;border-radius:8px;display:block">' : '<p class="admin-note">PDF 문서 · 오른쪽 [📥 내려받기]를 눌러 열 수 있습니다.</p>') +
             '<p class="admin-note" style="margin-top:6px">올린 사람: ' + esc(r.uploaded_by || "-") + ' · ' + esc(String(r.created_at || "").replace("T", " ").slice(0, 16)) + '</p>' +
           '</div>';
         }).join("");
+        if (isAdminView) {
+          Array.prototype.forEach.call(body.querySelectorAll("[data-doc-share]"), function (btn) {
+            btn.addEventListener("click", function () {
+              var docId = btn.getAttribute("data-doc-share");
+              var nextShare = btn.getAttribute("data-doc-next") === "1";
+              hsdbCall("hs_lead_doc_share", { p_token: HSDB.token, p_doc_id: docId, p_share: nextShare }).then(function (sr) {
+                if (sr && sr.ok) {
+                  toast(nextShare ? "상부점으로 전달했습니다" : "상부점 전달을 회수했습니다");
+                  loadList();
+                  hsdbPullDocCounts();
+                } else {
+                  toast("상태 변경에 실패했습니다");
+                }
+              });
+            });
+          });
+        }
+      });
+    }
+    if ($("leadModalShareAllBtn")) {
+      $("leadModalShareAllBtn").addEventListener("click", function () {
+        var targets = currentRows.filter(function (x) { return !x.share_to_upstream; });
+        if (!targets.length) return;
+        var done = 0;
+        targets.forEach(function (x) {
+          hsdbCall("hs_lead_doc_share", { p_token: HSDB.token, p_doc_id: x.id, p_share: true }).then(function () {
+            done++;
+            if (done === targets.length) {
+              toast("하부 서류 " + targets.length + "건 모두 상부점으로 전달했습니다");
+              loadList();
+              hsdbPullDocCounts();
+            }
+          });
+        });
       });
     }
     if ($("leadModalDocFile")) {
       $("leadModalDocFile").addEventListener("change", function (e) {
         var files = Array.prototype.slice.call(e.target.files || []);
         var kind = $("leadModalDocKind") ? $("leadModalDocKind").value : "가입서류";
+        var shareNow = isAdminView && $("leadModalShareChk") ? !!$("leadModalShareChk").checked : false;
         if (!files.length) return;
         var batch = [], done = 0;
         files.forEach(function (f) {
@@ -12606,7 +12698,7 @@ body.is-work-mode #workHead{display:block}
             batch.push(item);
             done++;
             if (done === files.length) {
-              uploadLeadDocsBatch(leadId, batch, function () { loadList(); });
+              uploadLeadDocsBatch(leadId, batch, function () { loadList(); }, shareNow);
             }
           });
         });
@@ -14368,7 +14460,8 @@ body.is-work-mode #workHead{display:block}
         "</p>" +
         adminSettleFlow +
         '<div class="lead-admin">' +
-          '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 가입서류 보기·추가' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
+          '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 하부서류 확인·상부전달' +
+            (l.docCount ? (" (하부 " + l.docCount + (l.upstreamDocCount ? " · 상부전달 " + l.upstreamDocCount : "") + ")") : "") + "</button>" +
           btns +
           '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
           '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
@@ -17978,6 +18071,7 @@ body.is-work-mode #workHead{display:block}
           (l.installedAt ? " · 개통일 " + esc(l.installedAt) : "") + "</p>" +
         partnerSettleFlow +
         '<div class="ag-actions">' +
+          '<button type="button" class="up-btn pay" data-ag-docs="' + esc(l.id) + '">📥 가입서류 다운받기' + (l.upstreamDocCount ? (" (" + l.upstreamDocCount + "건)") : "") + "</button>" +
           '<button type="button" class="up-btn pay" data-ag-open="' + esc(l.id) + '">' + (upstreamDoneOf(l) ? "개통완료 ✓" : "개통완료 찍기") + "</button>" +
           '<button type="button" class="up-btn pay" data-ag-paid-done="' + esc(l.id) + '" aria-pressed="' + (paidDone ? "true" : "false") + '">' + (paidDone ? "💳 입금완료 ✓ " + esc(upstreamPaidAtOf(l)) : "💳 입금완료 찍기") + "</button>" +
           settleContactLinkHtml("up-btn") +
@@ -18020,6 +18114,11 @@ body.is-work-mode #workHead{display:block}
   function wirePartnerBoard() {
     var box = $("partnerLeadList");
     if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ag-docs]"), function (b) {
+      b.addEventListener("click", function () {
+        if (typeof openLeadDocsModal === "function") openLeadDocsModal(b.getAttribute("data-ag-docs"));
+      });
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-ag-open]"), function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-ag-open");
@@ -20470,7 +20569,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T14:50:00+09:00";
+  var BUILD_VERSION = "2026-12-11T15:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
