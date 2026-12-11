@@ -11000,12 +11000,40 @@ body.is-work-mode #workHead{display:block}
     if (changedU) persistUpstreams();
   }
 
+  function sohoInetListFor(carrier) {
+    var sc = (CONFIG && CONFIG.sohoCompare) || (DEFAULTS && DEFAULTS.sohoCompare) || {};
+    if (carrier === "kt" && sc.kt) {
+      var kg = sc.kt.general || {}, ks = sc.kt.safe || {};
+      return [
+        { name: "KT 소상공인 슬림 100M", note: "소상공인 단독 · VAT 포함", vatFixed: num(kg["100M"]) },
+        { name: "KT 소상공인 베이직 500M", note: "소상공인 단독 · VAT 포함", vatFixed: num(kg["500M"]) },
+        { name: "KT 소상공인 에센스 1G", note: "소상공인 단독 · VAT 포함", vatFixed: num(kg["1G"]) },
+        { name: "KT 결제안심 슬림 100M", note: "결제안심 포함 · VAT 포함", vatFixed: num(ks["100M"]) },
+        { name: "KT 결제안심 베이직 500M", note: "결제안심 포함 · VAT 포함", vatFixed: num(ks["500M"]) },
+        { name: "KT 결제안심 에센스 1G", note: "결제안심 포함 · VAT 포함", vatFixed: num(ks["1G"]) }
+      ].map(function (x) { x.price = Math.round(x.vatFixed / 1.1); return x; });
+    }
+    if (carrier === "sk" && sc.sk) {
+      var sg = sc.sk.general || {}, ss = sc.sk.safe || {};
+      return [
+        { name: "SKB 든든 광랜 100M", note: "든든 단독 · VAT 포함", vatFixed: num(sg["100M"]) },
+        { name: "SKB 든든 기가라이트 500M", note: "든든 단독 · VAT 포함", vatFixed: num(sg["500M"]) },
+        { name: "SKB 든든 기가 1G", note: "든든 단독 · VAT 포함", vatFixed: num(sg["1G"]) },
+        { name: "SKB 든든 광랜 100M + 사장님안심", note: "사장님안심 포함 · VAT 포함", vatFixed: num(ss["100M"]) },
+        { name: "SKB 든든 기가라이트 500M + 사장님안심", note: "사장님안심 포함 · VAT 포함", vatFixed: num(ss["500M"]) },
+        { name: "SKB 든든 기가 1G + 사장님안심", note: "사장님안심 포함 · VAT 포함", vatFixed: num(ss["1G"]) }
+      ].map(function (x) { x.price = Math.round(x.vatFixed / 1.1); return x; });
+    }
+    return CONFIG.soho.inet;
+  }
+
   function buildAllOptions() {
-    var inet = CONFIG.soho.inet, tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
+    var inet = sohoInetListFor(SOHO.carrier), tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
     if (!(SOHO.inet < inet.length)) SOHO.inet = 0;
     if (!(SOHO.tv < tv.length)) SOHO.tv = 0;
     if (!(SOHO.phone < phone.length)) SOHO.phone = 0;
     buildOptions($("inetList"), inet, SOHO.inet, pickInet);
+    if ($("payRouterRow")) $("payRouterRow").hidden = (SOHO.carrier === "kt" || SOHO.carrier === "sk");
     buildOptions($("tvList"), tv, SOHO.tv, pickTv);
     buildOptions($("phoneList"), phone, SOHO.phone, pickPhone);
   }
@@ -11112,14 +11140,16 @@ body.is-work-mode #workHead{display:block}
   function sohoData() {
     var tv = CONFIG.soho.tv[SOHO.tv] || { name: "사용 안 함", main: 0, sub: 0, off: true };
     var rows = [];
-    var inet = CONFIG.soho.inet[SOHO.inet] || { name: "", note: "", price: 0 };
+    var inetList = sohoInetListFor(SOHO.carrier);
+    var inet = inetList[SOHO.inet] || inetList[0] || { name: "", note: "", price: 0 };
     rows.push({
       name: "인터넷 · " + inet.name,
       meta: inet.note,
       qty: SOHO.inetQty,
-      unit: num(inet.price)
+      unit: num(inet.price),
+      vatFixed: inet.vatFixed || 0
     });
-    if (SOHO.payRouter) {
+    if (SOHO.payRouter && SOHO.carrier !== "kt" && SOHO.carrier !== "sk") {
       rows.push({
         name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
         meta: "유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한",
@@ -11153,8 +11183,13 @@ body.is-work-mode #workHead{display:block}
     /* 공급가(원가)로 계산한 뒤, 고객 화면에는 항상 VAT 포함 금액을 씁니다.
        VAT를 두 번 곱하지 않도록 vatUnit은 여기서 한 번만 만듭니다. */
     rows.forEach(function (r) {
-      r.unit = num(r.unit);
-      r.vatUnit = Math.round(r.unit * 1.1);
+      if (r.vatFixed) {
+        r.vatUnit = num(r.vatFixed);
+        r.unit = Math.round(r.vatUnit / 1.1);
+      } else {
+        r.unit = num(r.unit);
+        r.vatUnit = Math.round(r.unit * 1.1);
+      }
     });
     var supply = rows.reduce(function (a, r) { return a + r.qty * r.unit; }, 0);
     var total = rows.reduce(function (a, r) { return a + r.qty * r.vatUnit; }, 0);
@@ -21502,12 +21537,14 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
       b.addEventListener("click", function () {
         SOHO.carrier = b.getAttribute("data-soho-carrier") || "auto";
+        SOHO.inet = 0;
+        buildAllOptions();
         renderSoho();
       });
     });
   }
 
-  var BUILD_VERSION = "2026-12-12T01:58:00+09:00";
+  var BUILD_VERSION = "2026-12-12T02:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
