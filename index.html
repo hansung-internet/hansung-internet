@@ -8990,6 +8990,7 @@ body.is-work-mode #workHead{display:block}
         hsdbRenderState();
         if (MODE === "admin") { hsdbPullLeads(true); updateAdminNewBadge(); }
         else if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
+        else if (MODE === "agency") { try { hsdbPullLeads(true); } catch (eP1) {} try { renderPartnerBoard(); } catch (eP2) {} }
       }
     });
   }
@@ -9005,6 +9006,7 @@ body.is-work-mode #workHead{display:block}
         hsdbRenderState();
         /* 세션이 열린 뒤 협력점 화면이면 본인 접수·진행상황을 자동으로 당겨옵니다 */
         if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
+        else if (MODE === "agency") { try { hsdbPullLeads(true); } catch (eP1) {} try { renderPartnerBoard(); } catch (eP2) {} }
       }
     });
   }
@@ -19934,7 +19936,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T11:36:00+09:00";
+  var BUILD_VERSION = "2026-12-11T11:41:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
