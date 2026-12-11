@@ -17480,7 +17480,7 @@ body.is-work-mode #workHead{display:block}
           progressStages: {}
         };
         LEADS.unshift(item);
-        saveLeads(LEADS);
+        persistLeads();
         try { if (typeof hsdbSubmitLead === "function") hsdbSubmitLead(item); } catch (e) {}
         renderPartnerBoard();
         try { renderLeads(); } catch (e2) {}
@@ -17499,7 +17499,7 @@ body.is-work-mode #workHead{display:block}
             String((l && l.id) || "").indexOf("master_test_") !== 0;
         });
         LEADS = kept;
-        saveLeads(LEADS);
+        persistLeads();
         try {
           if (typeof hsdbOn === "function" && hsdbOn() && HSDB.token) {
             hsdbCall("hs_delete_master_tests", { p_token: HSDB.token });
@@ -19939,7 +19939,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T11:46:00+09:00";
+  var BUILD_VERSION = "2026-12-11T11:51:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
