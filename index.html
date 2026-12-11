@@ -6071,16 +6071,6 @@ body.is-work-mode #workHead{display:block}
           </div>
           <img decoding="async" class="doc-thumb" id="doc-bizRegThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="사업자등록증 사본 미리보기" hidden>
         </div>
-        <div class="doc-field">
-          <div class="doc-head"><b>자동이체 통장 / 카드 사본 <span class="req" style="color:var(--muted)">선택</span></b><span class="doc-badge miss" id="doc-autoTransferCardBadge">미첨부</span></div>
-          <p class="doc-note">선택 · 자동이체 등록·문제 발생 시 법적 확인용으로 함께 보관합니다.</p>
-          <div class="doc-actions">
-            <label class="doc-btn" for="doc-autoTransferCard">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" tabindex="-1" id="doc-autoTransferCard" accept="image/*" aria-label="자동이체 통장 / 카드 사본 사진">
-            <button type="button" class="doc-clear" id="doc-autoTransferCardClear" hidden>삭제</button>
-          </div>
-          <img decoding="async" class="doc-thumb" id="doc-autoTransferCardThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="자동이체 통장 / 카드 사본 미리보기" hidden>
-        </div>
         </div>
 
         <div class="ct-panel" id="contractPanel">
@@ -12998,8 +12988,7 @@ body.is-work-mode #workHead{display:block}
   var DOC_KINDS = [
     { key: "idCard", label: "신분증 사본", required: true },
     { key: "bankbook", label: "정산 통장 사본", required: true },
-    { key: "bizReg", label: "사업자등록증 사본", required: false },
-    { key: "autoTransferCard", label: "자동이체 통장 / 카드 사본", required: false }
+    { key: "bizReg", label: "사업자등록증 사본", required: false }
   ];
   var DOC_MAX_PX = 900;
   var DOC_QUALITY = 0.7;
@@ -20181,7 +20170,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T13:45:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
