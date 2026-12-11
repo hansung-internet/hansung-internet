@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>한성정보통신 | 다회선·소호·오피스넷 실전 통신 가이드</title>
+  <link>https://18338859.co.kr/</link>
+  <description>원룸·모텔·고시원·병원 단체(다회선) 인터넷, 소상공인 소호(안심보상·결제안심), 기업 오피스넷·고정IP·구내공사 5개 통신사 비교 칼럼</description>
+  <language>ko</language>
+  <atom:link href="https://18338859.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>원룸·오피스텔·다가구 다회선 인터넷 비교 가이드</title>
+    <link>https://18338859.co.kr/wonroom-multiline.html</link>
+    <guid>https://18338859.co.kr/wonroom-multiline.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <description>8실당 1회선(1:8) 기준, LG U+·KT·SK브로드밴드·스카이라이프·LG헬로비전 5사 월 요금·설치비·단자함 점검 안내</description>
+  </item>
+  <item>
+    <title>기업용 오피스넷 · 소상공인 소호(안심보상·결제안심) 안내</title>
+    <link>https://18338859.co.kr/corp-soho-internet.html</link>
+    <guid>https://18338859.co.kr/corp-soho-internet.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <description>PC 10대 동시접속·스미싱 차단 안심보상, LTE 1초 자동 전환 결제안심, 기업 오피스넷 고정IP 비교</description>
+  </item>
+</channel>
+</rss>
