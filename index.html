@@ -1268,6 +1268,12 @@ body.modal-open{overflow:hidden}
 .admin-more-tabs summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#2c3a59;padding:5px 2px;list-style:none}
 .admin-more-tabs summary::-webkit-details-marker{display:none}
 .admin-more-tabs .admin-tabs{margin-top:6px;padding-bottom:6px}
+.staff-tabs,#staffLedger,#staff7StepGuide,#leadList,#partnerLeadList,#adminSummaryBar{scroll-margin-top:86px}
+.step7-overview{margin:8px 0 12px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(22,163,74,.25);background:linear-gradient(180deg,rgba(240,253,244,.95),rgba(255,255,255,.98))}
+.step7-overview b{display:block;font-size:13px;color:#14532d;margin-bottom:6px}
+.step7-pills{display:flex;flex-wrap:wrap;gap:5px}
+.step7-pills span{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid rgba(22,163,74,.28);color:#166534}
+.step7-overview small{display:block;margin-top:6px;font-size:11.5px;color:#3f5246}
 .admin-grid{display:grid;gap:7px;padding:2px 12px 12px}
 @media (min-width:640px){ .admin-grid{grid-template-columns:1fr 1fr} .admin-field.wide{grid-column:1/-1} }
 .admin-field{
@@ -4212,13 +4218,13 @@ body.is-work-mode #workHead{display:block}
         <p class="admin-guide-lead">상부점(파트너)이 쓰는 네 가지를 순서대로 정리했습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
         <ol class="admin-guide-list">
           <li><b>① 상부점 입장 · 배정된 개소 확인</b>
-            <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·받을 정산금·잔여 미수금</b>을 확인합니다.</p>
+            <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·지급할 정산금·잔여 미지급금</b>을 확인합니다.</p>
           </li>
           <li><b>② 개소별 7단계 진행 체크 · 센터 일정 3~4일 전 등록</b>
             <p>개소마다 ① 서류접수 → ⑦ 개통완료 단계를 눌러 체크합니다. 특히 <b>⑥ 센터 일정 협의완료</b> 시에는 <b>개통하기 3~4일 전까지 센터와 협의 후 개통 예정일을 달력에 미리 체크</b>해 주세요. (협력점이 세입자 개통안내문을 미리 붙일 수 있도록 본사와 하부점 목록에 바로 공유됩니다.)</p>
           </li>
           <li><b>③ 정산서 업로드 · 수수료 정책서 업로드</b>
-            <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기입금</b>을 넣으면 총 정산금과 잔여 미수금이 계산되어 본사로 제출됩니다.</p>
+            <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기지급액</b>을 넣으면 총 정산금과 잔여 미지급금이 계산되어 본사로 제출됩니다.</p>
             <p>② 정책서 업로드 창에 <b>우리 회사 수수료 정책서</b>(.xlsx·.csv·.json·PDF·이미지)를 올리면 단가표가 자동으로 채워집니다.</p>
           </li>
           <li><b>④ 본사 계산서 확인 후 입금완료 찍기 · 상부점 AI</b>
@@ -4244,7 +4250,7 @@ body.is-work-mode #workHead{display:block}
         <div>
           <p class="sdz-kicker">① 정산서 제출</p>
           <h3 class="fee-title">정산서 업로드 창</h3>
-          <p class="fee-desc">정산서 파일을 올리고 <b>공급가·세금유형·기입금</b>을 넣으면 <b>총 정산금과 잔여 미수금</b>이 바로 계산됩니다. 올리면 <b>본사(관리자)로 제출 요약이 전송</b>되고, 거래명세표(PDF·CSV)도 이 자리에서 받을 수 있습니다.</p>
+          <p class="fee-desc">정산서 파일을 올리고 <b>공급가·세금유형·기지급액</b>을 넣으면 <b>총 정산금과 잔여 미지급금</b>이 바로 계산됩니다. 올리면 <b>본사(관리자)로 제출 요약이 전송</b>되고, 거래명세표(PDF·CSV)도 이 자리에서 받을 수 있습니다.</p>
         </div>
         <span class="fee-badge" id="partnerSettleBadge">보관 0건</span>
       </div>
@@ -4292,7 +4298,7 @@ body.is-work-mode #workHead{display:block}
       </form>
     </div>
     <p class="ag-note">
-      정산서(이미지·PDF)를 올리고 <b>공급가·세금유형</b>을 입력하면 부가세 10%와 <b>총 받을 정산금·기입금액·잔여 미수금</b>이 자동 계산되어
+      정산서(이미지·PDF)를 올리고 <b>공급가·세금유형</b>을 입력하면 부가세 10%와 <b>총 지급할 정산금·기지급액·잔여 미지급금</b>이 자동 계산되어
       관리자 [파트너 정산 관리] 표에 그대로 반영됩니다. 실제 세금계산서 자동 발행은 팝빌·바로빌·볼타 API 연동 후 연결됩니다.
     </p>
   </div>
@@ -5255,8 +5261,15 @@ body.is-work-mode #workHead{display:block}
       </div>
       <div class="staff-panel" id="staffLedger" hidden>
         <div class="staff-head">
-          <h3>협력점 정산 현황</h3>
+          <h3>협력점 개통 7단계 · 정산 현황</h3>
           <span class="staff-note" id="ledgerModeNote">본사 확인 후 상태가 업데이트됩니다.</span>
+        </div>
+        <div class="step7-overview" id="staff7StepGuide">
+          <b>📋 개통 7단계 진행 순서 (각 개소 카드에 초록색으로 표시됩니다)</b>
+          <div class="step7-pills">
+            <span>① 서류접수</span><span>② 품의진행</span><span>③ 품의완료</span><span>④ 공사진행</span><span>⑤ 공사완료</span><span>⑥ 센터 일정 협의완료</span><span>⑦ 개통완료</span>
+          </div>
+          <small>접수된 개소가 아래 목록에 뜨며, 각 개소 안에서 7단계 진행상황과 <b>계산서·3.3% 정산요청 / 본사 입금완료</b>까지 한눈에 확인할 수 있습니다.</small>
         </div>
         <p class="staff-note" id="ledgerArchiveNote" hidden>개통·정산 완료 후 30일이 지난 건은 목록에서 자동 정리되며 본사에 보관됩니다.</p>
         <div class="lead-filter-row">
@@ -5267,6 +5280,8 @@ body.is-work-mode #workHead{display:block}
           <span class="lead-filter-label">상품 구분</span>
           <div class="lead-filter" id="leadGroupFilter" role="group" aria-label="상품 구분 필터"></div>
         </div>
+        <div class="lead-list" id="leadList"></div>
+        <div class="lead-stats" id="leadStats"></div>
         <section class="sdz-card" id="salesSettleCard" aria-label="하부점 정산서 다운로드">
           <div class="sdz-head">
             <div>
@@ -5278,8 +5293,6 @@ body.is-work-mode #workHead{display:block}
           </div>
           <div class="settle-dock" id="salesSettleDock"></div>
         </section>
-        <div class="lead-stats" id="leadStats"></div>
-        <div class="lead-list" id="leadList"></div>
       </div>
       <div class="staff-panel" id="staffNotice" hidden>
         <div class="staff-head">
@@ -9361,8 +9374,8 @@ body.is-work-mode #workHead{display:block}
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["배정 접수", list.length + "건"],
         ["개통완료", t.done + "건"],
-        ["받을 정산금", won(t.due)],
-        ["잔여 미수금", won(t.left)]
+        ["지급할 정산금", won(t.due)],
+        ["잔여 미지급금", won(t.left)]
       ]);
     } else if (MODE === "admin") {
       var active = PARTNERS.filter(function (p) { return p.status === "active"; }).length;
@@ -16963,8 +16976,8 @@ body.is-work-mode #workHead{display:block}
     return '<span><i>공급가</i><b>' + fmt(c.supply) + '</b></span>' +
       '<span><i>부가세' + (c.tax === "exempt" ? ' (면제·별도)' : ' (10%)') + '</i><b>' + fmt(c.vat) + '</b></span>' +
       '<span class="total"><i>총 정산금</i><b>' + fmt(c.total) + '</b></span>' +
-      '<span><i>기입금</i><b>' + fmt(c.paid) + '</b></span>' +
-      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>잔여 미수금</i><b>' + fmt(c.left) + '</b></span>';
+      '<span><i>기지급·입금</i><b>' + fmt(c.paid) + '</b></span>' +
+      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>잔여 차액</i><b>' + fmt(c.left) + '</b></span>';
   }
 
   function settleDocById(id) {
@@ -17367,7 +17380,7 @@ body.is-work-mode #workHead{display:block}
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 올리고 본사 전달</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
-      '<p class="sd-note" id="psdMsg">공급가와 기입금을 넣으면 <b>총 정산금·잔여 미수금</b>이 바로 계산됩니다.</p>' +
+      '<p class="sd-note" id="psdMsg">공급가와 기지급액을 넣으면 <b>총 정산금·잔여 미지급금</b>이 바로 계산됩니다.</p>' +
       '<div class="sd-btns">' +
         '<button type="button" class="sd-btn" data-settle-statement="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 인쇄 · PDF</button>' +
         '<button type="button" class="sd-btn" data-settle-csv="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 CSV</button>' +
@@ -18264,8 +18277,8 @@ body.is-work-mode #workHead{display:block}
         var tab = b.getAttribute("data-flow-staff");
         var btn = document.querySelector('[data-staff-tab="' + tab + '"]');
         if (btn) btn.click();
-        var tabs = document.querySelector(".staff-tabs");
-        if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+        var target = (tab === "ledger") ? ($("staff7StepGuide") || $("staffLedger")) : (tab === "notice" ? $("staffNotice") : document.querySelector(".staff-tabs"));
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -20457,7 +20470,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T14:35:00+09:00";
+  var BUILD_VERSION = "2026-12-11T14:42:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
