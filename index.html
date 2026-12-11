@@ -4230,7 +4230,7 @@ body.is-work-mode #workHead{display:block}
       <div class="role-ai-log" id="partnerAiLog" role="log" aria-live="polite"></div>
       <div class="role-ai-chips" id="partnerAiChips"></div>
       <form class="role-ai-form" id="partnerAiForm" autocomplete="off">
-        <input type="text" id="partnerAiInput" placeholder="예: 공급가 1,200,000 기입금 500,000 검수">
+        <input type="text" id="partnerAiInput" placeholder="궁금한 내용을 입력해 주세요">
         <button type="submit">보내기</button>
       </form>
     </div>
@@ -4995,7 +4995,7 @@ body.is-work-mode #workHead{display:block}
         <div class="role-ai-log" id="staffAiLog" role="log" aria-live="polite"></div>
         <div class="role-ai-chips" id="staffAiChips"></div>
         <form class="role-ai-form" id="staffAiForm" autocomplete="off">
-          <input type="text" id="staffAiInput" placeholder="예: 원룸 15실 보증보험이랑 가입 조건 확인해 줘">
+          <input type="text" id="staffAiInput" placeholder="궁금한 내용을 입력해 주세요">
           <button type="submit">보내기</button>
         </form>
       </div>
@@ -5347,7 +5347,7 @@ body.is-work-mode #workHead{display:block}
         <div class="role-ai-log" id="adminAiLog" role="log" aria-live="polite"></div>
         <div class="role-ai-chips" id="adminAiChips"></div>
         <form class="role-ai-form" id="adminAiForm" autocomplete="off">
-          <input type="text" id="adminAiInput" placeholder="예: 오늘 브리핑 / 만료 임박 / 정산 위험">
+          <input type="text" id="adminAiInput" placeholder="궁금한 내용을 입력해 주세요">
           <button type="submit">보내기</button>
         </form>
         <div class="market-report" id="marketReport">
@@ -19870,7 +19870,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T10:26:00+09:00";
+  var BUILD_VERSION = "2026-12-11T10:29:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22845,18 +22845,18 @@ body.is-work-mode #workHead{display:block}
   var ROLE_AI = {
     staff: {
       log: "staffAiLog", chips: "staffAiChips", form: "staffAiForm", input: "staffAiInput",
-      chipsList: ["원룸 15실 가입 조건", "원룸 22실 가입 조건", "7단계 서류 체크", "세입자 안내문 다듬기"],
-      greet: "어서 오세요 😊 협력점 AI예요. 현장 실수나 건물 유형 말씀하시면 보증보험·세대 제한 같은 가입 조건과 7단계 서류, 세입자 안내문까지 바로 정리해 드릴게요."
+      chipsList: [],
+      greet: "어서 오세요 😊 협력점 AI예요. 현장 가입 조건, 보증보험, 7단계 진행, 세입자 안내문 등 궁금한 점을 편하게 물어보세요."
     },
     partner: {
       log: "partnerAiLog", chips: "partnerAiChips", form: "partnerAiForm", input: "partnerAiInput",
-      chipsList: ["공급가 1,200,000 기입금 500,000", "정산서 검수 체크", "본사 단가와 비교", "미수금 계산"],
-      greet: "반가워요 😊 파트너 AI예요. 정산서 금액 검수, 부가세 10%·기입금·미수금, 누락 증빙, 환수·민사 리스크까지 짚어 드릴게요."
+      chipsList: [],
+      greet: "반가워요 😊 파트너 AI예요. 배정된 정산서 금액 검수, 부가세·미수금 계산, 누락 증빙 등 필요한 내용을 물어보세요."
     },
     admin: {
       log: "adminAiLog", chips: "adminAiChips", form: "adminAiForm", input: "adminAiInput",
-      chipsList: ["오늘 브리핑", "약정만료 우선순위", "정산 불일치 경고", "환수 위험 건"],
-      greet: "안녕하세요 😊 본사 AI예요. 오늘 접수·개통·정산 브리핑, 약정만료 우선순위, 정산 불일치·환수 위험, 서버 저장 현황까지 한 번에 정리해 드릴게요."
+      chipsList: [],
+      greet: "안녕하세요 😊 본사 AI예요. 접수·개통·정산 현황부터 약정만료·환수 위험·단가표까지 궁금한 내용을 바로 물어보세요."
     }
   };
 
@@ -23147,6 +23147,14 @@ body.is-work-mode #workHead{display:block}
       "궁금한 것을 편하게 말씀하세요. 짧게 물어도 알아서 이어서 답합니다.";
   }
 
+  function aiConfidentialGuard(kind, t) {
+    if (kind !== "staff" && kind !== "partner") return "";
+    if (/기밀|비밀|내부|원가|본사\s*(?:마진|수익|수수료|단가|정산|계약|코드|비밀번호|계정)|타\s*업체|다른\s*(?:업체|거래처|거래업체|협력점|상부점|하부점|영업자|파트너)|타\s*협력점|타\s*상부점|경쟁사\s*단가|누가\s*얼마|다른\s*사람\s*(?:수수료|단가|정산|실적)/.test(t)) {
+      return "죄송하지만 본사 내부 기밀이나 본사 수수료·원가, 다른 거래업체·협력점·상부점 관련 정보는 안내해 드릴 수 없어요.\n현재 배정·진행 중인 본인 업무 기준으로 궁금한 점만 질문해 주세요.";
+    }
+    return "";
+  }
+
   function adminAiReply(q) {
     var t = aiNorm(q);
     var ctx = roleCtx("admin");
@@ -23252,15 +23260,10 @@ body.is-work-mode #workHead{display:block}
       return aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 단가표)\n" + adminRateLines(carrier).join("\n");
     }
 
-    /* 알아듣지 못한 질문 — 딱딱한 한 줄 대신 의도를 짚어 가장 가까운 정보로 이어 줍니다 */
+    /* 알아듣지 못한 질문 — 예시 나열 없이 현재 상태만 짧게 짚어 줍니다 */
     var snap = adminLeadsSnapshot();
-    var guess = "지금 자료 기준으로는 접수 " + snap.total + "건 · 개통 " + snap.opened + "건 · 정산 " + snap.settled + "건입니다. ";
-    return "질문을 이렇게 이해했습니다: \"" + String(q).trim().slice(0, 60) + "\"\n" +
-      guess + "본사 화면에서는 이런 것을 바로 답해 드릴 수 있어요.\n" +
-      "· 오늘 몇 건? / 오늘 브리핑 · 약정만료 · 정산 위험 · 환수 위험\n" +
-      "· LG·KT·SK·스카이라이프·헬로비전 단가와 수수료\n" +
-      "· 0701과 마스터 코드 차이 · 계약서·서식 현황 · 7단계 진행현황\n" +
-      "원하시는 쪽을 말씀해 주시면 바로 숫자로 답하겠습니다.";
+    return "질문하신 내용을 바로 연결해서 찾지 못했어요. (현재 접수 " + snap.total + "건 · 개통 " + snap.opened + "건 · 정산 " + snap.settled + "건)\n" +
+      "구체적인 항목이나 대상(통신사·건물·정산 등)을 조금만 풀어서 다시 말씀해 주시면 바로 확인해 드릴게요.";
   }
 
   function adminPartnerText() {
@@ -23289,6 +23292,8 @@ body.is-work-mode #workHead{display:block}
      ============================================================ */
   function staffAiReply(q) {
     var t = aiNorm(q);
+    var guard = aiConfidentialGuard("staff", t);
+    if (guard) return guard;
     var ctx = roleCtx("staff");
     var carrier = aiCarrierKeyOf(t) || ctx.carrier || "lg";
     var rooms = aiRoomsIn(t) || ctx.rooms || (MULTI.n || 12);
@@ -23325,12 +23330,7 @@ body.is-work-mode #workHead{display:block}
     if (/오늘|내\s*접수|실적|현황|몇\s*건/.test(t)) { ctx.topic = "stats"; return staffStatsText(); }
     if (carrier && /(?:^|[^a-z])(?:lg|kt|sk)(?:[^a-z]|$)|엘지|케이티|에스케이/.test(t)) { ctx.topic = "rule"; return staffRuleText(rooms, t); }
 
-    return "말씀하신 조건(" + aiCarrierLabel(carrier) + " " + rooms + "실 기준)으로 이렇게 바로 봐 드릴 수 있어요.\n" +
-      "· \"원룸 15실 가입 조건\" — 보증보험·1:8 비율·통신사별 제한 확인\n" +
-      "· \"원룸 22실 SK 되나?\" — 세대수 제한·대안 안내\n" +
-      "· \"7단계 서류 체크\" — 품의·공사·개통 필수 체크\n" +
-      "· \"세입자 안내문 다듬어 줘\" — 호실·일정 반영한 문구\n" +
-      "궁금한 현장 상황을 그대로 말하듯 적어 주세요!";
+    return "말씀하신 조건(" + aiCarrierLabel(carrier) + " " + rooms + "실 기준)에서 정확히 어떤 부분이 궁금하신지 조금만 더 구체적으로 말씀해 주시면 바로 답해 드릴게요.";
   }
 
   function staffCompareMargins(rooms, term) {
@@ -23351,7 +23351,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function staffHelpText() {
-    return "협력점 AI가 도와드리는 일이에요.\n· 세대수 제한·보증보험·1:8 비율 등 가입 조건 확인\n· 세입자 안내문·QR 문자 발송\n· 7단계 진행과 서류 체크\n\"원룸 15실 가입 조건 알려 줘\"처럼 편하게 물어보세요.";
+    return "협력점 현장에서 헷갈리는 세대수 제한·보증보험·1:8 비율 같은 가입 조건이나 7단계 서류, 세입자 안내문 등을 물어보시면 바로 확인해 드릴게요.";
   }
 
   function staffQuoteText(carrier, rooms, term, detail) {
@@ -23452,12 +23452,14 @@ body.is-work-mode #workHead{display:block}
 
   function partnerAiReply(q) {
     var t = aiNorm(q);
+    var guard = aiConfidentialGuard("partner", t);
+    if (guard) return guard;
     var ctx = roleCtx("partner");
     ctx.turns++;
-    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "반가워요 😊 파트너 AI예요. 정산 금액 검수, 부가세·미수금, 본사 단가 비교를 편하게 물어보세요."; }
+    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "반가워요 😊 파트너 AI예요. 배정된 정산서 금액 검수, 부가세·미수금 계산, 누락 증빙 등 궁금한 점을 물어보세요."; }
     if (aiIsThanks(t)) { ctx.topic = "thanks"; return "도움이 되셨다면 다행이에요 😊 또 물어보세요."; }
-    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 파트너 정산을 돕는 AI예요. 올린 정산서와 본사 단가를 비교해 금액이 맞는지, 미수금이 얼마인지 계산해 드립니다."; }
-    if (aiIsHelp(t) && !/금액|공급가|정산/.test(t)) { ctx.topic = "help"; return "파트너 AI가 도와드리는 일이에요.\n· \"공급가 1,200,000 기입금 500,000\" — 부가세·미수금 계산\n· \"정산서 검수 체크\" — 누락 증빙 확인\n· \"본사 단가와 비교\" — 금액 불일치 표시\n· \"미수금 계산\" — 남은 금액\n금액을 말하면 바로 계산합니다."; }
+    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 파트너 정산을 돕는 AI예요. 배정된 정산서 금액과 부가세·미수금, 누락 증빙 확인을 도와드립니다."; }
+    if (aiIsHelp(t) && !/금액|공급가|정산/.test(t)) { ctx.topic = "help"; return "배정된 정산서의 공급가·부가세·미수금 계산이나 누락 증빙·개통완료 여부를 물어보시면 바로 확인해 드립니다."; }
 
     var supplyM = /공급가?\s*([\d,]{3,})/.exec(t);
     var paidM = /기입금\s*([\d,]{3,})/.exec(t);
@@ -23515,8 +23517,7 @@ body.is-work-mode #workHead{display:block}
       return "배정 받은 접수 " + rows.length + "건 기준\n· 본사 기준 공급가 합계 " + won(due) + "\n· 기입금 합계 " + won(paidSum) + "\n· 남은 미수금 " + won(Math.max(0, due - paidSum)) + "\n[파트너 정산] 탭에서 건별로 확인할 수 있습니다.";
     }
 
-    return "질문을 이렇게 이해했어요: \"" + String(q).trim().slice(0, 50) + "\"\n" +
-      "파트너 AI는 이렇게 도와드려요.\n· \"공급가 1,200,000 기입금 500,000\" — 부가세·미수금 계산\n· \"정산서 검수 체크\" · \"본사 단가와 비교\" · \"미수금 계산\"\n금액을 말씀해 주시면 바로 계산해 드릴게요.";
+    return "질문하신 내용을 바로 찾지 못했어요. 공급가·기입금·미수금 계산이나 배정 건의 정산서 검수처럼 구체적으로 말씀해 주시면 바로 확인해 드릴게요.";
   }
 
   function partnerMoneyExplain(supply, paid) {
@@ -23580,12 +23581,17 @@ body.is-work-mode #workHead{display:block}
       var chips = $(conf.chips);
       if (chips && !chips.getAttribute("data-ready")) {
         chips.setAttribute("data-ready", "1");
-        chips.innerHTML = conf.chipsList.map(function (c) {
-          return '<button type="button" class="role-ai-chip" data-role-ai-chip="' + kind + '">' + esc(c) + '</button>';
-        }).join("");
-        Array.prototype.forEach.call(chips.querySelectorAll("[data-role-ai-chip]"), function (b) {
-          b.addEventListener("click", function () { roleAiHandle(b.getAttribute("data-role-ai-chip"), b.textContent); });
-        });
+        if (conf.chipsList && conf.chipsList.length) {
+          chips.innerHTML = conf.chipsList.map(function (c) {
+            return '<button type="button" class="role-ai-chip" data-role-ai-chip="' + kind + '">' + esc(c) + '</button>';
+          }).join("");
+          Array.prototype.forEach.call(chips.querySelectorAll("[data-role-ai-chip]"), function (b) {
+            b.addEventListener("click", function () { roleAiHandle(b.getAttribute("data-role-ai-chip"), b.textContent); });
+          });
+        } else {
+          chips.innerHTML = "";
+          chips.style.display = "none";
+        }
         roleAiSay(kind, "bot", conf.greet);
       }
       if ($(conf.form) && !$(conf.form).getAttribute("data-ready")) {
