@@ -5449,21 +5449,6 @@ body.is-work-mode #workHead{display:block}
         </div>
 
         <p class="notice-sub"><i>5</i>문자 발송<span>휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (영업자 본인 휴대폰·요금으로 발송)</span></p>
-        <div class="notice-box" style="margin-bottom:8px">
-          <label class="notice-chk" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13.5px">
-            <input type="checkbox" id="noticeAttachCheck">
-            <span>📎 안내 부착문 이미지 함께 발송하기 <small style="font-weight:500;color:var(--muted)">(체크 안 하면 문구만 발송)</small></span>
-          </label>
-          <div id="noticeAttachBox" hidden style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--surface-line)">
-            <div id="noticeAttachPreview" style="display:flex;align-items:center;gap:10px">
-              <img id="noticeAttachThumb" alt="첨부 안내문 미리보기" style="width:52px;height:74px;object-fit:cover;border-radius:6px;border:1px solid var(--surface-line)">
-              <div style="font-size:12px;color:var(--muted);line-height:1.45">
-                <b id="noticeAttachName" style="color:var(--ink)">세입자_부착용_안내문.png</b><br>
-                <span>발송을 누르면 이 안내문 이미지가 폰에 저장되고 문구가 채워진 문자 앱이 열립니다. (문자 창에서 + 눌러 저장된 이미지를 붙여 보내세요!)</span>
-              </div>
-            </div>
-          </div>
-        </div>
         <div class="notice-actions">
           <a class="btn btn-solid" id="noticeAll" href="#">전체 일괄 문자 열기</a>
           <button type="button" class="btn btn-outline" id="noticeSeqBtn">순차 발송 모드</button>
@@ -5483,9 +5468,10 @@ body.is-work-mode #workHead{display:block}
         <p class="notice-hint">문자 문구 미리보기 · <b id="noticeLen">0자</b> <span id="noticeLenNote"></span></p>
         <pre class="notice-msg" id="noticeMsg"></pre>
 
-        <p class="notice-sub"><i>6</i>A4 부착용 안내문<span>엘리베이터·현관 게시용 · 인쇄/PDF 저장</span></p>
+        <p class="notice-sub"><i>6</i>A4 부착용 안내문<span>엘리베이터·현관 게시용 · 이미지 저장(문자·카톡 첨부용) · 인쇄/PDF</span></p>
         <div class="notice-actions">
-          <button type="button" class="btn btn-solid" id="noticePrint">인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-solid" id="noticeSaveImgBtn">🖼️ 안내문 이미지 저장</button>
+          <button type="button" class="btn btn-outline" id="noticePrint">인쇄 / PDF 저장</button>
           <button type="button" class="btn btn-outline" id="noticeSheetCopy">안내문 문구 복사</button>
         </div>
         <div class="notice-frame" id="noticeFrame"><div class="notice-frame-in" id="noticeSheetBox"></div></div>
@@ -8579,24 +8565,21 @@ body.is-work-mode #workHead{display:block}
     ].join("\n");
   }
 
-  var NOTICE_ATTACH = { enabled: false, file: null, dataUrl: "", name: "" };
-  function noticeShouldAttachImage() {
-    return !!NOTICE_ATTACH.enabled;
-  }
-  function refreshNoticeAttachSheet() {
+  function noticeShouldAttachImage() { return false; }
+  function downloadNoticeSheetPng() {
     var f = buildNoticeSheetPngFile();
-    if (!f) return null;
-    NOTICE_ATTACH.file = f;
-    NOTICE_ATTACH.name = f.name;
-    var rd = new FileReader();
-    rd.onload = function () {
-      NOTICE_ATTACH.dataUrl = String(rd.result || "");
-      if ($("noticeAttachThumb")) $("noticeAttachThumb").src = NOTICE_ATTACH.dataUrl;
-      if ($("noticeAttachName")) $("noticeAttachName").textContent = NOTICE_ATTACH.name;
-    };
-    rd.readAsDataURL(f);
-    renderNotice();
-    return f;
+    if (!f) { toast("안내문 이미지를 만들지 못했습니다"); return; }
+    try {
+      var objUrl = URL.createObjectURL(f);
+      var a = document.createElement("a");
+      a.href = objUrl;
+      a.download = f.name || "세입자_부착용_안내문.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(objUrl); } catch (e2) {} }, 4000);
+      toast("🖼️ A4 부착용 안내문 이미지를 저장했습니다! (문자·카톡에서 사진으로 첨부하세요)");
+    } catch (e) { toast("이미지 저장 중 오류가 났습니다"); }
   }
   function buildNoticeSheetPngFile() {
     try {
@@ -9375,22 +9358,14 @@ body.is-work-mode #workHead{display:block}
       importNoticeExcelFile(f);
       $("noticeExcelFile").value = "";
     });
-    if ($("noticeAttachCheck")) $("noticeAttachCheck").addEventListener("change", function () {
-      NOTICE_ATTACH.enabled = !!$("noticeAttachCheck").checked;
-      if ($("noticeAttachBox")) $("noticeAttachBox").hidden = !NOTICE_ATTACH.enabled;
-      if (NOTICE_ATTACH.enabled) refreshNoticeAttachSheet();
-      else renderNotice();
+    if ($("noticeSaveImgBtn")) $("noticeSaveImgBtn").addEventListener("click", function () {
+      downloadNoticeSheetPng();
     });
     if ($("noticeAll")) $("noticeAll").addEventListener("click", function (ev) {
       var n = currentNotice();
       if (!n.tenants.length) {
         if (ev && ev.preventDefault) ev.preventDefault();
         toast("먼저 세입자 호실·연락처를 추가해 주세요");
-        return;
-      }
-      if (noticeShouldAttachImage()) {
-        if (ev && ev.preventDefault) ev.preventDefault();
-        sendNoticeWithOptionalImage(n.tenants.map(function (t) { return t.phone; }), noticeMessage("", true));
       }
     });
     if ($("noticeSeqBtn")) $("noticeSeqBtn").addEventListener("click", function () {
@@ -21262,7 +21237,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T18:55:00+09:00";
+  var BUILD_VERSION = "2026-12-11T19:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
