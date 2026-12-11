@@ -9167,10 +9167,24 @@ body.is-work-mode #workHead{display:block}
 
     /* 세입자 목록 */
     var seqTarget = n.seq ? noticeSeqIndex(n) : -1;
+    var editIdx = (typeof window._noticeEditIdx === "number") ? window._noticeEditIdx : -1;
     if (!n.tenants.length) {
       box.innerHTML = '<p class="notice-empty">호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 문자 본문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
     } else {
       box.innerHTML = n.tenants.map(function (t, i) {
+        if (i === editIdx) {
+          var rawRoom = String(t.room || "").replace(/호\s*$/, "");
+          var rawPhone = String(t.phone || "").replace(/\D+/g, "");
+          return '<div class="notice-item" data-notice-row="' + i + '" style="border-color:var(--accent);background:var(--bg-soft, #f8fafc)">' +
+            '<div class="notice-add" style="margin:0 0 8px">' +
+              '<label class="lead-field"><span>호실</span><input type="text" id="noticeEditRoom" inputmode="numeric" value="' + esc(rawRoom) + '"></label>' +
+              '<label class="lead-field"><span>연락처 (숫자만)</span><input type="tel" id="noticeEditPhone" inputmode="numeric" value="' + esc(rawPhone) + '"></label>' +
+            '</div>' +
+            '<div class="notice-item-actions">' +
+              '<button type="button" class="btn btn-solid" data-notice-save="' + i + '">수정 저장</button>' +
+              '<button type="button" class="btn btn-outline" data-notice-cancel="' + i + '">취소</button>' +
+            '</div></div>';
+        }
         var href = smsHref(t.phone, noticeMessage(t.room));
         return '<div class="notice-item' + (t.sent ? " is-sent" : "") + '" data-notice-row="' + i + '">' +
           '<div class="notice-item-top"><b>' + esc(t.room) + "</b>" +
@@ -9181,6 +9195,7 @@ body.is-work-mode #workHead{display:block}
             '<a class="btn btn-solid" href="' + esc(href) + '" data-notice-sms="' + i + '">문자 열기</a>' +
             '<button type="button" class="btn btn-outline" data-notice-copy="' + i + '">문구 복사</button>' +
             '<button type="button" class="btn btn-outline" data-notice-sent="' + i + '" aria-pressed="' + (t.sent ? "true" : "false") + '">' + (t.sent ? "발송 완료 ✓" : "발송 완료 체크") + "</button>" +
+            '<button type="button" class="btn btn-outline" data-notice-edit="' + i + '">수정</button>' +
             '<button type="button" class="btn btn-outline" data-notice-del="' + i + '">삭제</button>' +
           "</div></div>";
       }).join("");
@@ -9296,12 +9311,45 @@ body.is-work-mode #workHead{display:block}
         toast(t.sent ? t.room + " 발송 완료로 표시했습니다" : t.room + " 발송 표시를 해제했습니다");
       });
     });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-edit]"), function (b) {
+      b.addEventListener("click", function () {
+        window._noticeEditIdx = Number(b.getAttribute("data-notice-edit"));
+        renderNotice();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-cancel]"), function (b) {
+      b.addEventListener("click", function () {
+        window._noticeEditIdx = -1;
+        renderNotice();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-notice-save]"), function (b) {
+      b.addEventListener("click", function () {
+        var i = Number(b.getAttribute("data-notice-save"));
+        var n2 = currentNotice();
+        var t = n2.tenants[i];
+        if (!t) return;
+        var rm = String(($("noticeEditRoom") ? $("noticeEditRoom").value : "") || "").trim();
+        var ph = String(($("noticeEditPhone") ? $("noticeEditPhone").value : "") || "").trim();
+        var tel = normalizePhone(ph) || loosePhone(ph);
+        if (!rm) { toast("호실을 입력해 주세요."); return; }
+        if (!tel) { toast("연락처를 정확히 입력해 주세요."); return; }
+        if (!/호$|호\s/.test(rm) && /^\d+$/.test(rm)) rm = rm + "호";
+        t.room = rm;
+        t.phone = tel;
+        window._noticeEditIdx = -1;
+        persistNotice();
+        renderNotice();
+        toast(rm + " (" + tel + ") 수정 완료!");
+      });
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-notice-del]"), function (b) {
       b.addEventListener("click", function () {
         var i = Number(b.getAttribute("data-notice-del"));
         var n2 = currentNotice();
         var t = n2.tenants[i];
         if (!t) return;
+        window._noticeEditIdx = -1;
         n2.tenants.splice(i, 1);
         persistNotice();
         renderNotice();
@@ -21387,7 +21435,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T20:55:00+09:00";
+  var BUILD_VERSION = "2026-12-11T21:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
