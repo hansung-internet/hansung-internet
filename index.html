@@ -5163,6 +5163,7 @@ body.is-work-mode #workHead{display:block}
             <div id="leadDocPendingList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
             <p class="lead-fee-note" style="margin-top:6px;line-height:1.55">
               <b>필수 첨부:</b> 필요서류(신청서·신분증·사업자·통장/카드) + <b>우편함 사진</b> + <b>단자함 내·외 사진</b> + <b>건물 도로명주소 사진</b> + <b>건물 전경 사진</b><br>
+              <b>📸 촬영 필수 기준:</b> 영업자 현장 사진은 <b>무조건 데이터 카메라(타임스탬프) 앱으로 시간·날짜·주소가 나오게 촬영</b>해 올려 주세요. (업로드 시에도 날짜·시간·설치주소가 함께 기록됩니다)<br>
               ※ 우편함과 셋탑박스 개수가 안 맞거나 <b>한 호실에서 2대 이상</b> 볼 경우: <b>[기타]</b>를 선택해 <b>세대 호실 사진 및 셋탑 설치 방 사진</b>을 함께 올려 주세요.<br>
               ※ 접수 저장 시 본사 서버에 암호화 보관되며, <b>정산 현황</b>에서도 언제든 추가 업로드·확인이 가능합니다.
             </p>
@@ -12303,6 +12304,18 @@ body.is-work-mode #workHead{display:block}
             cv.width = w; cv.height = h;
             var ctx = cv.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
+            try {
+              var addrTxt = ($("leadAddress") && $("leadAddress").value.trim()) ? $("leadAddress").value.trim() : "";
+              var stampLine = stampNow() + (addrTxt ? " · " + addrTxt.slice(0, 36) : "") + " · " + String(docKind || "");
+              var fs = Math.max(12, Math.round(w * 0.022));
+              ctx.font = "700 " + fs + "px sans-serif";
+              var tw = ctx.measureText(stampLine).width;
+              var pad = Math.round(fs * 0.55);
+              ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+              ctx.fillRect(Math.max(0, w - tw - pad * 2 - 10), h - fs - pad * 2 - 8, tw + pad * 2, fs + pad * 2);
+              ctx.fillStyle = "#FACC15";
+              ctx.fillText(stampLine, Math.max(pad, w - tw - pad - 10), h - pad - 10);
+            } catch (eW) {}
             cb({ docKind: docKind, name: name, mime: "image/jpeg", dataUrl: cv.toDataURL("image/jpeg", 0.78) });
           } catch (e) {
             cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || "") });
@@ -12370,7 +12383,7 @@ body.is-work-mode #workHead{display:block}
     ov.innerHTML =
       '<div class="modal-card" style="max-width:560px;width:92%;max-height:86vh;overflow:auto">' +
         '<div class="modal-head"><h3>📎 고객 가입서류 · 현장 사진</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
-        '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.</p>' +
+        '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br><b>📸 데이터 카메라(타임스탬프)로 시간·날짜·주소가 찍히게 촬영 필수</b><br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
           '<select id="leadModalDocKind" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700">' +
             '<option value="가입신청서·계약서">가입신청서·계약서</option>' +
@@ -20170,7 +20183,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T13:50:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:56:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
