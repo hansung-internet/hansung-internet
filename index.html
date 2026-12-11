@@ -1251,6 +1251,23 @@ body.modal-open{overflow:hidden}
 .admin-guide-list>li{font-size:13px;line-height:1.62;color:var(--ink)}
 .admin-guide-list>li>b{display:block;margin-bottom:3px;font-size:13.5px;color:#15203a}
 .admin-guide-list p{margin:2px 0 0;font-size:12.8px;line-height:1.65;color:#3d4761}
+.role-flow{margin:10px 0 12px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(17,44,102,.14);background:linear-gradient(180deg,rgba(245,248,255,.95),rgba(255,255,255,.98))}
+.role-flow-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.role-flow-head b{font-size:13.5px;color:#102247;letter-spacing:-.01em}
+.role-flow-head small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.role-flow-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){ .role-flow-steps{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.role-flow-step{display:flex;flex-direction:column;gap:3px;text-align:left;padding:9px 10px;border-radius:11px;border:1px solid rgba(17,44,102,.12);background:#fff;cursor:pointer;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s,box-shadow .15s}
+.role-flow-step:hover{border-color:rgba(230,0,126,.45);box-shadow:0 4px 12px rgba(17,44,102,.08);transform:translateY(-1px)}
+.role-flow-step em{font-style:normal;font-size:11px;font-weight:800;color:#8a0050}
+.role-flow-step strong{font-size:12.8px;line-height:1.35;color:#121b33}
+.role-flow-step span{font-size:11.3px;line-height:1.42;color:#4f5a75}
+.lead-step-head{grid-column:1/-1;margin:8px 0 2px;padding:7px 11px;border-radius:9px;background:rgba(17,44,102,.06);border-left:3px solid #1d4ed8;font-size:12.8px;font-weight:800;color:#132347;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lead-step-head small{font-size:11.3px;font-weight:600;color:var(--muted)}
+.admin-more-tabs{margin:6px 0 10px;border-radius:11px;border:1px solid var(--line);background:rgba(248,250,255,.75);padding:4px 10px}
+.admin-more-tabs summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#2c3a59;padding:5px 2px;list-style:none}
+.admin-more-tabs summary::-webkit-details-marker{display:none}
+.admin-more-tabs .admin-tabs{margin-top:6px;padding-bottom:6px}
 .admin-grid{display:grid;gap:7px;padding:2px 12px 12px}
 @media (min-width:640px){ .admin-grid{grid-template-columns:1fr 1fr} .admin-field.wide{grid-column:1/-1} }
 .admin-field{
@@ -4164,23 +4181,35 @@ body.is-work-mode #workHead{display:block}
       <div class="work-quick" id="workQuick"></div>
     </div>
 <!-- ===== 파트너 전용 보드 ===== -->
-<section class="agency-board" id="partnerBoard" hidden aria-label="파트너 전용 보드">
+<section class="agency-board" id="partnerBoard" hidden aria-label="상부점 전용 보드">
   <div class="wrap">
     <div class="ag-head">
       <div>
-        <p class="ag-kicker">파트너 전용 보드</p>
-        <h2 class="ag-title" id="partnerBoardName">파트너 보드</h2>
-        <p class="ag-desc" id="partnerBoardDesc">배정된 접수 건의 <b>개통완료</b>를 찍고, <b>정산서</b>를 올리면 받을 금액과 미수금이 자동으로 계산됩니다.</p>
+        <p class="ag-kicker">상부점 전용 보드</p>
+        <h2 class="ag-title" id="partnerBoardName">상부점 보드</h2>
+        <p class="ag-desc" id="partnerBoardDesc">배정된 개소의 <b>개통완료</b>를 찍고 <b>정산서</b>를 올리면, 본사 계산서 발행 후 바로 입금 처리할 수 있습니다.</p>
       </div>
       <div class="ag-head-actions">
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
       </div>
     </div>
-    <!-- 📖 파트너(상부점) 사용 설명서 — 파트너 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
+    <div class="role-flow" aria-label="상부점 이용 순서">
+      <div class="role-flow-head">
+        <b>🧭 상부점 순서 가이드 (위에서부터 순서대로)</b>
+        <small>누르면 해당 자리로 바로 이동합니다</small>
+      </div>
+      <div class="role-flow-steps">
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 1</em><strong>배정 개소 확인</strong><span>본사가 배정한 개소·건수 확인</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 2</em><strong>7단계 · 센터일정</strong><span>개통 3~4일 전 6단계 일정 등록</span></a>
+        <a class="role-flow-step" href="#partnerSettleCard"><em>STEP 3</em><strong>정산서 · 정책서</strong><span>공급가·기입금 자동 계산 후 제출</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 4</em><strong>계산서 확인 · 입금</strong><span>본사 발행완료 확인 후 입금완료 찍기</span></a>
+      </div>
+    </div>
+    <!-- 📖 상부점 사용 설명서 — 상부점 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
     <details class="admin-group admin-guide" id="partnerGuide">
-      <summary>📖 파트너(상부점) 사용 설명서</summary>
+      <summary>📖 상부점 사용 설명서 (자세히 보기)</summary>
       <div class="admin-guide-body">
-        <p class="admin-guide-lead">상부점(파트너)이 쓰는 네 가지만 정리했습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+        <p class="admin-guide-lead">상부점(파트너)이 쓰는 네 가지를 순서대로 정리했습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
         <ol class="admin-guide-list">
           <li><b>① 상부점 입장 · 배정된 개소 확인</b>
             <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·받을 정산금·잔여 미수금</b>을 확인합니다.</p>
@@ -4192,19 +4221,19 @@ body.is-work-mode #workHead{display:block}
             <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기입금</b>을 넣으면 총 정산금과 잔여 미수금이 계산되어 본사로 제출됩니다.</p>
             <p>② 정책서 업로드 창에 <b>우리 회사 수수료 정책서</b>(.xlsx·.csv·.json·PDF·이미지)를 올리면 단가표가 자동으로 채워집니다.</p>
           </li>
-          <li><b>④ 파트너 AI 활용법</b>
-            <p>[파트너 AI]에 “공급가 1200000 기입금 500000”처럼 물으면 <b>부가세 10%·미수금 계산</b>, <b>정산서 증빙 검수</b>, 본사 단가와의 금액 불일치까지 짚어 줍니다.</p>
+          <li><b>④ 본사 계산서 확인 후 입금완료 찍기 · 상부점 AI</b>
+            <p>정산서를 올리면 본사에서 확인 후 <b>계산서 발행완료</b>를 눌러 줍니다. 상부점 화면에 발행완료가 뜨면 입금 후 <b>[💳 입금완료 찍기]</b>를 눌러 주세요. 궁금한 점은 아래 <b>[상부점 AI]</b>에 바로 물어보면 됩니다.</p>
           </li>
         </ol>
       </div>
     </details>
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
-    <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
+    <div class="staff-pills" style="margin:10px 0 12px" aria-label="상부점 빠른 이동">
       <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·7단계 체크</a>
       <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
       <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 정책서 올리기</a>
-      <a class="btn btn-outline btn-sm" href="#partnerAi">💬 파트너 AI</a>
+      <a class="btn btn-outline btn-sm" href="#partnerAi">💬 상부점 AI</a>
     </div>
     <div class="lead-stats" id="partnerKpi"></div>
     <p class="ag-note" id="partnerBoardNote"></p>
@@ -4253,7 +4282,7 @@ body.is-work-mode #workHead{display:block}
     <div class="role-ai" id="partnerAi">
       <div class="role-ai-head">
         <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
-        <div><b>파트너 AI</b><small>정산서 금액 검수 · 부가세 10%·기입금·미수금 계산 · 누락 증빙 체크</small></div>
+        <div><b>상부점 AI</b><small>정산서 금액 검수 · 부가세 10%·기입금·미수금 계산 · 누락 증빙 체크</small></div>
       </div>
       <div class="role-ai-log" id="partnerAiLog" role="log" aria-live="polite"></div>
       <div class="role-ai-chips" id="partnerAiChips"></div>
@@ -4991,28 +5020,45 @@ body.is-work-mode #workHead{display:block}
     </div>
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
-      <!-- 📖 협력점(하부점) 사용 설명서 — 협력점 보드 안에서만 보입니다 (고객·파트너 화면 비노출) -->
+      <div class="role-flow" aria-label="협력점(하부점) 이용 순서">
+        <div class="role-flow-head">
+          <b>🧭 협력점(하부점) 순서 가이드 (이 순서대로만 하면 됩니다)</b>
+          <small>누르면 해당 화면으로 바로 이동합니다</small>
+        </div>
+        <div class="role-flow-steps">
+          <a class="role-flow-step" href="#myContractCard"><em>STEP 1</em><strong>계약서 · 신청서 확인</strong><span>내 위탁계약서·통신사 서식 받기</span></a>
+          <button type="button" class="role-flow-step" data-flow-staff="lead"><em>STEP 2</em><strong>새 개소 접수하기</strong><span>고객정보 + 타임스탬프 현장사진</span></button>
+          <button type="button" class="role-flow-step" data-flow-staff="ledger"><em>STEP 3</em><strong>7단계 진행 확인</strong><span>서류→품의→공사→일정→개통완료</span></button>
+          <button type="button" class="role-flow-step" data-flow-staff="ledger"><em>STEP 4</em><strong>정산요청 · 입금확인</strong><span>계산서·3.3% 요청 후 입금 확인</span></button>
+        </div>
+      </div>
+      <div class="staff-pills" style="margin:0 0 12px" aria-label="협력점 빠른 실행">
+        <button type="button" class="btn btn-solid btn-sm" data-flow-staff="lead">📝 새 개소 접수하기</button>
+        <button type="button" class="btn btn-outline btn-sm" data-flow-staff="ledger">💰 정산 현황 · 요청</button>
+        <button type="button" class="btn btn-outline btn-sm" data-flow-staff="notice">📄 세입자 안내문 만들기</button>
+      </div>
+      <!-- 📖 협력점(하부점) 사용 설명서 — 협력점 보드 안에서만 보입니다 (고객·상부점 화면 비노출) -->
       <details class="admin-group admin-guide" id="staffGuide" hidden>
-        <summary>📖 협력점(하부점) 사용 설명서</summary>
+        <summary>📖 협력점(하부점) 사용 설명서 (자세히 보기)</summary>
         <div class="admin-guide-body">
-          <p class="admin-guide-lead">처음 쓰시는 협력점도 이 다섯 가지만 보면 됩니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+          <p class="admin-guide-lead">처음 쓰시는 협력점도 아래 순서대로만 따라 하시면 됩니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
           <ol class="admin-guide-list">
             <li><b>① 내 코드로 입장 · 위탁계약서·서식 내려받기</b>
-              <p>상단 <b>[협력점]</b> 버튼을 누르고 본사에서 받은 <b>내 코드</b>로 입장합니다. [내 위탁계약서 PDF 저장/인쇄]와 [계약서·서식 열기]에서 통신사·상품·가입유형별 최신 계약서와 정산서를 내려받습니다.</p>
+              <p>상단 <b>[협력점]</b> 버튼을 누르고 본사에서 받은 <b>내 코드</b>로 입장합니다. [내 위탁계약서 PDF 저장/인쇄]와 [계약서·서식 열기]에서 통신사·상품·가입유형별 최신 계약서와 신청서를 내려받습니다.</p>
             </li>
             <li><b>② 다회선·소호 견적 계산 · 설치가능지역 조회 · 세입자 안내문</b>
-              <p>다회선·소호 견적 계산기에 호실 수와 상품을 넣으면 LG U+·KT·SK브로드밴드 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 <b>LG·KT·SK·헬로비전</b> 설치 가능 여부를 확인하세요.</p>
-              <p>[세입자 안내문] 탭에서 건물명·설치일을 넣으면 세입자 안내문과 문자 문구가 만들어집니다.</p>
+              <p>요금 계산기에 호실 수와 상품을 넣으면 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 설치 가능 여부를 먼저 확인하세요.</p>
+              <p>[세입자 안내문] 탭에서 건물명·설치일을 넣으면 세입자 안내문과 문자 문구가 바로 만들어집니다.</p>
             </li>
-            <li><b>③ 고객 접수 등록</b>
-              <p>[접수 등록] 탭에서 고객·주소·상품을 넣고 접수하면 본사로 전달됩니다. <b>고객 사은품은 본사가 고객 계좌로 직접 입금</b>하고, 협력점은 정해진 <b>마진 수수료</b>를 받습니다.</p>
+            <li><b>③ 새 개소 접수 등록 · 현장 사진(타임스탬프) 첨부</b>
+              <p>[협력점 접수]에서 고객·주소·상품을 넣고, <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 접수합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 본사가 고객 계좌로 직접 입금)</p>
             </li>
-            <li><b>④ 정산 현황 · 7단계 초록색 진행상태</b>
-              <p>[정산 현황] 탭에서 개소마다 ① 서류접수 → ⑦ 개통완료 7단계가 초록색으로 표시됩니다.</p>
-              <p><b>개통·정산이 끝난 건은 완료 후 30일이 지나면 목록에서 자동 정리</b>되고, 모든 자료는 본사에 그대로 보관됩니다. 약정만료·재약정 연락은 본사에서 이어갑니다.</p>
+            <li><b>④ 7단계 진행 확인 · 계산서/3.3% 정산요청 &amp; 입금확인</b>
+              <p>[협력점 정산 현황]에서 ① 서류접수 → ⑦ 개통완료 7단계를 확인합니다. 정산 대상이 되면 <b>[계산서/3.3% 발행요청]</b>을 누르고, 본사가 송금 후 <b>입금완료</b>를 찍어 주면 내 화면에서도 바로 확인됩니다.</p>
+              <p><b>완료 후 30일이 지난 건은 목록에서 자동 정리</b>되고, 모든 자료는 본사에 안전하게 보관됩니다.</p>
             </li>
             <li><b>⑤ 협력점 AI 활용법</b>
-              <p>[협력점 AI]에 “원룸 22실 가입 조건 알려 줘”처럼 편하게 물어보면 <b>보증보험·세대수 제한·가입 조건, 7단계 서류 체크, 세입자 안내문</b>까지 바로 대화로 답해 줍니다.</p>
+              <p>[협력점 AI]에 “원룸 22실 가입 조건 알려 줘”처럼 편하게 물어보면 <b>보증보험·세대수 제한·가입 조건, 서류 체크</b>까지 바로 대화로 답해 줍니다.</p>
             </li>
           </ol>
         </div>
@@ -5083,11 +5129,13 @@ body.is-work-mode #workHead{display:block}
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
           <p hidden><label>봇 방지 <input name="bot-field"></label></p>
+          <div class="lead-step-head"><span>1단계 · 고객 및 현장 정보</span><small>* 표시는 필수 입력</small></div>
           <label class="lead-field"><span>협력점 이름 *</span><input type="text" id="leadAgentName" name="agent_name" autocomplete="name" placeholder="김OO"></label>
           <label class="lead-field"><span>소속</span><input type="text" id="leadAgentOrg" name="agent_org" autocomplete="organization" placeholder="소속 / 상호명"></label>
           <label class="lead-field"><span>고객명 / 상호 *</span><input type="text" id="leadCustomerName" name="customer_name" placeholder="OO모텔 / 김OO"></label>
           <label class="lead-field"><span>고객 연락처 *</span><input type="tel" id="leadCustomerPhone" name="customer_phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
           <label class="lead-field wide"><span>설치 주소</span><input type="text" id="leadAddress" name="address" autocomplete="street-address" placeholder="시·도 / 건물명·호수"></label>
+          <div class="lead-step-head"><span>2단계 · 상품·계약 조건 및 수수료</span><small>선택하면 예상 실입금이 자동 계산됩니다</small></div>
           <div class="lead-field wide"><span>가입 구분</span>
             <div class="chips" id="leadContractChips" role="group" aria-label="가입 구분">
               <button type="button" class="chip" data-lead-contract="new" aria-pressed="true">신규 가입</button>
@@ -5145,6 +5193,7 @@ body.is-work-mode #workHead{display:block}
           <p class="lead-fee-note wide" id="leadFeeNotice">기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (VAT 별도)</p>
           <p class="lead-fee-note wide" id="leadTrustNote">※ LG U+ 보증보험 안내: <b>멀티라인(홈 다회선)</b>은 신탁사 건물일 경우 보증보험 가입 필수 · <b>기업 단체형 TV(숙박·병원 등)</b>는 보증보험 가입 필수입니다.</p>
           <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
+          <div class="lead-step-head"><span>3단계 · 고객 안내 확인 및 서류·현장사진 첨부</span><small>타임스탬프 사진 필수</small></div>
           <label class="gate-agree" style="margin-top:8px"><input type="checkbox" id="leadGuideCheck">
             <span><b>고객에게 요금·약정기간(3년/5년)·사은품(회사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
             사은품은 회사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. 이 확인은 오영업 민원 방지 증빙으로 접수 건에 함께 저장됩니다.</span></label>
@@ -5338,15 +5387,28 @@ body.is-work-mode #workHead{display:block}
       </div>
       <p class="admin-desc" id="adminPaneDesc">
         접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
-        저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.
+        모든 접수·정산·서류는 <b>서버(수파베이스)에 안전하게 저장</b>되며 고객 화면에는 보이지 않습니다.
       </p>
       <p class="admin-note" id="visitNote">서버(수파베이스)에 실시간 기록되는 <b>방문자·유입 검색어·지역·접속 IP</b>를 관리자 보드 안에서 바로 확인할 수 있습니다.</p>
 
+      <div class="role-flow" aria-label="본사 관리자 이용 순서">
+        <div class="role-flow-head">
+          <b>🧭 본사 운영 순서 가이드 (매일 이 순서대로 확인하세요)</b>
+          <small>누르면 해당 탭으로 바로 이동합니다</small>
+        </div>
+        <div class="role-flow-steps">
+          <button type="button" class="role-flow-step" data-flow-admin="leads"><em>STEP 1</em><strong>새 접수 · 7단계 진행</strong><span>고객·협력점 접수 확인 및 단계 체크</span></button>
+          <button type="button" class="role-flow-step" data-flow-admin="partners"><em>STEP 2</em><strong>협력점 승인 · 서류</strong><span>신분증·통장·사업자 확인 후 수락</span></button>
+          <button type="button" class="role-flow-step" data-flow-admin="leads"><em>STEP 3</em><strong>계산서 · 입금완료 처리</strong><span>상부점 계산서 발행 · 하부점 입금</span></button>
+          <button type="button" class="role-flow-step" data-flow-admin="expiry"><em>STEP 4</em><strong>약정만료 · 민사 · 단가</strong><span>만기 7개월 전 재약정 · 환수 관리</span></button>
+        </div>
+      </div>
+
       <!-- 📖 본사 사용 설명서 — 접고 펼치는 쉬운 가이드 -->
       <details class="admin-group admin-guide" id="adminGuide">
-        <summary>📖 본사 사용 설명서 (쉬운 가이드)</summary>
+        <summary>📖 본사 사용 설명서 (자세히 보기)</summary>
         <div class="admin-guide-body">
-          <p class="admin-guide-lead">처음 쓰시는 분도 이 다섯 가지만 보면 본사 화면을 다 쓸 수 있습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+          <p class="admin-guide-lead">처음 쓰시는 분도 아래 순서대로만 보시면 본사 화면을 다 쓸 수 있습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
           <ol class="admin-guide-list">
             <li><b>접수·진행현황 7단계 보는 법</b>
               <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터 일정 협의완료 → ⑦ 개통완료 순서입니다.</p>
@@ -5356,15 +5418,15 @@ body.is-work-mode #workHead{display:block}
               <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
               <p><b>0701</b>은 본사 창 정산 전용 코드로, 들어가면 접수·정산 업무만 열립니다. <b>마스터 코드</b>는 협력점 관리·단가표·약정만료·정책·보안까지 모든 탭이 열립니다.</p>
             </li>
-            <li><b>파트너 정산서 · 정책서 확인 및 엑셀 받기</b>
-              <p>[파트너 정산] 탭에서 파트너가 올린 정산서·정책서를 확인하고, <b>[엑셀 파일(.csv)로 받기]</b>를 누르면 홈택스·팝빌에 올릴 수 있는 파일이 내려받아집니다. 금액이 본사 단가와 다르면 빨간 안내가 뜹니다.</p>
+            <li><b>상부점 계산서 발행 · 하부점 입금완료 처리 &amp; 엑셀 받기</b>
+              <p>상부점이 정산서를 올리면 본사에서 확인 후 <b>[🧾 계산서 발행완료]</b>를 눌러 상부점에 알립니다. 하부점이 계산서·3.3% 정산요청을 누르면 송금 후 <b>[💳 입금완료]</b>를 눌러 주면 하부점 화면에도 즉시 반영됩니다.</p>
+              <p>[상부점 정산] 탭에서 <b>[엑셀 파일(.csv)로 받기]</b>를 누르면 홈택스·팝빌용 파일이 내려받아집니다.</p>
             </li>
             <li><b>계약서 · 서식 올리기 (협력점이 내려받는 자료)</b>
-              <p>[계약서·구비서류] 탭에서 통신사·상품·가입유형을 고르고 파일을 올리면 협력점 화면의 자료실에 바로 나타납니다. PDF·이미지·한글 파일 모두 올릴 수 있습니다.</p>
+              <p>[기타 관리 메뉴 더보기] → [계약서·구비서류]에서 통신사·상품·가입유형을 고르고 파일을 올리면 협력점 화면의 자료실에 바로 나타납니다.</p>
             </li>
             <li><b>약정만료 · 환수 · 민사 서식 쓰는 법</b>
-              <p>[약정만료 임박] 탭은 만기 7개월 전(214일)부터 자동으로 목록에 올려 재약정 연락 대상을 보여 줍니다. [⚖️ 민사·법적조치] 탭에서는 환수·미수금 건을 골라 내용증명·지급명령 서식을 채우고 인쇄할 수 있습니다.</p>
-              <p>환수는 개통 1년 이내 해지 시 100% 전액 환수가 기준입니다.</p>
+              <p>[약정만료 임박] 탭은 만기 7개월 전(214일)부터 자동으로 목록에 올려 재약정 연락 대상을 보여 줍니다. [⚖️ 민사·법적조치] 탭에서는 환수·미수금 건을 골라 내용증명·지급명령 서식을 채우고 인쇄할 수 있습니다. (개통 1년 이내 해지 시 100% 전액 환수)</p>
             </li>
           </ol>
         </div>
@@ -5381,21 +5443,26 @@ body.is-work-mode #workHead{display:block}
 
       <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. <b>접수·정산 감독 · 파트너 정산 · 물량·수수료 비교</b>만 열립니다. 협력점 관리·단가표·약정만료·정책·보안·민사·법적조치·계약서 탭은 <b>대표 마스터 코드</b>로 입장해야 열립니다.</p>
 
-      <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
+      <div class="admin-tabs" role="tablist" aria-label="관리자 핵심 메뉴">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
+        <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">상부점 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
         <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 단가표</button>
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
-        <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="agency" aria-selected="false">물량·수수료 비교</button>
-        <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
-        <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
-        <button type="button" role="tab" data-admin-tab="vault" aria-selected="false">📜 위탁계약서 보관함 <span class="admin-tab-count" id="adminVaultCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="docs" aria-selected="false">계약서·구비서류</button>
-        <button type="button" role="tab" data-admin-tab="visits" aria-selected="false">📊 방문·검색어 로그</button>
       </div>
+      <details class="admin-more-tabs" id="adminMoreTabs">
+        <summary>🛠️ 기타 관리 메뉴 더보기 (약정만료 · 법적조치 · 계약서 · 설정 · 방문로그)</summary>
+        <div class="admin-tabs" role="tablist" aria-label="관리자 기타 메뉴">
+          <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
+          <button type="button" role="tab" data-admin-tab="agency" aria-selected="false">물량·수수료 비교</button>
+          <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
+          <button type="button" role="tab" data-admin-tab="docs" aria-selected="false">계약서·구비서류</button>
+          <button type="button" role="tab" data-admin-tab="vault" aria-selected="false">📜 위탁계약서 보관함 <span class="admin-tab-count" id="adminVaultCount"></span></button>
+          <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
+          <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
+          <button type="button" role="tab" data-admin-tab="visits" aria-selected="false">📊 방문·검색어 로그</button>
+        </div>
+      </details>
       <div class="role-ai" id="adminAi">
         <div class="role-ai-head">
           <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
@@ -18063,6 +18130,10 @@ body.is-work-mode #workHead{display:block}
       return false;
     }
     ADMIN_TAB = name;
+    var moreTabs = $("adminMoreTabs");
+    if (moreTabs && ["expiry", "agency", "inquiry", "docs", "vault", "legal", "policy", "visits"].indexOf(name) !== -1) {
+      moreTabs.open = true;
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-admin-tab") === name ? "true" : "false");
     });
@@ -18179,6 +18250,23 @@ body.is-work-mode #workHead{display:block}
   function wireAdmin() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
       b.addEventListener("click", function () { selectAdminTab(b.getAttribute("data-admin-tab")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-flow-admin]"), function (b) {
+      b.addEventListener("click", function () {
+        var tab = b.getAttribute("data-flow-admin");
+        selectAdminTab(tab);
+        var anchor = $("adminSummaryBar") || $("adminPanel");
+        if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-flow-staff]"), function (b) {
+      b.addEventListener("click", function () {
+        var tab = b.getAttribute("data-flow-staff");
+        var btn = document.querySelector('[data-staff-tab="' + tab + '"]');
+        if (btn) btn.click();
+        var tabs = document.querySelector(".staff-tabs");
+        if (tabs && tabs.scrollIntoView) tabs.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     });
 
     if ($("adminSave")) {
@@ -20369,7 +20457,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T14:15:00+09:00";
+  var BUILD_VERSION = "2026-12-11T14:35:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
