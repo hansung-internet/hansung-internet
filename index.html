@@ -16781,6 +16781,50 @@ body.is-work-mode #workHead{display:block}
       " = <b>" + won(m.total) + "</b> · " + esc(invoiceStatusLabel("partner", p.id)) + "</p>";
   }
 
+  function partnerSafetyCheckHtml(p) {
+    var alerts = [];
+    var pName = String(p.name || "").replace(/\s+/g, "");
+    var pHolder = String(p.holder || "").replace(/\s+/g, "");
+    if (pHolder && pName && pName !== pHolder) {
+      alerts.push("⚠️ <b>예금주 불일치</b> — 신청자(" + esc(p.name) + ")와 통장 예금주(" + esc(p.holder) + ")가 다릅니다.");
+    }
+    var myPhone = digits(p.phone || "");
+    var myAcc = digits(p.account || "");
+    var myIdHash = (p.docs && p.docs.idCard && p.docs.idCard.hash) ? p.docs.idCard.hash : "";
+    var banHit = [];
+    (PARTNERS || []).forEach(function (other) {
+      if (!other || other.id === p.id) return;
+      if (other.status !== "banned" && other.status !== "rejected") return;
+      if (myPhone && digits(other.phone || "") === myPhone) banHit.push("연락처(" + other.name + " · " + partnerStatusLabel(other.status) + ")");
+      if (myAcc && digits(other.account || "") === myAcc) banHit.push("계좌번호(" + other.name + " · " + partnerStatusLabel(other.status) + ")");
+      if (myIdHash && other.docs && other.docs.idCard && other.docs.idCard.hash === myIdHash) banHit.push("신분증 사본 동일(" + other.name + ")");
+    });
+    var clawHit = 0;
+    (LEADS || []).forEach(function (l) {
+      if (!l || l.status !== "clawback") return;
+      if ((l.agentId && l.agentId === p.id) || (myPhone && digits(l.agentPhone || "") === myPhone)) clawHit++;
+    });
+    if (banHit.length) {
+      alerts.push("🚨 <b>본사 블랙리스트 일치</b> — " + esc(banHit.join(", ")));
+    }
+    if (clawHit > 0) {
+      alerts.push("🚨 <b>환수 이력 경고</b> — 과거 환수(" + clawHit + "건) 기록이 확인되었습니다.");
+    }
+    var telNum = myPhone || "없음";
+    var accNum = myAcc || "없음";
+    var boxStyle = alerts.length
+      ? "margin:8px 0;padding:10px 12px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:12px;line-height:1.55"
+      : "margin:8px 0;padding:9px 12px;border-radius:10px;background:#F8FAFC;border:1px solid var(--line);color:var(--ink);font-size:12px;line-height:1.55";
+    return '<div class="partner-safety-box" style="' + boxStyle + '">' +
+      (alerts.length ? '<div style="margin-bottom:6px">' + alerts.join("<br>") + "</div>" : '<div style="color:#065F46;font-weight:700;margin-bottom:4px">✅ 본사 내부 블랙리스트·예금주 1차 이상 없음</div>') +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">' +
+        '<span style="color:var(--muted);font-size:11.5px;user-select:all">조회용: <b>' + esc(telNum) + '</b> / <b>' + esc(accNum) + '</b></span>' +
+        '<a class="btn btn-outline btn-sm" href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener" style="padding:3px 8px;font-size:11px">🔍 경찰청 사기조회(무료)</a>' +
+        '<a class="btn btn-outline btn-sm" href="https://thecheat.co.kr/rb/?mod=_search" target="_blank" rel="noopener" style="padding:3px 8px;font-size:11px">🔍 더치트 조회</a>' +
+      "</div>" +
+    "</div>";
+  }
+
   function partnerCardHtml(p) {
     var acts = "";
     var id = esc(p.id);
@@ -16800,6 +16844,7 @@ body.is-work-mode #workHead{display:block}
       '<div class="partner-top"><b>' + esc(p.name) + '</b>' +
         '<span class="p-status ' + esc(p.status) + '">' + esc(partnerStatusLabel(p.status)) + '</span>' +
         '<span class="when">' + esc(p.at || "") + "</span></div>" +
+      partnerSafetyCheckHtml(p) +
       partnerInfoHtml(p) +
       '<div class="partner-code-row">' +
         '<span class="partner-code-now">접속코드 <b>' + esc(p.code || "-") + '</b></span>' +
@@ -21686,7 +21731,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T03:15:00+09:00";
+  var BUILD_VERSION = "2026-12-12T03:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
