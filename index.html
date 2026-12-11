@@ -19350,7 +19350,7 @@ body.is-work-mode #workHead{display:block}
   var ADMIN_SCOPE_KEY = "hansung.quote.adminscope.v1";
   var SETTLE_TABS = { leads: true, upstream: true, agency: true };
   var ADMIN_MASTER_ONLY_TABS = ["partners", "expiry", "inquiry", "multi", "soho", "policy", "legal", "vault", "docs"];
-  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport", "adminSeoDock"];
+  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport", "adminSeoDock", "marketReport"];
 
   function adminScope() { return ADMIN_SCOPE === "settle" ? "settle" : "master"; }
   function isSettleScope() { return adminScope() === "settle"; }
@@ -19390,6 +19390,7 @@ body.is-work-mode #workHead{display:block}
       else $(id).setAttribute("data-master-only", "1");
     });
     if ($("adminMasterOnlyNotice")) $("adminMasterOnlyNotice").hidden = master;
+    if (master) { try { syncMarketReportFromDb(); } catch (e) {} }
     return master;
   }
 
@@ -19870,7 +19871,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T10:56:00+09:00";
+  var BUILD_VERSION = "2026-12-11T11:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22766,7 +22767,33 @@ body.is-work-mode #workHead{display:block}
   }
 
   function persistMarketReport() {
-    try { window.localStorage.setItem(MARKET_REPORT_KEY, JSON.stringify(MARKET_REPORT)); return true; } catch (e) { return false; }
+    try { window.localStorage.setItem(MARKET_REPORT_KEY, JSON.stringify(MARKET_REPORT)); } catch (e) {}
+    try {
+      if (typeof HSDB !== "undefined" && HSDB && HSDB.token && HSDB.role === "admin" && HSDB.master) {
+        hsdbCall("hs_set_master_note", { p_token: HSDB.token, p_key: "market_report", p_value: MARKET_REPORT });
+      }
+    } catch (e) {}
+    return true;
+  }
+
+  var _marketReportSyncing = false;
+  function syncMarketReportFromDb() {
+    if (_marketReportSyncing) return;
+    if (typeof HSDB === "undefined" || !HSDB || !HSDB.token || HSDB.role !== "admin" || !HSDB.master) return;
+    _marketReportSyncing = true;
+    hsdbCall("hs_get_master_note", { p_token: HSDB.token, p_key: "market_report" }).then(function (res) {
+      _marketReportSyncing = false;
+      var v = res && res.ok && res.value;
+      if (v && typeof v === "object" && v.text) {
+        MARKET_REPORT = {
+          text: String(v.text || ""),
+          savedAt: String(v.savedAt || ""),
+          apiUrl: String(v.apiUrl || MARKET_REPORT.apiUrl || "")
+        };
+        try { window.localStorage.setItem(MARKET_REPORT_KEY, JSON.stringify(MARKET_REPORT)); } catch (e) {}
+        renderMarketReport();
+      }
+    }).catch(function () { _marketReportSyncing = false; });
   }
 
   function renderMarketReport() {
