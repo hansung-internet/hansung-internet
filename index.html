@@ -4096,7 +4096,6 @@ body.is-work-mode #workHead{display:block}
       <a href="#quote">요금 계산</a>
       <a href="#process">진행 절차</a>
       <a href="#faq">자주 묻는 질문</a>
-      <a href="./tips.html">칼럼·게시판</a>
     </nav>
     <button type="button" class="easy-toggle" id="easyModeToggle" aria-pressed="false" aria-controls="easyAssistBar" aria-label="큰글씨·쉬운보기 모드 켜기">
       <span class="et-ic" aria-hidden="true">🔍</span><span class="et-lbl et-lbl-off">큰글씨</span><span class="et-lbl et-lbl-on">큰글씨 켜짐</span><span class="et-lbl et-lbl-on-sm">켜짐</span>
@@ -5738,41 +5737,6 @@ body.is-work-mode #workHead{display:block}
 </section>
 
 <!-- ===== contact ===== -->
-<!-- ===== 통신 실전 칼럼 · 가이드 게시판 ===== -->
-<section class="section" id="tipsBoard" aria-label="통신 실전 칼럼 게시판">
-  <div class="wrap">
-    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px">
-      <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>통신 실전 칼럼 게시판</p>
-        <h2 class="sec-title" style="margin-top:10px">건물주 · 사업자 필독 가이드</h2>
-      </div>
-      <a class="btn btn-outline btn-sm" href="./tips.html">게시판 전체 보기 →</a>
-    </div>
-    <div id="tipsBoardGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
-      <a href="./wonroom-multiline.html" class="card" style="display:block;padding:18px;text-decoration:none;color:inherit">
-        <span style="font-size:12px;font-weight:800;color:var(--brand)">다회선 가이드</span>
-        <b style="display:block;margin-top:6px;font-size:15.5px;line-height:1.45">원룸·오피스텔·다가구 단체 인터넷 5사 비교</b>
-        <span style="display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5">8실당 1회선(1:8) 기준, 월 요금·단자함 점검·교체 순서</span>
-      </a>
-      <a href="./motel-gosiwon-multiline.html" class="card" style="display:block;padding:18px;text-decoration:none;color:inherit">
-        <span style="font-size:12px;font-weight:800;color:var(--brand)">숙박·병원</span>
-        <b style="display:block;margin-top:6px;font-size:15.5px;line-height:1.45">모텔·호텔·고시원·병원 단체 인터넷·TV 설치</b>
-        <span style="display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5">객실 TV·와이파이 구성 및 영업 중 무중단 교체 노하우</span>
-      </a>
-      <a href="./corp-soho-internet.html" class="card" style="display:block;padding:18px;text-decoration:none;color:inherit">
-        <span style="font-size:12px;font-weight:800;color:var(--brand)">소호 · 오피스넷</span>
-        <b style="display:block;margin-top:6px;font-size:15.5px;line-height:1.45">사무실·매장·공장·병원 소호 안심보상·결제안심 비교</b>
-        <span style="display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5">PC 10대 동시접속·스미싱 차단·LTE 백업·고정IP 총정리</span>
-      </a>
-      <a href="./group-internet-faq.html" class="card" style="display:block;padding:18px;text-decoration:none;color:inherit">
-        <span style="font-size:12px;font-weight:800;color:var(--brand)">자주 묻는 질문</span>
-        <b style="display:block;margin-top:6px;font-size:15.5px;line-height:1.45">단체 인터넷 보증보험·구내공사·위약금 Q&amp;A 19선</b>
-        <span style="display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5">계약 전 반드시 확인할 사기예방·법적·실무 체크포인트</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <section class="contact" id="contact">
   <div class="wrap contact-in">
     <p class="eyebrow" style="border-color:rgba(255,255,255,.2)"><span class="dot" aria-hidden="true"></span>전화 한 통이면 충분합니다</p>
@@ -19887,7 +19851,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T09:45:00+09:00";
+  var BUILD_VERSION = "2026-12-11T09:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27367,6 +27331,20 @@ body.is-work-mode #workHead{display:block}
     };
   }
 })();
+  /* 복제·소스보기 기본 차단 (입력창·복사 박스 제외) */
+  (function () {
+    document.addEventListener("contextmenu", function (e) {
+      var t = e.target && e.target.tagName;
+      if (t === "INPUT" || t === "TEXTAREA" || (e.target && e.target.closest && e.target.closest(".copy-box-text"))) return;
+      e.preventDefault();
+    });
+    document.addEventListener("keydown", function (e) {
+      var k = String(e.key || "").toUpperCase();
+      if (k === "F12") { e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && (k === "U" || k === "S")) { e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "I" || k === "J" || k === "C")) { e.preventDefault(); }
+    });
+  })();
 </script>
 </body>
 </html>
