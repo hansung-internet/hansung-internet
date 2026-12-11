@@ -17403,6 +17403,7 @@ body.is-work-mode #workHead{display:block}
     if (!list.length) {
       box.innerHTML = stageHeadHtml +
         '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에 개소 목록이 일렬로 뜨고, 위 7단계를 바로 체크할 수 있습니다.</p>';
+      wirePartnerMasterTestButtons();
       renderPartnerFeePanel();
       renderRecruitCards();
       return;
@@ -17456,11 +17457,10 @@ body.is-work-mode #workHead{display:block}
     renderRecruitCards();
   }
 
-  function wirePartnerBoard() {
-    var box = $("partnerLeadList");
-    if (!box) return;
+  function wirePartnerMasterTestButtons() {
     var btnAddTest = $("partnerMasterTestAdd");
-    if (btnAddTest) {
+    if (btnAddTest && !btnAddTest.getAttribute("data-wired")) {
+      btnAddTest.setAttribute("data-wired", "1");
       btnAddTest.addEventListener("click", function () {
         if (!HSDB.master) return;
         var tid = "master_test_" + Date.now();
@@ -17481,19 +17481,16 @@ body.is-work-mode #workHead{display:block}
         };
         LEADS.unshift(item);
         saveLeads(LEADS);
-        try {
-          if (typeof hsdbOn === "function" && hsdbOn()) {
-            hsdbCall("hs_lead_submit", { p_row: hsdbLeadRow(item) });
-          }
-        } catch (e) {}
+        try { if (typeof hsdbSubmitLead === "function") hsdbSubmitLead(item); } catch (e) {}
         renderPartnerBoard();
         try { renderLeads(); } catch (e2) {}
-        try { renderStaffBoard(); } catch (e3) {}
+        try { renderStaff(); } catch (e3) {}
         toast("🧪 마스터 테스트 개소 1건을 만들었습니다 · 아래 카드에서 7단계를 눌러보세요!");
       });
     }
     var btnClrTest = $("partnerMasterTestClear");
-    if (btnClrTest) {
+    if (btnClrTest && !btnClrTest.getAttribute("data-wired")) {
+      btnClrTest.setAttribute("data-wired", "1");
       btnClrTest.addEventListener("click", function () {
         if (!HSDB.master) return;
         var before = LEADS.length;
@@ -17510,10 +17507,16 @@ body.is-work-mode #workHead{display:block}
         } catch (e) {}
         renderPartnerBoard();
         try { renderLeads(); } catch (e2) {}
-        try { renderStaffBoard(); } catch (e3) {}
+        try { renderStaff(); } catch (e3) {}
         toast("🧹 마스터 테스트 건(" + Math.max(0, before - kept.length) + "건)을 비웠습니다");
       });
     }
+  }
+
+  function wirePartnerBoard() {
+    var box = $("partnerLeadList");
+    if (!box) return;
+    wirePartnerMasterTestButtons();
     Array.prototype.forEach.call(box.querySelectorAll("[data-ag-open]"), function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-ag-open");
@@ -19936,7 +19939,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T11:41:00+09:00";
+  var BUILD_VERSION = "2026-12-11T11:46:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
