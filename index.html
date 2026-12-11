@@ -5441,6 +5441,10 @@ body.is-work-mode #workHead{display:block}
             📊 엑셀(.xlsx·.csv) 올리기
             <input type="file" id="noticeExcelFile" accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
           </label>
+          <label class="btn btn-outline" style="cursor:pointer;margin:0">
+            📷 사진·캡처 AI 읽기
+            <input type="file" id="noticeOcrFile" accept="image/*" hidden>
+          </label>
           <button type="button" class="btn btn-outline" id="noticeClear">목록 비우기</button>
         </div>
         <p class="notice-summary" id="noticeSummary"><span>아직 추가된 세입자가 없습니다.</span></p>
@@ -8843,6 +8847,61 @@ body.is-work-mode #workHead{display:block}
     }
     return { added: added, updated: updated };
   }
+  function importNoticeImageFile(file) {
+    var err = $("noticeErr");
+    if (err) err.textContent = "🔍 AI가 사진에서 호실과 연락처를 읽고 있습니다...";
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxDim = 1600;
+          var w = img.naturalWidth || img.width || 1000;
+          var h = img.naturalHeight || img.height || 1000;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          var cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          var dataUrl = cv.toDataURL("image/jpeg", 0.88);
+          var b64 = dataUrl.split(",")[1] || "";
+          var ep = (typeof HSDB !== "undefined" && HSDB && HSDB.url ? HSDB.url : "https://zgbbatltjekyzrghsbwi.supabase.co") + "/functions/v1/hs-ai";
+          fetch(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "ocr_notice", mimeType: "image/jpeg", imageBase64: b64 })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (!res || !res.ok) {
+              if (err) err.textContent = "사진 읽기에 실패했습니다. 글씨가 더 선명한 사진으로 다시 올려 주세요.";
+              return;
+            }
+            var rows = (res.rows || []).map(function (x) { return [x.room || "", x.phone || ""]; });
+            var stat = importNoticeRows(rows);
+            var total = stat.added + stat.updated;
+            if (!total) {
+              if (err) err.textContent = "사진에서 호실·연락처를 찾지 못했습니다. 숫자가 잘 보이는 캡처·사진으로 다시 올려 주세요.";
+              return;
+            }
+            if (err) err.textContent = "";
+            persistNotice();
+            renderNotice();
+            toast("📷 사진에서 " + total + "건(신규 " + stat.added + " · 갱신 " + stat.updated + ")을 자동 기입했습니다!");
+          }).catch(function () {
+            if (err) err.textContent = "AI 서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+          });
+        } catch (ex) {
+          if (err) err.textContent = "이미지 처리 중 오류가 났습니다.";
+        }
+      };
+      img.onerror = function () {
+        if (err) err.textContent = "이미지 파일을 열 수 없습니다.";
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  }
   function importNoticeExcelFile(file) {
     var name = String(file.name || "").toLowerCase();
     var err = $("noticeErr");
@@ -9390,6 +9449,12 @@ body.is-work-mode #workHead{display:block}
       if (!f) return;
       importNoticeExcelFile(f);
       $("noticeExcelFile").value = "";
+    });
+    if ($("noticeOcrFile")) $("noticeOcrFile").addEventListener("change", function () {
+      var f = $("noticeOcrFile").files && $("noticeOcrFile").files[0];
+      if (!f) return;
+      importNoticeImageFile(f);
+      $("noticeOcrFile").value = "";
     });
     if ($("noticeLeadPick")) $("noticeLeadPick").addEventListener("change", function () {
       var lid = $("noticeLeadPick").value;
@@ -21322,7 +21387,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T20:42:00+09:00";
+  var BUILD_VERSION = "2026-12-11T20:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
