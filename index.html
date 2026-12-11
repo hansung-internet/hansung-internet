@@ -3490,6 +3490,11 @@ body.is-work-mode #workHead{display:block}
 .sdz-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .sdz-kicker{font-size:9.6px;font-weight:900;letter-spacing:.09em;color:var(--brand-strong,var(--brand));text-transform:uppercase}
 .sdz-card>*+*{margin-top:10px}
+.settle-flow{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--line);align-items:center}
+.settle-step{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.settle-step.done{background:rgba(18,128,92,.11);border-color:rgba(18,128,92,.38);color:#12805C}
+.settle-step.wait{background:rgba(217,119,6,.1);border-color:rgba(217,119,6,.35);color:#B45309}
+.settle-arrow{font-size:10.5px;color:var(--muted);font-weight:800}
 .sdz-card .settle-dock{margin:12px 0 0;padding:0;border:0;box-shadow:none;background:transparent}
 .sd-step{display:flex;align-items:flex-start;gap:9px;margin:15px 0 7px}
 .sd-step:first-child{margin-top:0}
@@ -6588,37 +6593,79 @@ body.is-work-mode #workHead{display:block}
   /* 서버 접수 행 → 화면 표시용 */
   function hsdbLeadIntoLocal(row) {
     row = row || {};
+    return hsdbApplySettleSync(
+      {
+        id: String(row.site_id || row.id || ""),
+        dbId: String(row.id || ""),
+        at: row.created_at ? String(row.created_at).replace("T", " ").slice(0, 16) : stampNow(),
+        corpus: "db",
+        leadType: row.lead_type || "consult",
+        agentName: row.agent_name || "",
+        agentOrg: row.agent_org || "",
+        agentCode: "",
+        agentId: "",
+        customerName: row.customer_name || "",
+        customerPhone: row.customer_phone || "",
+        address: row.address || "",
+        memo: row.memo || "",
+        scheduledDate: (String(row.memo || "").match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/) || [])[1] || "",
+        carrier: row.carrier || "",
+        detail: row.detail || "",
+        productGroup: row.product_group || "",
+        consultTopic: row.consult_topic || "",
+        monthly: Number(row.monthly || 0),
+        install: row.install === null || row.install === undefined ? null : Number(row.install),
+        rooms: Number(row.rooms || 1),
+        fee: 0, baseFee: 0, hqDeduct: 0, hqRate: 0,
+        handling: "direct", handlingLabel: LEAD_HANDLING_LABEL.direct,
+        construction: "none", constructionFee: 0, customerFee: 0, netFee: 0,
+        contract: row.contract || "new",
+        contractYears: Number(row.contract_years || 3),
+        contractTermYears: Number(row.contract_years || 3),
+        quoteSummary: row.quote_summary || "",
+        channel: row.channel || "",
+        status: row.status || "pending"
+      },
+      row.settle_sync
+    );
+  }
+
+  function hsdbApplySettleSync(lead, ss) {
+    if (!lead || !ss || typeof ss !== "object") return lead;
+    if (ss.upstreamBillIssued != null) lead.upstreamBillIssued = !!ss.upstreamBillIssued;
+    if (ss.upstreamBillIssuedAt != null) lead.upstreamBillIssuedAt = String(ss.upstreamBillIssuedAt || "");
+    if (ss.upstreamPaid != null) lead.upstreamPaid = !!ss.upstreamPaid;
+    if (ss.upstreamPaidAt != null) lead.upstreamPaidAt = String(ss.upstreamPaidAt || "");
+    if (ss.settleSupply != null) lead.settleSupply = Number(ss.settleSupply || 0);
+    if (ss.settleTax != null) lead.settleTax = String(ss.settleTax || "vat");
+    if (ss.settlePaidAmount != null) lead.settlePaidAmount = Number(ss.settlePaidAmount || 0);
+    if (ss.settleAt != null) lead.settleAt = String(ss.settleAt || "");
+    if (ss.settleFileName != null) lead.settleFileName = String(ss.settleFileName || "");
+    if (ss.partnerBillReq != null) lead.partnerBillReq = !!ss.partnerBillReq;
+    if (ss.partnerBillReqAt != null) lead.partnerBillReqAt = String(ss.partnerBillReqAt || "");
+    if (ss.partnerBillKind != null) lead.partnerBillKind = String(ss.partnerBillKind || "");
+    if (ss.settledAt != null && !lead.settledAt) lead.settledAt = String(ss.settledAt || "");
+    if (ss.taxType != null && !lead.taxType) lead.taxType = String(ss.taxType || "");
+    return lead;
+  }
+
+  function hsdbBuildSettleSync(lead) {
+    if (!lead) return {};
     return {
-      id: String(row.site_id || row.id || ""),
-      dbId: String(row.id || ""),
-      at: row.created_at ? String(row.created_at).replace("T", " ").slice(0, 16) : stampNow(),
-      corpus: "db",
-      leadType: row.lead_type || "consult",
-      agentName: row.agent_name || "",
-      agentOrg: row.agent_org || "",
-      agentCode: "",
-      agentId: "",
-      customerName: row.customer_name || "",
-      customerPhone: row.customer_phone || "",
-      address: row.address || "",
-      memo: row.memo || "",
-      scheduledDate: (String(row.memo || "").match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/) || [])[1] || "",
-      carrier: row.carrier || "",
-      detail: row.detail || "",
-      productGroup: row.product_group || "",
-      consultTopic: row.consult_topic || "",
-      monthly: Number(row.monthly || 0),
-      install: row.install === null || row.install === undefined ? null : Number(row.install),
-      rooms: Number(row.rooms || 1),
-      fee: 0, baseFee: 0, hqDeduct: 0, hqRate: 0,
-      handling: "direct", handlingLabel: LEAD_HANDLING_LABEL.direct,
-      construction: "none", constructionFee: 0, customerFee: 0, netFee: 0,
-      contract: row.contract || "new",
-      contractYears: Number(row.contract_years || 3),
-      contractTermYears: Number(row.contract_years || 3),
-      quoteSummary: row.quote_summary || "",
-      channel: row.channel || "",
-      status: row.status || "pending"
+      upstreamBillIssued: !!lead.upstreamBillIssued,
+      upstreamBillIssuedAt: String(lead.upstreamBillIssuedAt || ""),
+      upstreamPaid: !!lead.upstreamPaid,
+      upstreamPaidAt: String(lead.upstreamPaidAt || ""),
+      settleSupply: num(lead.settleSupply),
+      settleTax: String(lead.settleTax || "vat"),
+      settlePaidAmount: num(lead.settlePaidAmount),
+      settleAt: String(lead.settleAt || ""),
+      settleFileName: String(lead.settleFileName || ""),
+      partnerBillReq: !!lead.partnerBillReq,
+      partnerBillReqAt: String(lead.partnerBillReqAt || ""),
+      partnerBillKind: String(lead.partnerBillKind || lead.taxType || ""),
+      settledAt: String(lead.settledAt || ""),
+      taxType: String(lead.taxType || "")
     };
   }
 
@@ -6672,16 +6719,22 @@ body.is-work-mode #workHead{display:block}
     };
   }
 
-  /* 화면에서 바꾼 상태·개통일·약정·진행단계를 서버에 바로 반영 */
+  /* 화면에서 바꾼 상태·개통일·약정·진행단계·정산상태를 서버에 바로 반영 */
   function hsdbSyncLead(lead) {
     if (!lead || !lead.dbId || !hsdbOn() || !hsdbHasSession()) return false;
     hsdbCall("hs_lead_update", {
       p_token: HSDB.token, p_id: lead.dbId,
-      p_patch: { status: lead.status || "pending", memo: String(lead.memo || "").slice(0, 1000) }
+      p_patch: {
+        status: lead.status || "pending",
+        memo: String(lead.memo || "").slice(0, 1000),
+        settle_sync: hsdbBuildSettleSync(lead)
+      }
     });
-    hsdbCall("hs_order_upsert", { p_token: HSDB.token, p_row: hsdbLeadOrderRow(lead) }).then(function (res) {
-      if (res && res.ok && res.id) { lead.orderDbId = res.id; persistLeads(); }
-    });
+    if (HSDB.role !== "partner") {
+      hsdbCall("hs_order_upsert", { p_token: HSDB.token, p_row: hsdbLeadOrderRow(lead) }).then(function (res) {
+        if (res && res.ok && res.id) { lead.orderDbId = res.id; persistLeads(); }
+      });
+    }
     return true;
   }
 
@@ -6707,6 +6760,7 @@ body.is-work-mode #workHead{display:block}
         if (hit) {
           hit.dbId = row.id;
           if (row.status) hit.status = row.status;
+          hsdbApplySettleSync(hit, row.settle_sync);
           merged++;
         } else {
           var l = hsdbLeadIntoLocal(row);
@@ -12146,6 +12200,20 @@ body.is-work-mode #workHead{display:block}
           '<button type="button" class="lb-apply" data-lead-apply="' + esc(l.id) + '">정산금 적용</button>' +
         "</div>";
       }
+      var isTaxInv = (l.taxType === "tax_invoice");
+      var reqBtnLabel = l.partnerBillReq
+        ? ((isTaxInv ? "🧾 계산서 발행·정산요청 ✓ " : "💰 3.3% 정산요청 ✓ ") + esc(l.partnerBillReqAt || ""))
+        : (isTaxInv ? "🧾 계산서 발행·정산요청" : "💰 3.3% 발행(정산)요청");
+      var staffFlowHtml =
+        '<div class="settle-flow">' +
+          '<span class="settle-step ' + (l.partnerBillReq ? "done" : "wait") + '">' +
+            (l.partnerBillReq ? ("① " + (isTaxInv ? "계산서 발행요청 ✓" : "3.3% 정산요청 ✓") + (l.partnerBillReqAt ? " " + esc(l.partnerBillReqAt) : "")) : "① 발행·정산요청 대기") +
+          "</span>" +
+          '<span class="settle-arrow">→</span>' +
+          '<span class="settle-step ' + (l.status === "settled" ? "done" : "wait") + '">' +
+            (l.status === "settled" ? ("② 본사 입금완료 ✓" + (l.settledAt ? " " + esc(l.settledAt) : "")) : "② 본사 입금 대기") +
+          "</span>" +
+        "</div>";
       return '<div class="lead-item" data-lead-id="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
           (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
@@ -12159,7 +12227,11 @@ body.is-work-mode #workHead{display:block}
           leadPayoutLine(l) +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
-        '<div class="lead-admin" style="margin-top:8px"><button type="button" class="lb-status" data-lead-docs="' + esc(l.id) + '">📎 가입서류 확인·업로드' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button></div>" +
+        staffFlowHtml +
+        '<div class="lead-admin" style="margin-top:8px">' +
+          '<button type="button" class="lb-status" data-lead-docs="' + esc(l.id) + '">📎 가입서류 확인·업로드' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
+          '<button type="button" class="lb-status" data-lead-bill-req="' + esc(l.id) + '" aria-pressed="' + (l.partnerBillReq ? "true" : "false") + '">' + reqBtnLabel + "</button>" +
+        "</div>" +
         adminHtml +
       "</div>";
     }).join("");
@@ -12167,6 +12239,11 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call(box.querySelectorAll("[data-lead-docs]"), function (b) {
       b.addEventListener("click", function () {
         if (typeof openLeadDocsModal === "function") openLeadDocsModal(b.getAttribute("data-lead-docs"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-lead-bill-req]"), function (b) {
+      b.addEventListener("click", function () {
+        togglePartnerBillReq(b.getAttribute("data-lead-bill-req"));
       });
     });
 
@@ -14166,6 +14243,32 @@ body.is-work-mode #workHead{display:block}
         btns += '<button type="button" class="lb-status" data-al-set="' + s + '" data-al-id="' + esc(l.id) + '" aria-pressed="' +
           (l.status === s ? "true" : "false") + '">' + ADMIN_STATUS_LABEL[s] + "</button>";
       });
+      var uBillDone = !!(l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId)));
+      var uBillAt = l.upstreamBillIssuedAt || "";
+      var adminSettleFlow =
+        '<div class="settle-flow">' +
+          '<span class="settle-step ' + (l.partnerBillReq ? "done" : "wait") + '">' +
+            (l.partnerBillReq ? ("하부점 " + ((l.partnerBillKind === "tax_invoice" || l.taxType === "tax_invoice") ? "계산서 요청 ✓" : "3.3% 요청 ✓") + (l.partnerBillReqAt ? " " + esc(l.partnerBillReqAt) : "")) : "하부점 정산요청 대기") +
+          "</span>" +
+          '<span class="settle-arrow">→</span>' +
+          '<span class="settle-step ' + (l.status === "settled" ? "done" : "wait") + '">' +
+            (l.status === "settled" ? ("하부점 입금완료 ✓" + (l.settledAt ? " " + esc(l.settledAt) : "")) : "하부점 미지급") +
+          "</span>" +
+          (upstreamLabelOf(l) || l.settleFileName || num(l.settleSupply) > 0
+            ? '<span class="settle-arrow">|</span>' +
+              '<span class="settle-step ' + ((l.settleFileName || num(l.settleSupply) > 0) ? "done" : "wait") + '">' +
+                ((l.settleFileName || num(l.settleSupply) > 0) ? "상부점 정산서 ✓" : "상부점 정산서 대기") +
+              "</span>" +
+              '<span class="settle-arrow">→</span>' +
+              '<span class="settle-step ' + (uBillDone ? "done" : "wait") + '">' +
+                (uBillDone ? ("계산서 발행완료 ✓" + (uBillAt ? " " + esc(uBillAt) : "")) : "계산서 미발행") +
+              "</span>" +
+              '<span class="settle-arrow">→</span>' +
+              '<span class="settle-step ' + (upstreamPaidOf(l) ? "done" : "wait") + '">' +
+                (upstreamPaidOf(l) ? ("상부점 입금완료 ✓" + (upstreamPaidAtOf(l) ? " " + esc(upstreamPaidAtOf(l)) : "")) : "상부점 미입금") +
+              "</span>"
+            : "") +
+        "</div>";
       return '<div class="lead-item" data-al-row="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
@@ -14183,6 +14286,7 @@ body.is-work-mode #workHead{display:block}
           (l.settleFileName ? "<br>정산서: " + esc(l.settleFileName) + (l.settleAt ? " · " + esc(l.settleAt) : "") : "") +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
+        adminSettleFlow +
         '<div class="lead-admin">' +
           '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 가입서류 보기·추가' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
           btns +
@@ -14194,6 +14298,8 @@ body.is-work-mode #workHead{display:block}
           '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
           '<label class="lb-num"><span>본사 기준 금액</span><input type="number" min="0" step="10000" data-al-expected="' + esc(l.id) + '" value="' + expectedPartnerFeeOf(l) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
           '<label class="lb-num"><span>파트너 정산금</span><input type="number" min="0" step="10000" data-al-upstream-fee="' + esc(l.id) + '" value="' + upstreamFeeOf(l) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
+            (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
           '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
             (upstreamPaidOf(l) ? "파트너 입금완료 " + esc(upstreamPaidAtOf(l)) : "파트너 미입금") + "</button>" +
         "</div>" +
@@ -14264,6 +14370,13 @@ body.is-work-mode #workHead{display:block}
         var id = b.getAttribute("data-al-expected-apply");
         var inp = box.querySelector('[data-al-expected="' + id + '"]');
         setLeadExpectedFee(id, inp ? num(inp.value) : 0);
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-ubill]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-al-ubill");
+        var l = findLeadById(id);
+        setUpstreamBillIssued(id, !(l && l.upstreamBillIssued));
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-upaid]"), function (b) {
@@ -16033,10 +16146,41 @@ body.is-work-mode #workHead{display:block}
     l.upstreamPaid = !!paid;
     l.upstreamPaidAt = !!paid ? (date || ymdOf(new Date())) : "";
     persistLeads();
+    try { hsdbSyncLead(l); } catch (eSync) {}
     renderAdminLeads();
     renderUpstream();
+    try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (eAg) {}
     toast(paid ? "파트너 입금완료로 표시했습니다 (" + l.upstreamPaidAt + ")" : "파트너 입금을 미입금으로 되돌렸습니다");
     return { ok: true, upstreamPaid: l.upstreamPaid, upstreamPaidAt: l.upstreamPaidAt };
+  }
+
+  function setUpstreamBillIssued(id, issued, date) {
+    var l = findLeadById(id);
+    if (!l) return { ok: false };
+    l.upstreamBillIssued = !!issued;
+    l.upstreamBillIssuedAt = !!issued ? (date || ymdOf(new Date())) : "";
+    persistLeads();
+    try { hsdbSyncLead(l); } catch (eSync) {}
+    renderAdminLeads();
+    renderUpstream();
+    try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (eAg) {}
+    toast(l.upstreamBillIssued ? "본사 계산서 발행완료로 표시했습니다 (" + l.upstreamBillIssuedAt + ")" : "계산서 발행완료를 취소했습니다");
+    return { ok: true, upstreamBillIssued: l.upstreamBillIssued, upstreamBillIssuedAt: l.upstreamBillIssuedAt };
+  }
+
+  function togglePartnerBillReq(id) {
+    var l = findLeadById(id);
+    if (!l) return { ok: false };
+    var next = !l.partnerBillReq;
+    l.partnerBillReq = next;
+    l.partnerBillReqAt = next ? ymdOf(new Date()) : "";
+    l.partnerBillKind = l.taxType || "withholding_33";
+    persistLeads();
+    try { hsdbSyncLead(l); } catch (eSync) {}
+    renderStaff();
+    renderAdminLeads();
+    toast(next ? ((l.taxType === "tax_invoice" ? "계산서 발행·정산요청" : "3.3% 정산요청") + "을 본사에 보냈습니다") : "정산요청을 취소했습니다");
+    return { ok: true, partnerBillReq: l.partnerBillReq };
   }
 
   function upstreamProductOf(l) { return expiryProductOf(l); }
@@ -16291,7 +16435,19 @@ body.is-work-mode #workHead{display:block}
   function toggleInvoiceIssued(kind, id) {
     var k = (kind === "partner") ? "partner" : "upstream";
     var next = invoiceIssuedOf(k, id) ? "none" : "issued";
-    setTaxInfo(k, id, { status: next, issuedAt: ymdOf(new Date()) });
+    var today = ymdOf(new Date());
+    setTaxInfo(k, id, { status: next, issuedAt: today });
+    if (k === "upstream") {
+      LEADS.forEach(function (l) {
+        if (String(l.upstreamId || "") === String(id)) {
+          l.upstreamBillIssued = (next === "issued");
+          l.upstreamBillIssuedAt = (next === "issued") ? today : "";
+          try { hsdbSyncLead(l); } catch (eS) {}
+        }
+      });
+      persistLeads();
+      renderAdminLeads();
+    }
     if (INV_TARGET && INV_TARGET.kind === k && INV_TARGET.id === String(id)) {
       if ($("invBody")) $("invBody").innerHTML = invoiceSheetHtml(invoiceModel(k, id));
       syncInvoiceIssuedBtn();
@@ -17546,6 +17702,7 @@ body.is-work-mode #workHead{display:block}
       l.upstreamPaidAt = l.upstreamPaid ? ymdOf(new Date()) : "";
     }
     persistLeads();
+    try { hsdbSyncLead(l); } catch (eS) {}
     renderPartnerBoard();
     renderAdminLeads();
     renderUpstream();
@@ -17600,6 +17757,7 @@ body.is-work-mode #workHead{display:block}
     l.settleFileType = String(file.type || "");
     l.settleAt = stampNow();
     persistLeads();
+    try { hsdbSyncLead(l); } catch (eS) {}
     renderPartnerBoard();
     if (/^image\//.test(l.settleFileType)) {
       shrinkSettleImage(file, function (thumb) {
@@ -17715,6 +17873,22 @@ body.is-work-mode #workHead{display:block}
     box.innerHTML = stageHeadHtml + list.map(function (l) {
       var s = agencySettleOf(l);
       var check = { expected: s.expected, submitted: s.supply, diff: s.diff };
+      var billDone = !!(l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId)));
+      var paidDone = upstreamPaidOf(l);
+      var partnerSettleFlow =
+        '<div class="settle-flow">' +
+          '<span class="settle-step ' + ((s.fileName || s.supply > 0) ? "done" : "wait") + '">' +
+            ((s.fileName || s.supply > 0) ? "① 정산서 업로드 ✓" : "① 정산서 업로드 대기") +
+          "</span>" +
+          '<span class="settle-arrow">→</span>' +
+          '<span class="settle-step ' + (billDone ? "done" : "wait") + '">' +
+            (billDone ? ("② 본사 계산서 발행완료 ✓" + (l.upstreamBillIssuedAt ? " " + esc(l.upstreamBillIssuedAt) : "")) : "② 본사 계산서 발행 대기") +
+          "</span>" +
+          '<span class="settle-arrow">→</span>' +
+          '<span class="settle-step ' + (paidDone ? "done" : "wait") + '">' +
+            (paidDone ? ("③ 입금완료 ✓" + (upstreamPaidAtOf(l) ? " " + esc(upstreamPaidAtOf(l)) : "")) : "③ 입금 대기") +
+          "</span>" +
+        "</div>";
       return '<article class="ag-card' + (s.mismatch ? " ag-error" : "") + '" data-ag-card="' + esc(l.id) + '">' +
         '<div class="ag-card-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + esc(statusLabel(l.status)) + '</span>' +
@@ -17722,8 +17896,10 @@ body.is-work-mode #workHead{display:block}
         '<p class="ag-meta">' + (l.carrier ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span> · " : "") +
           esc(l.detail || "") + " · 월 " + fmt(l.monthly) + "원<br>" + esc(l.customerPhone || "") +
           (l.installedAt ? " · 개통일 " + esc(l.installedAt) : "") + "</p>" +
+        partnerSettleFlow +
         '<div class="ag-actions">' +
           '<button type="button" class="up-btn pay" data-ag-open="' + esc(l.id) + '">' + (upstreamDoneOf(l) ? "개통완료 ✓" : "개통완료 찍기") + "</button>" +
+          '<button type="button" class="up-btn pay" data-ag-paid-done="' + esc(l.id) + '" aria-pressed="' + (paidDone ? "true" : "false") + '">' + (paidDone ? "💳 입금완료 ✓ " + esc(upstreamPaidAtOf(l)) : "💳 입금완료 찍기") + "</button>" +
           settleContactLinkHtml("up-btn") +
           (s.fileThumb ? '<img decoding="async" class="ag-thumb" src="' + s.fileThumb + '" alt="정산서 미리보기">' : "") +
         "</div>" +
@@ -17769,6 +17945,13 @@ body.is-work-mode #workHead{display:block}
         var id = b.getAttribute("data-ag-open");
         setLeadStatus(id, "opened");
         renderPartnerBoard();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ag-paid-done]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-ag-paid-done");
+        var l = findLeadById(id);
+        setUpstreamPaid(id, !upstreamPaidOf(l));
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-ag-settle]"), function (b) {
@@ -20186,7 +20369,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T14:02:00+09:00";
+  var BUILD_VERSION = "2026-12-11T14:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
