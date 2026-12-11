@@ -5459,7 +5459,7 @@ body.is-work-mode #workHead{display:block}
               <img id="noticeAttachThumb" alt="첨부 안내문 미리보기" style="width:52px;height:74px;object-fit:cover;border-radius:6px;border:1px solid var(--surface-line)">
               <div style="font-size:12px;color:var(--muted);line-height:1.45">
                 <b id="noticeAttachName" style="color:var(--ink)">세입자_부착용_안내문.png</b><br>
-                <span>아래 A4 부착용 안내문이 이미지로 자동 첨부됩니다. 발송을 누르면 문구와 함께 넘어갑니다.</span>
+                <span>발송을 누르면 이 안내문 이미지가 폰에 저장되고 문구가 채워진 문자 앱이 열립니다. (문자 창에서 + 눌러 저장된 이미지를 붙여 보내세요!)</span>
               </div>
             </div>
           </div>
@@ -8747,22 +8747,23 @@ body.is-work-mode #workHead{display:block}
     }
     NOTICE_ATTACH.file = f;
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body); } catch (e) {}
-    var files = [f];
-    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: files }))) {
-      navigator.share({ files: files, text: body, title: "세입자 개통안내문" }).then(function () {
-        if (typeof onDone === "function") onDone();
-      }).catch(function () {});
-      return;
-    }
     try {
+      var objUrl = URL.createObjectURL(f);
       var a = document.createElement("a");
-      a.href = NOTICE_ATTACH.dataUrl;
-      a.download = NOTICE_ATTACH.name || "세입자_개통안내문.png";
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      a.href = objUrl;
+      a.download = f.name || "세입자_부착용_안내문.png";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(objUrl); } catch (e2) {} }, 4000);
     } catch (e) {}
-    toast("이미지를 저장했고 문자 앱을 엽니다 (문자창에서 저장된 이미지를 첨부해 주세요)");
+    toast("📥 안내문 이미지를 저장했어요! 열린 문자 창에서 사진(+)으로 붙여 보내세요");
     var href = smsHref(phones, body);
-    if (href) window.location.href = href;
+    if (href) {
+      setTimeout(function () {
+        window.location.href = href;
+      }, 350);
+    }
     if (typeof onDone === "function") onDone();
   }
 
@@ -21261,7 +21262,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T18:45:00+09:00";
+  var BUILD_VERSION = "2026-12-11T18:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
