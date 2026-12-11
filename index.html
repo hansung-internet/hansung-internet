@@ -5613,6 +5613,21 @@ body.is-work-mode #workHead{display:block}
       <p class="admin-hint" id="adminHint">
         저장 위치: 이 브라우저의 <b>보관함</b> · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·VAT 별도)입니다.
       </p>
+      <div id="adminSeoDock" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);font-size:12px;line-height:1.55">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+          <b>📚 검색노출 칼럼 누적 (마스터 전용 · 일반/협력점 비노출)</b>
+          <a href="./tips.html" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700;text-decoration:none">전체 목록 열기 →</a>
+        </div>
+        <div style="margin-top:4px;color:var(--muted)">
+          집중 키워드: <b>다회선·단체</b>(원룸·모텔·고시원·병원·재약정) · <b>소호</b>(안심보상·결제안심·상가) · <b>기업 오피스넷</b>(고정IP·공장·구내공사)
+        </div>
+        <details style="margin-top:6px">
+          <summary style="cursor:pointer;font-weight:700;color:var(--ink-2)">최근 누적 글 요약 보기</summary>
+          <ul id="adminSeoRecentList" style="margin:6px 0 0 16px;padding:0;color:var(--ink-2)">
+            <li>기본 안내 5종 + 칼럼 허브(tips.html) 개설 · 1일 3회(10:05/15:20/20:15) 자동 누적 대기</li>
+          </ul>
+        </details>
+      </div>
     </section>
   </div>
 </section>
@@ -5804,7 +5819,6 @@ body.is-work-mode #workHead{display:block}
       <a href="./group-internet-faq.html" style="color:var(--muted);text-decoration:none">단체인터넷 Q&amp;A</a>
       <a href="./corp-soho-internet.html" style="color:var(--muted);text-decoration:none">기업용·오피스넷·소호 인터넷</a>
       <a href="./network-cabling.html" style="color:var(--muted);text-decoration:none">네트워크 공사·구내 배선</a>
-      <a href="./tips.html" style="color:var(--muted);text-decoration:none">통신 가이드·실전 칼럼</a>
     </nav>
     <p class="f-legal">
       본 페이지의 요금·사은품·설치 조건은 통신사 정책과 상담 시점에 따라 달라질 수 있으며, 실제 가입 조건은 상담을 통해 확정됩니다.
@@ -19331,7 +19345,7 @@ body.is-work-mode #workHead{display:block}
   var ADMIN_SCOPE_KEY = "hansung.quote.adminscope.v1";
   var SETTLE_TABS = { leads: true, upstream: true, agency: true };
   var ADMIN_MASTER_ONLY_TABS = ["partners", "expiry", "inquiry", "multi", "soho", "policy", "legal", "vault", "docs"];
-  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport"];
+  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport", "adminSeoDock"];
 
   function adminScope() { return ADMIN_SCOPE === "settle" ? "settle" : "master"; }
   function isSettleScope() { return adminScope() === "settle"; }
@@ -19851,7 +19865,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T09:55:00+09:00";
+  var BUILD_VERSION = "2026-12-11T10:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
