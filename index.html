@@ -5381,9 +5381,10 @@ body.is-work-mode #workHead{display:block}
         </section>
       </div>
       <div class="staff-panel" id="staffNotice" hidden>
-        <div class="staff-head">
+        <div class="staff-head" style="flex-wrap:wrap;gap:8px">
           <h3>세입자 안내문 · 문자 발송</h3>
           <span class="staff-note" id="noticeCarrierNote">LG U+ 기준 · A/S 1644-1774</span>
+          <button type="button" class="btn btn-outline btn-sm" id="noticeResetAllBtn" style="margin-left:auto">🔄 새 건물 초기화</button>
         </div>
 
         <p class="notice-sub"><i>1</i>통신사 선택<span>제목·본문·설치팀·A/S 번호가 자동으로 바뀝니다</span></p>
@@ -9364,6 +9365,27 @@ body.is-work-mode #workHead{display:block}
       if (!f) return;
       importNoticeExcelFile(f);
       $("noticeExcelFile").value = "";
+    });
+    if ($("noticeResetAllBtn")) $("noticeResetAllBtn").addEventListener("click", function () {
+      var n = currentNotice();
+      n.building = "";
+      n.address = "";
+      n.date = "";
+      n.dateText = "";
+      n.time = "";
+      n.product = "";
+      n.carrierName = "";
+      n.tenants = [];
+      n.seq = false;
+      if ($("noticePaste")) $("noticePaste").value = "";
+      if ($("noticeRoom")) $("noticeRoom").value = "";
+      if ($("noticePhone")) $("noticePhone").value = "";
+      if ($("noticeErr")) $("noticeErr").textContent = "";
+      if ($("noticeSaveOnCheck")) $("noticeSaveOnCheck").checked = false;
+      if ($("noticeSaveOnHint")) $("noticeSaveOnHint").hidden = true;
+      persistNotice();
+      renderNotice();
+      toast("🔄 안내문을 초기화했습니다! 새 건물 정보를 입력해 주세요.");
     });
     if ($("noticeSaveOnCheck")) $("noticeSaveOnCheck").addEventListener("change", function () {
       var on = !!$("noticeSaveOnCheck").checked;
@@ -21249,7 +21271,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T19:15:00+09:00";
+  var BUILD_VERSION = "2026-12-11T19:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
