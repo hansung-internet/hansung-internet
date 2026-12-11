@@ -5452,22 +5452,14 @@ body.is-work-mode #workHead{display:block}
         <div class="notice-box" style="margin-bottom:8px">
           <label class="notice-chk" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13.5px">
             <input type="checkbox" id="noticeAttachCheck">
-            <span>📎 이미지 함께 발송하기 <small style="font-weight:500;color:var(--muted)">(체크 안 하면 문구만 발송)</small></span>
+            <span>📎 안내 부착문 이미지 함께 발송하기 <small style="font-weight:500;color:var(--muted)">(체크 안 하면 문구만 발송)</small></span>
           </label>
           <div id="noticeAttachBox" hidden style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--surface-line)">
-            <div class="notice-actions" style="margin-bottom:6px">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0">
-                🖼️ 갤러리에서 이미지 선택
-                <input type="file" id="noticeAttachFile" accept="image/*" hidden>
-              </label>
-              <button type="button" class="btn btn-outline btn-sm" id="noticeAttachSheetBtn">📄 아래 A4 안내문 이미지로 자동 첨부</button>
-              <button type="button" class="btn btn-outline btn-sm" id="noticeAttachClearBtn" hidden>이미지 빼기</button>
-            </div>
-            <div id="noticeAttachPreview" style="display:none;align-items:center;gap:10px;margin-top:6px">
-              <img id="noticeAttachThumb" alt="첨부 이미지 미리보기" style="width:52px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--surface-line)">
+            <div id="noticeAttachPreview" style="display:flex;align-items:center;gap:10px">
+              <img id="noticeAttachThumb" alt="첨부 안내문 미리보기" style="width:52px;height:74px;object-fit:cover;border-radius:6px;border:1px solid var(--surface-line)">
               <div style="font-size:12px;color:var(--muted);line-height:1.45">
-                <b id="noticeAttachName" style="color:var(--ink)">선택된 이미지 없음</b><br>
-                <span>발송 버튼을 누르면 문구와 함께 휴대폰 문자/공유 창으로 넘어갑니다.</span>
+                <b id="noticeAttachName" style="color:var(--ink)">세입자_부착용_안내문.png</b><br>
+                <span>아래 A4 부착용 안내문이 이미지로 자동 첨부됩니다. 발송을 누르면 문구와 함께 넘어갑니다.</span>
               </div>
             </div>
           </div>
@@ -8589,15 +8581,22 @@ body.is-work-mode #workHead{display:block}
 
   var NOTICE_ATTACH = { enabled: false, file: null, dataUrl: "", name: "" };
   function noticeShouldAttachImage() {
-    return !!(NOTICE_ATTACH.enabled && NOTICE_ATTACH.file);
+    return !!NOTICE_ATTACH.enabled;
   }
-  function updateNoticeAttachUi() {
-    var has = !!NOTICE_ATTACH.file;
-    if ($("noticeAttachPreview")) $("noticeAttachPreview").style.display = has ? "flex" : "none";
-    if ($("noticeAttachThumb") && has) $("noticeAttachThumb").src = NOTICE_ATTACH.dataUrl || "";
-    if ($("noticeAttachName")) $("noticeAttachName").textContent = has ? NOTICE_ATTACH.name : "선택된 이미지 없음";
-    if ($("noticeAttachClearBtn")) $("noticeAttachClearBtn").hidden = !has;
+  function refreshNoticeAttachSheet() {
+    var f = buildNoticeSheetPngFile();
+    if (!f) return null;
+    NOTICE_ATTACH.file = f;
+    NOTICE_ATTACH.name = f.name;
+    var rd = new FileReader();
+    rd.onload = function () {
+      NOTICE_ATTACH.dataUrl = String(rd.result || "");
+      if ($("noticeAttachThumb")) $("noticeAttachThumb").src = NOTICE_ATTACH.dataUrl;
+      if ($("noticeAttachName")) $("noticeAttachName").textContent = NOTICE_ATTACH.name;
+    };
+    rd.readAsDataURL(f);
     renderNotice();
+    return f;
   }
   function buildNoticeSheetPngFile() {
     try {
@@ -8741,12 +8740,14 @@ body.is-work-mode #workHead{display:block}
     } catch (e) { return null; }
   }
   function sendNoticeWithOptionalImage(phones, body, onDone) {
-    if (!NOTICE_ATTACH.file) {
-      toast("먼저 첨부할 이미지를 선택해 주세요");
+    var f = buildNoticeSheetPngFile() || NOTICE_ATTACH.file;
+    if (!f) {
+      toast("안내문 이미지를 만들지 못했습니다");
       return;
     }
+    NOTICE_ATTACH.file = f;
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(body); } catch (e) {}
-    var files = [NOTICE_ATTACH.file];
+    var files = [f];
     if (navigator.share && (!navigator.canShare || navigator.canShare({ files: files }))) {
       navigator.share({ files: files, text: body, title: "세입자 개통안내문" }).then(function () {
         if (typeof onDone === "function") onDone();
@@ -9376,39 +9377,8 @@ body.is-work-mode #workHead{display:block}
     if ($("noticeAttachCheck")) $("noticeAttachCheck").addEventListener("change", function () {
       NOTICE_ATTACH.enabled = !!$("noticeAttachCheck").checked;
       if ($("noticeAttachBox")) $("noticeAttachBox").hidden = !NOTICE_ATTACH.enabled;
-      renderNotice();
-    });
-    if ($("noticeAttachFile")) $("noticeAttachFile").addEventListener("change", function () {
-      var f = $("noticeAttachFile").files && $("noticeAttachFile").files[0];
-      if (!f) return;
-      NOTICE_ATTACH.file = f;
-      NOTICE_ATTACH.name = f.name || "첨부 이미지";
-      var rd = new FileReader();
-      rd.onload = function () {
-        NOTICE_ATTACH.dataUrl = String(rd.result || "");
-        updateNoticeAttachUi();
-      };
-      rd.readAsDataURL(f);
-    });
-    if ($("noticeAttachSheetBtn")) $("noticeAttachSheetBtn").addEventListener("click", function () {
-      var f = buildNoticeSheetPngFile();
-      if (!f) { toast("안내문 이미지를 만들지 못했습니다"); return; }
-      NOTICE_ATTACH.file = f;
-      NOTICE_ATTACH.name = f.name;
-      var rd = new FileReader();
-      rd.onload = function () {
-        NOTICE_ATTACH.dataUrl = String(rd.result || "");
-        updateNoticeAttachUi();
-        toast("아래 A4 안내문을 이미지로 첨부했습니다!");
-      };
-      rd.readAsDataURL(f);
-    });
-    if ($("noticeAttachClearBtn")) $("noticeAttachClearBtn").addEventListener("click", function () {
-      NOTICE_ATTACH.file = null;
-      NOTICE_ATTACH.dataUrl = "";
-      NOTICE_ATTACH.name = "";
-      if ($("noticeAttachFile")) $("noticeAttachFile").value = "";
-      updateNoticeAttachUi();
+      if (NOTICE_ATTACH.enabled) refreshNoticeAttachSheet();
+      else renderNotice();
     });
     if ($("noticeAll")) $("noticeAll").addEventListener("click", function (ev) {
       var n = currentNotice();
@@ -21291,7 +21261,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T18:35:00+09:00";
+  var BUILD_VERSION = "2026-12-11T18:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
