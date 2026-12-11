@@ -5400,8 +5400,8 @@ body.is-work-mode #workHead{display:block}
 
         <p class="notice-sub"><i>2</i>현장 정보<span>건물명·주소·설치일·상품</span></p>
         <div class="notice-grid">
-          <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: 하늘빌라" autocomplete="organization"></label>
-          <label class="lead-field"><span>건물 주소</span><input type="text" id="noticeAddress" placeholder="예: 천안시 서북구 두정로 100"></label>
+          <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: OO원룸" autocomplete="organization"></label>
+          <label class="lead-field"><span>건물 주소</span><input type="text" id="noticeAddress" placeholder="예: OO시 OO구 OO로 00"></label>
           <div class="lead-field"><span>설치·개통일 (달력)</span>
             <div class="notice-date-row">
               <input type="date" id="noticeDate">
@@ -5416,7 +5416,7 @@ body.is-work-mode #workHead{display:block}
         <p class="notice-sub"><i>3</i>개통 안내 및 문의 연락처<span>문자 본문과 A4 안내문 양쪽에 이 번호 하나만 들어갑니다</span></p>
         <div class="notice-box">
           <div class="notice-grid">
-            <label class="lead-field wide"><span>영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+            <label class="lead-field wide"><span>영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="numeric" autocomplete="tel" placeholder="01000000000"></label>
           </div>
           <p class="notice-hint" id="noticeContactHint"></p>
         </div>
@@ -21271,7 +21271,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T19:35:00+09:00";
+  var BUILD_VERSION = "2026-12-11T19:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
