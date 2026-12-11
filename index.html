@@ -21569,7 +21569,15 @@ body.is-work-mode #workHead{display:block}
           '</select>' +
           '<input type="text" id="scamName" placeholder="성함 또는 업체명 *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
           '<input type="tel" id="scamPhone" placeholder="연락처 (010-0000-0000) *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
-          '<textarea id="scamMemo" rows="3" placeholder="안내받으신 월 요금, 사은품 조건, 의심되는 내용 등을 적어주세요 *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px;resize:vertical"></textarea>' +
+          '<textarea id="scamMemo" rows="3" placeholder="안내받으신 월 요금, 사은품 조건, 의심되는 내용 등을 적어주세요 (견적서 사진만 올리셔도 됩니다)" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px;resize:vertical"></textarea>' +
+          '<div style="padding:10px 12px;border-radius:10px;border:1.5px dashed var(--surface-line);background:var(--bg-2);display:grid;gap:6px">' +
+            '<label for="scamFile" style="font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<span>📎 견적서 · 문자 캡처 업로드 <small style="font-weight:500;color:var(--muted)">(사진·PDF)</small></span>' +
+              '<span class="btn btn-outline btn-sm" style="padding:4px 10px;font-size:11.5px">파일 선택</span>' +
+            '</label>' +
+            '<input type="file" id="scamFile" accept="image/*,.pdf" style="display:none">' +
+            '<div id="scamFilePreview" style="font-size:11.5px;color:var(--muted)"></div>' +
+          '</div>' +
           '<label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);cursor:pointer">' +
             '<input type="checkbox" id="scamAgree" style="margin-top:2px"><span><b>[필수]</b> 검증·피해 상담을 위한 개인정보 수집·이용에 동의합니다.</span>' +
           '</label>' +
@@ -21584,6 +21592,34 @@ body.is-work-mode #workHead{display:block}
         '</div>' +
         '</div>';
       document.body.appendChild(m);
+      var scamFileMeta = null;
+      if ($("scamFile")) {
+        $("scamFile").addEventListener("change", function () {
+          var f = $("scamFile").files && $("scamFile").files[0];
+          var pv = $("scamFilePreview");
+          if (!f) { scamFileMeta = null; if (pv) pv.innerHTML = ""; return; }
+          scamFileMeta = { name: f.name, size: f.size, dataUrl: "" };
+          if (f.type && f.type.indexOf("image/") === 0) {
+            var rd = new FileReader();
+            rd.onload = function (ev) {
+              var img = new Image();
+              img.onload = function () {
+                var maxW = 1000, scale = Math.min(1, maxW / (img.width || 1));
+                var cv = document.createElement("canvas");
+                cv.width = Math.round((img.width || 1) * scale);
+                cv.height = Math.round((img.height || 1) * scale);
+                cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+                scamFileMeta.dataUrl = cv.toDataURL("image/jpeg", 0.72);
+                if (pv) pv.innerHTML = '<div style="display:flex;align-items:center;gap:8px"><img src="' + scamFileMeta.dataUrl + '" alt="견적서 미리보기" style="width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--line)"><span>✅ <b>' + esc(f.name) + '</b> 첨부됨</span></div>';
+              };
+              img.src = ev.target.result;
+            };
+            rd.readAsDataURL(f);
+          } else {
+            if (pv) pv.innerHTML = '<span>✅ <b>' + esc(f.name) + '</b> (' + Math.max(1, Math.round(f.size / 1024)) + 'KB) 첨부됨</span>';
+          }
+        });
+      }
       $("scamReportForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
         var sType = $("scamType") ? $("scamType").value : "타사 견적 검증";
@@ -21593,19 +21629,21 @@ body.is-work-mode #workHead{display:block}
         var sErr = $("scamErr");
         if (sName.length < 2) { sErr.textContent = "성함 또는 업체명을 입력해 주세요."; $("scamName").focus(); return; }
         if (!sPhone) { sErr.textContent = "연락처를 정확히 입력해 주세요."; $("scamPhone").focus(); return; }
-        if (sMemo.length < 4) { sErr.textContent = "검증받으실 조건이나 제보 내용을 적어 주세요."; $("scamMemo").focus(); return; }
+        if (sMemo.length < 2 && !scamFileMeta) { sErr.textContent = "검증받으실 내용을 적거나 견적서 파일을 올려 주세요."; $("scamMemo").focus(); return; }
         if (!$("scamAgree").checked) { sErr.textContent = "개인정보 수집·이용에 동의해 주세요."; $("scamAgree").focus(); return; }
         sErr.textContent = "";
+        var fullMemo = "[비공개 제보·견적검증: " + sType + "]" + (scamFileMeta ? " [첨부: " + scamFileMeta.name + "]" : "") + (sMemo ? " " + sMemo : " (첨부 파일 확인 요청)");
         var lead = {
           id: newLeadId(),
           createdAt: new Date().toISOString(),
           name: sName,
           phone: sPhone,
-          memo: "[비공개 제보·견적검증: " + sType + "] " + sMemo,
+          memo: fullMemo,
           topic: "scam_verify",
           topicLabel: "사기피해 제보·견적검증",
           quoteName: sType,
-          quoteDetail: sMemo,
+          quoteDetail: fullMemo,
+          attachments: scamFileMeta && scamFileMeta.dataUrl ? [{ name: scamFileMeta.name, dataUrl: scamFileMeta.dataUrl }] : [],
           quoteMonthly: 0,
           quoteRooms: 0,
           status: "new",
@@ -21623,7 +21661,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T02:25:00+09:00";
+  var BUILD_VERSION = "2026-12-12T02:32:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
