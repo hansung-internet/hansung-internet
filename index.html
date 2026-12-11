@@ -4749,8 +4749,12 @@ body.is-work-mode #workHead{display:block}
         <div class="calc-grid">
           <div class="calc-col">
             <div class="q-block">
-              <div class="q-label">인터넷 <span class="hint">GIGA-WIFI 3년 약정 무상임대</span></div>
+              <div class="q-label">인터넷 <span class="hint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
               <div class="opt-list" role="radiogroup" aria-label="인터넷 상품" id="inetList"></div>
+              <div class="qty-row" id="payRouterRow">
+                <span class="qty-name">결제안심 추가 (LTE 무선 라우터)<small>유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한 · 월 3,300원/회선 (VAT 포함)</small></span>
+                <button type="button" class="chip" id="payRouterBtn" aria-pressed="false">추가 안 함</button>
+              </div>
               <div class="qty-row">
                 <span class="qty-name">회선 수<small>인터넷 회선</small></span>
                 <div class="stepper" data-key="inetQty" data-min="1" data-max="20"></div>
@@ -6901,7 +6905,7 @@ body.is-work-mode #workHead{display:block}
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 9,
+    version: 10,
     access: {
       salesPinHash: "111021112",
       adminPinHash: "108858560",
@@ -7083,16 +7087,11 @@ body.is-work-mode #workHead{display:block}
     },
     soho: {
       /* 2026-12 LG U+ SOHO · 오피스넷 공식 요금 (원가는 VAT 별도 · 고객 화면은 VAT 포함으로 표시) */
+      /* 기본은 안심보상인터넷(스미싱·피싱 차단 + 피해 보상), 결제안심(LTE 무선 라우터)은 추가 옵션 */
       inet: [
-        { name: "인터넷 100M", note: "SOHO 100M · GIGA-WIFI 무상임대", price: 20000 },
-        { name: "결제안심인터넷 100M", note: "SOHO 100M · 결제 피해 보상 포함", price: 23000 },
-        { name: "안심보상인터넷 100M", note: "SOHO 100M · 결제안심 + 보상", price: 23000 },
-        { name: "인터넷 500M", note: "SOHO 500M · GIGA-WIFI 무상임대", price: 30000 },
-        { name: "결제안심인터넷 500M", note: "SOHO 500M · 결제 피해 보상 포함", price: 33000 },
-        { name: "안심보상인터넷 500M", note: "SOHO 500M · 결제안심 + 보상", price: 33000 },
-        { name: "인터넷 1G", note: "SOHO 1G · GIGA-WIFI 무상임대", price: 35000 },
-        { name: "결제안심인터넷 1G", note: "SOHO 1G · 결제 피해 보상 포함", price: 38000 },
-        { name: "안심보상인터넷 1G", note: "SOHO 1G · 결제안심 + 보상", price: 39000 },
+        { name: "안심보상인터넷 100M", note: "SOHO 100M · 스미싱·피싱 자동 차단 · PC 10대 동시접속", price: 23000 },
+        { name: "안심보상인터넷 500M", note: "SOHO 500M · 스미싱 차단 · 금융피해 연 300만 보상 · PC 10대", price: 33000 },
+        { name: "안심보상인터넷 1G", note: "SOHO 1G · 금융피해 연 300만 + 기기수리 연 50만 · PC 10대", price: 39000 },
         { name: "오피스넷 100M (유동IP)", note: "기업전용 · 3년 약정", price: 28000 },
         { name: "오피스넷 500M (유동IP)", note: "기업전용 · 3년 약정", price: 40000 },
         { name: "오피스넷 1G (유동IP)", note: "기업전용 · 3년 약정", price: 45000 },
@@ -7100,6 +7099,7 @@ body.is-work-mode #workHead{display:block}
         { name: "오피스넷 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 45000 },
         { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 55000 }
       ],
+      payRouter: 3000,
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
         { name: "기업 IPTV 기본형 (211ch)", note: "셋탑·공유기 별도", main: 13000, sub: 13000 },
@@ -7335,6 +7335,22 @@ body.is-work-mode #workHead{display:block}
     if (num(s.version) < 9) {
       if (num(getPath(s, "multi.sk.stb4")) === 0) setPath(s, "multi.sk.stb4", 1000);
       s.version = 9;
+    }
+    /* v10: 소호 기본 안심보상 + 결제안심(LTE 무선 라우터) 추가 옵션 구조로 9종 정리 */
+    if (num(s.version) < 10) {
+      var m10 = {};
+      ((s.soho && s.soho.inet instanceof Array) ? s.soho.inet : []).forEach(function (it) {
+        if (it && it.name) m10[String(it.name)] = it.price;
+      });
+      var inet10 = clone(DEFAULTS.soho.inet);
+      inet10.forEach(function (it) {
+        var v = m10[it.name];
+        if (v != null && isFinite(Number(v)) && Number(v) > 0) it.price = Number(v);
+      });
+      if (!s.soho) s.soho = {};
+      s.soho.inet = inet10;
+      if (s.soho.payRouter == null) s.soho.payRouter = 3000;
+      s.version = 10;
     }
     return s;
   }
@@ -9894,7 +9910,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { inet: 0, inetQty: 1, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0 };
+  var SOHO = { inet: 0, inetQty: 1, payRouter: false, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0 };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
   /* 옵션 목록 요금 — 고객 화면은 모두 VAT 포함 금액으로 보여줍니다 */
@@ -10010,6 +10026,13 @@ body.is-work-mode #workHead{display:block}
     };
   });
 
+  if ($("payRouterBtn")) {
+    $("payRouterBtn").addEventListener("click", function () {
+      SOHO.payRouter = !SOHO.payRouter;
+      renderSoho();
+    });
+  }
+
   function bump(key, d) {
     var s = steppers[key];
     if (!s) return;
@@ -10032,6 +10055,14 @@ body.is-work-mode #workHead{display:block}
       qty: SOHO.inetQty,
       unit: num(inet.price)
     });
+    if (SOHO.payRouter) {
+      rows.push({
+        name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
+        meta: "유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한",
+        qty: SOHO.inetQty,
+        unit: num(CONFIG.soho.payRouter != null ? CONFIG.soho.payRouter : 3000)
+      });
+    }
     if (!tv.off && SOHO.tvMain > 0) {
       rows.push({ name: "IP-TV · " + tv.name + " (주회선)", meta: "UHD4 셋탑 별도", qty: SOHO.tvMain, unit: num(tv.main) });
     }
@@ -10094,6 +10125,11 @@ body.is-work-mode #workHead{display:block}
       s.dec.disabled = (v <= s.min);
       s.inc.disabled = (v >= s.max);
     });
+
+    if ($("payRouterBtn")) {
+      $("payRouterBtn").setAttribute("aria-pressed", SOHO.payRouter ? "true" : "false");
+      $("payRouterBtn").textContent = SOHO.payRouter ? "✓ 추가함 (+3,300원)" : "추가 안 함";
+    }
 
     var off = tvOff();
     if ($("tvMainRow")) $("tvMainRow").hidden = off;
@@ -14262,16 +14298,14 @@ body.is-work-mode #workHead{display:block}
     {
       pane: "soho", title: "소호·기업 · 인터넷 (원/월 · 공급가)",
       fields: [
-        ["soho.inet.0.price", "인터넷 100M"], ["soho.inet.1.price", "결제안심인터넷 100M"],
-        ["soho.inet.2.price", "안심보상인터넷 100M"],
-        ["soho.inet.3.price", "인터넷 500M"], ["soho.inet.4.price", "결제안심인터넷 500M"],
-        ["soho.inet.5.price", "안심보상인터넷 500M"],
-        ["soho.inet.6.price", "인터넷 1G"], ["soho.inet.7.price", "결제안심인터넷 1G"],
-        ["soho.inet.8.price", "안심보상인터넷 1G"],
-        ["soho.inet.9.price", "오피스넷 100M 유동IP"], ["soho.inet.10.price", "오피스넷 500M 유동IP"],
-        ["soho.inet.11.price", "오피스넷 1G 유동IP"],
-        ["soho.inet.12.price", "오피스넷 100M 고정IP"], ["soho.inet.13.price", "오피스넷 500M 고정IP"],
-        ["soho.inet.14.price", "오피스넷 1G 고정IP"]
+        ["soho.inet.0.price", "안심보상인터넷 100M"],
+        ["soho.inet.1.price", "안심보상인터넷 500M"],
+        ["soho.inet.2.price", "안심보상인터넷 1G"],
+        ["soho.inet.3.price", "오피스넷 100M 유동IP"], ["soho.inet.4.price", "오피스넷 500M 유동IP"],
+        ["soho.inet.5.price", "오피스넷 1G 유동IP"],
+        ["soho.inet.6.price", "오피스넷 100M 고정IP"], ["soho.inet.7.price", "오피스넷 500M 고정IP"],
+        ["soho.inet.8.price", "오피스넷 1G 고정IP"],
+        ["soho.payRouter", "결제안심 LTE 라우터 추가"]
       ]
     },
     {
@@ -19771,7 +19805,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T02:45:00+09:00";
+  var BUILD_VERSION = "2026-12-11T09:26:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -20203,11 +20237,11 @@ body.is-work-mode #workHead{display:block}
      · 요금은 관리자 [소호·기업 단가표]에서 언제든 바꿀 수 있습니다(CONFIG).
      · 고객 화면에는 월 요금만 보이고 내부 수수료 원가는 보이지 않습니다.
      ============================================================ */
-  var SOHO_VIEW = { mode: "general", speed: "500M", ip: "flow", link: "single", phone: "일반형", tv: "기본형", cctv: false, lines: 1 };
+  var SOHO_VIEW = { mode: "safe", speed: "500M", ip: "flow", link: "single", phone: "일반형", tv: "기본형", cctv: false, lines: 1 };
   var SOHO_MODES = [
+    { key: "safe", label: "소호 안심보상 (기본)" },
+    { key: "pay", label: "소호 결제안심 (+LTE 라우터)" },
     { key: "general", label: "소호 일반 단품" },
-    { key: "pay", label: "소호 결제안심" },
-    { key: "safe", label: "소호 안심보상" },
     { key: "bundle", label: "소호 결합 (070·TV·CCTV)" },
     { key: "office", label: "기업 오피스넷" }
   ];
@@ -20328,7 +20362,8 @@ body.is-work-mode #workHead{display:block}
       product: lgName,
       price: sohoSinglePrice(viewMode, speed),
       note: viewMode === "general" ? "일반 단품 · VAT 포함" :
-        (viewMode === "pay" ? "결제 피해 보상 포함 · VAT 포함" : "결제안심 + 보상 포함 · VAT 포함")
+        (viewMode === "pay" ? "유선 + LTE 무선 라우터 · 끊김 시 1초 자동 전환 · 카드결제 무제한 · VAT 포함" :
+          "스미싱·피싱 차단 · 500M↑ 금융피해 300만 · 1G 수리비 50만 · PC 10대 · VAT 포함")
     });
     out.push({
       key: "kt", name: "KT",
