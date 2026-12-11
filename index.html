@@ -4288,7 +4288,7 @@ body.is-work-mode #workHead{display:block}
     <div class="role-ai" id="partnerAi">
       <div class="role-ai-head">
         <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
-        <div><b>상부점 AI</b><small>정산서 금액 검수 · 부가세 10%·기입금·미수금 계산 · 누락 증빙 체크</small></div>
+        <div><b>상부점 AI</b><small>정산서 금액 검수 · 부가세 10%·기지급액·잔여 미지급금 계산 · 누락 증빙 체크</small></div>
       </div>
       <div class="role-ai-log" id="partnerAiLog" role="log" aria-live="polite"></div>
       <div class="role-ai-chips" id="partnerAiChips"></div>
@@ -5749,7 +5749,7 @@ body.is-work-mode #workHead{display:block}
         </div>
       </details>
       <p class="admin-hint" id="adminHint">
-        저장 위치: 이 브라우저의 <b>보관함</b> · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·VAT 별도)입니다.
+        저장 위치: 서버(수파베이스) 안전 저장 · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>VAT 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·VAT 별도)입니다.
       </p>
       <div id="adminSeoDock" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);font-size:12px;line-height:1.55">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
@@ -17376,7 +17376,7 @@ body.is-work-mode #workHead{display:block}
         '<label><span>② 정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="psdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
         '<label><span>③ 공급가 (원)</span><input type="number" id="psdSupply" min="0" step="1000" inputmode="numeric" placeholder="예: 1200000"></label>' +
         '<label><span>④ 세금유형</span><select id="psdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>⑤ 기입금액 (원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
+        '<label><span>⑤ 기지급액 (원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 올리고 본사 전달</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
@@ -17388,7 +17388,7 @@ body.is-work-mode #workHead{display:block}
       '</div>' +
       '<div class="sd-files"><b>내가 올린 정산서 보관함</b>' + settleDocListHtml("upstream", owner.id, 5, { preview: true, share: true }) + '</div>' +
       '<div class="sd-prev" data-settle-prevbox hidden></div>' +
-      '<p class="sd-note">올린 정산서는 이 기기 보관함에 남고, 접수 건을 고르면 그 건에도 첨부됩니다. 관리자 [파트너 정산] 표와 같은 금액 기준으로 검증됩니다. 정산서는 본사 확인 후 세금계산서로 정리됩니다.</p>';
+      '<p class="sd-note">올린 정산서는 서버에 보관되고, 접수 건을 고르면 그 건에도 첨부됩니다. 본사 [상부점 정산] 표와 같은 금액 기준으로 검증됩니다. 정산서는 본사 확인 후 세금계산서로 정리됩니다.</p>';
     wireSettleActions(box);
     wirePartnerSettleCalc();
     if ($("psdSave")) $("psdSave").addEventListener("click", savePartnerSettleDoc);
@@ -20470,7 +20470,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T14:42:00+09:00";
+  var BUILD_VERSION = "2026-12-11T14:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24159,10 +24159,10 @@ body.is-work-mode #workHead{display:block}
         due += num(st.expected);
         paidSum += num(st.paid);
       }
-      return "배정 받은 접수 " + rows.length + "건 기준\n· 본사 기준 공급가 합계 " + won(due) + "\n· 기입금 합계 " + won(paidSum) + "\n· 남은 미수금 " + won(Math.max(0, due - paidSum)) + "\n[파트너 정산] 탭에서 건별로 확인할 수 있습니다.";
+      return "배정된 접수 " + rows.length + "건 기준\n· 본사 지급할 공급가 합계 " + won(due) + "\n· 기지급액 합계 " + won(paidSum) + "\n· 잔여 미지급금 " + won(Math.max(0, due - paidSum)) + "\n상부점 보드에서 건별로 바로 확인할 수 있습니다.";
     }
 
-    return "질문하신 내용을 바로 찾지 못했어요. 공급가·기입금·미수금 계산이나 배정 건의 정산서 검수처럼 구체적으로 말씀해 주시면 바로 확인해 드릴게요.";
+    return "질문하신 내용을 바로 찾지 못했어요. 공급가·기지급액·잔여 미지급금 계산이나 배정 건의 정산서 검수처럼 구체적으로 말씀해 주시면 바로 확인해 드릴게요.";
   }
 
   function partnerMoneyExplain(supply, paid) {
