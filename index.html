@@ -3075,6 +3075,26 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
    · 켜면 body.easy-mode 가 붙고, 끄면 원래 화면으로 돌아옵니다.
    ============================================================ */
 @media screen{
+  .top-admin-alert{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    min-height:36px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    background:#EF4444;border:1.5px solid #DC2626;color:#fff;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+    box-shadow:0 8px 18px -10px rgba(239,68,68,.9);
+    transition:transform .16s,background-color .16s;
+  }
+  .top-admin-alert:hover{background:#DC2626;transform:translateY(-1px)}
+  .top-admin-alert[hidden]{display:none !important}
+  .top-admin-alert b{font-variant-numeric:tabular-nums}
+  .f-role-badge{
+    display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+    padding:0 5px;border-radius:999px;background:#EF4444;color:#fff;font-size:11px;font-weight:800;
+    margin-left:5px;vertical-align:middle;font-variant-numeric:tabular-nums;
+  }
+  .f-role-badge[hidden]{display:none !important}
+  @media (max-width:640px){
+    .top-admin-alert{min-height:32px;padding:4px 8px;font-size:11.5px}
+  }
   /* 헤더 토글 — 390px 모바일에서도 한성정보통신이 잘리지 않게 폭을 줄입니다 */
   .easy-toggle{
     display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
@@ -4098,6 +4118,9 @@ body.is-work-mode #workHead{display:block}
       <a href="#process">진행 절차</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
+    <button type="button" class="top-admin-alert" id="topAdminAlertBtn" hidden aria-label="본사 새 상담신청 알림">
+      <span aria-hidden="true">🔔</span><b id="topAdminAlertNum">0</b>
+    </button>
     <button type="button" class="easy-toggle" id="easyModeToggle" aria-pressed="false" aria-controls="easyAssistBar" aria-label="큰글씨·쉬운보기 모드 켜기">
       <span class="et-ic" aria-hidden="true">🔍</span><span class="et-lbl et-lbl-off">큰글씨</span><span class="et-lbl et-lbl-on">큰글씨 켜짐</span><span class="et-lbl et-lbl-on-sm">켜짐</span>
     </button>
@@ -5842,7 +5865,7 @@ body.is-work-mode #workHead{display:block}
         <button type="button" class="f-role" id="roleCustomer" data-role-mode="customer" aria-pressed="true">고객용 <em>고객 사이트</em></button>
         <button type="button" class="f-role" id="roleSales" data-role-mode="sales" aria-pressed="false">협력점(영업·정산)</button>
         <button type="button" class="f-role" id="roleAgency" data-role-mode="agency" aria-pressed="false">파트너(정산·정책)</button>
-        <button type="button" class="f-role" id="roleAdmin" data-role-mode="admin" aria-pressed="false">본사</button>
+        <button type="button" class="f-role" id="roleAdmin" data-role-mode="admin" aria-pressed="false">본사 <span class="f-role-badge" id="roleAdminBadge" hidden>0</span></button>
       </div>
       <p class="f-role-note" id="roleModeNote">협력점(영업·정산) · 파트너(정산·정책) · 본사는 각자의 업무 화면으로 들어갑니다. 고객용을 누르면 고객 사이트로 돌아옵니다.</p>
       <button type="button" class="f-signup" id="modeSignup">협력점 회원가입</button>
@@ -6683,6 +6706,7 @@ body.is-work-mode #workHead{display:block}
       try { updateAdminNewBadge(); } catch (e4) {}
       hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
       if (!silent) toast("서버 접수 " + added + "건을 불러왔습니다");
+      else if (added > 0 && HSDB.role === "admin") toast("🔔 새 상담신청 " + added + "건이 들어왔습니다!");
       /* 진행상황(개통일·만기일·약정·6단계)도 함께 당겨옵니다 */
       hsdbMergeOrders();
     });
@@ -6693,7 +6717,8 @@ body.is-work-mode #workHead{display:block}
     window.__hsdbLiveSyncTimer = setInterval(function () {
       try {
         if (typeof document !== "undefined" && document.hidden) return;
-        if (MODE === "customer" || !hsdbHasSession()) return;
+        if (!hsdbHasSession()) return;
+        if (MODE === "customer" && HSDB.role !== "admin") return;
         hsdbPullLeads(true);
       } catch (eSync) {}
     }, 20000);
@@ -6880,12 +6905,41 @@ body.is-work-mode #workHead{display:block}
     try { contracts = (window.__hansungContractCount ? window.__hansungContractCount() : 0); } catch (e) { contracts = 0; }
     return { fresh: fresh, pending: pending, contracts: contracts };
   }
+  var __hsBaseTitle = (typeof document !== "undefined" && document.title) ? document.title : "한성정보통신";
   function renderAdminNewBadge(stats) {
     var el = $("adminNewBadge");
-    if (!el) return;
+    var topBtn = $("topAdminAlertBtn");
+    var topNum = $("topAdminAlertNum");
+    var roleBadge = $("roleAdminBadge");
     var c = adminNewCounts();
     var total = c.fresh;
     if (stats && num(stats.leads_pending) > 0) total = Math.max(total, num(stats.leads_pending));
+    var isAdminAuthed = !!(hsdbHasSession() && HSDB.role === "admin");
+    if (topBtn && topNum) {
+      if (isAdminAuthed && total > 0) {
+        topBtn.hidden = false;
+        topNum.textContent = String(total);
+        topBtn.setAttribute("title", "새 상담신청·미처리 알림 " + total + "건 · 눌러서 본사 접수 보드 열기");
+      } else {
+        topBtn.hidden = true;
+        topNum.textContent = "0";
+      }
+    }
+    if (roleBadge) {
+      if (isAdminAuthed && total > 0) {
+        roleBadge.hidden = false;
+        roleBadge.textContent = String(total);
+      } else {
+        roleBadge.hidden = true;
+        roleBadge.textContent = "0";
+      }
+    }
+    try {
+      if (typeof document !== "undefined") {
+        document.title = (isAdminAuthed && total > 0) ? ("(" + total + ") " + __hsBaseTitle) : __hsBaseTitle;
+      }
+    } catch (eT) {}
+    if (!el) return;
     if (!total) { el.hidden = true; el.textContent = ""; return; }
     el.hidden = false;
     el.textContent = "🔔 새 알림 " + total + "건" + (c.pending ? " · 미처리 " + c.pending : "");
@@ -6900,6 +6954,19 @@ body.is-work-mode #workHead{display:block}
     if ($("hsDbExport")) $("hsDbExport").addEventListener("click", function () { hsdbPullForExport("xls"); });
     if ($("hsDbExportCsv")) $("hsDbExportCsv").addEventListener("click", function () { hsdbPullForExport("csv"); });
     if ($("hsDbStats")) $("hsDbStats").addEventListener("click", hsdbFetchStats);
+    var topAlert = $("topAdminAlertBtn");
+    if (topAlert && !topAlert.getAttribute("data-wired")) {
+      topAlert.setAttribute("data-wired", "1");
+      topAlert.addEventListener("click", function () {
+        if (MODE !== "admin" && typeof applyMode === "function") {
+          applyMode("admin", HSDB.code || "");
+        }
+        adminMarkSeen();
+        updateAdminNewBadge();
+        var wrap = $("adminLeadsWrap") || $("adminPanel");
+        if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
     var nb = $("adminNewBadge");
     if (nb) nb.addEventListener("click", function () {
       adminMarkSeen();
@@ -19895,7 +19962,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T13:02:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
