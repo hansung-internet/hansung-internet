@@ -5431,6 +5431,10 @@ body.is-work-mode #workHead{display:block}
           <textarea id="noticePaste" rows="3" spellcheck="false" placeholder="201 01011112222&#10;202 01033334444&#10;203 01055556666"></textarea></label>
         <div class="notice-actions">
           <button type="button" class="btn btn-outline" id="noticePasteAdd">붙여넣은 목록 일괄 추가</button>
+          <label class="btn btn-outline" style="cursor:pointer;margin:0">
+            📊 엑셀(.xlsx·.csv) 올리기
+            <input type="file" id="noticeExcelFile" accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+          </label>
           <button type="button" class="btn btn-outline" id="noticeClear">목록 비우기</button>
         </div>
         <p class="notice-summary" id="noticeSummary"><span>아직 추가된 세입자가 없습니다.</span></p>
@@ -8660,6 +8664,131 @@ body.is-work-mode #workHead{display:block}
     if (typeof onDone === "function") onDone();
   }
 
+  /* ---------- 엑셀(.xlsx/.csv) 세입자 일괄 업로드 ---------- */
+  function parseCsvRowsSimple(text) {
+    var lines = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    return lines.map(function (line) {
+      var out = [], cur = "", inQ = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if ((ch === "," || ch === "\t") && !inQ) {
+          out.push(cur.trim()); cur = "";
+        } else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }).filter(function (r) { return r.some(function (c) { return !!c; }); });
+  }
+  function importNoticeRows(rows) {
+    if (!rows || !rows.length) return { added: 0, updated: 0 };
+    var roomCol = -1, phoneCol = -1, startRow = 0;
+    for (var r = 0; r < Math.min(rows.length, 6); r++) {
+      var row = rows[r] || [];
+      for (var c = 0; c < row.length; c++) {
+        var h = String(row[c] || "").replace(/\s+/g, "").toLowerCase();
+        if (roomCol < 0 && /(호실|호수|동호|방번호|호$|^room$)/.test(h)) roomCol = c;
+        if (phoneCol < 0 && /(연락처|전화|휴대폰|핸드폰|폰|번호|phone|mobile|tel)/.test(h)) phoneCol = c;
+      }
+      if (roomCol >= 0 || phoneCol >= 0) { startRow = r + 1; break; }
+    }
+    var added = 0, updated = 0;
+    for (var i = startRow; i < rows.length; i++) {
+      var cols = rows[i] || [];
+      if (!cols.length) continue;
+      var phoneVal = "", roomVal = "";
+      if (phoneCol >= 0 && cols[phoneCol] != null) {
+        var pTry = normalizePhone(cols[phoneCol]) || loosePhone(cols[phoneCol]);
+        if (pTry) phoneVal = pTry;
+      }
+      if (roomCol >= 0 && cols[roomCol] != null) {
+        roomVal = String(cols[roomCol] || "").trim();
+      }
+      if (!phoneVal) {
+        for (var c2 = 0; c2 < cols.length; c2++) {
+          var s = String(cols[c2] || "").trim();
+          var d = s.replace(/[^\d]/g, "");
+          if (/^01[016789]\d{7,8}$/.test(d) || /^10\d{7,8}$/.test(d)) {
+            if (/^10\d{7,8}$/.test(d)) d = "0" + d;
+            phoneVal = normalizePhone(d) || loosePhone(d);
+            if (phoneVal) {
+              if (!roomVal) {
+                for (var c3 = 0; c3 < cols.length; c3++) {
+                  if (c3 === c2) continue;
+                  var cand = String(cols[c3] || "").trim();
+                  if (cand && !/^(성명|이름|비고|메모)$/i.test(cand) && (/^\d{1,4}$/.test(cand) || /호/.test(cand) || /^[A-Za-z]?\d{1,4}(-\d+)?$/.test(cand))) {
+                    roomVal = cand; break;
+                  }
+                }
+              }
+              break;
+            }
+          }
+        }
+      }
+      if (!phoneVal) continue;
+      if (!roomVal) {
+        for (var c4 = 0; c4 < cols.length; c4++) {
+          var cand2 = String(cols[c4] || "").trim();
+          if (cand2 && cand2.length <= 12 && !/01[016789]/.test(cand2)) { roomVal = cand2; break; }
+        }
+      }
+      if (!roomVal) continue;
+      var res = addNoticeTenant(roomVal, phoneVal);
+      if (res && res.ok) {
+        if (res.updated) updated++;
+        else added++;
+      }
+    }
+    return { added: added, updated: updated };
+  }
+  function importNoticeExcelFile(file) {
+    var name = String(file.name || "").toLowerCase();
+    var err = $("noticeErr");
+    if (err) err.textContent = "";
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var buf = reader.result;
+        var rows = [];
+        if (/\.csv$/.test(name)) {
+          var u8 = new Uint8Array(buf);
+          var text = "";
+          try { text = new TextDecoder("utf-8", { fatal: true }).decode(u8); }
+          catch (e1) {
+            try { text = new TextDecoder("euc-kr").decode(u8); }
+            catch (e2) { text = new TextDecoder("utf-8").decode(u8); }
+          }
+          rows = parseCsvRowsSimple(text);
+        } else {
+          var bytes = new Uint8Array(buf), bin = "";
+          for (var i = 0; i < bytes.length; i += 8192) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+          }
+          var sheets = xlsxToSheets(btoa(bin));
+          if (sheets && sheets.length) {
+            for (var s = 0; s < sheets.length; s++) {
+              if (sheets[s].rows && sheets[s].rows.length) rows = rows.concat(sheets[s].rows);
+            }
+          }
+        }
+        var res = importNoticeRows(rows);
+        var total = res.added + res.updated;
+        if (!total) {
+          if (err) err.textContent = "엑셀에서 호실과 휴대폰 번호(010...)를 찾지 못했습니다. .xlsx 또는 .csv 파일인지 확인해 주세요.";
+          toast("세입자 목록을 찾지 못했습니다");
+          return;
+        }
+        toast("📊 엑셀에서 세입자 " + total + "명을 불러왔습니다!" + (res.updated ? " (갱신 " + res.updated + "명)" : ""));
+      } catch (e) {
+        if (err) err.textContent = "엑셀 파일을 읽는 중 오류가 났습니다. .xlsx로 저장해서 다시 올려 주세요.";
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
   /* ---------- 문자 링크 ---------- */
   function smsHref(numbers, body) {
     var list = (numbers instanceof Array ? numbers : [numbers]).map(function (v) {
@@ -9136,6 +9265,12 @@ body.is-work-mode #workHead{display:block}
     });
     if ($("noticeForgetBtn")) $("noticeForgetBtn").addEventListener("click", function () {
       forgetNoticeBuilding($("noticeSaved") ? $("noticeSaved").value : "");
+    });
+    if ($("noticeExcelFile")) $("noticeExcelFile").addEventListener("change", function () {
+      var f = $("noticeExcelFile").files && $("noticeExcelFile").files[0];
+      if (!f) return;
+      importNoticeExcelFile(f);
+      $("noticeExcelFile").value = "";
     });
     if ($("noticeAttachCheck")) $("noticeAttachCheck").addEventListener("change", function () {
       NOTICE_ATTACH.enabled = !!$("noticeAttachCheck").checked;
@@ -21055,7 +21190,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T18:15:00+09:00";
+  var BUILD_VERSION = "2026-12-11T18:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
