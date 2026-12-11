@@ -5398,7 +5398,12 @@ body.is-work-mode #workHead{display:block}
           <label class="lead-field"><span>통신사 · 케이블TV 이름</span><input type="text" id="noticeCarrierName" placeholder="예: LG헬로비전, 딜라이브, 스카이라이프" autocomplete="organization"></label>
         </div>
 
-        <p class="notice-sub"><i>2</i>현장 정보<span>건물명·주소·설치일·상품</span></p>
+        <p class="notice-sub"><i>2</i>현장 정보<span>접수 건을 선택하면 건물명·주소·설치 상품이 자동으로 들어옵니다</span></p>
+        <div class="notice-box" style="margin-bottom:8px">
+          <label class="lead-field wide"><span>📋 접수 불러오기 (클릭해서 선택)</span>
+            <select id="noticeLeadPick" aria-label="접수 건 불러오기"><option value="">접수 건을 선택하면 설치 상품·건물 정보가 자동으로 채워집니다</option></select>
+          </label>
+        </div>
         <div class="notice-grid">
           <label class="lead-field"><span>건물명</span><input type="text" id="noticeBuilding" placeholder="예: OO원룸" autocomplete="organization"></label>
           <label class="lead-field"><span>건물 주소</span><input type="text" id="noticeAddress" placeholder="예: OO시 OO구 OO로 00"></label>
@@ -9151,6 +9156,26 @@ body.is-work-mode #workHead{display:block}
         : "· 단문(SMS)";
     }
 
+    /* 접수 불러오기 드롭다운 */
+    var lp = $("noticeLeadPick");
+    if (lp) {
+      var prevLp = lp.value || "";
+      var leadList = (typeof LEADS !== "undefined" && LEADS && LEADS.length) ? LEADS.slice() : [];
+      if (typeof MODE !== "undefined" && MODE === "staff" && typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.id) {
+        leadList = leadList.filter(function (x) { return !x.repId || x.repId === ACTIVE_REP.id; });
+      }
+      var lHtml = '<option value="">' + (leadList.length ? "접수 건 선택 (" + leadList.length + "건 · 클릭 시 상품·건물 자동 입력)" : "불러올 접수 건이 없습니다") + "</option>";
+      leadList.slice(0, 60).forEach(function (ld) {
+        var bTitle = String(ld.buildingName || ld.name || ld.memo || "개소").trim();
+        var pTitle = String(ld.quoteName || ld.topicLabel || "").trim();
+        var aTitle = String(ld.address || "").trim();
+        var label = bTitle + (pTitle ? " · " + pTitle : "") + (aTitle ? " (" + aTitle + ")" : "");
+        lHtml += '<option value="' + esc(ld.id) + '">' + esc(label) + "</option>";
+      });
+      lp.innerHTML = lHtml;
+      if (prevLp) lp.value = prevLp;
+    }
+
     /* 건물별 저장 목록 */
     var sel = $("noticeSaved");
     if (sel) {
@@ -9365,6 +9390,32 @@ body.is-work-mode #workHead{display:block}
       if (!f) return;
       importNoticeExcelFile(f);
       $("noticeExcelFile").value = "";
+    });
+    if ($("noticeLeadPick")) $("noticeLeadPick").addEventListener("change", function () {
+      var lid = $("noticeLeadPick").value;
+      if (!lid || typeof LEADS === "undefined") return;
+      var ld = null;
+      for (var i = 0; i < LEADS.length; i++) { if (String(LEADS[i].id) === String(lid)) { ld = LEADS[i]; break; } }
+      if (!ld) return;
+      var n = currentNotice();
+      var pText = String(ld.quoteName || ld.topicLabel || ld.quoteDetail || "").trim();
+      var pLower = (pText + " " + String(ld.quoteDetail || "")).toLowerCase();
+      if (/kt|케이티|올레|기가아이즈/.test(pLower) && !/스카이라이프/.test(pLower)) n.carrier = "kt";
+      else if (/sk|에스케이|브로드밴드|b\s*tv/.test(pLower)) n.carrier = "sk";
+      else if (/lg|u\+|유플러스|멀티라인/.test(pLower) && !/헬로/.test(pLower)) n.carrier = "lg";
+      else if (/스카이라이프|헬로비전|딜라이브/.test(pLower)) {
+        n.carrier = "etc";
+        if (/스카이라이프/.test(pLower)) n.carrierName = "KT스카이라이프";
+        else if (/헬로비전/.test(pLower)) n.carrierName = "LG헬로비전";
+        else if (/딜라이브/.test(pLower)) n.carrierName = "딜라이브";
+      }
+      n.building = String(ld.buildingName || ld.name || "").trim() || n.building;
+      if (ld.address) n.address = String(ld.address).trim();
+      if (pText) n.product = pText;
+      if (ld.installDate && /^\d{4}-\d{2}-\d{2}$/.test(String(ld.installDate))) n.date = String(ld.installDate);
+      persistNotice();
+      renderNotice();
+      toast("📋 접수 건(" + (n.building || "개소") + " · " + (n.product || "상품") + ")을 불러왔습니다!");
     });
     if ($("noticeResetAllBtn")) $("noticeResetAllBtn").addEventListener("click", function () {
       var n = currentNotice();
@@ -21271,7 +21322,7 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  var BUILD_VERSION = "2026-12-11T19:40:00+09:00";
+  var BUILD_VERSION = "2026-12-11T19:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
