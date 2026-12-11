@@ -5144,20 +5144,28 @@ body.is-work-mode #workHead{display:block}
             <span><b>고객에게 요금·약정기간(3년/5년)·사은품(회사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
             사은품은 회사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. 이 확인은 오영업 민원 방지 증빙으로 접수 건에 함께 저장됩니다.</span></label>
           <div class="lead-field wide" id="leadDocUploadWrap">
-            <span>고객 가입서류 업로드 <small style="color:var(--muted);font-weight:600">(신청서 · 신분증 · 사업자등록증 · 통장/카드 사본 · 여러 장 가능)</small></span>
+            <span>고객 가입서류 · 현장 사진 업로드 <small style="color:var(--muted);font-weight:600">(여러 장 가능)</small></span>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px">
-              <select id="leadDocKind" aria-label="서류 종류" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700">
-                <option value="가입신청서">가입신청서</option>
+              <select id="leadDocKind" aria-label="서류 및 사진 종류" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700">
+                <option value="가입신청서·계약서">가입신청서·계약서</option>
                 <option value="신분증 사본">신분증 사본</option>
                 <option value="사업자등록증">사업자등록증</option>
                 <option value="통장·카드 사본">통장·카드 사본</option>
-                <option value="기타 서류">기타 서류</option>
+                <option value="우편함 사진">우편함 사진</option>
+                <option value="단자함 내·외 사진">단자함 내·외 사진</option>
+                <option value="건물 도로명주소 사진">건물 도로명주소 사진</option>
+                <option value="건물 전경 사진">건물 전경 사진</option>
+                <option value="기타 (호실·셋탑방 등)">기타 (세대 호실 / 1호실 2대 셋탑 방 등)</option>
               </select>
               <label class="doc-btn" for="leadDocFiles" style="margin:0;cursor:pointer">📎 사진·PDF 선택</label>
               <input type="file" id="leadDocFiles" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
             </div>
             <div id="leadDocPendingList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
-            <p class="lead-fee-note" style="margin-top:4px">※ 접수 저장 시 본사 서버에 암호화 보관되며, <b>정산 현황</b>에서도 언제든 추가 업로드·확인이 가능합니다.</p>
+            <p class="lead-fee-note" style="margin-top:6px;line-height:1.55">
+              <b>필수 첨부:</b> 필요서류(신청서·신분증·사업자·통장/카드) + <b>우편함 사진</b> + <b>단자함 내·외 사진</b> + <b>건물 도로명주소 사진</b> + <b>건물 전경 사진</b><br>
+              ※ 우편함과 셋탑박스 개수가 안 맞거나 <b>한 호실에서 2대 이상</b> 볼 경우: <b>[기타]</b>를 선택해 <b>세대 호실 사진 및 셋탑 설치 방 사진</b>을 함께 올려 주세요.<br>
+              ※ 접수 저장 시 본사 서버에 암호화 보관되며, <b>정산 현황</b>에서도 언제든 추가 업로드·확인이 가능합니다.
+            </p>
           </div>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
@@ -12371,14 +12379,19 @@ body.is-work-mode #workHead{display:block}
     ov.style.display = "flex";
     ov.innerHTML =
       '<div class="modal-card" style="max-width:560px;width:92%;max-height:86vh;overflow:auto">' +
-        '<div class="modal-head"><h3>📎 고객 가입서류 · 추가 업로드</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
+        '<div class="modal-head"><h3>📎 고객 가입서류 · 현장 사진</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
+        '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)">' +
           '<select id="leadModalDocKind" style="min-height:36px;padding:4px 8px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700">' +
-            '<option value="가입신청서">가입신청서</option>' +
+            '<option value="가입신청서·계약서">가입신청서·계약서</option>' +
             '<option value="신분증 사본">신분증 사본</option>' +
             '<option value="사업자등록증">사업자등록증</option>' +
             '<option value="통장·카드 사본">통장·카드 사본</option>' +
-            '<option value="기타 서류">기타 서류</option>' +
+            '<option value="우편함 사진">우편함 사진</option>' +
+            '<option value="단자함 내·외 사진">단자함 내·외 사진</option>' +
+            '<option value="건물 도로명주소 사진">건물 도로명주소 사진</option>' +
+            '<option value="건물 전경 사진">건물 전경 사진</option>' +
+            '<option value="기타 (호실·셋탑방 등)">기타 (세대 호실 / 1호실 2대 셋탑 방 등)</option>' +
           '</select>' +
           '<label class="doc-btn" for="leadModalDocFile" style="margin:0;cursor:pointer">📎 서류 추가 올리기 (사진·PDF)</label>' +
           '<input type="file" id="leadModalDocFile" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">' +
@@ -20168,7 +20181,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T13:38:00+09:00";
+  var BUILD_VERSION = "2026-12-11T13:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
