@@ -19870,7 +19870,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T10:40:00+09:00";
+  var BUILD_VERSION = "2026-12-11T10:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -23613,12 +23613,12 @@ body.is-work-mode #workHead{display:block}
       roleAiSay(kind, "bot", guard);
       return guard;
     }
-    var pendingEl = roleAiSay(kind, "bot", "잠시만요, 확인하고 있어요...");
-    var ep = (SB_CFG && SB_CFG.url ? SB_CFG.url : "https://zgbbatltjekyzrghsbwi.supabase.co") + "/functions/v1/hs-ai";
+    var pendingEl = roleAiSay(kind, "bot", "잠시만요...");
+    var ep = (typeof HSDB !== "undefined" && HSDB && HSDB.url ? HSDB.url : "https://zgbbatltjekyzrghsbwi.supabase.co") + "/functions/v1/hs-ai";
     var hdrs = { "Content-Type": "application/json" };
-    if (SB_CFG && SB_CFG.anonKey) {
-      hdrs.apikey = SB_CFG.anonKey;
-      hdrs.Authorization = "Bearer " + SB_CFG.anonKey;
+    if (typeof HSDB !== "undefined" && HSDB && HSDB.key) {
+      hdrs.apikey = HSDB.key;
+      hdrs.Authorization = "Bearer " + HSDB.key;
     }
     fetch(ep, {
       method: "POST",
