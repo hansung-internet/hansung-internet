@@ -6858,9 +6858,20 @@ body.is-work-mode #workHead{display:block}
       hsSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
       if (!silent) toast("서버 접수 " + added + "건을 불러왔습니다");
       else if (added > 0 && HSDB.role === "admin") toast("🔔 새 상담신청 " + added + "건이 들어왔습니다!");
-      /* 진행상황(개통일·만기일·약정·6단계)과 서류 건수도 함께 당겨옵니다 */
+      /* 진행상황(개통일·만기일·약정·6단계)과 서류 건수, 협력점 승인대기 알림도 함께 당겨옵니다 */
       hsdbMergeOrders();
       if (typeof hsdbPullDocCounts === "function") hsdbPullDocCounts();
+      if (HSDB.role === "admin" || HSDB.role === "admin_settle") {
+        hsdbCall("hs_stats", { p_token: HSDB.token }).then(function (sr) {
+          if (sr && sr.ok && sr.stats) {
+            var prevP = num(window.__HS_PARTNERS_PENDING || 0);
+            var nextP = num(sr.stats.partners_pending || 0);
+            window.__HS_PARTNERS_PENDING = nextP;
+            if (silent && nextP > prevP) toast("🔔 새 협력점 가입 신청 " + (nextP - prevP) + "건이 들어왔습니다!");
+            renderAdminNewBadge(sr.stats);
+          }
+        });
+      }
     });
     return true;
   }
@@ -7064,14 +7075,17 @@ body.is-work-mode #workHead{display:block}
     var topNum = $("topAdminAlertNum");
     var roleBadge = $("roleAdminBadge");
     var c = adminNewCounts();
+    var pPending = stats && stats.partners_pending !== undefined ? num(stats.partners_pending) : num(window.__HS_PARTNERS_PENDING || 0);
+    if (stats && stats.partners_pending !== undefined) window.__HS_PARTNERS_PENDING = pPending;
     var total = c.fresh;
     if (stats && num(stats.leads_pending) > 0) total = Math.max(total, num(stats.leads_pending));
+    total += pPending;
     var isAdminAuthed = !!(hsdbHasSession() && HSDB.role === "admin");
     if (topBtn && topNum) {
       if (isAdminAuthed && total > 0) {
         topBtn.hidden = false;
         topNum.textContent = String(total);
-        topBtn.setAttribute("title", "새 상담신청·미처리 알림 " + total + "건 · 눌러서 본사 접수 보드 열기");
+        topBtn.setAttribute("title", "새 상담신청·협력점 신청 알림 " + total + "건 · 눌러서 본사 접수 보드 열기");
       } else {
         topBtn.hidden = true;
         topNum.textContent = "0";
@@ -7094,8 +7108,8 @@ body.is-work-mode #workHead{display:block}
     if (!el) return;
     if (!total) { el.hidden = true; el.textContent = ""; return; }
     el.hidden = false;
-    el.textContent = "🔔 새 알림 " + total + "건" + (c.pending ? " · 미처리 " + c.pending : "");
-    el.setAttribute("title", "새 상담신청·접수 알림입니다. 확인하면 배지가 줄어듭니다.");
+    el.textContent = "🔔 새 알림 " + total + "건" + (c.pending ? " · 접수 미처리 " + c.pending : "") + (pPending ? " · 협력점 승인대기 " + pPending : "");
+    el.setAttribute("title", "새 상담신청·협력점 가입 알림입니다. 확인하면 배지가 줄어듭니다.");
   }
   function updateAdminNewBadge() { renderAdminNewBadge(null); }
 
@@ -9221,7 +9235,7 @@ body.is-work-mode #workHead{display:block}
       if (res && res.ok) {
         hsdbStoreSession(res);
         hsdbRenderState();
-        if (MODE === "admin") { hsdbPullLeads(true); updateAdminNewBadge(); try { if (typeof syncMarketReportFromDb === "function") syncMarketReportFromDb(); } catch (eM) {} }
+        if (MODE === "admin") { try { localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdm) {} hsdbPullLeads(true); updateAdminNewBadge(); try { if (typeof syncMarketReportFromDb === "function") syncMarketReportFromDb(); } catch (eM) {} }
         else if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
         else if (MODE === "agency") { try { hsdbPullLeads(true); } catch (eP1) {} try { renderPartnerBoard(); } catch (eP2) {} }
       }
@@ -20569,7 +20583,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T15:05:00+09:00";
+  var BUILD_VERSION = "2026-12-11T15:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27537,6 +27551,9 @@ body.is-work-mode #workHead{display:block}
     evType = evType || "visit";
     if (evType === "visit") {
       try {
+        if (typeof location !== "undefined" && /[?&](t|test)=/i.test(String(location.search || ""))) return;
+        if (typeof navigator !== "undefined" && /bot|crawl|spider|headless|slurp|mediapartners|facebookexternalhit/i.test(String(navigator.userAgent || ""))) return;
+        if ((typeof HSDB !== "undefined" && (HSDB.role === "admin" || HSDB.role === "admin_settle")) || localStorage.getItem("hs_is_admin_device") === "1") return;
         if (sessionStorage.getItem("hs_visit_logged") === "1") return;
         sessionStorage.setItem("hs_visit_logged", "1");
       } catch (e) {}
