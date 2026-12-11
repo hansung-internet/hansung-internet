@@ -4493,15 +4493,20 @@ body.is-work-mode #workHead{display:block}
         </p>
         <ul class="svc-list">
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>기업용 오피스넷·전용회선</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>기업전화·팩스</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>고정IP</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>CCTV·네트워크 구축</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>기업전화·팩스·고정IP</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>소호 CCTV·보안 상담 (에스원·캡스·텔레캅)</li>
         </ul>
+        <div class="sec-brand-badges" aria-label="CCTV·보안 상담 취급 브랜드" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px">
+          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#EFF6FF;border:1px solid #BFDBFE;font-size:11.5px;font-weight:800;color:#004EA2"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#004EA2;color:#fff;font-size:10px;letter-spacing:-0.02em">S1</span> 에스원 세콤</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#F0F9FF;border:1px solid #BAE6FD;font-size:11.5px;font-weight:800;color:#0057B8"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#0F172A;color:#38BDF8;font-size:10px;letter-spacing:-0.02em">CAPS</span> SK쉴더스 캡스</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#FEF2F2;border:1px solid #FECACA;font-size:11.5px;font-weight:800;color:#D90012"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#E60012;color:#fff;font-size:10px;letter-spacing:-0.02em">KT</span> KT텔레캅</span>
+        </div>
         <ul class="tags">
           <li class="tag">공장</li>
           <li class="tag">회사·사무실</li>
           <li class="tag">매장</li>
           <li class="tag">병원·의원</li>
+          <li class="tag">에스원·캡스·텔레캅</li>
         </ul>
       </article>
     </div>
@@ -4899,7 +4904,7 @@ body.is-work-mode #workHead{display:block}
             </div>
 
             <div class="q-block">
-              <div class="q-label">팩스 · CCTV <span class="hint">필요한 만큼만</span></div>
+              <div class="q-label">팩스 <span class="hint">필요한 만큼만</span></div>
               <div class="qty-row">
                 <span class="qty-name">웹팩스 번호연동형<small>월 3,300원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="webfaxQty" data-min="0" data-max="10"></div>
@@ -4908,9 +4913,20 @@ body.is-work-mode #workHead{display:block}
                 <span class="qty-name">팩스 일반형(CPG)<small>월 2,200원 (VAT 포함)</small></span>
                 <div class="stepper" data-key="faxQty" data-min="0" data-max="10"></div>
               </div>
+            </div>
+
+            <div class="q-block" id="sohoSecurityBlock">
+              <div class="q-label">CCTV · 보안 상담 (소호·사업장) <span class="hint">설치 대수만 선택</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px" role="group" aria-label="보안 브랜드 선택">
+                <button type="button" class="pill-chip is-on" data-soho-sec="none" aria-pressed="true" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">미신청</button>
+                <button type="button" class="pill-chip" data-soho-sec="s1" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #BFDBFE;background:#EFF6FF;color:#004EA2;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#004EA2;color:#fff;font-size:10px">S1</span> 에스원</button>
+                <button type="button" class="pill-chip" data-soho-sec="caps" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #BAE6FD;background:#F0F9FF;color:#0057B8;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#0F172A;color:#38BDF8;font-size:10px">CAPS</span> 캡스</button>
+                <button type="button" class="pill-chip" data-soho-sec="telecop" aria-pressed="false" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid #FECACA;background:#FEF2F2;color:#D90012;font-size:12px;font-weight:800;cursor:pointer"><span style="padding:1px 5px;border-radius:4px;background:#E60012;color:#fff;font-size:10px">KT</span> 텔레캅</button>
+                <button type="button" class="pill-chip" data-soho-sec="all" aria-pressed="false" style="padding:7px 11px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer">3사 비교 상담</button>
+              </div>
               <div class="qty-row">
-                <span class="qty-name">CCTV 지능형에스원안심<small>월 13,200원 (VAT 포함)</small></span>
-                <div class="stepper" data-key="cctvQty" data-min="0" data-max="20"></div>
+                <span class="qty-name">CCTV 카메라 설치 대수<small>현장 맞춤 견적 상담 (월 요금 별도 협의)</small></span>
+                <div class="stepper" data-key="cctvQty" data-min="0" data-max="32"></div>
               </div>
             </div>
           </div>
@@ -5877,8 +5893,8 @@ body.is-work-mode #workHead{display:block}
         <p class="ans">네, 기존 약정과 위약금을 함께 확인해 드립니다. 남은 기간과 조건을 비교해 유리한 쪽을 안내해 드리니 부담 없이 문의해 주세요.</p>
       </details>
       <details>
-        <summary>CCTV나 네트워크 구축도 함께 되나요?</summary>
-        <p class="ans">기업용 인터넷과 함께 CCTV·네트워크 구축 상담도 가능합니다. 필요한 범위와 현장 상황을 알려 주시면 함께 정리해 드립니다.</p>
+        <summary>에스원·캡스·텔레캅 CCTV·보안 상담도 함께 되나요?</summary>
+        <p class="ans">네! 소호 인터넷과 함께 에스원(세콤)·SK쉴더스 캡스·KT텔레캅 CCTV 및 보안 상담도 가능합니다. 설치할 카메라 대수만 알려주시면 현장 조건에 맞춰 함께 정리해 드립니다.</p>
       </details>
       <details>
         <summary>견적에 비용이 있나요?</summary>
@@ -10230,7 +10246,8 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { inet: 0, inetQty: 1, payRouter: false, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0 };
+  var SOHO = { inet: 0, inetQty: 1, payRouter: false, tv: 1, tvMain: 1, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
+  var SOHO_SEC_LABEL = { none: "미신청", s1: "에스원(세콤)", caps: "SK쉴더스 캡스", telecop: "KT텔레캅", all: "에스원·캡스·텔레캅 3사 비교" };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
   /* 옵션 목록 요금 — 고객 화면은 모두 VAT 포함 금액으로 보여줍니다 */
@@ -10321,6 +10338,30 @@ body.is-work-mode #workHead{display:block}
     buildOptions($("phoneList"), phone, SOHO.phone, pickPhone);
   }
 
+  function syncSohoSecChips() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-soho-sec]"), function (b) {
+      var on = b.getAttribute("data-soho-sec") === SOHO.cctvBrand;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.style.outline = on ? "2px solid currentColor" : "none";
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-soho-sec]"), function (b) {
+    b.addEventListener("click", function () {
+      var val = b.getAttribute("data-soho-sec") || "none";
+      SOHO.cctvBrand = val;
+      if (val === "none") SOHO.cctvQty = 0;
+      else if (SOHO.cctvQty === 0) SOHO.cctvQty = 1;
+      if (steppers.cctvQty) {
+        steppers.cctvQty.out.textContent = String(SOHO.cctvQty);
+        steppers.cctvQty.dec.disabled = SOHO.cctvQty <= steppers.cctvQty.min;
+        steppers.cctvQty.inc.disabled = SOHO.cctvQty >= steppers.cctvQty.max;
+      }
+      syncSohoSecChips();
+      renderSoho();
+    });
+  });
+
   var steppers = {};
   Array.prototype.forEach.call(document.querySelectorAll(".stepper"), function (el) {
     var key = el.getAttribute("data-key");
@@ -10334,8 +10375,8 @@ body.is-work-mode #workHead{display:block}
     inc.type = "button";
     inc.textContent = "+";
     inc.setAttribute("aria-label", "수량 늘리기");
-    dec.addEventListener("click", function () { bump(key, -1); });
-    inc.addEventListener("click", function () { bump(key, 1); });
+    dec.addEventListener("click", function () { bump(key, -1); if (key === "cctvQty" && SOHO.cctvQty === 0) { SOHO.cctvBrand = "none"; syncSohoSecChips(); } });
+    inc.addEventListener("click", function () { bump(key, 1); if (key === "cctvQty" && SOHO.cctvQty > 0 && SOHO.cctvBrand === "none") { SOHO.cctvBrand = "all"; syncSohoSecChips(); } });
     el.appendChild(dec);
     el.appendChild(out);
     el.appendChild(inc);
@@ -10398,9 +10439,6 @@ body.is-work-mode #workHead{display:block}
     }
     if (SOHO.faxQty > 0) {
       rows.push({ name: "팩스 · 일반형(CPG)", meta: "3년 약정 시 설치비 면제", qty: SOHO.faxQty, unit: num(CONFIG.soho.fax) });
-    }
-    if (SOHO.cctvQty > 0) {
-      rows.push({ name: "CCTV · 지능형에스원안심", meta: "3년 약정", qty: SOHO.cctvQty, unit: num(CONFIG.soho.cctv) });
     }
     var stbLines = tv.off ? 0 : (SOHO.tvMain + SOHO.tvSub);
     if (stbLines > 0 && num(CONFIG.soho.stb) > 0) {
@@ -10481,6 +10519,12 @@ body.is-work-mode #workHead{display:block}
         '<dl class="r-grand"><dt>월 청구 금액 (VAT 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
         '<div class="r-install">1회성 설치비 예상 <b>' + fmt(d.install) + "원</b> (VAT 포함)<br>" +
           esc(installNote(d)) + "</div>" +
+        ((SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none"))
+          ? '<div class="r-install" style="margin-top:6px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A">📹 <b>CCTV · 보안 상담</b>: ' +
+              esc(SOHO_SEC_LABEL[SOHO.cctvBrand] || "에스원·캡스·텔레캅") +
+              (SOHO.cctvQty > 0 ? (" · 카메라 <b>" + SOHO.cctvQty + "대</b>") : "") +
+              " (현장 맞춤 견적 별도 안내)</div>"
+          : "") +
         '<p class="r-note">' + esc(CONFIG.company.sohoNotice) + "</p>" +
       "</div>";
 
@@ -10550,6 +10594,9 @@ body.is-work-mode #workHead{display:block}
     });
     lines.push("월 청구 금액 " + fmt(d.total) + "원 (VAT 포함)");
     lines.push("1회성 설치비 예상 " + fmt(d.install) + "원 (VAT 포함)");
+    if (SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none")) {
+      lines.push("CCTV·보안 상담: " + (SOHO_SEC_LABEL[SOHO.cctvBrand] || "에스원·캡스·텔레캅") + (SOHO.cctvQty > 0 ? (" · 카메라 " + SOHO.cctvQty + "대") : ""));
+    }
     lines.push("대표번호: " + CONFIG.company.phone);
     return lines.join("\n");
   }
@@ -10678,7 +10725,10 @@ body.is-work-mode #workHead{display:block}
         ["인터넷 속도", inet.name || ""],
         ["약정 기간", "3년"],
         ["TV 상품명", d.tvOff ? "미포함" : (tv.name || "IP-TV")],
-        ["셋탑박스", d.tvOff ? "미포함" : ("UHD4 · 대당 " + fmt(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원 (VAT 포함)")]
+        ["셋탑박스", d.tvOff ? "미포함" : ("UHD4 · 대당 " + fmt(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원 (VAT 포함)")],
+        ["CCTV·보안 상담", (SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none"))
+          ? ((SOHO_SEC_LABEL[SOHO.cctvBrand] || "에스원·캡스·텔레캅") + (SOHO.cctvQty > 0 ? (" · 카메라 " + SOHO.cctvQty + "대") : ""))
+          : "미신청"]
       ],
       items: d.rows.map(function (x) { return [x.name, x.qty + " × " + fmt(x.vatUnit) + "원 = " + fmt(x.qty * x.vatUnit) + "원 (VAT 포함)"]; }),
       monthly: d.total,
@@ -20584,7 +20634,7 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      ⑥ 배포 버전 감지 — 열어 둔 탭·즐겨찾기가 옛 버전에 머무르지 않게
      ============================================================ */
-  var BUILD_VERSION = "2026-12-11T15:25:00+09:00";
+  var BUILD_VERSION = "2026-12-11T15:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -20799,8 +20849,7 @@ body.is-work-mode #workHead{display:block}
       soho: "KT 소호성공팩",
       office: { label: "KT 오피스넷 (오피스IP넷)", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G", "5G": "오피스넷 프리미엄플러스 5G", "10G": "오피스넷 슈퍼프리미엄 10G" } },
       multi: "KT 다회선(비즈형)",
-      multiTv: "지니TV 단체형",
-      addon: "기가아이즈 CCTV"
+      multiTv: "지니TV 단체형"
     },
     sk: {
       label: "SK브로드밴드",
@@ -20930,7 +20979,7 @@ body.is-work-mode #workHead{display:block}
       stb: "기본 셋톱박스 A 월 3,300원 · 지니 TV 셋톱3(UHD) 월 4,400원 · 올인원 사운드바 월 8,800원",
       stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
       install: "인터넷 단독 36,000원 · 인터넷+TV 60,200원 (동시 설치 기준 · 주말·야간 별도)",
-      feat: "지니 TV · 기가아이즈 CCTV · 인터넷전화 결합"
+      feat: "지니 TV · 인터넷전화 결합"
     },
     sk: {
       wifi: "공유기(WiFi) 포함",
@@ -21019,7 +21068,7 @@ body.is-work-mode #workHead{display:block}
     { key: "safe", label: "소호 안심보상 (기본)" },
     { key: "pay", label: "소호 결제안심 (+LTE 라우터)" },
     { key: "general", label: "소호 일반 단품" },
-    { key: "bundle", label: "소호 결합 (070·TV·CCTV)" },
+    { key: "bundle", label: "소호 결합 (070·TV)" },
     { key: "office", label: "기업 오피스넷" }
   ];
   var OFFICE_SPEEDS = ["100M", "500M", "1G", "2.5G", "5G", "10G"];
@@ -21119,10 +21168,9 @@ body.is-work-mode #workHead{display:block}
       out.push({
         key: "lg", name: "LG U+", product: "U+ 소호 인터넷 결합",
         price: sohoBundlePrice(SOHO_VIEW),
-        note: "인터넷 " + SOHO_VIEW.speed + " + " +
+        note: ("인터넷 " + SOHO_VIEW.speed + " + " +
           (SOHO_VIEW.phone === "없음" ? "" : "070 " + SOHO_VIEW.phone + " + ") +
-          (SOHO_VIEW.tv === "없음" ? "" : SOHO_VIEW.tv + " + ") +
-          (SOHO_VIEW.cctv ? "지능형 CCTV" : "").replace(/ \+ $/, "")
+          (SOHO_VIEW.tv === "없음" ? "" : SOHO_VIEW.tv)).replace(/ \+ $/, "")
       });
       out.push({ key: "kt", name: "KT", product: "KT 소호성공팩", price: 0, note: "결합 상품은 상담으로 확정" });
       out.push({ key: "sk", name: "SK브로드밴드", product: "SKB 소호 인터넷", price: 0, note: "결합 상품은 상담으로 확정" });
@@ -21207,9 +21255,6 @@ body.is-work-mode #workHead{display:block}
         html += '<div class="sc-opt"><span>TV</span><div class="chips">' + tvs.map(function (t) {
           return sohoViewChip("soho-tv", t, t, SOHO_VIEW.tv === t);
         }).join("") + "</div></div>";
-        html += '<div class="sc-opt"><span>CCTV</span><div class="chips">' +
-          sohoViewChip("soho-cctv", "0", "없음", !SOHO_VIEW.cctv) +
-          sohoViewChip("soho-cctv", "1", "지능형 CCTV", SOHO_VIEW.cctv) + "</div></div>";
       } else {
         html += '<div class="sc-opt"><span>속도</span><div class="chips">' + ["100M", "500M", "1G"].map(function (s) {
           return sohoViewChip("soho-speed", s, s, SOHO_VIEW.speed === s);
