@@ -6316,7 +6316,7 @@ body.is-work-mode #workHead{display:block}
         </div>
 
         <div class="ct-panel" id="contractPanel">
-          <div class="ct-head"><b>한성정보통신 업무위탁(협력점) 계약서</b><span id="contractVersionTag">2026-12-10 v1</span></div>
+          <div class="ct-head"><b>한성정보통신 업무위탁(협력점) 계약서</b><span id="contractVersionTag">2026-12-12 v2</span></div>
           <p class="ct-lead">아래 계약서 전문을 끝까지 확인하고 동의해 주세요. <b>중요 표시(중요)</b>된 조항은 환수·제재·관할에 관한 핵심 조항입니다.</p>
           <div class="ct-body" id="contractFull"></div>
           <p class="ct-date">체결일(서명 당일 자동 기입 · Asia/Seoul): <b id="contractDateText">-</b><span id="contractDateYmd" hidden></span></p>
@@ -22061,7 +22061,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T15:45:00+09:00";
+  var BUILD_VERSION = "2026-12-12T16:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -28483,6 +28483,7 @@ body.is-work-mode #workHead{display:block}
   }
   function wireContractSignup() {
     if ($("contractFull")) $("contractFull").innerHTML = contractClausesHtml();
+    if ($("contractVersionTag")) $("contractVersionTag").textContent = CONTRACT_VERSION;
     syncContractDateText();
     if ($("contractOpen")) {
       $("contractOpen").addEventListener("click", function () {
