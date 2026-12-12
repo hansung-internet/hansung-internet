@@ -4639,7 +4639,7 @@ body.is-work-mode #workHead{display:block}
 .pref-col[data-rank="1"] .pref-rank{color:#1B1305;border-color:rgba(254,240,138,.9);background:linear-gradient(180deg,#FDE68A,#C99A3E)}
 .pref-name{display:inline-flex;align-items:center;gap:5px;font-size:11.6px;font-weight:900;letter-spacing:-.03em;color:#F2F6FD;white-space:nowrap;min-width:0}
 .pref-name .brand-slot{width:13px;height:13px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
-.pref-price{display:inline-flex;align-items:baseline;gap:2px;font-size:9.8px;font-weight:800;color:#9DAEC7;white-space:nowrap}
+.pref-price{display:inline-flex;align-items:baseline;gap:0;font-size:9.8px;font-weight:800;color:#9DAEC7;white-space:nowrap}
 .pref-price b{font-size:15.4px;font-weight:900;letter-spacing:-.04em;color:#FFFFFF;font-variant-numeric:tabular-nums}
 .pref-col[data-rank="1"] .pref-price b{color:#FBE3A4}
 .pref-mini{font-size:9.4px;line-height:1.4;font-weight:800;letter-spacing:-.02em;color:rgba(226,232,240,.7)}
@@ -23641,7 +23641,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T07:26:00+09:00";
+  var BUILD_VERSION = "2026-12-13T07:34:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27225,7 +27225,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var W = Math.max(272, Math.round((box && box.clientWidth) || 320));
     var narrow = W < 520;
     var H = narrow ? 190 : 242;
-    var padL = 6, padR = narrow ? 86 : 110, padT = narrow ? 30 : 34, padB = 26;
+    var padL = 6, padR = narrow ? 92 : 116, padT = narrow ? 30 : 34, padB = 26;
     var x0 = padL, x1 = W - padR, plotW = x1 - x0, baseY = H - padB, plotH = baseY - padT;
     var maxScore = 0;
     rows.forEach(function (v) { var c = counts[v.key]; if (c && c.score > maxScore) maxScore = c.score; });
@@ -27249,7 +27249,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     rows.forEach(function (v, idx) {
       var col = PREF_COLORS[v.key] || PREF_COLORS.sk;
       var level = levelOf(v, idx);
-      var startLevel = Math.max(.06, level * .30 + idx * .015);
+      var startLevel = Math.max(.06, level * .45);
       var endY = padT + plotH * (1 - level);
       var startY = padT + plotH * (1 - startLevel);
       var N = narrow ? 5 : 7;
@@ -27270,7 +27270,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         '<stop offset=".55" stop-color="' + col.a + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '"/></linearGradient>';
       defs += '<linearGradient id="prefA-' + v.key + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".34" : ".16") + '"/>' +
+        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".44" : ".18") + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '" stop-opacity="0"/></linearGradient>';
 
       fills += '<path class="pref-area" d="' + d + ' L' + x1.toFixed(1) + " " + baseY.toFixed(1) +
