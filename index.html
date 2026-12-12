@@ -4505,6 +4505,7 @@ body.is-work-mode #workHead{display:block}
 .ex-ico{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:#EFF6FF;font-size:18px}
 .ex-head-txt b{display:block;font-size:14.8px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
 .ex-head-txt span{display:block;margin-top:3px;font-size:11.8px;line-height:1.55;color:var(--muted)}
+.ex-head-txt span .ex-nb{display:inline;font-size:inherit;letter-spacing:0;color:var(--ink-2);white-space:nowrap}
 .ex-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .ex-field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ex-field.wide{grid-column:1 / -1}
@@ -4525,35 +4526,44 @@ body.is-work-mode #workHead{display:block}
 }
 
 
-/* ===== 2026-12-13 · 오늘의 통신 3사 정책 온도계 ===== */
-.thermo-card{padding:15px 15px 12px;border-radius:18px;background:linear-gradient(180deg,var(--surface),var(--surface-soft));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.thermo-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.thermo-date{font-size:12.4px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.thermo-note{font-size:10.8px;font-weight:800;color:var(--muted);padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.thermo-list{display:grid;gap:8px}
-@media (min-width:760px){ .thermo-list{grid-template-columns:repeat(3,1fr)} }
-.thermo-row{padding:11px 12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.thermo-row[data-level="강세"]{border-color:color-mix(in srgb,#E6007E 26%,var(--line))}
-.thermo-row[data-level="보통"]{border-color:color-mix(in srgb,#0EA5E9 24%,var(--line))}
-.thermo-row[data-level="관망"]{border-color:color-mix(in srgb,#F59E0B 24%,var(--line))}
-.thermo-head{display:flex;align-items:center;gap:7px}
-.thermo-name{display:inline-flex;align-items:center;gap:6px;font-size:13.2px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
-.thermo-lvl{margin-left:auto;padding:3px 8px;border-radius:999px;font-size:10.4px;font-weight:900;background:var(--surface-soft);border:1px solid var(--line);color:var(--ink-2)}
-.thermo-row[data-level="강세"] .thermo-lvl{background:#FCE7F3;border-color:#FBCFE8;color:#9D174D}
-.thermo-row[data-level="보통"] .thermo-lvl{background:#E0F2FE;border-color:#BAE6FD;color:#075985}
-.thermo-row[data-level="관망"] .thermo-lvl{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
-.thermo-temp{margin-left:4px;font-size:13px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
-.thermo-bar{position:relative;height:8px;margin:9px 0 7px;border-radius:999px;background:var(--surface-soft);overflow:hidden;border:1px solid var(--line)}
-.thermo-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#FF5A2C);transition:width .9s cubic-bezier(.22,1,.36,1)}
-.thermo-row[data-level="강세"] .thermo-bar span{background:linear-gradient(90deg,#E6007E,#FF5A2C)}
-.thermo-row[data-level="보통"] .thermo-bar span{background:linear-gradient(90deg,#0EA5E9,#22D3EE)}
-.thermo-price{margin:0 0 6px;font-size:11.8px;font-weight:800;color:var(--ink-2)}
-.thermo-price b{font-size:13.4px;font-weight:900;color:var(--ink)}
-.thermo-points{margin:0;padding:0;list-style:none;display:grid;gap:3px}
-.thermo-points li{font-size:11.2px;line-height:1.45;color:var(--muted);font-weight:700}
-.thermo-points b{display:inline-block;min-width:26px;color:var(--ink-2);font-weight:900}
-.thermo-note2{margin:6px 0 0;font-size:10.8px;line-height:1.45;color:var(--muted);font-weight:700}
-.thermo-foot{margin:10px 0 0;font-size:10.8px;line-height:1.55;color:var(--muted)}
+/* ===== 2026-12-13 · 견적왕 10초 역경매 비교 (실단가 기준 · 임의 수치 없음) ===== */
+.ra-card{padding:14px 14px 12px;border-radius:20px;background:linear-gradient(180deg,var(--surface),var(--surface-soft));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.ra-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ra-live{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.ra-live i{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+.ra-note{font-size:10.6px;font-weight:800;color:var(--muted);padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.ra-pick{position:relative;margin-top:12px;padding:16px 15px 13px;border-radius:16px;border:2px solid rgba(255,90,44,.38);background:linear-gradient(180deg,rgba(255,90,44,.06),var(--surface) 48%);box-shadow:0 0 0 4px rgba(255,90,44,.05),0 18px 40px -26px rgba(255,90,44,.45)}
+.ra-badge{position:absolute;top:-11px;left:13px;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#FF7A4D,#EE4413);color:#fff;font-size:10.6px;font-weight:900;letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(238,68,19,.7)}
+.ra-pick-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ra-name{display:inline-flex;align-items:center;gap:7px;font-size:16.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.ra-plan{font-size:10.4px;font-weight:800;color:var(--brand-strong);background:var(--brand-soft);border:1px solid rgba(255,90,44,.22);border-radius:999px;padding:3px 8px}
+.ra-price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin:9px 0 0}
+.ra-price b{font-size:29px;font-weight:900;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.ra-price span{font-size:11.4px;font-weight:800;color:var(--muted)}
+.ra-price small{margin-left:auto;font-size:10.8px;font-weight:800;color:var(--ink-2)}
+.ra-chips{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding:0;list-style:none}
+.ra-chips li{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:10.6px;font-weight:800;color:var(--ink-2)}
+.ra-chips li.on{border-color:rgba(255,90,44,.28);color:var(--brand-strong);background:var(--brand-soft)}
+.ra-parts{margin:9px 0 0;font-size:11px;line-height:1.5;font-weight:700;color:var(--muted)}
+.ra-why{margin:6px 0 0;font-size:11.2px;line-height:1.5;font-weight:800;color:var(--ink-2)}
+.ra-ctas{display:flex;gap:7px;margin-top:11px}
+.ra-ctas .btn{flex:1 1 0;justify-content:center;font-size:12.6px;padding:10px 10px;white-space:nowrap}
+@media (max-width:400px){ .ra-ctas{flex-direction:column} }
+.ra-list{display:grid;gap:8px;margin-top:16px}
+@media (min-width:760px){ .ra-list{grid-template-columns:1fr 1fr} }
+.ra-mini{padding:11px 12px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ra-mini-top{display:flex;align-items:center;gap:6px}
+.ra-mini-name{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ra-rank{margin-left:auto;padding:2px 7px;border-radius:999px;font-size:9.8px;font-weight:900;background:var(--surface-soft);border:1px solid var(--line);color:var(--muted)}
+.ra-mini-price{display:flex;align-items:baseline;gap:5px;margin:6px 0 0}
+.ra-mini-price b{font-size:18.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ra-mini-price span{font-size:10.6px;font-weight:800;color:var(--muted)}
+.ra-mini-rows{margin:6px 0 0;display:grid;gap:2px;font-size:10.6px;font-weight:700;color:var(--muted);line-height:1.45}
+.ra-mini-rows b{color:var(--ink-2);font-weight:900}
+.ra-mini-go{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);font-family:inherit;font-size:11.2px;font-weight:900;color:var(--ink-2);cursor:pointer}
+.ra-mini-go:hover{border-color:rgba(255,90,44,.32);color:var(--brand-strong)}
+.ra-foot{margin:10px 0 0;font-size:10.6px;line-height:1.55;color:var(--muted)}
+.ra-foot b{color:var(--ink-2)}
 
 
 /* ===== 2026-12-13 · 본사 만기 알림 명단 ===== */
@@ -5440,7 +5450,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <span class="ex-ico" aria-hidden="true">🔔</span>
         <div class="ex-head-txt">
           <b>내 인터넷 만기일 무료 알림 받기</b>
-          <span>만기 <b>90일 전</b>, 갈아타기 딱 좋은 시점만 무료로 알려드려요. 지금 우리 고객이 아니어도 신청할 수 있습니다.</span>
+          <span>인터넷 약정 <b class="ex-nb">만기 90일 전,</b> 갈아타기 딱 좋은 시점만 무료로 알려드려요. 지금 우리 고객이 아니어도 신청할 수 있습니다.</span>
         </div>
       </div>
       <form class="ex-form" id="expiryForm" novalidate>
@@ -6307,26 +6317,27 @@ body.report-mode > *:not(#reportPage){display:none !important}
   </div>
 </section>
 
-<!-- ===== 월별 혜택 지수·통신사 선호 지표 ===== -->
+<!-- ===== 견적왕 10초 역경매 비교 (계산기 단가표 그대로) ===== -->
 <section class="section trend-sec" id="supportChartSection">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="sec-kicker">오늘의 정책 온도계</p>
-      <h2 class="sec-title">오늘의 통신 3사<br>정책 온도계</h2>
+      <p class="sec-kicker">견적왕 10초 역경매</p>
+      <h2 class="sec-title">10초 역경매 비교</h2>
       <p class="sec-desc">
-        LG U+ · KT · SK브로드밴드 3사만 봅니다. 온도는 <b>위 계산기와 같은 단가표</b>로 계산한 요금 경쟁력이고,
-        본사가 하루 한 번만 갱신합니다.
+        원룸·모텔 12실 · 500M · 3년 기준입니다. LG U+ · KT · SK브로드밴드가 <b>같은 조건</b>에서 낸
+        견적을 그대로 늘어놓고, 조건이 가장 알맞은 곳을 1순위로 추천해 드립니다.
       </p>
     </div>
-    <div class="thermo-card reveal">
-      <div class="thermo-top">
-        <span class="thermo-date" id="thermoDate">오늘 기준</span>
-        <span class="thermo-note">하루 1회 갱신 · 본사 기준</span>
+    <div class="ra-card reveal" id="reAuctionCard">
+      <div class="ra-top">
+        <span class="ra-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
+        <span class="ra-note">3사 견적 · 부가세 포함</span>
       </div>
-      <div class="thermo-list" id="thermoList" aria-live="polite"></div>
-      <p class="thermo-foot">
-        온도는 12실·500M·3년 기준 월 요금을 3사 안에서 비교한 참고 지표입니다(가장 낮은 요금 = 100).
-        실제 지원금·사은품은 현장 조건과 상담 시점에 따라 달라집니다. · 문의 1833-8859
+      <div id="raPick"></div>
+      <div class="ra-list" id="raList"></div>
+      <p class="ra-foot" id="raFoot">
+        금액은 <b>위 계산기와 같은 단가표</b>로 계산한 12실 기준 월 요금(부가세 포함)입니다.
+        설치비·사은품은 현장 조건과 상담 시점에 따라 달라집니다. · 문의 1833-8859
       </p>
     </div>
   </div>
@@ -7719,6 +7730,78 @@ body.report-mode > *:not(#reportPage){display:none !important}
     hsdbRenderState();
   }
 
+
+  /* ============================================================
+     견적왕 플랫폼 카테고리 레지스트리 (내부 설정 전용)
+     · 고객 화면에는 enabled: true 인 카테고리만 그립니다.
+       아직 열지 않은 카테고리는 화면에 흔적조차 남기지 않습니다.
+       (미리 알리는 안내 문구도 만들지 않습니다.)
+     · 지금 켜져 있는 것은 인터넷·TV(telecom) 하나입니다.
+     · 새 카테고리를 열 때는 그 카테고리의 enabled 를 true 로 바꾸고
+       dom · section · quote · vendors · pick 값만 채우면
+       역경매 카드 렌더(platformRenderSection) · 계산기 연결(platformApplyToCalc) ·
+       상담 연결(platformConsult)이 같은 코드로 그대로 따라옵니다.
+     · 요금은 언제나 각 카테고리의 계산기 엔진(지금은 calcMultiFor)에서 나온 값만 씁니다.
+     ============================================================ */
+  var PLATFORM_CATEGORIES = {
+    telecom: {
+      key: "telecom",
+      label: "인터넷·TV",
+      enabled: true,
+      order: 10,
+      /* 카드가 그려질 자리 — 새 카테고리를 열면 이 id 들을 가진 빈 div 만 HTML 에 두면 됩니다. */
+      dom: { pick: "raPick", list: "raList" },
+      section: {
+        kicker: "견적왕 10초 역경매",
+        title: "10초 역경매 비교",
+        desc: "원룸·모텔 12실 · 500M · 3년 기준입니다. LG U+ · KT · SK브로드밴드가 <b>같은 조건</b>에서 낸 견적을 그대로 늘어놓고, 조건이 가장 알맞은 곳을 1순위로 추천해 드립니다."
+      },
+      /* 견적 기준 조건 — 카드에 적히는 숫자는 모두 이 조건의 계산 결과입니다. */
+      quote: { type: "rent", rooms: 12, speed: "500M", grade: "value", term: 3 },
+      /* 1순위 추천 업체 — 위 quote 조건에서 실제로 계산된 카드로 크게 그립니다. */
+      pick: "lg",
+      vendors: [
+        { key: "lg", rank: 1, why: "설치비·공사비 무상 · 4K 셋탑·기가 와이파이 기본 포함" },
+        { key: "kt", rank: 2, why: "기업·안정성 선호 · 셋탑 HD·Wi-Fi 포함" },
+        { key: "sk", rank: 3, why: "월 요금이 낮은 편 · 스탠다드 TV·셋탑 UHD3" }
+      ],
+      cta: { consult: "이 조건으로 상담 신청", calc: "이 조건으로 계산기 열기", miniCalc: "계산기에서 조건 보기" }
+    },
+    /* ---- 아래는 전부 꺼 둔 상태입니다 (스키마만 준비 · 고객 화면 미노출) ---- */
+    rental: {
+      key: "rental", label: "가전·렌탈", enabled: false, order: 20,
+      dom: null, section: null,
+      quote: { type: "", rooms: 0, speed: "", grade: "", term: 36 },
+      pick: "", vendors: [],
+      cta: { consult: "이 조건으로 상담 신청", calc: "이 조건으로 계산기 열기", miniCalc: "계산기에서 조건 보기" }
+    },
+    pos: {
+      key: "pos", label: "POS·키오스크", enabled: false, order: 30,
+      dom: null, section: null,
+      quote: { type: "", rooms: 0, speed: "", grade: "", term: 36 },
+      pick: "", vendors: [],
+      cta: { consult: "이 조건으로 상담 신청", calc: "이 조건으로 계산기 열기", miniCalc: "계산기에서 조건 보기" }
+    },
+    cctv: {
+      key: "cctv", label: "CCTV·보안", enabled: false, order: 40,
+      dom: null, section: null,
+      quote: { type: "", rooms: 0, speed: "", grade: "", term: 36 },
+      pick: "", vendors: [],
+      cta: { consult: "이 조건으로 상담 신청", calc: "이 조건으로 계산기 열기", miniCalc: "계산기에서 조건 보기" }
+    }
+  };
+
+  /* 켜져 있는 카테고리만 돌려 줍니다 (고객 화면 렌더는 이 함수만 통과합니다). */
+  function platformOn(key) {
+    var cat = PLATFORM_CATEGORIES[key];
+    return (cat && cat.enabled) ? cat : null;
+  }
+  function platformEnabledList() {
+    return Object.keys(PLATFORM_CATEGORIES)
+      .map(function (k) { return PLATFORM_CATEGORIES[k]; })
+      .filter(function (c) { return !!(c && c.enabled); })
+      .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+  }
 
   /* ============================================================
      통신사 표시 순서와 주력 상품
@@ -23408,7 +23491,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:58:00+09:00";
+  var BUILD_VERSION = "2026-12-13T05:42:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24386,6 +24469,24 @@ body.report-mode > *:not(#reportPage){display:none !important}
     return best;
   }
 
+  /* hs-ai 호출 — 네트워크 오류·타임아웃·서버 오류(5xx)는 1회만 자동 재시도합니다.
+     (견적서 자체를 못 읽은 응답은 재시도하지 않고 그대로 안내합니다.) */
+  function scanPostAi(ep, hdrs, payload, retryLeft) {
+    return fetch(ep, { method: "POST", headers: hdrs, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (!r || r.ok === false || (r.status && r.status >= 500)) throw new Error("scan-http-" + (r && r.status));
+        return r.json();
+      })
+      .catch(function (err) {
+        if (retryLeft > 0) {
+          scanMsg("연결이 잠깐 끊겨 한 번 더 시도하고 있습니다…", "");
+          return new Promise(function (resolve) { setTimeout(resolve, 900); })
+            .then(function () { return scanPostAi(ep, hdrs, payload, retryLeft - 1); });
+        }
+        throw err;
+      });
+  }
+
   function scanRun() {
     if (SCAN.busy) return;
     var btn = $("scanRun"), out = $("scanResult");
@@ -24407,8 +24508,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       if (btn) { btn.disabled = false; btn.textContent = "📸 타사 견적서 5초 비교하기"; }
       if (msgText) scanMsg(msgText, tone || "");
     };
-    fetch(ep, { method: "POST", headers: hdrs, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json(); })
+    scanPostAi(ep, hdrs, payload, 1)
       .then(function (res) {
         if (!res || !res.ok || !res.quote) { done("견적서를 읽지 못했어요. 글씨가 더 선명한 사진이나 견적 내용을 글로 붙여넣어 다시 시도해 주세요.", "err"); return; }
         if (res.quote.notQuote) { done("견적서로 보이지 않습니다. 견적서 부분만 잘라 다시 올려 주세요.", "err"); return; }
@@ -26934,84 +27034,144 @@ body.report-mode > *:not(#reportPage){display:none !important}
     }
   }
   /* ============================================================
-     2026-12-13 · 오늘의 통신 3사 정책 온도계 (하루 1회 기준 · 타이머 없음)
+     2026-12-13 · 견적왕 10초 역경매 비교 (플랫폼 카테고리 렌더)
+     · 온도·점수 같은 임의 수치를 쓰지 않고, 위 계산기와 같은
+       calcMultiFor 결과(월 요금·설치비·구성·조건)만 그대로 보여 줍니다.
+     · 1순위(설정 pick)는 강조 카드, 나머지는 콤팩트 카드로 그립니다.
      ============================================================ */
-  var THERMO_POLICY = {
-    lg: {
-      name: "LG U+",
-      tone: "주력 추천",
-      p3: "약정 · 설치비·공사비 무상",
-      p5: "약정은 지원금 별도 상담",
-      note: "원룸·빌라 홈 다회선, 병원·숙박은 기업 다회선"
-    },
-    kt: {
-      name: "KT",
-      tone: "기업·안정성",
-      p3: "약정 · 30회선 이상 공동청약 10% 할인",
-      p5: "약정 없음 (3년 기준 단가)",
-      note: "500M·라이트 기준, 기업·병원 선호"
-    },
-    sk: {
-      name: "SK브로드밴드",
-      tone: "가성비",
-      p3: "약정 · 공유기 포함",
-      p5: "약정 없음 (3년 기준 단가)",
-      note: "원룸 20실 이상 신규 불가 · 19실 접수 확인"
-    }
-  };
-
-  function thermoLevel(t) {
-    if (t >= 80) return "강세";
-    if (t >= 60) return "보통";
-    return "관망";
+  function raChips(r) {
+    var chips = [];
+    if (r.install === 0) chips.push({ t: "설치비 0원", on: true });
+    else chips.push({ t: "설치비 " + won(r.install), on: false });
+    if (/Wi-?Fi\s*무상|무상 AP/i.test(r.parts)) chips.push({ t: "와이파이 무상", on: true });
+    else if (/공유기 포함/.test(r.parts)) chips.push({ t: "공유기 포함", on: true });
+    if (/4K\s*셋탑|4K4/.test(r.parts)) chips.push({ t: "4K 셋탑 포함", on: true });
+    else if (/셋탑/.test(r.parts)) chips.push({ t: "셋탑 포함", on: false });
+    if (/L2/.test(r.parts)) chips.push({ t: "L2 층장비 포함", on: true });
+    return chips;
   }
 
-  function renderPolicyThermo() {
-    var box = $("thermoList");
-    if (!box) return 0;
-    var refRooms = 12;
+  /* 카테고리 하나를 그 자리(dom.pick / dom.list)에 그립니다. */
+  function platformRenderSection(catKey) {
+    var cat = platformOn(catKey || "telecom");
+    if (!cat || !cat.dom) return 0;
+    var pickHost = $(cat.dom.pick), listHost = $(cat.dom.list);
+    if (!pickHost || !listHost) return 0;
+    var q = cat.quote || {};
+    var opts = {
+      type: TYPE_LABEL[q.type] ? q.type : "rent",
+      n: clampN(q.rooms || 12),
+      speed: q.speed || "500M",
+      grade: q.grade || "value",
+      term: Number(q.term) === 5 ? 5 : 3,
+      skStb: ""
+    };
     var list = [];
-    try { list = calcMultiFor({ type: "rent", n: refRooms, speed: "500M", grade: "value", term: 3, skStb: "" }); } catch (e) { list = []; }
-    var rows = [];
-    ["lg", "kt", "sk"].forEach(function (k) {
-      var r = null;
-      for (var i = 0; i < list.length; i++) if (list[i].key === k) { r = list[i]; break; }
-      if (r && r.blocked) return;
-      rows.push({ key: k, r: r, pol: THERMO_POLICY[k] });
+    try { list = calcMultiFor(opts); } catch (e) { list = []; }
+    var byKey = {};
+    list.forEach(function (r) { if (r) byKey[r.key] = r; });
+    var pickKey = cat.pick || (cat.vendors[0] && cat.vendors[0].key) || "lg";
+    var pick = byKey[pickKey];
+    if (!pick || pick.blocked) {
+      pickHost.innerHTML = "";
+      listHost.innerHTML = "";
+      return 0;
+    }
+    var plan = (pickKey === "lg")
+      ? (pick.lgBiz ? "기업 다회선 · 기업 단체형 TV" : "홈 다회선 · 원룸·빌라 전용")
+      : (TYPE_LABEL[opts.type] || "");
+    var why = "";
+    (cat.vendors || []).forEach(function (v) { if (v.key === pickKey) why = v.why || ""; });
+
+    pickHost.innerHTML =
+      '<article class="ra-pick" data-ra-pick="' + esc(pickKey) + '">' +
+        '<span class="ra-badge">1순위 추천</span>' +
+        '<div class="ra-pick-head">' +
+          '<span class="ra-name"><i class="brand-slot" data-brand-mark="' + esc(pickKey) + '" data-brand-h="18" data-brand-mono></i>' + esc(pick.name) + "</span>" +
+          (plan ? '<span class="ra-plan">' + esc(plan) + "</span>" : "") +
+        "</div>" +
+        '<p class="ra-price"><b>' + fmt(pick.monthly) + '</b><span>원 / 월 · 부가세 포함</span><small>실당 ' + won(pick.perRoom) + "</small></p>" +
+        '<ul class="ra-chips">' + raChips(pick).map(function (c) {
+          return "<li" + (c.on ? ' class="on"' : "") + ">" + esc(c.t) + "</li>";
+        }).join("") + "</ul>" +
+        '<p class="ra-parts">' + esc(pick.parts) + "</p>" +
+        (why ? '<p class="ra-why">' + esc(why) + "</p>" : "") +
+        '<div class="ra-ctas">' +
+          '<button type="button" class="btn btn-solid" data-ra-consult="' + esc(pickKey) + '">' + esc((cat.cta && cat.cta.consult) || "이 조건으로 상담 신청") + "</button>" +
+          '<button type="button" class="btn btn-outline" data-ra-calc="' + esc(pickKey) + '">' + esc((cat.cta && cat.cta.calc) || "이 조건으로 계산기 열기") + "</button>" +
+        "</div>" +
+      "</article>";
+
+    var others = (cat.vendors || []).filter(function (v) {
+      return v.key !== pickKey && byKey[v.key] && !byKey[v.key].blocked;
     });
-    if (!rows.length) return 0;
-    var ms = rows.filter(function (x) { return x.r; }).map(function (x) { return x.r.monthly; });
-    var mn = Math.min.apply(null, ms), mx = Math.max.apply(null, ms);
-    var d = new Date();
-    if ($("thermoDate")) $("thermoDate").textContent = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 기준";
-    box.innerHTML = rows.map(function (x) {
-      var temp;
-      if (!x.r) temp = 0;
-      else if (mx === mn) temp = 85;
-      else temp = Math.round(100 - (x.r.monthly - mn) / (mx - mn) * 52);
-      var lvl = x.r ? thermoLevel(temp) : "확인";
-      return '<div class="thermo-row" data-thermo="' + x.key + '" data-level="' + lvl + '">' +
-        '<div class="thermo-head">' +
-          '<span class="thermo-name"><i class="brand-slot" data-brand-mark="' + x.key + '" data-brand-h="14" data-brand-mono></i>' + esc(x.pol.name) + '</span>' +
-          '<span class="thermo-lvl">' + lvl + '</span>' +
-          '<span class="thermo-temp">' + (x.r ? temp + "°" : "—") + '</span>' +
-        '</div>' +
-        '<div class="thermo-bar"><span style="width:' + (x.r ? Math.max(8, temp) : 0) + '%"></span></div>' +
-        '<p class="thermo-price">' + (x.r ? refRooms + "실 기준 월 <b>" + won(x.r.monthly) + "</b> · 실당 " + won(x.r.perRoom) : "조건 확인 필요") + "</p>" +
-        '<ul class="thermo-points">' +
-          '<li><b>3년</b> ' + esc(x.pol.p3) + "</li>" +
-          '<li><b>5년</b> ' + esc(x.pol.p5) + "</li>" +
-        "</ul>" +
-        '<p class="thermo-note2">' + esc(x.pol.note) + "</p>" +
-      "</div>";
+    listHost.innerHTML = others.map(function (v) {
+      var r = byKey[v.key];
+      return '<article class="ra-mini" data-ra-mini="' + esc(v.key) + '">' +
+        '<div class="ra-mini-top">' +
+          '<span class="ra-mini-name"><i class="brand-slot" data-brand-mark="' + esc(v.key) + '" data-brand-h="14" data-brand-mono></i>' + esc(r.name) + "</span>" +
+          (v.rank ? '<span class="ra-rank">' + v.rank + "순위</span>" : "") +
+        "</div>" +
+        '<p class="ra-mini-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월</span></p>' +
+        '<p class="ra-mini-rows">' +
+          "<span>설치비 <b>" + (r.install === 0 ? "0원" : won(r.install)) + "</b> · 실당 " + won(r.perRoom) + "</span>" +
+          "<span>" + esc(r.parts) + "</span>" +
+          (v.why ? "<span>" + esc(v.why) + "</span>" : "") +
+        "</p>" +
+        '<button type="button" class="ra-mini-go" data-ra-calc="' + esc(v.key) + '">' + esc((cat.cta && cat.cta.miniCalc) || "계산기에서 조건 보기") + " · " + esc(r.name) + " →</button>" +
+      "</article>";
     }).join("");
-    try { if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(box); } catch (eB) {}
-    return rows.length;
+
+    try { if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(pickHost); } catch (eB) {}
+    try { if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(listHost); } catch (eC) {}
+    [pickHost, listHost].forEach(function (host) {
+      Array.prototype.forEach.call(host.querySelectorAll("[data-ra-consult]"), function (b) {
+        b.addEventListener("click", function () { platformConsult(cat.key, b.getAttribute("data-ra-consult")); });
+      });
+      Array.prototype.forEach.call(host.querySelectorAll("[data-ra-calc]"), function (b) {
+        b.addEventListener("click", function () { platformApplyToCalc(cat.key, b.getAttribute("data-ra-calc")); });
+      });
+    });
+    return others.length + 1;
+  }
+
+  /* 카드에 적힌 기준 조건을 계산기 상태에 그대로 옮깁니다. */
+  function platformApplyQuoteState(cat, vendorKey) {
+    if (!cat || !cat.quote || !cat.quote.rooms) return false;
+    var q = cat.quote;
+    MULTI.type = TYPE_LABEL[q.type] ? q.type : "rent";
+    MULTI.n = clampN(q.rooms);
+    MULTI.speed = q.speed || "500M";
+    MULTI.grade = q.grade || "value";
+    MULTI.term = Number(q.term) === 5 ? 5 : 3;
+    MULTI.skStb = "";
+    MULTI.contract = "new";
+    LEAD_CARRIER = vendorKey || cat.pick || "lg";
+    return true;
+  }
+
+  /* “계산기에서 조건 보기” — 같은 조건을 계산기에 넣고 그 통신사만 보여 준 뒤 계산기로 이동 */
+  function platformApplyToCalc(catKey, vendorKey) {
+    var cat = platformOn(catKey || "telecom");
+    if (!platformApplyQuoteState(cat, vendorKey)) return false;
+    try { setMultiCarrier(vendorKey || "all"); } catch (e1) { try { renderMulti(true); } catch (e2) {} }
+    try { if ($("scaleNum")) $("scaleNum").value = String(MULTI.n); } catch (e3) {}
+    try { document.querySelector("#quote").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e4) {}
+    return true;
+  }
+
+  /* “이 조건으로 상담 신청” — 계산기와 같은 요약 금액으로 상담 창을 엽니다. */
+  function platformConsult(catKey, vendorKey) {
+    var cat = platformOn(catKey || "telecom");
+    if (!platformApplyQuoteState(cat, vendorKey)) return false;
+    try { if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml(); } catch (e1) {}
+    openConsult("card");
+    return true;
   }
 
   function wireSupportTrend() {
-    /* 2026-12-13 · 움직이는 선 그래프를 내리고 '오늘의 3사 정책 온도계'로 교체 (타이머 없음) */
-    if ($("thermoList")) { renderPolicyThermo(); return; }
+    /* 2026-12-13 · 온도계 대신 '견적왕 10초 역경매 비교' 카드 (타이머 없음 · 실단가만) */
+    if ($("raPick") || $("raList")) { platformRenderSection("telecom"); return; }
     Array.prototype.forEach.call(document.querySelectorAll("#trendProductTabs .prod-tab"), function (b) {
       b.addEventListener("click", function () {
         TREND_PRODUCT = b.getAttribute("data-trend-product") || "all";
@@ -31278,6 +31438,10 @@ body.report-mode > *:not(#reportPage){display:none !important}
       calcMulti: calcMulti,
       calcMultiFull: calcMultiFull,
       calcMultiFor: calcMultiFor,
+      /* 내부 점검용 — 플랫폼 카테고리 레지스트리 (화면에는 enabled 카테고리만 그립니다) */
+      platformCategories: function () { return PLATFORM_CATEGORIES; },
+      platformEnabled: platformEnabledList,
+      platformRenderSection: platformRenderSection,
       sohoData: sohoData,
       getSoho: function () { return SOHO; },
       setSoho: function (v) {
