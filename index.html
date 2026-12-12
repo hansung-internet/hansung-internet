@@ -13146,10 +13146,12 @@ body.is-work-mode #workHead{display:block}
     }
     if ($("paneSoho") && !$("paneSoho").hidden) {
       var d = sohoData();
+      var scKey = SOHO.carrier || "lg";
+      var scName = CARRIER_NAME[scKey] || "LG U+";
       return {
-        key: "lg", name: "LG U+", monthly: d.total, install: d.install, rooms: 1,
+        key: scKey, name: scName, monthly: d.total, install: d.install, rooms: 1,
         kind: "soho",
-        detail: (sohoVerOf() === "office" ? "기업 오피스넷 견적" : "소호(SOHO) 견적") + " · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : ""),
+        detail: (sohoVerOf() === "office" ? "기업 오피스넷 견적" : (scKey === "lg" ? "소호(SOHO) 견적" : scName + " 소호 견적")) + " · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : ""),
         tvLines: d.tvLines
       };
     }
@@ -22474,11 +22476,14 @@ body.is-work-mode #workHead{display:block}
       b.setAttribute("aria-pressed", b.getAttribute("data-lead-product") === cur ? "true" : "false");
     });
     if ($("leadProductNote")) {
+      var cN = CARRIER_NAME[SOHO.carrier || "lg"] || "LG U+";
       $("leadProductNote").textContent = (cur === "multi")
         ? "지금 ① 계산기는 다회선 조건입니다 · 소호·오피스넷으로 접수하실 때는 위 버튼을 누르세요."
         : (cur === "office"
           ? "지금 ① 계산기는 기업 오피스넷(LG U+ 버전 2) 조건입니다 · 요금·수수료를 그대로 가져옵니다."
-          : "지금 ① 계산기는 소호(SOHO · LG U+ 버전 1) 조건입니다 · 요금·수수료를 그대로 가져옵니다.");
+          : (SOHO.carrier === "lg"
+            ? "지금 ① 계산기는 소호(SOHO · LG U+ 버전 1) 조건입니다 · 요금·수수료를 그대로 가져옵니다."
+            : "지금 ① 계산기는 " + cN + " 소호 조건입니다 · 요금·수수료를 그대로 가져옵니다."));
     }
   }
   if ($("leadProductChips")) {
@@ -22639,7 +22644,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:44:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
