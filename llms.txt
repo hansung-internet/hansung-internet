@@ -38,4 +38,5 @@
 - [상가·매장 카드단말기 인터넷 끊김 막는 법 — 소호 안심보상 vs 결제안심 LTE 백업 (2026-12-11)](https://18338859.co.kr/tips/2026-12-11-1520-store-soho-payment-backup-internet.html)
 - ["인터넷 12개월만 쓰고 해지·위약금 대납" SNS·스레드 사기 주의보 (2026-12-11)](https://18338859.co.kr/tips/2026-12-11-1130-internet-12month-cancel-scam.html)
 - [사무실·공장 기업 오피스넷 고정IP vs 유동IP 선택 기준과 구내배선 실무 (2026-12-11)](https://18338859.co.kr/tips/2026-12-11-2015-office-factory-fixed-ip-cabling.html)
+- [식당·카페 포스기·키오스크 인터넷 추천 기준 — 배달앱·카드단말기 끊김 없이 고르는 소호 회선 (2026-12-12)](https://18338859.co.kr/tips/2026-12-12-1520-restaurant-cafe-pos-soho-internet.html)
 - [모텔·호텔 객실 인터넷·IPTV 요금과 1:8 객실 설계 기준 (2026-12-12)](https://18338859.co.kr/tips/2026-12-12-1005-motel-hotel-iptv-1to8-design.html)
