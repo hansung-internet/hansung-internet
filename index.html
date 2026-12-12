@@ -4613,6 +4613,19 @@ body.report-mode > *:not(#reportPage){display:none !important}
 .rp-note{margin:14px 0 0;font-size:10.8px;line-height:1.6;color:#64748B}
 .rp-foot{margin:18px 0 0;padding-top:12px;border-top:1px solid #E3E8F0;font-size:10.6px;font-weight:700;color:#94A3B8;text-align:center}
 
+
+.ex-mode{display:flex;gap:6px;grid-column:1 / -1}
+.ex-mode-btn{flex:1 1 0;cursor:pointer;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.8px;font-weight:800;color:var(--muted)}
+.ex-mode-btn.is-on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 40%,var(--line));color:var(--brand-strong,var(--brand))}
+.ex-preview{grid-column:1 / -1;margin:0;padding:9px 11px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line);font-size:11.8px;font-weight:800;line-height:1.55;color:var(--ink-2)}
+.ex-preview b{color:var(--brand-strong,var(--brand))}
+
+
+.ex-unknown{grid-column:1 / -1;padding:10px 11px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE}
+.ex-unknown-note{margin:0 0 8px;font-size:11.4px;line-height:1.55;color:#1E3A8A;font-weight:700}
+.ex-unknown-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-unknown-grid .ex-field.wide{grid-column:1 / -1}
+
 </style>
 </head>
 <body id="top">
@@ -5428,12 +5441,42 @@ body.report-mode > *:not(#reportPage){display:none !important}
             <option>KT스카이라이프</option><option>LG헬로비전</option><option>모름</option>
           </select>
         </label>
-        <label class="ex-field"><span>약정 만기 (년·월)</span>
-          <span class="ex-ym">
-            <select id="exYear" aria-label="만기 연도"><option value="">년</option></select>
-            <select id="exMonthSel" aria-label="만기 월"><option value="">월</option></select>
-          </span>
-        </label>
+        <div class="ex-mode wide" role="group" aria-label="만기 계산 방법">
+          <button type="button" class="ex-mode-btn is-on" data-ex-mode="install" aria-pressed="true">설치한 년·월로 계산</button>
+          <button type="button" class="ex-mode-btn" data-ex-mode="exact" aria-pressed="false">만기일을 정확히 알아요</button>
+        </div>
+        <div class="ex-fields wide" data-ex-pane="install" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <label class="ex-field"><span>설치(개통)한 년·월</span>
+            <span class="ex-ym">
+              <select id="exInstallYear" aria-label="설치 연도"><option value="">년</option></select>
+              <select id="exInstallMonth" aria-label="설치 월"><option value="">월</option></select>
+            </span>
+          </label>
+          <label class="ex-field"><span>약정 기간</span>
+            <select id="exTerm" aria-label="약정 기간">
+              <option value="3">3년 약정</option>
+              <option value="5">5년 약정</option>
+              <option value="0">잘 모름</option>
+            </select>
+          </label>
+          <div class="ex-unknown wide" id="exUnknown" hidden>
+            <p class="ex-unknown-note">설치 시점을 모르셔도 <b>성함·생년월일·대략적인 주소</b>만 주시면 본사에서 약정·만기 확인 후 무료로 알려드려요.</p>
+            <div class="ex-unknown-grid">
+              <label class="ex-field"><span>성함</span><input type="text" id="exName" autocomplete="name" placeholder="예: 홍길동"></label>
+              <label class="ex-field"><span>생년월일 6자리</span><input type="text" id="exBirth" inputmode="numeric" maxlength="6" placeholder="예: 830701"></label>
+              <label class="ex-field wide"><span>대략적인 설치 주소</span><input type="text" id="exAddr" autocomplete="street-address" placeholder="예: 천안시 서북구 OO로 (동까지만)"></label>
+            </div>
+          </div>
+        </div>
+        <div class="ex-fields wide" data-ex-pane="exact" hidden>
+          <label class="ex-field wide"><span>만기 년·월 (아는 경우)</span>
+            <span class="ex-ym">
+              <select id="exYear" aria-label="만기 연도"><option value="">년</option></select>
+              <select id="exMonthSel" aria-label="만기 월"><option value="">월</option></select>
+            </span>
+          </label>
+        </div>
+        <p class="ex-preview wide" id="exPreview">설치한 년·월과 약정만 고르면 예상 만기와 알림 시점을 바로 계산해 드립니다.</p>
         <label class="ex-field wide"><span>휴대폰 번호 *</span>
           <input type="tel" id="exPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
         </label>
@@ -21003,8 +21046,14 @@ body.report-mode > *:not(#reportPage){display:none !important}
         var typed = String($("pinName") ? $("pinName").value : "").trim();
         var ok = enterWithCode(v, typed);
         if (PIN_TARGET === "auto") {
-          if (!ok && !gateCodeKnownLocally(v)) hsdbTryLoginAuto(typed, v);
-          else if (ok) { try { hsdbSilentAuto(v, typed); } catch (eSA) {} }
+          if (ok) { try { hsdbSilentAuto(v, typed); } catch (eSA) {} return; }
+          var known = gateCodeKnownLocally(v);
+          if (!known) {
+            if (hsdbOn()) hsdbTryLoginAuto(typed, v);
+            else pinError("등록되지 않은 접속코드입니다. 코드를 다시 확인하거나 [가입 신청]을 이용해 주세요.");
+          } else {
+            pinError("이름과 접속코드가 일치하지 않습니다. 코드를 다시 확인해 주세요.");
+          }
           return;
         }
         /* 로컬에 없는 코드만 서버 DB에서 확인합니다. (알고 있는데 거절된 코드는 다시 묻지 않음) */
@@ -23354,7 +23403,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:02:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24486,21 +24535,97 @@ body.report-mode > *:not(#reportPage){display:none !important}
   /* ============================================================
      2026-12-13 · 내 인터넷 만기 무료 알림 (고객 신청 · 유지비 0원)
      ============================================================ */
+  var EXPIRY_MODE = "install";
+
+  function expiryYearOptions(fromY, toY) {
+    var yh = '<option value="">년</option>';
+    for (var i = fromY; i <= toY; i++) yh += '<option value="' + i + '">' + i + "년</option>";
+    return yh;
+  }
+  function expiryMonthOptions() {
+    var mh = '<option value="">월</option>';
+    for (var m = 1; m <= 12; m++) mh += '<option value="' + pad2(m) + '">' + m + "월</option>";
+    return mh;
+  }
+
   function expiryFillPickers() {
-    var ysel = $("exYear"), msel = $("exMonthSel");
-    if (ysel && !ysel.getAttribute("data-ready")) {
-      var y = new Date().getFullYear();
-      var yh = '<option value="">년</option>';
-      for (var i = y - 1; i <= y + 8; i++) yh += '<option value="' + i + '">' + i + "년</option>";
-      ysel.innerHTML = yh;
-      ysel.setAttribute("data-ready", "1");
+    var nowY = new Date().getFullYear();
+    [["exInstallYear", nowY - 12, nowY + 1], ["exYear", nowY - 1, nowY + 8]].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (el && !el.getAttribute("data-ready")) {
+        el.innerHTML = expiryYearOptions(pair[1], pair[2]);
+        el.setAttribute("data-ready", "1");
+      }
+    });
+    ["exInstallMonth", "exMonthSel"].forEach(function (id) {
+      var el = $(id);
+      if (el && !el.getAttribute("data-ready")) { el.innerHTML = expiryMonthOptions(); el.setAttribute("data-ready", "1"); }
+    });
+  }
+
+  /* 설치 년·월 + 약정 → 예상 만기월(개통일+약정-1일) 과 90일 전 알림월 */
+  function expiryCalc() {
+    var mode = EXPIRY_MODE;
+    if (mode === "exact") {
+      var y = $("exYear") ? String($("exYear").value || "") : "";
+      var m = $("exMonthSel") ? String($("exMonthSel").value || "") : "";
+      if (!y || !m) return null;
+      return { month: y + "-" + m, from: "exact", years: 0, install: "" };
     }
-    if (msel && !msel.getAttribute("data-ready")) {
-      var mh = '<option value="">월</option>';
-      for (var m = 1; m <= 12; m++) mh += '<option value="' + pad2(m) + '">' + m + "월</option>";
-      msel.innerHTML = mh;
-      msel.setAttribute("data-ready", "1");
+    var ty0 = String($("exTerm") ? $("exTerm").value : "3");
+    if (ty0 === "0") return { month: "", from: "unknown", years: 3, install: "" };
+    var iy = Number($("exInstallYear") ? $("exInstallYear").value : 0);
+    var im = Number($("exInstallMonth") ? $("exInstallMonth").value : 0);
+    if (!(iy > 2000 && im >= 1 && im <= 12)) return null;
+    var ty = Number(ty0) || 3;
+    var known = ty === 5;
+    var years = known ? 5 : 3;
+    var idx = (iy * 12 + (im - 1)) + 12 * years - 1;
+    var ey = Math.floor(idx / 12), em = (idx % 12) + 1;
+    var expiryEnd = new Date(ey, em, 0);
+    var alertAt = new Date(expiryEnd.getTime() - 90 * 86400000);
+    return {
+      month: ey + "-" + pad2(em), from: "install", years: years, known: known,
+      install: iy + "-" + pad2(im),
+      expiryLabel: ey + "년 " + em + "월 말",
+      alertLabel: alertAt.getFullYear() + "년 " + (alertAt.getMonth() + 1) + "월"
+    };
+  }
+
+  function expiryUpdatePreview() {
+    var el = $("exPreview");
+    if (!el) return;
+    var r = expiryCalc();
+    if (!r) {
+      el.textContent = EXPIRY_MODE === "install"
+        ? "설치한 년·월과 약정만 고르면 예상 만기와 알림 시점을 바로 계산해 드립니다."
+        : "만기 년·월을 고르면 알림 시점을 계산해 드립니다.";
+      return;
     }
+    if (r.from === "unknown") {
+      el.innerHTML = "약정을 모르셔도 괜찮아요. 위에 <b>성함·생년월일·대략적인 주소</b>를 남겨 주시면 본사에서 확인해 <b>만기 90일 전</b>에 알려드립니다.";
+      return;
+    }
+    if (r.from === "exact") {
+      el.innerHTML = "만기 <b>" + esc(r.month.replace("-", "년 ") + "월") + "</b> 기준으로 만기 90일 전과 30일 전에 문자로 알려드려요.";
+      return;
+    }
+    el.innerHTML = "설치 " + esc(r.install.replace("-", "년 ") + "월") + " · " + (r.known ? r.years + "년 약정" : "3년 기준") +
+      " → 예상 만기 <b>" + esc(r.expiryLabel) + "</b><br>알림 문자는 <b>" + esc(r.alertLabel) + " 말</b>에 보내드려요.";
+  }
+
+  function expirySetMode(mode) {
+    EXPIRY_MODE = mode === "exact" ? "exact" : "install";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ex-mode]"), function (b) {
+      var on = b.getAttribute("data-ex-mode") === EXPIRY_MODE;
+      if (b.classList) b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ex-pane]"), function (pn) {
+      pn.hidden = pn.getAttribute("data-ex-pane") !== EXPIRY_MODE;
+    });
+    syncExpiryUnknown();
+    expiryUpdatePreview();
   }
 
   function exMsg(text, tone) {
@@ -24513,10 +24638,18 @@ body.report-mode > *:not(#reportPage){display:none !important}
   function submitExpiryAlert(e) {
     if (e && e.preventDefault) e.preventDefault();
     var phone = digits(String($("exPhone") ? $("exPhone").value : ""));
-    var y = $("exYear") ? String($("exYear").value || "") : "";
-    var m = $("exMonthSel") ? String($("exMonthSel").value || "") : "";
     var email = $("exEmail") ? String($("exEmail").value || "").trim() : "";
-    if (!y || !m) { exMsg("약정 만기 년·월을 골라 주세요.", "err"); return; }
+    var calc = expiryCalc();
+    if (!calc) { exMsg(EXPIRY_MODE === "install" ? "설치한 년·월을 골라 주세요. 모르시면 약정에서 [잘 모름]을 골라 주세요." : "만기 년·월을 골라 주세요.", "err"); return; }
+    var unknown = calc.from === "unknown";
+    var exName = $("exName") ? String($("exName").value || "").trim() : "";
+    var exBirth = digits(String($("exBirth") ? $("exBirth").value : ""));
+    var exAddr = $("exAddr") ? String($("exAddr").value || "").trim() : "";
+    if (unknown) {
+      if (!exName) { exMsg("성함을 입력해 주세요.", "err"); return; }
+      if (exBirth && exBirth.length !== 6) { exMsg("생년월일 6자리를 정확히 입력해 주세요. (예: 830701)", "err"); return; }
+      if (!exBirth && !exAddr) { exMsg("생년월일 6자리나 대략적인 주소 중 하나는 알려 주세요.", "err"); return; }
+    }
     if (phone.length < 9 || phone.length > 12) { exMsg("휴대폰 번호를 정확히 입력해 주세요.", "err"); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { exMsg("이메일 주소를 다시 확인해 주세요.", "err"); return; }
     if ($("exAgree") && !$("exAgree").checked) { exMsg("알림을 받으시려면 아래 동의에 체크해 주세요.", "err"); return; }
@@ -24528,7 +24661,17 @@ body.report-mode > *:not(#reportPage){display:none !important}
     };
     if (!hsdbOn()) { closeBtn(); exMsg("지금은 신청을 저장하지 못했습니다. 1833-8859로 전화 주시면 바로 등록해 드립니다.", "err"); return; }
     hsdbCall("hs_expiry_submit", {
-      p_row: { phone: phone, carrier: $("exCarrier") ? String($("exCarrier").value || "") : "", expires_month: y + "-" + m, email: email }
+      p_row: {
+        phone: phone,
+        carrier: $("exCarrier") ? String($("exCarrier").value || "") : "",
+        expires_month: unknown ? "" : calc.month,
+        email: email,
+        install_month: calc.install || null,
+        term_years: calc.from === "install" ? calc.years : null,
+        input_mode: calc.from,
+        customer_name: unknown ? exName : null,
+        memo: unknown ? ("생년월일 " + (exBirth || "-") + " · 주소 " + (exAddr || "-")) : null
+      }
     }).then(function (res) {
       if (!res || !res.ok) {
         closeBtn();
@@ -24536,6 +24679,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         exMsg(why === "month_too_old" ? "이미 지난 만기는 등록할 수 없습니다. 다음 만기일을 넣어 주세요."
           : why === "rate_limited" ? "잠시 뒤에 다시 신청해 주세요."
           : why === "email_invalid" ? "이메일 주소를 다시 확인해 주세요."
+          : why === "name_required" ? "성함을 입력해 주세요."
           : why === "phone_invalid" ? "휴대폰 번호를 정확히 입력해 주세요."
           : "신청을 저장하지 못했습니다. 1833-8859로 전화 주시면 바로 등록해 드립니다.", "err");
         return;
@@ -24544,7 +24688,12 @@ body.report-mode > *:not(#reportPage){display:none !important}
       if (form) {
         var done = document.createElement("div");
         done.className = "ex-done";
-        done.innerHTML = "✅ <b>무료 알림 신청이 접수됐습니다.</b><br>" + y + "년 " + Number(m) + "월 만기 기준으로 <b>90일 전</b>과 <b>30일 전</b>에 문자로 알려드릴게요. (1833-8859)";
+        if (unknown) {
+          done.innerHTML = "✅ <b>무료 알림 신청이 접수됐습니다.</b><br>본사에서 약정·만기를 확인한 뒤 <b>만기 90일 전</b>에 문자로 알려드릴게요. 확인이 끝나면 먼저 연락드립니다. (1833-8859)";
+        } else {
+          var mm = calc.month.split("-");
+          done.innerHTML = "✅ <b>무료 알림 신청이 접수됐습니다.</b><br>" + mm[0] + "년 " + Number(mm[1]) + "월 만기 기준으로 <b>90일 전</b>과 <b>30일 전</b>에 문자로 알려드릴게요. (1833-8859)";
+        }
         form.parentNode.replaceChild(done, form);
       }
     }).catch(function () {
@@ -24553,9 +24702,24 @@ body.report-mode > *:not(#reportPage){display:none !important}
     });
   }
 
+  function syncExpiryUnknown() {
+    var box = $("exUnknown");
+    if (!box) return;
+    var unknown = EXPIRY_MODE === "install" && $("exTerm") && String($("exTerm").value) === "0";
+    box.hidden = !unknown;
+  }
+
   function wireExpiryAlert() {
     expiryFillPickers();
     if ($("expiryForm")) $("expiryForm").addEventListener("submit", submitExpiryAlert);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ex-mode]"), function (b) {
+      b.addEventListener("click", function () { expirySetMode(b.getAttribute("data-ex-mode")); });
+    });
+    ["exInstallYear", "exInstallMonth", "exTerm", "exYear", "exMonthSel"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("change", function () { syncExpiryUnknown(); expiryUpdatePreview(); });
+    });
+    expirySetMode("install");
   }
 
   /* ============================================================
@@ -24613,14 +24777,17 @@ body.report-mode > *:not(#reportPage){display:none !important}
     }
     var mk = function (r, tone) {
       var d = expiryAlertDaysLeft(r);
-      var label = d < 0 ? "만기 지남" : (d === 0 ? "오늘 만기" : "만기 " + d + "일 전");
+      var unknownMonth = !r.month;
+      var label = unknownMonth ? "만기 미확인" : (d < 0 ? "만기 지남" : (d === 0 ? "오늘 만기" : "만기 " + d + "일 전"));
       return '<div class="exp-alert" data-alert="' + esc(r.id) + '" data-phone="' + esc(r.phone) + '">' +
         '<div class="exp-alert-top"><span class="exp-dday" data-tone="' + (tone || (d <= 30 ? "hot" : "soon")) + '">' + esc(label) + "</span>" +
           "<b>" + esc(r.name || "이름 없음") + "</b>" +
           (r.carrier ? '<span class="exp-carrier">' + esc(r.carrier) + "</span>" : "") +
           (r.sent_90 || r.sent_30 ? '<span class="exp-sent">문자 보냄</span>' : "") +
         "</div>" +
-        '<p class="exp-alert-meta">만기 ' + esc(String(r.month || "").replace("-", ".")) + " · " + esc(r.phone) + (r.email ? " · " + esc(r.email) : "") + "</p>" +
+        '<p class="exp-alert-meta">만기 ' + esc(r.month ? String(r.month).replace("-", ".") : "본사 확인 필요") + (r.install_month ? " · 설치 " + esc(String(r.install_month).replace("-", ".")) : "") + (r.term_years ? " · " + esc(r.term_years) + "년 약정" : (r.input_mode === "install" ? " · 3년 기준" : "")) + "</p>" +
+        '<p class="exp-alert-meta">' + esc(r.phone) + (r.email ? " · " + esc(r.email) : "") + "</p>" +
+        (r.memo ? '<p class="exp-alert-meta">' + esc(r.memo) + "</p>" : "") +
         '<div class="exp-alert-actions">' +
           '<a class="exp-sms" href="' + esc(expiryAlertSmsHref(r)) + '" data-sms-mark="' + esc(r.id) + '">📱 문자 보내기</a>' +
           '<a class="exp-call" href="tel:' + esc(r.phone) + '">전화</a>' +
