@@ -23403,7 +23403,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:30:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24578,7 +24578,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var im = Number($("exInstallMonth") ? $("exInstallMonth").value : 0);
     if (!(iy > 2000 && im >= 1 && im <= 12)) return null;
     var ty = Number(ty0) || 3;
-    var known = ty === 5;
+    var known = true;
     var years = known ? 5 : 3;
     var idx = (iy * 12 + (im - 1)) + 12 * years - 1;
     var ey = Math.floor(idx / 12), em = (idx % 12) + 1;
