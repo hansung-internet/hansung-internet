@@ -2411,7 +2411,7 @@ body{font-variant-numeric:tabular-nums}
 /* ---------- footer mode switch ---------- */
 .f-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)}
 .f-mode-label{font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
-.f-mode-seg{display:none}
+.f-mode-seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .f-mode-seg button{
   display:inline-flex;align-items:center;gap:5px;cursor:pointer;
   border:0;background:transparent;padding:6px 10px;border-radius:8px;
@@ -6329,7 +6329,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       <summary>
         <span class="fold-ic" aria-hidden="true">📄</span>
         <span class="fold-txt"><b>필수 구비서류</b><small>개인 · 개인사업자 · 법인 · 건물주 — 이것만 준비하시면 됩니다</small></span>
-        <span class="fold-cue" aria-hidden="true">펼치기</span>
+        <span class="fold-cue" aria-hidden="true"></span>
       </summary>
       <div class="fold-body">
 <div class="dg-cards">
@@ -6367,7 +6367,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       <summary>
         <span class="fold-ic" aria-hidden="true">💬</span>
         <span class="fold-txt"><b>자주 묻는 질문</b><small>설치 지역 · 통신사 비교 · 비용 · 서류 7가지</small></span>
-        <span class="fold-cue" aria-hidden="true">펼치기</span>
+        <span class="fold-cue" aria-hidden="true"></span>
       </summary>
       <div class="fold-body">
 <div class="faq reveal">
