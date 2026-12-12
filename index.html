@@ -18521,7 +18521,7 @@ body.is-work-mode #workHead{display:block}
     return '<Cell ss:StyleID="' + (style || "sNum") + '"><Data ss:Type="Number">' + String(Math.round(n * 100) / 100) + "</Data></Cell>";
   }
   function taxCellEmpty(style) { return '<Cell ss:StyleID="' + (style || "sTxt") + '"/>'; }
-  function taxXlRow(cells) { return "<Row>" + cells.join("") + "</Row>"; }
+  function taxXlRow(cells, height) { return "<Row" + (height ? ' ss:Height="' + height + '"' : "") + ">" + cells.join("") + "</Row>"; }
 
   var TAX_XL_STYLES = '<Styles>' +
     '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="맑은 고딕" ss:Size="10"/></Style>' +
@@ -18583,11 +18583,11 @@ body.is-work-mode #workHead{display:block}
 
     /* ---------- 시트 1 · 월별_손익요약 ---------- */
     var r1 = [];
-    r1.push(taxXlRow([taxCellSpan("한성정보통신 · 세무사 전달용 월별 입출금 정산", 4, "sTitle")]));
+    r1.push(taxXlRow([taxCellSpan("한성정보통신 · 세무사 전달용 월별 입출금 정산", 4, "sTitle")], 30));
     r1.push(taxXlRow([taxCellSpan(coLine, 4, "sSub")]));
     r1.push(taxXlRow([taxCellSpan("기준월 " + label + " · 작성일 " + todayYmd() + " · 금액 단위 원 · VAT는 항목별로 표시", 4, "sSub")]));
     r1.push(taxXlRow([taxCellSpan(" ", 4, "sSub")]));
-    r1.push(taxXlRow([taxCellS("구분", "sHdr"), taxCellS("항목", "sHdr"), taxCellS("건수", "sHdr"), taxCellS("금액(원)", "sHdr"), taxCellS("비고", "sHdr")]));
+    r1.push(taxXlRow([taxCellS("구분", "sHdr"), taxCellS("항목", "sHdr"), taxCellS("건수", "sHdr"), taxCellS("금액(원)", "sHdr"), taxCellS("비고", "sHdr")], 22));
     r1.push(taxSumRow("입금", "상부점 매출 공급가액 (A)", d.inc.length, incSupply, "상부점(파트너) 매출 · VAT 별도"));
     r1.push(taxSumRow("입금", "부가세 10%", "", incVat, "세금계산서 발행분"));
     r1.push(taxSumRow("입금", "입금·청구 합계 (A + 부가세)", "", incTotal, "상부점에 청구한 금액"));
@@ -18616,14 +18616,14 @@ body.is-work-mode #workHead{display:block}
 
     /* ---------- 시트 2 · 입금내역(상부점매출) ---------- */
     var r2 = [];
-    r2.push(taxXlRow([taxCellSpan("입금내역 (상부점 매출) — " + label, 12, "sTitle")]));
+    r2.push(taxXlRow([taxCellSpan("입금내역 (상부점 매출) — " + label, 12, "sTitle")], 30));
     r2.push(taxXlRow([taxCellSpan(coLine + " · 금액 단위 원 · 공급가액 기준(VAT 별도)", 12, "sSub")]));
     r2.push(taxXlRow([
       taxCellS("No", "sHdr"), taxCellS("정산월", "sHdr"), taxCellS("개통일", "sHdr"), taxCellS("입금일", "sHdr"),
       taxCellS("건명 (고객·통신사·상품)", "sHdr"), taxCellS("상부점명", "sHdr"), taxCellS("입금구분", "sHdr"),
       taxCellS("공급가액", "sHdr"), taxCellS("부가세", "sHdr"), taxCellS("합계(입금액)", "sHdr"),
       taxCellS("계산서 수신이메일", "sHdr"), taxCellS("입금상태", "sHdr"), taxCellS("진행상태", "sHdr")
-    ]));
+    ], 34));
     d.inc.forEach(function (r, i) {
       r2.push(taxXlRow([
         taxCellN(i + 1, "sNum"), taxCellS(r.month || "-", "sCenter"), taxCellS(r.installed || "-", "sCenter"),
@@ -18643,7 +18643,7 @@ body.is-work-mode #workHead{display:block}
 
     /* ---------- 시트 3 · 출금내역(하부점지급) ---------- */
     var r3 = [];
-    r3.push(taxXlRow([taxCellSpan("출금내역 (하부점 지급) — " + label, 16, "sTitle")]));
+    r3.push(taxXlRow([taxCellSpan("출금내역 (하부점 지급) — " + label, 16, "sTitle")], 30));
     r3.push(taxXlRow([taxCellSpan(coLine + " · 금액 단위 원 · 정산총액은 3.3% 공제 전 금액(VAT 별도)", 16, "sSub")]));
     r3.push(taxXlRow([
       taxCellS("No", "sHdr"), taxCellS("정산월", "sHdr"), taxCellS("지급일", "sHdr"), taxCellS("개통일", "sHdr"),
@@ -18651,7 +18651,7 @@ body.is-work-mode #workHead{display:block}
       taxCellS("정산총액", "sHdr"), taxCellS("소득세(3%)", "sHdr"), taxCellS("지방소득세(0.3%)", "sHdr"),
       taxCellS("원천징수합계(3.3%)", "sHdr"), taxCellS("세금계산서 부가세(10%)", "sHdr"), taxCellS("실지급액", "sHdr"),
       taxCellS("은행", "sHdr"), taxCellS("계좌번호", "sHdr"), taxCellS("예금주", "sHdr"), taxCellS("지급상태", "sHdr")
-    ]));
+    ], 38));
     d.exp.forEach(function (r, i) {
       r3.push(taxXlRow([
         taxCellN(i + 1, "sNum"), taxCellS(r.month || "-", "sCenter"), taxCellS(r.settleAt || "-", "sCenter"),
@@ -23300,7 +23300,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T00:55:00+09:00";
+  var BUILD_VERSION = "2026-12-13T01:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
