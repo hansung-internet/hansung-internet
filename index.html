@@ -4626,6 +4626,16 @@ body.report-mode > *:not(#reportPage){display:none !important}
 .ex-unknown-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ex-unknown-grid .ex-field.wide{grid-column:1 / -1}
 
+
+.ex-duo{grid-column:1 / -1;display:grid;gap:8px}
+@media (min-width:700px){ .ex-duo{grid-template-columns:1fr 1fr;align-items:start} }
+.ex-panel{padding:10px 11px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line)}
+.ex-panel.is-alt{background:#EFF6FF;border-color:#BFDBFE}
+.ex-panel-t{margin:0 0 6px;font-size:11.6px;font-weight:900;color:var(--ink)}
+.ex-panel-note{margin:0 0 6px;font-size:10.8px;line-height:1.5;color:var(--muted);font-weight:700}
+.ex-panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ex-panel-grid .ex-field.wide{grid-column:1 / -1}
+
 </style>
 </head>
 <body id="top">
@@ -5441,40 +5451,35 @@ body.report-mode > *:not(#reportPage){display:none !important}
             <option>KT스카이라이프</option><option>LG헬로비전</option><option>모름</option>
           </select>
         </label>
-        <div class="ex-mode wide" role="group" aria-label="만기 계산 방법">
-          <button type="button" class="ex-mode-btn is-on" data-ex-mode="install" aria-pressed="true">설치한 년·월로 계산</button>
-          <button type="button" class="ex-mode-btn" data-ex-mode="exact" aria-pressed="false">만기일을 정확히 알아요</button>
-        </div>
-        <div class="ex-fields wide" data-ex-pane="install" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <label class="ex-field"><span>설치(개통)한 년·월</span>
-            <span class="ex-ym">
-              <select id="exInstallYear" aria-label="설치 연도"><option value="">년</option></select>
-              <select id="exInstallMonth" aria-label="설치 월"><option value="">월</option></select>
-            </span>
-          </label>
-          <label class="ex-field"><span>약정 기간</span>
-            <select id="exTerm" aria-label="약정 기간">
-              <option value="3">3년 약정</option>
-              <option value="5">5년 약정</option>
-              <option value="0">잘 모름</option>
-            </select>
-          </label>
-          <div class="ex-unknown wide" id="exUnknown" hidden>
-            <p class="ex-unknown-note">설치 시점을 모르셔도 <b>성함·생년월일·대략적인 주소</b>만 주시면 본사에서 약정·만기 확인 후 무료로 알려드려요.</p>
-            <div class="ex-unknown-grid">
+        <div class="ex-duo wide">
+          <div class="ex-panel">
+            <p class="ex-panel-t">① 설치 시점을 아는 분</p>
+            <div class="ex-panel-grid">
+              <label class="ex-field"><span>설치(개통)한 년·월</span>
+                <span class="ex-ym">
+                  <select id="exInstallYear" aria-label="설치 연도"><option value="">년</option></select>
+                  <select id="exInstallMonth" aria-label="설치 월"><option value="">월</option></select>
+                </span>
+              </label>
+              <label class="ex-field"><span>약정 기간</span>
+                <select id="exTerm" aria-label="약정 기간">
+                  <option value="3">3년 약정</option>
+                  <option value="5">5년 약정</option>
+                  <option value="0">잘 모름</option>
+                </select>
+              </label>
+            </div>
+            <p class="ex-panel-note">설치 년도만 알면 3년·5년 약정으로 만기를 계산해 드려요.</p>
+          </div>
+          <div class="ex-panel is-alt">
+            <p class="ex-panel-t">② 설치 시점을 모르는 분</p>
+            <p class="ex-panel-note">성함·생년월일·대략적인 주소만 주시면 본사에서 약정·만기를 확인해 무료로 알려드려요.</p>
+            <div class="ex-panel-grid">
               <label class="ex-field"><span>성함</span><input type="text" id="exName" autocomplete="name" placeholder="예: 홍길동"></label>
               <label class="ex-field"><span>생년월일 6자리</span><input type="text" id="exBirth" inputmode="numeric" maxlength="6" placeholder="예: 830701"></label>
               <label class="ex-field wide"><span>대략적인 설치 주소</span><input type="text" id="exAddr" autocomplete="street-address" placeholder="예: 천안시 서북구 OO로 (동까지만)"></label>
             </div>
           </div>
-        </div>
-        <div class="ex-fields wide" data-ex-pane="exact" hidden>
-          <label class="ex-field wide"><span>만기 년·월 (아는 경우)</span>
-            <span class="ex-ym">
-              <select id="exYear" aria-label="만기 연도"><option value="">년</option></select>
-              <select id="exMonthSel" aria-label="만기 월"><option value="">월</option></select>
-            </span>
-          </label>
         </div>
         <p class="ex-preview wide" id="exPreview">설치한 년·월과 약정만 고르면 예상 만기와 알림 시점을 바로 계산해 드립니다.</p>
         <label class="ex-field wide"><span>휴대폰 번호 *</span>
@@ -23403,7 +23408,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:45:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:58:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24565,13 +24570,9 @@ body.report-mode > *:not(#reportPage){display:none !important}
 
   /* 설치 년·월 + 약정 → 예상 만기월(개통일+약정-1일) 과 90일 전 알림월 */
   function expiryCalc() {
-    var mode = EXPIRY_MODE;
-    if (mode === "exact") {
-      var y = $("exYear") ? String($("exYear").value || "") : "";
-      var m = $("exMonthSel") ? String($("exMonthSel").value || "") : "";
-      if (!y || !m) return null;
-      return { month: y + "-" + m, from: "exact", years: 0, install: "" };
-    }
+    var yx = $("exYear") ? String($("exYear").value || "") : "";
+    var mx = $("exMonthSel") ? String($("exMonthSel").value || "") : "";
+    if (yx && mx) return { month: yx + "-" + mx, from: "exact", years: 0, install: "" };
     var ty0 = String($("exTerm") ? $("exTerm").value : "3");
     if (ty0 === "0") return { month: "", from: "unknown", years: 3, install: "" };
     var iy = Number($("exInstallYear") ? $("exInstallYear").value : 0);
@@ -24597,9 +24598,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     if (!el) return;
     var r = expiryCalc();
     if (!r) {
-      el.textContent = EXPIRY_MODE === "install"
-        ? "설치한 년·월과 약정만 고르면 예상 만기와 알림 시점을 바로 계산해 드립니다."
-        : "만기 년·월을 고르면 알림 시점을 계산해 드립니다.";
+      el.innerHTML = "① 설치 년·월을 아시면 <b>예상 만기와 알림 시점</b>을 바로 계산해 드리고, ② 모르시면 성함·생년월일·주소로 <b>본사에서 확인</b>해 드립니다.";
       return;
     }
     if (r.from === "unknown") {
@@ -24624,7 +24623,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
     Array.prototype.forEach.call(document.querySelectorAll("[data-ex-pane]"), function (pn) {
       pn.hidden = pn.getAttribute("data-ex-pane") !== EXPIRY_MODE;
     });
-    syncExpiryUnknown();
     expiryUpdatePreview();
   }
 
@@ -24640,8 +24638,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var phone = digits(String($("exPhone") ? $("exPhone").value : ""));
     var email = $("exEmail") ? String($("exEmail").value || "").trim() : "";
     var calc = expiryCalc();
-    if (!calc) { exMsg(EXPIRY_MODE === "install" ? "설치한 년·월을 골라 주세요. 모르시면 약정에서 [잘 모름]을 골라 주세요." : "만기 년·월을 골라 주세요.", "err"); return; }
-    var unknown = calc.from === "unknown";
+    if (!calc) { exMsg("① 설치 년·월을 고르시거나, ② 모르시면 성함·생년월일(또는 주소)을 적어 주세요.", "err"); return; }
+    var unknown = calc.from === "unknown" || !calc.month;
     var exName = $("exName") ? String($("exName").value || "").trim() : "";
     var exBirth = digits(String($("exBirth") ? $("exBirth").value : ""));
     var exAddr = $("exAddr") ? String($("exAddr").value || "").trim() : "";
@@ -24712,14 +24710,12 @@ body.report-mode > *:not(#reportPage){display:none !important}
   function wireExpiryAlert() {
     expiryFillPickers();
     if ($("expiryForm")) $("expiryForm").addEventListener("submit", submitExpiryAlert);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-ex-mode]"), function (b) {
-      b.addEventListener("click", function () { expirySetMode(b.getAttribute("data-ex-mode")); });
-    });
     ["exInstallYear", "exInstallMonth", "exTerm", "exYear", "exMonthSel"].forEach(function (id) {
       var el = $(id);
-      if (el) el.addEventListener("change", function () { syncExpiryUnknown(); expiryUpdatePreview(); });
+      if (el) el.addEventListener("change", expiryUpdatePreview);
+      if (el) el.addEventListener("input", expiryUpdatePreview);
     });
-    expirySetMode("install");
+    expiryUpdatePreview();
   }
 
   /* ============================================================
