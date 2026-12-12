@@ -11563,7 +11563,7 @@ body.is-work-mode #workHead{display:block}
     return {
       kind: kind,
       brand: key,
-      doc: qpSohoDoc(d, docTitle, qpWifiName(key)),
+      doc: qpSohoDoc(d, docTitle, qpWifiName(key), isOffice ? "인터넷 (오피스넷)" : ""),
       theme: kind === "corp" ? key : "soho",
       carrier: isOffice ? "기업 오피스넷" : "소호·기업",
       plan: "신규 가입",
@@ -11827,7 +11827,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* SOHO·기업 품목 — 소호 엔진이 계산한 행을 그대로 옮긴다 */
-  function qpSohoDoc(d, titleText, wifiName) {
+  function qpSohoDoc(d, titleText, wifiName, inetLabel) {
     var rows = [];
     function unitOf(name) {
       if (/인터넷|결제안심|기업전화|오피스넷/.test(name)) return "회선";
@@ -11840,7 +11840,8 @@ body.is-work-mode #workHead{display:block}
     function isInet(x) { return /^(인터넷|추가\(고정IP\))/.test(x.name); }
     d.rows.filter(isInet).forEach(function (x) {
       var sp = qpSplitService(x.name);
-      rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
+      var nm = (inetLabel && sp.name === "인터넷") ? inetLabel : sp.name;
+      rows.push(qpDocRow(nm, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
     });
     rows.push(qpDocRow(wifiName || "GIGA WIFI", "EA", "", SOHO.inetQty, "3년 약정 무상임대"));
     d.rows.filter(function (x) { return !isInet(x); }).forEach(function (x) {
@@ -22281,7 +22282,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T18:05:00+09:00";
+  var BUILD_VERSION = "2026-12-12T18:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
