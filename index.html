@@ -23491,7 +23491,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T05:42:00+09:00";
+  var BUILD_VERSION = "2026-12-13T05:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27122,8 +27122,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       "</article>";
     }).join("");
 
-    try { if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(pickHost); } catch (eB) {}
-    try { if (typeof hydrateBrandSlots === "function") hydrateBrandSlots(listHost); } catch (eC) {}
+    try { if (typeof hydrateBrandMarks === "function") hydrateBrandMarks(); } catch (eB) {}
     [pickHost, listHost].forEach(function (host) {
       Array.prototype.forEach.call(host.querySelectorAll("[data-ra-consult]"), function (b) {
         b.addEventListener("click", function () { platformConsult(cat.key, b.getAttribute("data-ra-consult")); });
