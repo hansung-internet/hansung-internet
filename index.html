@@ -1405,6 +1405,21 @@ body.modal-open{overflow:hidden}
 .hsdb-kpi div{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .hsdb-kpi b{display:block;font-family:var(--font-num);font-size:15px;font-weight:900;color:var(--ink)}
 .hsdb-kpi span{display:block;margin-top:1px;font-size:9.6px;font-weight:800;color:var(--muted)}
+/* 세무사 전달용 월별 입출금 엑셀 카드 */
+.taxxl-card{margin-top:12px;padding:14px 15px;border-radius:14px;border:1px solid color-mix(in srgb,var(--brand) 34%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface))}
+.taxxl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.taxxl-head b{font-size:12.4px;font-weight:900;letter-spacing:-.02em}
+.taxxl-head span{font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand) 9%,var(--surface));color:var(--brand-strong)}
+.taxxl-desc{margin:7px 0 0;font-size:10.6px;line-height:1.65;color:var(--muted)}
+.taxxl-row{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;margin-top:10px}
+.taxxl-row select{flex:1 1 150px;min-width:132px;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;font-weight:800}
+.taxxl-btn{flex:1 1 260px;min-height:42px;padding:10px 14px;border-radius:10px;border:1px solid var(--brand-strong);background:var(--brand);color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 22px -16px rgba(229,70,26,.9)}
+.taxxl-btn:hover{background:var(--brand-strong)}
+.taxxl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-top:10px}
+.taxxl-kpi div{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.taxxl-kpi b{display:block;font-family:var(--font-num);font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.taxxl-kpi span{display:block;margin-top:1px;font-size:9.6px;font-weight:800;color:var(--muted)}
+.taxxl-note{margin-top:8px;font-size:10.2px;line-height:1.6;color:var(--muted)}
 .admin-lead-tools{display:grid;gap:6px}
 .partner-list{display:grid;gap:7px;margin-top:10px}
 .partner-card{padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
@@ -5928,6 +5943,22 @@ body.is-work-mode #workHead{display:block}
         </div>
         <p class="admin-note" id="adminPayoutNote"></p>
         <p class="admin-note" id="adminClawbackNote"></p>
+        <!-- 📊 세무사 전달용 월별 입출금 정산 엑셀 (본사 전용 · 고객·협력점·파트너 화면 비노출) -->
+        <div class="taxxl-card" id="taxSettleCard">
+          <div class="taxxl-head">
+            <b>📊 세무사 전달용 월별 입출금 정산 엑셀</b>
+            <span>본사 전용 · 시트 3개</span>
+          </div>
+          <p class="taxxl-desc">월을 고르고 버튼 한 번이면 세무사에게 <b>그대로 전달할 수 있는 엑셀(.xls)</b>이 내려받아집니다.
+            <b>① 월별 손익요약 ② 입금내역(상부점 매출) ③ 출금내역(하부점 지급)</b> 세 시트에 천 단위 쉼표·합계 행이 들어가고,
+            3.3% 원천징수는 <b>소득세 3% / 지방소득세 0.3%</b>로 나눠 적습니다.</p>
+          <div class="taxxl-row">
+            <select id="taxMonthSelect" aria-label="세무사 엑셀 기준 월 선택"></select>
+            <button type="button" class="taxxl-btn" id="taxSettleXls">📊 세무사 전달용 월별 입출금 엑셀(.xls) 받기</button>
+          </div>
+          <div class="taxxl-kpi" id="taxSettleKpi"></div>
+          <p class="taxxl-note" id="taxSettleMsg">정산 기록이 쌓이면 월별로 자동 집계됩니다.</p>
+        </div>
         <div class="lead-stats" id="adminLeadStats"></div>
         <div class="lead-list" id="adminLeadList"></div>
         <div class="admin-io">
@@ -5984,6 +6015,7 @@ body.is-work-mode #workHead{display:block}
           파트너 × 상품별로 접수·완료·받을 금액·미수금을 한 표에서 보고, <b>거래명세표 · 홈택스용 계산서 CSV</b>까지 준비합니다.
           접수 건의 파트너·정산금은 <b>접수·정산 감독</b> 탭에서도 고칠 수 있습니다.
         </p>
+        <p class="admin-note" style="margin-top:2px">📊 세무사에게 낼 <b>월별 입출금 엑셀</b>은 <b>[접수·정산 감독]</b> 탭 맨 위의 <b>세무사 전달용 월별 입출금 정산 엑셀</b>에서 월을 골라 한 번에 받습니다. <button type="button" class="admin-io-btn" data-tax-jump="1" style="margin-left:4px">그 화면으로 가기</button></p>
         <div class="settle-dock" id="adminSettleDock"></div>
         <div class="up-kpi" id="upstreamStats"></div>
         <p class="admin-note" id="upstreamNote"></p>
@@ -16254,6 +16286,7 @@ body.is-work-mode #workHead{display:block}
 
   function renderAdminLeads() {
     renderAdminLeadFilters();
+    try { renderTaxSettleCard(); } catch (eTax) {}
     try { renderAdminSummaryBar(); } catch (e0) {}
     if ($("adminPayoutNote")) {
       var pn = (CONFIG.policy || {}).payoutNote || "";
@@ -18322,6 +18355,434 @@ body.is-work-mode #workHead{display:block}
     var s = upstreamSummary();
     rows.push(["합계", "", "", s.total, s.done, s.due, s.paid, s.left, ""]);
     return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+  }
+
+  /* ============================================================
+     📊 세무사 전달용 월별 입출금 정산 엑셀 (.xls · SpreadsheetML 멀티시트)
+     · 시트 1 월별_손익요약 / 시트 2 입금내역(상부점매출) / 시트 3 출금내역(하부점지급)
+     · 3.3% 원천징수는 소득세 3% + 지방소득세 0.3%로 분리하고,
+       두 금액의 합을 사이트의 실지급액(fee − payout)과 1원까지 일치시킵니다.
+     ============================================================ */
+  var TAX_SETTLE_MONTH = "";
+
+  /* 여러 날짜 표기(YYYY-MM-DD · YY.MM.DD hh:mm · 밀리초 타임스탬프)를 YYYY-MM-DD로 */
+  function taxYmd(v) {
+    if (v == null || v === "") return "";
+    var s = String(v).trim();
+    if (/^\d{11,13}$/.test(s)) {
+      var ms = Number(s);
+      if (!isFinite(ms) || ms <= 0) return "";
+      if (ms < 100000000000) ms = ms * 1000;
+      var d = new Date(ms);
+      if (!isFinite(d.getTime())) return "";
+      return ymdOf(d);
+    }
+    var m = /^(\d{4})[-.\/년\s]+(\d{1,2})[-.\/월\s]+(\d{1,2})/.exec(s);
+    if (m) return m[1] + "-" + pad2(Number(m[2])) + "-" + pad2(Number(m[3]));
+    var m2 = /^(\d{2})\.(\d{1,2})\.(\d{1,2})/.exec(s);
+    if (m2) return "20" + pad2(m2[1]) + "-" + pad2(Number(m2[2])) + "-" + pad2(Number(m2[3]));
+    return "";
+  }
+
+  function taxPartnerOfLead(l) {
+    if (!l) return null;
+    var list = PARTNERS || [];
+    var id = String(l.agentId || "").trim();
+    var code = String(l.agentCode || "").trim();
+    var name = String(l.agentName || "").trim();
+    var i;
+    if (id) for (i = 0; i < list.length; i++) if (list[i] && String(list[i].id) === id) return list[i];
+    if (code) for (i = 0; i < list.length; i++) if (list[i] && String(list[i].code || "") === code) return list[i];
+    if (name) for (i = 0; i < list.length; i++) if (list[i] && String(list[i].name || "").trim() === name) return list[i];
+    return null;
+  }
+
+  function taxUpstreamEmailOf(l) {
+    var id = String((l && l.upstreamId) || "");
+    if (!id) return "";
+    try { return String(taxInfoOf("upstream", id).email || ""); } catch (e) { return ""; }
+  }
+
+  function taxTitleOfLead(l) {
+    if (!l) return "";
+    return [String(l.customerName || "").trim(), String(l.carrier || "").trim(), String(l.detail || "").trim()]
+      .filter(function (x) { return !!x; }).join(" · ");
+  }
+
+  function taxWithholdSplit(l) {
+    var gross = Math.max(0, Math.round(num(l && l.fee)));
+    var mode = taxModeOfLead(l);
+    var payout = Math.max(0, Math.round(payoutOfLead(l)));
+    if (mode === "tax_invoice") {
+      return { mode: mode, gross: gross, income: 0, local: 0, withheld: 0, vat: Math.max(0, payout - gross), payout: payout };
+    }
+    var withheld = Math.max(0, gross - payout);
+    var income = Math.min(withheld, Math.round(gross * 0.03));
+    var local = Math.max(0, withheld - income);
+    return { mode: mode, gross: gross, income: income, local: local, withheld: withheld, vat: 0, payout: payout };
+  }
+
+  /* 선택 월(또는 all)의 입금·출금 행과 집계 */
+  function taxSettleData(month) {
+    month = String(month || "all");
+    var inc = [], exp = [], months = {};
+    var info = { noUpstream: 0, excluded: 0, notOpened: 0 };
+    function addMonth(ymd) { if (ymd) months[ymd.slice(0, 7)] = 1; }
+
+    LEADS.forEach(function (l) {
+      if (!l) return;
+      var status = String(l.status || "");
+      var inst = taxYmd(l.installedAt);
+      var paidAt = taxYmd(l.upstreamPaidAt);
+      var settleAt = taxYmd(l.settledAt);
+      var at = taxYmd(l.at);
+      var incDate = paidAt || inst || settleAt || at;
+      var expDate = settleAt || inst || at;
+      addMonth(incDate);
+      addMonth(expDate);
+      var cancelled = (status === "cancelled" || status === "clawback");
+      var done = (status === "opened" || status === "settled");
+      function inMonth(ymd) { return month === "all" || String(ymd).slice(0, 7) === month; }
+      if (cancelled && (inMonth(incDate) || inMonth(expDate))) info.excluded++;
+
+      var upFee = Math.max(0, Math.round(num(l.upstreamFee)));
+      if (upFee > 0) {
+        if (!cancelled && inMonth(incDate)) {
+          var vat = Math.round(upFee * 0.1);
+          var billIssued = false;
+          try { billIssued = !!(l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId))); } catch (eB) { billIssued = !!l.upstreamBillIssued; }
+          inc.push({
+            sortKey: incDate || "9999-99-99",
+            month: String(incDate).slice(0, 7),
+            installed: inst, paidAt: paidAt,
+            title: taxTitleOfLead(l),
+            upstream: upstreamLabelOf(l) || "(상부점 미지정)",
+            kind: billIssued ? "세금계산서" : "기타",
+            supply: upFee, vat: vat, total: upFee + vat,
+            email: taxUpstreamEmailOf(l),
+            paid: upstreamPaidOf(l),
+            status: statusLabel(status),
+            lead: l
+          });
+        }
+      } else if (!cancelled && done && inMonth(incDate)) {
+        info.noUpstream++;
+      }
+
+      var fee = Math.max(0, Math.round(num(l.fee)));
+      if (!fee || cancelled) return;
+      if (!done) { if (inMonth(expDate)) info.notOpened++; return; }
+      if (!inMonth(expDate)) return;
+      var p = taxPartnerOfLead(l);
+      var sp = taxWithholdSplit(l);
+      exp.push({
+        sortKey: expDate || "9999-99-99",
+        month: String(expDate).slice(0, 7),
+        settleAt: settleAt, installed: inst,
+        title: taxTitleOfLead(l),
+        partner: (p && p.name) || String(l.agentName || "").trim() || "본사 직접",
+        kind: sp.mode === "tax_invoice" ? "세금계산서(사업자)" : "3.3% 원천징수(개인)",
+        gross: sp.gross, income: sp.income, local: sp.local, withheld: sp.withheld, vat: sp.vat, payout: sp.payout,
+        bank: p ? String(p.bank || "") : "",
+        account: p ? String(p.account || "") : "",
+        holder: p ? String(p.holder || "") : "",
+        status: status === "settled" ? ("지급완료" + (settleAt ? " " + settleAt : "")) : "미지급",
+        settled: status === "settled",
+        lead: l
+      });
+    });
+
+    function byKey(a, b) {
+      if (a.sortKey === b.sortKey) return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
+      return a.sortKey < b.sortKey ? -1 : 1;
+    }
+    inc.sort(byKey);
+    exp.sort(byKey);
+    return { month: month, inc: inc, exp: exp, months: Object.keys(months).sort().reverse(), info: info };
+  }
+
+  /* ---------- SpreadsheetML 조각 ---------- */
+  var TAX_XL_BORDER = '<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9D5E1"/>' +
+    '<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9D5E1"/>' +
+    '<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9D5E1"/>' +
+    '<Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#C9D5E1"/>';
+
+  function taxXmlEsc(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+  }
+  function taxCellS(v, style) { return '<Cell ss:StyleID="' + (style || "sTxt") + '"><Data ss:Type="String">' + taxXmlEsc(v) + "</Data></Cell>"; }
+  function taxCellSpan(v, span, style) { return '<Cell ss:MergeAcross="' + span + '" ss:StyleID="' + (style || "sTxt") + '"><Data ss:Type="String">' + taxXmlEsc(v) + "</Data></Cell>"; }
+  function taxCellN(v, style) {
+    var n = Number(v);
+    if (!isFinite(n)) n = 0;
+    return '<Cell ss:StyleID="' + (style || "sNum") + '"><Data ss:Type="Number">' + String(Math.round(n * 100) / 100) + "</Data></Cell>";
+  }
+  function taxCellEmpty(style) { return '<Cell ss:StyleID="' + (style || "sTxt") + '"/>'; }
+  function taxXlRow(cells) { return "<Row>" + cells.join("") + "</Row>"; }
+
+  var TAX_XL_STYLES = '<Styles>' +
+    '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="맑은 고딕" ss:Size="10"/></Style>' +
+    '<Style ss:ID="sTitle"><Alignment ss:Vertical="Center"/><Font ss:FontName="맑은 고딕" ss:Size="15" ss:Bold="1" ss:Color="#0B1B2B"/></Style>' +
+    '<Style ss:ID="sSub"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="맑은 고딕" ss:Size="9" ss:Color="#475569"/></Style>' +
+    '<Style ss:ID="sHdr"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="9" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#16324F" ss:Pattern="Solid"/></Style>' +
+    '<Style ss:ID="sLbl"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#EEF3F8" ss:Pattern="Solid"/></Style>' +
+    '<Style ss:ID="sTxt"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10"/></Style>' +
+    '<Style ss:ID="sCenter"><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10"/></Style>' +
+    '<Style ss:ID="sNum"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10"/><NumberFormat ss:Format="#,##0"/></Style>' +
+    '<Style ss:ID="sPct"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10"/><NumberFormat ss:Format="0.0%"/></Style>' +
+    '<Style ss:ID="sTotTxt"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1"/><Interior ss:Color="#DCE8F3" ss:Pattern="Solid"/></Style>' +
+    '<Style ss:ID="sTotNum"><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders>' + TAX_XL_BORDER + '</Borders><Font ss:FontName="맑은 고딕" ss:Size="10" ss:Bold="1"/><Interior ss:Color="#DCE8F3" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0"/></Style>' +
+    '<Style ss:ID="sNote"><Alignment ss:Vertical="Top" ss:WrapText="1"/><Font ss:FontName="맑은 고딕" ss:Size="9" ss:Color="#475569"/></Style>' +
+    '<Style ss:ID="sWarn"><Alignment ss:Vertical="Top" ss:WrapText="1"/><Font ss:FontName="맑은 고딕" ss:Size="9" ss:Bold="1" ss:Color="#9A3412"/></Style>' +
+    "</Styles>";
+
+  function taxSumRow(gubun, item, count, amount, note, strong) {
+    return taxXlRow([
+      taxCellS(gubun, strong ? "sTotTxt" : "sLbl"),
+      taxCellS(item, strong ? "sTotTxt" : "sTxt"),
+      (count == null || count === "") ? taxCellEmpty(strong ? "sTotNum" : "sNum") : taxCellN(count, strong ? "sTotNum" : "sNum"),
+      (amount == null || amount === "") ? taxCellEmpty(strong ? "sTotNum" : "sNum") : taxCellN(amount, strong ? "sTotNum" : "sNum"),
+      taxCellS(note || "", strong ? "sTotTxt" : "sTxt")
+    ]);
+  }
+
+  function taxSheet(name, widths, rowsXml) {
+    var cols = widths.map(function (w) { return '<Column ss:Width="' + w + '"/>'; }).join("");
+    return '<Worksheet ss:Name="' + taxXmlEsc(name) + '">' +
+      '<Table ss:DefaultRowHeight="15">' + cols + rowsXml + "</Table>" +
+      '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">' +
+        '<PageSetup><Layout x:Orientation="Landscape"/></PageSetup>' +
+      "</WorksheetOptions>" +
+    "</Worksheet>";
+  }
+
+  function taxWorkbookXml(month) {
+    var d = taxSettleData(month);
+    var co = (CONFIG && CONFIG.company) || {};
+    var label = (month === "all" || !month) ? "전체 월 합산" : month;
+    var coLine = [String(co.name || "한성정보통신"),
+      co.bizNo ? "사업자번호 " + co.bizNo : "",
+      co.ceo ? "대표 " + co.ceo : "",
+      String(co.address || "")].filter(function (x) { return !!x; }).join(" · ");
+
+    function sumBy(list, key) { var t = 0; list.forEach(function (r) { t += num(r[key]); }); return t; }
+
+    var incSupply = sumBy(d.inc, "supply"), incVat = sumBy(d.inc, "vat"), incTotal = incSupply + incVat;
+    var incPaid = 0, incPaidCnt = 0, incOpenCnt = 0, incOpenAmt = 0;
+    d.inc.forEach(function (r) { if (r.paid) { incPaid += r.total; incPaidCnt++; } else { incOpenCnt++; incOpenAmt += r.total; } });
+    var expGross = sumBy(d.exp, "gross"), expIncome = sumBy(d.exp, "income"), expLocal = sumBy(d.exp, "local");
+    var expWht = sumBy(d.exp, "withheld"), expVat = sumBy(d.exp, "vat"), expPay = sumBy(d.exp, "payout");
+    var expPaidCnt = 0, expPaidAmt = 0, expOpenCnt = 0, expOpenAmt = 0;
+    d.exp.forEach(function (r) { if (r.settled) { expPaidCnt++; expPaidAmt += r.payout; } else { expOpenCnt++; expOpenAmt += r.payout; } });
+    var margin = incSupply - expGross;
+    var rate = incSupply > 0 ? margin / incSupply : 0;
+    var cashGap = incPaid - expPaidAmt;
+
+    /* ---------- 시트 1 · 월별_손익요약 ---------- */
+    var r1 = [];
+    r1.push(taxXlRow([taxCellSpan("한성정보통신 · 세무사 전달용 월별 입출금 정산", 4, "sTitle")]));
+    r1.push(taxXlRow([taxCellSpan(coLine, 4, "sSub")]));
+    r1.push(taxXlRow([taxCellSpan("기준월 " + label + " · 작성일 " + todayYmd() + " · 금액 단위 원 · VAT는 항목별로 표시", 4, "sSub")]));
+    r1.push(taxXlRow([taxCellSpan(" ", 4, "sSub")]));
+    r1.push(taxXlRow([taxCellS("구분", "sHdr"), taxCellS("항목", "sHdr"), taxCellS("건수", "sHdr"), taxCellS("금액(원)", "sHdr"), taxCellS("비고", "sHdr")]));
+    r1.push(taxSumRow("입금", "상부점 매출 공급가액 (A)", d.inc.length, incSupply, "상부점(파트너) 매출 · VAT 별도"));
+    r1.push(taxSumRow("입금", "부가세 10%", "", incVat, "세금계산서 발행분"));
+    r1.push(taxSumRow("입금", "입금·청구 합계 (A + 부가세)", "", incTotal, "상부점에 청구한 금액"));
+    r1.push(taxSumRow("입금", "├ 그중 입금완료", incPaidCnt, incPaid, "부가세 포함 · 실제 입금됨"));
+    r1.push(taxSumRow("입금", "└ 미입금", incOpenCnt, incOpenAmt, "부가세 포함 · 입금 대기"));
+    r1.push(taxSumRow("출금", "하부점 지급 정산총액 (B)", d.exp.length, expGross, "협력점 지급액 · 3.3% 공제 전 · VAT 별도"));
+    r1.push(taxSumRow("출금", "소득세 3%", "", expIncome, "원천징수 (개인·프리랜서)"));
+    r1.push(taxSumRow("출금", "지방소득세 0.3%", "", expLocal, "원천징수 (개인·프리랜서)"));
+    r1.push(taxSumRow("출금", "원천징수 합계 3.3%", "", expWht, "= 정산총액 − 실지급액"));
+    r1.push(taxSumRow("출금", "세금계산서 부가세 10%", "", expVat, "사업자 지급분"));
+    r1.push(taxSumRow("출금", "실지급액 합계 (C)", d.exp.length, expPay, "실제 송금액"));
+    r1.push(taxSumRow("출금", "├ 그중 지급완료", expPaidCnt, expPaidAmt, "정산완료 처리분"));
+    r1.push(taxSumRow("출금", "└ 미지급", expOpenCnt, expOpenAmt, "개통완료 · 정산 전"));
+    r1.push(taxSumRow("손익", "예상 마진 (A − B)", "", margin, "VAT 제외 · 상부점 공급가 − 하부점 정산총액", true));
+    r1.push(taxXlRow([taxCellS("손익", "sTotTxt"), taxCellS("마진율", "sTotTxt"), taxCellEmpty("sTotNum"),
+      '<Cell ss:StyleID="sPct"><Data ss:Type="Number">' + String(Math.round(rate * 1000) / 1000) + "</Data></Cell>",
+      taxCellS("예상 마진 ÷ (A)", "sTotTxt")]));
+    r1.push(taxSumRow("손익", "현금 차액 (입금완료 − 지급완료)", "", cashGap, "부가세 포함 현금 기준", true));
+    r1.push(taxSumRow("참고", "상부점 미지정 접수 (입금 제외)", d.info.noUpstream, "", "상부점 매출이 기록되지 않은 개통·정산 건"));
+    r1.push(taxSumRow("참고", "취소·환수 제외", d.info.excluded, "", "손익에서 빼고 집계했습니다"));
+    r1.push(taxSumRow("참고", "개통 전·진행중 (출금 제외)", d.info.notOpened, "", "지급 전 단계라 출금에서 빼고 집계했습니다"));
+    r1.push(taxXlRow([taxCellSpan(" ", 4, "sSub")]));
+    r1.push(taxXlRow([taxCellSpan("※ 3.3% 원천징수는 소득세 3% + 지방소득세 0.3%로 나눠 적었습니다. 두 금액의 합은 '정산총액 − 실지급액'과 1원까지 같습니다(끝전은 지방소득세에서 조정).", 4, "sNote")]));
+    r1.push(taxXlRow([taxCellSpan("※ 귀속월은 입금 = 실제 입금일, 출금 = 지급일(정산완료) 기준이고, 그 기록이 없으면 개통일이 속한 달로 넣었습니다.", 4, "sNote")]));
+    r1.push(taxXlRow([taxCellSpan("※ 세금계산서(사업자) 지급분은 실지급액 = 정산총액 + 부가세 10%, 개인·프리랜서는 실지급액 = 정산총액 − 3.3%입니다.", 4, "sNote")]));
+
+    /* ---------- 시트 2 · 입금내역(상부점매출) ---------- */
+    var r2 = [];
+    r2.push(taxXlRow([taxCellSpan("입금내역 (상부점 매출) — " + label, 12, "sTitle")]));
+    r2.push(taxXlRow([taxCellSpan(coLine + " · 금액 단위 원 · 공급가액 기준(VAT 별도)", 12, "sSub")]));
+    r2.push(taxXlRow([
+      taxCellS("No", "sHdr"), taxCellS("정산월", "sHdr"), taxCellS("개통일", "sHdr"), taxCellS("입금일", "sHdr"),
+      taxCellS("건명 (고객·통신사·상품)", "sHdr"), taxCellS("상부점명", "sHdr"), taxCellS("입금구분", "sHdr"),
+      taxCellS("공급가액", "sHdr"), taxCellS("부가세", "sHdr"), taxCellS("합계(입금액)", "sHdr"),
+      taxCellS("계산서 수신이메일", "sHdr"), taxCellS("입금상태", "sHdr"), taxCellS("진행상태", "sHdr")
+    ]));
+    d.inc.forEach(function (r, i) {
+      r2.push(taxXlRow([
+        taxCellN(i + 1, "sNum"), taxCellS(r.month || "-", "sCenter"), taxCellS(r.installed || "-", "sCenter"),
+        taxCellS(r.paidAt || "-", "sCenter"), taxCellS(r.title, "sTxt"), taxCellS(r.upstream, "sTxt"),
+        taxCellS(r.kind, "sCenter"), taxCellN(r.supply), taxCellN(r.vat), taxCellN(r.total),
+        taxCellS(r.email, "sTxt"), taxCellS(r.paid ? "입금완료" : "미입금", "sCenter"), taxCellS(r.status, "sCenter")
+      ]));
+    });
+    if (!d.inc.length) r2.push(taxXlRow([taxCellSpan("이 달에 상부점 입금(매출) 내역이 없습니다.", 12, "sNote")]));
+    r2.push(taxXlRow([
+      taxCellS("합계", "sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"),
+      taxCellS(d.inc.length + "건", "sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"),
+      taxCellN(incSupply, "sTotNum"), taxCellN(incVat, "sTotNum"), taxCellN(incTotal, "sTotNum"),
+      taxCellEmpty("sTotTxt"),
+      taxCellS("입금완료 " + fmt(incPaid) + "원 · 미입금 " + fmt(incOpenAmt) + "원", "sTotTxt"), taxCellEmpty("sTotTxt")
+    ]));
+
+    /* ---------- 시트 3 · 출금내역(하부점지급) ---------- */
+    var r3 = [];
+    r3.push(taxXlRow([taxCellSpan("출금내역 (하부점 지급) — " + label, 16, "sTitle")]));
+    r3.push(taxXlRow([taxCellSpan(coLine + " · 금액 단위 원 · 정산총액은 3.3% 공제 전 금액(VAT 별도)", 16, "sSub")]));
+    r3.push(taxXlRow([
+      taxCellS("No", "sHdr"), taxCellS("정산월", "sHdr"), taxCellS("지급일", "sHdr"), taxCellS("개통일", "sHdr"),
+      taxCellS("건명 (고객·통신사·상품)", "sHdr"), taxCellS("협력점명", "sHdr"), taxCellS("사업자/개인구분", "sHdr"),
+      taxCellS("정산총액", "sHdr"), taxCellS("소득세(3%)", "sHdr"), taxCellS("지방소득세(0.3%)", "sHdr"),
+      taxCellS("원천징수합계(3.3%)", "sHdr"), taxCellS("세금계산서 부가세(10%)", "sHdr"), taxCellS("실지급액", "sHdr"),
+      taxCellS("은행", "sHdr"), taxCellS("계좌번호", "sHdr"), taxCellS("예금주", "sHdr"), taxCellS("지급상태", "sHdr")
+    ]));
+    d.exp.forEach(function (r, i) {
+      r3.push(taxXlRow([
+        taxCellN(i + 1, "sNum"), taxCellS(r.month || "-", "sCenter"), taxCellS(r.settleAt || "-", "sCenter"),
+        taxCellS(r.installed || "-", "sCenter"), taxCellS(r.title, "sTxt"), taxCellS(r.partner, "sTxt"),
+        taxCellS(r.kind, "sCenter"), taxCellN(r.gross), taxCellN(r.income), taxCellN(r.local),
+        taxCellN(r.withheld), taxCellN(r.vat), taxCellN(r.payout),
+        taxCellS(r.bank, "sTxt"), taxCellS(r.account, "sCenter"), taxCellS(r.holder, "sTxt"),
+        taxCellS(r.status, "sCenter")
+      ]));
+    });
+    if (!d.exp.length) r3.push(taxXlRow([taxCellSpan("이 달에 하부점 지급(출금) 내역이 없습니다.", 16, "sNote")]));
+    r3.push(taxXlRow([
+      taxCellS("합계", "sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"),
+      taxCellS(d.exp.length + "건", "sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"),
+      taxCellN(expGross, "sTotNum"), taxCellN(expIncome, "sTotNum"), taxCellN(expLocal, "sTotNum"),
+      taxCellN(expWht, "sTotNum"), taxCellN(expVat, "sTotNum"), taxCellN(expPay, "sTotNum"),
+      taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"), taxCellEmpty("sTotTxt"),
+      taxCellS("지급완료 " + fmt(expPaidAmt) + "원 · 미지급 " + fmt(expOpenAmt) + "원", "sTotTxt")
+    ]));
+
+    return '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<?mso-application progid="Excel.Sheet"?>' +
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"' +
+      ' xmlns:o="urn:schemas-microsoft-com:office:office"' +
+      ' xmlns:x="urn:schemas-microsoft-com:office:excel"' +
+      ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"' +
+      ' xmlns:html="http://www.w3.org/TR/REC-html40">' +
+      '<DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">' +
+        '<Title>한성정보통신 세무사 전달용 월별 입출금 정산</Title>' +
+        '<Author>한성정보통신</Author>' +
+        '<Company>' + taxXmlEsc(co.name || "한성정보통신") + '</Company>' +
+        '<Created>' + new Date().toISOString().replace(/\.\d+Z$/, "Z") + '</Created>' +
+      '</DocumentProperties>' +
+      TAX_XL_STYLES +
+      taxSheet("월별_손익요약", [58, 258, 52, 110, 250], r1.join("")) +
+      taxSheet("입금내역(상부점매출)", [30, 58, 66, 66, 230, 120, 74, 84, 70, 84, 168, 62, 58], r2.join("")) +
+      taxSheet("출금내역(하부점지급)", [30, 58, 66, 66, 210, 110, 106, 84, 74, 88, 96, 92, 84, 62, 96, 70, 78], r3.join("")) +
+      "</Workbook>";
+  }
+
+  /* ---------- 화면(카드) · 내려받기 ---------- */
+  function taxSettleMonths() {
+    var list = taxSettleData("all").months.slice();
+    var nowYm = todayYmd().slice(0, 7);
+    if (list.indexOf(nowYm) === -1) list.push(nowYm);
+    list.sort().reverse();
+    return list;
+  }
+
+  function fillTaxMonthSelect() {
+    var sel = $("taxMonthSelect");
+    if (!sel) return "";
+    var list = taxSettleMonths();
+    if (!TAX_SETTLE_MONTH || (TAX_SETTLE_MONTH !== "all" && list.indexOf(TAX_SETTLE_MONTH) === -1)) {
+      TAX_SETTLE_MONTH = list.length ? list[0] : todayYmd().slice(0, 7);
+    }
+    var html = list.map(function (ym) {
+      var parts = String(ym).split("-");
+      return '<option value="' + taxXmlEsc(ym) + '">' + taxXmlEsc(parts[0] + "년 " + Number(parts[1]) + "월") + "</option>";
+    }).join("");
+    html += '<option value="all">전체 월 합산</option>';
+    if (sel.getAttribute("data-built") !== html) {
+      sel.innerHTML = html;
+      sel.setAttribute("data-built", html);
+    }
+    sel.value = TAX_SETTLE_MONTH;
+    if (String(sel.value) !== TAX_SETTLE_MONTH) {
+      sel.value = list.length ? list[0] : "all";
+      TAX_SETTLE_MONTH = String(sel.value);
+    }
+    return TAX_SETTLE_MONTH;
+  }
+
+  function renderTaxSettleCard() {
+    var sel = $("taxMonthSelect"), btn = $("taxSettleXls"), kpi = $("taxSettleKpi"), msg = $("taxSettleMsg");
+    if (!sel || !btn) return;
+    var month = fillTaxMonthSelect();
+    var d = taxSettleData(month);
+    var incSupply = 0, expPay = 0, expWht = 0, expGross = 0, incOpen = 0, expOpen = 0;
+    d.inc.forEach(function (r) { incSupply += r.supply; if (!r.paid) incOpen++; });
+    d.exp.forEach(function (r) { expPay += r.payout; expWht += r.withheld; expGross += r.gross; if (!r.settled) expOpen++; });
+    var margin = incSupply - expGross;
+    if (kpi) {
+      kpi.innerHTML =
+        '<div><b>' + fmt(incSupply) + '원</b><span>입금 · 상부점 매출 공급가 ' + d.inc.length + '건</span></div>' +
+        '<div><b>' + fmt(expPay) + '원</b><span>출금 · 하부점 실지급 ' + d.exp.length + '건</span></div>' +
+        '<div><b>' + fmt(margin) + '원</b><span>예상 마진 (공급가 − 정산총액)</span></div>';
+    }
+    if (msg) {
+      msg.textContent = (d.inc.length || d.exp.length)
+        ? ((month === "all" ? "전체 월 합산" : month) + " 기준 · 입금 " + d.inc.length + "건(미입금 " + incOpen + "건) · 출금 " + d.exp.length + "건(미지급 " + expOpen + "건) · 원천징수 " + fmt(expWht) + "원(소득세 3% + 지방소득세 0.3% 분리). 아래 버튼을 누르면 시트 3개짜리 엑셀이 바로 내려받아집니다. 엑셀이 '형식이 다르다'고 물으면 [예]를 누르면 열립니다.")
+        : "이 달에는 정산 기록이 없습니다. 그래도 빈 양식(0건)으로 내려받아 세무사에게 보낼 수 있습니다.";
+    }
+    if (!btn.getAttribute("data-wired")) {
+      btn.setAttribute("data-wired", "1");
+      btn.addEventListener("click", function () { downloadTaxSettleXls(); });
+      sel.addEventListener("change", function () {
+        TAX_SETTLE_MONTH = String(sel.value || "");
+        renderTaxSettleCard();
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tax-jump]"), function (b) {
+      if (b.getAttribute("data-wired")) return;
+      b.setAttribute("data-wired", "1");
+      b.addEventListener("click", function () {
+        selectAdminTab("leads");
+        var card = $("taxSettleCard");
+        if (card && card.scrollIntoView) { try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); } }
+      });
+    });
+  }
+
+  function downloadTaxSettleXls() {
+    var sel = $("taxMonthSelect");
+    var month = sel ? String(sel.value || "") : TAX_SETTLE_MONTH;
+    if (!month) month = "all";
+    TAX_SETTLE_MONTH = month;
+    var d = taxSettleData(month);
+    var xml = taxWorkbookXml(month);
+    var label = (month === "all") ? "전체월합산" : month;
+    var fname = "견적왕-세무사-월별입출금-" + label + ".xls";
+    var ok = downloadTextFile(fname, xml, "application/vnd.ms-excel");
+    var msg = $("taxSettleMsg");
+    if (ok) {
+      if (msg) msg.textContent = fname + " 파일을 내려받았습니다 · 입금 " + d.inc.length + "건 · 출금 " + d.exp.length + "건 · 시트 3개(손익요약·입금내역·출금내역).";
+      toast("세무사 전달용 엑셀을 내려받았습니다 (" + (month === "all" ? "전체 월" : month) + ")");
+    } else {
+      if (msg) msg.textContent = "이 브라우저에서는 파일 내려받기를 지원하지 않습니다. PC 크롬이나 삼성 인터넷에서 다시 시도해 주세요.";
+      toast("파일을 만들지 못했습니다. 다시 시도해 주세요");
+    }
+    return { ok: ok, name: fname, income: d.inc.length, expense: d.exp.length };
   }
 
   /* ============================================================
@@ -22839,7 +23300,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T00:20:00+09:00";
+  var BUILD_VERSION = "2026-12-13T00:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30131,6 +30592,12 @@ body.is-work-mode #workHead{display:block}
       upstreamRows: upstreamRows,
       upstreamSummary: upstreamSummary,
       upstreamCsv: upstreamCsv,
+      /* 세무사 전달용 월별 입출금 정산 엑셀 */
+      taxSettleData: taxSettleData,
+      taxSettleWorkbookXml: taxWorkbookXml,
+      taxSettleDownload: downloadTaxSettleXls,
+      renderTaxSettleCard: renderTaxSettleCard,
+      taxWithholdSplit: taxWithholdSplit,
       markUpstreamRowPaid: markUpstreamRowPaid,
       upstreamProductOf: upstreamProductOf,
       expectedPartnerFeeOf: expectedPartnerFeeOf,
