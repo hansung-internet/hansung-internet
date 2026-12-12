@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>390 확인용</title>
+<style>
+  html,body{margin:0;background:#8b8f96}
+  body{display:flex;justify-content:center;padding:10px 0}
+  iframe{width:390px;height:1100px;border:0;background:#fff;display:block}
+</style>
+</head><body>
+<iframe id="f" title="390 확인"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var to = q.get("to") || "supportChartSection";
+  var h = parseInt(q.get("h") || "1100", 10);
+  var f = document.getElementById("f");
+  f.style.height = h + "px";
+  f.src = "/?v=" + Date.now() + "#" + to;
+</script>
+</body></html>
