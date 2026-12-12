@@ -1873,7 +1873,7 @@ button.doc-badge.miss{cursor:default}
 .qd-grid-r td{font-size:9.4px;line-height:1.35}
 .qd-grid-r td.co{text-align:right;padding-right:9px;font-weight:700;font-size:10px;letter-spacing:-.02em;white-space:nowrap}
 .qd-grid-r td.ceo{text-align:right;padding-right:15px;white-space:nowrap;font-size:9.2px;letter-spacing:.06em}
-.qd-grid-r tr.rep th{vertical-align:middle;font-size:10px;letter-spacing:.02em}
+.qd-grid-r tr.rep th{vertical-align:middle;font-size:10px;letter-spacing:0;white-space:normal;line-height:1.3;padding-left:2px;padding-right:2px}
 .qd-grid-r td.rep-main{text-align:center;padding:4px 6px 3px;white-space:nowrap}
 .qd-rep-n{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
 .qd-rep-n + .qd-rep-t{margin-left:8px}
@@ -6563,7 +6563,7 @@ body.is-work-mode #workHead{display:block}
     <h2 id="qpTitle">견적서 미리보기</h2>
     <p class="modal-desc">지금 계산하신 조건으로 만든 견적서입니다. 담당자·고객명·지원금은 필요하면 고쳐서 인쇄할 수 있습니다. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
     <div class="qp-controls">
-      <label class="lead-field"><span>담당 협력점</span><input type="text" id="qpRepName" placeholder="한성정보통신 담당자"></label>
+      <label class="lead-field"><span>담당 협력점</span><input type="text" id="qpRepName" placeholder="협력 파트너 성함"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="010-0000-0000"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
       <label class="lead-field"><span>고객 지원금 (원 · 0이면 별도 상담)</span><input type="number" id="qpSupport" inputmode="numeric" min="0" step="10000" value="0"></label>
@@ -11441,7 +11441,7 @@ body.is-work-mode #workHead{display:block}
   function qpRepName() {
     if (ACTIVE_REP && ACTIVE_REP.name) return ACTIVE_REP.name;
     if ($("leadAgentName") && $("leadAgentName").value.trim()) return $("leadAgentName").value.trim();
-    return "한성정보통신 담당자";
+    return "협력 파트너";
   }
 
   function qpRepPhone() {
@@ -11803,7 +11803,7 @@ body.is-work-mode #workHead{display:block}
   function qpDocInfoTable(refText, supply, vatInc, consult, o) {
     var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
     var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
-    var repName = o.repName || "한성정보통신 담당자";
+    var repName = o.repName || "협력 파트너";
     var repPhone = o.repPhone || "";
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
@@ -11816,7 +11816,7 @@ body.is-work-mode #workHead{display:block}
       '<table class="qd-grid qd-grid-r">' +
         '<tr><td class="co" colspan="2">한성정보통신</td></tr>' +
         '<tr><td class="ceo" colspan="2">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="26" height="26"></td></tr>' +
-        '<tr class="rep"><th rowspan="3">담당자</th><td class="rep-main">' +
+        '<tr class="rep"><th rowspan="3">협력 파트너</th><td class="rep-main">' +
           '<b class="qd-rep-n">' + esc(repName) + "</b>" +
           (repPhone ? '<b class="qd-rep-t">' + esc(repPhone) + "</b>" : "") +
         "</td></tr>" +
@@ -11947,14 +11947,14 @@ body.is-work-mode #workHead{display:block}
     if (doc && model.kind === "multi") body += qpMultiFooter(brandKey, doc, model, o);
     else if (doc && isSoho) body += qpSohoFooter(model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
-      '<p class="qd-legal">※ 본 견적서는 독립 위탁영업점의 상담 안내용이며, 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금됩니다. 영업자의 개인 선지급·임의 수기 수정 및 구두 약속에 대해서는 한성정보통신이 법적 책임을 부담하지 않습니다.</p>' +
+      '<p class="qd-legal">※ 본 견적서의 협력 파트너는 한성정보통신 소속 임직원이 아닌 독립된 별도 사업자이며, 본 견적서는 단순 요금 안내용입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 협력 파트너의 개인 선지급·대리 수령·임의 수기 수정 및 구두 약속에 대해서는 한성정보통신이 어떠한 책임도 부담하지 않습니다.</p>' +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
     "</div>";
     return body;
   }
   function quoteOpts() {
     return {
-      repName: ($("qpRepName") && $("qpRepName").value.trim()) || "한성정보통신 담당자",
+      repName: ($("qpRepName") && $("qpRepName").value.trim()) || "협력 파트너",
       repPhone: ($("qpRepPhone") && $("qpRepPhone").value.trim()) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
       support: Math.max(0, Math.round(num($("qpSupport") ? $("qpSupport").value : 0))),
@@ -22061,7 +22061,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T16:00:00+09:00";
+  var BUILD_VERSION = "2026-12-12T16:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
