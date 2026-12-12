@@ -1846,6 +1846,83 @@ button.doc-badge.miss{cursor:default}
 .qp-pol-body p.qp-pol-h:first-child{margin-top:0}
 .qp-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:7px;border-top:1px solid #E5E7EB;font-size:8.5px;color:#9CA3AF}
 .qp-sheet .qp-sign{margin-top:10px;text-align:right;font-size:9px;color:#6B7280}
+/* ---------- 정통 원안 견적서 (다회선 · SOHO/기업 공용 서식) ---------- */
+.qd-sheet{position:relative;background:#fff;color:#111827;padding:2px 0 0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;font-size:10.2px;line-height:1.42;letter-spacing:-.01em;min-width:600px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qd-date{position:absolute;right:0;top:0;font-size:10.2px;font-weight:700;letter-spacing:0}
+.qd-head{display:flex;align-items:flex-end;gap:12px;padding:14px 26px 0 0}
+.qd-logo{flex:0 0 118px;display:flex;align-items:center;justify-content:flex-start;min-height:38px}
+.qd-logo svg{display:block}
+.qd-logo .qd-cmark{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;color:#fff;font-size:14px;font-weight:900;letter-spacing:-.03em}
+.qd-title{flex:1;border:2px solid #111827;min-height:46px;padding:8px 10px;display:flex;align-items:center;justify-content:center;text-align:center}
+.qd-title b{font-family:Batang,"바탕","Noto Serif KR","Nanum Myeongjo",serif;font-size:19.5px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+.qd-info{display:flex;align-items:stretch;margin-top:8px;border:1.6px solid #111827}
+.qd-info>table{width:50%;border-collapse:collapse;table-layout:fixed}
+.qd-info>table:first-child{width:48%;border-right:1.6px solid #111827}
+.qd-info>table:last-child{width:52%}
+.qd-grid th,.qd-grid td{padding:3px 6px;font-size:9.9px;vertical-align:middle;border-bottom:1px dotted #4B5563}
+.qd-grid tr:last-child th,.qd-grid tr:last-child td{border-bottom:0}
+.qd-grid th{font-weight:700;text-align:center;white-space:nowrap;letter-spacing:-.04em}
+.qd-grid td{text-align:center;word-break:keep-all}
+.qd-grid td.r{text-align:right;font-variant-numeric:tabular-nums}
+.qd-grid td.c{text-align:center}
+.qd-grid .lbl-l{width:40%}
+.qd-grid tr.amt th,.qd-grid tr.amt td{border-top:1.4px solid #111827;font-weight:700}
+.qd-grid tr.hl th,.qd-grid tr.hl td{background:#FEF08A;font-weight:800}
+.qd-grid-l th{width:40%}
+.qd-grid-r th{width:16%}
+.qd-grid-r td{font-size:9.4px;line-height:1.35}
+.qd-grid-r td.co{text-align:center;font-weight:700;font-size:9.8px;letter-spacing:-.02em;white-space:nowrap}
+.qd-grid-r td.ceo{white-space:nowrap;font-size:9.2px}
+.qd-grid-r tr.rep th{vertical-align:middle;font-size:10px;letter-spacing:.02em}
+.qd-grid-r tr.rep td{padding:4px 6px}
+.qd-rep-l{display:block;text-align:center;font-size:8px;font-weight:800;letter-spacing:.16em;color:#6B7280}
+.qd-rep-box{display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.qd-rep-box b.n{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.qd-rep-box b.t{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#B91C1C;font-variant-numeric:tabular-nums}
+.qd-seal{display:inline-block;width:38px;height:38px;margin-left:4px;vertical-align:middle;margin-top:-3px}
+.qd-greet{margin-top:0;border:1.6px solid #111827;border-top:0;padding:7px 8px 6px;text-align:center;background:#FCFCFD}
+.qd-greet p{margin:0;font-size:11px;font-weight:700;letter-spacing:-.02em}
+.qd-greet p.en{margin-top:3px;font-size:9.6px;font-weight:600;letter-spacing:-.01em}
+.qd-sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;border:1.6px solid #111827;padding:5px 8px;font-size:10.4px;font-weight:700;letter-spacing:-.02em}
+.qd-sec span:last-child{font-weight:600;font-size:9.8px;white-space:nowrap}
+.qd-items{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qd-items th,.qd-items td{border:1px solid #111827;padding:3px 5px;vertical-align:middle;word-break:keep-all}
+.qd-items thead th{font-weight:700;text-align:center;font-size:9.8px;letter-spacing:-.02em;line-height:1.25}
+.qd-items td{text-align:center}
+.qd-items td.price,.qd-items td.amt{text-align:right;font-variant-numeric:tabular-nums}
+.qd-items td.amt{font-weight:700}
+.qd-items td.note{font-size:9.1px;line-height:1.3;letter-spacing:-.03em}
+.qd-items tbody tr:nth-child(even) td{background:#FCFCFD}
+.qd-items tfoot td{background:#E5E7EB;font-weight:800}
+.qd-items tfoot td.tot{text-align:center;letter-spacing:.3em;font-size:10.6px}
+.qd-items tfoot td.tnote{text-align:center;font-weight:700;font-size:9.2px;letter-spacing:-.03em}
+.qd-service{margin-top:7px;background:#FEF08A;padding:5px 9px 6px;width:66%;min-width:0;font-size:9.7px;line-height:1.62;letter-spacing:-.03em}
+.qd-service p{margin:0}
+.qd-service p.h{font-weight:800;letter-spacing:.02em}
+.qd-line{margin:7px 0 0;font-size:9.7px;letter-spacing:-.03em;line-height:1.5}
+.qd-ott{margin:6px 0 0;background:#FDE6D3;padding:5px 8px;font-size:9.6px;line-height:1.45;letter-spacing:-.03em}
+.qd-warn{margin:6px 0 0;color:#DC2626;font-size:9.5px;line-height:1.55;letter-spacing:-.03em}
+.qd-notes{margin:7px 0 0;font-size:9.5px;line-height:1.62;letter-spacing:-.03em}
+.qd-notes p{margin:0}
+.qd-notes p.red{color:#DC2626}
+.qd-install{margin-top:7px;background:#FEF08A;padding:4px 8px;font-weight:800;font-size:9.9px;display:inline-block;min-width:58%;letter-spacing:-.02em}
+.qd-phone{margin-top:7px;border:1.6px solid #111827;padding:7px 9px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.qd-phone-note{flex:1 1 auto;font-size:9px;line-height:1.55;color:#1F2937;letter-spacing:-.03em}
+.qd-phone-note p{margin:0}
+.qd-phone-note p.h{font-weight:800;font-size:9.6px;margin-bottom:2px}
+.qd-call{flex:0 0 auto;border-collapse:collapse;font-size:8.8px;font-variant-numeric:tabular-nums}
+.qd-call th,.qd-call td{border:1px solid #111827;padding:2px 6px;text-align:center;white-space:nowrap}
+.qd-call th{font-weight:700;background:#F3F4F6}
+.qd-export{margin:8px 0 0;font-size:9.4px;letter-spacing:-.03em;font-weight:600}
+.qd-legal{margin:5px 0 0;font-size:8.5px;line-height:1.5;color:#9CA3AF;letter-spacing:-.03em}
+.qd-corp{margin:9px 0 0;text-align:center;font-family:Batang,"바탕","Noto Serif KR","Nanum Myeongjo",serif;font-size:15.5px;font-weight:700;letter-spacing:.06em}
+.qp-preview-frame .qd-sheet{padding:13px;border-radius:4px;box-shadow:0 8px 22px -16px rgba(0,0,0,.5)}
+@media (max-width:639px){ .qp-preview-frame .qd-sheet{padding:10px} }
+@media print{
+  .qd-sheet{min-width:0 !important;padding:0 !important;box-shadow:none !important}
+  .qd-items tr,.qd-service,.qd-install,.qd-phone,.qd-warn,.qd-ott,.qd-sec{break-inside:avoid}
+}
+
 
 .qp-card{max-width:740px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
 .qp-controls{display:grid;gap:7px;grid-template-columns:1fr 1fr;margin-top:10px}
@@ -11416,6 +11493,8 @@ body.is-work-mode #workHead{display:block}
     if (key === "lg" && r.lgBiz) note += " · " + lgBizNote();
     return {
       kind: "multi",
+      brand: key,
+      doc: qpMultiDoc(key, r, false),
       theme: key,
       carrier: r.name,
       plan: "신규 가입",
@@ -11433,6 +11512,8 @@ body.is-work-mode #workHead{display:block}
   function quoteRenewModel() {
     return {
       kind: "renew",
+      brand: "lg",
+      doc: qpMultiDoc("lg", findRes("lg") || calcMulti()[0], true),
       theme: "lg",
       carrier: "LG U+",
       plan: "재약정",
@@ -11462,6 +11543,8 @@ body.is-work-mode #workHead{display:block}
     var inet = CONFIG.soho.inet[SOHO.inet] || {};
     return {
       kind: "soho",
+      brand: SOHO.carrier || "lg",
+      doc: qpSohoDoc(d),
       theme: "soho",
       carrier: "소호·기업",
       plan: "신규 가입",
@@ -11493,6 +11576,7 @@ body.is-work-mode #workHead{display:block}
     var r = quickByKey(key) || quickResults()[0];
     return {
       kind: "quick",
+      brand: r.key,
       theme: r.key,
       carrier: r.name,
       plan: "신규 가입",
@@ -11555,74 +11639,319 @@ body.is-work-mode #workHead{display:block}
       '<div class="qp-brand-txt"><b>' + esc(h.name) + '</b><span>' + esc(h.sub) + '</span></div></div>';
   }
 
-  function quoteSheetHtml(model, o) {
-    o = o || {};
-    var co = qpCompany();
-    var accent = QP_CARRIER_ACCENT[model.theme] || "#E6007E";
-    var planLine = esc(model.plan) + (model.kind === "quick" ? " · 가정용" : ""); /* legacy 내부 견적 */
-    var rows = model.rows.map(function (r) {
-      return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
-    }).join("");
-    var itemsHtml = "";
-    if (model.items && model.items.length) {
-      itemsHtml = '<table class="qp-table qp-items"><tr><th>품목</th><td>수량 · 단가</td></tr>' +
-        model.items.map(function (r) { return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") +
-        "</table>";
-    }
-    var support = Math.max(0, Math.round(num(o.support)));
-    var supportHtml = support > 0
-      ? "특별 지원금 " + won(support)
-      : "별도 상담";
-    var priceMain, priceCells;
-    if (model.consult) {
-      priceMain = "<b>별도 문의</b><span>본사 협의 후 확정</span>";
-      priceCells = [
-        ["월 청구금액", "별도 문의"],
-        ["설치비", "현장 확인"],
-        ["고객 지원금", support > 0 ? supportHtml : "별도 상담"],
-        ["약정 기간", model.rows[5] ? model.rows[5][1] : "3년"]
-      ];
-    } else {
-      priceMain = "<b>" + fmt(model.monthly) + "원<small>VAT 포함</small></b><span>월 청구 금액</span>";
-      priceCells = [];
-      if (model.perRoom != null) priceCells.push(["객실당", won(model.perRoom) + " (VAT 포함)"]);
-      var instVat = model.installVat ? " · " + model.installVat : "";
-      priceCells.push(["설치비", model.install === 0 ? "무상 (공사비 포함)" : (model.install == null ? "별도 상담" : won(model.install) + " (1회성" + instVat + ")")]);
-      priceCells.push(["고객 지원금", supportHtml]);
-      priceCells.push(["표시 기준", "3년 약정 · VAT 포함"]);
-    }
-    var notes = [];
-    if (model.note) notes.push(model.note);
-    notes.push("표시 요금은 3년 약정 · VAT 포함 기준이며, 설치비·지원금은 현장 조건과 상담 시점에 따라 달라질 수 있습니다.");
-    notes.push("약정 기간 내 해지 시 위약금과 할인 반환금이 청구될 수 있습니다.");
-    notes.push("본 견적서는 발행일로부터 7일간 유효하며, 고객 안내 목적으로만 사용됩니다.");
-    return '<div class="qp-sheet" data-theme="' + esc(model.theme) + '">' +
-      '<div class="qp-head">' +
-        qpCarrierHead(model) +
-        '<div class="qp-title"><b>견적서</b><span>QUOTATION</span></div>' +
-      '</div>' +
-      '<div class="qp-carrier">' + planLine + '</div>' +
-      '<div class="qp-meta">' +
-        '<div class="qp-box"><h4>공급자 (발행처)</h4><p><b>' + esc(co.name) + '</b><br>대표번호 ' + esc(co.phone) + '</p></div>' +
-        '<div class="qp-box"><h4>발행 정보</h4><p>발행일시 <b>' + esc(o.at || qpIssuedAt()) + '</b><br>담당 협력점 <b>' +
-          esc(o.repName || "한성정보통신 담당자") + '</b>' + (o.repPhone ? '<br>연락처 ' + esc(o.repPhone) : "") +
-          '<br>견적 유효기간 발행일로부터 7일</p></div>' +
-      '</div>' +
-      '<div class="qp-recv"><div><span class="label">수신 (고객명 / 건물명)</span><b>' + esc(o.customer || "고객 귀하") + '</b></div><span class="sub">아래와 같이 견적합니다.</span></div>' +
-      '<table class="qp-table">' + rows + '</table>' + itemsHtml +
-      '<div class="qp-price" style="border-color:' + accent + '">' +
-        '<div class="qp-price-top" style="background:' + accent + '"><span>월 청구 금액 안내</span><span>' + esc(model.carrier) + '</span></div>' +
-        '<div class="qp-price-main">' + priceMain + '</div>' +
-        '<div class="qp-price-grid">' + priceCells.map(function (c) {
-          return "<div><span>" + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
-        }).join("") + "</div>" +
-      '</div>' +
-      '<div class="qp-notes">' + notes.map(function (n) { return "<p>· " + esc(n) + "</p>"; }).join("") + '</div>' +
-      '<div class="qp-foot"><span>한성정보통신 · 대표번호 ' + esc(co.phone) + '</span></div>' +
-      '<div class="qp-wm" aria-hidden="true">이 견적서는 타인 또는 외부유출을 금합니다</div>' +
-    '</div>';
+  /* ============================================================
+     정통 원안 견적서 — 통신사 원본 서식 재현 (2026-12 개편)
+     · 다회선(멀티라인) 서식과 SOHO·기업 서식 두 가지
+     · 표의 단가·수량·합계는 CONFIG 단가(VAT 별도)로 계산해
+       견적합계(VAT별도)·(VAT포함)과 1원까지 맞춘다.
+     ============================================================ */
+  var QP_SEAL_IMG = "data:image/png;base64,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";
+
+  var QP_DOC_BRAND = {
+    lg: { title: "LG유플러스", short: "LGU+", full: "주식회사 LG유플러스" },
+    sk: { title: "SK브로드밴드", short: "SK브로드밴드", full: "SK브로드밴드 주식회사" },
+    kt: { title: "KT", short: "KT", full: "주식회사 케이티" },
+    sky: { title: "KT스카이라이프", short: "스카이라이프", full: "주식회사 KT스카이라이프" },
+    hello: { title: "LG헬로비전", short: "LG헬로비전", full: "주식회사 LG헬로비전" }
+  };
+
+  function qpDocBrand(key) {
+    return QP_DOC_BRAND[key] || { title: "", short: "", full: "" };
   }
 
+  function qpDocDate() {
+    var d = new Date();
+    return String(d.getFullYear()).slice(2) + ". " + pad2(d.getMonth() + 1) + ". " + pad2(d.getDate());
+  }
+
+  function qpDocRow(name, unit, price, qty, note) {
+    var p = (price === "" || price == null) ? "" : Math.round(num(price));
+    var q = (qty === "" || qty == null) ? "" : Math.round(num(qty));
+    return {
+      name: name, unit: unit, price: p, qty: q, amount: (p !== "" && q !== "") ? p * q : "",
+      note: note || ""
+    };
+  }
+
+  function qpDocRowsSum(rows) {
+    return rows.reduce(function (a, r) { return a + (r.amount === "" ? 0 : r.amount); }, 0);
+  }
+
+  /* 다회선(멀티라인) 품목 — 통신사·상품유형별 실제 단가 구성 그대로 */
+  function qpMultiDoc(key, r, consult) {
+    var n = MULTI.n;
+    var L = Math.ceil(n / 8);
+    var C = CONFIG.multi;
+    var sp = MULTI.speed;
+    var rows = [];
+    var title = "1. 멀티라인 상품 (3년 약정)";
+    var biz = !!(r && r.lgBiz);
+    function price(v) { return consult ? "" : num(v); }
+
+    if (key === "lg") {
+      var B = C.lgBiz || {};
+      title = biz ? "1. 멀티라인 기업 상품 (3년 약정)" : "1. 멀티라인 홈 상품 (3년 약정)";
+      if (biz) {
+        rows.push(qpDocRow("인터넷", "회선", price(B.inet500), L, "속도: 500M"));
+        rows.push(qpDocRow("기업 단체형 TV", "CH", price(B.iptv), n, "219ch"));
+        rows.push(qpDocRow("L2 층장비", "회선", price(B.l2 != null ? B.l2 : 5000), L, "층장비 임대"));
+        rows.push(qpDocRow("4K STB", "STB", price(B.stb4k != null ? B.stb4k : 2000), n, "넷플릭스, 디즈니 등 계정 별도"));
+      } else {
+        var lgPair = C.lg.tv[MULTI.grade][MULTI.term];
+        var lgTv = productTvName("lg", MULTI.grade);
+        var lgCh = productTvCh("lg", MULTI.grade);
+        rows.push(qpDocRow("인터넷", "회선", price(C.lg.inet[sp][MULTI.term]), L, "속도: " + sp + " 유동 IP"));
+        rows.push(qpDocRow(lgTv + " 메인", "CH", price(lgPair[0]), L, lgCh));
+        if (n - L > 0) rows.push(qpDocRow(lgTv + " 추가", "CH", price(lgPair[1]), n - L, lgCh));
+        rows.push(qpDocRow("4K4", "STB", price(C.lg.stb), n, "넷플릭스, 디즈니 등 계정 별도"));
+      }
+      rows.push(qpDocRow("GIGA WIFI", "EA", "", n, "GIGA 속도"));
+    } else if (key === "sk") {
+      var skPair = C.sk.tv[MULTI.grade] || C.sk.tv.value;
+      var skTv = productTvName("sk", MULTI.grade);
+      var skCh = productTvCh("sk", MULTI.grade);
+      rows.push(qpDocRow("인터넷", "회선", price(C.sk.inet[sp]), L, "속도: 500M (단일 단가)"));
+      rows.push(qpDocRow(skTv + " 메인", "CH", price(skPair[0]), L, skCh));
+      if (n - L > 0) rows.push(qpDocRow(skTv + " 추가", "CH", price(skPair[1]), n - L, skCh));
+      rows.push(qpDocRow("TV 추가금", "사업장", price(C.sk.tvAddFlat), 1, "최초 TV 추가금 · 월 1회"));
+      if (MULTI.skStb === "uhd4") rows.push(qpDocRow("UHD4", "STB", price(C.sk.stb4), n, "OTT 가능 · 조건 상담"));
+      else rows.push(qpDocRow("UHD3", "STB", "", n, "OTT 불가"));
+      rows.push(qpDocRow("GIGA WIFI", "EA", num(C.sk.wifi[sp]) > 0 ? price(C.sk.wifi[sp]) : "", n, "공유기 기본 포함"));
+    } else if (key === "kt") {
+      var kt = C.kt;
+      var bulk = n >= 30;
+      var ktTv = productTvName("kt", MULTI.grade);
+      var ktCh = productTvCh("kt", MULTI.grade);
+      rows.push(qpDocRow("인터넷", "회선", price(kt.inet), L, "속도: 500M"));
+      rows.push(qpDocRow(ktTv + " 메인", "CH", price(kt.tvMain), L, ktCh));
+      if (n - L > 0) rows.push(qpDocRow(ktTv + " 추가", "CH", price(bulk ? kt.tvAddBulk : kt.tvAdd), n - L, ktCh));
+      if (bulk && n - L > 0) {
+        rows.push(qpDocRow("셋탑 HD 메인", "STB", price(kt.stbMain), L, "기본 셋탑"));
+        rows.push(qpDocRow("셋탑 HD 추가", "STB", price(kt.stbAddBulk), n - L, "기본 셋탑"));
+      } else {
+        rows.push(qpDocRow("셋탑 HD", "STB", price(kt.stbMain), n, "기본 셋탑"));
+      }
+      rows.push(qpDocRow("Wi-Fi", "EA", price(kt.wifi), n, "객실 Wi-Fi"));
+    } else if (key === "sky") {
+      var sky = C.sky || DEFAULTS.multi.sky;
+      rows.push(qpDocRow("인터넷", "회선", price(sky.inet), L, "속도: " + sp));
+      rows.push(qpDocRow("스카이TV", "CH", price(sky.tv), n, productTvCh("sky", MULTI.grade) || "SKY 베이직"));
+      rows.push(qpDocRow("UHD 셋탑", "STB", "", n, "기본 포함"));
+      rows.push(qpDocRow("공유기", "EA", "", n, "기가WiFi 선택 시 +2,000원"));
+    } else if (key === "hello") {
+      var hl = C.hello || DEFAULTS.multi.hello;
+      var per = num(hl.roomsPerLine) || 6;
+      var hL = Math.ceil(n / per);
+      var hInet = (sp === "100M" && num(hl.inet160) > 0) ? num(hl.inet160) : num(hl.inet);
+      rows.push(qpDocRow("인터넷", "회선", price(hInet), hL, "속도: " + (sp === "100M" ? "160M" : "1G") + " · 6실당 1회선"));
+      rows.push(qpDocRow(productTvName("hello", MULTI.grade), "CH", price(hl.tv), n, "UHD"));
+      rows.push(qpDocRow("UHD 셋탑", "STB", "", n, "기본 포함"));
+      rows.push(qpDocRow("무상 AP", "EA", "", n, "유료 기가AP 선택 시 +2,000원"));
+    }
+    return { title: title, rows: rows, sum: qpDocRowsSum(rows), biz: biz };
+  }
+
+  function qpSplitService(full) {
+    var i = full.indexOf(" · ");
+    var n = i > 0 ? full.slice(0, i) : full;
+    var d = i > 0 ? full.slice(i + 3) : "";
+    if (n === "추가(고정IP)") n = "인터넷(고정IP)";
+    return { name: n, detail: d };
+  }
+
+  function qpJoinNote(a, b) {
+    return [a, b].filter(function (v) { return !!v; }).join(" · ");
+  }
+
+  /* SOHO·기업 품목 — 소호 엔진이 계산한 행을 그대로 옮긴다 */
+  function qpSohoDoc(d) {
+    var rows = [];
+    function unitOf(name) {
+      if (/인터넷|결제안심|기업전화/.test(name)) return "회선";
+      if (/셋탑/.test(name)) return "STB";
+      if (/IP-TV/.test(name)) return "CH";
+      if (/웹팩스/.test(name)) return "EA";
+      if (/팩스/.test(name)) return "대";
+      return "EA";
+    }
+    function isInet(x) { return /^(인터넷|추가\(고정IP\))/.test(x.name); }
+    d.rows.filter(isInet).forEach(function (x) {
+      var sp = qpSplitService(x.name);
+      rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
+    });
+    rows.push(qpDocRow("GIGA WIFI", "EA", "", SOHO.inetQty, "3년 약정 무상임대"));
+    d.rows.filter(function (x) { return !isInet(x); }).forEach(function (x) {
+      var sp = qpSplitService(x.name);
+      rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
+    });
+    return { title: "1. SOHO 상품 (3년 약정)", rows: rows, sum: qpDocRowsSum(rows) };
+  }
+
+  function qpDocHead(model, titleText) {
+    var bKey = model.brand || (model.kind === "soho" ? "lg" : model.theme);
+    var accent = QP_CARRIER_ACCENT[model.theme] || QP_CARRIER_ACCENT[bKey] || "#E6007E";
+    var markHtml = brandSvg(bKey, { h: 38 });
+    if (!markHtml) {
+      var h = QP_CARRIER_HEAD[model.theme] || { mark: "QT" };
+      markHtml = '<span class="qd-cmark" style="background:' + accent + '">' + esc(h.mark) + "</span>";
+    }
+    return '<div class="qd-date">발행일: ' + esc(qpDocDate()) + "</div>" +
+      '<div class="qd-head"><div class="qd-logo">' + markHtml + "</div>" +
+      '<div class="qd-title"><b>' + esc(titleText) + "</b></div></div>";
+  }
+
+  function qpDocInfoTable(refText, supply, vatInc, consult, o) {
+    var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
+    var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
+    var repName = o.repName || "한성정보통신 담당자";
+    var repPhone = o.repPhone || "";
+    return '<div class="qd-info">' +
+      '<table class="qd-grid qd-grid-l">' +
+        '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객 귀하") + "</b> 貴中</td></tr>" +
+        '<tr><th>참 조</th><td>' + esc(refText) + "</td></tr>" +
+        '<tr><th>빌 링</th><td>사용 익월 요금청구서 발행</td></tr>' +
+        '<tr class="amt"><th>견적합계/월(VAT별도)</th><td class="r">' + esc(amtS) + "</td></tr>" +
+        '<tr class="hl"><th>견적합계/월(VAT포함)</th><td class="r">' + esc(amtV) + "</td></tr>" +
+      "</table>" +
+      '<table class="qd-grid qd-grid-r">' +
+        '<tr><td class="co">한성정보통신</td><td class="r">대표번호: 1833-8859</td></tr>' +
+        '<tr><td class="ceo">대표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="38" height="38"></td>' +
+          '<td class="r">e-mail: babysochun@naver.com</td></tr>' +
+        '<tr class="rep"><th>담당자</th><td>' +
+          '<span class="qd-rep-l">공식 위탁 파트너</span>' +
+          '<span class="qd-rep-box"><b class="n">' + esc(repName) + "</b>" +
+          (repPhone ? '<b class="t">' + esc(repPhone) + "</b>" : "") + "</span>" +
+        "</td></tr>" +
+      "</table>" +
+    "</div>";
+  }
+
+  function qpDocItemsTable(doc, consult) {
+    var rows = doc.rows.map(function (r, i) {
+      var p = consult ? "" : (r.price === "" ? "" : fmt(r.price));
+      var a = consult ? "" : (r.amount === "" ? "" : fmt(r.amount));
+      return "<tr>" +
+        '<td class="no">' + (i + 1) + "</td>" +
+        '<td class="name">' + esc(r.name) + "</td>" +
+        '<td class="unit">' + esc(r.unit) + "</td>" +
+        '<td class="price">' + p + "</td>" +
+        '<td class="qty">' + (r.qty === "" ? "" : fmt(r.qty)) + "</td>" +
+        '<td class="amt">' + a + "</td>" +
+        '<td class="note">' + esc(r.note) + "</td>" +
+      "</tr>";
+    }).join("");
+    var total = consult ? "별도 문의" : fmt(doc.sum);
+    return '<table class="qd-items">' +
+      '<colgroup><col style="width:34px"><col><col style="width:50px"><col style="width:78px"><col style="width:44px"><col style="width:84px"><col style="width:29%"></colgroup>' +
+      "<thead><tr><th>구분</th><th>서비스명</th><th>단 위</th><th>견적 금액</th><th>수량</th><th>합 계</th><th>비 고</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody>" +
+      '<tfoot><tr><td class="tot" colspan="5">합 계</td><td class="amt">' + total + "</td>" +
+        '<td class="tnote">(VAT별도 / 3년 약정 기준)</td></tr></tfoot>' +
+    "</table>";
+  }
+
+  function qpDocSpecTable(model) {
+    var rows = (model.rows || []).map(function (r) {
+      return "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
+    }).join("");
+    return '<table class="qd-items qd-spec">' +
+      '<colgroup><col style="width:26%"><col></colgroup>' +
+      "<tbody>" + rows + "</tbody></table>";
+  }
+
+  function qpMultiFooter(key, doc, model, o) {
+    var brand = qpDocBrand(model.brand);
+    var support = Math.max(0, Math.round(num(o.support)));
+    var supportTxt = support > 0 ? won(support) : "별도 상담";
+    var installTxt = (model.install === 0 || model.install == null)
+      ? "공사비, 설치비 무상"
+      : "1회성 설치비 " + won(model.install) + " 발생 (VAT 포함)";
+    var termLine = "☞ 3년 약정 시 WIFI, " + (doc && doc.biz ? "4K" : "4K4") +
+      " STB 개통 전 할인 적용 (개통 후 가입시 대 당 월 4,400원vat포함/약정별도)";
+    if (key === "sk") termLine = "☞ 3년 약정 시 공유기 기본 포함 · 별도 Wi-Fi 추가금 없음";
+    else if (key === "kt") termLine = "☞ 3년 약정 시 객실 Wi-Fi 실당 월 1,100원 (VAT 포함)";
+    else if (key === "sky") termLine = "☞ 3년 약정 시 공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)";
+    else if (key === "hello") termLine = "☞ 3년 약정 시 무상 AP 기본 (유료 기가AP 선택 시 대당 +2,000원 · VAT 별도)";
+    return '<div class="qd-service">' +
+        '<p class="h">※서비스 안내※</p>' +
+        "<p>☞ " + esc(installTxt) + "</p>" +
+        "<p>☞ 지원금 " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금</p>" +
+      "</div>" +
+      '<p class="qd-line">' + esc(termLine) + "</p>" +
+      '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 계정은 별도 가입 또는 사용자(세입자) 본인 계정으로 로그인 후 시청 가능합니다.</p>' +
+      '<p class="qd-warn">** 3년 약정 이내 해지 시 공사비, 설치비, 할인 반환금 등 위약금 발생 (정상 사용일 수 또는 정상 요금 납부 기준)<br>' +
+        "** 약정 기간중 해지 시 상기 위약금+ 사은품, 요금 차액분 등 서비스 항목 전액 위약금과 함께 환수, 일괄 청구됩니다. (정상 사용일 수 또는 정상 요금 납부 기준)</p>";
+  }
+
+  function qpSohoFooter(model) {
+    var install = model.install;
+    var installTxt = (install == null || install === 0)
+      ? "**** 기본 설치비 전액 무상 (다회선 특별 지원)"
+      : "**** 1회성 설치비 " + fmt(install) + "원 발생";
+    var phoneHtml = "";
+    if (model.brand === "lg") {
+      phoneHtml = '<div class="qd-phone">' +
+        '<div class="qd-phone-note">' +
+          '<p class="h">인터넷전화 · IP520S</p>' +
+          "<p>** 지역번호 무료 번호 소진 또는 과밀 지역일 경우</p>" +
+          "<p>신규 유료 지역 번호 선택 시 번호 당 가입비 33,000원 1회 청구 -3사 공통</p>" +
+          "<p>*** 번호 예약일~개통일까지 번호 예약비 8,000원/30일 일할 계산 1회 청구</p>" +
+          "<p>(무료번호, 유료번호 동일 / 번호 당 발신 -3사 공통)</p>" +
+        "</div>" +
+        '<table class="qd-call">' +
+          "<tr><th>통화료</th><th>국내</th><td>38원 / 3분</td><th>타사 070</th><td>38원 / 3분</td></tr>" +
+          "<tr><th></th><th>이동전화</th><td>11.7원 / 10초</td><th>LGU+ 070</th><td>무료</td></tr>" +
+          "<tr><th></th><th>국제</th><td>주요 20개국 50원 / 1분</td><th></th><td></td></tr>" +
+        "</table>" +
+      "</div>";
+    }
+    return '<div class="qd-install">' + esc(installTxt) + "</div>" +
+      phoneHtml +
+      '<div class="qd-notes">' +
+        '<p class="red">** 법인 고객 결합 불가</p>' +
+        "<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담</p>" +
+        "<p>** 구내 공사 필요 시 고객 협의 후 진행, 공사비 발생 시 고객 부담</p>" +
+        "<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>" +
+      "</div>";
+  }
+
+  function quoteSheetHtml(model, o) {
+    o = o || {};
+    var brandKey = model.brand || (model.kind === "soho" ? "lg" : model.theme);
+    var brand = qpDocBrand(brandKey);
+    var isSoho = model.kind === "soho";
+    var consult = !!model.consult;
+    var doc = model.doc || null;
+    var supply = consult ? null : (model.supply != null ? Math.round(model.supply) : (doc ? doc.sum : null));
+    var vatInc = consult ? null : (model.monthly != null ? Math.round(model.monthly) : null);
+    var titleText = isSoho
+      ? (brand.title + " SOHO 견적서")
+      : (brand.title + " 멀티라인 통신 견적서");
+    var refText = model.refNote || (isSoho
+      ? ("소호·기업 인터넷 · " + (model.plan || "신규 가입"))
+      : (model.kind === "multi"
+        ? (TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + (model.plan || "신규 가입"))
+        : (model.plan || "")));
+    var body = '<div class="qd-sheet" data-theme="' + esc(model.theme) + '" data-kind="' + esc(model.kind) + '">' +
+      qpDocHead(model, titleText) +
+      qpDocInfoTable(refText, supply, vatInc, consult, o) +
+      '<div class="qd-greet"><p>다음과 같이 견적서를 제출합니다.</p>' +
+        '<p class="en">We have the pleasure to offer you the under mentioned goods</p></div>';
+    if (doc) {
+      body += '<div class="qd-sec"><span>' + esc(doc.title) + '</span><span>[단위: 원/월]</span></div>' +
+        qpDocItemsTable(doc, consult);
+    } else {
+      body += '<div class="qd-sec"><span>1. 상품 상세 (' + esc(model.plan || "신규 가입") + ')</span><span>[단위: 원/월]</span></div>' +
+        qpDocSpecTable(model);
+    }
+    if (doc && model.kind === "multi") body += qpMultiFooter(brandKey, doc, model, o);
+    else if (doc && isSoho) body += qpSohoFooter(model);
+    body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
+      '<p class="qd-legal">※ 본 견적서는 독립 위탁영업점의 상담 안내용이며, 최종 계약 및 고객 사은품 입금은 한성정보통신 본사(1833-8859) 전산 접수·승인 건에 한하여 본사 직영 계좌로 입금 보증됩니다. 영업자의 임의 수기 수정 및 개인 구두 약속에 대해서는 본사가 법적 책임을 부담하지 않습니다.</p>' +
+      '<p class="qd-corp">' + esc(brand.full) + "</p>" +
+    "</div>";
+    return body;
+  }
   function quoteOpts() {
     return {
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "한성정보통신 담당자",
@@ -21732,7 +22061,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T11:55:00+09:00";
+  var BUILD_VERSION = "2026-12-12T14:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
