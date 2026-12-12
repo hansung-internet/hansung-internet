@@ -1924,13 +1924,19 @@ body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px
 .qd-grid tr.amt th,.qd-grid tr.amt td{border-top:1.4px solid #111827;font-weight:700}
 .qd-grid tr.hl th,.qd-grid tr.hl td{background:#FEF08A;font-weight:800}
 .qd-grid-l th{width:40%}
-/* 우측 공급자 블록 — 위: 회사(작게) / 아래: 협력 파트너(영업자, 크게) */
-.qd-prov{flex:0 0 auto;padding:3px 9px 4px;text-align:right;border-bottom:1px dotted #4B5563;line-height:1.5}
+/* 우측 공급자 블록 — 위: 공급자(왼쪽 심볼·회사명 ↔ 오른쪽 사업자정보 2단) / 아래: 협력 파트너(영업자, 크게) */
+.qd-prov{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 9px 4px;border-bottom:1px dotted #4B5563;line-height:1.5}
 .qd-prov p{margin:0;white-space:nowrap;letter-spacing:-.02em}
-.qd-prov p.co{font-size:10px;font-weight:800;color:#111827}
-.qd-prov p.co .biz{font-size:8.8px;font-weight:700;color:#4B5563;letter-spacing:0;margin-left:5px}
+.qd-prov-sup{display:flex;align-items:center;gap:7px;min-width:0}
+.qd-prov-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#0B1220;color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;line-height:1;letter-spacing:0}
+.qd-prov-sup .sd{min-width:0}
+.qd-prov-sup p.role{margin:0 0 1.5px;font-size:7.8px;font-weight:800;line-height:1.1;letter-spacing:.2em;color:#6B7280}
+.qd-prov-sup p.nm{font-size:12.2px;font-weight:900;line-height:1.18;letter-spacing:-.03em;color:#111827}
+.qd-prov-sup p.sub{margin-top:1.5px;font-size:8.4px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#4B5563}
+.qd-prov-r{text-align:right;min-width:0}
+.qd-prov p.biz{font-size:9.1px;line-height:15px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
 .qd-prov p.ceo{font-size:9.3px;font-weight:700;letter-spacing:.05em;color:#111827}
-.qd-prov p.tel{font-size:9.3px;font-weight:700;color:#374151;letter-spacing:0}
+.qd-prov p.tel{font-size:9.3px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
 .qd-seal{display:inline-block;width:22px;height:22px;margin-left:4px;vertical-align:-7px}
 .qd-partner{flex:1 1 auto;display:flex;align-items:stretch;min-height:54px}
 .qd-partner .lbl{flex:0 0 17%;display:flex;align-items:center;justify-content:center;border-right:1px dotted #4B5563;font-size:10.6px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.22;padding:2px}
@@ -12037,9 +12043,19 @@ body.is-work-mode #workHead{display:block}
       "</table>" +
       '<div class="qd-side">' +
         '<div class="qd-prov">' +
-          '<p class="co">' + esc(co.name) + '<span class="biz">사업자번호 ' + esc(co.bizNo) + "</span></p>" +
-          '<p class="ceo">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="22" height="22"></p>' +
-          '<p class="tel">대표번호: ' + esc(co.phone) + "</p>" +
+          '<div class="qd-prov-sup">' +
+            '<span class="qd-prov-mark" aria-hidden="true">H</span>' +
+            '<div class="sd">' +
+              '<p class="role">공급자</p>' +
+              '<p class="nm">' + esc(co.name) + "</p>" +
+              '<p class="sub">전국 전 통신사 공식 대리점</p>' +
+            "</div>" +
+          "</div>" +
+          '<div class="qd-prov-r">' +
+            '<p class="biz">사업자번호 ' + esc(co.bizNo) + "</p>" +
+            '<p class="ceo">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="22" height="22"></p>' +
+            '<p class="tel">대표번호: ' + esc(co.phone) + "</p>" +
+          "</div>" +
         "</div>" +
         '<div class="qd-partner">' +
           '<div class="lbl">' + (isPartner ? "협력 파트너" : "담당자") + "</div>" +
@@ -22421,7 +22437,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T18:55:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
