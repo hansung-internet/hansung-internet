@@ -5,7 +5,9 @@
 </head><body>
 <iframe id="f" src="./"></iframe>
 <script>
-  var q = (location.search||"").replace(/^\?/,"");
-  document.getElementById("f").src = "./" + (q ? "?" + q : "");
+  var p = new URLSearchParams(location.search || "");
+  var to = p.get("to"), y = parseInt(p.get("y") || "0", 10), f = document.getElementById("f");
+  f.src = "./" + (to ? "#" + to : "");
+  if (y > 0) f.addEventListener("load", function () { try { f.contentWindow.scrollTo(0, y); } catch (e) {} });
 </script>
 </body></html>
