@@ -4566,11 +4566,11 @@ body.is-work-mode #workHead{display:block}
 .pref-chart{position:relative;z-index:1;margin-top:2px;padding:6px 0 0;border-radius:16px}
 .pref-chart::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:16px;
-  background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1px);
-  background-size:16px 16px;background-position:2px 2px;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25));
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.25));
-  opacity:.7;
+  background-image:radial-gradient(rgba(255,255,255,.095) 1px,transparent 1px);
+  background-size:14px 14px;background-position:2px 2px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.3));
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.95),rgba(0,0,0,.3));
+  opacity:.8;
 }
 .pref-glow{
   position:absolute;z-index:0;left:8%;right:26%;top:2px;height:120px;pointer-events:none;
@@ -4583,9 +4583,13 @@ body.is-work-mode #workHead{display:block}
 .pref-grid-line.base{stroke:rgba(201,154,62,.38);stroke-dasharray:none}
 .pref-area{opacity:0;animation:prefArea .95s ease-out .45s forwards}
 .pref-line{
-  fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  fill:none;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:1;stroke-dashoffset:1;
   animation:prefDraw 1.55s cubic-bezier(.22,.61,.24,1) forwards;
+}
+.pref-line-glow{
+  fill:none;stroke:rgba(253,230,138,.5);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+  filter:blur(3px);opacity:0;animation:prefArea 1.5s ease-out .3s forwards;pointer-events:none;
 }
 .pref-col[data-rank="1"] .pref-line,.pref-line.is-lg{filter:drop-shadow(0 2px 8px rgba(201,154,62,.55))}
 .pref-line.is-kt{opacity:.95}
@@ -4603,8 +4607,7 @@ body.is-work-mode #workHead{display:block}
 .pref-spark.s2{animation-delay:.9s}
 .pref-spark.s3{animation-delay:1.7s}
 .pref-endname{fill:#F2F6FD;font-size:11px;font-weight:900}
-.pref-endprice{fill:rgba(226,232,240,.72);font-size:10px;font-weight:800}
-.pref-endname.is-lg{fill:#FBE3A4}
+.pref-endprice{fill:rgba(226,232,240,.72);font-size:10px;font-weight:800}.pref-endname.is-lg{fill:#FBE3A4}
 .pref-badge-bg{fill:rgba(12,20,35,.92);stroke:rgba(201,154,62,.55);stroke-width:1}
 .pref-badge-tx{fill:#FBE3A4;font-size:9.5px;font-weight:900;text-anchor:middle}
 .pref-axis{fill:rgba(226,232,240,.42);font-size:9px;font-weight:800}
@@ -4671,6 +4674,11 @@ body.is-work-mode #workHead{display:block}
 @keyframes prefBreathe{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes prefLive{0%,100%{opacity:.6}50%{opacity:1}}
 
+@media (max-width:520px){
+  .pref-endname{font-size:10.2px}
+  .pref-endprice{font-size:9.2px}
+  .pref-badge-tx{font-size:9px}
+}
 @media (min-width:700px){
   .pref-card{padding:22px 22px 18px;border-radius:24px}
   .pref-cols{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
@@ -4693,9 +4701,9 @@ body.is-work-mode #workHead{display:block}
   .pref-consult{font-size:9.6px;padding:6px 8px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pref-line,.pref-area,.pref-dot,.pref-halo,.pref-spark,.pref-shimmer,.pref-glow,.pref-live i{animation:none !important}
+  .pref-line,.pref-line-glow,.pref-area,.pref-dot,.pref-halo,.pref-spark,.pref-shimmer,.pref-glow,.pref-live i{animation:none !important}
   .pref-line{stroke-dashoffset:0}
-  .pref-area{opacity:1}
+  .pref-line-glow,.pref-area{opacity:1}
   .pref-col,.pref-consult{transition:none}
 }
 
@@ -23633,7 +23641,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T07:12:00+09:00";
+  var BUILD_VERSION = "2026-12-13T07:26:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27217,7 +27225,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var W = Math.max(272, Math.round((box && box.clientWidth) || 320));
     var narrow = W < 520;
     var H = narrow ? 190 : 242;
-    var padL = 6, padR = narrow ? 76 : 108, padT = narrow ? 30 : 34, padB = 26;
+    var padL = 6, padR = narrow ? 86 : 110, padT = narrow ? 30 : 34, padB = 26;
     var x0 = padL, x1 = W - padR, plotW = x1 - x0, baseY = H - padB, plotH = baseY - padT;
     var maxScore = 0;
     rows.forEach(function (v) { var c = counts[v.key]; if (c && c.score > maxScore) maxScore = c.score; });
@@ -27268,7 +27276,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
       fills += '<path class="pref-area" d="' + d + ' L' + x1.toFixed(1) + " " + baseY.toFixed(1) +
         " L" + x0.toFixed(1) + " " + baseY.toFixed(1) + ' Z" fill="url(#prefA-' + v.key + ')" style="animation-delay:' +
         (.5 + idx * .12) + 's"/>';
-      lines += '<path class="pref-line is-' + v.key + '" d="' + d + '" pathLength="1" stroke="url(#prefG-' +
+      var glow = (idx === 0) ? '<path class="pref-line-glow" d="' + d + '"/>' : "";
+      lines += glow + '<path class="pref-line is-' + v.key + '" d="' + d + '" pathLength="1" stroke="url(#prefG-' +
         v.key + ')" style="animation-delay:' + (idx * .18) + 's"/>';
       if (idx === 0) {
         lines += '<path class="pref-shimmer" d="' + d + '" pathLength="1"/>';
@@ -27276,7 +27285,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
 
       dots += '<circle class="pref-halo" cx="' + x1.toFixed(1) + '" cy="' + endY.toFixed(1) + '" r="7" fill="none" stroke="' +
         col.a + '" stroke-width="1.4" style="animation-delay:' + (.9 + idx * .25) + 's"/>' +
-        '<circle class="pref-dot" cx="' + x1.toFixed(1) + '" cy="' + endY.toFixed(1) + '" r="' + (idx === 0 ? 5 : 4.2) +
+        '<circle class="pref-dot" cx="' + x1.toFixed(1) + '" cy="' + endY.toFixed(1) + '" r="' + (idx === 0 ? 5.4 : 4.4) +
         '" fill="' + (idx === 0 ? "#FEF08A" : col.a) + '" style="animation-delay:' + (.75 + idx * .18) + 's"/>';
       if (idx === 0) {
         var sx = x1, sy = endY;
@@ -27311,9 +27320,9 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var badgeTx = (top.cap || "1위 최다 선택");
     var bw = Math.min(112, Math.max(72, badgeTx.length * (narrow ? 8.4 : 9.2) + 16));
     var badge = '<g class="pref-badge">' +
-      '<rect class="pref-badge-bg" x="' + (x1 - bw).toFixed(1) + '" y="' + (topY - 30).toFixed(1) + '" width="' + bw.toFixed(1) +
-      '" height="18" rx="9"/>' +
-      '<text class="pref-badge-tx" x="' + (x1 - bw / 2).toFixed(1) + '" y="' + (topY - 17.5).toFixed(1) + '">' + esc(badgeTx) + "</text></g>";
+      '<rect class="pref-badge-bg" x="' + (x1 - bw).toFixed(1) + '" y="' + (topY - 28).toFixed(1) + '" width="' + bw.toFixed(1) +
+      '" height="17" rx="8.5"/>' +
+      '<text class="pref-badge-tx" x="' + (x1 - bw / 2).toFixed(1) + '" y="' + (topY - 16.2).toFixed(1) + '">' + esc(badgeTx) + "</text></g>";
 
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("width", W);
