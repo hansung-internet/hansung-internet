@@ -23641,7 +23641,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T07:46:00+09:00";
+  var BUILD_VERSION = "2026-12-13T08:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27270,10 +27270,10 @@ body.report-mode > *:not(#reportPage){display:none !important}
         '<stop offset=".55" stop-color="' + col.a + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '"/></linearGradient>';
       defs += '<linearGradient id="prefA-' + v.key + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".38" : (idx === 1 ? ".13" : ".08")) + '"/>' +
+        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".36" : ".07") + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '" stop-opacity="0"/></linearGradient>';
 
-      fills += '<path class="pref-area" d="' + d + ' L' + x1.toFixed(1) + " " + baseY.toFixed(1) +
+      fills += '<path class="pref-area" d="' + d + ' L' + W.toFixed(1) + " " + baseY.toFixed(1) +
         " L" + x0.toFixed(1) + " " + baseY.toFixed(1) + ' Z" fill="url(#prefA-' + v.key + ')" style="animation-delay:' +
         (.5 + idx * .12) + 's"/>';
       var glow = (idx === 0) ? '<path class="pref-line-glow" d="' + d + '"/>' : "";
