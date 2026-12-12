@@ -1856,15 +1856,8 @@ body.is-work-mode .reveal{opacity:1!important;transform:none!important}
   .lead-quote-top{background:color-mix(in srgb,#0E9F6E 18%,var(--surface))}
   .lead-quote-top b{color:#6EE7B7}
 }
-/* ① 단계 표시 띠 — 협력점 화면에서만 보입니다(고객·본사·파트너 화면 비노출) */
-.stg-rail{display:none}
-#calcStageRail,#staffLead{scroll-margin-top:96px}
-body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:13px;border:1.5px solid color-mix(in srgb,#2563EB 34%,var(--line));background:color-mix(in srgb,#2563EB 7%,var(--surface))}
-.stg-rail-step{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#2563EB;color:#fff;font-size:11.4px;font-weight:900;white-space:nowrap}
-.stg-rail-step em{font-style:normal;font-family:var(--font-num);font-size:12.5px}
-.stg-rail-note{flex:1 1 220px;font-size:11.2px;line-height:1.55;font-weight:700;color:var(--ink-2)}
-.stg-rail-note b{color:var(--ink)}
-.stg-rail-btn{min-height:38px;padding:8px 13px;border-radius:999px;border:0;background:#0E9F6E;color:#fff;font-size:11.8px;font-weight:900;cursor:pointer;white-space:nowrap}
+/* #staffLead 스크롤 여백(탭 바로 이동할 때 제목이 가리지 않게) */
+#staffLead{scroll-margin-top:96px}
 .stg-panel-head{padding-bottom:8px;border-bottom:1px dashed var(--line)}
 .stg-panel-head h3{display:flex;align-items:center;gap:7px}
 .stg-chip{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;font-family:var(--font-num);font-size:11.5px;font-weight:900;color:#fff;background:#0E9F6E}
@@ -1883,8 +1876,6 @@ body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px
   .stg-quote{border-color:color-mix(in srgb,#60A5FA 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#2563EB 18%,var(--surface)),var(--surface))}
   .stg-lead{border-color:color-mix(in srgb,#34D399 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#0E9F6E 18%,var(--surface)),var(--surface))}
   .stg-quote .stg-tag,.stg-quote .stg-btn{background:#3B82F6}
-  .stg-rail{border-color:color-mix(in srgb,#60A5FA 42%,var(--line));background:color-mix(in srgb,#2563EB 20%,var(--surface))}
-  .stg-rail-step{background:#3B82F6}
   .stg-back{color:#93B4FF;border-color:color-mix(in srgb,#60A5FA 45%,var(--line))}
 }
 .lead-form{display:grid;gap:8px}
@@ -4963,12 +4954,6 @@ body.is-work-mode #workHead{display:block}
     </div>
 
     <div class="calc-shell reveal" id="calcShell">
-      <!-- 2026.12.12 · 협력점 화면에서만 보이는 ① 견적서 단계 표시 (고객에게는 보이지 않습니다) -->
-      <div class="stg-rail" id="calcStageRail">
-        <span class="stg-rail-step"><em>①</em>견적서 만들기 단계</span>
-        <span class="stg-rail-note">여기서 조건을 정하고 견적서를 저장한 뒤 <b>② 개통 접수(계약 제출)</b>로 넘기면 됩니다.</span>
-        <button type="button" class="stg-rail-btn" data-stage-go="lead">② 개통 접수 →</button>
-      </div>
       <div class="calc-tabs" role="tablist" aria-label="견적 종류 선택">
         <button type="button" role="tab" id="tabMulti" aria-controls="paneMulti" aria-selected="true" data-tab="multi">
           다회선 비교
@@ -5387,8 +5372,7 @@ body.is-work-mode #workHead{display:block}
       <div class="staff-panel" id="staffLead">
         <div class="staff-head stg-panel-head">
           <h3><span class="stg-chip">②</span>개통 접수(계약 제출)</h3>
-          <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 저장하면 <b>③ 진행·정산 확인</b>에 바로 뜹니다 · ①에서 넣은 조건이 자동으로 채워집니다</span>
-          <button type="button" class="stg-back" data-stage-go="quote">← ① 견적서 만들기로</button>
+          <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 이 화면에서 입력을 끝내면 저장할 수 있습니다 · 저장하면 <b>③ 진행·정산 확인</b>에 바로 뜹니다</span>
         </div>
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
@@ -5414,7 +5398,7 @@ body.is-work-mode #workHead{display:block}
               <button type="button" class="chip" data-lead-product="soho" aria-pressed="false">소호(SOHO) (매장·식당·카페)</button>
               <button type="button" class="chip" data-lead-product="office" aria-pressed="false">기업 오피스넷 (사무실·공장)</button>
             </div>
-            <p class="lead-fee-note" id="leadProductNote">누르면 ① 계산기의 그 상품 목록으로 넘어갑니다. 접수 요금·수수료는 ① 조건 그대로입니다.</p>
+            <p class="lead-fee-note" id="leadProductNote">이 접수는 다회선(원룸·모텔·고시원) 기준으로 요금·수수료를 계산합니다.</p>
           </div>
           <div class="lead-field wide"><span>가입 구분</span>
             <div class="chips" id="leadContractChips" role="group" aria-label="가입 구분">
@@ -5518,7 +5502,7 @@ body.is-work-mode #workHead{display:block}
           <button type="button" class="btn btn-outline" id="leadCopy">본사 접수 문구 복사</button>
           <a class="btn btn-outline" href="tel:1833-8859">1833-8859 전화</a>
         </div>
-        <p class="stg-actions-note"><b>본사로 보내는 것은 [② 개통 접수 저장] 하나입니다.</b> 고객에게 보여줄 견적서·카톡 공유는 ①에서 만들고, [고객용 견적서 PDF]는 지금 접수 조건 그대로 인쇄만 합니다.</p>
+        <p class="stg-actions-note"><b>본사로 보내는 것은 [② 개통 접수 저장] 하나입니다.</b> [고객용 견적서 PDF]는 지금 접수에 담긴 조건 그대로 인쇄만 합니다.</p>
         <div class="copy-box" id="leadCopyBox" hidden>
           <p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p>
           <p class="copy-box-text"></p>
@@ -5686,7 +5670,7 @@ body.is-work-mode #workHead{display:block}
               <p>맨 위 <b>① 견적서 만들기</b>를 누르고 요금 계산기에 호실 수와 상품을 넣으면 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 설치 가능 여부를 먼저 확인하세요.</p>
             </li>
             <li><b>② 개통 접수(계약 제출)</b>
-              <p>계약이 끝나면 <b>② 개통 접수(계약 제출)</b>을 누릅니다. 내 계정의 협력점 이름·소속은 자동으로 채워지고, ①에서 넣은 통신사·상품·세대수·요금도 그대로 넘어옵니다. 고객·주소를 넣고 <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 저장합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 해당 통신사가 고객 계좌로 직접 입금)</p>
+              <p>계약이 끝나면 <b>② 개통 접수(계약 제출)</b>을 누릅니다. 내 계정의 협력점 이름·소속은 자동으로 채워지고, ①에서 맞춰 둔 통신사·상품·요금이 있으면 한 번만 가져옵니다. ②에서 상품을 바꾸면 이 접수만 다시 계산되고 ① 계산기는 그대로입니다. 고객·주소를 넣고 <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 저장합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 해당 통신사가 고객 계좌로 직접 입금)</p>
             </li>
             <li><b>③ 진행·정산 확인</b>
               <p>[협력점 정산 현황]에서 ① 서류접수 → ⑦ 개통완료 7단계를 확인합니다. 정산 대상이 되면 <b>[계산서/3.3% 발행요청]</b>을 누르고, 본사가 송금 후 <b>입금완료</b>를 찍어 주면 내 화면에서도 바로 확인됩니다.</p>
@@ -10324,7 +10308,7 @@ body.is-work-mode #workHead{display:block}
       mine.forEach(function (l) { if (l.status !== "cancel") payout += payoutOfLead(l); });
       if (role) role.textContent = "협력점(영업·정산)";
       if (title) title.textContent = "협력점(영업·정산) 대시보드";
-      if (desc) desc.textContent = "업무는 네 가지입니다. ① 견적서 만들기(계약 전) → ② 개통 접수(계약 후 본사 제출) → ③ 진행·정산 확인 → ④ 서식·안내문.";
+      if (desc) desc.textContent = "업무는 네 가지이고 서로 따로 열립니다. ① 견적서 만들기 · ② 개통 접수 · ③ 진행·정산 · ④ 서식·안내문.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["내 접수", mine.length + "건"],
         ["개통완료", done + "건"],
@@ -10450,14 +10434,31 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
+  /* 탭마다 보던 위치를 기억합니다 — ①↔②를 오가도 화면이 엉뚱한 곳으로 튀지 않습니다. */
+  var STAFF_VIEW_SCROLL = { quote: 0, lead: 0, ledger: 0, docs: 0 };
+
   function setStaffView(v) {
     if (STAFF_VIEW_KEYS.indexOf(v) < 0) v = "quote";
+    var prev = STAFF_VIEW;
+    if (prev !== v) {
+      try { STAFF_VIEW_SCROLL[prev] = Math.max(0, Math.round(window.scrollY || 0)); } catch (eS) {}
+    }
+    /* ②로 들어올 때, 아직 상품을 직접 고른 적이 없으면 ①에서 맞춘 상품을 한 번만 가져옵니다. */
+    if (v === "lead" && prev !== "lead" && !LEAD_PRODUCT_TOUCHED) {
+      try { LEAD_PRODUCT = leadProductFromCalc(); } catch (eP) {}
+    }
     STAFF_VIEW = v;
     if (v === "lead") STAFF_TAB = "lead";
     else if (v === "ledger") STAFF_TAB = "ledger";
     else if (v === "docs") STAFF_TAB = "notice";
     try { renderStaff(); } catch (eR) {}
     syncStaffTabbar();
+    if (prev !== v) {
+      var y = Math.max(0, num(STAFF_VIEW_SCROLL[v]));
+      var jump = function () { try { window.scrollTo(0, y); } catch (eJ) {} };
+      if (typeof requestAnimationFrame === "function") { requestAnimationFrame(jump); } else { jump(); }
+      if (typeof setTimeout === "function") { try { setTimeout(jump, 60); } catch (eT) {} }
+    }
   }
 
   function staffViewOfTab(tab) {
@@ -13237,8 +13238,11 @@ body.is-work-mode #workHead{display:block}
   }
 
   function leadQuote() {
-    if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) return leadRenewQuote();
-    if ($("paneQuick") && !$("paneQuick").hidden) {
+    /* 2026.12.12 · ② 개통 접수는 ②가 고른 상품(LEAD_PRODUCT)으로 계산합니다.
+       ②에서 상품을 눌러도 ① 계산기 화면·탭은 그대로이고, 요금·수수료만 ② 안에서 다시 계산됩니다. */
+    var leadOnly = (MODE === "sales" && typeof LEAD_PRODUCT === "string") ? LEAD_PRODUCT : "";
+    if (!leadOnly && MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) return leadRenewQuote();
+    if (!leadOnly && $("paneQuick") && !$("paneQuick").hidden) {
       var qr = quickByKey(LEAD_CARRIER) || quickResults()[0];
       return {
         key: qr.key, name: qr.name, monthly: qr.monthly, install: qr.install, rooms: 1,
@@ -13246,7 +13250,7 @@ body.is-work-mode #workHead{display:block}
         detail: "간편 견적 · " + qr.parts, tvLines: 1
       };
     }
-    if ($("paneSoho") && !$("paneSoho").hidden) {
+    if (leadOnly === "soho" || leadOnly === "office" || (!leadOnly && $("paneSoho") && !$("paneSoho").hidden)) {
       var d = sohoData();
       var scKey = SOHO.carrier || "lg";
       var scName = CARRIER_NAME[scKey] || "LG U+";
@@ -13529,7 +13533,7 @@ body.is-work-mode #workHead{display:block}
     syncLeadProductChips();
     syncHandlingChips();
     syncConstructionChips();
-    if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) {
+    if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden && (MODE !== "sales" || LEAD_PRODUCT === "multi")) {
       var rq = leadRenewQuote();
       if ($("leadCarrierField")) $("leadCarrierField").value = "lg";
       if ($("leadQuoteField")) $("leadQuoteField").value = "LG U+ 다회선 재약정 · 별도 문의";
@@ -14192,6 +14196,7 @@ body.is-work-mode #workHead{display:block}
     if (typeof LEAD_PENDING_DOCS !== "undefined") { LEAD_PENDING_DOCS = []; if (typeof renderLeadPendingDocs === "function") renderLeadPendingDocs(); }
     if ($("leadDocFiles")) $("leadDocFiles").value = "";
     LEAD_FEE_TOUCHED = false;
+    LEAD_PRODUCT_TOUCHED = false;
     LEAD_HANDLING = "direct";
     LEAD_CONSTRUCTION = "none";
     LEAD_TAX = ACTIVE_REP && ACTIVE_REP.taxType ? taxModeOf(ACTIVE_REP.taxType) : "withholding_33";
@@ -22592,48 +22597,45 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* ② 개통 접수 — 상품 구분(다회선 / 소호 / 기업 오피스넷)을 누르면 ① 계산기의 그 목록으로 넘어갑니다. */
+  /* ② 개통 접수 전용 상품 상태 — ① 계산기와 따로 기억합니다(②에서 눌러도 ① 화면은 그대로). */
+  var LEAD_PRODUCT = "multi";
+  var LEAD_PRODUCT_TOUCHED = false;
+  function leadProductFromCalc() {
+    if ($("paneSoho") && !$("paneSoho").hidden) return (sohoVerOf() === "office") ? "office" : "soho";
+    return "multi";
+  }
+
   function syncLeadProductChips() {
     var box = $("leadProductChips");
     if (!box) return;
-    var cur = "multi";
-    if ($("paneSoho") && !$("paneSoho").hidden) cur = (sohoVerOf() === "office") ? "office" : "soho";
+    var cur = (typeof LEAD_PRODUCT === "string") ? LEAD_PRODUCT : "multi";
     Array.prototype.forEach.call(box.querySelectorAll("[data-lead-product]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lead-product") === cur ? "true" : "false");
     });
     if ($("leadProductNote")) {
-      var cN = CARRIER_NAME[SOHO.carrier || "lg"] || "LG U+";
       $("leadProductNote").textContent = (cur === "multi")
-        ? "지금 ① 계산기는 다회선 조건입니다 · 소호·오피스넷으로 접수하실 때는 위 버튼을 누르세요."
+        ? "이 접수는 다회선(원룸·모텔·고시원) 기준으로 요금·수수료를 계산합니다."
         : (cur === "office"
-          ? "지금 ① 계산기는 기업 오피스넷(LG U+ 버전 2) 조건입니다 · 요금·수수료를 그대로 가져옵니다."
-          : (SOHO.carrier === "lg"
-            ? "지금 ① 계산기는 소호(SOHO · LG U+ 버전 1) 조건입니다 · 요금·수수료를 그대로 가져옵니다."
-            : "지금 ① 계산기는 " + cN + " 소호 조건입니다 · 요금·수수료를 그대로 가져옵니다."));
+          ? "이 접수는 기업 오피스넷 기준으로 요금·수수료를 계산합니다."
+          : "이 접수는 소호(SOHO) 기준으로 요금·수수료를 계산합니다.");
     }
   }
   if ($("leadProductChips")) {
     Array.prototype.forEach.call($("leadProductChips").querySelectorAll("[data-lead-product]"), function (b) {
       b.addEventListener("click", function () {
         var p = b.getAttribute("data-lead-product");
-        if (p === "soho" || p === "office") {
+        LEAD_PRODUCT = (p === "soho" || p === "office") ? p : "multi";
+        LEAD_PRODUCT_TOUCHED = true;
+        if (LEAD_PRODUCT === "soho" || LEAD_PRODUCT === "office") {
           SOHO.carrier = "lg";
-          SOHO.ver = (p === "office") ? "office" : "soho";
-          SOHO.inet = (p === "office") ? 3 : 0;
-          if (p === "soho") SOHO.payRouter = false;
-          selectTab("soho");
-          buildAllOptions();
-          renderSoho();
-        } else {
-          selectTab("multi");
-          renderMulti(true);
+          SOHO.ver = (LEAD_PRODUCT === "office") ? "office" : "soho";
+          SOHO.inet = (LEAD_PRODUCT === "office") ? 3 : 0;
+          if (LEAD_PRODUCT === "soho") SOHO.payRouter = false;
         }
+        LEAD_FEE_TOUCHED = false;
         syncLeadProductChips();
-        var el = $("calcStageRail") || $("calcShell") || $("calculator");
-        if (el && el.scrollIntoView) {
-          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-          catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-        }
-        toast(p === "office" ? "① 기업 오피스넷 목록으로 이동했습니다" : (p === "soho" ? "① 소호(SOHO) 목록으로 이동했습니다" : "① 다회선 목록으로 이동했습니다"));
+        syncLeadQuote();
+        toast(LEAD_PRODUCT === "office" ? "이 접수는 기업 오피스넷 기준입니다" : (LEAD_PRODUCT === "soho" ? "이 접수는 소호(SOHO) 기준입니다" : "이 접수는 다회선 기준입니다"));
       });
     });
   }
@@ -22769,7 +22771,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:33:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:37:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
