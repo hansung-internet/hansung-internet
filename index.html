@@ -23643,7 +23643,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:58:00+09:00";
+  var BUILD_VERSION = "2026-12-13T07:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27359,13 +27359,39 @@ body.report-mode > *:not(#reportPage){display:none !important}
     });
     if (!(maxShare > 0)) maxShare = 0.58;
 
+    /* 라벨·점이 겹치지 않도록 통신사 사이 최소 높이 간격을 둡니다 (순서는 실제 비중 순) */
+    function spreadLevels(raw) {
+      var order = ["lg", "kt", "sk"].slice().sort(function (a, b) { return (raw[b] || 0) - (raw[a] || 0); });
+      var GAP = 0.17, out = {}, prev = null, i, k, v, low, lift;
+      for (i = 0; i < order.length; i++) {
+        k = order[i];
+        v = Math.min(0.94, Math.max(0.10, raw[k] || 0.10));
+        if (prev != null && v > prev - GAP) v = prev - GAP;
+        out[k] = v;
+        prev = v;
+      }
+      low = out[order[order.length - 1]];
+      if (low < 0.10) {
+        lift = 0.10 - low;
+        for (i = 0; i < order.length; i++) out[order[i]] = Math.min(0.96, out[order[i]] + lift);
+      }
+      return out;
+    }
+
+    var levels = shares.map(function (s) {
+      var raw = {};
+      ["lg", "kt", "sk"].forEach(function (k) {
+        raw[k] = 0.18 + 0.72 * ((s.share[k] || 0) / maxShare);
+      });
+      return spreadLevels(raw);
+    });
+
     /* 30분 구간별 높이 — 기본 순위(LG 1위 · KT 2위 · SK 3위) 비중을 기준으로,
        실제 조회·접수·개통이 몰린 구간은 그 구간에서만 올라갑니다. */
     function levelAt(key, i) {
-      var s = shares[Math.min(i, shares.length - 1)] || shares[shares.length - 1];
+      var m = levels[Math.min(i, levels.length - 1)] || levels[levels.length - 1];
       var t = N ? Math.min(1, i / N) : 1;
-      var lv = 0.18 + 0.72 * ((s.share[key] || 0) / maxShare);
-      lv = Math.min(0.94, Math.max(0.12, lv));
+      var lv = Math.min(0.94, Math.max(0.12, (m && m[key]) || 0.12));
       /* 왼쪽에서 오른쪽으로 완만하게 올라가는 흐름 */
       return lv * (0.60 + 0.40 * t);
     }
