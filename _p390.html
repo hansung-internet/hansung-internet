@@ -5,17 +5,26 @@
 <title>390 확인용</title>
 <style>
   html,body{margin:0;background:#8b8f96}
-  body{display:flex;justify-content:center;padding:10px 0}
-  iframe{width:390px;height:1100px;border:0;background:#fff;display:block}
+  body{display:flex;justify-content:center;padding:8px 0}
+  iframe{width:390px;height:900px;border:0;background:#fff;display:block}
 </style>
 </head><body>
 <iframe id="f" title="390 확인"></iframe>
 <script>
   var q = new URLSearchParams(location.search);
-  var to = q.get("to") || "supportChartSection";
-  var h = parseInt(q.get("h") || "1100", 10);
+  var to = q.get("to") || "";
+  var fixed = parseInt(q.get("h") || "0", 10);
   var f = document.getElementById("f");
-  f.style.height = h + "px";
-  f.src = "/?v=" + Date.now() + "#" + to;
+  f.onload = function () {
+    try {
+      var doc = f.contentDocument;
+      f.style.height = (fixed || doc.documentElement.scrollHeight) + "px";
+      if (to) {
+        var el = doc.getElementById(to);
+        if (el) el.scrollIntoView({ block: "start" });
+      }
+    } catch (e) {}
+  };
+  f.src = "/?v=" + Date.now();
 </script>
 </body></html>
