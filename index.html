@@ -1858,7 +1858,7 @@ button.doc-badge.miss{cursor:default}
 .qd-info{display:flex;align-items:stretch;margin-top:8px;border:1.6px solid #111827}
 .qd-info>table{width:50%;border-collapse:collapse;table-layout:fixed}
 .qd-info>table:first-child{width:48%;border-right:1.6px solid #111827}
-.qd-info>table:last-child{width:52%}
+.qd-side{width:52%;border-left:1.6px solid #111827;display:flex;flex-direction:column;min-width:0}
 .qd-grid th,.qd-grid td{padding:3px 6px;font-size:9.9px;vertical-align:middle;border-bottom:1px dotted #4B5563}
 .qd-grid tr:last-child th,.qd-grid tr:last-child td{border-bottom:0}
 .qd-grid th{font-weight:700;text-align:center;white-space:nowrap;letter-spacing:-.04em}
@@ -1869,17 +1869,27 @@ button.doc-badge.miss{cursor:default}
 .qd-grid tr.amt th,.qd-grid tr.amt td{border-top:1.4px solid #111827;font-weight:700}
 .qd-grid tr.hl th,.qd-grid tr.hl td{background:#FEF08A;font-weight:800}
 .qd-grid-l th{width:40%}
-.qd-grid-r th{width:16%}
-.qd-grid-r td{font-size:9.4px;line-height:1.35}
-.qd-grid-r td.co{text-align:right;padding-right:9px;font-weight:700;font-size:10px;letter-spacing:-.02em;white-space:nowrap}
-.qd-grid-r td.ceo{text-align:right;padding-right:15px;white-space:nowrap;font-size:9.2px;letter-spacing:.06em}
-.qd-grid-r tr.rep th{vertical-align:middle;font-size:10px;letter-spacing:0;white-space:normal;line-height:1.3;padding-left:2px;padding-right:2px}
-.qd-grid-r td.rep-main{text-align:center;padding:4px 6px 3px;white-space:nowrap}
-.qd-rep-n{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#111827}
-.qd-rep-n + .qd-rep-t{margin-left:8px}
-.qd-rep-t{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#B91C1C;font-variant-numeric:tabular-nums}
-.qd-grid-r td.rep-line{text-align:center;font-size:9.1px;color:#374151;letter-spacing:0}
-.qd-seal{display:inline-block;width:26px;height:26px;margin-left:5px;vertical-align:-7px}
+/* 우측 공급자 블록 — 위: 회사(작게) / 아래: 협력 파트너(영업자, 크게) */
+.qd-prov{flex:0 0 auto;padding:3px 9px 4px;text-align:right;border-bottom:1px dotted #4B5563;line-height:1.5}
+.qd-prov p{margin:0;white-space:nowrap;letter-spacing:-.02em}
+.qd-prov p.co{font-size:10px;font-weight:800;color:#111827}
+.qd-prov p.co .biz{font-size:8.8px;font-weight:700;color:#4B5563;letter-spacing:0;margin-left:5px}
+.qd-prov p.ceo{font-size:9.3px;font-weight:700;letter-spacing:.05em;color:#111827}
+.qd-prov p.tel{font-size:9.3px;font-weight:700;color:#374151;letter-spacing:0}
+.qd-seal{display:inline-block;width:22px;height:22px;margin-left:4px;vertical-align:-7px}
+.qd-partner{flex:1 1 auto;display:flex;align-items:stretch;min-height:54px}
+.qd-partner .lbl{flex:0 0 17%;display:flex;align-items:center;justify-content:center;border-right:1px dotted #4B5563;font-size:10.6px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.22;padding:2px}
+.qd-partner .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px 6px 5px;min-width:0}
+.qd-partner .rep{margin:0;white-space:nowrap}
+.qd-rep-n{font-size:17px;font-weight:800;letter-spacing:-.03em;color:#111827}
+.qd-rep-t{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#B91C1C;font-variant-numeric:tabular-nums;margin-left:9px}
+.qd-rep-mail{margin:3px 0 0;font-size:9.3px;color:#374151;letter-spacing:0}
+.qd-install-h{margin:7px 0 0;text-align:center;font-size:10.4px;font-weight:800;letter-spacing:.06em}
+.qd-items.qd-inst{font-size:9.8px}
+.qd-items.qd-inst tfoot tr.sub td{background:#E5E7EB;font-weight:700}
+.qd-items.qd-inst tfoot tr.totrow td{background:#DBEAFE;font-weight:800;color:#1E3A8A}
+.sc-quote{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px;padding:7px 10px;border-radius:9px;border:1px solid rgba(15,23,42,.16);background:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#111827;cursor:pointer}
+.sc-quote:hover{border-color:var(--c,#0F172A);color:var(--brand-strong,#B3300A)}
 .qd-greet{margin-top:0;border:1.6px solid #111827;border-top:0;padding:7px 8px 6px;text-align:center;background:#FCFCFD}
 .qd-greet p{margin:0;font-size:11px;font-weight:700;letter-spacing:-.02em}
 .qd-greet p.en{margin-top:3px;font-size:9.6px;font-weight:600;letter-spacing:-.01em}
@@ -11541,17 +11551,25 @@ body.is-work-mode #workHead{display:block}
   function quoteSohoModel() {
     var d = sohoData();
     var tv = CONFIG.soho.tv[SOHO.tv] || {};
-    var inet = CONFIG.soho.inet[SOHO.inet] || {};
+    var key = SOHO.carrier || "lg";
+    var inetList = sohoInetListFor(key);
+    var inet = inetList[SOHO.inet] || {};
+    var isOffice = /오피스넷/.test(inet.name || "");
+    var ipFixed = /고정IP/.test(inet.name || "");
+    var kind = isOffice ? "corp" : "soho";
+    var docTitle = isOffice ? "1. 오피스넷 상품 (3년 약정)" : "1. SOHO 상품 (3년 약정)";
     return {
-      kind: "soho",
-      brand: SOHO.carrier || "lg",
-      doc: qpSohoDoc(d),
-      theme: "soho",
-      carrier: "소호·기업",
+      kind: kind,
+      brand: key,
+      doc: qpSohoDoc(d, docTitle, qpWifiName(key)),
+      theme: kind === "corp" ? key : "soho",
+      carrier: isOffice ? "기업 오피스넷" : "소호·기업",
       plan: "신규 가입",
+      officeRef: isOffice ? ((ipFixed ? "고정IP" : "유동IP") + " · " + SOHO.inetQty + "회선") : "",
+      ip: ipFixed ? "fixed" : "flow",
       rows: [
         ["가입 구분", "신규 가입"],
-        ["상품 구분", "소호·기업 인터넷 (3년 약정)"],
+        ["상품 구분", isOffice ? "기업 오피스넷 (3년 약정)" : "소호·기업 인터넷 (3년 약정)"],
         ["회선 구성", d.rows.map(function (x) { return x.name + " " + x.qty; }).join(" · ") || inet.name || "상품 선택 없음"],
         ["인터넷 속도", inet.name || ""],
         ["약정 기간", "3년"],
@@ -11570,6 +11588,46 @@ body.is-work-mode #workHead{display:block}
       installVat: "VAT 포함",
       consult: false,
       note: (CONFIG.company.sohoNotice || "") + " " + installNote(d)
+    };
+  }
+
+  /* 통신사 + 기업 오피스넷 조건(속도·유동/고정IP·회선) → 견적서 모델 */
+  function quoteCorpModel(src) {
+    src = src || {};
+    var key = src.key || "lg";
+    var speed = src.speed || "500M";
+    var ip = src.ip === "fixed" ? "fixed" : "flow";
+    var link = src.link === "two" ? "two" : "single";
+    var lines = Math.max(1, Math.round(num(src.lines) || 1));
+    var doc = qpCorpDoc(key, speed, ip, lines, link);
+    var r = findRes(key);
+    return {
+      kind: "corp",
+      brand: key,
+      theme: key,
+      doc: doc,
+      carrier: (r && r.name) || ({ lg: "LG U+", sk: "SK브로드밴드", kt: "KT" }[key] || key),
+      plan: "신규 가입",
+      speed: speed,
+      ip: ip,
+      lines: lines,
+      link: link,
+      officeRef: speed + " · " + (ip === "fixed" ? "고정IP" : "유동IP") + " · " + lines + "회선",
+      rows: [
+        ["가입 구분", "신규 가입"],
+        ["상품 구분", "기업 오피스넷 (3년 약정)"],
+        ["상품명", productOfficeName(key, speed)],
+        ["IP 구분", ip === "fixed" ? "고정IP (같은 속도 유동IP 1회선 필수)" : "유동IP"],
+        ["회선 수", lines + "회선"],
+        ["약정 기간", "3년"]
+      ],
+      monthly: Math.round(doc.sum * 1.1),
+      supply: doc.sum,
+      perRoom: null,
+      install: null,
+      installVat: "",
+      consult: false,
+      note: "기업 오피스넷은 3년 약정 기준이며, 구내 공사·배선은 현장 확인 후 별도입니다."
     };
   }
 
@@ -11603,6 +11661,7 @@ body.is-work-mode #workHead{display:block}
   function quoteModel(src) {
     src = src || { kind: "lead" };
     if (src.kind === "soho") return quoteSohoModel();
+    if (src.kind === "corp") return quoteCorpModel(src);
     if (src.kind === "quick") return quoteQuickModel(src.key || LEAD_CARRIER);
     if (src.kind === "renew") return quoteRenewModel();
     if (src.kind === "card" && src.key) {
@@ -11757,6 +11816,7 @@ body.is-work-mode #workHead{display:block}
     var n = i > 0 ? full.slice(0, i) : full;
     var d = i > 0 ? full.slice(i + 3) : "";
     if (n === "추가(고정IP)") n = "인터넷(고정IP)";
+    if (n === "IP-TV" && d.indexOf("WIFI") === 0) return { name: "IP-TV WIFI 공유기", detail: "" };
     return { name: n, detail: d };
   }
 
@@ -11765,10 +11825,10 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* SOHO·기업 품목 — 소호 엔진이 계산한 행을 그대로 옮긴다 */
-  function qpSohoDoc(d) {
+  function qpSohoDoc(d, titleText, wifiName) {
     var rows = [];
     function unitOf(name) {
-      if (/인터넷|결제안심|기업전화/.test(name)) return "회선";
+      if (/인터넷|결제안심|기업전화|오피스넷/.test(name)) return "회선";
       if (/셋탑/.test(name)) return "STB";
       if (/IP-TV/.test(name)) return "CH";
       if (/웹팩스/.test(name)) return "EA";
@@ -11780,12 +11840,45 @@ body.is-work-mode #workHead{display:block}
       var sp = qpSplitService(x.name);
       rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
     });
-    rows.push(qpDocRow("GIGA WIFI", "EA", "", SOHO.inetQty, "3년 약정 무상임대"));
+    rows.push(qpDocRow(wifiName || "GIGA WIFI", "EA", "", SOHO.inetQty, "3년 약정 무상임대"));
     d.rows.filter(function (x) { return !isInet(x); }).forEach(function (x) {
       var sp = qpSplitService(x.name);
       rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
     });
-    return { title: "1. SOHO 상품 (3년 약정)", rows: rows, sum: qpDocRowsSum(rows) };
+    return { title: titleText || "1. SOHO 상품 (3년 약정)", rows: rows, sum: qpDocRowsSum(rows) };
+  }
+
+  /* 통신사별 무선공유기 상품명 */
+  function qpWifiName(key) {
+    if (key === "sk") return "기가 WiFi 공유기";
+    if (key === "kt") return "Wi-Fi 공유기";
+    if (key === "sky") return "스카이 공유기";
+    if (key === "hello") return "무상 AP";
+    return "GIGA WIFI";
+  }
+
+  /* 기업 오피스넷 단가 (VAT 포함) — officeRates 기준, 계산기·비교표와 같은 값 */
+  function officeUnitPrice(key, speed, ip, link) {
+    var o = officeCfg()[key] || {};
+    var k = speed;
+    if (key === "lg" && link === "two" && o[speed + "_2"]) k = speed + "_2";
+    var row = o[k] || {};
+    return num(ip === "fixed" ? row.fixed : row.flow);
+  }
+
+  /* 기업 오피스넷·기업(비즈) 품목 — 인터넷 회선 + 무상 공유기 */
+  function qpCorpDoc(key, speed, ip, lines, link) {
+    var rows = [];
+    var docTitle = key === "lg" ? "1. 오피스넷 상품 (3년 약정)"
+      : (key === "sk" ? "1. 기업(비즈) 상품 (3년 약정)" : "1. 기업 오피스넷 상품 (3년 약정)");
+    var unitVat = officeUnitPrice(key, speed, ip, link);
+    var unit = Math.round(unitVat / 1.1);
+    var ipLabel = ip === "fixed" ? "고정IP" : "유동IP";
+    var note = "속도: " + speed + " · " + ipLabel + (key === "lg" && link === "two" ? " · 2개 결합" : " · 단독");
+    if (ip === "fixed") note += " · 유동IP 회선 별도";
+    rows.push(qpDocRow(productOfficeName(key, speed), "회선", unit, lines, note));
+    rows.push(qpDocRow(qpWifiName(key), "EA", "", lines, "3년 약정 무상임대"));
+    return { title: docTitle, rows: rows, sum: qpDocRowsSum(rows) };
   }
 
   function qpDocHead(model, titleText) {
@@ -11804,8 +11897,9 @@ body.is-work-mode #workHead{display:block}
   function qpDocInfoTable(refText, supply, vatInc, consult, o) {
     var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
     var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
-    var repName = o.repName || "협력 파트너";
-    var repPhone = o.repPhone || "";
+    var co = qpCompany();
+    var repName = String(o.repName || "").trim() || "협력 파트너";
+    var repPhone = String(o.repPhone || "").trim();
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
         '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객 귀하") + "</b> 貴中</td></tr>" +
@@ -11814,20 +11908,25 @@ body.is-work-mode #workHead{display:block}
         '<tr class="amt"><th>견적합계/월(VAT별도)</th><td class="r">' + esc(amtS) + "</td></tr>" +
         '<tr class="hl"><th>견적합계/월(VAT포함)</th><td class="r">' + esc(amtV) + "</td></tr>" +
       "</table>" +
-      '<table class="qd-grid qd-grid-r">' +
-        '<tr><td class="co" colspan="2">한성정보통신</td></tr>' +
-        '<tr><td class="ceo" colspan="2">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="26" height="26"></td></tr>' +
-        '<tr class="rep"><th rowspan="3">협력 파트너</th><td class="rep-main">' +
-          '<b class="qd-rep-n">' + esc(repName) + "</b>" +
-          (repPhone ? '<b class="qd-rep-t">' + esc(repPhone) + "</b>" : "") +
-        "</td></tr>" +
-        '<tr><td class="rep-line">대표번호: 1833-8859</td></tr>' +
-        '<tr><td class="rep-line">e-mail: babysochun@naver.com</td></tr>' +
-      "</table>" +
+      '<div class="qd-side">' +
+        '<div class="qd-prov">' +
+          '<p class="co">' + esc(co.name) + '<span class="biz">사업자번호 ' + esc(co.bizNo) + "</span></p>" +
+          '<p class="ceo">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="22" height="22"></p>' +
+          '<p class="tel">대표번호: ' + esc(co.phone) + "</p>" +
+        "</div>" +
+        '<div class="qd-partner">' +
+          '<div class="lbl">협력 파트너</div>' +
+          '<div class="body">' +
+            '<p class="rep"><b class="qd-rep-n">' + esc(repName) + "</b>" +
+              (repPhone ? '<b class="qd-rep-t">' + esc(repPhone) + "</b>" : "") + "</p>" +
+            '<p class="qd-rep-mail">e-mail: babysochun@naver.com</p>' +
+          "</div>" +
+        "</div>" +
+      "</div>" +
     "</div>";
   }
 
-  function qpDocItemsTable(doc, consult) {
+  function qpDocItemsTable(doc, consult, tnote) {
     var rows = doc.rows.map(function (r, i) {
       var p = consult ? "" : (r.price === "" ? "" : fmt(r.price));
       var a = consult ? "" : (r.amount === "" ? "" : fmt(r.amount));
@@ -11847,7 +11946,7 @@ body.is-work-mode #workHead{display:block}
       "<thead><tr><th>구분</th><th>서비스명</th><th>단 위</th><th>견적 금액</th><th>수량</th><th>합 계</th><th>비 고</th></tr></thead>" +
       "<tbody>" + rows + "</tbody>" +
       '<tfoot><tr><td class="tot" colspan="5">합 계</td><td class="amt">' + total + "</td>" +
-        '<td class="tnote">(VAT별도 / 3년 약정 기준)</td></tr></tfoot>' +
+        '<td class="tnote">' + esc(tnote || "(VAT별도 / 3년 약정 기준)") + "</td></tr></tfoot>" +
     "</table>";
   }
 
@@ -11860,6 +11959,19 @@ body.is-work-mode #workHead{display:block}
       "<tbody>" + rows + "</tbody></table>";
   }
 
+  /* SK브로드밴드 유선서비스 계약 표준 안내서 핵심 주의사항 (2026-12 원본 반영) */
+  var QP_SK_NOTES = [
+    "약정 기간 내 해지 시 공사비, 정상 설치비, 할인 반환금, 정상 종료일까지의 요금, 사은품(지원금) 전액이 위약금으로 일괄 청구됩니다.",
+    "고객의 귀책사유로 임대한 모뎀, 셋톱박스 등을 분실하거나 훼손 시에는 손실보상금이 청구됩니다.",
+    "유료부가서비스(AP임대, 추가 유동IP, 유해사이트 차단 등) 가입 시 추가요금이 발생하며, 이동전화와 결합하거나 결합을 해지하는 경우 서비스 요금이 변동됩니다. (단체 회선 이동전화 결합 불가)",
+    "신규 가입 시 개통 기사 출동·작업에 따라 설치비가 부과되며, 이사 등 설치 장소 이전 및 서비스 종류 변경으로 인한 기사 출동 시에도 이전·변경 설치비가 부과될 수 있습니다. (단체 회선 이전 설치 불가)"
+  ];
+  function qpSkNotesHtml() {
+    return '<div class="qd-notes qd-sknotes">' + QP_SK_NOTES.map(function (t) {
+      return "<p>★ " + esc(t) + "</p>";
+    }).join("") + "</div>";
+  }
+
   function qpMultiFooter(key, doc, model, o) {
     var brand = qpDocBrand(model.brand);
     var support = Math.max(0, Math.round(num(o.support)));
@@ -11869,7 +11981,7 @@ body.is-work-mode #workHead{display:block}
       : "1회성 설치비 " + won(model.install) + " 발생 (VAT 포함)";
     var termLine = "☞ 3년 약정 시 WIFI, " + (doc && doc.biz ? "4K" : "4K4") +
       " STB 개통 전 할인 적용 (개통 후 가입시 대 당 월 4,400원vat포함/약정별도)";
-    if (key === "sk") termLine = "☞ 3년 약정 시 공유기 기본 포함 · 별도 Wi-Fi 추가금 없음";
+    if (key === "sk") termLine = "☞ ※ 36개월 약정 기준 · 3년 약정 시 공유기 기본 포함 (별도 Wi-Fi 추가금 없음)";
     else if (key === "kt") termLine = "☞ 3년 약정 시 객실 Wi-Fi 실당 월 1,100원 (VAT 포함)";
     else if (key === "sky") termLine = "☞ 3년 약정 시 공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)";
     else if (key === "hello") termLine = "☞ 3년 약정 시 무상 AP 기본 (유료 기가AP 선택 시 대당 +2,000원 · VAT 별도)";
@@ -11879,18 +11991,19 @@ body.is-work-mode #workHead{display:block}
         "<p>☞ 지원금 " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금 · " + esc(brand.short) + " 직접 지급</p>" +
       "</div>" +
       '<p class="qd-line">' + esc(termLine) + "</p>" +
+      (key === "sk" ? qpSkNotesHtml() : "") +
       '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 계정은 별도 가입 또는 사용자(세입자) 본인 계정으로 로그인 후 시청 가능합니다.</p>' +
       '<p class="qd-warn">** 3년 약정 이내 해지 시 공사비, 설치비, 할인 반환금 등 위약금 발생 (정상 사용일 수 또는 정상 요금 납부 기준)<br>' +
         "** 약정 기간중 해지 시 상기 위약금+ 사은품, 요금 차액분 등 서비스 항목 전액 위약금과 함께 환수, 일괄 청구됩니다. (정상 사용일 수 또는 정상 요금 납부 기준)</p>";
   }
 
-  function qpSohoFooter(model) {
+  function qpSohoFooter(key, model) {
     var install = model.install;
     var installTxt = (install == null || install === 0)
-      ? "**** 기본 설치비 전액 무상 (다회선 특별 지원)"
-      : "**** 1회성 설치비 " + fmt(install) + "원 발생";
+      ? "**** 기본 설치비 전액 무상 (3년 약정 특별 지원)"
+      : "**** 1회성 설치비 " + fmt(install) + "원 발생 (VAT 포함)";
     var phoneHtml = "";
-    if (model.brand === "lg") {
+    if (key === "lg") {
       phoneHtml = '<div class="qd-phone">' +
         '<div class="qd-phone-note">' +
           '<p class="h">인터넷전화 · IP520S</p>' +
@@ -11906,33 +12019,135 @@ body.is-work-mode #workHead{display:block}
         "</table>" +
       "</div>";
     }
+    var notes = [];
+    if (key === "lg") {
+      notes.push('<p class="red">** 법인 고객 결합 불가</p>');
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담</p>");
+      notes.push("<p>** 구내 공사 필요 시 고객 협의 후 진행, 공사비 발생 시 고객 부담</p>");
+      notes.push("<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>");
+    } else if (key === "sk") {
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담 · 구내 공사는 고객 협의 후 진행합니다.</p>");
+    } else if (key === "kt") {
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담 · 구내 배선 상태에 따라 별도 공사비가 발생할 수 있습니다.</p>");
+      notes.push("<p>** KT 소호 상품은 3년 약정 기준이며, 약정 기간 내 해지 시 할인 반환금이 청구됩니다.</p>");
+    }
     return '<div class="qd-install">' + esc(installTxt) + "</div>" +
       phoneHtml +
-      '<div class="qd-notes">' +
-        '<p class="red">** 법인 고객 결합 불가</p>' +
-        "<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담</p>" +
-        "<p>** 구내 공사 필요 시 고객 협의 후 진행, 공사비 발생 시 고객 부담</p>" +
-        "<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>" +
+      (key === "sk" ? qpSkNotesHtml() : '<div class="qd-notes">' + notes.join("") + "</div>") +
+      '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 OTT 계정은 별도 가입 또는 사용자 본인 계정으로 로그인 후 시청 가능합니다.</p>';
+  }
+
+  /* 기업 오피스넷·기업(비즈) 견적서 하단 안내 — 통신사별 */
+  function qpCorpFooter(key, model) {
+    var fixedNote = model && model.ip === "fixed"
+      ? '<p class="red">** 고정IP는 같은 속도의 유동IP 회선이 함께 있어야 신청할 수 있으며, 유동IP 회선 요금은 별도로 청구됩니다.</p>'
+      : "";
+    var phoneHtml = "";
+    if (key === "lg") {
+      phoneHtml = '<div class="qd-phone">' +
+        '<div class="qd-phone-note">' +
+          '<p class="h">기업 인터넷전화 · IP520S</p>' +
+          "<p>** 지역번호 무료 번호 소진 또는 과밀 지역일 경우</p>" +
+          "<p>신규 유료 지역 번호 선택 시 번호 당 가입비 33,000원 1회 청구 -3사 공통</p>" +
+          "<p>*** 번호 예약일~개통일까지 번호 예약비 8,000원/30일 일할 계산 1회 청구</p>" +
+          "<p>(무료번호, 유료번호 동일 / 번호 당 발신 -3사 공통)</p>" +
+        "</div>" +
+        '<table class="qd-call">' +
+          "<tr><th>통화료</th><th>국내</th><td>38원 / 3분</td><th>타사 070</th><td>38원 / 3분</td></tr>" +
+          "<tr><th></th><th>이동전화</th><td>11.7원 / 10초</td><th>LGU+ 070</th><td>무료</td></tr>" +
+          "<tr><th></th><th>국제</th><td>주요 20개국 50원 / 1분</td><th></th><td></td></tr>" +
+        "</table>" +
       "</div>";
+    }
+    var notes = [];
+    notes.push("<p>** 3년 약정 기준 견적서 입니다.</p>");
+    notes.push(fixedNote);
+    if (key === "sk") {
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담 · 구내 공사는 고객 협의 후 진행합니다.</p>");
+    } else if (key === "kt") {
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담 · 구내 배선 상태에 따라 속도·품질이 달라질 수 있어 현장 확인 후 설치합니다.</p>");
+    } else {
+      notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담</p>");
+      notes.push("<p>** 구내 공사 필요 시 고객 협의 후 진행, 공사비 발생 시 고객 부담</p>");
+    }
+    return '<p class="qd-line">☞ ' + esc((model && model.carrier) || "기업") + " 전용 상품 · 3년 약정 · 요금은 VAT 별도/포함을 구분해 표기합니다.<br>" +
+        "☞ 통화료 외에 구내 통신공사(허브·랜 포설)는 별도 금액입니다.</p>" +
+      phoneHtml +
+      '<div class="qd-notes">' + notes.join("") +
+        "<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>" +
+      "</div>" +
+      (key === "sk" ? qpSkNotesHtml() : "") +
+      '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 OTT 계정은 별도 가입 또는 사용자 본인 계정으로 로그인 후 시청 가능합니다.</p>';
+  }
+
+  /* KT 다회선 — 월 요금과 분리한 1회성 설치비 견적 (KT 견적서 원본 서식) */
+  function qpKtInstallTable(model, doc) {
+    var n = MULTI.n, L = Math.ceil(n / 8);
+    var ins = (CONFIG.multi.kt || {}).install || {};
+    var rows = [];
+    var start = (doc && doc.rows ? doc.rows.length : 0) + 1;
+    function add(label, unit, price, qty, note) {
+      rows.push({ no: start + rows.length, label: label, unit: unit, price: Math.round(num(price)), qty: Math.round(num(qty)), note: note || "" });
+    }
+    add("인터넷", "회선", ins.inet, 1, "500M · 대표 회선");
+    if (L > 1) add("인터넷 추가", "회선", ins.inetAdd, L - 1, "1:8 회선 추가");
+    add("TV 주", "회선", ins.tvMain, L, "메인 TV 회선");
+    if (n - L > 0) add("TV 추가", "회선", ins.tvAdd, n - L, "객실당 설치비 (VAT 포함)");
+    var total = model.install != null ? Math.round(num(model.install)) : Math.round(qpDocRowsSum(rows) * 1.1);
+    var sub = Math.round(total / 1.1);
+    var vat = total - sub;
+    var body = rows.map(function (r) {
+      return "<tr><td class=\"no\">" + r.no + "</td><td class=\"name\">" + esc(r.label) + "</td><td class=\"unit\">" + esc(r.unit) + "</td>" +
+        '<td class="price">' + fmt(r.price) + '</td><td class="qty">' + fmt(r.qty) + '</td>' +
+        '<td class="amt">' + fmt(r.price * r.qty) + '</td><td class="note">' + esc(r.note) + "</td></tr>";
+    }).join("");
+    return '<div class="qd-install-h">** 설치비 견적 **</div>' +
+      '<table class="qd-items qd-inst">' +
+        '<colgroup><col style="width:34px"><col><col style="width:50px"><col style="width:78px"><col style="width:44px"><col style="width:84px"><col style="width:29%"></colgroup>' +
+        "<thead><tr><th>번호</th><th>품 명</th><th>단 위</th><th>단 가</th><th>수량</th><th>공급 가액</th><th>비 고</th></tr></thead>" +
+        "<tbody>" + body + "</tbody>" +
+        "<tfoot>" +
+          '<tr class="sub"><td class="tot" colspan="5">소 계</td><td class="amt">' + fmt(sub) + "</td><td class=\"tnote\">(VAT 별도)</td></tr>" +
+          '<tr class="sub"><td class="tot" colspan="5">세 액(V.A.T)</td><td class="amt">' + fmt(vat) + "</td><td class=\"tnote\"></td></tr>" +
+          '<tr class="totrow"><td class="tot" colspan="5">설치비 청구 합계 (1회성) · 고객 부담</td><td class="amt">' + fmt(total) + "</td><td class=\"tnote\">(VAT 포함)</td></tr>" +
+        "</tfoot>" +
+      "</table>";
+  }
+
+  function qpDocKindOf(model) {
+    if (model.kind === "corp") return "corp";
+    if (model.kind === "soho") return "soho";
+    return "multi";
+  }
+
+  /* 통신사 + 상품유형별 견적서 제목 */
+  function qpDocTitleOf(key, kind) {
+    var name = qpDocBrand(key).title || "통신";
+    if (kind === "soho") return name + " SOHO 견적서";
+    if (kind === "corp") {
+      if (key === "lg") return name + " 오피스넷 견적서";
+      if (key === "sk") return name + " 기업(비즈) 견적서";
+      return name + " 기업 오피스넷 견적서";
+    }
+    return name + " 멀티라인 통신 견적서";
   }
 
   function quoteSheetHtml(model, o) {
     o = o || {};
-    var brandKey = model.brand || (model.kind === "soho" ? "lg" : model.theme);
+    var kind = qpDocKindOf(model);
+    var brandKey = model.brand || (kind === "multi" ? model.theme : "lg");
     var brand = qpDocBrand(brandKey);
-    var isSoho = model.kind === "soho";
     var consult = !!model.consult;
     var doc = model.doc || null;
     var supply = consult ? null : (model.supply != null ? Math.round(model.supply) : (doc ? doc.sum : null));
     var vatInc = consult ? null : (model.monthly != null ? Math.round(model.monthly) : null);
-    var titleText = isSoho
-      ? (brand.title + " SOHO 견적서")
-      : (brand.title + " 멀티라인 통신 견적서");
-    var refText = model.refNote || (isSoho
+    var titleText = qpDocTitleOf(brandKey, kind);
+    var refText = model.refNote || (kind === "soho"
       ? ("소호·기업 인터넷 · " + (model.plan || "신규 가입"))
-      : (model.kind === "multi"
-        ? (TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + (model.plan || "신규 가입"))
-        : (model.plan || "")));
+      : (kind === "corp"
+        ? ("기업 오피스넷 · " + (model.officeRef || "") + " · " + (model.plan || "신규 가입"))
+        : (TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + (model.plan || "신규 가입"))));
+    var tnote = brandKey === "sk" ? "(VAT별도 / 36개월 약정 기준)" : "(VAT별도 / 3년 약정 기준)";
     var body = '<div class="qd-sheet" data-theme="' + esc(model.theme) + '" data-kind="' + esc(model.kind) + '">' +
       qpDocHead(model, titleText) +
       qpDocInfoTable(refText, supply, vatInc, consult, o) +
@@ -11940,13 +12155,15 @@ body.is-work-mode #workHead{display:block}
         '<p class="en">We have the pleasure to offer you the under-mentioned services.</p></div>';
     if (doc) {
       body += '<div class="qd-sec"><span>' + esc(doc.title) + '</span><span>[단위: 원/월]</span></div>' +
-        qpDocItemsTable(doc, consult);
+        qpDocItemsTable(doc, consult, tnote);
     } else {
       body += '<div class="qd-sec"><span>1. 상품 상세 (' + esc(model.plan || "신규 가입") + ')</span><span>[단위: 원/월]</span></div>' +
         qpDocSpecTable(model);
     }
-    if (doc && model.kind === "multi") body += qpMultiFooter(brandKey, doc, model, o);
-    else if (doc && isSoho) body += qpSohoFooter(model);
+    if (doc && kind === "multi" && brandKey === "kt") body += qpKtInstallTable(model, doc);
+    if (doc && kind === "multi") body += qpMultiFooter(brandKey, doc, model, o);
+    else if (doc && kind === "soho") body += qpSohoFooter(brandKey, model);
+    else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
       '<p class="qd-legal">※ 본 견적서의 협력 파트너는 한성정보통신 소속 임직원이 아닌 독립된 별도 사업자이며, 본 견적서는 단순 요금 안내용입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 협력 파트너의 개인 선지급·대리 수령·임의 수기 수정 및 구두 약속에 대해서는 한성정보통신이 어떠한 책임도 부담하지 않습니다.</p>' +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
@@ -22062,7 +22279,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T16:45:00+09:00";
+  var BUILD_VERSION = "2026-12-12T17:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -22725,8 +22942,23 @@ body.is-work-mode #workHead{display:block}
           '<p class="sc-prod">' + esc(r.product) + "</p>" +
           '<p class="sc-price">' + (known ? "<b>" + fmt(r.price) + "</b><span>원 / 월 · VAT 포함</span>" : "<b>별도 상담</b>") + "</p>" +
           '<p class="sc-note">' + esc(r.note) + " · 3년 약정 기준</p>" +
+          (SOHO_VIEW.mode === "office"
+            ? '<button type="button" class="sc-quote" data-corp-quote="' + esc(r.key) + '">이 조건으로 기업 견적서</button>'
+            : "") +
         "</article>";
       }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-corp-quote]"), function (b) {
+        b.addEventListener("click", function () {
+          openQuote({
+            kind: "corp",
+            key: b.getAttribute("data-corp-quote"),
+            speed: SOHO_VIEW.speed,
+            ip: SOHO_VIEW.ip,
+            lines: SOHO_VIEW.lines,
+            link: SOHO_VIEW.link
+          });
+        });
+      });
     }
     return sohoCompareRows().length;
   }
@@ -29137,6 +29369,14 @@ body.is-work-mode #workHead{display:block}
       calcMultiFull: calcMultiFull,
       calcMultiFor: calcMultiFor,
       sohoData: sohoData,
+      getSoho: function () { return SOHO; },
+      setSoho: function (v) {
+        v = v || {};
+        Object.keys(v).forEach(function (k) { SOHO[k] = v[k]; });
+        try { renderSoho(); } catch (e) {}
+        return SOHO;
+      },
+      quoteCorpModel: function (src) { return quoteCorpModel(src); },
       salesInfo: salesInfo,
       setMode: setMode,
       openPin: openPin,
