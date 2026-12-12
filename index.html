@@ -23641,7 +23641,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T07:34:00+09:00";
+  var BUILD_VERSION = "2026-12-13T07:46:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27224,7 +27224,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     var box = $("prefChart");
     var W = Math.max(272, Math.round((box && box.clientWidth) || 320));
     var narrow = W < 520;
-    var H = narrow ? 190 : 242;
+    var H = narrow ? 190 : 258;
     var padL = 6, padR = narrow ? 92 : 116, padT = narrow ? 30 : 34, padB = 26;
     var x0 = padL, x1 = W - padR, plotW = x1 - x0, baseY = H - padB, plotH = baseY - padT;
     var maxScore = 0;
@@ -27258,7 +27258,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         var t = k / N;
         var e = t * t * (3 - 2 * t);                     /* smoothstep */
         var y = startY + (endY - startY) * e;
-        y += Math.sin(Math.PI * t) * (narrow ? 2.2 : 3.4) * (idx === 1 ? -1 : 1);
+        y += Math.sin(Math.PI * t) * (narrow ? 2.4 : 6) * (idx === 1 ? -1 : 1);
         y = Math.min(baseY - 2, Math.max(padT + 1, y));
         pts.push([x0 + plotW * t, y]);
       }
@@ -27270,7 +27270,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         '<stop offset=".55" stop-color="' + col.a + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '"/></linearGradient>';
       defs += '<linearGradient id="prefA-' + v.key + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".44" : ".18") + '"/>' +
+        '<stop offset="0" stop-color="' + col.b + '" stop-opacity="' + (idx === 0 ? ".38" : (idx === 1 ? ".13" : ".08")) + '"/>' +
         '<stop offset="1" stop-color="' + col.b + '" stop-opacity="0"/></linearGradient>';
 
       fills += '<path class="pref-area" d="' + d + ' L' + x1.toFixed(1) + " " + baseY.toFixed(1) +
@@ -27302,6 +27302,11 @@ body.report-mode > *:not(#reportPage){display:none !important}
         fmt(r.monthly) + "원/월</text>";
     });
 
+    defs += '<linearGradient id="prefFadeX" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#fff"/><stop offset=".76" stop-color="#fff"/>' +
+      '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<mask id="prefFade" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
+      '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#prefFadeX)"/></mask>';
     defs += "</defs>";
 
     /* 얇은 점선 격자 + 바닥 기준선 */
@@ -27330,7 +27335,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     svg.style.height = H + "px";
     svg.innerHTML = '<title id="prefSvgTitle">고객 설치 선호 순위 곡선 — ' +
       rows.map(function (v, i) { return (i + 1) + "위 " + ((byKey[v.key] || {}).name || v.key); }).join(", ") +
-      "</title>" + defs + grid + fills + lines + dots + labels + badge;
+      "</title>" + defs + grid + '<g mask="url(#prefFade)">' + fills + "</g>" + lines + dots + labels + badge;
     PREF_LAST_W = W;
   }
 
