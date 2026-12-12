@@ -1707,6 +1707,60 @@ button.doc-badge.miss{cursor:default}
 .staff-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .staff-head h3{font-size:16px;letter-spacing:-.025em}
 .staff-note{font-size:10.5px;line-height:1.55;color:var(--muted)}
+
+/* ---------- 2026.12.12 · 협력점(하부점) 두 업무 구분 : ① 견적서 만들기 / ② 개통 접수하기 ---------- */
+.stg-switch{margin:0 0 12px;padding:13px 14px 14px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--surface-soft),var(--surface))}
+.stg-switch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}
+.stg-switch-head b{font-size:14px;letter-spacing:-.02em;color:var(--ink)}
+.stg-switch-head span{flex:1 1 260px;font-size:11.4px;line-height:1.55;font-weight:700;color:var(--muted)}
+.stg-switch-head span b{font-size:11.4px;color:var(--ink-2)}
+.stg-grid{display:grid;gap:9px}
+@media (min-width:720px){ .stg-grid{grid-template-columns:1fr 1fr} }
+.stg-card{position:relative;display:flex;flex-direction:column;gap:7px;padding:13px 14px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);transition:border-color .16s,box-shadow .16s}
+.stg-quote{border-color:color-mix(in srgb,#2563EB 32%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#2563EB 7%,var(--surface)),var(--surface))}
+.stg-lead{border-color:color-mix(in srgb,#0E9F6E 34%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#0E9F6E 7%,var(--surface)),var(--surface))}
+.stg-card.is-active{box-shadow:0 12px 26px -20px rgba(15,23,42,.6)}
+.stg-quote.is-active{border-color:#2563EB}
+.stg-lead.is-active{border-color:#0E9F6E}
+.stg-tag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:11.4px;font-weight:900;letter-spacing:-.01em;color:#fff}
+.stg-quote .stg-tag{background:#2563EB}
+.stg-lead .stg-tag{background:#0E9F6E}
+.stg-tag em{font-style:normal;font-family:var(--font-num);font-size:12.5px}
+.stg-card h3{font-size:14.5px;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.stg-desc{font-size:11.4px;line-height:1.6;color:var(--ink-2)}
+.stg-list{display:grid;gap:3px;margin-top:1px}
+.stg-list li{position:relative;padding-left:13px;font-size:11px;line-height:1.5;font-weight:700;color:var(--muted)}
+.stg-list li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+.stg-btn{margin-top:3px;width:100%;min-height:46px;border-radius:12px;border:0;font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#fff;cursor:pointer}
+.stg-quote .stg-btn{background:#2563EB;box-shadow:0 10px 22px -16px rgba(37,99,235,.95)}
+.stg-lead .stg-btn{background:#0E9F6E;box-shadow:0 10px 22px -16px rgba(14,159,110,.95)}
+.stg-btn:active{transform:translateY(1px)}
+.stg-foot{margin-top:9px;font-size:11px;line-height:1.6;font-weight:700;color:var(--muted)}
+.stg-foot b{color:var(--ink-2)}
+/* ① 단계 표시 띠 — 협력점 화면에서만 보입니다(고객·본사·파트너 화면 비노출) */
+.stg-rail{display:none}
+body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:13px;border:1.5px solid color-mix(in srgb,#2563EB 34%,var(--line));background:color-mix(in srgb,#2563EB 7%,var(--surface))}
+.stg-rail-step{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#2563EB;color:#fff;font-size:11.4px;font-weight:900;white-space:nowrap}
+.stg-rail-step em{font-style:normal;font-family:var(--font-num);font-size:12.5px}
+.stg-rail-note{flex:1 1 220px;font-size:11.2px;line-height:1.55;font-weight:700;color:var(--ink-2)}
+.stg-rail-note b{color:var(--ink)}
+.stg-rail-btn{min-height:38px;padding:8px 13px;border-radius:999px;border:0;background:#0E9F6E;color:#fff;font-size:11.8px;font-weight:900;cursor:pointer;white-space:nowrap}
+.stg-panel-head{padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.stg-panel-head h3{display:flex;align-items:center;gap:7px}
+.stg-chip{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;font-family:var(--font-num);font-size:11.5px;font-weight:900;color:#fff;background:#0E9F6E}
+.stg-chip.quote{background:#2563EB}
+.stg-back{margin-left:auto;min-height:36px;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#2563EB 45%,var(--line));background:var(--surface);color:#2563EB;font-size:11px;font-weight:900;cursor:pointer}
+.stg-back:hover{background:color-mix(in srgb,#2563EB 9%,var(--surface))}
+.stg-actions-note{margin:8px 0 0;font-size:10.8px;line-height:1.65;font-weight:700;color:var(--muted)}
+.stg-actions-note b{color:var(--ink-2)}
+@media (prefers-color-scheme: dark){
+  .stg-quote{border-color:color-mix(in srgb,#60A5FA 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#2563EB 18%,var(--surface)),var(--surface))}
+  .stg-lead{border-color:color-mix(in srgb,#34D399 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#0E9F6E 18%,var(--surface)),var(--surface))}
+  .stg-quote .stg-tag,.stg-quote .stg-btn{background:#3B82F6}
+  .stg-rail{border-color:color-mix(in srgb,#60A5FA 42%,var(--line));background:color-mix(in srgb,#2563EB 20%,var(--surface))}
+  .stg-rail-step{background:#3B82F6}
+  .stg-back{color:#93B4FF;border-color:color-mix(in srgb,#60A5FA 45%,var(--line))}
+}
 .lead-form{display:grid;gap:8px}
 .lead-form .wide{grid-column:1/-1}
 @media (min-width:640px){ .lead-form{grid-template-columns:1fr 1fr} }
@@ -1882,7 +1936,11 @@ button.doc-badge.miss{cursor:default}
 .qd-partner .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px 6px 5px;min-width:0}
 .qd-partner .rep{margin:0;white-space:nowrap}
 .qd-rep-n{font-size:17px;font-weight:800;letter-spacing:-.03em;color:#111827}
+.qd-rep-n.qd-rep-n-hq{font-size:15.5px;letter-spacing:-.02em}
 .qd-rep-t{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#B91C1C;font-variant-numeric:tabular-nums;margin-left:9px}
+.qd-rep-tel{margin:2px 0 0;font-size:9.6px;font-weight:800;color:#B91C1C;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qd-rep-tel b{font-size:11.4px;font-weight:900}
+.qd-rep-line{margin:2px 0 0;font-size:9.2px;font-weight:700;color:#374151;letter-spacing:-.01em;white-space:nowrap}
 .qd-rep-mail{margin:3px 0 0;font-size:9.3px;color:#374151;letter-spacing:0}
 .qd-install-h{margin:7px 0 0;text-align:center;font-size:10.4px;font-weight:800;letter-spacing:.06em}
 .qd-items.qd-inst{font-size:9.8px}
@@ -4765,6 +4823,12 @@ body.is-work-mode #workHead{display:block}
     </div>
 
     <div class="calc-shell reveal" id="calcShell">
+      <!-- 2026.12.12 · 협력점 화면에서만 보이는 ① 견적서 단계 표시 (고객에게는 보이지 않습니다) -->
+      <div class="stg-rail" id="calcStageRail">
+        <span class="stg-rail-step"><em>①</em>견적서 만들기 단계</span>
+        <span class="stg-rail-note">지금 화면은 <b>고객 안내용</b>입니다. 여기서 조건을 정하고 견적서를 저장한 뒤 <b>② 개통 접수하기</b>로 넘기세요.</span>
+        <button type="button" class="stg-rail-btn" data-stage-go="lead">② 개통 접수하기 →</button>
+      </div>
       <div class="calc-tabs" role="tablist" aria-label="견적 종류 선택">
         <button type="button" role="tab" id="tabMulti" aria-controls="paneMulti" aria-selected="true" data-tab="multi">
           다회선 비교
@@ -5156,6 +5220,36 @@ body.is-work-mode #workHead{display:block}
     </div>
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
+      <!-- 2026.12.12 · ① 견적서 만들기 / ② 개통 접수하기 — 두 업무를 맨 위에서 먼저 고르게 구분 -->
+      <section class="stg-switch" id="staffStage" aria-label="협력점 업무 두 가지 구분">
+        <div class="stg-switch-head">
+          <b>무엇을 하시나요?</b>
+          <span><b>① 견적서</b>는 계약 전 고객에게 보여주는 요금표, <b>② 개통 접수</b>는 계약 후 본사에 넘기는 서류입니다.</span>
+        </div>
+        <div class="stg-grid">
+          <article class="stg-card stg-quote" data-stage-card="quote">
+            <p class="stg-tag"><em>①</em>견적서 만들기</p>
+            <h3>고객에게 보여줄 요금 · 견적서</h3>
+            <p class="stg-desc">아직 계약 전입니다. 계산기에서 요금을 내고 통신사별 견적서(PDF·이미지)를 저장해 카톡으로 보냅니다.</p>
+            <ul class="stg-list">
+              <li>5개 통신사 요금 비교 · 조합</li>
+              <li>통신사별 견적서 PDF · 카톡 공유</li>
+            </ul>
+            <button type="button" class="stg-btn" data-stage-go="quote">① 견적서 만들기 열기</button>
+          </article>
+          <article class="stg-card stg-lead" data-stage-card="lead">
+            <p class="stg-tag"><em>②</em>개통 접수하기</p>
+            <h3>계약 후 본사로 보내는 접수</h3>
+            <p class="stg-desc">계약이 끝난 뒤 단계입니다. 고객정보·설치주소·서류·타임스탬프 현장사진을 넣어 본사에 제출합니다.</p>
+            <ul class="stg-list">
+              <li>고객 · 주소 · 상품 조건 입력</li>
+              <li>서류·현장사진 첨부 후 접수 저장</li>
+            </ul>
+            <button type="button" class="stg-btn" data-stage-go="lead">② 개통 접수하기 열기</button>
+          </article>
+        </div>
+        <p class="stg-foot"><b>② 접수는 ① 계산기에 넣은 조건(통신사·세대수·요금)을 그대로 가져옵니다.</b> ①에서 계산한 뒤 ②로 넘기면 같은 내용을 다시 입력하지 않아도 됩니다.</p>
+      </section>
       <div class="role-flow" aria-label="협력점(하부점) 이용 순서">
         <div class="role-flow-head">
           <b>🧭 협력점(하부점) 순서 가이드 (이 순서대로만 하면 됩니다)</b>
@@ -5249,7 +5343,7 @@ body.is-work-mode #workHead{display:block}
         <div class="copy-box" id="recruitCopyBoxStaff" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
       </section>
       <div class="staff-tabs" role="tablist" aria-label="영업 도구">
-        <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">협력점 접수</button>
+        <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">② 개통 접수</button>
         <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">협력점 정산 현황</button>
         <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">세입자 안내문</button>
       </div>
@@ -5258,9 +5352,10 @@ body.is-work-mode #workHead{display:block}
         <p id="repGateMsg"></p>
       </div>
       <div class="staff-panel" id="staffLead">
-        <div class="staff-head">
-          <h3>협력점 접수</h3>
-          <span class="staff-note">협력점(영업·정산) 접수 · 저장 후 정산 현황에 바로 반영</span>
+        <div class="staff-head stg-panel-head">
+          <h3><span class="stg-chip">②</span>개통 접수하기</h3>
+          <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 저장하면 정산 현황에 바로 반영됩니다 · ① 계산기에 넣은 조건이 자동으로 채워집니다</span>
+          <button type="button" class="stg-back" data-stage-go="quote">← ① 견적서 만들기로</button>
         </div>
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
@@ -5379,11 +5474,12 @@ body.is-work-mode #workHead{display:block}
         <iframe name="salesLeadSink" id="salesLeadSink" title="접수 전송" hidden></iframe>
         <div class="lead-quote" id="leadQuote"></div>
         <div class="lead-actions">
-          <button type="button" class="btn btn-solid" id="leadSave">접수 저장</button>
-          <button type="button" class="btn btn-outline" id="leadQuotePdf">견적서 PDF 출력</button>
+          <button type="button" class="btn btn-solid" id="leadSave">② 개통 접수 저장 (본사 제출)</button>
+          <button type="button" class="btn btn-outline" id="leadQuotePdf">고객용 견적서 PDF</button>
           <button type="button" class="btn btn-outline" id="leadCopy">본사 접수 문구 복사</button>
           <a class="btn btn-outline" href="tel:1833-8859">1833-8859 전화</a>
         </div>
+        <p class="stg-actions-note">※ 고객에게 보여줄 견적서·카톡 공유는 <b>① 견적서 만들기</b>에서 만듭니다. 위 <b>[고객용 견적서 PDF]</b>는 지금 접수에 담긴 조건으로 같은 견적서를 인쇄하는 버튼이고, <b>본사로 보내는 것은 [② 개통 접수 저장]</b> 하나입니다.</p>
         <div class="copy-box" id="leadCopyBox" hidden>
           <p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p>
           <p class="copy-box-text"></p>
@@ -6576,8 +6672,8 @@ body.is-work-mode #workHead{display:block}
     <h2 id="qpTitle">견적서 미리보기</h2>
     <p class="modal-desc">지금 계산하신 조건으로 만든 견적서입니다. 담당자·고객명·지원금은 필요하면 고쳐서 인쇄할 수 있습니다. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
     <div class="qp-controls">
-      <label class="lead-field"><span>담당 협력점</span><input type="text" id="qpRepName" placeholder="협력 파트너 성함"></label>
-      <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="010-0000-0000"></label>
+      <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 한성정보통신 전담 상담팀"></label>
+      <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
       <label class="lead-field"><span>고객 지원금 (원 · 0이면 별도 상담)</span><input type="number" id="qpSupport" inputmode="numeric" min="0" step="10000" value="0"></label>
     </div>
@@ -10101,7 +10197,7 @@ body.is-work-mode #workHead{display:block}
       mine.forEach(function (l) { if (l.status !== "cancel") payout += payoutOfLead(l); });
       if (role) role.textContent = "협력점(영업·정산)";
       if (title) title.textContent = "협력점(영업·정산) 대시보드";
-      if (desc) desc.textContent = "접수·정산·증빙과 세입자 안내, 3사 견적 계산을 한 화면에서 처리합니다. 고객용 홍보 화면은 숨겨져 있습니다.";
+      if (desc) desc.textContent = "① 견적서 만들기(고객 안내)와 ② 개통 접수(본사 제출)를 구분해 두었습니다. 정산·증빙과 세입자 안내도 이 화면에서 처리합니다.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["내 접수", mine.length + "건"],
         ["개통완료", done + "건"],
@@ -10150,7 +10246,7 @@ body.is-work-mode #workHead{display:block}
 
   function workQuickItems() {
     if (MODE === "sales") return [
-      ["lead", "접수 등록"], ["ledger", "정산 현황"], ["notice", "세입자 안내문"]
+      ["quote", "① 견적서 만들기"], ["lead", "② 개통 접수"], ["ledger", "정산 현황"], ["notice", "세입자 안내문"]
     ];
     if (MODE === "agency") return [
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
@@ -10179,6 +10275,7 @@ body.is-work-mode #workHead{display:block}
 
   function workQuickGo(act) {
     if (!act) return;
+    if (act === "quote") { staffStageGo("quote"); return; }
     if (act === "lead" || act === "ledger" || act === "rep" || act === "notice") {
       var tab = ({ lead: "lead", ledger: "ledger", rep: "rep", notice: "notice" })[act];
       Array.prototype.forEach.call(document.querySelectorAll("[data-staff-tab]"), function (b) {
@@ -10196,6 +10293,25 @@ body.is-work-mode #workHead{display:block}
     if (["leads", "partners", "upstream", "agency", "expiry", "policy", "multi", "soho"].indexOf(act) >= 0) {
       selectAdminTab(act);
       if ($("adminPanel")) { try { $("adminPanel").scrollIntoView(); } catch (e) {} }
+    }
+  }
+
+  /* ① 견적서 만들기 / ② 개통 접수하기 — 협력점 화면에서 두 업무를 오가며 구분합니다.
+     화면·계산·접수 저장 로직은 그대로 두고 보여 주는 위치만 옮겨 줍니다. */
+  function staffStageGo(stage) {
+    var onLead = (stage === "lead");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-stage-card]"), function (c) {
+      if (!c.classList) return;
+      c.classList.toggle("is-active", c.getAttribute("data-stage-card") === (onLead ? "lead" : "quote"));
+    });
+    if (onLead) {
+      var tab = document.querySelector('[data-staff-tab="lead"]');
+      if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
+    }
+    var el = onLead ? ($("staffLead") || $("staffArea")) : ($("calcShell") || $("calculator"));
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
     }
   }
 
@@ -11454,7 +11570,7 @@ body.is-work-mode #workHead{display:block}
   function qpRepName() {
     if (ACTIVE_REP && ACTIVE_REP.name) return ACTIVE_REP.name;
     if ($("leadAgentName") && $("leadAgentName").value.trim()) return $("leadAgentName").value.trim();
-    return "협력 파트너";
+    return "";
   }
 
   function qpRepPhone() {
@@ -11901,8 +12017,15 @@ body.is-work-mode #workHead{display:block}
     var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
     var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
     var co = qpCompany();
-    var repName = String(o.repName || "").trim() || "협력 파트너";
+    /* 2026.12.12 — 발행 주체 구분 : 협력점 발행은 [협력 파트너], 본사(마스터)·비로그인 기본은 [담당자](범용) */
+    var isPartner = qpIssuerPartner(o);
+    var repName = String(o.repName || "").trim();
     var repPhone = String(o.repPhone || "").trim();
+    var who = isPartner
+      ? (/\s*파트너$/.test(repName) ? repName : (repName || "협력 파트너") + " 파트너")
+      : ((repName && repName !== "협력 파트너") ? repName : "한성정보통신 전담 상담팀");
+    var telText = isPartner ? repPhone : (repPhone || co.phone);
+    var lineText = isPartner ? "전국 설치 · 전 통신사 맞춤 상담" : "전국 다회선 · 소호 · 기업 전문 상담";
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
         '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객 귀하") + "</b> 貴中</td></tr>" +
@@ -11918,15 +12041,24 @@ body.is-work-mode #workHead{display:block}
           '<p class="tel">대표번호: ' + esc(co.phone) + "</p>" +
         "</div>" +
         '<div class="qd-partner">' +
-          '<div class="lbl">협력 파트너</div>' +
+          '<div class="lbl">' + (isPartner ? "협력 파트너" : "담당자") + "</div>" +
           '<div class="body">' +
-            '<p class="rep"><b class="qd-rep-n">' + esc(repName) + "</b>" +
-              (repPhone ? '<b class="qd-rep-t">' + esc(repPhone) + "</b>" : "") + "</p>" +
+            '<p class="rep"><b class="qd-rep-n' + (isPartner ? "" : " qd-rep-n-hq") + '">' + esc(who) + "</b></p>" +
+            (telText ? '<p class="qd-rep-tel">TEL: <b>' + esc(telText) + "</b></p>" : "") +
+            '<p class="qd-rep-line">' + esc(lineText) + "</p>" +
             '<p class="qd-rep-mail">e-mail: babysochun@naver.com</p>' +
           "</div>" +
         "</div>" +
       "</div>" +
     "</div>";
+  }
+
+  /* 견적서 발행 주체 — 협력점이 발행하면 파트너, 본사·비로그인 기본은 회사(담당자) */
+  function qpIssuerPartner(o) {
+    o = o || {};
+    if (o.issuer) return o.issuer === "partner";
+    var p = String(o.repPhone || "").trim();
+    return !!p;
   }
 
   function qpDocItemsTable(doc, consult, tnote) {
@@ -12168,14 +12300,17 @@ body.is-work-mode #workHead{display:block}
     else if (doc && kind === "soho") body += qpSohoFooter(brandKey, model);
     else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
-      '<p class="qd-legal">※ 본 견적서의 협력 파트너는 한성정보통신 소속 임직원이 아닌 독립된 별도 사업자이며, 본 견적서는 단순 요금 안내용입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 협력 파트너의 개인 선지급·대리 수령·임의 수기 수정 및 구두 약속에 대해서는 한성정보통신이 어떠한 책임도 부담하지 않습니다.</p>' +
+      '<p class="qd-legal">' + (qpIssuerPartner(o)
+        ? "※ 본 견적서의 협력 파트너는 한성정보통신 소속 임직원이 아닌 독립된 별도 사업자이며, 본 견적서는 단순 요금 안내용입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 협력 파트너의 개인 선지급·대리 수령·임의 수기 수정 및 구두 약속에 대해서는 한성정보통신이 어떠한 책임도 부담하지 않습니다."
+        : "※ 본 견적서는 한성정보통신의 단순 요금 안내용이며, 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금됩니다.") + "</p>" +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
     "</div>";
     return body;
   }
   function quoteOpts() {
     return {
-      repName: ($("qpRepName") && $("qpRepName").value.trim()) || "협력 파트너",
+      issuer: (MODE === "sales" && ACTIVE_REP) ? "partner" : "hq",
+      repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
       repPhone: ($("qpRepPhone") && $("qpRepPhone").value.trim()) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
       support: Math.max(0, Math.round(num($("qpSupport") ? $("qpSupport").value : 0))),
@@ -14271,6 +14406,9 @@ body.is-work-mode #workHead{display:block}
         LEAD_FEE_TOUCHED = false;
         syncLeadQuote();
       });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-stage-go]"), function (b) {
+      b.addEventListener("click", function () { staffStageGo(b.getAttribute("data-stage-go")); });
     });
     wireRepPanel();
   }
@@ -22282,7 +22420,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T18:20:00+09:00";
+  var BUILD_VERSION = "2026-12-12T18:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
