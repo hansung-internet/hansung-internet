@@ -1749,10 +1749,10 @@ button.doc-badge.miss{cursor:default}
 .soho-ver-head span{display:block;margin-top:3px;font-size:10.6px;line-height:1.5;font-weight:700;color:var(--muted)}
 .soho-ver-grid{display:grid;gap:7px}
 @media (min-width:560px){ .soho-ver-grid{grid-template-columns:1fr 1fr} }
-.soho-ver-btn{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer}
+.soho-ver-btn{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 .soho-ver-btn em{font-style:normal;font-family:var(--font-num);font-size:10.4px;font-weight:900;color:#E6007E}
 .soho-ver-btn b{font-size:12.6px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
-.soho-ver-btn small{font-size:10.4px;line-height:1.5;font-weight:700;color:var(--muted)}
+.soho-ver-btn small{display:block;font-size:10.4px;line-height:1.5;font-weight:700;color:var(--muted);white-space:normal}
 .soho-ver-btn[aria-pressed="true"]{border-color:#E6007E;background:color-mix(in srgb,#E6007E 12%,var(--surface));box-shadow:0 10px 22px -18px rgba(230,0,126,.9)}
 .soho-ver-btn[aria-pressed="true"] b{color:#B3005F}
 .soho-ver-note{margin:8px 0 0;font-size:10.5px;line-height:1.55;font-weight:700;color:var(--muted)}
@@ -22644,7 +22644,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:58:00+09:00";
+  var BUILD_VERSION = "2026-12-12T20:04:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
