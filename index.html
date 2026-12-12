@@ -6446,15 +6446,15 @@ body.report-mode > *:not(#reportPage){display:none !important}
 
 </main>
 
-<!-- ===== 하단 문의 (기업·브랜드 제휴 · 타사 견적 무료 검증) ===== -->
-<section class="partner-strip" id="partnerStrip" aria-label="제휴 문의와 무료 검증">
+<!-- ===== 하단 문의 (기업·브랜드 제휴 · 사기 피해 비공개 제보) ===== -->
+<section class="partner-strip" id="partnerStrip" aria-label="제휴 문의와 사기 피해 제보">
   <div class="ps-biz">
     <p class="ps-biz-txt"><b>기업·브랜드 제휴 문의</b><span>가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다.</span></p>
     <button type="button" class="btn btn-outline btn-sm" id="bizPartnerOpen">제휴 문의하기</button>
   </div>
   <div class="ps-biz" style="margin-top:10px;border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.03)">
-    <p class="ps-biz-txt"><b>🛡️ 타사 견적 무료 검증 · 사기 피해 비공개 제보</b><span>사은품 미지급·허위 약정 의심 견적을 본사가 무료로 진단해 드립니다. (외부 비공개)</span></p>
-    <button type="button" class="btn btn-outline btn-sm" onclick="window.openScamModal()" style="border-color:#dc2626;color:#dc2626">무료 검증·제보</button>
+    <p class="ps-biz-txt"><b>🛡️ 사기 피해 비공개 제보</b><span>사은품 미지급·허위 약정 등 피해를 받으셨다면 본사에 비공개로 알려 주세요. 확인 후 연락드립니다. (외부 비공개)</span></p>
+    <button type="button" class="btn btn-outline btn-sm" onclick="window.openScamModal()" style="border-color:#dc2626;color:#dc2626">비공개 제보하기</button>
   </div>
 </section>
 
@@ -23233,14 +23233,14 @@ body.report-mode > *:not(#reportPage){display:none !important}
         '<div class="modal-card" role="dialog" aria-modal="true" style="max-width:520px">' +
         '<button type="button" class="modal-x" onclick="document.getElementById(\'scamReportModal\').hidden=true" aria-label="닫기">×</button>' +
         '<p class="modal-kicker" style="color:#dc2626">피해 예방 · 본사 무료 진단</p>' +
-        '<h2 style="margin:0 0 6px;font-size:19px">🛡️ 타사 견적 무료 검증 · 피해 비공개 제보</h2>' +
+        '<h2 style="margin:0 0 6px;font-size:19px">🛡️ 사기 피해 비공개 제보</h2>' +
         '<p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.5">받으신 견적·약속 조건이 정상인지 본사가 무료로 확인해 드립니다. 제보 내용은 외부에 공개되지 않으며 명예훼손 등 법적 분쟁 소지 없이 본사 상담에만 사용됩니다.</p>' +
         '<form id="scamReportForm" novalidate style="display:grid;gap:8px">' +
           '<select id="scamType" class="input" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
             '<option value="사은품 먹튀·미지급 의심">사은품 먹튀 · 분할 지급·미지급 의심</option>' +
             '<option value="12개월 뒤 해지·재가입 유도">12개월 뒤 해지 · 재가입 유도 (위약금 위험)</option>' +
             '<option value="허위 요금·과도한 위약금 대납 약속">허위 요금 · 과도한 위약금 대납 약속</option>' +
-            '<option value="기타 사기업체 피해 제보·견적 검증">기타 피해 제보 · 타사 견적서 무료 검증</option>' +
+            '<option value="기타 사기업체 피해 제보·견적 검증">기타 피해 제보</option>' +
           '</select>' +
           '<input type="text" id="scamName" placeholder="성함 또는 업체명 *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
           '<input type="tel" id="scamPhone" placeholder="연락처 (010-0000-0000) *" style="padding:10px 12px;border-radius:10px;border:1px solid var(--surface-line);font-size:13.5px">' +
@@ -23354,7 +23354,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T05:55:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:02:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
