@@ -1739,6 +1739,7 @@ button.doc-badge.miss{cursor:default}
 .stg-foot b{color:var(--ink-2)}
 /* ① 단계 표시 띠 — 협력점 화면에서만 보입니다(고객·본사·파트너 화면 비노출) */
 .stg-rail{display:none}
+#calcStageRail,#staffLead{scroll-margin-top:96px}
 body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border-radius:13px;border:1.5px solid color-mix(in srgb,#2563EB 34%,var(--line));background:color-mix(in srgb,#2563EB 7%,var(--surface))}
 .stg-rail-step{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#2563EB;color:#fff;font-size:11.4px;font-weight:900;white-space:nowrap}
 .stg-rail-step em{font-style:normal;font-family:var(--font-num);font-size:12.5px}
@@ -5344,7 +5345,7 @@ body.is-work-mode #workHead{display:block}
       </section>
       <div class="staff-tabs" role="tablist" aria-label="영업 도구">
         <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">② 개통 접수</button>
-        <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">협력점 정산 현황</button>
+        <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">정산 현황</button>
         <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">세입자 안내문</button>
       </div>
       <div class="rep-gate" id="repGate" hidden>
@@ -10308,7 +10309,7 @@ body.is-work-mode #workHead{display:block}
       var tab = document.querySelector('[data-staff-tab="lead"]');
       if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
     }
-    var el = onLead ? ($("staffLead") || $("staffArea")) : ($("calcShell") || $("calculator"));
+    var el = onLead ? ($("staffLead") || $("staffArea")) : ($("calcStageRail") || $("calcShell") || $("calculator"));
     if (el && el.scrollIntoView) {
       try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
       catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
@@ -22420,7 +22421,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T18:40:00+09:00";
+  var BUILD_VERSION = "2026-12-12T18:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
