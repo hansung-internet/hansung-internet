@@ -6404,7 +6404,7 @@ body.is-work-mode #workHead{display:block}
         <div class="pin-field">
           <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="부여받은 고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
         </div>
-        <p class="pin-hint" id="pinHint"><b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 대표 마스터 코드는 이름 없이 바로 들어갑니다.</p>
+        <p class="pin-hint" id="pinHint"><b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다.</p>
         <p class="pin-err" id="pinErr" role="alert"></p>
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
@@ -8119,21 +8119,21 @@ body.is-work-mode #workHead{display:block}
   var ROLE_HEAD = {
     sales: {
       kicker: "협력점(영업·정산)", title: "협력점(영업·정산) 입장",
-      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요. 본사 발급 마스터 코드는 이름 없이 바로 들어갑니다.",
+      desc: "협력점 이름(실명)과 부여받은 고유코드를 입력하세요.",
       name: "협력점 이름 (실명) *", ph: "등록한 실명",
-      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 마스터 코드는 이름 없이 바로 들어가고, 본사 정산 코드는 본사 입장 창에서만 쓸 수 있습니다."
+      hint: "<b>협력점 이름과 고유코드</b>가 모두 맞아야 입장됩니다."
     },
     agency: {
       kicker: "파트너(정산·정책)", title: "파트너(정산·정책) 입장",
-      desc: "파트너 이름(담당자명)과 고유코드를 입력하세요. 본사 발급 마스터 코드는 이름 없이 바로 들어갑니다.",
+      desc: "파트너 이름(담당자명)과 부여받은 고유코드를 입력하세요.",
       name: "파트너 이름 · 담당자명 *", ph: "예: 한빛파트너 김OO",
-      hint: "<b>파트너 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다. 협력점·직원 코드는 이 창에서 쓸 수 없습니다."
+      hint: "<b>파트너 이름(담당자명)과 고유코드</b>가 모두 맞아야 입장됩니다."
     },
     admin: {
       kicker: "본사 전용", title: "본사 입장",
-      desc: "본사·직원 이름과 고유코드를 입력하세요. 마스터 코드는 전체 업무, 정산 코드는 정산 업무만 이름 없이 바로 들어옵니다.",
+      desc: "본사·직원 이름과 고유코드를 입력하세요.",
       name: "본사·직원 이름 *", ph: "등록한 이름",
-      hint: "<b>본사·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다. 마스터 코드 = 전체 업무 · 정산 코드 = 접수·정산만(협력점 관리·단가표·정책은 마스터 전용). 협력점·파트너 코드는 이 창에서 쓸 수 없습니다."
+      hint: "<b>본사·직원 이름과 고유코드</b>가 모두 맞아야 입장됩니다."
     }
   };
 
@@ -22655,7 +22655,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T22:15:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
