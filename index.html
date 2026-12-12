@@ -268,6 +268,19 @@ button{font:inherit;color:inherit}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 60%,transparent);outline-offset:3px;border-radius:8px}
+/* ============================================================
+   2026.12.13 · hidden 속성은 어떤 display 보다 우선합니다.
+   (.my-contract-card{display:flex} 같은 클래스 규칙이 [hidden]을 이겨
+    협력점·파트너·본사 전용 카드가 고객 화면에 새던 문제 원천 차단)
+   ============================================================ */
+[hidden]{display:none !important}
+/* 모드별 엄격 격리 — 협력점(하부점) 업무 도구는 협력점 화면에서만 */
+body[data-mode="customer"] #staffArea,
+body[data-mode="agency"] #staffArea,
+body[data-mode="admin"] #staffArea{display:none !important}
+body[data-mode="customer"] #staffTabbar,
+body[data-mode="customer"] #staffFlowNote,
+body[data-mode="customer"] .staff-tabbar{display:none !important}
 
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -5691,7 +5704,6 @@ body.is-work-mode #workHead{display:block}
             <button type="button" class="btn btn-outline btn-sm" id="noticeQrClose">닫기</button>
           </div>
         </div>
-        </div>
         <div class="notice-seq" id="noticeSeqBox" hidden></div>
         <p class="notice-hint">문자 문구 미리보기 · <b id="noticeLen">0자</b> <span id="noticeLenNote"></span></p>
         <pre class="notice-msg" id="noticeMsg"></pre>
@@ -6053,7 +6065,6 @@ body.is-work-mode #workHead{display:block}
 
       <!-- 2) partners -->
       <div class="admin-pane" id="adminPanePartners" hidden>
-        <p class="admin-desc">
         <div class="up-tools">
           <button type="button" class="admin-io-btn" id="partnerInvoiceCsv">🧾 협력점 세금계산서 CSV (홈택스·팝빌용)</button>
         </div>
@@ -10254,6 +10265,12 @@ body.is-work-mode #workHead{display:block}
       document.body.classList.toggle("work-sales", m === "sales");
       document.body.classList.toggle("work-agency", m === "agency");
       document.body.classList.toggle("work-admin", m === "admin");
+      /* 2026.12.13 · 협력점 화면을 떠날 때 탭 상태 클래스(staff-view-*)를 남기지 않습니다 */
+      if (m !== "sales") {
+        ["quote", "lead", "ledger", "docs"].forEach(function (k) {
+          document.body.classList.remove("staff-view-" + k);
+        });
+      }
     }
     if (m === "customer" && typeof setActiveRep === "function") setActiveRep(null);
 
@@ -10467,8 +10484,10 @@ body.is-work-mode #workHead{display:block}
 
   function syncStaffTabbar() {
     if (document.body && document.body.classList) {
+      /* 2026.12.13 · staff-view-* 는 협력점(하부점) 화면에서만 붙입니다. 고객·파트너·본사 화면에는 남기지 않습니다. */
+      var salesView = document.body.classList.contains("work-sales");
       STAFF_VIEW_KEYS.forEach(function (k) {
-        document.body.classList.toggle("staff-view-" + k, k === STAFF_VIEW);
+        document.body.classList.toggle("staff-view-" + k, salesView && k === STAFF_VIEW);
       });
     }
     var bar = $("staffTabbar");
@@ -22820,7 +22839,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T23:26:00+09:00";
+  var BUILD_VERSION = "2026-12-13T00:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
