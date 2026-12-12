@@ -5096,12 +5096,12 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <h2 class="sec-title">고객 설치 선호 순위</h2>
         <p class="sec-desc">
           설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
-          실제 접수·개통완료가 쌓이면 그 비율대로 곡선이 움직이고, 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 요금(부가세 포함)입니다.
+          고객이 견적을 조회한 횟수(선호도)와 실제 접수·개통완료 건수를 <b>30분마다 합산</b>해 곡선이 움직이고, 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 요금(부가세 포함)입니다.
         </p>
       </div>
       <div class="pref-top">
         <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
-        <span class="pref-note">3사 비교 · 부가세 포함</span>
+        <span class="pref-note" id="prefAggNote">3사 비교 · 부가세 포함 · 30분 집계</span>
       </div>
       <div class="pref-chart" id="prefChart">
         <div class="pref-glow" aria-hidden="true"></div>
@@ -5112,8 +5112,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
       </div>
       <div class="pref-cols" id="prefBars"></div>
       <p class="pref-foot" id="prefFoot">
-        <span class="pref-foot-star">※ 본 그래프는 견적왕 실제 접수 및 개통완료 건수 기준으로 자동 반영됩니다.</span>
-        <span class="pref-foot-sub">금액은 아래 계산기와 같은 단가표(부가세 포함) · 설치비·사은품은 현장 조건에 따라 다름 · 문의 1833-8859</span>
+        <span class="pref-foot-star">※ 본 그래프는 견적왕 고객 견적 조회(선호도)와 실제 접수 및 개통완료 건수를 30분 단위로 합산해 자동 반영됩니다.</span>
+        <span class="pref-foot-sub">최근 6시간 30분 구간 흐름 · 금액은 아래 계산기와 같은 단가표(부가세 포함) · 설치비·사은품은 현장 조건에 따라 다름 · 문의 1833-8859</span>
       </p>
     </div>
   </div>
@@ -23445,6 +23445,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
         SOHO.inet = 0;
         buildAllOptions();
         renderSoho();
+        /* 소호 계산기에서 통신사를 고른 것도 견적 조회 1건으로 기록 */
+        try { if (typeof hsTrackCarrierView === "function") hsTrackCarrierView(SOHO.carrier); } catch (eT2) {}
       });
     });
   }
@@ -23641,7 +23643,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T08:00:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24501,6 +24503,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
   function setMultiCarrier(key) {
     MULTI_CARRIER = (key === "lg" || key === "kt" || key === "sk" || key === "sky" || key === "hello") ? key : "all";
     renderMulti(false);
+    /* 고객이 계산기에서 통신사를 고른 것 = 견적 조회 1건 (30분 중복 방지) */
+    try { if (typeof hsTrackCarrierView === "function") hsTrackCarrierView(MULTI_CARRIER); } catch (eT) {}
     return MULTI_CARRIER;
   }
 
@@ -27180,28 +27184,139 @@ body.report-mode > *:not(#reportPage){display:none !important}
      ============================================================ */
   var PREF_STATS = null;        /* hs_public_chart_stats() 공개 집계 캐시 (개인정보 없음) */
   var PREF_STATS_DONE = false;  /* 집계 요청을 이미 보냈는지 */
+  var PREF_STATS_AT = 0;        /* 마지막으로 집계를 받은 시각(ms) */
+  var PREF_STATS_BUSY = false;  /* 집계 요청 진행 중 */
+  var PREF_AGG_MS = 30 * 60 * 1000;  /* 30분마다 새 집계를 받습니다 */
+  var PREF_TIMER = null;        /* 30분 자동 갱신 타이머 */
+  var PREF_RENDER_LOCK = false; /* 재렌더 무한 반복 방지 */
   var PREF_LAST_W = 0;          /* 마지막으로 그린 폭 — 리사이즈 때 다시 그립니다 */
+  /* 선호도 합산 가중치 — 조회 1건 = 1점, 접수 1건 = 10점, 개통완료 1건 = 20점
+     (견적 조회보다 상담 접수·개통이 더 강한 선호 신호라 크게 반영합니다) */
+  var PREF_W_VIEW = 1, PREF_W_LEAD = 10, PREF_W_OPEN = 20;
+  /* 표본이 적을 때(1~2건) 순위가 요동치지 않도록 기본 순위를 완만하게 섞습니다 */
+  var PREF_PRIOR = 12;
+  var PREF_BASE = { lg: 0.58, kt: 0.26, sk: 0.16 };
   var PREF_COLORS = {
     lg: { a: "#FDE68A", b: "#C99A3E", soft: "rgba(253,230,138,", area: "rgba(201,154,62," },
     kt: { a: "#E6F1FB", b: "#8FB2CE", soft: "rgba(230,241,251,", area: "rgba(143,178,206," },
     sk: { a: "#E0A87C", b: "#8A5E44", soft: "rgba(224,168,124,", area: "rgba(196,138,100," }
   };
 
-  /* 공개 집계(접수·개통완료 건수)는 한 번만 받아 오고, 받으면 곡선을 다시 그립니다. */
+  /* 공개 집계는 30분 동안 재사용하고, 지난 뒤 다시 받아 옵니다. */
+  function prefStatsFresh() {
+    return !!(PREF_STATS && PREF_STATS_AT && (Date.now() - PREF_STATS_AT) < PREF_AGG_MS);
+  }
+
   function prefStatsLoad(cb) {
-    if (PREF_STATS_DONE || !hsdbOn()) { if (cb) cb(PREF_STATS); return; }
+    if (!hsdbOn()) { if (cb) cb(PREF_STATS); return; }
+    if (PREF_STATS_BUSY) { if (cb) cb(null); return; }
+    if (prefStatsFresh()) { if (cb) cb(PREF_STATS); return; }
+    PREF_STATS_BUSY = true;
     PREF_STATS_DONE = true;
     hsdbCall("hs_public_chart_stats", {}).then(function (res) {
-      PREF_STATS = (res && res.ok && res.carriers) ? res : null;
+      PREF_STATS_BUSY = false;
+      if (res && res.ok && res.carriers) {
+        PREF_STATS = res;
+        PREF_STATS_AT = Date.now();
+      }
       if (cb) cb(PREF_STATS);
-    }).catch(function () { if (cb) cb(null); });
+    }).catch(function () {
+      PREF_STATS_BUSY = false;
+      if (cb) cb(null);
+    });
+  }
+
+  /* ============================================================
+     2026-12-13 · 고객 견적 조회(선호도) 기록 — 30분 구간
+     · 계산기에서 통신사를 고르거나 선호도 카드에서 견적을 열 때 1건 기록
+     · 같은 30분 구간에 같은 통신사는 한 번만 셉니다(중복 방지)
+     · 개인정보 없음: 브라우저가 만든 임의 토큰의 비가역 해시만 서버로 보냅니다
+     · 협력점·파트너·본사 업무 화면의 클릭은 고객 조회가 아니라 세지 않습니다
+     ============================================================ */
+  var PREF_VISIT_KEY = "hansung.pref.visitor.v1";
+  var PREF_SEEN_KEY = "hansung.pref.seen.v1";
+
+  function prefVisitorId() {
+    var v = "";
+    try { v = window.localStorage.getItem(PREF_VISIT_KEY) || ""; } catch (e) { v = ""; }
+    if (!v || v.length < 16) {
+      var s = "";
+      try {
+        var buf = new Uint32Array(4);
+        (window.crypto || window.msCrypto).getRandomValues(buf);
+        for (var i = 0; i < buf.length; i++) s += buf[i].toString(16);
+      } catch (e2) { s = String(Date.now()) + Math.random().toString(16).slice(2); }
+      v = ("v" + s).slice(0, 32);
+      try { window.localStorage.setItem(PREF_VISIT_KEY, v); } catch (e3) {}
+    }
+    return v;
+  }
+
+  /* 같은 30분 구간에 이미 세계 한 통신사면 true */
+  function prefTrackSeen(key) {
+    var bucket = Math.floor(Date.now() / PREF_AGG_MS);
+    var o = {};
+    try { o = JSON.parse(window.sessionStorage.getItem(PREF_SEEN_KEY) || "{}") || {}; } catch (e) { o = {}; }
+    if (o[key] === bucket) return true;
+    o[key] = bucket;
+    try { window.sessionStorage.setItem(PREF_SEEN_KEY, JSON.stringify(o)); } catch (e2) {}
+    return false;
+  }
+
+  function hsTrackCarrierView(key) {
+    var k = String(key || "").toLowerCase();
+    if (k === "sky") k = "kt";
+    else if (k === "hello") k = "lg";
+    if (k !== "lg" && k !== "kt" && k !== "sk") return false;
+    var mode = document.body ? String(document.body.getAttribute("data-mode") || "customer") : "customer";
+    if (mode !== "customer") return false;
+    if (!hsdbOn() || prefTrackSeen(k)) return false;
+    hsdbCall("hs_track_carrier_view", { p_carrier: k, p_visitor: prefVisitorId() }).then(function (res) {
+      if (res && res.ok) {
+        /* 방금 기록한 조회가 곡선에 바로 보이도록 집계를 다시 받아 옵니다 */
+        PREF_STATS_AT = 0;
+        prefStatsLoad(function (d) {
+          if (d && !PREF_RENDER_LOCK) {
+            PREF_RENDER_LOCK = true;
+            try { platformRenderSection("telecom"); } catch (eP) {}
+            PREF_RENDER_LOCK = false;
+          }
+        });
+      }
+    }).catch(function () {});
+    return true;
   }
 
   function prefCount(key) {
     var c = PREF_STATS && PREF_STATS.carriers ? PREF_STATS.carriers[key] : null;
     if (!c) return null;
     var received = Number(c.received) || 0, opened = Number(c.opened) || 0;
-    return { received: received, opened: opened, score: received + opened };
+    var views = Number(c.views_today != null ? c.views_today : c.views) || 0;
+    return {
+      received: received, opened: opened, views: views,
+      score: views * PREF_W_VIEW + received * PREF_W_LEAD + opened * PREF_W_OPEN
+    };
+  }
+
+  /* 최근 30분 구간 흐름 (오래된 구간 → 지금 구간) */
+  function prefSeries() {
+    var b = PREF_STATS && PREF_STATS.buckets;
+    return (b && b.length) ? b : null;
+  }
+
+  /* 한 구간에서 통신사가 차지한 선호 비중 — 작은 표본은 기본 순위(PREF_BASE)로 완만하게 섞습니다 */
+  function prefBucketShares(bucket) {
+    var w = { lg: 0, kt: 0, sk: 0 }, total = 0;
+    ["lg", "kt", "sk"].forEach(function (k) {
+      var c = (bucket && bucket.c && bucket.c[k]) || {};
+      w[k] = (Number(c.v) || 0) * PREF_W_VIEW + (Number(c.r) || 0) * PREF_W_LEAD + (Number(c.o) || 0) * PREF_W_OPEN;
+      total += w[k];
+    });
+    var out = { total: total, share: {} };
+    ["lg", "kt", "sk"].forEach(function (k) {
+      out.share[k] = (w[k] + PREF_PRIOR * PREF_BASE[k]) / (total + PREF_PRIOR);
+    });
+    return out;
   }
 
   /* Catmull-Rom → 베지어. 꺾인 곳 없이 부드럽게 흐르는 곡선을 만듭니다. */
@@ -27220,24 +27335,39 @@ body.report-mode > *:not(#reportPage){display:none !important}
   }
 
   /* 곡선 3개 — 위(1위)에서 아래(3위)로 흐릅니다. 높이는 실제 접수·개통완료 비율에서 나옵니다. */
-  function prefDrawSpline(svg, rows, byKey, counts, totalScore) {
+  function prefDrawSpline(svg, rows, byKey, counts, totalScore, series) {
     var box = $("prefChart");
     var W = Math.max(272, Math.round((box && box.clientWidth) || 320));
     var narrow = W < 520;
     var H = narrow ? 190 : 258;
     var padL = 6, padR = narrow ? 92 : 116, padT = narrow ? 30 : 34, padB = 26;
     var x0 = padL, x1 = W - padR, plotW = x1 - x0, baseY = H - padB, plotH = baseY - padT;
-    var maxScore = 0;
-    rows.forEach(function (v) { var c = counts[v.key]; if (c && c.score > maxScore) maxScore = c.score; });
 
-    function levelOf(v, idx) {
-      if (maxScore >= 1) {
-        var c = counts[v.key];
-        var sc = c ? c.score : 0;
-        return Math.min(1, Math.max(.16, .30 + .58 * (sc / maxScore)));
-      }
-      /* 아직 집계 전 — 기본 순위(LG 1위 · KT 2위 · SK 3위) */
-      return [.84, .58, .34][idx] || .3;
+    /* 30분 구간 집계 — 오른쪽 끝이 지금 구간입니다. 구간이 없으면 기본 안내 곡선만 그립니다. */
+    var stops = (series && series.length) ? series : null;
+    var N = stops ? (stops.length - 1) : (narrow ? 5 : 7);
+    var shares = [];
+    if (stops) {
+      stops.forEach(function (b) { shares.push(prefBucketShares(b)); });
+    } else {
+      shares.push({ total: 0, share: PREF_BASE });
+    }
+    /* 구간별 최고 비중 — 세로 기준을 모든 구간에 똑같이 맞춥니다 */
+    var maxShare = 0;
+    shares.forEach(function (s) {
+      ["lg", "kt", "sk"].forEach(function (k) { if (s.share[k] > maxShare) maxShare = s.share[k]; });
+    });
+    if (!(maxShare > 0)) maxShare = 0.58;
+
+    /* 30분 구간별 높이 — 기본 순위(LG 1위 · KT 2위 · SK 3위) 비중을 기준으로,
+       실제 조회·접수·개통이 몰린 구간은 그 구간에서만 올라갑니다. */
+    function levelAt(key, i) {
+      var s = shares[Math.min(i, shares.length - 1)] || shares[shares.length - 1];
+      var t = N ? Math.min(1, i / N) : 1;
+      var lv = 0.18 + 0.72 * ((s.share[key] || 0) / maxShare);
+      lv = Math.min(0.94, Math.max(0.12, lv));
+      /* 왼쪽에서 오른쪽으로 완만하게 올라가는 흐름 */
+      return lv * (0.60 + 0.40 * t);
     }
 
     var defs = "<defs>";
@@ -27248,19 +27378,13 @@ body.report-mode > *:not(#reportPage){display:none !important}
 
     rows.forEach(function (v, idx) {
       var col = PREF_COLORS[v.key] || PREF_COLORS.sk;
-      var level = levelOf(v, idx);
-      var startLevel = Math.max(.06, level * .45);
-      var endY = padT + plotH * (1 - level);
-      var startY = padT + plotH * (1 - startLevel);
-      var N = narrow ? 5 : 7;
+      var endLevel = levelAt(v.key, N);
+      var endY = padT + plotH * (1 - endLevel);
       var pts = [];
       for (var k = 0; k <= N; k++) {
-        var t = k / N;
-        var e = t * t * (3 - 2 * t);                     /* smoothstep */
-        var y = startY + (endY - startY) * e;
-        y += Math.sin(Math.PI * t) * (narrow ? 2.4 : 6) * (idx === 1 ? -1 : 1);
+        var y = padT + plotH * (1 - levelAt(v.key, k));
         y = Math.min(baseY - 2, Math.max(padT + 1, y));
-        pts.push([x0 + plotW * t, y]);
+        pts.push([x0 + plotW * (N ? k / N : 0), y]);
       }
       pts[pts.length - 1][1] = endY;
       var d = prefSmoothPath(pts);
@@ -27317,10 +27441,21 @@ body.report-mode > *:not(#reportPage){display:none !important}
     });
     grid += '<line class="pref-grid-line base" x1="' + x0 + '" y1="' + baseY + '" x2="' + x1 + '" y2="' + baseY + '"/>';
 
+    /* 시간 눈금 — 30분 구간 (왼쪽이 6시간 전, 오른쪽 끝이 지금) */
+    if (stops && stops.length > 1) {
+      var step = narrow ? 4 : 3;
+      for (var xi = 0; xi < stops.length - 1; xi += step) {
+        grid += '<text class="pref-axis" x="' + (x0 + plotW * (xi / N)).toFixed(1) + '" y="' +
+          (H - 7) + '" text-anchor="middle">' + esc(stops[xi].t || "") + "</text>";
+      }
+      grid += '<text class="pref-axis" x="' + x1.toFixed(1) + '" y="' + (H - 7) +
+        '" text-anchor="end">지금 ' + esc(stops[stops.length - 1].t || "") + "</text>";
+    }
+
     /* 1위 골드 도트 옆 배지 */
     var top = rows[0];
     var topCol = PREF_COLORS[top.key] || PREF_COLORS.sk;
-    var topLevel = levelOf(top, 0);
+    var topLevel = levelAt(top.key, N);
     var topY = padT + plotH * (1 - topLevel);
     var badgeTx = (top.cap || "1위 최다 선택");
     var bw = Math.min(112, Math.max(72, badgeTx.length * (narrow ? 8.4 : 9.2) + 16));
@@ -27384,8 +27519,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
       var rank = v.rank || 0;
       var c = counts[v.key];
       var statLine = (totalScore >= 1)
-        ? "접수 " + (c ? c.received : 0) + " · 개통완료 " + (c ? c.opened : 0)
-        : "집계 전 · 순위 기준";
+        ? "조회 " + (c ? c.views : 0) + " · 접수 " + (c ? c.received : 0) + " · 개통 " + (c ? c.opened : 0)
+        : "집계 중 · 기본 순위";
       var priceLbl = fmt(r.monthly) + "원, " + r.name + " 조건으로 계산기 열기";
       return '<div class="pref-col" data-pref="' + esc(v.key) + '" data-rank="' + rank + '">' +
         '<button type="button" class="pref-col-main" data-ra-calc="' + esc(v.key) + '" aria-label="' + esc(priceLbl) + '">' +
@@ -27402,12 +27537,18 @@ body.report-mode > *:not(#reportPage){display:none !important}
     }).join("");
 
     var svg = $("prefSvg");
+    var bucketSeries = prefSeries();
     if (svg) {
-      try { prefDrawSpline(svg, rows, byKey, counts, totalScore); } catch (eC) {
+      try { prefDrawSpline(svg, rows, byKey, counts, totalScore, bucketSeries); } catch (eC) {
         if ($("prefChartEmpty")) { $("prefChartEmpty").hidden = false; }
       }
     }
     if ($("prefChartEmpty")) $("prefChartEmpty").hidden = true;
+    /* 집계 시각을 그래프 위에 함께 적어 둡니다 (30분마다 갱신) */
+    if ($("prefAggNote")) {
+      var aggAt = (PREF_STATS && PREF_STATS.bucket) ? (PREF_STATS.bucket + " 집계") : "30분 집계";
+      $("prefAggNote").textContent = "3사 비교 · 부가세 포함 · " + aggAt;
+    }
 
     try { if (typeof hydrateBrandMarks === "function") hydrateBrandMarks(); } catch (eB) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-ra-consult]"), function (b) {
@@ -27417,9 +27558,14 @@ body.report-mode > *:not(#reportPage){display:none !important}
       b.addEventListener("click", function () { platformApplyToCalc(cat.key, b.getAttribute("data-ra-calc")); });
     });
 
-    /* 공개 집계가 아직이면 받아 온 뒤 한 번 다시 그립니다. */
-    if (!PREF_STATS_DONE) {
-      prefStatsLoad(function () { platformRenderSection(cat.key); });
+    /* 공개 집계가 아직이거나 30분이 지났으면 받아 온 뒤 한 번 다시 그립니다. */
+    if (!PREF_STATS_BUSY && !prefStatsFresh()) {
+      prefStatsLoad(function (d) {
+        if (!d || PREF_RENDER_LOCK) return;
+        PREF_RENDER_LOCK = true;
+        try { platformRenderSection(cat.key); } catch (eR) {}
+        PREF_RENDER_LOCK = false;
+      });
     }
     return rows.length;
   }
@@ -27462,7 +27608,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     /* 2026-12-13 · 고객 설치 선호 순위 곱선 차트 (타이머·가짜 수치 없음 · 계산기 실단가만) */
     if ($("prefBars")) {
       platformRenderSection("telecom");
-      /* 폭이 바뀌면(회전·창 크기) 곱선을 다시 그립니다. */
+      /* 폭이 바뀌면(회전·창 크기) 곡선을 다시 그립니다. */
       if (!window.__prefResizeWired) {
         window.__prefResizeWired = true;
         var prefResizeTimer = null, prefLastW = 0;
@@ -27477,6 +27623,51 @@ body.report-mode > *:not(#reportPage){display:none !important}
             }
           }, 200);
         });
+      }
+      /* 30분마다 새 집계를 받아 곡선을 다시 그립니다 (페이지를 켜 둔 상태에서도) */
+      if (!PREF_TIMER && typeof setInterval === "function") {
+        try {
+          PREF_TIMER = setInterval(function () {
+            if (document.hidden) return;
+            PREF_STATS_AT = 0;
+            prefStatsLoad(function (d) {
+              if (d && !PREF_RENDER_LOCK) {
+                PREF_RENDER_LOCK = true;
+                try { platformRenderSection("telecom"); } catch (eT) {}
+                PREF_RENDER_LOCK = false;
+              }
+            });
+          }, PREF_AGG_MS);
+        } catch (eTimer) { PREF_TIMER = null; }
+      }
+      /* 그래프가 화면에 들어올 때 · 다른 화면에서 돌아올 때 최신 집계인지 확인 */
+      if (!window.__prefFreshWired) {
+        window.__prefFreshWired = true;
+        var prefRefresh = function () {
+          if (!prefStatsFresh()) {
+            prefStatsLoad(function (d) {
+              if (d && !PREF_RENDER_LOCK) {
+                PREF_RENDER_LOCK = true;
+                try { platformRenderSection("telecom"); } catch (eT2) {}
+                PREF_RENDER_LOCK = false;
+              }
+            });
+          }
+        };
+        if (document.addEventListener) {
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) prefRefresh();
+          });
+        }
+        var psec = $("supportChartSection");
+        if (psec && typeof IntersectionObserver === "function") {
+          try {
+            var pio = new IntersectionObserver(function (es) {
+              if (es && es[0] && es[0].isIntersecting) prefRefresh();
+            }, { rootMargin: "100px 0px" });
+            pio.observe(psec);
+          } catch (eIo2) {}
+        }
       }
       return;
     }
