@@ -1917,7 +1917,7 @@ button.doc-badge.miss{cursor:default}
 .qd-legal{margin:5px 0 0;font-size:8.5px;line-height:1.5;color:#9CA3AF;letter-spacing:-.03em}
 .qd-corp{margin:9px 0 0;text-align:center;font-family:Batang,"바탕","Noto Serif KR","Nanum Myeongjo",serif;font-size:15.5px;font-weight:700;letter-spacing:.06em}
 .qp-preview-frame .qd-sheet{padding:13px;border-radius:4px;box-shadow:0 8px 22px -16px rgba(0,0,0,.5)}
-@media (max-width:639px){ .qp-preview-frame .qd-sheet{padding:10px} }
+@media screen and (max-width:639px){ .qp-preview-frame .qd-sheet{padding:10px;width:600px;min-width:600px;zoom:.5} }
 @media print{
   .qd-sheet{min-width:0 !important;padding:0 !important;box-shadow:none !important}
   .qd-items tr,.qd-service,.qd-install,.qd-phone,.qd-warn,.qd-ott,.qd-sec{break-inside:avoid}
@@ -22061,7 +22061,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T14:55:00+09:00";
+  var BUILD_VERSION = "2026-12-12T15:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
