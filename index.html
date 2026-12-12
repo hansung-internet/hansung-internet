@@ -1735,6 +1735,28 @@ button.doc-badge.miss{cursor:default}
 .stg-quote .stg-btn{background:#2563EB;box-shadow:0 10px 22px -16px rgba(37,99,235,.95)}
 .stg-lead .stg-btn{background:#0E9F6E;box-shadow:0 10px 22px -16px rgba(14,159,110,.95)}
 .stg-btn:active{transform:translateY(1px)}
+/* ① 견적서 만들기 카드 — 다회선 / 소호·기업 오피스넷 두 갈래로 바로 열기 (2026.12.12) */
+.stg-btn-row{display:grid;gap:7px;margin-top:3px}
+.stg-btn-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 6px;width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:1.5px solid #2563EB;background:var(--surface);color:#2563EB;font-size:12.4px;font-weight:900;letter-spacing:-.01em;cursor:pointer}
+.stg-btn-sub small{font-size:10.4px;font-weight:800;color:var(--muted)}
+.stg-btn-sub:active{transform:translateY(1px)}
+.stg-quote-tip{margin:2px 0 0;font-size:10.4px;line-height:1.5;font-weight:800;color:var(--muted)}
+/* 소호·기업 — LG U+ 상품 버전 2가지(소호 / 기업 오피스넷) 선택 */
+.soho-ver{margin-top:9px;padding:10px 11px 11px;border-radius:13px;border:1.5px solid color-mix(in srgb,#E6007E 30%,var(--line));background:color-mix(in srgb,#E6007E 6%,var(--surface))}
+.soho-ver[hidden]{display:none}
+.soho-ver-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-bottom:8px}
+.soho-ver-head b{font-size:12.4px;letter-spacing:-.02em;color:var(--ink)}
+.soho-ver-head span{flex:1 1 180px;font-size:10.6px;line-height:1.5;font-weight:700;color:var(--muted)}
+.soho-ver-grid{display:grid;gap:7px}
+@media (min-width:560px){ .soho-ver-grid{grid-template-columns:1fr 1fr} }
+.soho-ver-btn{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);text-align:left;cursor:pointer}
+.soho-ver-btn em{font-style:normal;font-family:var(--font-num);font-size:10.4px;font-weight:900;color:#E6007E}
+.soho-ver-btn b{font-size:12.6px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.soho-ver-btn small{font-size:10.4px;line-height:1.5;font-weight:700;color:var(--muted)}
+.soho-ver-btn[aria-pressed="true"]{border-color:#E6007E;background:color-mix(in srgb,#E6007E 12%,var(--surface));box-shadow:0 10px 22px -18px rgba(230,0,126,.9)}
+.soho-ver-btn[aria-pressed="true"] b{color:#B3005F}
+.soho-ver-note{margin:8px 0 0;font-size:10.5px;line-height:1.55;font-weight:700;color:var(--muted)}
+.soho-ver-note b{color:var(--ink-2)}
 .stg-foot{margin-top:9px;font-size:11px;line-height:1.6;font-weight:700;color:var(--muted)}
 .stg-foot b{color:var(--ink-2)}
 /* ① 단계 표시 띠 — 협력점 화면에서만 보입니다(고객·본사·파트너 화면 비노출) */
@@ -1754,6 +1776,12 @@ body.work-sales .stg-rail{display:flex;flex-wrap:wrap;align-items:center;gap:8px
 .stg-back:hover{background:color-mix(in srgb,#2563EB 9%,var(--surface))}
 .stg-actions-note{margin:8px 0 0;font-size:10.8px;line-height:1.65;font-weight:700;color:var(--muted)}
 .stg-actions-note b{color:var(--ink-2)}
+@media (prefers-color-scheme: dark){
+  .stg-btn-sub{color:#93B4FF;border-color:color-mix(in srgb,#60A5FA 55%,var(--line))}
+  .soho-ver{border-color:color-mix(in srgb,#F472B6 40%,var(--line));background:color-mix(in srgb,#E6007E 16%,var(--surface))}
+  .soho-ver-btn[aria-pressed="true"]{border-color:#F472B6;background:color-mix(in srgb,#E6007E 26%,var(--surface))}
+  .soho-ver-btn[aria-pressed="true"] b,.soho-ver-btn em{color:#F9A8D4}
+}
 @media (prefers-color-scheme: dark){
   .stg-quote{border-color:color-mix(in srgb,#60A5FA 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#2563EB 18%,var(--surface)),var(--surface))}
   .stg-lead{border-color:color-mix(in srgb,#34D399 42%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,#0E9F6E 18%,var(--surface)),var(--surface))}
@@ -4993,9 +5021,24 @@ body.is-work-mode #workHead{display:block}
                 <button type="button" class="chip chip-brand" data-soho-carrier="kt" data-carrier="kt" aria-pressed="false"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
                 <button type="button" class="chip chip-brand" data-soho-carrier="sk" data-carrier="sk" aria-pressed="false"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
               </div>
+              <div class="soho-ver" id="sohoVerBlock" hidden>
+                <div class="soho-ver-head">
+                  <b>LG U+ · 버전 2가지 중 하나를 고르세요</b>
+                  <span>소호(매장·식당·카페)와 기업 오피스넷(사무실·공장)은 상품도 요금도 다릅니다.</span>
+                </div>
+                <div class="soho-ver-grid" role="group" aria-label="LG U+ 상품 버전 선택">
+                  <button type="button" class="soho-ver-btn" data-soho-ver="soho" aria-pressed="true">
+                    <em>버전 1</em><b>소호(SOHO)</b><small>매장·식당·카페 · 안심보상 100M·500M·1G · 결제안심 LTE 옵션</small>
+                  </button>
+                  <button type="button" class="soho-ver-btn" data-soho-ver="office" aria-pressed="false">
+                    <em>버전 2</em><b>기업 오피스넷</b><small>사무실·공장 · 유동IP·고정IP 100M·500M·1G</small>
+                  </button>
+                </div>
+                <p class="soho-ver-note" id="sohoVerNote">지금 <b>소호(SOHO)</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 SOHO 견적서</b>로 나갑니다.</p>
+              </div>
             </div>
             <div class="q-block">
-              <div class="q-label">인터넷 <span class="hint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
+              <div class="q-label">인터넷 <span class="hint" id="inetHint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
               <div class="opt-list" role="radiogroup" aria-label="인터넷 상품" id="inetList"></div>
               <div class="qty-row" id="payRouterRow">
                 <span class="qty-name">결제안심 추가 (LTE 무선 라우터)<small>유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한 · 월 3,300원/회선 (VAT 포함)</small></span>
@@ -5239,10 +5282,16 @@ body.is-work-mode #workHead{display:block}
             <h3>고객에게 보여줄 요금 · 견적서</h3>
             <p class="stg-desc">아직 계약 전입니다. 계산기에서 요금을 내고 통신사별 견적서(PDF·이미지)를 저장해 카톡으로 보냅니다.</p>
             <ul class="stg-list">
-              <li>5개 통신사 요금 비교 · 조합</li>
+              <li><b>다회선</b> · 원룸·모텔·호텔·펜션·고시원·병원</li>
+              <li><b>소호(SOHO)</b> · 매장·식당·카페 / <b>기업 오피스넷</b> · 사무실·공장</li>
               <li>통신사별 견적서 PDF · 카톡 공유</li>
             </ul>
-            <button type="button" class="stg-btn" data-stage-go="quote">① 견적서 만들기 열기</button>
+            <div class="stg-btn-row">
+              <button type="button" class="stg-btn" data-stage-go="quote" data-quote-go="multi">① 다회선 견적서 열기</button>
+              <button type="button" class="stg-btn-sub" data-stage-go="quote" data-quote-go="soho">소호(SOHO) 견적서 열기<small>매장·식당·카페</small></button>
+              <button type="button" class="stg-btn-sub" data-stage-go="quote" data-quote-go="office">기업 오피스넷 견적서 열기<small>사무실·공장</small></button>
+            </div>
+            <p class="stg-quote-tip">LG U+는 소호·오피스넷을 고르면 <b>버전 1(소호) / 버전 2(기업 오피스넷)</b> 두 목록으로 나뉩니다.</p>
           </article>
           <article class="stg-card stg-lead" data-stage-card="lead">
             <p class="stg-tag"><em>②</em>개통 접수하기</p>
@@ -5402,6 +5451,14 @@ body.is-work-mode #workHead{display:block}
             </div>
           </div>
           <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
+          <div class="lead-field wide"><span>접수 상품 구분</span>
+            <div class="chips" id="leadProductChips" role="group" aria-label="접수 상품 구분">
+              <button type="button" class="chip" data-lead-product="multi" aria-pressed="true">다회선 (원룸·모텔·고시원)</button>
+              <button type="button" class="chip" data-lead-product="soho" aria-pressed="false">소호(SOHO) (매장·식당·카페)</button>
+              <button type="button" class="chip" data-lead-product="office" aria-pressed="false">기업 오피스넷 (사무실·공장)</button>
+            </div>
+            <p class="lead-fee-note" id="leadProductNote">누르면 ① 계산기에서 그 상품 목록으로 바로 넘어갑니다 · 접수 요금·수수료는 ① 계산기 조건을 그대로 가져옵니다.</p>
+          </div>
           <div class="lead-field wide"><span>선택 견적 통신사</span>
             <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
               <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
@@ -10305,8 +10362,23 @@ body.is-work-mode #workHead{display:block}
 
   /* ① 견적서 만들기 / ② 개통 접수하기 — 협력점 화면에서 두 업무를 오가며 구분합니다.
      화면·계산·접수 저장 로직은 그대로 두고 보여 주는 위치만 옮겨 줍니다. */
-  function staffStageGo(stage) {
+  function staffStageGo(stage, quoteKind) {
     var onLead = (stage === "lead");
+    /* ① 견적서 만들기 — 다회선 / 소호(SOHO) / 기업 오피스넷 중 어느 목록을 열지 고루 적용 */
+    if (!onLead && quoteKind) {
+      if (quoteKind === "soho" || quoteKind === "office") {
+        SOHO.carrier = "lg";
+        SOHO.ver = (quoteKind === "office") ? "office" : "soho";
+        SOHO.inet = (quoteKind === "office") ? 3 : 0;
+        if (quoteKind === "soho") SOHO.payRouter = false;
+        selectTab("soho");
+        buildAllOptions();
+        renderSoho();
+      } else {
+        selectTab("multi");
+        renderMulti(true);
+      }
+    }
     Array.prototype.forEach.call(document.querySelectorAll("[data-stage-card]"), function (c) {
       if (!c.classList) return;
       c.classList.toggle("is-active", c.getAttribute("data-stage-card") === (onLead ? "lead" : "quote"));
@@ -11049,6 +11121,9 @@ body.is-work-mode #workHead{display:block}
       MULTI.grade = "value";
       MULTI.skStb = "";
     } else if (p.tab === "soho") {
+      SOHO.carrier = "lg";
+      SOHO.ver = "soho";
+      SOHO.payRouter = false;
       SOHO.inet = 0;
       SOHO.inetQty = Math.max(1, Math.min(20, Math.round(num(p.inetQty) || 1)));
       var tvOff = -1;
@@ -11082,7 +11157,10 @@ body.is-work-mode #workHead{display:block}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { carrier: "lg", inet: 0, inetQty: 1, payRouter: false, tv: 0, tvMain: 0, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
+  var SOHO = { carrier: "lg", ver: "soho", inet: 0, inetQty: 1, payRouter: false, tv: 0, tvMain: 0, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
+  /* 지금 화면에 보이는 인터넷 상품이 원래 목록(CONFIG.soho.inet)에서 몇 번째인지 —
+     LG U+는 소호 버전과 오피스넷 버전을 따로 보여 주므로 보이는 순서와 실제 순서가 다릅니다. */
+  var SOHO_INET_VIEW = [];
   var SOHO_SEC_LABEL = { none: "미신청", s1: "에스원(세콤)", caps: "SK쉴더스 캡스", telecop: "KT텔레캅", all: "에스원·캡스·텔레캅 3사 비교" };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
@@ -11119,12 +11197,19 @@ body.is-work-mode #workHead{display:block}
     if (!box) return;
     var inetList = sohoInetListFor(SOHO.carrier);
     var cur = inetList[i] || {};
-    var alsoFlow = (i >= 6 && cur.name && cur.name.indexOf("고정IP") !== -1) ? (i - 3) : -1;
+    var view = (SOHO_INET_VIEW && SOHO_INET_VIEW.length) ? SOHO_INET_VIEW : inetList.map(function (x, k) { return k; });
+    var pos = view.indexOf(i);
+    /* 고정IP를 고르면 같은 속도 유동IP 1회선이 의무 포함 — 목록에서 바로 위 3칸이 같은 속도 유동IP입니다. */
+    var posFlow = -1;
+    if (/고정IP/.test(cur.name || "")) {
+      posFlow = view.indexOf(i - 3);
+      if (posFlow < 0 && pos > 0) posFlow = pos - 3;
+    }
     Array.prototype.forEach.call(box.children, function (b, k) {
-      var on = (k === i || k === alsoFlow);
+      var on = (k === pos || k === posFlow);
       b.setAttribute("aria-pressed", on ? "true" : "false");
       var tag = b.querySelector(".auto-flow-tag");
-      if (k === alsoFlow) {
+      if (k === posFlow && posFlow >= 0) {
         if (!tag) {
           tag = document.createElement("span");
           tag.className = "auto-flow-tag";
@@ -11216,14 +11301,45 @@ body.is-work-mode #workHead{display:block}
     return CONFIG.soho.inet;
   }
 
+  /* ============================================================
+     LG U+ 소호·기업 — 상품 버전 두 가지 (2026-12-12 이한성 요청)
+     · 버전 1 소호(SOHO)     : 매장·식당·카페 — 안심보상 100M/500M/1G + 결제안심 LTE 옵션
+     · 버전 2 기업 오피스넷 : 사무실·공장 — 오피스넷 유동IP·고정IP 100M/500M/1G
+     KT·SK브로드밴드는 소호 단일 상품이라 버전을 나누지 않습니다.
+     ============================================================ */
+  function sohoVerOf() {
+    if ((SOHO.carrier || "lg") !== "lg") return "single";
+    return SOHO.ver === "office" ? "office" : "soho";
+  }
+  function sohoInetIsOffice(it) { return /오피스넷/.test((it && it.name) || ""); }
+  function sohoInetViewIdx(carrier) {
+    var all = sohoInetListFor(carrier);
+    var idx = [];
+    var isLg = (carrier || "lg") === "lg";
+    var wantOffice = sohoVerOf() === "office";
+    for (var i = 0; i < all.length; i++) {
+      if (!isLg) { idx.push(i); continue; }
+      if (sohoInetIsOffice(all[i]) === wantOffice) idx.push(i);
+    }
+    return idx.length ? idx : [0];
+  }
+
   function buildAllOptions() {
-    var inet = sohoInetListFor(SOHO.carrier), tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
-    if (!(SOHO.inet < inet.length)) SOHO.inet = 0;
+    var tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
+    var inet = sohoInetListFor(SOHO.carrier);
+    var view = sohoInetViewIdx(SOHO.carrier);
+    SOHO_INET_VIEW = view;
+    if (view.indexOf(SOHO.inet) < 0) SOHO.inet = view[0];
     if (!(SOHO.tv < tv.length)) SOHO.tv = 0;
     if (!(SOHO.phone < phone.length)) SOHO.phone = 0;
-    buildOptions($("inetList"), inet, SOHO.inet, pickInet);
+    buildOptions($("inetList"), view.map(function (i) { return inet[i]; }), view.indexOf(SOHO.inet), function (pos) {
+      pickInet(view[pos]);
+    });
     syncInetPressed(SOHO.inet);
-    if ($("payRouterRow")) $("payRouterRow").hidden = (SOHO.carrier === "kt" || SOHO.carrier === "sk");
+    var ver = sohoVerOf();
+    if ($("sohoVerBlock")) $("sohoVerBlock").hidden = (ver === "single");
+    /* 결제안심(LTE 무선 라우터)은 소호(SOHO) 옵션입니다 — 기업 오피스넷·KT·SK에서는 감췄다가 계산에서도 빠집니다. */
+    if ($("payRouterRow")) $("payRouterRow").hidden = (ver !== "soho");
     buildOptions($("tvList"), tv, SOHO.tv, pickTv);
     buildOptions($("phoneList"), phone, SOHO.phone, pickPhone);
   }
@@ -11360,7 +11476,7 @@ body.is-work-mode #workHead{display:block}
         vatFixed: inet.vatFixed || 0
       });
     }
-    if (SOHO.payRouter && SOHO.carrier !== "kt" && SOHO.carrier !== "sk") {
+    if (SOHO.payRouter && sohoVerOf() === "soho") {
       rows.push({
         name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
         meta: "유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한",
@@ -11438,6 +11554,26 @@ body.is-work-mode #workHead{display:block}
       $("payRouterBtn").textContent = SOHO.payRouter ? "✓ 추가함 (+3,300원)" : "추가 안 함";
     }
 
+    /* LG U+ 소호 / 기업 오피스넷 버전 표시 */
+    var sohoVer = sohoVerOf();
+    if ($("payRouterRow")) $("payRouterRow").hidden = (sohoVer !== "soho");
+    if ($("sohoVerBlock")) {
+      $("sohoVerBlock").hidden = (sohoVer === "single");
+      Array.prototype.forEach.call($("sohoVerBlock").querySelectorAll("[data-soho-ver]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-soho-ver") === (sohoVer === "office" ? "office" : "soho") ? "true" : "false");
+      });
+    }
+    if ($("sohoVerNote")) {
+      $("sohoVerNote").innerHTML = (sohoVer === "office")
+        ? "지금 <b>기업 오피스넷</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 오피스넷 견적서</b>로 나갑니다."
+        : "지금 <b>소호(SOHO)</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 SOHO 견적서</b>로 나갑니다.";
+    }
+    if ($("inetHint")) {
+      $("inetHint").textContent = (sohoVer === "office")
+        ? "기업전용 · 유동IP/고정IP · 3년 약정"
+        : "기본 안심보상 · GIGA-WIFI 3년 약정 무상임대";
+    }
+
     var off = tvOff();
     if ($("tvMainRow")) $("tvMainRow").hidden = off;
     if ($("tvSubRow")) $("tvSubRow").hidden = off;
@@ -11461,6 +11597,9 @@ body.is-work-mode #workHead{display:block}
 
     var cMap = { lg: "LG U+", kt: "KT", sk: "SK브로드밴드" };
     var cName = cMap[SOHO.carrier || "lg"] || "LG U+";
+    var verTitle = (SOHO.carrier || "lg") === "lg"
+      ? (sohoVer === "office" ? "LG U+ 기업 오피스넷 견적서" : "LG U+ SOHO 견적서")
+      : (cName + " 소호 견적서");
     if ($("sohoCarrierChips")) {
       Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-soho-carrier") === (SOHO.carrier || "lg") ? "true" : "false");
@@ -11470,7 +11609,7 @@ body.is-work-mode #workHead{display:block}
     $("receiptBox").innerHTML =
       '<div class="receipt">' +
         '<div class="receipt-top"><b>' + esc(CONFIG.company.name || DEFAULTS.company.name) + '</b>' +
-          "<span>소호·기업 (" + esc(cName) + ") · 3년 약정 · VAT 포함</span></div>" +
+          "<span>" + esc(verTitle) + " · 3년 약정 · VAT 포함</span></div>" +
         '<div class="r-head"><span>품목 / 수량 · 단가</span><span>월 제안가</span></div>' +
         (rowsHtml || '<p class="r-empty">상품을 선택해 주세요</p>') +
         '<dl class="r-grand"><dt>월 청구 금액 (VAT 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
@@ -13010,7 +13149,7 @@ body.is-work-mode #workHead{display:block}
       return {
         key: "lg", name: "LG U+", monthly: d.total, install: d.install, rooms: 1,
         kind: "soho",
-        detail: "소호·기업 견적 · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : ""),
+        detail: (sohoVerOf() === "office" ? "기업 오피스넷 견적" : "소호(SOHO) 견적") + " · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : ""),
         tvLines: d.tvLines
       };
     }
@@ -13255,6 +13394,7 @@ body.is-work-mode #workHead{display:block}
 
   function syncLeadQuote() {
     if (!$("leadQuote")) return;
+    syncLeadProductChips();
     syncHandlingChips();
     syncConstructionChips();
     if (MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) {
@@ -14424,7 +14564,7 @@ body.is-work-mode #workHead{display:block}
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-stage-go]"), function (b) {
-      b.addEventListener("click", function () { staffStageGo(b.getAttribute("data-stage-go")); });
+      b.addEventListener("click", function () { staffStageGo(b.getAttribute("data-stage-go"), b.getAttribute("data-quote-go") || ""); });
     });
     wireRepPanel();
   }
@@ -22298,9 +22438,72 @@ body.is-work-mode #workHead{display:block}
     Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
       b.addEventListener("click", function () {
         SOHO.carrier = b.getAttribute("data-soho-carrier") || "lg";
+        SOHO.ver = "soho";
+        SOHO.payRouter = false;
         SOHO.inet = 0;
         buildAllOptions();
         renderSoho();
+      });
+    });
+  }
+
+  /* LG U+ 버전 1(소호) / 버전 2(기업 오피스넷) 전환 */
+  function pickSohoVer(v) {
+    v = (v === "office") ? "office" : "soho";
+    SOHO.carrier = "lg";
+    SOHO.ver = v;
+    SOHO.inet = (v === "office") ? 3 : 0;
+    if (v === "soho") SOHO.payRouter = false;
+    buildAllOptions();
+    renderSoho();
+    toast(v === "office" ? "버전 2 · 기업 오피스넷 견적서 (유동IP·고정IP)" : "버전 1 · 소호(SOHO) 견적서 (매장·식당·카페)");
+  }
+  if ($("sohoVerBlock")) {
+    Array.prototype.forEach.call($("sohoVerBlock").querySelectorAll("[data-soho-ver]"), function (b) {
+      b.addEventListener("click", function () { pickSohoVer(b.getAttribute("data-soho-ver")); });
+    });
+  }
+
+  /* ② 개통 접수 — 상품 구분(다회선 / 소호 / 기업 오피스넷)을 누르면 ① 계산기의 그 목록으로 넘어갑니다. */
+  function syncLeadProductChips() {
+    var box = $("leadProductChips");
+    if (!box) return;
+    var cur = "multi";
+    if ($("paneSoho") && !$("paneSoho").hidden) cur = (sohoVerOf() === "office") ? "office" : "soho";
+    Array.prototype.forEach.call(box.querySelectorAll("[data-lead-product]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lead-product") === cur ? "true" : "false");
+    });
+    if ($("leadProductNote")) {
+      $("leadProductNote").textContent = (cur === "multi")
+        ? "지금 ① 계산기는 다회선 조건입니다 · 소호·오피스넷으로 접수하실 때는 위 버튼을 누르세요."
+        : (cur === "office"
+          ? "지금 ① 계산기는 기업 오피스넷(LG U+ 버전 2) 조건입니다 · 요금·수수료를 그대로 가져옵니다."
+          : "지금 ① 계산기는 소호(SOHO · LG U+ 버전 1) 조건입니다 · 요금·수수료를 그대로 가져옵니다.");
+    }
+  }
+  if ($("leadProductChips")) {
+    Array.prototype.forEach.call($("leadProductChips").querySelectorAll("[data-lead-product]"), function (b) {
+      b.addEventListener("click", function () {
+        var p = b.getAttribute("data-lead-product");
+        if (p === "soho" || p === "office") {
+          SOHO.carrier = "lg";
+          SOHO.ver = (p === "office") ? "office" : "soho";
+          SOHO.inet = (p === "office") ? 3 : 0;
+          if (p === "soho") SOHO.payRouter = false;
+          selectTab("soho");
+          buildAllOptions();
+          renderSoho();
+        } else {
+          selectTab("multi");
+          renderMulti(true);
+        }
+        syncLeadProductChips();
+        var el = $("calcStageRail") || $("calcShell") || $("calculator");
+        if (el && el.scrollIntoView) {
+          try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+        }
+        toast(p === "office" ? "① 기업 오피스넷 목록으로 이동했습니다" : (p === "soho" ? "① 소호(SOHO) 목록으로 이동했습니다" : "① 다회선 목록으로 이동했습니다"));
       });
     });
   }
@@ -22436,7 +22639,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:20:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
