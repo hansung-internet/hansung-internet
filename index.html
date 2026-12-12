@@ -5423,6 +5423,13 @@ body.is-work-mode #workHead{display:block}
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
           <p hidden><label>봇 방지 <input name="bot-field"></label></p>
+          <div class="lead-field wide"><span>선택 견적 통신사</span>
+            <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
+              <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
+            </div>
+          </div>
           <div class="lead-step-head"><span>1단계 · 고객 및 현장 정보</span><small>* 표시는 필수 입력</small></div>
           <label class="lead-field"><span>협력점 이름 *</span><input type="text" id="leadAgentName" name="agent_name" autocomplete="name" placeholder="김OO"></label>
           <label class="lead-field"><span>소속</span><input type="text" id="leadAgentOrg" name="agent_org" autocomplete="organization" placeholder="소속 / 상호명"></label>
@@ -5465,13 +5472,6 @@ body.is-work-mode #workHead{display:block}
               <button type="button" class="chip" data-lead-product="office" aria-pressed="false">기업 오피스넷 (사무실·공장)</button>
             </div>
             <p class="lead-fee-note" id="leadProductNote">누르면 ① 계산기에서 그 상품 목록으로 바로 넘어갑니다 · 접수 요금·수수료는 ① 계산기 조건을 그대로 가져옵니다.</p>
-          </div>
-          <div class="lead-field wide"><span>선택 견적 통신사</span>
-            <div class="chips" id="leadCarrierChips" role="group" aria-label="접수 견적 통신사">
-              <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
-              <button type="button" class="chip chip-brand" data-lead-carrier="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
-              <button type="button" class="chip chip-brand" data-lead-carrier="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
-            </div>
           </div>
           <label class="lead-field"><span>기준 수수료 (원 · VAT 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
           <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="number" id="leadCustomerFee" name="customer_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="0"></label>
@@ -22655,7 +22655,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:20:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
