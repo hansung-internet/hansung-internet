@@ -23643,7 +23643,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:52:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:58:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27449,7 +27449,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
           (H - 7) + '" text-anchor="middle">' + esc(stops[xi].t || "") + "</text>";
       }
       grid += '<text class="pref-axis" x="' + x1.toFixed(1) + '" y="' + (H - 7) +
-        '" text-anchor="end">지금 ' + esc(stops[stops.length - 1].t || "") + "</text>";
+        '" text-anchor="end">' + (narrow ? "지금" : "지금 " + esc(stops[stops.length - 1].t || "")) + "</text>";
     }
 
     /* 1위 골드 도트 옆 배지 */
