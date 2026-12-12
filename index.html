@@ -1714,7 +1714,7 @@ button.doc-badge.miss{cursor:default}
 .staff-head h3{font-size:16px;letter-spacing:-.025em}
 .staff-note{font-size:10.5px;line-height:1.55;color:var(--muted)}
 
-/* ---------- 2026.12.12 · 협력점(하부점) 두 업무 구분 : ① 견적서 만들기 / ② 개통 접수하기 ---------- */
+/* ---------- 2026.12.12 · 협력점(하부점) 두 업무 구분 : ① 견적서 만들기 / ② 계약 접수하기 ---------- */
 .stg-switch{margin:0 0 12px;padding:13px 14px 14px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--surface-soft),var(--surface))}
 .stg-switch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}
 .stg-switch-head b{font-size:14px;letter-spacing:-.02em;color:var(--ink)}
@@ -1808,6 +1808,16 @@ body.work-sales .staff-tabbar{
 }
 .stb-btn[aria-selected="true"] em{opacity:1}
 .stb-btn:hover{border-color:color-mix(in srgb,#E6007E 46%,var(--line))}
+/* 2026.12.12 · ① 견적서를 만든 뒤 ② 계약 접수로 이어지는 1줄 안내 (협력점 ① 화면에서만 · 버튼 없이) */
+.staff-flow-note{display:none}
+body.work-sales.staff-view-quote .staff-flow-note{
+  display:block;margin:0 0 12px;padding:9px 13px;border-radius:12px;
+  border:1px solid color-mix(in srgb,#0E9F6E 26%,var(--line));
+  background:color-mix(in srgb,#0E9F6E 8%,var(--surface));
+  font-size:12px;line-height:1.5;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);
+  overflow-wrap:anywhere;
+}
+.staff-flow-note b{color:#0B7A55}
 /* ① 견적서 화면 — 계산기·견적서만 보이고 접수·정산·서식함은 숨김 (도움 카드는 계산기 아래) */
 body.work-sales.staff-view-quote #staffArea{order:5;margin-top:16px}
 body.work-sales.staff-view-quote #staffLead,
@@ -1841,11 +1851,12 @@ body.is-work-mode .reveal{opacity:1!important;transform:none!important}
 @media (prefers-color-scheme: dark){
   body.work-sales .staff-tabbar{background:var(--header-bg,#0b1020)}
   .stb-btn{background:var(--surface);color:var(--ink-2)}
+  .staff-flow-note b{color:#6EE7B7}
 }
 /* 계정 자동 입력 표시 — 협력점 이름·소속 */
 .lead-auto-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,#0E9F6E 14%,transparent);border:1px solid color-mix(in srgb,#0E9F6E 34%,transparent);font-size:9px;font-weight:900;letter-spacing:0;color:#0B7A55}
 .lead-auto-tag[data-on="0"]{background:color-mix(in srgb,#64748B 12%,transparent);border-color:color-mix(in srgb,#64748B 30%,transparent);color:var(--muted)}
-/* ② 개통 접수 맨 위 견적 요약 */
+/* ② 계약 접수 맨 위 견적 요약 */
 .lead-quote-top{margin:0;border-color:color-mix(in srgb,#0E9F6E 28%,var(--surface-line));background:color-mix(in srgb,#0E9F6E 8%,var(--surface));color:var(--ink-2)}
 .lead-quote-top b{color:#0B7A55}
 @media (prefers-color-scheme: dark){
@@ -4911,10 +4922,11 @@ body.is-work-mode #workHead{display:block}
     <!-- 2026.12.12 · 협력점(하부점) 업무 탭 — 협력점 모드에서만 보이고, 한 번에 한 화면만 표시합니다(스크롤 점프 없음) -->
     <div class="staff-tabbar" id="staffTabbar" role="tablist" aria-label="협력점 업무 네 가지">
       <button type="button" role="tab" class="stb-btn" data-staff-view="quote" aria-selected="true" aria-controls="calcShell"><em>①</em>견적서 만들기</button>
-      <button type="button" role="tab" class="stb-btn" data-staff-view="lead" aria-selected="false" aria-controls="staffLead"><em>②</em>개통 접수</button>
+      <button type="button" role="tab" class="stb-btn" data-staff-view="lead" aria-selected="false" aria-controls="staffLead"><em>②</em>계약 접수</button>
       <button type="button" role="tab" class="stb-btn" data-staff-view="ledger" aria-selected="false" aria-controls="staffLedger"><em>③</em>진행·정산</button>
       <button type="button" role="tab" class="stb-btn" data-staff-view="docs" aria-selected="false" aria-controls="staffNotice"><em>④</em>서식·안내문</button>
     </div>
+    <p class="staff-flow-note" id="staffFlowNote">견적서를 작성한 뒤 <b>② 계약 접수</b>를 진행하세요.</p>
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
@@ -5361,7 +5373,7 @@ body.is-work-mode #workHead{display:block}
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
       <div class="staff-tabs" role="tablist" aria-label="영업 도구">
-        <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">② 개통 접수(계약 제출)</button>
+        <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">② 계약 접수</button>
         <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">③ 진행·정산 확인</button>
         <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">④ 세입자 안내문</button>
       </div>
@@ -5371,7 +5383,7 @@ body.is-work-mode #workHead{display:block}
       </div>
       <div class="staff-panel" id="staffLead">
         <div class="staff-head stg-panel-head">
-          <h3><span class="stg-chip">②</span>개통 접수(계약 제출)</h3>
+          <h3><span class="stg-chip">②</span>계약 접수</h3>
           <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 이 화면에서 입력을 끝내면 저장할 수 있습니다 · 저장하면 <b>③ 진행·정산 확인</b>에 바로 뜹니다</span>
         </div>
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
@@ -5497,12 +5509,12 @@ body.is-work-mode #workHead{display:block}
         </form>
         <iframe name="salesLeadSink" id="salesLeadSink" title="접수 전송" hidden></iframe>
         <div class="lead-actions">
-          <button type="button" class="btn btn-solid" id="leadSave">② 개통 접수 저장 (본사 제출)</button>
+          <button type="button" class="btn btn-solid" id="leadSave">② 계약 접수 저장 (본사 제출)</button>
           <button type="button" class="btn btn-outline" id="leadQuotePdf">고객용 견적서 PDF</button>
           <button type="button" class="btn btn-outline" id="leadCopy">본사 접수 문구 복사</button>
           <a class="btn btn-outline" href="tel:1833-8859">1833-8859 전화</a>
         </div>
-        <p class="stg-actions-note"><b>본사로 보내는 것은 [② 개통 접수 저장] 하나입니다.</b> [고객용 견적서 PDF]는 지금 접수에 담긴 조건 그대로 인쇄만 합니다.</p>
+        <p class="stg-actions-note"><b>본사로 보내는 것은 [② 계약 접수 저장] 하나입니다.</b> [고객용 견적서 PDF]는 지금 접수에 담긴 조건 그대로 인쇄만 합니다.</p>
         <div class="copy-box" id="leadCopyBox" hidden>
           <p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p>
           <p class="copy-box-text"></p>
@@ -5669,8 +5681,8 @@ body.is-work-mode #workHead{display:block}
             <li><b>① 견적서 만들기 (계약 전)</b>
               <p>맨 위 <b>① 견적서 만들기</b>를 누르고 요금 계산기에 호실 수와 상품을 넣으면 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 설치 가능 여부를 먼저 확인하세요.</p>
             </li>
-            <li><b>② 개통 접수(계약 제출)</b>
-              <p>계약이 끝나면 <b>② 개통 접수(계약 제출)</b>을 누릅니다. 내 계정의 협력점 이름·소속은 자동으로 채워지고, ①에서 맞춰 둔 통신사·상품·요금이 있으면 한 번만 가져옵니다. ②에서 상품을 바꾸면 이 접수만 다시 계산되고 ① 계산기는 그대로입니다. 고객·주소를 넣고 <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 저장합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 해당 통신사가 고객 계좌로 직접 입금)</p>
+            <li><b>② 계약 접수</b>
+              <p>계약이 끝나면 <b>② 계약 접수</b>를 누릅니다. 내 계정의 협력점 이름·소속은 자동으로 채워지고, ①에서 맞춰 둔 통신사·상품·요금이 있으면 한 번만 가져옵니다. ②에서 상품을 바꾸면 이 접수만 다시 계산되고 ① 계산기는 그대로입니다. 고객·주소를 넣고 <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 저장합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 해당 통신사가 고객 계좌로 직접 입금)</p>
             </li>
             <li><b>③ 진행·정산 확인</b>
               <p>[협력점 정산 현황]에서 ① 서류접수 → ⑦ 개통완료 7단계를 확인합니다. 정산 대상이 되면 <b>[계산서/3.3% 발행요청]</b>을 누르고, 본사가 송금 후 <b>입금완료</b>를 찍어 주면 내 화면에서도 바로 확인됩니다.</p>
@@ -10308,7 +10320,7 @@ body.is-work-mode #workHead{display:block}
       mine.forEach(function (l) { if (l.status !== "cancel") payout += payoutOfLead(l); });
       if (role) role.textContent = "협력점(영업·정산)";
       if (title) title.textContent = "협력점(영업·정산) 대시보드";
-      if (desc) desc.textContent = "업무는 네 가지이고 서로 따로 열립니다. ① 견적서 만들기 · ② 개통 접수 · ③ 진행·정산 · ④ 서식·안내문.";
+      if (desc) desc.textContent = "업무는 네 가지이고 서로 따로 열립니다. ① 견적서 만들기 · ② 계약 접수 · ③ 진행·정산 · ④ 서식·안내문.";
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["내 접수", mine.length + "건"],
         ["개통완료", done + "건"],
@@ -10357,7 +10369,7 @@ body.is-work-mode #workHead{display:block}
 
   function workQuickItems() {
     if (MODE === "sales") return [
-      ["quote", "① 견적서 만들기"], ["lead", "② 개통 접수(계약 제출)"], ["ledger", "③ 진행·정산 확인"], ["notice", "④ 서식·안내문"]
+      ["quote", "① 견적서 만들기"], ["lead", "② 계약 접수"], ["ledger", "③ 진행·정산 확인"], ["notice", "④ 서식·안내문"]
     ];
     if (MODE === "agency") return [
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
@@ -10412,7 +10424,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   /* 2026.12.12 · 협력점 업무 탭 — 한 번에 한 화면만 보여 줍니다(누를 때마다 스크롤이 튀지 않게).
-     quote = ① 견적서 · lead = ② 개통 접수 · ledger = ③ 진행·정산 · docs = ④ 서식·안내문 */
+     quote = ① 견적서 · lead = ② 계약 접수 · ledger = ③ 진행·정산 · docs = ④ 서식·안내문 */
   var STAFF_VIEW = "quote";
   var STAFF_VIEW_KEYS = ["quote", "lead", "ledger", "docs"];
 
@@ -10467,7 +10479,7 @@ body.is-work-mode #workHead{display:block}
     return "lead";
   }
 
-  /* ① 견적서 만들기 / ② 개통 접수 — 탭 화면을 바꿉니다(스크롤 이동 없음).
+  /* ① 견적서 만들기 / ② 계약 접수 — 탭 화면을 바꿉니다(스크롤 이동 없음).
      화면·계산·접수 저장 로직은 그대로 두고 보여 주는 화면만 바꿉니다. */
   function staffStageGo(stage, quoteKind) {
     var onLead = (stage === "lead");
@@ -13238,7 +13250,7 @@ body.is-work-mode #workHead{display:block}
   }
 
   function leadQuote() {
-    /* 2026.12.12 · ② 개통 접수는 ②가 고른 상품(LEAD_PRODUCT)으로 계산합니다.
+    /* 2026.12.12 · ② 계약 접수는 ②가 고른 상품(LEAD_PRODUCT)으로 계산합니다.
        ②에서 상품을 눌러도 ① 계산기 화면·탭은 그대로이고, 요금·수수료만 ② 안에서 다시 계산됩니다. */
     var leadOnly = (MODE === "sales" && typeof LEAD_PRODUCT === "string") ? LEAD_PRODUCT : "";
     if (!leadOnly && MULTI.contract === "renew" && $("paneMulti") && !$("paneMulti").hidden) return leadRenewQuote();
@@ -13500,7 +13512,7 @@ body.is-work-mode #workHead{display:block}
     syncLeadQuote();
   }
 
-  /* ② 개통 접수 — 로그인한 협력점 계정의 이름·소속을 자동으로 채웁니다(수정 가능).
+  /* ② 계약 접수 — 로그인한 협력점 계정의 이름·소속을 자동으로 채웁니다(수정 가능).
      계정이 바뀌면 자동으로 채운 값만 따라가고, 손으로 고친 값은 덮어쓰지 않습니다. */
   var LEAD_AGENT_AUTO = { name: "", org: "" };
   function syncLeadAgentIdentity() {
@@ -22596,8 +22608,8 @@ body.is-work-mode #workHead{display:block}
     });
   }
 
-  /* ② 개통 접수 — 상품 구분(다회선 / 소호 / 기업 오피스넷)을 누르면 ① 계산기의 그 목록으로 넘어갑니다. */
-  /* ② 개통 접수 전용 상품 상태 — ① 계산기와 따로 기억합니다(②에서 눌러도 ① 화면은 그대로). */
+  /* ② 계약 접수 — 상품 구분(다회선 / 소호 / 기업 오피스넷)을 누르면 ① 계산기의 그 목록으로 넘어갑니다. */
+  /* ② 계약 접수 전용 상품 상태 — ① 계산기와 따로 기억합니다(②에서 눌러도 ① 화면은 그대로). */
   var LEAD_PRODUCT = "multi";
   var LEAD_PRODUCT_TOUCHED = false;
   function leadProductFromCalc() {
@@ -22771,7 +22783,7 @@ body.is-work-mode #workHead{display:block}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-12T19:37:00+09:00";
+  var BUILD_VERSION = "2026-12-12T19:46:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
