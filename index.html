@@ -4528,55 +4528,134 @@ body.is-work-mode #workHead{display:block}
 }
 
 
-/* ===== 2026-12-13 · 고객 설치 선호도 — 세로 기둥 차트 (정적 · 순위 기준 · 임의 % 없음) ===== */
-.pref-card{padding:15px 13px 13px;border-radius:20px;background:linear-gradient(180deg,var(--surface),var(--surface-soft));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.pref-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.pref-live{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
-.pref-live i{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
-.pref-note{font-size:10.6px;font-weight:800;color:var(--muted);padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.pref-plot{--cap:16px;--ph:118px;position:relative;padding:var(--cap) 2px 0}
+/* ===== 2026-12-13 · 고객 설치 선호도 — 다크 네이비 × 골드 기둥 차트 (증권사 앱 스타일) ===== */
+.trend-sec{background:var(--bg)}
+.pref-head{max-width:none;margin:0 0 15px}
+.pref-head .sec-kicker{color:#E6CB8E}
+.pref-head .sec-title{margin-top:10px;color:#F8FAFF;font-size:clamp(22px,5.4vw,32px);font-weight:700;letter-spacing:-.035em}
+.pref-head .sec-desc{margin-top:9px;color:rgba(226,232,240,.68);font-size:13.2px;line-height:1.66}
+.pref-head .sec-desc b{color:#F3E6C4;font-weight:800}
+.pref-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:16px 14px 14px;border-radius:22px;
+  color:#E7EEFA;
+  background:linear-gradient(155deg,#070D19 0%,#0E172A 55%,#131F38 100%);
+  border:1px solid rgba(201,154,62,.32);
+  box-shadow:0 34px 66px -36px rgba(2,6,23,.92),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.pref-card::before{
+  content:"";position:absolute;left:6%;right:6%;top:-72px;height:180px;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 100% at 50% 100%,rgba(201,154,62,.30),rgba(201,154,62,0) 72%);
+  filter:blur(8px);
+}
+.pref-card::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.05),transparent 40%,transparent 66%,rgba(201,154,62,.05));
+}
+.pref-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pref-live{display:inline-flex;align-items:center;gap:7px;font-size:11.6px;font-weight:900;color:#F3F6FC;letter-spacing:-.01em}
+.pref-live i{width:7px;height:7px;border-radius:50%;background:#EFD08A;box-shadow:0 0 0 3px rgba(201,154,62,.20),0 0 11px 2px rgba(232,199,122,.55)}
+.pref-note{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  font-size:10.4px;font-weight:800;letter-spacing:-.01em;color:#E6CB8E;
+  background:rgba(255,255,255,.06);border:1px solid rgba(201,154,62,.30);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.pref-plot{--cap:32px;--ph:132px;position:relative;z-index:1;padding:var(--cap) 2px 0}
 .pref-rules{position:absolute;left:0;right:0;top:var(--cap);height:var(--ph);pointer-events:none}
-.pref-rules span{position:absolute;left:0;right:0;border-top:1px dashed rgba(15,23,42,.10)}
+.pref-rules span{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.06)}
 .pref-rules span[data-at="100"]{top:0}
 .pref-rules span[data-at="66"]{top:33.33%}
 .pref-rules span[data-at="33"]{top:66.66%}
-.pref-rules span[data-at="0"]{top:calc(100% + 2px);border-top:2px solid rgba(15,23,42,.26)}
-.pref-bars{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
+.pref-rules span[data-at="0"]{top:calc(100% + 2px);border-top:1px solid rgba(201,154,62,.38);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.pref-bars{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-items:start}
 .pref-col{display:flex;flex-direction:column;align-items:center;min-width:0}
 .pref-stack{position:relative;width:100%;height:var(--ph)}
-.pref-cap{position:absolute;left:0;right:0;bottom:calc(var(--k,60) * 1% + 4px);text-align:center;font-size:9.8px;line-height:1.2;font-weight:900;letter-spacing:-.03em;color:var(--muted);white-space:nowrap}
-.pref-col[data-rank="1"] .pref-cap{color:var(--brand-strong,var(--brand))}
-.pref-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:58px;height:calc(var(--k,60) * 1%);min-height:6px;padding:0;border:0;border-radius:7px 7px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)),color-mix(in srgb,var(--pc,#64748B) 88%,#fff);cursor:pointer;transition:filter .16s ease}
-.pref-bar:hover{filter:brightness(1.06) saturate(1.08)}
-.pref-bar:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.pref-col[data-rank="1"] .pref-bar{box-shadow:0 12px 26px -14px color-mix(in srgb,var(--pc,#64748B) 70%,transparent)}
-.pref-col[data-pref="lg"]{--pc:#E6007E}
-.pref-col[data-pref="kt"]{--pc:#0284C7}
-.pref-col[data-pref="sk"]{--pc:#FF6B00}
-.pref-col[data-pref="kt"] .pref-bar,.pref-col[data-pref="sk"] .pref-bar{opacity:.92}
-.pref-price{display:flex;align-items:baseline;justify-content:center;gap:2px;margin:9px 0 0;font-size:10.4px;font-weight:800;color:var(--muted);white-space:nowrap}
-.pref-price b{font-size:15.2px;font-weight:900;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
-.pref-name{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:5px;font-size:11.4px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;max-width:100%}
-.pref-name .brand-slot{width:13px;height:13px}
-.pref-mini{min-height:26px;margin-top:4px;text-align:center;font-size:9.2px;line-height:1.35;font-weight:800;color:var(--muted);letter-spacing:-.02em;word-break:keep-all}
-.pref-consult{margin-top:6px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:10px;font-weight:900;color:var(--ink-2);cursor:pointer;white-space:nowrap}
-.pref-consult:hover{border-color:color-mix(in srgb,var(--pc,#64748B) 45%,var(--line));color:var(--ink)}
-.pref-foot{margin:12px 0 0;font-size:10.6px;line-height:1.55;color:var(--muted)}
-.pref-foot b{color:var(--ink-2)}
-@media (min-width:700px){
-  .pref-card{padding:20px 20px 18px}
-  .pref-plot{--cap:19px;--ph:186px}
-  .pref-bars{gap:26px;max-width:660px;margin:0 auto}
-  .pref-bar{border-radius:9px 9px 0 0;max-width:104px}
-  .pref-cap{font-size:11px}
-  .pref-price b{font-size:18px}
-  .pref-name{font-size:12.6px}
-  .pref-mini{font-size:10.2px;min-height:28px}
-  .pref-consult{font-size:10.8px;padding:6px 10px}
+.pref-cap{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--k,60) * 1% + 8px);
+  padding:2px 7px;border-radius:999px;text-align:center;white-space:nowrap;
+  font-size:9.3px;line-height:1.4;font-weight:900;letter-spacing:-.03em;
+  color:#BAC7DC;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
 }
-@media (prefers-color-scheme:dark){
-  .pref-rules span{border-top-color:rgba(255,255,255,.14)}
-  .pref-rules span[data-at="0"]{border-top-color:rgba(255,255,255,.3)}
+.pref-col[data-rank="1"] .pref-cap{
+  color:#1B1305;border-color:rgba(254,240,138,.9);
+  background:linear-gradient(180deg,#FDE68A,#C99A3E);
+  box-shadow:0 8px 18px -9px rgba(201,154,62,.95);
+}
+.pref-bar{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:58px;
+  height:calc(var(--k,60) * 1%);min-height:8px;padding:0;border:0;border-radius:7px 7px 0 0;
+  cursor:pointer;transition:filter .18s ease,box-shadow .18s ease;
+}
+.pref-col[data-rank="1"] .pref-bar{
+  background:linear-gradient(180deg,#FDE68A 0%,#C99A3E 52%,rgba(201,154,62,.14) 100%);
+  box-shadow:0 -12px 28px -12px rgba(232,199,122,.6),inset 0 0 0 1px rgba(254,240,138,.26);
+}
+.pref-col[data-rank="1"] .pref-bar::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:7px 7px 0 0;
+  background:#FEF08A;box-shadow:0 0 10px 1px rgba(254,240,138,.85);
+}
+.pref-col[data-rank="2"] .pref-bar{
+  background:linear-gradient(180deg,rgba(148,163,184,.58) 0%,rgba(148,163,184,.08) 100%);
+  box-shadow:inset 0 0 0 1px rgba(226,232,240,.16);
+}
+.pref-col[data-rank="2"] .pref-bar::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:7px 7px 0 0;
+  background:rgba(226,232,240,.78);
+}
+.pref-col[data-rank="3"] .pref-bar{
+  background:linear-gradient(180deg,rgba(100,116,139,.42) 0%,rgba(100,116,139,.05) 100%);
+  box-shadow:inset 0 0 0 1px rgba(148,163,184,.12);
+}
+.pref-bar:hover{filter:brightness(1.12) saturate(1.05)}
+.pref-bar:focus-visible{outline:2px solid #FDE68A;outline-offset:3px}
+.pref-price{display:flex;align-items:baseline;justify-content:center;gap:2px;margin:11px 0 0;font-size:10.2px;font-weight:800;color:#9DAEC7;white-space:nowrap}
+.pref-price b{font-size:16.4px;font-weight:900;letter-spacing:-.04em;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.pref-col[data-rank="1"] .pref-price b{color:#FBE3A4}
+.pref-name{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;padding:3px 8px;border-radius:999px;
+  font-size:10.8px;font-weight:900;letter-spacing:-.03em;color:#F2F6FD;white-space:nowrap;max-width:100%;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+}
+.pref-name .brand-slot{width:13px;height:13px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.pref-mini{min-height:26px;margin-top:5px;text-align:center;font-size:9.2px;line-height:1.42;font-weight:800;letter-spacing:-.02em;color:rgba(226,232,240,.72);word-break:keep-all}
+.pref-consult{
+  margin-top:7px;padding:6px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.07);font-family:inherit;font-size:10px;font-weight:900;color:#E9EFFA;
+  cursor:pointer;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s;
+}
+.pref-consult:hover{background:rgba(255,255,255,.14);border-color:rgba(201,154,62,.55);color:#fff}
+.pref-col[data-rank="1"] .pref-consult{
+  color:#170F02;border-color:#F3D98F;
+  background:linear-gradient(180deg,#FBE3A4,#D6AC55);
+  box-shadow:0 10px 20px -12px rgba(201,154,62,.95);
+}
+.pref-col[data-rank="1"] .pref-consult:hover{background:linear-gradient(180deg,#FEF0BF,#E0B863);color:#170F02}
+.pref-consult:focus-visible{outline:2px solid #FDE68A;outline-offset:2px}
+.pref-foot{margin:13px 0 0;font-size:10.2px;line-height:1.55;letter-spacing:-.01em;color:rgba(226,232,240,.6)}
+.pref-foot b{color:rgba(243,230,190,.92);font-weight:800}
+@media (max-width:420px){
+  .pref-cap{font-size:8.8px;padding:2px 5px}
+  .pref-name{font-size:10.2px;padding:3px 6px;gap:4px}
+  .pref-name .brand-slot{width:12px;height:12px}
+  .pref-price b{font-size:15.4px}
+  .pref-consult{font-size:9.6px;padding:6px 7px}
+}
+@media (min-width:700px){
+  .pref-card{padding:22px 22px 18px;border-radius:24px}
+  .pref-plot{--cap:38px;--ph:196px}
+  .pref-bars{gap:30px;max-width:680px;margin:0 auto}
+  .pref-bar{border-radius:9px 9px 0 0;max-width:104px}
+  .pref-col[data-rank="1"] .pref-bar::after,
+  .pref-col[data-rank="2"] .pref-bar::after{border-radius:9px 9px 0 0}
+  .pref-cap{font-size:10.6px;padding:3px 10px}
+  .pref-price b{font-size:20px}
+  .pref-name{font-size:12.4px;padding:4px 11px}
+  .pref-mini{font-size:10.4px;min-height:28px}
+  .pref-consult{font-size:11px;padding:7px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pref-bar,.pref-consult{transition:none}
 }
 
 
@@ -4962,15 +5041,15 @@ body.report-mode > *:not(#reportPage){display:none !important}
 <!-- ===== 2026-12-13 · 고객 설치 선호 순위 (세로 기둥 차트 · 계산기 단가표 그대로) ===== -->
 <section class="section trend-sec" id="supportChartSection">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="sec-kicker">고객 설치 선호도</p>
-      <h2 class="sec-title">고객 설치 선호 순위</h2>
-      <p class="sec-desc">
-        설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
-        고객이 가장 많이 선택하는 순서대로 세워 두었고, 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 요금(부가세 포함)입니다.
-      </p>
-    </div>
     <div class="pref-card reveal" id="prefCard">
+      <div class="sec-head pref-head">
+        <p class="sec-kicker">고객 설치 선호도</p>
+        <h2 class="sec-title">고객 설치 선호 순위</h2>
+        <p class="sec-desc">
+          설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
+          고객이 가장 많이 선택한 순서대로 세워 두었고, 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 요금(부가세 포함)입니다.
+        </p>
+      </div>
       <div class="pref-top">
         <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
         <span class="pref-note">3사 비교 · 부가세 포함</span>
@@ -4980,8 +5059,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <div class="pref-bars" id="prefBars"></div>
       </div>
       <p class="pref-foot" id="prefFoot">
-        기둥 높이는 <b>고객 선택 순위</b>를 나타냅니다(정확한 비율 수치는 운영 데이터가 쌓이면 공개합니다).
-        기둥을 누르면 그 조건으로 계산기가 열립니다. 설치비·사은품은 현장 조건에 따라 달라집니다. · 문의 1833-8859
+        기둥 높이는 <b>고객 선택 순위</b>(비율 수치는 운영 데이터가 쌓이면 공개) · 기둥을 누르면 그 조건으로 계산기가 열립니다 · 설치비·사은품은 현장 조건에 따라 다름 · 문의 1833-8859
       </p>
     </div>
   </div>
@@ -5180,7 +5258,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
                 이 견적 복사
               </button>
               <button type="button" class="btn btn-outline" id="reportLinkBtn" data-staff-only="copy" hidden>🔗 건물주 카톡용 1페이지 리포트</button>
-              <input type="text" id="reportBuilding" data-staff-only="copy" hidden placeholder="건물·현장 이름 (예: 천안 OO모텔)" style="flex:1 1 100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12.4px;font-weight:700">
+              <input type="text" id="reportBuilding" data-staff-only="copy" hidden placeholder="건물·현장 이름 (예: OO모텔)" style="flex:1 1 100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12.4px;font-weight:700">
               <div class="copy-box" id="reportCopyBox" data-staff-only="copy" hidden>
                 <p class="copy-box-cap">이 링크를 카톡으로 보내면 건물주가 1페이지 리포트로 봅니다 · 길게 눌러 복사</p>
                 <p class="copy-box-text"></p>
@@ -5530,8 +5608,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <div class="ex-pane" data-ex-pane="unknown" hidden>
           <div class="ex-pane-grid two">
             <label class="ex-field"><span>이름</span><input type="text" id="exName" autocomplete="name" placeholder="예: 홍길동"></label>
-            <label class="ex-field"><span>생년월일 6자리</span><input type="text" id="exBirth" inputmode="numeric" maxlength="6" placeholder="예: 830701"></label>
-            <label class="ex-field wide"><span>대략적인 주소</span><input type="text" id="exAddr" autocomplete="street-address" placeholder="예: 천안시 서북구 OO로 (동까지만)"></label>
+            <label class="ex-field"><span>생년월일 6자리</span><input type="text" id="exBirth" inputmode="numeric" maxlength="6" placeholder="예: 000101"></label>
+            <label class="ex-field wide"><span>대략적인 주소</span><input type="text" id="exAddr" autocomplete="street-address" placeholder="예: 서울시 강남구 OO동 (동까지만)"></label>
           </div>
         </div>
         <p class="ex-preview wide" id="exPreview">설치한 년·월과 약정을 고르면 예상 만기와 알림 시점을 바로 계산해 드립니다.</p>
@@ -6689,9 +6767,9 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <div class="signup-grid">
           <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
           <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="1983-07-01 / 830701 / 19830701"></label>
+          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
           <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점"></label>
-          <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 충남 천안 · 서울 강남 · 경기 수원"></label>
+          <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 서울 강남 · 경기 수원 · 부산 해운대"></label>
           <label class="lead-field wide"><span>추천인 (소개한 협력점 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
         </div>
         <datalist id="orgSuggest">
@@ -6843,7 +6921,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       <label class="lead-field"><span>소개자 이름 *</span><input type="text" id="refName" autocomplete="name" placeholder="김OO"></label>
       <label class="lead-field"><span>소개자 연락처 *</span><input type="tel" id="refPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
       <label class="lead-field"><span>고객 / 건물 연락처 *</span><input type="tel" id="refTargetPhone" inputmode="tel" placeholder="010-0000-0000"></label>
-      <label class="lead-field"><span>고객명 · 건물유형 · 지역 (선택)</span><input type="text" id="refNote" placeholder="예: 한빛모텔 · 모텔 · 천안"></label>
+      <label class="lead-field"><span>고객명 · 건물유형 · 지역 (선택)</span><input type="text" id="refNote" placeholder="예: 한빛모텔 · 모텔 · 서울"></label>
       <p class="pin-err" id="refErr" role="alert"></p>
       <button type="submit" class="btn btn-solid">고객 소개 접수</button>
     </form>
@@ -7779,7 +7857,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       /* 1순위 추천 업체 — 위 quote 조건에서 실제로 계산된 기둥으로 가장 높게 그립니다. */
       pick: "lg",
       vendors: [
-        { key: "lg", rank: 1, bar: 100, cap: "1위 최다 선택", tag: "와이파이 무상", why: "1:8 다회선 · 소호 유리" },
+        { key: "lg", rank: 1, bar: 100, cap: "★ 1위 최다 선택", tag: "와이파이 무상", why: "1:8 다회선 · 소호 유리" },
         { key: "kt", rank: 2, bar: 72, cap: "2위 안정망 선호", tag: "기업·안정망 선호", why: "" },
         { key: "sk", rank: 3, bar: 54, cap: "3위 실속 단가", tag: "실속 단가", why: "" }
       ],
@@ -23509,7 +23587,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T06:10:00+09:00";
+  var BUILD_VERSION = "2026-12-13T06:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -24753,7 +24831,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     if (!unknown && !calc) { exMsg("설치한 년·월을 골라 주세요. 잘 모르시면 위 [잘 몰라요 (대신 확인)]을 눌러 주세요.", "err"); return; }
     if (unknown) {
       if (!exName) { exMsg("이름을 입력해 주세요.", "err"); return; }
-      if (exBirth && exBirth.length !== 6) { exMsg("생년월일 6자리를 정확히 입력해 주세요. (예: 830701)", "err"); return; }
+      if (exBirth && exBirth.length !== 6) { exMsg("생년월일 6자리를 정확히 입력해 주세요. (예: 000101)", "err"); return; }
       if (!exBirth && !exAddr) { exMsg("생년월일 6자리나 대략적인 주소 중 하나는 알려 주세요.", "err"); return; }
     }
     if (phone.length < 9 || phone.length > 12) { exMsg("휴대폰 번호를 정확히 입력해 주세요.", "err"); return; }
@@ -27081,9 +27159,9 @@ body.report-mode > *:not(#reportPage){display:none !important}
           '<span class="pref-cap">' + esc(v.cap || (rank ? rank + "위" : "")) + "</span>" +
           '<button type="button" class="pref-bar" data-ra-calc="' + esc(v.key) + '" aria-label="' + esc(priceLbl) + '"></button>' +
         "</div>" +
-        '<p class="pref-price"><b>' + fmt(r.monthly) + "</b>원<span>/ 월</span></p>" +
+        '<p class="pref-price"><b>' + fmt(r.monthly) + "</b>원<span>/월</span></p>" +
         '<span class="pref-name"><i class="brand-slot" data-brand-mark="' + esc(v.key) + '" data-brand-h="12" data-brand-mono></i>' + esc(r.name) + "</span>" +
-        '<span class="pref-mini">설치비 ' + (r.install === 0 ? "0원" : won(r.install)) + (v.tag ? "<br>" + esc(v.tag) : "") + "</span>" +
+        '<span class="pref-mini">' + (r.install === 0 ? "설치비 0원" : "설치비 " + won(r.install)) + (v.tag ? " · " + esc(v.tag) : "") + "</span>" +
         '<button type="button" class="pref-consult" data-ra-consult="' + esc(v.key) + '">' + esc((cat.cta && cat.cta.consult) || "상담 신청") + "</button>" +
       "</div>";
     }).join("");
