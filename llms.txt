@@ -28,6 +28,7 @@
    - 기존 다회선 만기 재약정 및 통신사 전환 무료 진단
 
 ## 주요 안내 페이지
+- [공장·물류창고 광케이블 인입·구내공사 체크리스트 — 인입 경계부터 창고 와이파이까지 46항목 (2026-12-12)](https://18338859.co.kr/tips/2026-12-12-2015-factory-warehouse-fiber-cabling.html)
 - [실시간 5사 다회선·소호 견적 계산기](https://18338859.co.kr/)
 - [원룸·빌라 다회선 인터넷 안내](https://18338859.co.kr/wonroom-multiline.html)
 - [모텔·호텔·고시원 단체 인터넷·TV 안내](https://18338859.co.kr/motel-gosiwon-multiline.html)
