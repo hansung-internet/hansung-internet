@@ -25341,6 +25341,20 @@ body.master-on #modeBar{display:none !important}
     });
     var allowed = adminTabsAllowed();
     if (allowed.indexOf(ADMIN_TAB) < 0) selectAdminTab(allowed[0] || "leads");
+    /* 2026-12-13 · 권한으로 모든 탭이 숨겨진 분류는 분류 버튼도 감춥니다 (남는 분류로 자동 이동) */
+    try {
+      var firstVisibleCat = "";
+      ADMIN_CATS.forEach(function (c) {
+        var g = $(ADMIN_CAT_GROUP_ID[c]);
+        var any = false;
+        if (g) Array.prototype.forEach.call(g.querySelectorAll("[data-admin-tab]"), function (b) { if (!b.hidden) any = true; });
+        var cb = document.querySelector('#adminCatBar [data-admin-cat="' + c + '"]');
+        if (cb) cb.hidden = !any;
+        if (any && !firstVisibleCat) firstVisibleCat = c;
+      });
+      var curG = $(ADMIN_CAT_GROUP_ID[ADMIN_CAT]);
+      if (curG && curG.hidden && firstVisibleCat) adminCatShow(firstVisibleCat);
+    } catch (eCatP) {}
     var saveBar = $("adminSave") ? $("adminSave").parentNode : null;
     /* 2026-12-13 : 정산 계정도 단가표·정책 값 저장까지 할 수 있습니다.
        (본사 직원 권한 관리 · 마스터 전환 바 · 마스터 설정은 그대로 마스터 전용) */
@@ -26153,7 +26167,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T23:22:00+09:00";
+  var BUILD_VERSION = "2026-12-13T23:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
