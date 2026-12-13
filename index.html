@@ -4788,6 +4788,20 @@ body.is-work-mode #workHead{display:block}
 .exp-alert-actions .exp-sms{background:var(--brand);border-color:var(--brand);color:#fff}
 .exp-alert-actions .exp-del{color:#B4232A;border-color:#F3C9CB}
 .exp-group{margin:10px 0 2px;font-size:11px;font-weight:900;letter-spacing:-.01em;color:var(--brand-strong,var(--brand))}
+/* 2026-12-13 · 만료 명단 카드 안에서 바로 상담 메모·진행상태 입력·저장 */
+.exp-note{display:grid;gap:6px;margin-top:8px;padding:8px 9px;border-radius:11px;background:var(--surface);border:1px dashed var(--line)}
+.exp-note-row{display:flex;gap:6px;align-items:center}
+.exp-note select{flex:0 0 auto;min-width:104px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink)}
+.exp-note input[type="text"]{flex:1 1 auto;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink)}
+.exp-note input[type="text"]::placeholder{font-weight:600;color:var(--muted)}
+.exp-note button{padding:7px 11px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.exp-note button[disabled]{opacity:.55}
+.exp-note-by{margin:0;font-size:10.4px;font-weight:700;color:var(--muted)}
+.exp-note-msg{margin:0;font-size:10.8px;font-weight:800;color:#065F46}
+.exp-note-msg[data-err="1"]{color:#B4232A}
+/* 계정별 복사 차단(2026-12-13) — 마스터·본사 정산만 정상 복사, 직원·협력점·파트너·파트너직원은 차단(입력란·업무 버튼은 예외) */
+body.staff-copy-lock,body.staff-copy-lock *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.staff-copy-lock input,body.staff-copy-lock textarea,body.staff-copy-lock select,body.staff-copy-lock [contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 
 /* ===== 2026-12-13 · 건물주 카톡용 1페이지 리포트 ===== */
@@ -7895,6 +7909,8 @@ body.master-on #modeBar{display:none !important}
     if (!hsdbHasSession()) { hsdbSetMsg("본사·협력점 로그인 후 서버 접수를 볼 수 있습니다."); if (!silent) toast("로그인 후 사용할 수 있습니다"); return false; }
     /* 파트너 직원이 '접수·개통 현황' 권한이 없으면 접수 조회는 서버에서도 거절되므로 부르지 않습니다 */
     if (partnerStaffOn() && !partnerStaffCan("leads")) return false;
+    /* 본사 직원도 허용된 탭 밖의 접수는 서버가 거절하므로 미리 부르지 않습니다 */
+    if (HSDB.role === "staff" && !adminStaffCan("leads")) return false;
     /* 자동 조회는 같은 세션에서 방금 돌았다면 건너뜁니다 (입장 직후 중복 호출 방지) */
     if (silent && HSDB_PULL_TOKEN === HSDB.token && (Date.now() - HSDB_PULL_AT) < 5000) return true;
     HSDB_PULL_AT = Date.now(); HSDB_PULL_TOKEN = HSDB.token;
@@ -8115,6 +8131,7 @@ body.master-on #modeBar{display:none !important}
   function hsdbMergeOrders() {
     if (!hsdbHasSession()) return false;
     if (partnerStaffOn() && !partnerStaffCan("leads")) return false;
+    if (HSDB.role === "staff" && !adminStaffCan("leads")) return false;
     hsdbCall("hs_orders", { p_token: HSDB.token, p_limit: 500 }).then(function (res) {
       if (!res || !res.ok) return;
       var byRef = {};
@@ -8373,6 +8390,8 @@ body.master-on #modeBar{display:none !important}
 
   function hsdbPullForExport(kind) {
     if (!hsdbHasSession()) { hsdbSetMsg("로그인 후 내려받을 수 있습니다."); return false; }
+    /* 2026-12-13: 직원 계정은 고객·만기 명단을 파일로 내려받을 수 없습니다 (서버도 차단) */
+    if (isStaffViewer()) { hsdbSetMsg("본사 직원 계정은 명단을 내려받을 수 없습니다 · 화면에서 직접 확인해 주세요"); toast("직원 계정은 내려받기가 막혀 있습니다"); return false; }
     hsdbSetMsg("내려받을 자료를 준비하는 중…");
     hsdbCall("hs_export", { p_token: HSDB.token }).then(function (res) {
       if (!res || !res.ok) { hsdbSetMsg("내보내기 실패 · " + ((res && res.error) || "")); return; }
@@ -11503,6 +11522,7 @@ body.master-on #modeBar{display:none !important}
       if (!res || !res.ok) {
         var why = res && res.error;
         var msg = why === "blocked" ? "사용이 중지된 계정입니다. 본사에 문의해 주세요."
+          : why === "pending" ? ((res && res.message) || "가입 승인 대기 중입니다. 본사 확인 후 입장할 수 있습니다.")
           : why === "name_mismatch" ? "이름과 고유코드가 일치하지 않습니다."
           : why === "offline" || why === "network" ? "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."
           : "등록되지 않은 접속코드입니다.";
@@ -11597,6 +11617,7 @@ body.master-on #modeBar{display:none !important}
         var why = res && res.error;
         if (why === "rate_limited") { pinError("로그인 시도가 너무 많습니다. 10분 뒤에 다시 시도해 주세요."); return; }
         if (why === "blocked") { pinError("사용이 중지된 계정입니다. 본사에 문의해 주세요."); return; }
+        if (why === "pending") { pinError((res && res.message) || "가입 승인 대기 중입니다. 본사 확인 후 입장할 수 있습니다."); return; }
         if (why === "name_mismatch") { pinError("이름과 접속코드가 일치하지 않습니다."); return; }
         if (why === "offline" || why === "network") { pinError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
         step();
@@ -11819,6 +11840,7 @@ body.master-on #modeBar{display:none !important}
     if (m !== "sales" && m !== "admin" && m !== "agency") m = "customer";
     MODE = m;
     try { window.sessionStorage.setItem(MODE_KEY, m); } catch (e) {}
+    try { applyStaffCopyLock(); } catch (eCL) {}
     document.body.setAttribute("data-mode", m);
     if (document.body.classList) {
       document.body.classList.toggle("mode-agency", m === "agency");
@@ -16407,6 +16429,7 @@ body.master-on #modeBar{display:none !important}
   }
   function hsdbPullDocCounts() {
     if (!hsdbHasSession()) return;
+    if (HSDB.role === "staff" && !adminStaffCan("leads")) return;
     hsdbCall("hs_lead_doc_counts", { p_token: HSDB.token }).then(function (res) {
       if (!res || !res.ok || !res.counts) return;
       var counts = res.counts || {};
@@ -20802,6 +20825,7 @@ body.master-on #modeBar{display:none !important}
   }
 
   function downloadTaxSettleXls() {
+    if (isStaffViewer()) { toast("직원 계정은 엑셀을 내려받을 수 없습니다"); return false; }
     var sel = $("taxMonthSelect");
     var month = sel ? String(sel.value || "") : TAX_SETTLE_MONTH;
     if (!month) month = "all";
@@ -24750,6 +24774,76 @@ body.master-on #modeBar{display:none !important}
   function adminScope() { return ADMIN_SCOPE === "settle" ? "settle" : "master"; }
   function isSettleScope() { return adminScope() === "settle"; }
 
+  /* 2026-12-13 · 본사 직원으로 들어온 화면인가? (서버 세션 role=staff 또는 기기 직원 세션) */
+  function isStaffViewer() {
+    try {
+      if (typeof HSDB !== "undefined" && HSDB && HSDB.role === "staff") return true;
+      if (typeof STAFF_SESSION !== "undefined" && STAFF_SESSION && (MODE === "admin" || MODE === "sales" || MODE === "agency")) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  /* 본사 직원이 해당 업무 권한(leads·partners·agency·renewal·rates·settleDocs)을 가졌는지. 마스터·정산은 항상 true */
+  function adminStaffCan(k) {
+    try {
+      if (typeof HSDB === "undefined" || !HSDB) return false;
+      if (HSDB.role === "admin" || HSDB.role === "admin_settle") return true;
+      if (HSDB.role !== "staff") return false;
+      if (typeof currentStaffPerm === "function" && currentStaffPerm(k)) return true;
+      return (HSDB.tabs instanceof Array) && HSDB.tabs.indexOf(k) >= 0;
+    } catch (e) { return false; }
+  }
+
+  /* 2026-12-13 · 복사 차단 대상 계정 판별
+     · 마스터(ref_id='master')·본사 정산(admin_settle)은 정상 복사
+     · 직원(staff)·협력점(partner)·파트너(agency)·파트너직원(pstaff)은 차단
+     · 비로그인 고객 화면은 그대로 */
+  function copyLockTarget() {
+    try {
+      if (typeof HSDB === "undefined" || !HSDB || !HSDB.token) return "";
+      var role = String(HSDB.role || "");
+      if (!role) return "";
+      if (role === "admin_settle") return "";
+      if (role === "admin") return "";                      /* 마스터·총괄 */
+      if (HSDB.master === true || String(HSDB.refId || "") === "master") return "";
+      if (role === "staff" || role === "partner" || role === "agency" || role === "pstaff") return role;
+    } catch (e) {}
+    return "";
+  }
+
+  /* 계정 복사 차단 — 직원·협력점·파트너·파트너직원. 입력란(input·textarea·select)은 그대로 쓸 수 있습니다. */
+  function applyStaffCopyLock() {
+    var on = !!(copyLockTarget()) && MODE !== "customer";
+    document.body.classList.toggle("staff-copy-lock", on);
+    if (!on) return false;
+    if (document.body.getAttribute("data-copy-guard") === "1") return true;
+    document.body.setAttribute("data-copy-guard", "1");
+    var typing = function (el) {
+      while (el && el !== document.body) {
+        var t = String(el.tagName || "").toLowerCase();
+        if (t === "input" || t === "textarea" || t === "select" || el.isContentEditable === true) return true;
+        el = el.parentNode;
+      }
+      return false;
+    };
+    var lastToast = 0;
+    var stop = function (e) {
+      if (!document.body.classList.contains("staff-copy-lock")) return;
+      if (typing(e.target)) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now - lastToast > 4000) {
+        lastToast = now;
+        try { toast("직원 계정에서는 고객 정보를 복사할 수 없습니다 · 메모는 입력란에 적어 주세요"); } catch (e2) {}
+      }
+    };
+    ["copy", "cut", "contextmenu"].forEach(function (ev) { document.addEventListener(ev, stop, true); });
+    document.addEventListener("dragstart", function (e) {
+      if (document.body.classList.contains("staff-copy-lock") && !typing(e.target)) e.preventDefault();
+    }, true);
+    return true;
+  }
+
   function setAdminScope(s) {
     ADMIN_SCOPE = (s === "settle") ? "settle" : "master";
     try {
@@ -24778,14 +24872,19 @@ body.master-on #modeBar{display:none !important}
 
   function locksAdminButtons() {
     var master = !isSettleScope();
+    var staffView = isStaffViewer();
     ADMIN_MASTER_ONLY_BUTTONS.forEach(function (id) {
       if (!$(id)) return;
-      $(id).hidden = !master;
-      if (master) $(id).removeAttribute("data-master-only");
+      /* 2026-12-13: 직원 계정에는 내려받기·마스터 버튼을 모두 감춥니다 */
+      $(id).hidden = !master || staffView;
+      if (master && !staffView) $(id).removeAttribute("data-master-only");
       else $(id).setAttribute("data-master-only", "1");
     });
+    /* 세무사 엑셀 카드는 직원에게 숨김 (마스터·정산 계정 기존 동작은 그대로) */
+    if ($("taxSettleCard")) $("taxSettleCard").hidden = staffView;
     if ($("adminMasterOnlyNotice")) $("adminMasterOnlyNotice").hidden = master;
-    if (master) { try { syncMarketReportFromDb(); } catch (e) {} }
+    if (master && !staffView) { try { syncMarketReportFromDb(); } catch (e) {} }
+    try { applyStaffCopyLock(); } catch (eC) {}
     return master;
   }
 
@@ -25417,7 +25516,7 @@ body.master-on #modeBar{display:none !important}
       bodyEl.textContent = "제1조 (목적)\n본 약관은 한성정보통신(브랜드명: 견적왕, 대표 이한성, 사업자등록번호 163-75-00390, 주소 충남 천안시 서북구 봉서산샛길 65)이 운영하는 웹사이트 18338859.co.kr(이하 \"사이트\")에서 제공하는 인터넷·TV·기업회선·CCTV 등 통신상품의 비교·상담·가입 안내 서비스(이하 \"서비스\")의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.\n\n제2조 (용어의 정의)\n① \"이용자\"란 사이트에 접속해 견적 조회·상담 신청을 하거나, 협력점·파트너·본사 계정으로 업무 화면을 이용하는 사람을 말합니다.\n② \"협력점\"이란 회사와 위탁계약을 맺고 고객 접수·현장 진행을 담당하는 영업점, \"파트너\"란 협력점의 접수를 배정받아 개통·정산을 진행하는 사업자를 말합니다.\n③ \"접수\"란 고객 또는 협력점이 상담·가입을 위해 사이트에 등록한 견적·상담 건을 말합니다.\n\n제3조 (서비스의 내용)\n① 사이트는 통신사별 요금·지원금·설치 조건 비교, 상담 신청 접수, 개통 진행상황 확인, 정산서·서류 제출, 세입자 안내문 작성 등의 기능을 제공합니다.\n② 회사는 서비스의 품질 향상을 위해 화면과 기능을 변경할 수 있으며, 중요한 변경은 사이트 공지를 통해 안내합니다.\n\n제4조 (상담·가입 조건과 요금)\n① 사이트에 표시된 요금·지원금·사은품·설치비는 통신사 정책, 상품, 약정 기간, 설치 유형, 지역에 따라 달라질 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다.\n② 최종 계약 조건은 상담원의 확인과 고객의 동의를 거쳐 확정되며, 통신사 심사·설치 가능 여부에 따라 가입이 제한될 수 있습니다.\n③ 협력점·파트너의 수수료와 정산 조건은 회사와 체결한 별도의 위탁계약 및 정산 정책에 따릅니다.\n\n제5조 (이용자의 의무)\n① 이용자는 허위 정보로 상담·접수를 신청하거나, 다른 사람의 정보를 도용해 서비스를 이용해서는 안 됩니다.\n② 협력점·파트너는 발급받은 접속코드를 제3자에게 알려 주거나 공유해서는 안 되며, 고객 개인정보를 업무 목적 외로 사용할 수 없습니다.\n③ 이용자는 관계 법령과 본 약관, 회사의 안내를 준수해야 합니다.\n\n제6조 (지식재산권)\n사이트의 디자인·문구·견적 계산 방식·자료·코드에 대한 권리는 회사에 있습니다. 회사의 사전 서면 동의 없이 복제·배포·수정하거나 상업적으로 이용할 수 없습니다. 각 통신사 명칭과 로고는 해당 통신사의 상표입니다.\n\n제7조 (서비스의 중단·변경)\n회사는 서버 점검, 통신 장애, 천재지변 등 부득이한 사유가 있을 때 서비스 제공을 일시 중단할 수 있으며, 가능한 범위에서 사전에 안내합니다.\n\n제8조 (책임의 제한)\n① 회사는 통신사 정책 변경, 설치 지역·건물 조건, 고객의 귀책 사유로 발생한 가입 불가·일정 지연에 대해 책임을 지지 않습니다.\n② 회사는 이용자가 사이트에 입력한 정보의 정확성을 확인할 의무를 지지 않으며, 허위 정보로 인한 불이익은 입력한 이용자에게 있습니다.\n\n제9조 (개인정보 보호)\n회사는 이용자의 개인정보를 관련 법령과 개인정보처리방침에 따라 안전하게 처리합니다. 자세한 내용은 사이트 하단의 개인정보처리방침을 참고하시기 바랍니다.\n\n제10조 (약관의 변경)\n회사는 필요한 경우 약관을 변경할 수 있으며, 변경된 약관은 사이트에 게시한 날부터 효력이 발생합니다. 변경 후에도 서비스를 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.\n\n제11조 (분쟁의 해결)\n본 약관은 대한민국 법률에 따라 해석되며, 서비스 이용과 관련한 분쟁은 상호 협의로 해결하고, 협의가 어려운 경우 관할 법원에 제소할 수 있습니다.\n\n부칙\n본 약관은 2026년 12월 13일부터 적용합니다.\n문의: 대표번호 1833-8859 · 이메일 babysochun@naver.com";
     } else {
       titleEl.textContent = "견적왕 개인정보처리방침";
-      bodyEl.textContent = "한성정보통신(브랜드명: 견적왕)은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관계 법령에 따라 아래와 같이 처리합니다.\n\n1. 수집하는 개인정보 항목\n- 상담·접수 시: 성함 또는 업체명, 연락처, 설치 지역·주소, 희망 상품, 문의 내용\n- 가입·개통 진행 시: 가입 신청에 필요한 서류 사본(신분증·사업자등록증·통장 사본 등)과 설치 현장 사진\n- 협력점·파트너: 상호·대표자명, 연락처, 접속코드, 정산 계좌 정보\n- 서비스 이용 시 자동 수집: 접속 IP, 브라우저·기기 정보, 방문 일시, 유입 경로\n\n2. 수집 및 이용 목적\n- 통신사(LG U+, KT, SK브로드밴드 등) 다회선·기업·소호 상품의 가입 상담, 개통 가능 여부 조회, 설치 일정 안내\n- 견적·지원금 안내, 사은품·정산 처리, 고객 문의 응대\n- 협력점·파트너의 접수·정산 업무 지원 및 부정 이용 방지\n\n3. 보유 및 이용 기간\n- 상담 목적 달성 시 지체 없이 파기합니다.\n- 다만 전자상거래법, 통신사 가입 관련 법령 등에 따라 보관이 필요한 경우 해당 법정 기간 동안 안전하게 보관한 뒤 파기합니다.\n- 협력점·파트너의 계약·정산 자료는 위탁계약 종료 후 정산·분쟁 대응에 필요한 기간 동안 보관합니다.\n\n4. 제3자 제공\n- 인터넷·TV·기업회선 개통을 위해 고객의 동의를 받아 해당 통신사 및 공식 개통센터에 가입 정보를 전달합니다.\n- CCTV·보안 상담 신청 시 고객이 선택한 보안 업체(에스원, ADT캡스, KT텔레캅 등)로 상담 이관을 위해 제공합니다.\n- 위 경우 외에는 이용자의 동의 없이 개인정보를 제공하지 않습니다.\n\n5. 처리의 위탁\n- 회사는 서비스 운영을 위해 서버·데이터 보관, 문자·메일 발송 등의 업무를 외부 전문 업체에 위탁할 수 있으며, 위탁 시 개인정보 보호 관련 법령에 따라 안전하게 관리합니다.\n\n6. 이용자의 권리\n- 이용자는 언제든지 자신의 개인정보를 조회·수정하거나 처리 정지를 요청할 수 있습니다.\n- 상담·접수 정보의 삭제를 원하시면 대표번호 또는 이메일로 요청해 주시면 확인 후 처리합니다.\n\n7. 개인정보의 파기\n- 수집 목적이 달성된 개인정보는 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.\n\n8. 쿠키 및 접속 기록\n- 사이트는 로그인 상태 유지, 화면 설정 저장을 위해 브라우저 저장소(쿠키·localStorage)를 사용합니다.\n- 이용자는 브라우저 설정에서 저장을 거부할 수 있으나, 이 경우 일부 기능 이용이 제한될 수 있습니다.\n\n9. 개인정보 보호책임자\n- 한성정보통신(브랜드명: 견적왕) 대표 이한성\n- 대표번호 1833-8859 · 이메일 babysochun@naver.com\n- 주소 충남 천안시 서북구 봉서산샛길 65\n\n10. 고지의 의무\n- 본 방침의 내용이 추가·삭제·수정될 경우 사이트를 통해 미리 안내합니다.\n- 시행일: 2026년 12월 13일";
+      bodyEl.textContent = "한성정보통신(브랜드명: 견적왕)은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관계 법령에 따라 아래와 같이 처리합니다.\n\n1. 수집하는 개인정보 항목\n- 상담·접수 시: 성함 또는 업체명, 연락처, 설치 지역·주소, 희망 상품, 문의 내용\n- 가입·개통 진행 시: 가입 신청에 필요한 서류 사본(신분증·사업자등록증·통장 사본 등)과 설치 현장 사진\n- 협력점·파트너: 상호·대표자명, 연락처, 접속코드, 정산 계좌 정보\n- 서비스 이용 시 자동 수집: 접속 IP, 브라우저·기기 정보, 방문 일시, 유입 경로\n\n2. 수집 및 이용 목적\n- 통신사(LG U+, KT, SK브로드밴드 등) 다회선·기업·소호 상품의 가입 상담, 개통 가능 여부 조회, 설치 일정 안내\n- 견적·지원금 안내, 사은품·정산 처리, 고객 문의 응대\n- 협력점·파트너의 접수·정산 업무 지원 및 부정 이용 방지\n\n3. 보유 및 이용 기간 (2026-12-13 개정)\n- 상담만 받고 가입(개통)으로 이어지지 않았거나 고객이 취소한 건: 접수한 날부터 1년 보관한 뒤 파기합니다.\n- 가입·개통·계약·정산이 완료된 건: 「전자상거래 등에서의 소비자보호에 관한 법률」·「국세기본법」 등 관계 법령에 따라 5년 보관한 뒤 파기합니다.\n- 약정만료 알림을 신청한 건: 만기 안내가 끝나거나 수신을 철회할 때까지 보관하며, 철회하면 지체 없이 파기합니다.\n- 협력점·파트너의 계약·정산 자료는 위탁계약 종료 후 정산·분쟁 대응에 필요한 기간 동안 보관합니다.\n\n4. 제3자 제공\n- 인터넷·TV·기업회선 개통을 위해 고객의 동의를 받아 해당 통신사 및 공식 개통센터에 가입 정보를 전달합니다.\n- CCTV·보안 상담 신청 시 고객이 선택한 보안 업체(에스원, ADT캡스, KT텔레캅 등)로 상담 이관을 위해 제공합니다.\n- 위 경우 외에는 이용자의 동의 없이 개인정보를 제공하지 않습니다.\n\n5. 처리의 위탁\n- 회사는 서비스 운영을 위해 서버·데이터 보관, 문자·메일 발송 등의 업무를 외부 전문 업체에 위탁할 수 있으며, 위탁 시 개인정보 보호 관련 법령에 따라 안전하게 관리합니다.\n\n6. 이용자의 권리\n- 이용자는 언제든지 자신의 개인정보를 조회·수정하거나 처리 정지를 요청할 수 있습니다.\n- 상담·접수 정보의 삭제를 원하시면 대표번호 또는 이메일로 요청해 주시면 확인 후 처리합니다.\n\n7. 개인정보의 파기\n- 수집 목적이 달성된 개인정보는 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.\n- 보유 기간이 지난 미개통·취소 상담 건은 서버에서 1년이 지난 건만 자동으로 추려 파기합니다. 개통·정산이 완료된 건과 약정만료 알림 신청 건은 위 보유 기간까지 보관합니다.\n\n8. 쿠키 및 접속 기록\n- 사이트는 로그인 상태 유지, 화면 설정 저장을 위해 브라우저 저장소(쿠키·localStorage)를 사용합니다.\n- 이용자는 브라우저 설정에서 저장을 거부할 수 있으나, 이 경우 일부 기능 이용이 제한될 수 있습니다.\n\n9. 개인정보 보호책임자\n- 한성정보통신(브랜드명: 견적왕) 대표 이한성\n- 대표번호 1833-8859 · 이메일 babysochun@naver.com\n- 주소 충남 천안시 서북구 봉서산샛길 65\n\n10. 고지의 의무\n- 본 방침의 내용이 추가·삭제·수정될 경우 사이트를 통해 미리 안내합니다.\n- 시행일: 2026년 12월 13일";
     }
     m.hidden = false;
   };
@@ -25629,7 +25728,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T19:05:00+09:00";
+  var BUILD_VERSION = "2026-12-13T19:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -26983,6 +27082,45 @@ body.master-on #modeBar{display:none !important}
     return "sms:" + phone + "?&body=" + encodeURIComponent(expiryAlertSmsText(r));
   }
 
+  /* 2026-12-13 · 만료 명단 카드에서 바로 상담 메모·진행상태를 적고 저장합니다.
+     · 직원은 명단을 내려받지 못하므로, 화면 안에서 입력해 저장하는 방식입니다. */
+  var EXP_FOLLOW_LABEL = { "": "상태 선택", waiting: "대기", contacted: "연락완료", renewing: "재약정진행", hold: "보류", done: "완료" };
+  var EXP_FOLLOW_ORDER = ["", "waiting", "contacted", "renewing", "hold", "done"];
+
+  function expiryCanNote() {
+    if (!hsdbHasSession()) return false;
+    if (HSDB.role === "admin" || HSDB.role === "admin_settle") return true;
+    if (HSDB.role === "staff") {
+      try { if (typeof currentStaffPerm === "function" && currentStaffPerm("renewal")) return true; } catch (e) {}
+      var t = (HSDB.tabs instanceof Array) ? HSDB.tabs : [];
+      return t.indexOf("renewal") >= 0;
+    }
+    return false;
+  }
+
+  function expiryNoteEditor(r) {
+    var id = esc(r.id);
+    var cur = String(r.follow_status || "");
+    var opts = EXP_FOLLOW_ORDER.map(function (k) {
+      return '<option value="' + k + '"' + (k === cur ? " selected" : "") + ">" + esc(EXP_FOLLOW_LABEL[k]) + "</option>";
+    }).join("");
+    var by = "";
+    if (r.follow_updated_by) {
+      by = "최근 저장: " + String(r.follow_updated_by) + (r.follow_updated_at ? " · " + String(r.follow_updated_at).replace("T", " ").slice(0, 16) : "");
+    } else {
+      by = "상담 메모·진행 상태를 여기에 적고 [저장]을 누르면 본사에도 바로 보입니다.";
+    }
+    return '<div class="exp-note">' +
+      '<div class="exp-note-row">' +
+        '<select data-exp-status="' + id + '" aria-label="진행 상태">' + opts + "</select>" +
+        '<input type="text" data-exp-memo="' + id + '" maxlength="200" placeholder="상담 메모 (예: 3/5 통화, 재약정 의사 있음)" value="' + esc(r.memo || "") + '">' +
+        '<button type="button" data-exp-save="' + id + '">저장</button>' +
+      "</div>" +
+      '<p class="exp-note-by">' + esc(by) + "</p>" +
+      '<p class="exp-note-msg" data-exp-msg="' + id + '"></p>' +
+      "</div>";
+  }
+
   function renderExpiryAlerts() {
     var box = $("expiryAlertList");
     if (!box) return 0;
@@ -27013,12 +27151,13 @@ body.master-on #modeBar{display:none !important}
         "</div>" +
         '<p class="exp-alert-meta">만기 ' + esc(r.month ? String(r.month).replace("-", ".") : "본사 확인 필요") + (r.install_month ? " · 설치 " + esc(String(r.install_month).replace("-", ".")) : "") + (r.term_years ? " · " + esc(r.term_years) + "년 약정" : (r.input_mode === "install" ? " · 3년 기준" : "")) + "</p>" +
         '<p class="exp-alert-meta">' + esc(r.phone) + (r.email ? " · " + esc(r.email) : "") + "</p>" +
-        (r.memo ? '<p class="exp-alert-meta">' + esc(r.memo) + "</p>" : "") +
+        (r.memo && !expiryCanNote() ? '<p class="exp-alert-meta">' + esc(r.memo) + "</p>" : "") +
         '<div class="exp-alert-actions">' +
           '<a class="exp-sms" href="' + esc(expiryAlertSmsHref(r)) + '" data-sms-mark="' + esc(r.id) + '">📱 문자 보내기</a>' +
           '<a class="exp-call" href="tel:' + esc(r.phone) + '">전화</a>' +
           '<button type="button" class="exp-del" data-exp-del="' + esc(r.id) + '">명단에서 빼기</button>' +
-        "</div></div>";
+        "</div>" +
+        (expiryCanNote() ? expiryNoteEditor(r) : "") + "</div>";
     };
     var html = "";
     if (in90.length) html += '<p class="exp-group">만기 90일 전 · 지금 비교 연락할 고객</p>' + in90.map(function (r) { return mk(r, expiryAlertDaysLeft(r) <= 30 ? "hot" : "soon"); }).join("");
@@ -27039,6 +27178,43 @@ body.master-on #modeBar{display:none !important}
         if (typeof window.confirm === "function" && !window.confirm("이 신청을 명단에서 뺄까요? (고객 알림도 중단됩니다)")) return;
         hsdbCall("hs_expiry_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
           if (res && res.ok) { toast("명단에서 뺐습니다"); hsdbPullExpiryAlerts(true); }
+        });
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-exp-save]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-exp-save");
+        if (!id) return;
+        var card = b.parentNode ? b.parentNode.parentNode : null;
+        var sel = card ? card.querySelector("[data-exp-status]") : null;
+        var inp = card ? card.querySelector("[data-exp-memo]") : null;
+        var msg = card ? card.querySelector("[data-exp-msg]") : null;
+        var status = sel ? String(sel.value || "") : "";
+        var memo = inp ? String(inp.value || "") : "";
+        b.disabled = true;
+        if (msg) { msg.setAttribute("data-err", "0"); msg.textContent = "저장 중…"; }
+        hsdbCall("hs_expiry_alert_save_note", { p_token: HSDB.token, p_id: id, p_status: status, p_memo: memo }).then(function (res) {
+          b.disabled = false;
+          if (res && res.ok) {
+            for (var i = 0; i < EXPIRY_ALERTS.length; i++) {
+              if (String(EXPIRY_ALERTS[i].id) === String(id)) {
+                EXPIRY_ALERTS[i].follow_status = status;
+                EXPIRY_ALERTS[i].memo = memo;
+                EXPIRY_ALERTS[i].follow_updated_by = (HSDB && HSDB.name) || "";
+                EXPIRY_ALERTS[i].follow_updated_at = new Date().toISOString();
+                break;
+              }
+            }
+            if (msg) { msg.setAttribute("data-err", "0"); msg.textContent = "✅ 저장했습니다 · 본사 화면에도 바로 보입니다"; }
+            toast("만료 상담 메모를 저장했습니다");
+          } else {
+            var why = (res && (res.error || res.message)) || "";
+            if (msg) { msg.setAttribute("data-err", "1"); msg.textContent = "저장하지 못했습니다" + (why ? " (" + why + ")" : "") + " · 다시 시도해 주세요"; }
+            toast("저장하지 못했습니다 · 다시 시도해 주세요");
+          }
+        }).catch(function () {
+          b.disabled = false;
+          if (msg) { msg.setAttribute("data-err", "1"); msg.textContent = "서버에 연결하지 못했습니다 · 다시 시도해 주세요"; }
         });
       });
     });
@@ -28691,8 +28867,9 @@ body.master-on #modeBar{display:none !important}
     return ctx;
   }
 
-  function aiServerAsk(q) {
+  function aiServerAsk(q, kind) {
     if (!q) return Promise.reject(new Error("empty"));
+    kind = kind || "customer";
     var ep = aiServerEndpoint();
     var hdrs = { "Content-Type": "application/json" };
     if (typeof HSDB !== "undefined" && HSDB && HSDB.key) { hdrs.apikey = HSDB.key; hdrs.Authorization = "Bearer " + HSDB.key; }
@@ -28701,7 +28878,9 @@ body.master-on #modeBar{display:none !important}
     return fetch(ep, {
       method: "POST",
       headers: hdrs,
-      body: JSON.stringify({ kind: "customer", message: q, history: AI_SERVER_HIST.slice(-8), context: aiServerContext() }),
+      body: JSON.stringify({ kind: kind, message: q, history: AI_SERVER_HIST.slice(-8), context: aiServerContext(),
+        /* 2026-12-13 보안: 본사 AI(kind=admin)는 서버가 로그인 세션 토큰을 확인합니다 */
+        token: (kind === "admin" && typeof HSDB !== "undefined" && HSDB && HSDB.token) ? HSDB.token : "" }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       if (!r || (r.status && r.status >= 400)) throw new Error("http-" + (r && r.status));
@@ -31179,7 +31358,9 @@ body.master-on #modeBar{display:none !important}
         kind: kind,
         message: q,
         history: hist.slice(-8),
-        context: roleAiContext(kind)
+        context: roleAiContext(kind),
+        /* 2026-12-13 보안: 본사 AI(kind=admin)는 서버(hs-ai v18)가 본사 세션 토큰을 확인하고, 없거나 틀리면 답하지 않습니다 */
+        token: (kind === "admin" && typeof HSDB !== "undefined" && HSDB && HSDB.token) ? HSDB.token : ""
       })
     }).then(function (r) { return r.json(); }).then(function (res) {
       var answer = (res && res.ok && res.reply) ? String(res.reply).trim() : roleAiReply(kind, q);
