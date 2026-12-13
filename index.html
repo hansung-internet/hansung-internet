@@ -1381,6 +1381,13 @@ body.modal-open{overflow:hidden}
 .admin-tab-count{font-family:var(--font-num);font-size:10px;color:var(--brand);margin-left:2px}
 .admin-pane{padding-top:12px}
 .admin-pane[hidden]{display:none}
+/* 2026-12-13 · 본사 보드로 이동했을 때 고정 헤더에 가리지 않게 여백을 둡니다 */
+#adminTabBar,#adminSummaryBar,#adminPanel,.admin-pane{scroll-margin-top:84px}
+/* 2026-12-13 · 본사 요약 카드도 눌러서 해당 목록으로 가는 버튼입니다 */
+#adminSummaryBar [data-sum-tab]{cursor:pointer;transition:transform .12s,box-shadow .12s}
+#adminSummaryBar [data-sum-tab]:active{transform:scale(.985);box-shadow:0 0 0 2px rgba(230,0,126,.25)}
+#workQuick [data-work-act]{touch-action:manipulation}
+@media (max-width:640px){ #adminTabBar,#adminSummaryBar,#adminPanel,.admin-pane{scroll-margin-top:72px} }
 .admin-savebar{padding-top:4px;border-top:1px solid var(--line);margin-top:14px}
 .admin-field.col{flex-direction:column;align-items:stretch}
 .admin-field.col input{width:100%;text-align:left;margin-top:4px;background:var(--surface-soft);border-radius:6px;padding:6px 7px;font-family:var(--font-body)}
@@ -6073,7 +6080,7 @@ body.master-on #modeBar{display:none !important}
         <div class="staff-head" style="flex-wrap:wrap;gap:8px">
           <h3>협력점 개통 7단계 · 정산 현황</h3>
           <span class="staff-note" id="ledgerModeNote">본사 확인 후 상태가 업데이트됩니다.</span>
-          <button type="button" class="btn btn-outline btn-sm" id="staffClearLocalBtn" style="margin-left:auto" hidden>🧹 기기 테스트 접수 비우기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="staffClearLocalBtn" style="margin-left:auto" hidden>🧹 기기 테스트 데이터 비우기</button>
         </div>
         <div class="step7-overview" id="staff7StepGuide">
           <b>📋 개통 7단계 진행 순서 (각 개소 카드에 초록색으로 표시됩니다)</b>
@@ -6354,16 +6361,16 @@ body.master-on #modeBar{display:none !important}
 
       <!-- 관리자 상단 요약 바 — 계약·정산·협력점·고객·상부점 -->
       <div class="admin-summary" id="adminSummaryBar" aria-label="관리자 요약">
-        <div class="stat-card hot"><span>계약현황</span><b id="adminSumLeads">0건</b><small id="adminSumOpened">개통 0건</small></div>
-        <div class="stat-card"><span>정산</span><b id="adminSumDue">0원</b><small id="adminSumPaid">완료 0원</small></div>
-        <div class="stat-card"><span>협력점</span><b id="adminSumPartners">0곳</b><small id="adminSumPartnersSub">승인대기 0곳</small></div>
-        <div class="stat-card"><span>등록 고객</span><b id="adminSumCustomers">0명</b><small id="adminSumCustomersSub">접수 기준</small></div>
-        <div class="stat-card"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
+        <div class="stat-card hot" role="button" tabindex="0" data-sum-tab="leads" title="눌러서 접수·정산 목록 보기"><span>계약현황</span><b id="adminSumLeads">0건</b><small id="adminSumOpened">개통 0건</small></div>
+        <div class="stat-card" role="button" tabindex="0" data-sum-tab="leads" title="눌러서 접수·정산 목록 보기"><span>정산</span><b id="adminSumDue">0원</b><small id="adminSumPaid">완료 0원</small></div>
+        <div class="stat-card" role="button" tabindex="0" data-sum-tab="partners" title="눌러서 협력점 목록 보기"><span>협력점</span><b id="adminSumPartners">0곳</b><small id="adminSumPartnersSub">승인대기 0곳</small></div>
+        <div class="stat-card" role="button" tabindex="0" data-sum-tab="leads" title="눌러서 접수 목록 보기"><span>등록 고객</span><b id="adminSumCustomers">0명</b><small id="adminSumCustomersSub">접수 기준</small></div>
+        <div class="stat-card" role="button" tabindex="0" data-sum-tab="upstream" title="눌러서 파트너 정산 보기"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
       </div>
 
       <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 <b>본사 실무 전체</b>가 열립니다. <b>본사 직원 권한 관리 · 마스터 화면 전환 · 마스터 설정(운영설정·코드·SEO/기밀)</b>은 <b>대표 마스터 코드</b> 전용입니다.</p>
 
-      <div class="admin-tabs" role="tablist" aria-label="관리자 핵심 메뉴">
+      <div class="admin-tabs" role="tablist" aria-label="관리자 핵심 메뉴" id="adminTabBar">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
         <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">상부점 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
@@ -6428,8 +6435,8 @@ body.master-on #modeBar{display:none !important}
           </div>
           <p class="admin-note" id="adminProgressSummary"></p>
           <div class="admin-io-row" style="margin-top:6px">
-            <button type="button" class="admin-io-btn" id="adminClearLocalBtn" hidden>🧹 기기 테스트 접수 비우기</button>
-            <span class="admin-note" style="margin:0">이 브라우저에만 남은 미전송 테스트 접수를 한 번에 지웁니다.</span>
+            <button type="button" class="admin-io-btn" id="adminClearLocalBtn" hidden>🧹 기기 테스트 데이터 비우기</button>
+            <span class="admin-note" style="margin:0">이 브라우저에만 남은 미전송 테스트 접수·테스트 협력점을 한 번에 지웁니다.</span>
           </div>
         </div>
         <p class="admin-note" id="adminPayoutNote"></p>
@@ -12007,15 +12014,51 @@ body.master-on #modeBar{display:none !important}
       return;
     }
     if (act === "agency-top") {
-      if ($("partnerLeadList")) { try { $("partnerLeadList").scrollIntoView(); } catch (e) {} }
+      if ($("partnerLeadList")) { try { $("partnerLeadList").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
       return;
     }
     if (act === "agency-ai") { if ($("partnerAiInput")) { try { $("partnerAiInput").focus(); } catch (e) {} } return; }
     if (act === "agency-call") { workQuickCall(); return; }
-    if (["leads", "partners", "upstream", "agency", "expiry", "policy", "multi", "soho"].indexOf(act) >= 0) {
-      selectAdminTab(act);
-      if ($("adminPanel")) { try { $("adminPanel").scrollIntoView(); } catch (e) {} }
+    /* 2026-12-13 : 본사 탭은 목록에 하나하나 적지 않고 탭 버튼 존재 여부로 판단합니다
+       (예전에 빠져 있던 docs = 계약서·구비서류도 눌립니다). */
+    if (isAdminTabAct(act)) {
+      var opened = selectAdminTab(act, { scroll: true });
+      return;
     }
+  }
+
+  /* 본사 탭 이름인지 — 실제 탭 버튼이 있는 이름만 통과합니다 */
+  function isAdminTabAct(act) {
+    var a = String(act || "");
+    if (!/^[a-z]+$/.test(a)) return false;
+    return !!document.querySelector('[data-admin-tab="' + a + '"]');
+  }
+
+  /* 본사 보드에서 누른 탭의 목록이 화면에 바로 보이게 이동합니다
+     — 탭 바(없으면 열린 화면)를 고정 헤더 아래 높이만큼 띄워 올립니다. */
+  /* 본사 탭별 '진짜 목록' 위치 — 탭을 누르면 이 목록이 화면에 바로 보이게 내립니다 */
+  var ADMIN_LIST_ANCHOR = {
+    leads: "adminLeadList", partners: "partnerList", upstream: "upstreamList",
+    expiry: "expiryList", inquiry: "bizpList", visits: "visitLogsList",
+    docs: "contractAdminBody", legal: "legalPaneBody", vault: "contractVaultBody",
+    agency: "agencyFeeCompare"
+  };
+
+  function scrollAdminBoardIntoView(anchor) {
+    var el = anchor || null;
+    /* 목록 본문(열린 탭 화면)을 먼저 찾고, 없으면 탭 바 → 본사 패널 순서로 내립니다 */
+    if (!el) el = document.querySelector("#adminPanel .admin-pane:not([hidden])");
+    if (!el) el = $("adminTabBar") || $("adminPanel");
+    if (!el || !el.getBoundingClientRect) return false;
+    var hd = document.querySelector("header.topbar");
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + 12;
+    var top = 0;
+    try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
+    try {
+      if (window.scrollTo) window.scrollTo({ top: top, behavior: "smooth" });
+      else window.scrollTo(0, top);
+    } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
+    return true;
   }
 
   /* 2026.12.12 · 협력점 업무 탭 — 한 번에 한 화면만 보여 줍니다(누를 때마다 스크롤이 튀지 않게).
@@ -16003,9 +16046,16 @@ body.master-on #modeBar{display:none !important}
   }
 
 
-  /* ---------- 이 기기(브라우저)에만 남은 테스트 접수 비우기 ---------- */
+  /* ---------- 이 기기(브라우저)에만 남은 테스트 접수·테스트 협력점 비우기 ---------- */
   function localTestLeads() {
     return LEADS.filter(function (l) { return l && !l.dbId; });
+  }
+
+  /* 서버(sales_partners)에 올라가지 않은 이 기기 전용 협력점 — 테스트로 만든 항목 */
+  function localTestPartners() {
+    return (typeof PARTNERS === "undefined" || !PARTNERS) ? [] : PARTNERS.filter(function (p) {
+      return p && !p.dbId && String(p.source || "") !== "server";
+    });
   }
 
   function clearLocalTestLeads(done) {
@@ -16016,45 +16066,68 @@ body.master-on #modeBar{display:none !important}
       if (LEADS[i] && ids[String(LEADS[i].id)]) LEADS.splice(i, 1);
     }
     persistLeads();
+    /* 2026-12-13 : 접수뿐 아니라 서버에 없는 이 기기 전용 테스트 협력점도 함께 비웁니다
+       (그래야 본사 요약의 '활동 협력점' 도 바로 0명이 됩니다. 서버 협력점은 그대로) */
+    var pVictims = localTestPartners();
+    if (pVictims.length) {
+      var pids = {};
+      pVictims.forEach(function (p) { pids[String(p.id)] = 1; });
+      for (var k = PARTNERS.length - 1; k >= 0; k--) {
+        if (!PARTNERS[k] || !pids[String(PARTNERS[k].id)]) continue;
+        if (ACTIVE_REP && ACTIVE_REP.id === PARTNERS[k].id) setActiveRep(null);
+        PARTNERS.splice(k, 1);
+      }
+      try { persistPartners(); } catch (eP1) {}
+      try { renderPartners(); } catch (eP2) {}
+      try { renderRepSelect(); } catch (eP3) {}
+      try { updateAdminBadge(); } catch (eP4) {}
+    }
     try { renderStaff(); } catch (e1) {}
     try { renderAdminLeads(); } catch (e2) {}
     try { renderSettledTicker(); } catch (e3) {}
     try { renderAdminSummaryBar(); } catch (e4) {}
     try { updateAdminNewBadge(); } catch (e5) {}
     try { if (typeof hsdbHasSession === "function" && hsdbHasSession()) hsdbPullLeads(false); } catch (e6) {}
-    toast(victims.length
-      ? "🧹 이 기기에만 있던 테스트 접수 " + victims.length + "건을 비웠습니다 (서버 접수는 그대로)"
-      : "이 기기에 남은 테스트 접수가 없습니다");
-    if (typeof done === "function") done(victims.length);
-    return victims.length;
+    var total = victims.length + pVictims.length;
+    toast(total
+      ? "🧹 이 기기에만 있던 테스트 데이터 " + total + "건(접수 " + victims.length + " · 협력점 " + pVictims.length + ")을 비웠습니다 (서버 데이터는 그대로)"
+      : "이 기기에 남은 테스트 접수·협력점이 없습니다");
+    if (typeof done === "function") done(total);
+    return total;
   }
 
   function openLeadClearLocalDialog() {
     /* 마스터(대표) 계정에서만 — 협력점·파트너·본사 정산/직원 계정은 열리지 않습니다 */
     if (!isMasterAccount()) {
-      toast("🧹 기기 테스트 접수 비우기는 마스터(대표) 계정에서만 쓸 수 있습니다");
+      toast("🧹 기기 테스트 데이터 비우기는 마스터(대표) 계정에서만 쓸 수 있습니다");
       return false;
     }
     var victims = localTestLeads();
+    var pVictims = localTestPartners();
     var old = $("leadClearLocalModal");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var names = victims.slice(0, 6).map(function (l) {
       return "<b>" + esc(l.customerName || "(고객명 없음)") + "</b>" + (l.customerPhone ? " · " + esc(l.customerPhone) : "");
     }).join("<br>");
+    var pNames = pVictims.slice(0, 6).map(function (p) {
+      return "<b>" + esc(p.name || p.org || "(이름없음)") + "</b>" + (p.code ? " · 코드 " + esc(p.code) : "");
+    }).join("<br>");
+    var total = victims.length + pVictims.length;
     var ov = document.createElement("div");
     ov.id = "leadClearLocalModal";
     ov.className = "modal";
     ov.style.display = "flex";
     ov.innerHTML =
       '<div class="modal-card" style="max-width:460px;width:94%">' +
-        '<div class="modal-head"><h3>🧹 기기 테스트 접수 비우기</h3><button type="button" class="modal-x" data-lcl-close aria-label="닫기">×</button></div>' +
-        '<p class="admin-note" style="line-height:1.65;margin:2px 0 8px">이 브라우저에만 저장된 <b>미전송(로컬) 접수</b>를 지웁니다. 서버(수파베이스)에 올라간 접수는 지우지 않고, 지운 뒤 서버 상태로 다시 맞춥니다.</p>' +
-        '<p class="lead-meta" style="margin:0 0 8px">이 기기의 로컬 접수 <b>' + victims.length + "건</b>" +
-          (names ? "<br>" + names + (victims.length > 6 ? "<br>… 외 " + (victims.length - 6) + "건" : "") : "") + "</p>" +
+        '<div class="modal-head"><h3>🧹 기기 테스트 데이터 비우기</h3><button type="button" class="modal-x" data-lcl-close aria-label="닫기">×</button></div>' +
+        '<p class="admin-note" style="line-height:1.65;margin:2px 0 8px">이 브라우저에만 저장된 <b>미전송(로컬) 접수</b>와 <b>서버에 올라가지 않은 테스트 협력점</b>을 지웁니다. 서버(수파베이스)에 올라간 접수·협력점은 지우지 않고, 지운 뒤 서버 상태로 다시 맞춥니다.</p>' +
+        '<p class="lead-meta" style="margin:0 0 8px">이 기기의 로컬 접수 <b>' + victims.length + "건</b> · 테스트 협력점 <b>" + pVictims.length + "곳</b>" +
+          (names ? "<br>" + names + (victims.length > 6 ? "<br>… 외 " + (victims.length - 6) + "건" : "") : "") +
+          (pNames ? "<br>" + pNames + (pVictims.length > 6 ? "<br>… 외 " + (pVictims.length - 6) + "곳" : "") : "") + "</p>" +
         '<p class="pin-err" id="leadClearLocalErr" role="alert"></p>' +
         '<div class="modal-actions" style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">' +
           '<button type="button" class="btn btn-outline" data-lcl-close>닫기</button>' +
-          '<button type="button" class="btn btn-solid" id="leadClearLocalGo"' + (victims.length ? "" : " disabled") + '>테스트 접수 비우기</button>' +
+          '<button type="button" class="btn btn-solid" id="leadClearLocalGo"' + (total ? "" : " disabled") + '>테스트 데이터 비우기</button>' +
         "</div>" +
       "</div>";
     document.body.appendChild(ov);
@@ -22775,7 +22848,7 @@ body.master-on #modeBar{display:none !important}
   /* ---------- admin tab switching ---------- */
   var ADMIN_TAB = "leads";
 
-  function selectAdminTab(name) {
+  function selectAdminTab(name, opts) {
     if (!name) name = "leads";
     if (!adminCan(name)) {
       if (name !== ADMIN_TAB) toast("이 업무는 허용된 권한이 없습니다 · 총괄 관리자에게 요청하세요");
@@ -22809,6 +22882,17 @@ body.master-on #modeBar{display:none !important}
     if (name === "vault") { try { renderContractVault(); } catch (e2) {} try { renderDbContracts(); } catch (e2b) {} }
     if (name === "docs") { try { renderContractAdmin(); } catch (e3) {} }
     if (name === "visits") { try { renderVisitLogs(); } catch (e4) {} }
+    /* 2026-12-13 : 사용자가 탭·퀵 버튼·요약 카드를 눌렀을 때만 그 목록이 화면에 바로 보이게 내립니다.
+       (화면 입장·권한 처리처럼 자동으로 부르는 곳은 opts.scroll 이 없어서 움직이지 않습니다.) */
+    if (opts && opts.scroll) {
+      var target = null;
+      var listId = ADMIN_LIST_ANCHOR[name];
+      if (listId) {
+        var cand = $(listId);
+        if (cand && cand.offsetParent !== null) target = cand;
+      }
+      try { scrollAdminBoardIntoView(target || map[name]); } catch (eSc) {}
+    }
     return true;
   }
 
@@ -22901,14 +22985,27 @@ body.master-on #modeBar{display:none !important}
   /* ---------- admin wiring ---------- */
   function wireAdmin() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-admin-tab]"), function (b) {
-      b.addEventListener("click", function () { selectAdminTab(b.getAttribute("data-admin-tab")); });
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-admin-tab");
+        /* 2026-12-13 : 탭을 누르면 그 탭의 목록이 바로 보이게 이동 */
+        selectAdminTab(t, { scroll: true });
+      });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-flow-admin]"), function (b) {
       b.addEventListener("click", function () {
         var tab = b.getAttribute("data-flow-admin");
-        selectAdminTab(tab);
-        var anchor = $("adminSummaryBar") || $("adminPanel");
-        if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        selectAdminTab(tab, { scroll: true });
+      });
+    });
+    /* 2026-12-13 : 본사 요약 카드(계약현황·정산·협력점·등록고객·상부점)도 눌러서 그 목록으로 이동 */
+    Array.prototype.forEach.call(document.querySelectorAll("#adminSummaryBar [data-sum-tab]"), function (card) {
+      var go = function () {
+        var t = card.getAttribute("data-sum-tab");
+        if (t) selectAdminTab(t, { scroll: true });
+      };
+      card.addEventListener("click", go);
+      card.addEventListener("keydown", function (e) {
+        if (e && (e.key === "Enter" || e.key === " ")) { if (e.preventDefault) e.preventDefault(); go(); }
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-flow-staff]"), function (b) {
@@ -25497,7 +25594,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T18:00:00+09:00";
+  var BUILD_VERSION = "2026-12-13T18:08:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -34666,6 +34763,7 @@ body.master-on #modeBar{display:none !important}
       openLeadClearLocalDialog: openLeadClearLocalDialog,
       clearLocalTestLeads: clearLocalTestLeads,
       localTestLeadCount: function () { return localTestLeads().length; },
+      localTestPartnerCount: function () { return localTestPartners().length; },
       openLeadCancelDialog: openLeadCancelDialog,
       leadCancelApply: leadCancelApply,
       openLeadDeleteDialog: openLeadDeleteDialog,
