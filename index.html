@@ -5487,6 +5487,36 @@ body{font-variant-numeric:tabular-nums}
 .pref-card{border:1px solid rgba(201,154,62,.35);box-shadow:0 34px 66px -36px rgba(2,6,23,.9),0 0 0 1px rgba(201,154,62,.08),inset 0 1px 0 rgba(255,255,255,.05)}
 .pref-head .sec-kicker{color:#E9D5A8}
 
+/* ---------- 추천 배지·상품 구분 칩 : 통신사 브랜드색 대신 옵시디언 × 골드 헤어라인 ---------- */
+.res-badge.lg-flag{
+  background:linear-gradient(135deg,#18263F 0%,#0B1220 100%);
+  color:#F7FAFF;border:1px solid rgba(201,154,62,.45);
+  box-shadow:0 8px 18px -12px rgba(2,6,23,.7);
+}
+.res-tier{
+  background:#F1F5F9;color:#334155;border:1px solid #E2E8F0;
+}
+.res-card.best .res-tier{background:#FFFFFF;color:#334155;border:1px solid rgba(201,154,62,.28)}
+.res-card.best .res-name,.res-card.best[data-carrier] .res-name{color:#0F172A}
+
+/* ---------- 히어로 아트 · 홍보 영상 · 관리 안내 : 남은 마젠타 장식을 사파이어로 ---------- */
+.hero-art::before{
+  background:radial-gradient(closest-side, rgba(37,99,235,.22) 0%, rgba(96,165,250,.18) 16%, rgba(147,197,253,.14) 32%, rgba(59,130,246,.10) 48%, rgba(37,99,235,.055) 62%, rgba(37,99,235,.02) 74%, transparent 92%);
+}
+.glass-deck{
+  background:
+    radial-gradient(125% 92% at 6% -6%, rgba(59,130,246,.16), rgba(59,130,246,.05) 42%, transparent 68%),
+    radial-gradient(120% 90% at 104% 34%, rgba(148,163,184,.10), rgba(148,163,184,.03) 44%, transparent 72%),
+    linear-gradient(158deg, rgba(23,34,56,.80), rgba(12,20,38,.78) 44%, rgba(7,11,20,.86));
+  border-color:rgba(191,219,254,.22);
+  box-shadow:0 30px 70px -40px rgba(2,6,23,.95), inset 0 1px 0 rgba(255,255,255,.10), 0 0 0 1px rgba(147,197,253,.06);
+}
+.promo-sec::after{background:radial-gradient(620px 380px at 82% 10%, rgba(37,99,235,.26), transparent 66%),radial-gradient(560px 340px at 12% 90%, rgba(96,165,250,.16), transparent 68%)}
+.promo-frame{background:linear-gradient(158deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 58%,rgba(59,130,246,.22));border-color:rgba(191,219,254,.26);box-shadow:0 34px 70px -40px rgba(2,6,23,.95),inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(147,197,253,.08)}
+.promo-sound[aria-pressed="true"]{background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;border-color:transparent}
+.admin-guide{border-color:rgba(29,78,216,.22);background:linear-gradient(180deg,rgba(239,246,255,.9),rgba(255,255,255,.6))}
+.role-flow-step:hover{border-color:rgba(29,78,216,.4)}
+
 /* ---------- 다크 모드 마감 ---------- */
 @media (prefers-color-scheme: dark){
   .res-card,.card.svc,.step,.cmp,.carrier,.trust-item{background:linear-gradient(180deg,#131E31,#111A2B)}
@@ -24409,7 +24439,7 @@ body{font-variant-numeric:tabular-nums}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T15:26:00+09:00";
+  var BUILD_VERSION = "2026-12-13T15:44:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
