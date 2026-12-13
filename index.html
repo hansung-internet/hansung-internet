@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="견적왕 통신 가이드 RSS" href="https://18338859.co.kr/rss.xml">
 <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
-<!-- 수정된 사이트가 협력점·상부점 화면에 바로 보이도록: 브라우저·프록시 캐시 금지 -->
+<!-- 수정된 사이트가 협력점·파트너 화면에 바로 보이도록: 브라우저·프록시 캐시 금지 -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -283,7 +283,7 @@ ul,ol{padding:0;list-style:none}
     협력점·파트너·본사 전용 카드가 고객 화면에 새던 문제 원천 차단)
    ============================================================ */
 [hidden]{display:none !important}
-/* 모드별 엄격 격리 — 협력점(하부점) 업무 도구는 협력점 화면에서만 */
+/* 모드별 엄격 격리 — 협력점 업무 도구는 협력점 화면에서만 */
 body[data-mode="customer"] #staffArea,
 body[data-mode="agency"] #staffArea,
 body[data-mode="admin"] #staffArea{display:none !important}
@@ -1808,7 +1808,7 @@ button.doc-badge.miss{cursor:default}
 .staff-head h3{font-size:16px;letter-spacing:-.025em}
 .staff-note{font-size:10.5px;line-height:1.55;color:var(--muted)}
 
-/* ---------- 2026.12.12 · 협력점(하부점) 두 업무 구분 : ① 견적서 만들기 / ② 계약 접수하기 ---------- */
+/* ---------- 2026.12.12 · 협력점 두 업무 구분 : ① 견적서 만들기 / ② 계약 접수하기 ---------- */
 .stg-switch{margin:0 0 12px;padding:13px 14px 14px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(180deg,var(--surface-soft),var(--surface))}
 .stg-switch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:10px}
 .stg-switch-head b{font-size:14px;letter-spacing:-.02em;color:var(--ink)}
@@ -1912,6 +1912,9 @@ body.work-sales.staff-view-quote .staff-flow-note{
   overflow-wrap:anywhere;
 }
 .staff-flow-note b{color:#0B7A55}
+/* 📖 협력점 사용 설명서 — 협력점 화면(work-sales)에서만 보입니다 (고객·파트너·본사 비노출) */
+#staffGuide{display:none}
+body.work-sales #staffGuide{display:block;margin:0 0 12px}
 /* ① 견적서 화면 — 계산기·견적서만 보이고 접수·정산·서식함은 숨김 (도움 카드는 계산기 아래) */
 body.work-sales.staff-view-quote #staffArea{order:5;margin-top:16px}
 body.work-sales.staff-view-quote #staffLead,
@@ -3767,7 +3770,7 @@ body.is-work-mode #calcShell{order:4;margin-top:14px}
 body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:0 16px;display:block !important}
 body.work-admin #staffArea{display:none !important}
 /* 2026.12.13 · 고객용 [내 인터넷 만기일 무료 알림] 카드는 고객 화면 전용입니다.
-   협력점(하부점)·파트너(상부점)·본사 화면에서는 단 1픽셀도 보이지 않게 막습니다. */
+   협력점·파트너·본사 화면에서는 단 1픽셀도 보이지 않게 막습니다. */
 body.mode-staff #expiryAlertCard,body.mode-agency #expiryAlertCard,body.mode-admin #expiryAlertCard,
 body.mode-staff .expiry-card,body.mode-agency .expiry-card,body.mode-admin .expiry-card,
 body[data-mode="sales"] #expiryAlertCard,body[data-mode="agency"] #expiryAlertCard,body[data-mode="admin"] #expiryAlertCard,
@@ -3908,7 +3911,7 @@ body.is-work-mode #workHead{display:block}
 .sd-link.del{color:#B4232A;border-color:#F3C9CB}
 .sd-none{font-size:11.2px;font-weight:700;color:var(--muted)}
 .sd-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
-/* 상부점·하부점 정산서·정책서 창 (2026-12-10 — 두 창을 따로 구분) */
+/* 파트너·협력점 정산서·정책서 창 (2026-12-10 — 두 창을 따로 구분) */
 .sdz-card{margin:14px 0 4px;padding:15px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .sdz-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .sdz-kicker{font-size:9.6px;font-weight:900;letter-spacing:.09em;color:var(--brand-strong,var(--brand));text-transform:uppercase}
@@ -4016,7 +4019,7 @@ body.is-work-mode #workHead{display:block}
 }
 
 /* ============================================================
-   상부점 수수료 정책서 업로드 · 단가 제출 패널
+   파트너 수수료 정책서 업로드 · 단가 제출 패널
    ============================================================ */
 .fee-panel{margin:14px 0 4px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .fee-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
@@ -4049,7 +4052,7 @@ body.is-work-mode #workHead{display:block}
 .fee-doc-acts .sd-link{padding:3px 8px;font-size:10.2px}
 
 /* ============================================================
-   관리자 상단 요약 바 · 상부점 물량 현황판 · 수수료 비교표
+   관리자 상단 요약 바 · 파트너 물량 현황판 · 수수료 비교표
    ============================================================ */
 .admin-summary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 @media (min-width:720px){ .admin-summary{grid-template-columns:repeat(5,1fr)} }
@@ -5152,48 +5155,48 @@ body.master-on #modeBar{display:none !important}
       <div class="work-quick" id="workQuick"></div>
     </div>
 <!-- ===== 파트너 전용 보드 ===== -->
-<section class="agency-board" id="partnerBoard" hidden aria-label="상부점 전용 보드">
+<section class="agency-board" id="partnerBoard" hidden aria-label="파트너 전용 보드">
   <div class="wrap">
     <div class="ag-head">
       <div>
-        <p class="ag-kicker">상부점 전용 보드</p>
-        <h2 class="ag-title" id="partnerBoardName">상부점 보드</h2>
-        <p class="ag-desc" id="partnerBoardDesc">배정된 개소의 <b>개통완료</b>를 찍고 <b>정산서</b>를 올리면, 본사 계산서 발행 후 바로 입금 처리할 수 있습니다.</p>
+        <p class="ag-kicker">파트너 전용 보드</p>
+        <h2 class="ag-title" id="partnerBoardName">파트너 보드</h2>
+        <p class="ag-desc" id="partnerBoardDesc">본사가 맡긴 건물의 <b>개통완료</b>를 누르고 <b>정산서</b>를 올리면, 본사가 계산서를 발행한 뒤 바로 입금 처리까지 할 수 있습니다.</p>
       </div>
       <div class="ag-head-actions">
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
       </div>
     </div>
-    <div class="role-flow" aria-label="상부점 이용 순서">
+    <div class="role-flow" aria-label="파트너 이용 순서">
       <div class="role-flow-head">
-        <b>🧭 상부점 순서 가이드 (위에서부터 순서대로)</b>
+        <b>🧭 파트너 순서 가이드 (위에서부터 순서대로)</b>
         <small>누르면 해당 자리로 바로 이동합니다</small>
       </div>
       <div class="role-flow-steps">
-        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 1</em><strong>배정 개소 확인</strong><span>본사가 배정한 개소·건수 확인</span></a>
-        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 2</em><strong>7단계 · 센터일정</strong><span>개통 3~4일 전 6단계 일정 등록</span></a>
-        <a class="role-flow-step" href="#partnerSettleCard"><em>STEP 3</em><strong>정산서 · 정책서</strong><span>공급가·기입금 자동 계산 후 제출</span></a>
-        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 4</em><strong>계산서 확인 · 입금</strong><span>본사 발행완료 확인 후 입금완료 찍기</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 1</em><strong>내가 맡은 건물 확인</strong><span>본사가 맡긴 건물·건수 확인</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 2</em><strong>건물마다 7단계 체크</strong><span>개통 3~4일 전에 개통일 등록</span></a>
+        <a class="role-flow-step" href="#partnerSettleCard"><em>STEP 3</em><strong>정산서 · 단가표 올리기</strong><span>금액 넣으면 저절로 계산</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 4</em><strong>계산서 확인 · 입금</strong><span>본사 계산서 확인 후 입금완료</span></a>
       </div>
     </div>
-    <!-- 📖 상부점 사용 설명서 — 상부점 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
+    <!-- 📖 파트너 사용 설명서 — 파트너 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
     <details class="admin-group admin-guide" id="partnerGuide">
       <summary>📖 파트너 사용 설명서 (자세히 보기)</summary>
       <div class="admin-guide-body">
-        <p class="admin-guide-lead">상부점(파트너)이 쓰는 네 가지를 순서대로 정리했습니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
+        <p class="admin-guide-lead">파트너가 하는 일은 네 가지예요. 위에서부터 순서대로만 하시면 됩니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
         <ol class="admin-guide-list">
-          <li><b>① 상부점 입장 · 배정된 개소 확인</b>
-            <p>상단 <b>[파트너]</b> 버튼으로 입장하면 본사가 배정한 개소만 보입니다. 화면 위 숫자 카드에서 <b>배정 접수·개통완료·지급할 정산금·잔여 미지급금</b>을 확인합니다.</p>
+          <li><b>① 파트너로 들어와서 내가 맡은 건물 확인</b>
+            <p>상단 <b>[파트너]</b>를 누르고 이름과 고유코드를 넣으면 들어갑니다. 본사가 맡긴 건물만 보이고, 화면 위 숫자 카드에서 <b>받은 접수·개통 끝난 건·받을 정산 금액·아직 못 받은 금액</b>을 바로 볼 수 있습니다.</p>
           </li>
-          <li><b>② 개소별 7단계 진행 체크 · 센터 일정 3~4일 전 등록</b>
-            <p>개소마다 ① 서류접수 → ⑦ 개통완료 단계를 눌러 체크합니다. 특히 <b>⑥ 센터 일정 협의완료</b> 시에는 <b>개통하기 3~4일 전까지 센터와 협의 후 개통 예정일을 달력에 미리 체크</b>해 주세요. (협력점이 세입자 개통안내문을 미리 붙일 수 있도록 본사와 하부점 목록에 바로 공유됩니다.)</p>
+          <li><b>② 건물마다 7단계 체크 · 개통일은 3~4일 전에 등록</b>
+            <p>건물마다 ① 서류접수 → ⑦ 개통완료까지 단계를 누르면 체크됩니다. ⑥ 센터 일정이 정해지면 <b>개통하기 3~4일 전까지 개통 예정일을 달력에 꼭 넣어</b> 주세요. 협력점이 세입자에게 개통안내문을 미리 붙일 수 있게 함께 보입니다.</p>
           </li>
-          <li><b>③ 정산서 업로드 · 수수료 정책서 업로드</b>
-            <p>① 정산서 업로드 창에 정산서 파일과 <b>공급가·세금유형·기지급액</b>을 넣으면 총 정산금과 잔여 미지급금이 계산되어 본사로 제출됩니다.</p>
-            <p>② 정책서 업로드 창에 <b>우리 회사 수수료 정책서</b>(.xlsx·.csv·.json·PDF·이미지)를 올리면 단가표가 자동으로 채워집니다.</p>
+          <li><b>③ 정산서 올리기 · 우리 회사 단가표 올리기</b>
+            <p>① 정산서 올리기에서 정산서 파일과 <b>정산 금액(공급가)·세금 유형·이미 받은 금액(기지급액)</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 저절로 계산되어 본사로 넘어갑니다.</p>
+            <p>② 단가표 올리기에서 <b>우리 회사 수수료 단가표</b>(.xlsx·.csv·.json·PDF·사진)를 올리면 표에 자동으로 채워집니다.</p>
           </li>
-          <li><b>④ 본사 계산서 확인 후 입금완료 찍기 · 파트너 AI 어드바이저</b>
-            <p>정산서를 올리면 본사에서 확인 후 <b>계산서 발행완료</b>를 눌러 줍니다. 상부점 화면에 발행완료가 뜨면 입금 후 <b>[💳 입금완료 찍기]</b>를 눌러 주세요. 궁금한 점은 아래 <b>[파트너 AI 어드바이저]</b>에 바로 물어보면 됩니다.</p>
+          <li><b>④ 본사 계산서 확인 후 '입금완료' 누르기 · 파트너 AI</b>
+            <p>정산서를 올리면 본사가 확인하고 <b>계산서 발행완료</b>를 눌러 줍니다. 파트너 화면에 발행완료가 뜨면 돈을 받은 뒤 <b>[💳 입금완료 찍기]</b>를 눌러 주세요. 모르는 것은 아래 <b>[파트너 AI 어드바이저]</b>에 편하게 물어보세요.</p>
           </li>
         </ol>
       </div>
@@ -5201,7 +5204,7 @@ body.master-on #modeBar{display:none !important}
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <p class="ag-note" id="partnerStaffNote" hidden></p>
-    <div class="staff-pills" style="margin:10px 0 12px" aria-label="상부점 빠른 이동">
+    <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
       <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·7단계 체크</a>
       <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
       <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 정책서 올리기</a>
@@ -5210,21 +5213,21 @@ body.master-on #modeBar{display:none !important}
     <div class="lead-stats" id="partnerKpi"></div>
     <p class="ag-note" id="partnerBoardNote"></p>
     <div class="ag-list" id="partnerLeadList"></div>
-    <!-- ① 상부점 정산서 업로드 창 (정책서 창과 따로 분리) -->
-    <section class="sdz-card" id="partnerSettleCard" aria-label="상부점 정산서 업로드">
+    <!-- ① 파트너 정산서 업로드 창 (정책서 창과 따로 분리) -->
+    <section class="sdz-card" id="partnerSettleCard" aria-label="파트너 정산서 업로드">
       <div class="sdz-head">
         <div>
           <p class="sdz-kicker">① 정산서 제출</p>
           <h3 class="fee-title">정산서 업로드 창</h3>
-          <p class="fee-desc">정산서 파일을 올리고 <b>공급가·세금유형·기지급액</b>을 넣으면 <b>총 정산금과 잔여 미지급금</b>이 바로 계산됩니다. 올리면 <b>본사(관리자)로 제출 요약이 전송</b>되고, 거래명세표(PDF·엑셀 파일)도 이 자리에서 받을 수 있습니다.</p>
+          <p class="fee-desc">정산서 파일을 올리고 <b>정산 금액(공급가)·세금 유형·이미 받은 금액(기지급액)</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산됩니다. 올리면 <b>본사로 제출 요약이 전송</b>되고, 거래명세표(PDF·엑셀 파일)도 이 자리에서 받을 수 있습니다.</p>
         </div>
         <span class="fee-badge" id="partnerSettleBadge">보관 0건</span>
       </div>
       <div class="settle-dock" id="partnerSettleDock"></div>
     </section>
 
-    <!-- ② 상부점 수수료 정책서 업로드 창 -->
-    <section class="fee-panel" id="partnerFeePanel" aria-label="상부점 수수료 정책서 업로드">
+    <!-- ② 파트너 수수료 정책서 업로드 창 -->
+    <section class="fee-panel" id="partnerFeePanel" aria-label="파트너 수수료 정책서 업로드">
       <div class="fee-head">
         <div>
           <p class="fee-kicker">② 정책서 제출</p>
@@ -5251,7 +5254,7 @@ body.master-on #modeBar{display:none !important}
       <div class="fee-docs" id="partnerFeeDocs"></div>
     </section>
 
-    <!-- 📋 파트너 직원 권한 관리 — 파트너 대표(상부점 계정) 또는 마스터만 보입니다 -->
+    <!-- 📋 파트너 직원 권한 관리 — 파트너 대표 또는 마스터만 보입니다 -->
     <section class="sdz-card" id="partnerStaffCard" hidden aria-label="파트너 직원 권한 관리">
       <div class="sdz-head">
         <div>
@@ -5261,7 +5264,7 @@ body.master-on #modeBar{display:none !important}
         </div>
         <span class="fee-badge" id="partnerStaffBadge">0명</span>
       </div>
-      <label class="admin-field" id="partnerStaffTargetWrap" hidden><span>직원을 등록할 파트너(상부점) *</span><select id="partnerStaffTarget"></select></label>
+      <label class="admin-field" id="partnerStaffTargetWrap" hidden><span>직원을 등록할 파트너 *</span><select id="partnerStaffTarget"></select></label>
       <div class="admin-grid">
         <label class="admin-field col"><span>직원 이름 * (띄어쓰기 없이)</span><input type="text" id="pstaffName" autocomplete="off" placeholder="예: 김정산"></label>
         <label class="admin-field col"><span>직무명</span><input type="text" id="pstaffRole" list="pstaffRoleList" placeholder="예: 정산담당"></label>
@@ -5419,7 +5422,7 @@ body.master-on #modeBar{display:none !important}
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
   <div class="wrap">
-    <!-- 2026.12.12 · 협력점(하부점) 업무 탭 — 협력점 모드에서만 보이고, 한 번에 한 화면만 표시합니다(스크롤 점프 없음) -->
+    <!-- 2026.12.12 · 협력점 업무 탭 — 협력점 모드에서만 보이고, 한 번에 한 화면만 표시합니다(스크롤 점프 없음) -->
     <div class="staff-tabbar" id="staffTabbar" role="tablist" aria-label="협력점 업무 네 가지">
       <button type="button" role="tab" class="stb-btn" data-staff-view="quote" aria-selected="true" aria-controls="calcShell"><em>①</em>견적서 만들기</button>
       <button type="button" role="tab" class="stb-btn" data-staff-view="lead" aria-selected="false" aria-controls="staffLead"><em>②</em>계약 접수</button>
@@ -5427,6 +5430,27 @@ body.master-on #modeBar{display:none !important}
       <button type="button" role="tab" class="stb-btn" data-staff-view="docs" aria-selected="false" aria-controls="staffNotice"><em>④</em>서식·안내문</button>
     </div>
     <p class="staff-flow-note" id="staffFlowNote">견적서를 작성한 뒤 <b>② 계약 접수</b>를 진행하세요.</p>
+    <!-- 📖 협력점 사용 설명서 — 협력점(work-sales) 화면에서만 보입니다 (고객·파트너·본사 화면 비노출) -->
+    <details class="admin-group admin-guide" id="staffGuide">
+      <summary>📖 협력점 사용 설명서 (자세히 보기)</summary>
+      <div class="admin-guide-body">
+        <p class="admin-guide-lead">처음 쓰시는 협력점도 아래 네 단계만 따라 하면 됩니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
+        <ol class="admin-guide-list">
+          <li><b>① 견적서 만들기</b>
+            <p>맨 위 <b>① 견적서 만들기</b>에서 세대 수·속도·TV 조건만 고르면 통신사별 월 요금이 바로 나옵니다. 마음에 드는 조건은 견적서로 저장해 고객에게 그대로 보낼 수 있습니다.</p>
+          </li>
+          <li><b>② 계약 접수</b>
+            <p>계약이 성사되면 <b>② 계약 접수</b>에서 고객 정보·건물명·입주자 메모를 넣어 접수합니다. 내 협력점 이름과 연락처는 자동으로 들어갑니다. 잘못 올린 건은 목록에서 사유를 남기고 취소할 수 있습니다.</p>
+          </li>
+          <li><b>③ 진행·정산 확인</b>
+            <p><b>③ 진행·정산</b>에서 본사와 파트너가 올리는 ① 서류접수 → ⑦ 개통완료 단계와 <b>개통 예정일</b>, 내 예상 마진·정산 상태를 실시간으로 확인합니다. 궁금한 점은 <b>협력점 AI 어드바이저</b>에게 바로 물어보세요.</p>
+          </li>
+          <li><b>④ 서식·안내문 출력</b>
+            <p><b>④ 서식·안내문</b>에서 계약서·구비서류를 내려받고, 세입자 개통안내문은 PNG로 저장하거나 인쇄해 바로 돌릴 수 있습니다. 안내문에는 내 협력점 연락처가 자동으로 들어갑니다.</p>
+          </li>
+        </ol>
+      </div>
+    </details>
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
@@ -6242,31 +6266,6 @@ body.master-on #modeBar{display:none !important}
         <p class="notice-note">입력한 호실·연락처 설정은 이 브라우저에만 저장되며, 발송은 협력점 휴대폰에서 직접 확인 후 진행해 주세요.</p>
         <div class="copy-box" id="noticeCopyBox" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
       </div>
-      <!-- 📖 협력점(하부점) 사용 설명서 — 협력점 보드 안에서만 보입니다 (고객·상부점 화면 비노출) -->
-      <details class="admin-group admin-guide" id="staffGuide" hidden>
-        <summary>📖 협력점 사용 설명서 (자세히 보기)</summary>
-        <div class="admin-guide-body">
-          <p class="admin-guide-lead">처음 쓰시는 협력점도 아래 순서대로만 따라 하시면 됩니다. 필요한 항목을 눌러 펼쳐 보세요.</p>
-          <ol class="admin-guide-list">
-            <li><b>① 견적서 만들기 (계약 전)</b>
-              <p>맨 위 <b>① 견적서 만들기</b>를 누르고 요금 계산기에 호실 수와 상품을 넣으면 요금과 내 수수료가 바로 나옵니다. 영업 전에 [통신사별 설치가능지역 조회]로 설치 가능 여부를 먼저 확인하세요.</p>
-            </li>
-            <li><b>② 계약 접수</b>
-              <p>계약이 끝나면 <b>② 계약 접수</b>를 누릅니다. 내 계정의 협력점 이름·소속은 자동으로 채워지고, ①에서 맞춰 둔 통신사·상품·요금이 있으면 한 번만 가져옵니다. ②에서 상품을 바꾸면 이 접수만 다시 계산되고 ① 계산기는 그대로입니다. 고객·주소를 넣고 <b>데이터 카메라(타임스탬프)</b>로 찍은 우편함·단자함·도로명주소·건물 전경 사진을 첨부해 저장합니다. (공동명의 건물은 위임장·인감/본인서명사실확인서 필수, 고객 사은품은 해당 통신사가 고객 계좌로 직접 입금)</p>
-            </li>
-            <li><b>③ 진행·정산 확인</b>
-              <p>[협력점 정산 현황]에서 ① 서류접수 → ⑦ 개통완료 7단계를 확인합니다. 정산 대상이 되면 <b>[계산서/3.3% 발행요청]</b>을 누르고, 본사가 송금 후 <b>입금완료</b>를 찍어 주면 내 화면에서도 바로 확인됩니다.</p>
-              <p><b>완료 후 30일이 지난 건은 목록에서 자동 정리</b>되고, 모든 자료는 본사에 안전하게 보관됩니다.</p>
-            </li>
-            <li><b>④ 서식·안내문</b>
-              <p>맨 위 <b>④ 서식·안내문</b>에서 [계약서·서식](통신사·상품·가입유형별 최신 계약서·신청서), [내 위탁계약서 PDF 저장/인쇄], [세입자 안내문](건물명·설치일을 넣으면 안내문과 문자 문구가 바로 만들어집니다)을 씁니다.</p>
-            </li>
-            <li><b>도움 · 협력점 AI 어드바이저 활용법</b>
-              <p>[협력점 AI 어드바이저]에 “원룸 22실 가입 조건 알려 줘”처럼 편하게 물어보면 <b>보증보험·세대수 제한·가입 조건, 서류 체크</b>까지 바로 대화로 답해 줍니다.</p>
-            </li>
-          </ol>
-        </div>
-      </details>
       <div class="role-ai" id="staffAi">
         <div class="role-ai-head">
           <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
@@ -6603,7 +6602,7 @@ body.master-on #modeBar{display:none !important}
       <!-- 1e) 기업·브랜드 제휴 문의 (B2B) -->
       <div class="admin-pane" id="adminPaneInquiry" data-admin-pane="inquiry" hidden>
         <p class="admin-desc">
-          고객 랜딩의 <b>기업·브랜드 제휴 문의</b>로 들어온 제안입니다. 가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅을 구분해 관리합니다.
+          고객 랜딩의 <b>기업·브랜드 제휴 문의</b>로 들어온 제안입니다. 가전·단말 결합, 대량·기업 공급, 파트너·대리점 제휴, 공동 마케팅을 구분해 관리합니다.
           상태를 바꾸면 바로 저장되고, <b>CSV</b>로 내보낼 수 있습니다.
         </p>
         <div class="up-tools">
@@ -7071,11 +7070,11 @@ body.master-on #modeBar{display:none !important}
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
-      <p class="pin-hint" id="agencyPickHint">대표 마스터 코드로 입장합니다. 어느 상부점(파트너)으로 들어갈지 선택하세요.</p>
-      <label class="lead-field" style="margin-top:8px"><span>상부점(파트너) 선택 *</span>
+      <p class="pin-hint" id="agencyPickHint">대표 마스터 코드로 입장합니다. 어느 파트너로 들어갈지 선택하세요.</p>
+      <label class="lead-field" style="margin-top:8px"><span>파트너 선택 *</span>
         <select id="agencyPickSelect"></select></label>
       <p class="pin-err" id="agencyPinErr" role="alert"></p>
-      <button type="button" class="btn btn-solid" id="agencyPickGo">이 상부점으로 입장</button>
+      <button type="button" class="btn btn-solid" id="agencyPickGo">이 파트너로 입장</button>
       <button type="button" class="rep-apply-link" id="agencyBackLogin">이전 화면으로</button>
     </div>
 
@@ -7344,7 +7343,7 @@ body.master-on #modeBar{display:none !important}
     <button type="button" class="modal-x" data-bizp-close aria-label="닫기">×</button>
     <p class="modal-kicker">B2B 제휴</p>
     <h2 id="bizpTitle">기업·브랜드 제휴 문의</h2>
-    <p class="modal-desc">가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다. 담당자가 확인 후 연락드립니다.</p>
+    <p class="modal-desc">가전·단말 결합, 대량·기업 공급, 파트너·대리점 제휴, 공동 마케팅까지 검토합니다. 담당자가 확인 후 연락드립니다.</p>
     <form id="bizpForm" novalidate>
       <label class="lead-field"><span>기업 / 기관명 *</span><input type="text" id="bizpCompany" autocomplete="organization" placeholder="예: LG전자 · OO프랜차이즈 본사"></label>
       <label class="lead-field"><span>담당자 성함 / 직책</span><input type="text" id="bizpContact" autocomplete="name" placeholder="예: 김OO 팀장"></label>
@@ -7354,7 +7353,7 @@ body.master-on #modeBar{display:none !important}
         <select id="bizpType">
           <option value="가전·단말 결합 제휴">가전·단말 결합 제휴</option>
           <option value="대량·기업 공급">대량·기업 공급</option>
-          <option value="상부점·대리점 제휴">상부점·대리점 제휴</option>
+          <option value="파트너·대리점 제휴">파트너·대리점 제휴</option>
           <option value="공동 마케팅·기타">공동 마케팅·기타</option>
         </select>
       </label>
@@ -8116,7 +8115,7 @@ body.master-on #modeBar{display:none !important}
     else { try { adminChimeInit(); } catch (e) {} }
   }
 
-  /* 본사·협력점·상부점이 여러 곳에서 동시에 체크해도 새로고침 없이 실시간 동기화 (20초 간격) */
+  /* 본사·협력점·파트너가 여러 곳에서 동시에 체크해도 새로고침 없이 실시간 동기화 (20초 간격) */
   if (typeof window !== "undefined" && typeof setInterval === "function" && !window.__hsdbLiveSyncTimer) {
     window.__hsdbLiveSyncTimer = setInterval(function () {
       try {
@@ -8206,7 +8205,7 @@ body.master-on #modeBar{display:none !important}
   /* 서버(sales_partners) → 화면 협력점 명단
      2026-12-13 : 사이트에서 바로 들어온 회원가입 신청(status=pending)이
      본사 [협력점 관리] 탭의 '승인 대기' 목록에 뜨게 합니다. */
-  /* 화면 파트너(상부점) → 서버 sales_partners(kind='agency')
+  /* 화면 파트너 → 서버 sales_partners(kind='agency')
      · 파트너가 자기 직원에게 권한을 나눠 주려면 파트너 계정이 서버에 있어야 합니다
      · site_id 또는 이름으로 이미 있는 행은 그 행을 갱신하고, 없으면 새로 만듭니다 */
   var AGENCY_SYNC_LOCK = false;
@@ -8302,7 +8301,7 @@ body.master-on #modeBar{display:none !important}
     return true;
   }
 
-  /* 로컬 협력점·상부점 계정 → 서버 (코드는 해시로만 저장됩니다) */
+  /* 로컬 협력점·파트너 계정 → 서버 (코드는 해시로만 저장됩니다) */
   function hsdbPushPartners() {
     if (!hsdbHasSession()) { hsdbSetMsg("로그인 후 사용할 수 있습니다."); return false; }
     var rows = [];
@@ -11271,7 +11270,7 @@ body.master-on #modeBar{display:none !important}
      접속코드 — 이름 + 고유코드 매칭 · 역할별 창 분리
      · 대표 마스터 코드: 세 창 모두에서 이름 없이 입장 · 본사 전 업무
      · 본사 정산 코드: 본사 창에서만 · 접수·정산 업무만 (서버가 이름과 함께 확인)
-     · 협력점 고유코드 → 협력점 창 · 상부점 고유코드 → 파트너 창 · 직원 고유코드 → 관리자 창
+     · 협력점 고유코드 → 협력점 창 · 파트너 고유코드 → 파트너 창 · 직원 고유코드 → 관리자 창
      · 모든 개별 코드는 서로 겹치지 않습니다(codeTaken).
      ============================================================ */
   function normName(s) {
@@ -11345,7 +11344,7 @@ body.master-on #modeBar{display:none !important}
     var st = staffByCode(c);
     if (st && !(skip.type === "staff" && skip.id === st.id)) return "직원 " + st.name;
     var u = upstreamByCode(c);
-    if (u && !(skip.type === "upstream" && skip.id === u.id)) return "상부점 " + u.name;
+    if (u && !(skip.type === "upstream" && skip.id === u.id)) return "파트너 " + u.name;
     return "";
   }
 
@@ -11379,7 +11378,7 @@ body.master-on #modeBar{display:none !important}
       return true;
     }
     if (role === "agency") {
-      /* 마스터: 등록된 상부점이 없어도 파트너 화면으로 바로 입장 */
+      /* 마스터: 등록된 파트너가 없어도 파트너 화면으로 바로 입장 */
       if (!UPSTREAMS.length) { setActiveAgency(null); }
       else if (UPSTREAMS.length > 1) return promptAgencyPick("master");
       else setActiveAgency(UPSTREAMS[0].id);
@@ -11411,7 +11410,7 @@ body.master-on #modeBar{display:none !important}
 
   function enterSalesByNameCode(v, typedName) {
     if (staffByCode(v)) { pinError("직원(관리자) 고유코드는 관리자 입장 창에서만 쓸 수 있습니다."); return false; }
-    if (upstreamByCode(v)) { pinError("상부점 고유코드는 파트너 입장 창에서만 쓸 수 있습니다."); return false; }
+    if (upstreamByCode(v)) { pinError("파트너 고유코드는 파트너 입장 창에서만 쓸 수 있습니다."); return false; }
     if (agencyPinMatches(v)) { pinError("파트너 공용 코드는 파트너 입장 창에서만 쓸 수 있습니다."); return false; }
     if (pinMatches("sales", v)) {
       if (!masterSalesPinAllowed()) {
@@ -11449,7 +11448,7 @@ body.master-on #modeBar{display:none !important}
     if (partnerByCode(v)) { pinError("협력점 고유코드는 협력점 입장 창에서만 쓸 수 있습니다."); return false; }
     if (pinMatches("sales", v)) { pinError("협력점 공용 코드는 협력점 입장 창에서만 쓸 수 있습니다."); return false; }
     if (agencyPinMatches(v)) {
-      if (!UPSTREAMS.length) { pinError("등록된 상부점(파트너)이 없습니다. 관리자에게 등록을 요청하세요."); return false; }
+      if (!UPSTREAMS.length) { pinError("등록된 파트너가 없습니다. 본사에 등록을 요청하세요."); return false; }
       if (UPSTREAMS.length > 1) return promptAgencyPick("shared");
       setActiveAgency(UPSTREAMS[0].id);
       var okS = enterAgencyMode();
@@ -11457,10 +11456,10 @@ body.master-on #modeBar{display:none !important}
       return okS;
     }
     var u = upstreamByCode(v);
-    if (!u) { pinError("등록되지 않은 상부점 고유코드입니다. 본사에 코드를 확인하세요."); return false; }
+    if (!u) { pinError("등록되지 않은 파트너 고유코드입니다. 본사에 코드를 확인하세요."); return false; }
     if (!typedName) { pinError("등록한 성함(업체명)을 함께 입력해 주세요."); return false; }
     if (!nameMatches(typedName, u.name) && !nameMatches(typedName, u.contact)) {
-      pinError("상부점 이름과 고유코드가 일치하지 않습니다.");
+      pinError("파트너 이름과 고유코드가 일치하지 않습니다.");
       return false;
     }
     setActiveAgency(u.id);
@@ -11924,7 +11923,7 @@ body.master-on #modeBar{display:none !important}
       try { updateAdminNewBadge(); } catch (eN) {}
       try { hsdbPullExpiryAlerts(true); } catch (eEx) {}
     }
-    /* 협력점(하부점) 화면 진입 시에도 본인 접수·6단계 진행상황을 서버에서 바로 당겨옵니다 */
+    /* 협력점 화면 진입 시에도 본인 접수·6단계 진행상황을 서버에서 바로 당겨옵니다 */
     if (m === "sales") {
       try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eS) {}
     }
@@ -12150,7 +12149,7 @@ body.master-on #modeBar{display:none !important}
 
   function syncStaffTabbar() {
     if (document.body && document.body.classList) {
-      /* 2026.12.13 · staff-view-* 는 협력점(하부점) 화면에서만 붙입니다. 고객·파트너·본사 화면에는 남기지 않습니다. */
+      /* 2026.12.13 · staff-view-* 는 협력점 화면에서만 붙입니다. 고객·파트너·본사 화면에는 남기지 않습니다. */
       var salesView = document.body.classList.contains("work-sales");
       STAFF_VIEW_KEYS.forEach(function (k) {
         document.body.classList.toggle("staff-view-" + k, salesView && k === STAFF_VIEW);
@@ -13102,7 +13101,7 @@ body.master-on #modeBar{display:none !important}
     renderSoho();
   }
 
-  /* 시작 시 코드 정리 — 협력점·직원·상부점 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
+  /* 시작 시 코드 정리 — 협력점·직원·파트너 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
      (마스터·본사 정산·1225·8859 같은 코드는 codeTaken이 먼저 막습니다) */
   function repairDuplicateCodes() {
     var seen = {};
@@ -15483,7 +15482,7 @@ body.master-on #modeBar{display:none !important}
   }
 
   /* ============================================================
-     하부점(협력점) 목록 자동 정리 — 개통·정산이 끝난 건은 완료 후
+     협력점 목록 자동 정리 — 개통·정산이 끝난 건은 완료 후
      30일이 지나면 협력점 목록에서만 감춥니다. (2026-12-10 이한성 요청)
      · LEADS 배열 · 서버(Supabase) · 본사 보드 · 약정만료 · 통계에는
        그대로 영구 보관합니다. 데이터는 절대 지우지 않습니다.
@@ -15567,9 +15566,9 @@ body.master-on #modeBar{display:none !important}
     return LEADS.filter(function (l) {
       if (LEAD_FILTER !== "all" && l.agentName !== LEAD_FILTER) return false;
       if (LEAD_GROUP_FILTER !== "all" && leadGroupOf(l) !== LEAD_GROUP_FILTER) return false;
-      /* 취소된 접수는 하부점 목록에서 숨김 (본사는 [취소] 필터에서 기록 확인) */
+      /* 취소된 접수는 협력점 목록에서 숨김 (본사는 [취소] 필터에서 기록 확인) */
       if (MODE === "sales" && l.status === "cancelled" && !window.__LEAD_SHOW_CANCELLED) return false;
-      /* 하부점 화면에서만 완료 30일 경과 건을 제외 (본사·파트너는 전체 보관) */
+      /* 협력점 화면에서만 완료 30일 경과 건을 제외 (본사·파트너는 전체 보관) */
       if (!includeArchived && MODE === "sales" && leadArchivedForPartner(l)) return false;
       return true;
     });
@@ -15900,13 +15899,13 @@ body.master-on #modeBar{display:none !important}
 
   /* ============================================================
      접수 취소(사유 필수 · 본사 기록 보존) + 본사 전용 완전 삭제
-     · 하부점·상부점: 자기 접수만 취소, 취소하면 내 목록에서 숨김
+     · 협력점·파트너: 자기 접수만 취소, 취소하면 내 목록에서 숨김
      · 본사: 취소 사유·취소자·시각이 기록으로 남고 [취소] 필터에서 확인
      ============================================================ */
   var LEAD_CANCEL_QUICK = ["고객 단순 변심", "타사 개통", "조건 불일치", "연락 두절", "중복 접수", "테스트 접수"];
   var LEAD_CANCEL_ROLE_LABEL = {
     admin: "본사", admin_settle: "본사(정산)", staff: "본사 직원",
-    agency: "상부점(파트너)", pstaff: "상부점 직원", partner: "하부점(협력점)", sales: "하부점(협력점)"
+    agency: "파트너", pstaff: "파트너 직원", partner: "협력점", sales: "협력점"
   };
 
   function kstNowLabel() {
@@ -16487,7 +16486,7 @@ body.master-on #modeBar{display:none !important}
         if (res && res.ok) okCnt++;
         if (done === items.length) {
           if (okCnt > 0) {
-            toast(shareToUpstream ? ("상부점 전달 서류 " + okCnt + "건 저장 완료") : ("가입서류 " + okCnt + "건 서버 저장 완료"));
+            toast(shareToUpstream ? ("파트너 전달 서류 " + okCnt + "건 저장 완료") : ("가입서류 " + okCnt + "건 서버 저장 완료"));
             hsdbPullDocCounts();
           }
           if (cb) cb(okCnt);
@@ -16506,9 +16505,9 @@ body.master-on #modeBar{display:none !important}
     ov.style.display = "flex";
     ov.innerHTML =
       '<div class="modal-card" style="max-width:580px;width:92%;max-height:86vh;overflow:auto">' +
-        '<div class="modal-head"><h3>' + (isAgencyView ? '📥 상부점 가입서류 · 현장 사진 다운로드' : (isAdminView ? '📎 하부 서류 확인 · 다운 · 상부점 전달' : '📎 고객 가입서류 · 현장 사진')) + '</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
+        '<div class="modal-head"><h3>' + (isAgencyView ? '📥 파트너 가입서류 · 현장 사진 다운로드' : (isAdminView ? '📎 하부 서류 확인 · 다운 · 상부점 전달' : '📎 고객 가입서류 · 현장 사진')) + '</h3><button type="button" class="modal-x" id="leadDocsClose" aria-label="닫기">×</button></div>' +
         '<p class="admin-note" style="margin:4px 0 8px;line-height:1.5">' + (isAgencyView
-          ? '본사에서 확인 후 상부점으로 전달한 가입서류·현장 사진입니다. 아래에서 미리보기 후 <b>[내려받기]</b>로 바로 저장할 수 있습니다.'
+          ? '본사에서 확인 후 파트너로 전달한 가입서류·현장 사진입니다. 아래에서 미리보기 후 <b>[내려받기]</b>로 바로 저장할 수 있습니다.'
           : (isAdminView
             ? '하부점에서 올린 서류를 미리보기·다운로드로 확인한 뒤, <b>[📤 상부점으로 전달]</b>을 누르거나 아래에서 상부점 전달용 파일을 직접 올려 주세요.'
             : '필수: 필요서류 · 우편함 · 단자함 내·외 · 건물 도로명주소 · 건물 전경 사진<br><b>📋 등기부상 공동명의 건물: 인감증명서(또는 본인서명사실확인서) + 위임장 필수</b><br><b>📸 데이터 카메라(타임스탬프)로 시간·날짜·주소가 찍히게 촬영 필수</b><br>※ 우편함과 셋탑 개수가 다르거나 한 호실 2대 설치 시 [기타]로 세대 호실·셋탑 설치 방 사진을 올려 주세요.')) + '</p>' +
@@ -16560,7 +16559,7 @@ body.master-on #modeBar{display:none !important}
         var shareWrap = $("leadModalShareAllWrap");
         if (shareWrap) shareWrap.style.display = (isAdminView && rows.some(function (x) { return !x.share_to_upstream; })) ? "block" : "none";
         if (!rows.length) {
-          body.innerHTML = '<p class="admin-note">' + (isAgencyView ? '아직 본사에서 상부점으로 전달한 가입서류가 없습니다.' : '아직 등록된 가입서류가 없습니다. 위 버튼으로 사진이나 PDF를 올려 주세요.') + '</p>';
+          body.innerHTML = '<p class="admin-note">' + (isAgencyView ? '아직 본사에서 파트너로 전달한 가입서류가 없습니다.' : '아직 등록된 가입서류가 없습니다. 위 버튼으로 사진이나 PDF를 올려 주세요.') + '</p>';
           return;
         }
         body.innerHTML = rows.map(function (r) {
@@ -16910,7 +16909,7 @@ body.master-on #modeBar{display:none !important}
     return genUniqueCode(4);
   }
 
-  /* 접속코드 재부여(재발급) — 다른 협력점·상부점·직원·마스터 코드와 겹치지 않게 */
+  /* 접속코드 재부여(재발급) — 다른 협력점·파트너·직원·마스터 코드와 겹치지 않게 */
   function regenPartnerCode(id) {
     var p = partnerById(id);
     if (!p) return { ok: false, msg: "협력점을 찾지 못했습니다." };
@@ -21803,7 +21802,7 @@ body.master-on #modeBar{display:none !important}
     });
   }
 
-  /* ---------- 하부점(협력점): 정산서 다운로드 창 ---------- */
+  /* ---------- 협력점: 정산서 다운로드 창 ---------- */
   function renderSalesSettleDock() {
     var box = $("salesSettleDock");
     if (!box) return 0;
@@ -21841,7 +21840,7 @@ body.master-on #modeBar{display:none !important}
     return 1;
   }
 
-  /* ---------- 상부점(파트너): 정산서 업로드 창 ---------- */
+  /* ---------- 파트너: 정산서 업로드 창 ---------- */
   function partnerSettleCalcNow() {
     var c = settleCalcOf(
       $("psdSupply") ? $("psdSupply").value : 0,
@@ -21900,7 +21899,7 @@ body.master-on #modeBar{display:none !important}
     return { ok: true };
   }
 
-  /* 파트너 코드가 없어도(마스터·미선택·상부점 0건) 정산서를 올릴 상부점을 정해 둡니다 */
+  /* 파트너 코드가 없어도(마스터·미선택·파트너 0건) 정산서를 올릴 파트너를 정해 둡니다 */
   var PSD_OWNER_ID = "";
   function partnerSettleOwner() {
     var ag = currentAgency();
@@ -21912,7 +21911,7 @@ body.master-on #modeBar{display:none !important}
     }
     if (ups.length) { PSD_OWNER_ID = String(ups[0].id); return ups[0]; }
     PSD_OWNER_ID = "hq";
-    return { id: "hq", name: "본사(대표) 상부점", fallback: true };
+    return { id: "hq", name: "본사(대표)", fallback: true };
   }
 
   function renderPartnerSettleDock() {
@@ -21924,11 +21923,11 @@ body.master-on #modeBar{display:none !important}
     var ownerPick = "";
     if (!ag) {
       ownerPick = ups.length
-        ? '<div class="sd-owner"><label><span>정산서를 올릴 상부점</span><select id="psdOwner">' +
+        ? '<div class="sd-owner"><label><span>정산서를 올릴 파트너</span><select id="psdOwner">' +
             ups.map(function (u) {
-              return '<option value="' + esc(u.id) + '"' + (String(u.id) === String(owner.id) ? " selected" : "") + '>' + esc(u.name || "(상부점)") + '</option>';
+              return '<option value="' + esc(u.id) + '"' + (String(u.id) === String(owner.id) ? " selected" : "") + '>' + esc(u.name || "(파트너)") + '</option>';
             }).join("") + '</select></label></div>'
-        : '<p class="sd-note">올릴 상부점: <b>' + esc(owner.name) + '</b> · 등록된 상부점이 없어도 배정 건과 상관없이 바로 올릴 수 있습니다.</p>';
+        : '<p class="sd-note">올릴 파트너: <b>' + esc(owner.name) + '</b> · 등록된 파트너가 없어도 배정 건과 상관없이 바로 올릴 수 있습니다.</p>';
     }
     var list = ag ? agencyLeads() : LEADS.filter(function (l) { return String(l.upstreamId || "") === String(owner.id); });
     var opts = '<option value="">일반 정산서 (배정 건 없음)</option>' + list.map(function (l) {
@@ -21961,7 +21960,7 @@ body.master-on #modeBar{display:none !important}
       '</div>' +
       '<div class="sd-files"><b>내가 올린 정산서 보관함</b>' + settleDocListHtml("upstream", owner.id, 5, { preview: true, share: true }) + '</div>' +
       '<div class="sd-prev" data-settle-prevbox hidden></div>' +
-      '<p class="sd-note">올린 정산서는 서버에 보관되고, 접수 건을 고르면 그 건에도 첨부됩니다. 본사 [상부점 정산] 표와 같은 금액 기준으로 검증됩니다. 정산서는 본사 확인 후 세금계산서로 정리됩니다.</p>';
+      '<p class="sd-note">올린 정산서는 서버에 보관되고, 접수 건을 고르면 그 건에도 첨부됩니다. 본사와 같은 금액 기준으로 검증됩니다. 정산서는 본사 확인 후 세금계산서로 정리됩니다.</p>';
     wireSettleActions(box);
     wirePartnerSettleCalc();
     if ($("psdSave")) $("psdSave").addEventListener("click", savePartnerSettleDoc);
@@ -22402,9 +22401,9 @@ body.master-on #modeBar{display:none !important}
   }
 
   /* ============================================================
-     파트너(상부점) 직원 권한 관리 (2026-12-13)
+     파트너 직원 권한 관리 (2026-12-13)
      · 파트너 대표가 자기 직원에게 업무별 권한만 줍니다
-       (접수·개통 현황 / 정산·계산서·입금 / 정책·단가 / 상부점 AI)
+       (접수·개통 현황 / 정산·계산서·입금 / 정책·단가 / 파트너 AI)
      · 직원은 관계자 로그인에서 자기 이름+코드로 들어오면 허용한 칸만 열립니다
      · 서버: sales_partners(kind='staff', agency_ref=파트너 id) · 세션 역할 'pstaff'
      ============================================================ */
@@ -22512,7 +22511,7 @@ body.master-on #modeBar{display:none !important}
       code_reserved: "대표 마스터·본사 정산 코드는 직원 코드로 쓸 수 없습니다.",
       code_taken: "이미 다른 계정이 쓰는 코드입니다. 다른 번호로 정해 주세요.",
       tabs_required: "허용할 업무를 하나 이상 체크해 주세요.",
-      agency_required: "직원을 등록할 파트너(상부점)를 먼저 고르세요.",
+      agency_required: "직원을 등록할 파트너를 먼저 고르세요.",
       not_partner: "파트너 계정에서만 직원을 관리할 수 있습니다.",
       not_found: "직원 계정을 찾지 못했습니다.",
       forbidden: "권한이 없습니다."
@@ -22618,7 +22617,7 @@ body.master-on #modeBar{display:none !important}
     });
     if (!tabs.length) { pstaffMsg("허용할 업무를 하나 이상 체크해 주세요.", true); return { ok: false }; }
     var agency = HSDB.master ? String(PSTAFF_TARGET || "") : "";
-    if (HSDB.master && !agency) { pstaffMsg("직원을 등록할 파트너(상부점)를 고르세요.", true); return { ok: false }; }
+    if (HSDB.master && !agency) { pstaffMsg("직원을 등록할 파트너를 고르세요.", true); return { ok: false }; }
     if (code && codeTaken(code)) { pstaffMsg("이미 " + codeTaken(code) + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요.", true); return { ok: false }; }
     pstaffMsg("등록 중…");
     hsdbCall("hs_pstaff_save", { p_token: HSDB.token, p_row: {
@@ -22912,7 +22911,7 @@ body.master-on #modeBar{display:none !important}
     return true;
   }
 
-  /* 8859 확인 후 파트너가 여러 곳이면 어느 상부점인지 고르게 합니다. */
+  /* 8859 확인 후 파트너가 여러 곳이면 어느 파트너인지 고르게 합니다. */
   function promptAgencyPick(reason) {
     PIN_TARGET = "agency";
     fillAgencyPick();
@@ -22921,8 +22920,8 @@ body.master-on #modeBar{display:none !important}
     if ($("gateSignup")) $("gateSignup").hidden = true;
     if ($("gateTabs")) $("gateTabs").hidden = true;
     if ($("gateAgency")) $("gateAgency").hidden = false;
-    if ($("pinTitle")) $("pinTitle").textContent = "파트너(상부점) 입장";
-    if ($("pinDesc")) $("pinDesc").textContent = "대표 마스터 코드가 확인되었습니다. 들어갈 상부점을 선택하세요.";
+    if ($("pinTitle")) $("pinTitle").textContent = "파트너 입장";
+    if ($("pinDesc")) $("pinDesc").textContent = "대표 마스터 코드가 확인되었습니다. 들어갈 파트너를 선택하세요.";
     if ($("pinModal")) $("pinModal").hidden = false;
     document.body.classList.add("modal-open");
     return true;
@@ -22938,19 +22937,19 @@ body.master-on #modeBar{display:none !important}
   function fillAgencyPick() {
     var sel = $("agencyPickSelect");
     if (!sel) return;
-    var html = '<option value="">상부점 선택 (필수)</option>';
+    var html = '<option value="">파트너 선택 (필수)</option>';
     UPSTREAMS.forEach(function (u) {
       html += '<option value="' + esc(u.id) + '">' + esc(u.name + (u.carrier ? " · " + u.carrier : "") + (u.code ? " (코드 " + u.code + ")" : "")) + "</option>";
     });
     sel.innerHTML = html;
   }
 
-  /* 마스터 코드로 들어올 때 상부점 선택 후 입장 */
+  /* 마스터 코드로 들어올 때 파트너 선택 후 입장 */
   function confirmAgencyPick() {
     var sel = $("agencyPickSelect");
     var id = sel ? String(sel.value || "") : "";
-    if (!UPSTREAMS.length) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "등록된 상부점이 없습니다. 관리자에게 등록을 요청하세요."; return false; }
-    if (!id) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "상부점을 선택해 주세요."; return false; }
+    if (!UPSTREAMS.length) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "등록된 파트너가 없습니다. 본사에 등록을 요청하세요."; return false; }
+    if (!id) { if ($("agencyPinErr")) $("agencyPinErr").textContent = "파트너를 선택해 주세요."; return false; }
     setActiveAgency(id);
     return enterAgencyMode();
   }
@@ -23946,7 +23945,7 @@ body.master-on #modeBar{display:none !important}
 
   function setAgencyFeeItems(agencyId, items, meta) {
     var id = String(agencyId || "");
-    if (!id) return { ok: false, msg: "상부점을 먼저 선택해 주세요." };
+    if (!id) return { ok: false, msg: "파트너를 먼저 선택해 주세요." };
     meta = meta || {};
     var clean = (items instanceof Array ? items : []).map(normalizeFeeItem).filter(function (x) { return !!x.cat; });
     AGENCY_FEES.agencies[id] = {
@@ -23966,7 +23965,7 @@ body.master-on #modeBar{display:none !important}
 
   function clearAgencyFeeItems(agencyId) {
     var id = String(agencyId || "");
-    if (!id) return { ok: false, msg: "상부점을 먼저 선택해 주세요." };
+    if (!id) return { ok: false, msg: "파트너를 먼저 선택해 주세요." };
     delete AGENCY_FEES.agencies[id];
     persistAgencyFees();
     FEE_EDIT_ROWS = defaultFeeRows();
@@ -24023,7 +24022,7 @@ body.master-on #modeBar{display:none !important}
     var table = $("partnerFeeTable");
     if (!table) return 0;
     if (!ag) {
-      table.innerHTML = '<p class="fee-note">파트너(상부점)로 입장하면 수수료 단가를 제출할 수 있습니다.</p>';
+      table.innerHTML = '<p class="fee-note">파트너로 입장하면 수수료 단가를 제출할 수 있습니다.</p>';
       return 0;
     }
     if (FEE_EDIT_AGENCY !== ag.id) {
@@ -24141,7 +24140,7 @@ body.master-on #modeBar{display:none !important}
 
   function savePartnerFeeTable() {
     var ag = currentAgency();
-    if (!ag) return { ok: false, msg: "파트너(상부점)로 입장해 주세요." };
+    if (!ag) return { ok: false, msg: "파트너로 입장해 주세요." };
     var items = readFeeTableInputs();
     if (!items.length) return { ok: false, msg: "상품군과 수수료를 한 줄 이상 입력해 주세요." };
     setAgencyFeeItems(ag.id, items, { source: "manual", sourceName: "표 직접 입력" });
@@ -24181,7 +24180,7 @@ body.master-on #modeBar{display:none !important}
   /* 드래그 없이 파일 하나 → 저장까지 (테스트·버튼 양쪽에서 같은 경로) */
   function submitCommissionUpload(file, payload) {
     var ag = currentAgency();
-    if (!ag) return { ok: false, msg: "파트너(상부점)로 입장해 주세요." };
+    if (!ag) return { ok: false, msg: "파트너로 입장해 주세요." };
     var res = parseCommissionFile({
       name: (file && file.name) || (payload && payload.name) || "",
       base64: (payload && payload.base64) || "",
@@ -24754,7 +24753,7 @@ body.master-on #modeBar{display:none !important}
     return { ok: true, msg: s.name + " 계정을 삭제했습니다" };
   }
 
-  /* 직원·관리자 접속코드 재부여 — 마스터·협력점·상부점 코드와 겹치지 않게 */
+  /* 직원·관리자 접속코드 재부여 — 마스터·협력점·파트너 코드와 겹치지 않게 */
   function regenStaffCode(id) {
     var s = staffById(id);
     if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
@@ -25201,7 +25200,7 @@ body.master-on #modeBar{display:none !important}
   var BIZP_KEY = "hansung.quote.bizpartners.v1";
   var BIZP = [];
   var BIZP_FILTER = "all";
-  var BIZP_TYPES = ["가전·단말 결합 제휴", "대량·기업 공급", "상부점·대리점 제휴", "공동 마케팅·기타"];
+  var BIZP_TYPES = ["가전·단말 결합 제휴", "대량·기업 공급", "파트너·대리점 제휴", "공동 마케팅·기타"];
   var BIZP_STATUS = { review: "검토중", meeting: "미팅예정", done: "완료" };
 
   function loadBizPartners() {
@@ -25781,7 +25780,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T20:30:00+09:00";
+  var BUILD_VERSION = "2026-12-13T22:47:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -26666,7 +26665,7 @@ body.master-on #modeBar{display:none !important}
     syncCarrierProductUi();
   }
 
-  /* 상품명을 상부점 수수료 양식에 그대로 씁니다 */
+  /* 상품명을 파트너 수수료 양식에 그대로 씁니다 */
   function commissionTemplateCsvFull() {
     var head = ["상품군", "통신사", "상품명", "수수료(원)", "조건/비고"];
     var rows = [head];
@@ -31218,14 +31217,14 @@ body.master-on #modeBar{display:none !important}
      파트너 AI — 정산 금액·검수·단가 비교를 대화로 이어서.
      ============================================================ */
   /* ============================================================
-     파트너 AI — 상부점 정산 관점 (공급가·부가세·총 정산금·기입금·미수금·검수)
+     파트너 AI — 파트너 정산 관점 (공급가·부가세·총 정산금·기입금·미수금·검수)
      ============================================================ */
   function partnerSupplyText() {
     var up = { due: 0, left: 0, paid: 0 };
     try { up = upstreamSummary() || up; } catch (e) { up = { due: 0, left: 0, paid: 0 }; }
     var due = num(up.due), paid = num(up.paid);
     var vat = Math.round(due * 0.1);
-    return "상부점 정산 기준으로 보시면 이렇습니다.\n" +
+    return "파트너 정산 기준으로 보시면 이렇습니다.\n" +
       "· 공급가: 본사 단가표 기준으로 계산한 금액 — 정산서에 적는 금액\n" +
       "· 부가세: 공급가의 10% (세금계산서 발행분)\n" +
       "· 총 정산금 = 공급가 + 부가세\n" +
@@ -31293,7 +31292,7 @@ body.master-on #modeBar{display:none !important}
         due += num(st.expected);
         paidSum += num(st.paid);
       }
-      return "배정된 접수 " + rows.length + "건 기준\n· 본사 지급할 공급가 합계 " + won(due) + "\n· 기지급액 합계 " + won(paidSum) + "\n· 잔여 미지급금 " + won(Math.max(0, due - paidSum)) + "\n상부점 보드에서 건별로 바로 확인할 수 있습니다.";
+      return "배정된 접수 " + rows.length + "건 기준\n· 본사 지급할 공급가 합계 " + won(due) + "\n· 기지급액 합계 " + won(paidSum) + "\n· 잔여 미지급금 " + won(Math.max(0, due - paidSum)) + "\n파트너 보드에서 건별로 바로 확인할 수 있습니다.";
     }
 
     return "질문하신 내용을 바로 찾지 못했어요. 공급가·기지급액·잔여 미지급금 계산이나 배정 건의 정산서 검수처럼 구체적으로 말씀해 주시면 바로 확인해 드릴게요.";
@@ -31790,7 +31789,7 @@ body.master-on #modeBar{display:none !important}
     return { ok: true, lead: lead, date: clean };
   }
 
-  /* 진행바 — 하부점·관리자 목록 공통 */
+  /* 진행바 — 협력점·관리자 목록 공통 */
   function progressBarHtml(lead, opts) {
     opts = opts || {};
     var cur = progressCurrentStage(lead);
@@ -31810,7 +31809,7 @@ body.master-on #modeBar{display:none !important}
     return h;
   }
 
-  /* 단계 토글 — 상부점(파트너)·관리자 */
+  /* 단계 토글 — 파트너·관리자 */
   function progressToggleHtml(lead, opts) {
     opts = opts || {};
     var editable = !!opts.editable;
@@ -31878,7 +31877,7 @@ body.master-on #modeBar{display:none !important}
     return "sms:" + phone + "?body=" + encodeURIComponent(stageSmsBody(lead, stage));
   }
 
-  /* 단계 체크/해제 — 체크(ON) 시 하부점 알림 전송 */
+  /* 단계 체크/해제 — 체크(ON) 시 협력점 알림 전송 */
   function setProgressStage(leadId, key, on, by) {
     var lead = null;
     for (var i = 0; i < LEADS.length; i++) if (LEADS[i].id === leadId) { lead = LEADS[i]; break; }
@@ -31919,7 +31918,7 @@ body.master-on #modeBar{display:none !important}
     return "관리자";
   }
 
-  /* 상부점이 단계를 찍었을 때 화면 안내 + 하부점 문자 버튼 */
+  /* 파트너가 단계를 찍었을 때 화면 안내 + 협력점 문자 버튼 */
   var PROGRESS_ALERT = null;
   function renderProgressAlerts(lead, stage, on) {
     var box = $("progressAlert");
@@ -31932,11 +31931,11 @@ body.master-on #modeBar{display:none !important}
     box.innerHTML =
       '<div class="pa-head"><b>' + esc(stage.label) + '</b> 단계를 기록했습니다 · ' + progressDoneCount(lead) + '/' + PROGRESS_STAGES.length + '</div>' +
       '<p class="pa-sub">' + esc(lead.customerName || "고객") + " · " + esc(lead.detail || lead.carrier || "") + "</p>" +
-      '<p class="pa-sub">하부점: <b>' + esc(p ? p.name : (lead.agentName || "미지정")) + "</b>" +
+      '<p class="pa-sub">협력점: <b>' + esc(p ? p.name : (lead.agentName || "미지정")) + "</b>" +
         (phone ? " · " + esc(phone) : " · 연락처 없음") + "</p>" +
       (link
-        ? '<a class="sms-btn" id="progressAlertSms" href="' + esc(link) + '">하부점 문자 발송 (진행단계 자동입력)</a>'
-        : '<p class="pa-sub">하부점 연락처가 없어 문자 링크를 만들지 못했습니다. 협력점 관리에서 연락처를 확인하세요.</p>') +
+        ? '<a class="sms-btn" id="progressAlertSms" href="' + esc(link) + '">협력점 문자 발송 (진행단계 자동입력)</a>'
+        : '<p class="pa-sub">협력점 연락처가 없어 문자 링크를 만들지 못했습니다. 협력점 관리에서 연락처를 확인하세요.</p>') +
       '<button type="button" class="pa-close" id="progressAlertClose">닫기</button>';
     box.hidden = false;
     try { localizeRoleTerms(box); } catch (eLT3) {}
@@ -32132,14 +32131,14 @@ body.master-on #modeBar{display:none !important}
       key: "normal",
       label: "일반 조기해지 · 미납 · 정지 환수",
       badge: "A",
-      basis: "실사용 1년(365일) 이내 100% 환수 · 통신사 본사·상부점 정책 준용",
+      basis: "실사용 1년(365일) 이내 100% 환수 · 통신사 본사·파트너 정책 준용",
       items: [
         "<b>개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내</b> 해지·직권해지·장기정지: 지급 수수료 <b>100% 전액 환수</b>",
         "같은 기간 내 <b>요금제 하향</b>·<b>9개월 내 동일장소 해지</b>·<b>국가지원 요금감면 등록</b>도 <b>100% 전액 환수</b>",
         "<b>10개월 이내 무트래픽(허수개통)</b> 미소명: 수수료 <b>전액 환수</b> + 본사 패널티 실비 청구",
-        "통신사 본사·상부점 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다(위탁약정서에 명시)."
+        "통신사 본사·파트너 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다(위탁약정서에 명시)."
       ],
-      note: "1년 이내 100% 환수는 업계 관례입니다. 다만 귀책·기간과 무관한 일률적 전액 환수로 다투어지지 않도록, 가입 시 위탁약정서에 이 기준과 통신사 본사·상부점 정책 준용 조항을 구체적으로 적고 사전 서명·동의를 받아 둡니다."
+      note: "1년 이내 100% 환수는 업계 관례입니다. 다만 귀책·기간과 무관한 일률적 전액 환수로 다투어지지 않도록, 가입 시 위탁약정서에 이 기준과 통신사 본사·파트너 정책 준용 조항을 구체적으로 적고 사전 서명·동의를 받아 둡니다."
     },
     abnormal: {
       key: "abnormal",
@@ -33757,7 +33756,7 @@ body.master-on #modeBar{display:none !important}
   function leadTermForCsv(lead) { return leadContractYears(lead) + "년 약정"; }
 
   /* ============================================================
-     진행상태 · 약정기간 — 관리자/하부점/상부점 목록에 덧붙이기
+     진행상태 · 약정기간 — 관리자/협력점/파트너 목록에 덧붙이기
      (기존 렌더 함수는 그대로 두고, 렌더 뒤에 필요한 것만 붙입니다)
      ============================================================ */
   function decorateLeadRow(row, lead, opts) {
@@ -33868,13 +33867,13 @@ body.master-on #modeBar{display:none !important}
   /* ============================================================
      ⑦ 협력점 업무위탁 계약서 전문 · 자필 전자서명 · 서류 필수 검증
      ============================================================ */
-  var CONTRACT_VERSION = "2026-12-12 v2";
+  var CONTRACT_VERSION = "2026-12-13 v3";
   var CONTRACT_CLAUSES = [
     { no: "제1조 (목적)", body: "이 계약은 한성정보통신(서비스명: 견적왕, 이하 \"갑\")이 인터넷·TV·기업 회선 가입 영업을 개인사업자 또는 개인(이하 \"을\")에게 위탁하고, 을이 이에 따라 수행한 업무의 수수료 지급과 책임 범위를 정하는 것을 목적으로 합니다." },
     { no: "제2조 (위탁업무의 범위)", body: "① 을은 갑이 정한 상품(다회선·소호·오피스넷·기업)에 대해 고객 상담, 가입 접수, 구비서류 수집·전달, 설치 일정 조율, 개통 확인 및 사후 안내 업무를 수행합니다. ② 을은 갑의 사전 승인 없이 가격·사은품·위약금 대납 등 조건을 임의로 약속할 수 없습니다." },
-    { no: "제3조 (수수료 지급 기준)", body: "① 수수료는 상품·통신사별 단가표에 따르며 모두 부가세 별도입니다. ② 정산 시기(주정산·익월정산 등), 지급 기준 및 공제 항목은 각 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전)·상품·상부점의 정산 규율과 단가표 정책에 따르며, 정산 확정 시 3.3% 원천징수 또는 세금계산서 발행 중 을이 정한 방식으로 지급합니다. ③ 고객 지원금·구내공사비·본사 대면계약 차감은 지급 전에 상계합니다." },
-    { no: "제3조의2 (고객 사은품(지원금) — 통신사 직접 입금 원칙)", key: true, body: "① 고객에게 지급되는 사은품·현금 지원금(이하 \"고객 사은품\")은 각 해당 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전 등)의 기준에 따라 고객 본인 명의 계좌로 해당 통신사가 직접 입금하며, 갑은 고객 사은품을 대신 지급하지 않습니다. ② 을(하부점)은 갑이 정한 위탁 정산 수수료(마진)만 갑으로부터 정산받고, 고객 사은품은 을의 수수료·정산금에 포함되지 않습니다. ③ 을은 고객 사은품을 임의로 대리 수령·선지급·차감하거나 통신사 기준과 다른 금액을 허위로 구두 약속하는 행위를 할 수 없으며, 이를 위반한 경우 제4조의 환수와 제5조의 제재에 따라 기지급 수수료 반환·실손해 배상 및 사기·횡령·손해배상 등 민·형사상 책임을 집니다. ④ 을이 요청하는 경우 갑은 해당 통신사의 고객 사은품 지급 기준과 지급 여부 확인에 협조할 수 있습니다." },
-    { no: "제4조 (수수료 환수 — 1년 이내 100% · 미반환 시 지연손해금·강제집행)", key: true, body: "① 개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내에 해지·직권해지·장기정지가 발생하거나, 같은 기간 내 요금제 하향·9개월 내 동일장소 해지·국가지원 요금감면 등록이 확인되면 을이 지급받은 수수료 전액(100%)을 반환합니다. ② 통신사 본사 또는 상부점의 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다. ③ 반환금은 미지급 수수료와 상계할 수 있고, 환수금이 발생하면 차기 지급될 을의 정산 수수료에서 우선 상계(공제)하여 정산합니다. ④ 반환 기한 내 미반환 시 연 12%의 지연손해금 및 지급명령·강제집행(예금·채권 압류 등)에 소요되는 법적 비용을 을이 부담하며, 처음부터 반환 의사나 능력 없이 허위·편취 목적으로 수수료를 수령한 경우에는 제5조의 형사 책임을 집니다." },
+    { no: "제3조 (수수료 지급 기준)", body: "① 수수료는 상품·통신사별 단가표에 따르며 모두 부가세 별도입니다. ② 정산 시기(주정산·익월정산 등), 지급 기준 및 공제 항목은 각 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전)·상품·파트너의 정산 규율과 단가표 정책에 따르며, 정산 확정 시 3.3% 원천징수 또는 세금계산서 발행 중 을이 정한 방식으로 지급합니다. ③ 고객 지원금·구내공사비·본사 대면계약 차감은 지급 전에 상계합니다." },
+    { no: "제3조의2 (고객 사은품(지원금) — 통신사 직접 입금 원칙)", key: true, body: "① 고객에게 지급되는 사은품·현금 지원금(이하 \"고객 사은품\")은 각 해당 통신사(LG U+·SK브로드밴드·KT·KT스카이라이프·LG헬로비전 등)의 기준에 따라 고객 본인 명의 계좌로 해당 통신사가 직접 입금하며, 갑은 고객 사은품을 대신 지급하지 않습니다. ② 을(협력점)은 갑이 정한 위탁 정산 수수료(마진)만 갑으로부터 정산받고, 고객 사은품은 을의 수수료·정산금에 포함되지 않습니다. ③ 을은 고객 사은품을 임의로 대리 수령·선지급·차감하거나 통신사 기준과 다른 금액을 허위로 구두 약속하는 행위를 할 수 없으며, 이를 위반한 경우 제4조의 환수와 제5조의 제재에 따라 기지급 수수료 반환·실손해 배상 및 사기·횡령·손해배상 등 민·형사상 책임을 집니다. ④ 을이 요청하는 경우 갑은 해당 통신사의 고객 사은품 지급 기준과 지급 여부 확인에 협조할 수 있습니다." },
+    { no: "제4조 (수수료 환수 — 1년 이내 100% · 미반환 시 지연손해금·강제집행)", key: true, body: "① 개통일로부터 실사용 1년(365일, 이용정지 기간 제외) 이내에 해지·직권해지·장기정지가 발생하거나, 같은 기간 내 요금제 하향·9개월 내 동일장소 해지·국가지원 요금감면 등록이 확인되면 을이 지급받은 수수료 전액(100%)을 반환합니다. ② 통신사 본사 또는 파트너의 환수 정책이 이 기준보다 넓거나 무거운 경우 그 정책을 준용합니다. ③ 반환금은 미지급 수수료와 상계할 수 있고, 환수금이 발생하면 차기 지급될 을의 정산 수수료에서 우선 상계(공제)하여 정산합니다. ④ 반환 기한 내 미반환 시 연 12%의 지연손해금 및 지급명령·강제집행(예금·채권 압류 등)에 소요되는 법적 비용을 을이 부담하며, 처음부터 반환 의사나 능력 없이 허위·편취 목적으로 수수료를 수령한 경우에는 제5조의 형사 책임을 집니다." },
     { no: "제5조 (이상영업·명의도용·사은품 착복 제재 및 형사고소)", key: true, body: "① 명의도용, 고객 미동의·허위·유령호실 개통, 사은품·위약금 대납 허위약속, 고객 사은품 임의 수령·착복, 이중과금 유도 등이 적발되면 을은 기지급 수수료 전액을 반환하고, 갑이 부담한 통신사 패널티와 고객 피해보상금 등 실손해 전액을 배상합니다. ② 갑은 같은 위반에 대하여 지급 수수료의 2배에 해당하는 약정 위약벌을 청구할 수 있습니다. ③ 갑은 소명 요청일로부터 7일 이내 소명이 없으면 제재를 확정하고, 계약을 즉시 해지하며 영구 제명합니다. ④ 위 행위는 단순 채무불이행이 아닌 사기죄·횡령죄·사문서위조죄·업무방해죄에 해당할 수 있으므로, 갑은 즉시 수사기관 형사고소 및 지급명령·민사소송·강제집행 등 모든 법적 조치를 취할 수 있습니다." },
     { no: "제6조 (고객 개인정보 · 비밀유지)", body: "① 을은 업무 중 알게 된 고객의 이름·연락처·주민등록번호·계좌정보를 해당 가입 업무 외에 사용하거나 제3자에게 제공할 수 없습니다. ② 개인정보는 가입 완료 또는 위탁 종료 시 지체 없이 파기하며, 명의도용·유출이 발생하면 그로 인한 모든 손해를 배상합니다." },
     { no: "제7조 (손해배상·상계)", body: "을의 귀책사유로 갑 또는 고객에게 손해가 발생한 경우 을은 이를 배상하며, 갑은 미지급 수수료와 상계할 수 있습니다. 위약벌은 손해배상액의 예정과 별개로 청구될 수 있습니다." },
@@ -34906,7 +34905,7 @@ body.master-on #modeBar{display:none !important}
       getUpstreams: function () { return UPSTREAMS; },
       loadUpstreams: loadUpstreams,
       addUpstream: addUpstream,
-      /* 2026-12-13 · 파트너(상부점) 직원 권한 관리 */
+      /* 2026-12-13 · 파트너 직원 권한 관리 */
       partnerStaffOn: function () { return partnerStaffOn(); },
       getPstaff: function () { return PSTAFF ? JSON.parse(JSON.stringify(PSTAFF)) : null; },
       setPartnerStaff: setPartnerStaff,
@@ -35032,7 +35031,7 @@ body.master-on #modeBar{display:none !important}
       applyPolicyRates: applyPolicyRates,
       policyDocSummaryText: policyDocSummaryText,
       isWorkMode: function () { return MODE !== "customer"; },
-      /* 2026-12-09 상부점 수수료·물량·직원 권한·제휴 문의·배포 버전 */
+      /* 2026-12-09 파트너 수수료·물량·직원 권한·제휴 문의·배포 버전 */
       buildVersion: function () { return BUILD_VERSION; },
       buildNoticeSheetPngFile: buildNoticeSheetPngFile,
       noticeSheetNumbers: noticeSheetNumbers,
