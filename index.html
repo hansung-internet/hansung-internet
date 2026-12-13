@@ -5191,9 +5191,9 @@ body.master-on #modeBar{display:none !important}
           <li><b>② 건물마다 7단계 체크 · 개통일은 3~4일 전에 등록</b>
             <p>건물마다 ① 서류접수 → ⑦ 개통완료까지 단계를 누르면 체크됩니다. ⑥ 센터 일정이 정해지면 <b>개통하기 3~4일 전까지 개통 예정일을 달력에 꼭 넣어</b> 주세요. 협력점이 세입자에게 개통안내문을 미리 붙일 수 있게 함께 보입니다.</p>
           </li>
-          <li><b>③ 정산서 올리기 · 우리 회사 단가표 올리기</b>
+          <li><b>③ 정산서 올리기 · 수수료 단가표(정책서) 올리기</b>
             <p>① 정산서 올리기에서 정산서 파일과 <b>정산 금액(공급가)·세금 유형·이미 받은 금액(기지급액)</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 저절로 계산되어 본사로 넘어갑니다.</p>
-            <p>② 단가표 올리기에서 <b>우리 회사 수수료 단가표</b>(.xlsx·.csv·.json·PDF·사진)를 올리면 표에 자동으로 채워집니다.</p>
+            <p>② 단가표(정책서) 올리기에서 <b>우리 회사 수수료 단가표</b>(.xlsx·.csv·.json·PDF·사진)를 올리면 표에 자동으로 채워집니다.</p>
           </li>
           <li><b>④ 본사 계산서 확인 후 '입금완료' 누르기 · 파트너 AI</b>
             <p>정산서를 올리면 본사가 확인하고 <b>계산서 발행완료</b>를 눌러 줍니다. 파트너 화면에 발행완료가 뜨면 돈을 받은 뒤 <b>[💳 입금완료 찍기]</b>를 눌러 주세요. 모르는 것은 아래 <b>[파트너 AI 어드바이저]</b>에 편하게 물어보세요.</p>
@@ -5205,9 +5205,9 @@ body.master-on #modeBar{display:none !important}
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <p class="ag-note" id="partnerStaffNote" hidden></p>
     <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
-      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·7단계 체크</a>
+      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 내 건물·7단계 체크</a>
       <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
-      <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 정책서 올리기</a>
+      <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 단가표(정책서) 올리기</a>
       <a class="btn btn-outline btn-sm" href="#partnerAi">💬 파트너 AI 어드바이저</a>
     </div>
     <div class="lead-stats" id="partnerKpi"></div>
@@ -5230,15 +5230,15 @@ body.master-on #modeBar{display:none !important}
     <section class="fee-panel" id="partnerFeePanel" aria-label="파트너 수수료 정책서 업로드">
       <div class="fee-head">
         <div>
-          <p class="fee-kicker">② 정책서 제출</p>
-          <h3 class="fee-title">정책서 업로드 창 · 단가 제출</h3>
-          <p class="fee-desc">우리 회사에 지급하시는 <b>상품별 수수료 정책서</b>를 올려 주세요. 엑셀(<b>.xlsx</b>)·엑셀 파일·JSON은 바로 읽어 표에 채우고, <b>.xls·PDF·이미지</b>는 보관함에 그대로 저장해 두고 내려받을 수 있습니다. 올리면 본사(관리자)로 제출 내역이 전송됩니다.</p>
+          <p class="fee-kicker">② 단가표 제출</p>
+          <h3 class="fee-title">수수료 단가표(정책서) 올리기</h3>
+          <p class="fee-desc">우리 회사에 지급하시는 <b>상품별 수수료 단가표(정책서)</b>를 올려 주세요. 엑셀(<b>.xlsx</b>)·엑셀 파일·JSON은 바로 읽어 표에 채우고, <b>.xls·PDF·이미지</b>는 보관함에 그대로 저장해 두고 내려받을 수 있습니다. 올리면 본사(관리자)로 제출 내역이 전송됩니다.</p>
         </div>
         <span class="fee-badge" id="partnerFeeBadge">미제출</span>
       </div>
       <div class="fee-actions">
         <button type="button" class="btn btn-outline btn-sm" id="feeTemplateBtn">표준 수수료 양식 다운로드</button>
-        <label class="fee-file">정책서 올리기 (.xlsx · .csv · .json · .xls · .pdf · 이미지)
+        <label class="fee-file">단가표(정책서) 올리기 (.xlsx · .csv · .json · .xls · .pdf · 이미지)
           <input type="file" id="feeFile" accept=".xlsx,.xls,.csv,.json,.pdf,image/*,text/csv,application/json,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
         </label>
         <span class="fee-msg" id="partnerFeeMsg"></span>
@@ -21946,13 +21946,13 @@ body.master-on #modeBar{display:none !important}
       '<div class="sd-grid">' +
         '<label><span>① 연결할 접수 건</span><select id="psdLead">' + opts + '</select></label>' +
         '<label><span>② 정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="psdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
-        '<label><span>③ 공급가 (원)</span><input type="number" id="psdSupply" min="0" step="1000" inputmode="numeric" placeholder="예: 1200000"></label>' +
+        '<label><span>③ 정산 금액 (공급가, 원)</span><input type="number" id="psdSupply" min="0" step="1000" inputmode="numeric" placeholder="예: 1200000"></label>' +
         '<label><span>④ 세금유형</span><select id="psdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>⑤ 기지급액 (원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
+        '<label><span>⑤ 이미 받은 금액 (기지급액, 원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 올리고 본사 전달</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
-      '<p class="sd-note" id="psdMsg">공급가와 기지급액을 넣으면 <b>총 정산금·잔여 미지급금</b>이 바로 계산됩니다.</p>' +
+      '<p class="sd-note" id="psdMsg">정산 금액(공급가)과 이미 받은 금액(기지급액)을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산됩니다.</p>' +
       '<div class="sd-btns">' +
         '<button type="button" class="sd-btn" data-settle-statement="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 인쇄 · PDF</button>' +
         '<button type="button" class="sd-btn" data-settle-csv="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 엑셀 파일</button>' +
@@ -22413,7 +22413,7 @@ body.master-on #modeBar{display:none !important}
   var PSTAFF_TARGET = "";
   var PSTAFF_LOAD_AT = 0, PSTAFF_LOAD_KEY = "";
   var PSTAFF_PERMS = [
-    { key: "leads", label: "접수·개통 현황", desc: "배정 개소·7단계 진행" },
+    { key: "leads", label: "접수·개통 현황", desc: "맡은 건물·7단계 진행" },
     { key: "settle", label: "정산·계산서·입금", desc: "정산서·금액·입금완료" },
     { key: "policy", label: "정책·단가", desc: "정책서 등록·수정" },
     { key: "ai", label: "AI 어드바이저", desc: "정산 금액 검수" }
@@ -22654,7 +22654,7 @@ body.master-on #modeBar{display:none !important}
     try { wirePartnerStaff(); } catch (eWS) {}
     if (!ag && !HSDB.master) {
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
-      if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
+      if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 본사에 파트너 등록을 요청하세요.</p>';
       if ($("partnerKpi")) $("partnerKpi").innerHTML = "";
       renderPartnerFeePanel();
       try { applyPartnerSectionPerms(); } catch (eP0) {}
@@ -22664,7 +22664,7 @@ body.master-on #modeBar{display:none !important}
     var agName = ag ? ag.name : "전체 개소";
     if ($("partnerBoardName")) $("partnerBoardName").textContent = agName + " · 파트너 보드";
     if ($("partnerBoardDesc")) {
-      $("partnerBoardDesc").innerHTML = "배정된 개소마다 <b>7단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간 반영됩니다.";
+      $("partnerBoardDesc").innerHTML = "본사가 맡긴 건물마다 <b>7단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간 반영됩니다.";
     }
     var agAll = agencyLeads();
     var agCancelHidden = agAll.filter(function (l) { return l.status === "cancelled"; }).length;
@@ -22672,11 +22672,11 @@ body.master-on #modeBar{display:none !important}
     var t = ag ? upstreamTotalsFor(ag.id) : { done: list.filter(function (l) { return upstreamDoneOf(l); }).length, due: 0, paid: 0, left: 0 };
     if ($("partnerKpi")) {
       var cards = [
-        ["배정 접수", list.length + "건", false],
+        ["맡은 건", list.length + "건", false],
         ["개통완료", t.done + "건", false],
-        ["지급할 정산금", won(t.due), true],
-        ["기지급액", won(t.paid), false],
-        ["잔여 미지급금", won(t.left), true]
+        ["받을 정산 금액", won(t.due), true],
+        ["이미 받은 금액", won(t.paid), false],
+        ["아직 못 받은 금액", won(t.left), true]
       ];
       $("partnerKpi").innerHTML = cards.map(function (c) {
         return '<div class="stat-card' + (c[2] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
@@ -25780,7 +25780,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T22:47:00+09:00";
+  var BUILD_VERSION = "2026-12-13T22:49:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
