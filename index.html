@@ -5820,6 +5820,12 @@ body{font-variant-numeric:tabular-nums}
 .f-signup-primary{background:#0B0D12;border-color:#0B0D12;color:#FFFFFF}
 .f-signup-primary:hover{background:#1B1E25;border-color:#1B1E25;color:#FFFFFF}
 
+/* ---------- KT 로고 : 흰 글자가 흰 버튼에 묻히지 않게 짙은 칩 배경 ---------- */
+.brand-slot[data-brand-mark="kt"]{background:#0F172A;border-radius:4px;padding:1px 2px;box-sizing:content-box}
+.seg button[aria-pressed="true"] .brand-slot[data-brand-mark="kt"],
+.chip-brand[aria-pressed="true"] .brand-slot[data-brand-mark="kt"]{background:transparent;padding:1px 2px}
+.promo-sec{background:#07080B}
+
 /* ---------- 선호도 차트 카드 : 다크 네이비 × 골드 그대로 ---------- */
 .pref-card{border-color:rgba(201,154,62,.35)}
 .pref-head .sec-kicker{color:#E9D5A8}
@@ -24745,7 +24751,7 @@ body{font-variant-numeric:tabular-nums}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T16:20:00+09:00";
+  var BUILD_VERSION = "2026-12-13T16:33:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
