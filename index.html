@@ -3723,6 +3723,7 @@ body.is-work-mode #presetStrip{order:3;margin-top:14px}
 body.is-work-mode #calcShell{order:4;margin-top:14px}
 body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:0 16px;display:block !important}
 body.work-admin #staffArea{display:none !important}
+/* 2026-12-13 : 하단 기업·브랜드 제휴 배너는 메인·상부점·하부점 모두에서 삭제했습니다. */
 
 #workHead{display:none}
 body.is-work-mode #workHead{display:block}
@@ -4534,9 +4535,9 @@ body.is-work-mode #workHead{display:block}
 /* ===== 2026-12-13 · 고객 설치 선호도 — 다크 네이비 × 골드 스플라인 차트 (증권사 앱 스타일) ===== */
 .trend-sec{background:var(--bg)}
 .pref-head{max-width:none;margin:0 0 14px}
-.pref-head .sec-kicker{color:#E6CB8E}
-.pref-head .sec-title{margin-top:10px;color:#F8FAFF;font-size:clamp(22px,5.4vw,32px);font-weight:700;letter-spacing:-.035em}
-.pref-head .sec-desc{margin-top:9px;color:rgba(226,232,240,.68);font-size:13.2px;line-height:1.66}
+.pref-head .sec-kicker{color:#FDE047;font-weight:900}
+.pref-head .sec-title{margin-top:10px;color:#FFFFFF;font-size:clamp(22px,5.4vw,32px);font-weight:800;letter-spacing:-.035em}
+.pref-head .sec-desc{margin-top:9px;color:rgba(226,232,240,.72);font-size:13.2px;line-height:1.66}
 .pref-head .sec-desc b{color:#F3E6C4;font-weight:800}
 .pref-card{
   position:relative;isolation:isolate;overflow:hidden;
@@ -5437,7 +5438,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     <div class="pref-card reveal" id="prefCard">
       <div class="sec-head pref-head">
         <p class="sec-kicker">고객 설치 선호도</p>
-        <h2 class="sec-title">지원금·선호도 종합 순위</h2>
+        <h2 class="sec-title">실시간 고객 설치 선호도</h2>
         <p class="sec-desc">
           설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
           통신사별 <b>지원금 순위(1·2·3위)</b>에 고객 견적 조회(선호도)·실제 접수·개통완료를 합산해 <b>총 종합 순위</b>를 매기고,
@@ -5451,7 +5452,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       <div class="pref-chart" id="prefChart">
         <div class="pref-glow" aria-hidden="true"></div>
         <svg class="pref-svg" id="prefSvg" role="img" aria-labelledby="prefSvgTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="prefSvgTitle">지원금·선호도 종합 순위 곡선 — 1위 LG U+ (지원금 1위), 2위 KT (지원금 2위), 3위 SK브로드밴드 (지원금 3위)</title>
+          <title id="prefSvgTitle">실시간 고객 설치 선호도 곡선 — 1위 LG U+ (지원금 1위), 2위 KT (지원금 2위), 3위 SK브로드밴드 (지원금 3위)</title>
         </svg>
         <p class="pref-chart-empty" id="prefChartEmpty" hidden>그래프를 잠시 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
       </div>
@@ -5932,40 +5933,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       </div>
     </div>
 
-    <!-- ===== 2026-12-13 · 타사 견적서 AI 검증 스캐너 ===== -->
-    <section class="scan-card reveal" id="quoteScanner" aria-label="타사 견적서 무료 검증">
-      <div class="scan-head">
-        <span class="scan-ico" aria-hidden="true">📸</span>
-        <div class="scan-head-txt">
-          <b>타사 견적서, 바가지인지 5초 만에 확인</b>
-          <span>다른 곳에서 받은 견적서 사진이나 글을 올리면 <b>인터넷 1회선당 TV 8대(1:8) 기준</b>으로 회선 낭비·설치비·부가요금을 짚어 드립니다.</span>
-        </div>
-      </div>
-      <div class="scan-tabs" role="group" aria-label="견적서 올리는 방법">
-        <button type="button" class="chip is-on" data-scan-mode="image" aria-pressed="true">사진·캡처 올리기</button>
-        <button type="button" class="chip" data-scan-mode="text" aria-pressed="false">견적 내용 붙여넣기</button>
-      </div>
-      <div class="scan-body">
-        <div data-scan-pane="image">
-          <label class="scan-drop" for="scanFile" id="scanDrop">
-            <span aria-hidden="true">📷</span>
-            <b>견적서 사진 선택</b>
-            <small>카톡 캡처 · 종이 견적서 사진 모두 됩니다</small>
-          </label>
-          <input type="file" id="scanFile" accept="image/*" hidden>
-          <div class="scan-preview" id="scanPreview" hidden>
-            <img id="scanPreviewImg" alt="올린 견적서 미리보기">
-            <button type="button" id="scanClear" aria-label="올린 사진 지우기">지우기</button>
-          </div>
-        </div>
-        <div data-scan-pane="text" hidden>
-          <textarea id="scanText" rows="4" placeholder="예) KT 500M 인터넷 3회선 × 33,000원 / TV 15대 × 11,000원 / 설치비 150,000원 / 월 합계 825,000원"></textarea>
-        </div>
-        <button type="button" class="btn btn-solid scan-go" id="scanRun">📸 타사 견적서 5초 비교하기</button>
-        <p class="scan-note" id="scanMsg">사진·글은 비교를 위해서만 쓰고 저장하지 않습니다.</p>
-      </div>
-      <div class="scan-result" id="scanResult" hidden></div>
-    </section>
+    <!-- 2026-12-13 : 타사 견적서 AI 검증 스캐너(#quoteScanner)는 사장님 요청으로 화면에서 없앴습니다. -->
 
     <!-- ===== 2026-12-13 · 만기 무료 알림 (유지비 0원) ===== -->
     <section class="expiry-card reveal" id="expiryAlertCard" aria-label="내 인터넷 만기일 무료 알림 신청">
@@ -7000,13 +6968,10 @@ body.report-mode > *:not(#reportPage){display:none !important}
 
 </main>
 
-<!-- ===== 하단 문의 (기업·브랜드 제휴 · 사기 피해 비공개 제보) ===== -->
-<section class="partner-strip" id="partnerStrip" aria-label="제휴 문의와 사기 피해 제보">
-  <div class="ps-biz">
-    <p class="ps-biz-txt"><b>기업·브랜드 제휴 문의</b><span>가전·단말 결합, 대량·기업 공급, 상부점·대리점 제휴, 공동 마케팅까지 검토합니다.</span></p>
-    <button type="button" class="btn btn-outline btn-sm" id="bizPartnerOpen">제휴 문의하기</button>
-  </div>
-  <div class="ps-biz" style="margin-top:10px;border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.03)">
+<!-- ===== 하단 문의 (사기 피해 비공개 제보) ===== -->
+<!-- 2026-12-13 : 기업·브랜드 제휴 문의 배너는 자리만 차지해 삭제했습니다. 사기 피해 제보만 남깁니다. -->
+<section class="partner-strip" id="partnerStrip" aria-label="사기 피해 제보">
+  <div class="ps-biz" style="border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.03)">
     <p class="ps-biz-txt"><b>🛡️ 사기 피해 비공개 제보</b><span>사은품 미지급·허위 약정 등 피해를 받으셨다면 본사에 비공개로 알려 주세요. 확인 후 연락드립니다. (외부 비공개)</span></p>
     <button type="button" class="btn btn-outline btn-sm" onclick="window.openScamModal()" style="border-color:#dc2626;color:#dc2626">비공개 제보하기</button>
   </div>
@@ -7047,7 +7012,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
       </div>
       <p class="f-role-note" id="roleModeNote">이름과 접속코드를 넣으면 협력점·파트너·본사 중 <b>내 화면이 자동으로</b> 열립니다.</p>
       <button type="button" class="f-signup" id="modeSignup">협력점·파트너 가입 신청</button>
-      <button type="button" class="f-signup" id="bizPartnerOpenFooter">기업·브랜드 제휴 문의</button>
       <button type="button" class="f-signup" id="refOpenFooter">고객 소개하고 정산받기</button>
       <span class="f-mode-note">접속코드 전용 · 본사 1833-8859</span>
     </div>
@@ -24113,7 +24077,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T14:12:00+09:00";
+  var BUILD_VERSION = "2026-12-13T14:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -25241,6 +25205,8 @@ body.report-mode > *:not(#reportPage){display:none !important}
   }
 
   function wireQuoteScanner() {
+    /* 2026-12-13 : 타사 견적서 스캐너 섹션을 화면에서 없앴으므로 엘리먼트가 없으면 그냥 넘어갑니다. */
+    if (!$("quoteScanner")) return false;
     Array.prototype.forEach.call(document.querySelectorAll("[data-scan-mode]"), function (b) {
       b.addEventListener("click", function () { scanSetMode(b.getAttribute("data-scan-mode")); });
     });
@@ -28252,7 +28218,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
     svg.style.height = H + "px";
-    svg.innerHTML = '<title id="prefSvgTitle">지원금·선호도 종합 순위 곡선 — ' +
+    svg.innerHTML = '<title id="prefSvgTitle">실시간 고객 설치 선호도 곡선 — ' +
       rows.map(function (v, i) {
         return (v.compRank || i + 1) + "위 " + ((byKey[v.key] || {}).name || v.key) +
           " (지원금 " + (PREF_SUPPORT_RANK[v.key] || 3) + "위)";
