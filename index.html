@@ -1048,6 +1048,7 @@ input[type="range"]::-moz-range-thumb{
 .np-contact-l{flex:0 0 auto;font-size:1.1em;font-weight:900;white-space:nowrap}
 .np-contact-n{display:flex;flex-direction:column;min-width:0;text-align:right;line-height:1.3}
 .np-contact-n span{font-family:"Segoe UI","Malgun Gothic",sans-serif;font-size:1.2em;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.np-contact-n span.np-num-empty{font-size:1em;font-weight:700;color:#8a8a8a;letter-spacing:0}
 .np-warn{margin:.4em 0 0;text-align:center;font-size:.82em;font-weight:700;color:#222;word-break:keep-all}
 .np-warn b{color:var(--np-red);font-weight:900}
 .np-ex{margin:.95em 0 0;padding:.55em .7em;border:.09em solid var(--np-line);background:var(--np-cream);text-align:center;font-size:1.03em;font-weight:900;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
@@ -6072,7 +6073,7 @@ body.master-on #modeBar{display:none !important}
         <div class="staff-head" style="flex-wrap:wrap;gap:8px">
           <h3>협력점 개통 7단계 · 정산 현황</h3>
           <span class="staff-note" id="ledgerModeNote">본사 확인 후 상태가 업데이트됩니다.</span>
-          <button type="button" class="btn btn-outline btn-sm" id="staffClearLocalBtn" style="margin-left:auto">🧹 기기 테스트 접수 비우기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="staffClearLocalBtn" style="margin-left:auto" hidden>🧹 기기 테스트 접수 비우기</button>
         </div>
         <div class="step7-overview" id="staff7StepGuide">
           <b>📋 개통 7단계 진행 순서 (각 개소 카드에 초록색으로 표시됩니다)</b>
@@ -6145,7 +6146,7 @@ body.master-on #modeBar{display:none !important}
         <p class="notice-sub"><i>3</i>개통 안내 및 문의 연락처<span>문자 본문과 A4 안내문 양쪽에 이 번호 하나만 들어갑니다</span></p>
         <div class="notice-box">
           <div class="notice-grid">
-            <label class="lead-field wide"><span>영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="numeric" autocomplete="tel" placeholder="01000000000"></label>
+            <label class="lead-field wide"><span>영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000 (로그인 시 자동 입력)"></label>
           </div>
           <p class="notice-hint" id="noticeContactHint"></p>
         </div>
@@ -6427,7 +6428,7 @@ body.master-on #modeBar{display:none !important}
           </div>
           <p class="admin-note" id="adminProgressSummary"></p>
           <div class="admin-io-row" style="margin-top:6px">
-            <button type="button" class="admin-io-btn" id="adminClearLocalBtn">🧹 기기 테스트 접수 비우기</button>
+            <button type="button" class="admin-io-btn" id="adminClearLocalBtn" hidden>🧹 기기 테스트 접수 비우기</button>
             <span class="admin-note" style="margin:0">이 브라우저에만 남은 미전송 테스트 접수를 한 번에 지웁니다.</span>
           </div>
         </div>
@@ -9590,7 +9591,12 @@ body.master-on #modeBar{display:none !important}
      ============================================================ */
   var NOTICE_KEY = "hansung.quote.notice.v1";
   var NOTICE_SMS_KEY = "hansung.quote.notice.smsapi.v1";
-  var NOTICE_AGENT_FALLBACK = "010-7773-0200";
+  /* 2026-12-13: 안내문 담당자 연락처에 개인 휴대폰 번호가 기본으로 뜨지 않도록 기본값을 비웠습니다.
+     로그인한 협력점·파트너·직원의 등록 연락처가 있을 때만 자동으로 채웁니다. */
+  var NOTICE_AGENT_FALLBACK = "";
+  /* 예전 버전이 자동으로 채워 두던 개인 번호 — 폰 저장소에 남은 값을 지우는 데만 씁니다 */
+  var NOTICE_LEGACY_AGENT_PHONE = "010-7773-0200";
+  var NOTICE_CONTACT_EMPTY_TEXT = "담당자 연락처 미입력";
   var NOTICE_DEFAULT_PRODUCT = "500M 인터넷, UHD 셋탑(모든 OTT계정은 사용자 본인 계정 사용), WIFI";
   var NOTICE_DEFAULT_TIME = "10시30분~14시";
   var NOTICE_WEEK = ["일", "월", "화", "수", "목", "금", "토"];
@@ -9609,6 +9615,12 @@ body.master-on #modeBar{display:none !important}
       return "rep:" + (ACTIVE_REP.code || ACTIVE_REP.name);
     }
     return MODE === "admin" ? "admin" : "sales";
+  }
+
+  /* 예전 기본값으로 자동 저장된 개인 번호인지 (숫자만 비교) */
+  function noticeIsLegacyPhone(v) {
+    var c = String(v == null ? "" : v).replace(/[^0-9]/g, "");
+    return !!c && c === String(NOTICE_LEGACY_AGENT_PHONE).replace(/[^0-9]/g, "");
   }
 
   function emptyNotice() {
@@ -9630,6 +9642,26 @@ body.master-on #modeBar{display:none !important}
     try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = null; }
     NOTICE_STORE = (parsed && typeof parsed === "object" && parsed.owners) ? parsed : { owners: {} };
     if (!NOTICE_STORE.owners) NOTICE_STORE.owners = {};
+    /* 2026-12-13 : 예전 버전이 자동으로 채워 둔 개인 번호(010-7773-0200)가 폰 저장소에 남아 있으면
+       이 기기의 모든 계정 칸·저장 건물에서 한 번에 지웁니다 (직접 입력한 값은 그대로). */
+    var scrubbed = false;
+    for (var ok in NOTICE_STORE.owners) {
+      if (!Object.prototype.hasOwnProperty.call(NOTICE_STORE.owners, ok)) continue;
+      var ow = NOTICE_STORE.owners[ok];
+      if (!ow || typeof ow !== "object") continue;
+      if (!ow.agentEdited && noticeIsLegacyPhone(ow.agentPhone)) { ow.agentPhone = ""; ow.agentAuto = false; scrubbed = true; }
+      var bmap = ow.buildings;
+      if (bmap && typeof bmap === "object") {
+        for (var bkey in bmap) {
+          if (!Object.prototype.hasOwnProperty.call(bmap, bkey)) continue;
+          var bsnap = bmap[bkey];
+          if (bsnap && noticeIsLegacyPhone(bsnap.agentPhone)) { bsnap.agentPhone = ""; scrubbed = true; }
+        }
+      }
+    }
+    if (scrubbed) {
+      try { window.localStorage.setItem(NOTICE_KEY, JSON.stringify(NOTICE_STORE)); } catch (eS) {}
+    }
     return NOTICE_STORE;
   }
 
@@ -9649,16 +9681,23 @@ body.master-on #modeBar{display:none !important}
     if (!n.buildings || typeof n.buildings !== "object" || n.buildings instanceof Array) { n.buildings = {}; changed = true; }
     if (!NOTICE_CARRIERS[n.carrier]) { n.carrier = "lg"; changed = true; }
     if (typeof n.carrierName !== "string") { n.carrierName = String(n.carrierName || ""); changed = true; }
+    /* 예전 기본값(개인 번호)이 폰 저장소에 남아 있으면 지웁니다 — 직접 입력한 값(agentEdited)은 그대로 두고,
+       저장해 둔 건물 목록(buildings)에 남은 같은 번호도 함께 지웁니다. */
+    if (!n.agentEdited && noticeIsLegacyPhone(n.agentPhone)) { n.agentPhone = ""; n.agentAuto = false; changed = true; }
+    for (var bk in n.buildings) {
+      if (!Object.prototype.hasOwnProperty.call(n.buildings, bk)) continue;
+      var bsnap = n.buildings[bk];
+      if (bsnap && noticeIsLegacyPhone(bsnap.agentPhone)) { bsnap.agentPhone = ""; changed = true; }
+    }
     /* 코드로 접속한 사람의 등록 연락처를 담당자 연락처로 자동 채움
-       — 칸이 비어 있거나 기본값(010-7773-0200·대표번호)일 때 바꿔 넣고,
+       — 칸이 비어 있거나 기본값(대표번호)일 때 바꿔 넣고,
          직접 입력·수정한 값(agentEdited)은 그대로 둡니다. 두 번째 번호도 자유롭게 추가할 수 있습니다. */
     if (!n.agentEdited) {
       var autoTel = noticeAgentDefault();
       var curTel = String(n.agentPhone || "").trim();
-      var fallbackTel = String(NOTICE_AGENT_FALLBACK || "").trim();
       var companyTel = (typeof CONFIG !== "undefined" && CONFIG.company) ? String(CONFIG.company.phone || "").trim() : "";
       var curDigits = curTel.replace(/[^0-9]/g, "");
-      var isBlankOrDefault = !curTel || curTel === fallbackTel || (!!companyTel && curDigits === companyTel.replace(/[^0-9]/g, ""));
+      var isBlankOrDefault = !curTel || (!!companyTel && curDigits === companyTel.replace(/[^0-9]/g, ""));
       if (autoTel && (n.agentAuto || isBlankOrDefault) && curTel !== autoTel) {
         n.agentPhone = autoTel;
         n.agentAuto = true;
@@ -9781,7 +9820,8 @@ body.master-on #modeBar{display:none !important}
     if (typeof currentStaff === "function") {
       try { var cs = currentStaff(); if (cs && cs.phone) return fmt(cs.phone); } catch (e4) {}
     }
-    return NOTICE_AGENT_FALLBACK;
+    /* 등록된 연락처가 없으면 비워 둡니다 — 개인 번호·대표번호를 임의로 넣지 않습니다 */
+    return String(NOTICE_AGENT_FALLBACK || "").trim();
   }
 
   /* 연락처에서 전화번호만 뽑아냅니다 (쉼표·줄바꿈·공백 어느 것으로 나눠도 인식 · 최대 3개) */
@@ -9805,7 +9845,7 @@ body.master-on #modeBar{display:none !important}
   /* 영업자 연락처 — 한 칸에 두 번호를 넣으면 안내문에 두 줄로 나란히 들어갑니다 */
   function noticeContactList() {
     var n = currentNotice();
-    var rawTel = String(n.agentPhone || "").trim() || noticeAgentDefault() || noticeHqOrCompany();
+    var rawTel = String(n.agentPhone || "").trim() || noticeAgentDefault();
     if (!rawTel) return [];
     var tels = noticePhoneTokens(rawTel);
     if (!tels.length) tels = [rawTel];
@@ -9840,7 +9880,7 @@ body.master-on #modeBar{display:none !important}
     if (nums.length) {
       for (var i = 0; i < nums.length; i++) lines.push("· " + nums[i].tel);
     } else {
-      lines.push("· " + noticeHqOrCompany());
+      lines.push("· " + NOTICE_CONTACT_EMPTY_TEXT);
     }
     lines.push("");
     lines.push("▶ 방문 시간 회신 예시");
@@ -9868,12 +9908,14 @@ body.master-on #modeBar{display:none !important}
 
   function noticeSheetNumbers() {
     var nums = noticeContactList();
-    if (nums.length) return nums.map(function (x) { return x.tel; });
-    return [noticeHqOrCompany()];
+    /* 연락처가 없으면 빈 배열 — 대표번호·개인번호를 임의로 채우지 않습니다 */
+    return nums.length ? nums.map(function (x) { return x.tel; }) : [];
   }
 
   function noticeSheetNumHtml() {
-    return noticeSheetNumbers().map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+    var tels = noticeSheetNumbers();
+    if (!tels.length) return '<span class="np-num-empty">' + esc(NOTICE_CONTACT_EMPTY_TEXT) + "</span>";
+    return tels.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
   }
 
   /* 안내문 3번째 줄 — 주소 + 건물명 (둘 다 있으면 나란히, 주소에 이미 들어 있으면 한 번만) */
@@ -9926,7 +9968,7 @@ body.master-on #modeBar{display:none !important}
     var product = String(n.product || "").trim() || NOTICE_DEFAULT_PRODUCT;
     var sock = noticeShortDate() || "설치일";
     var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
-    var tel = noticeSheetNumbers().join(" / ");
+    var tel = noticeSheetNumbers().join(" / ") || NOTICE_CONTACT_EMPTY_TEXT;
     return [
       "[ 통신사 교체 설치 안내 ]", "",
       "안녕하십니까, " + c.name + " 인터넷 설치팀 입니다.",
@@ -9976,6 +10018,7 @@ body.master-on #modeBar{display:none !important}
       var sock = noticeShortDate() || "설치일";
       var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
       var tels = noticeSheetNumbers();
+      var telRows = tels.length ? tels : [NOTICE_CONTACT_EMPTY_TEXT];
       var asNo = c.as || "";
 
       var W = 1240, PAD = 64, CW = W - PAD * 2;
@@ -10128,7 +10171,7 @@ body.master-on #modeBar{display:none !important}
       /* 7) 개통 안내 및 문의 박스 */
       var clSize = 32 * U, cnSize = 32 * U, cPX = 20 * U, cPY = 15 * U;
       var nLH = cnSize * 1.34;
-      var cH = Math.max(clSize * 1.35, tels.length * nLH) + cPY * 2;
+      var cH = Math.max(clSize * 1.35, telRows.length * nLH) + cPY * 2;
       var cTop = y;
       box(PAD, cTop, CW, cH, CREAM);
       fset(clSize, "900");
@@ -10136,11 +10179,11 @@ body.master-on #modeBar{display:none !important}
       ctx.textAlign = "left";
       ctx.fillText("▶개통 안내 및 문의 :", PAD + cPX, cTop + cH / 2 + clSize * 0.34);
       ctx.textAlign = "right";
-      var numsTop = cTop + (cH - tels.length * nLH) / 2;
-      for (var ni = 0; ni < tels.length; ni++) {
-        fset(cnSize, "900");
-        ctx.fillStyle = INK;
-        ctx.fillText(tels[ni], W - PAD - cPX, numsTop + ni * nLH + cnSize * 0.88);
+      var numsTop = cTop + (cH - telRows.length * nLH) / 2;
+      for (var ni = 0; ni < telRows.length; ni++) {
+        fset(cnSize, tels.length ? "900" : "700");
+        ctx.fillStyle = tels.length ? INK : "#8A8A8A";
+        ctx.fillText(telRows[ni], W - PAD - cPX, numsTop + ni * nLH + cnSize * 0.88);
       }
       ctx.textAlign = "left";
       y = cTop + cH + 16 * U;
@@ -10675,14 +10718,14 @@ body.master-on #modeBar{display:none !important}
 
     if ($("noticeAgentSrc")) {
       var repTel = "";
-      try { repTel = noticeAgentDefault(); if (repTel === NOTICE_AGENT_FALLBACK) repTel = ""; } catch (eRT) { repTel = ""; }
+      try { repTel = noticeAgentDefault(); } catch (eRT) { repTel = ""; }
       $("noticeAgentSrc").textContent = !n.agentPhone ? "미입력" : (repTel && repTel === n.agentPhone ? "내 계정" : (n.agentAuto ? "자동" : "직접 입력"));
     }
     if ($("noticeContactHint")) {
       var nums = noticeContactList(), hint = $("noticeContactHint");
       if (!nums.length) {
         hint.setAttribute("data-tone", "warn");
-        hint.innerHTML = "연락처가 비어 있습니다. 영업자 연락처를 입력하세요.";
+        hint.innerHTML = "연락처가 비어 있습니다. 영업자가 자기 접속코드로 로그인하면 등록된 연락처가 자동으로 들어갑니다. 필요하면 여기에 직접 입력하세요.";
       } else {
         hint.setAttribute("data-tone", "");
         hint.innerHTML = "문자 본문과 A4 안내문에 <b>" + esc(nums[0].tel) + "</b> 이 영업자 연락처로 들어갑니다.";
@@ -11602,7 +11645,27 @@ body.master-on #modeBar{display:none !important}
   }
   function masterArmed() { return !!(MASTER_SESSION && MASTER_SESSION.code); }
 
+  /* 2026-12-13 : 마스터(대표 코드) 계정인지 — 대표 코드로 들어온 이 탭이거나,
+     서버가 마스터로 확인한 계정(HSDB.master)만 true 입니다.
+     협력점·파트너·본사 정산(admin_settle)·본사 직원·고객 화면은 모두 false 입니다. */
+  function isMasterAccount() {
+    try { if (masterArmed()) return true; } catch (eMA1) {}
+    try { if (typeof HSDB !== "undefined" && HSDB && HSDB.token && HSDB.role === "admin" && HSDB.master) return true; } catch (eMA2) {}
+    return false;
+  }
+
+  /* '기기 테스트 접수 비우기' 버튼은 마스터 계정에서만 보입니다 (협력점·파트너·정산·직원 비노출) */
+  function syncMasterOnlyButtons() {
+    var on = isMasterAccount();
+    ["staffClearLocalBtn", "adminClearLocalBtn"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.hidden = !on;
+    });
+    return on;
+  }
+
   function renderMasterBar() {
+    try { syncMasterOnlyButtons(); } catch (eSM) {}
     var bar = $("masterBar");
     if (!bar) return;
     var on = masterArmed() && MODE !== "customer";
@@ -15967,6 +16030,11 @@ body.master-on #modeBar{display:none !important}
   }
 
   function openLeadClearLocalDialog() {
+    /* 마스터(대표) 계정에서만 — 협력점·파트너·본사 정산/직원 계정은 열리지 않습니다 */
+    if (!isMasterAccount()) {
+      toast("🧹 기기 테스트 접수 비우기는 마스터(대표) 계정에서만 쓸 수 있습니다");
+      return false;
+    }
     var victims = localTestLeads();
     var old = $("leadClearLocalModal");
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -25429,7 +25497,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T17:48:00+09:00";
+  var BUILD_VERSION = "2026-12-13T18:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -34763,6 +34831,8 @@ body.master-on #modeBar{display:none !important}
       hsCodeSha256: hsCodeSha256,
       adminScope: adminScope,
       isSettleScope: isSettleScope,
+      isMasterAccount: isMasterAccount,
+      syncMasterOnlyButtons: syncMasterOnlyButtons,
       setAdminScope: setAdminScope,
       restoreAdminScope: restoreAdminScope,
       adminCan: adminCan,
