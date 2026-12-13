@@ -951,6 +951,9 @@ input[type="range"]::-moz-range-thumb{
   .consult-quote .cq-topic b{color:#FFC0AA}
 }
 .lead-type{display:inline-block;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);margin-right:4px}
+/* 고객 상담신청의 시간대 — 주간(전화 상담 시간 내) / 야간(상담예약) */
+.lead-type.day{background:rgba(16,185,129,.12);color:#047857;border-color:rgba(16,185,129,.34)}
+.lead-type.night{background:rgba(245,158,11,.14);color:#B45309;border-color:rgba(245,158,11,.36)}
 @media (prefers-color-scheme: dark){
   .lead-type{background:rgba(255,122,77,.16);color:#FFB59B;border-color:rgba(255,122,77,.36)}
 }
@@ -1195,11 +1198,13 @@ body.modal-open{overflow:hidden}
 .mode-bar[hidden]{display:none}
 .mode-bar-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
 .mode-tag{
-  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;
   font-size:11px;font-weight:800;letter-spacing:.02em;color:#15181F;
   background:var(--accent);padding:4px 9px;border-radius:999px;white-space:nowrap;
 }
-.mode-tag .dot{width:6px;height:6px;border-radius:50%;background:#15181F;box-shadow:0 0 0 3px rgba(21,24,31,.15)}
+/* 2026.12.13 · 접속 중임을 알리는 초록 온라인 점 */
+.mode-tag .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#22C55E;box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 0 4px rgba(34,197,94,.28)}
+.mode-tag #modeBarLabel{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mode-bar-note{font-size:11px;color:#A6ACB8;min-width:0;line-height:1.35}
 .mode-exit{
   margin-left:auto;flex:0 0 auto;cursor:pointer;white-space:nowrap;
@@ -1211,7 +1216,8 @@ body.modal-open{overflow:hidden}
 @media (max-width:640px){
   .mode-bar-in{padding:7px 0;gap:6px;flex-wrap:nowrap}
   .mode-bar-note{display:none}
-  .mode-tag{font-size:10.4px;padding:4px 8px}
+  .mode-tag{font-size:10.4px;padding:4px 8px;max-width:calc(100% - 118px)}
+  .mode-tag .dot{width:7px;height:7px}
   .mode-exit{font-size:10.6px;padding:6px 9px}
   .trend-tip{display:none !important}
 }
@@ -2459,6 +2465,15 @@ body{font-variant-numeric:tabular-nums}
 .callbar-txt span{font-size:11.5px;color:#9AA1AE}
 .callbar .btn{flex:0 0 auto;padding:12px 16px;font-size:14px;border-radius:12px}
 body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+/* 2026.12.13 · 낮에도 [전화 상담]과 [상담 신청]이 하단 바에 나란히 — 390px 폰에서 겹치지 않게 */
+@media (max-width:560px){
+  .callbar{gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
+  .callbar-txt{flex:0 1 auto;max-width:32%;overflow:hidden}
+  .callbar-txt b{font-size:12.4px}
+  .callbar-txt span{display:block;font-size:10.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .callbar .btn{flex:1 1 0;min-width:0;justify-content:center;padding:11px 8px;font-size:13.2px;white-space:nowrap}
+  .callbar .btn .ic{width:15px;height:15px}
+}
 
 /* ---------- toast ---------- */
 .toast{
@@ -3013,6 +3028,12 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   background:rgba(255,255,255,.10);color:#DCE6F5;font-size:14px;line-height:1;display:grid;place-items:center;
 }
 .aiw-close:hover{background:rgba(255,255,255,.2)}
+.aiw-reset{
+  flex:0 0 auto;height:28px;padding:0 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;cursor:pointer;
+  background:rgba(255,255,255,.06);color:#DCE6F5;font:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.aiw-reset:hover{background:rgba(255,255,255,.18);color:#fff}
 .aiw-log{
   flex:1 1 auto;min-height:150px;overflow-y:auto;padding:14px 13px 10px;
   display:flex;flex-direction:column;gap:9px;background:var(--surface-soft);
@@ -3721,6 +3742,12 @@ body.is-work-mode #presetStrip{order:3;margin-top:14px}
 body.is-work-mode #calcShell{order:4;margin-top:14px}
 body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:0 16px;display:block !important}
 body.work-admin #staffArea{display:none !important}
+/* 2026.12.13 · 고객용 [내 인터넷 만기일 무료 알림] 카드는 고객 화면 전용입니다.
+   협력점(하부점)·파트너(상부점)·본사 화면에서는 단 1픽셀도 보이지 않게 막습니다. */
+body.mode-staff #expiryAlertCard,body.mode-agency #expiryAlertCard,body.mode-admin #expiryAlertCard,
+body.mode-staff .expiry-card,body.mode-agency .expiry-card,body.mode-admin .expiry-card,
+body[data-mode="sales"] #expiryAlertCard,body[data-mode="agency"] #expiryAlertCard,body[data-mode="admin"] #expiryAlertCard,
+body[data-mode="sales"] .expiry-card,body[data-mode="agency"] .expiry-card,body[data-mode="admin"] .expiry-card{display:none !important}
 
 #workHead{display:none}
 body.is-work-mode #workHead{display:block}
@@ -4917,6 +4944,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -14px rgba(255,90,44,.85);
 }
 .mb-crown{font-size:11px;line-height:1}
+.mb-tag .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#22C55E;box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 0 4px rgba(34,197,94,.28)}
 .mb-sub{font-weight:800;font-size:10px;color:rgba(255,255,255,.78);letter-spacing:0}
 .mb-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
 .mb-btn{
@@ -4947,10 +4975,9 @@ body.master-on #modeBar{display:none !important}
   .mb-btn{padding:7px 4px;font-size:11px;text-align:center;justify-content:center}
 }
 
-/* ---------- KT 로고 : 흰 글자가 흰 버튼에 묻히지 않게 짙은 네이비 칩 배경 ---------- */
-.brand-slot[data-brand-mark="kt"]{background:#0F172A;border-radius:4px;padding:1px 2px;box-sizing:content-box}
-.seg button[aria-pressed="true"] .brand-slot[data-brand-mark="kt"],
-.chip-brand[aria-pressed="true"] .brand-slot[data-brand-mark="kt"]{background:transparent;padding:1px 2px}
+/* ---------- KT 로고 : 짙은 남색 글자(#231F20)가 어떤 배경에서도 묻히지 않게 흰 판 위에 올립니다 ---------- */
+.brand-slot[data-brand-mark="kt"]{background:#FFFFFF;border-radius:4px;padding:1px 2px;box-sizing:content-box;box-shadow:0 0 0 1px rgba(15,23,42,.16)}
+.brand-slot[data-brand-mark="kt"][data-brand-mono]{background:transparent;box-shadow:none;padding:0}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -5055,7 +5082,7 @@ body.master-on #modeBar{display:none !important}
   <!-- 마스터 계정 전용 — 본사·협력점(하부)·파트너(상부) 화면을 오가며 확인합니다. 다른 계정에는 절대 보이지 않습니다. -->
   <div class="master-bar" id="masterBar" hidden aria-label="마스터 계정 화면 전환">
     <div class="wrap master-bar-in">
-      <span class="mb-tag"><span class="mb-crown" aria-hidden="true">♛</span>마스터 계정<span class="mb-sub">한 번의 로그인으로 세 화면</span></span>
+      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">마스터 계정</span><span class="mb-sub">한 번의 로그인으로 세 화면</span></span>
       <div class="mb-group" role="group" aria-label="본사·협력점·파트너 화면 전환">
         <button type="button" class="mb-btn" data-master-mode="admin" aria-pressed="false">본사</button>
         <button type="button" class="mb-btn" data-master-mode="sales" aria-pressed="false">협력점(하부)</button>
@@ -6937,6 +6964,7 @@ body.master-on #modeBar{display:none !important}
         <b>견적왕 AI 상담 도우미</b>
         <small>맞춤 설계 · 상품 안내 · 상담으로 확정</small>
       </div>
+      <button type="button" class="aiw-reset" id="aiAssistantReset" title="이 대화를 지우고 처음부터 다시 시작합니다" aria-label="AI 상담 대화 초기화"><span aria-hidden="true">↺</span>초기화</button>
       <button type="button" class="aiw-close" id="aiAssistantClose" aria-label="AI 비서 닫기">×</button>
     </div>
     <div class="aiw-log" id="aiAssistantLog" role="log" aria-live="polite"></div>
@@ -7502,6 +7530,8 @@ body.master-on #modeBar{display:none !important}
         pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow()
       }));
     } catch (e) {}
+    /* 세션이 늦게 도착해도(마스터 로그인) 상단 역할 바 이름이 바로 맞춰지게 */
+    try { if (typeof renderModeBarWho === "function") renderModeBarWho(); } catch (eW) {}
     return HSDB;
   }
 
@@ -7637,6 +7667,30 @@ body.master-on #modeBar{display:none !important}
     return hsdbCall("hs_lead_submit", body);
   }
 
+  /* 2026.12.13 · 서버(UTC) 시각 → 한국 시간 'YYYY-MM-DD HH:MM'
+     예전에는 created_at(UTC) 문자열을 그대로 at에 저장해서, 본사 알림 배지의 '새 접수' 판정이
+     늘 지난 시간으로 밀려 fresh=0(배지 안 뜸)이었습니다. */
+  function hsdbFormatKst(iso) {
+    var d = (iso instanceof Date) ? iso : (iso ? new Date(String(iso)) : new Date());
+    if (!d || isNaN(d.getTime())) d = new Date();
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return k.getUTCFullYear() + "-" + pad2(k.getUTCMonth() + 1) + "-" + pad2(k.getUTCDate()) +
+      " " + pad2(k.getUTCHours()) + ":" + pad2(k.getUTCMinutes());
+  }
+  /* 'YYYY-MM-DD HH:MM'(KST) · 'YY.MM.DD HH:MM'(KST · 예전 저장분) · ISO 를 모두 같은 축으로 비교 */
+  function kstStampMs(s) {
+    var t = String(s == null ? "" : s).trim();
+    if (!t) return 0;
+    if (/^\d{10,}$/.test(t)) return Number(t);   /* epoch ms 로 저장된 값 */
+    if (/[+Z]/.test(t.slice(10))) { var dIso = new Date(t); if (!isNaN(dIso.getTime())) return dIso.getTime(); }
+    var m = t.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5], +(m[6] || 0));
+    m = t.match(/^(\d{2})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?/);
+    if (m) return Date.UTC(2000 + (+m[1]), +m[2] - 1, +m[3], +m[4] - 9, +m[5], +(m[6] || 0));
+    var d = new Date(t);
+    return isNaN(d.getTime()) ? 0 : d.getTime();
+  }
+
   /* 서버 접수 행 → 화면 표시용 */
   function hsdbLeadIntoLocal(row) {
     row = row || {};
@@ -7645,7 +7699,9 @@ body.master-on #modeBar{display:none !important}
         id: String(row.site_id || row.id || ""),
         dbId: String(row.id || ""),
         partnerRef: String(row.partner_ref || ""),
-        at: row.created_at ? String(row.created_at).replace("T", " ").slice(0, 16) : stampNow(),
+        at: hsdbFormatKst(row.created_at),
+        /* 정확한 도착 시각(ms) — 알림 배지의 '새 접수' 판정용. at은 사람이 읽는 KST 분 단위 표기 */
+        atMs: (row.created_at ? Date.parse(String(row.created_at)) : NaN) || Date.now(),
         corpus: "db",
         leadType: row.lead_type || "consult",
         agentName: row.agent_name || "",
@@ -7734,6 +7790,7 @@ body.master-on #modeBar{display:none !important}
   }
 
   hsdbLoadSession();
+  loadLoginWho();
 
   /* ---------- 본사 보드 ↔ 서버 DB (원스톱) ---------- */
   function hsdbSetMsg(msg) {
@@ -7819,15 +7876,31 @@ body.master-on #modeBar{display:none !important}
           added++;
         }
       });
+      /* 2026.12.13 · 서버에서 지워진 접수를 화면(localStorage)에 남겨 두지 않습니다.
+         본사(마스터·정산) 세션에서 전체 목록을 정상 수신했을 때만 정리하고,
+         아직 서버로 못 보낸 dbId 없는 로컬 접수는 그대로 보존합니다. */
+      var removed = 0;
+      if ((HSDB.role === "admin" || HSDB.role === "admin_settle") && rows.length < 500) {
+        var onServer = {};
+        rows.forEach(function (row) { if (row && row.id) onServer[String(row.id)] = 1; });
+        for (var li = LEADS.length - 1; li >= 0; li--) {
+          var lc = LEADS[li];
+          if (!lc || !lc.dbId) continue;
+          if (onServer[String(lc.dbId)]) continue;
+          LEADS.splice(li, 1);
+          removed++;
+        }
+      }
       persistLeads();
       try { renderAdminLeads(); } catch (e1) {}
       try { renderStaff(); } catch (e2) {}
       try { if (MODE === "agency" && typeof renderPartnerBoard === "function") renderPartnerBoard(); } catch (e2b) {}
       try { renderAdminSummaryBar(); } catch (e3) {}
+      try { renderWorkHead(); } catch (eWH) {}
       try { updateAdminNewBadge(); } catch (e4) {}
-      hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : ""));
+      hsdbSetMsg("서버 접수 " + rows.length + "건 확인 · 새로 " + added + "건 추가" + (merged ? " · " + merged + "건 갱신" : "") + (removed ? " · 서버에서 지운 " + removed + "건 정리" : ""));
       if (!silent) toast("서버 접수 " + added + "건을 불러왔습니다");
-      else if (added > 0 && HSDB.role === "admin") toast("🔔 새 상담신청 " + added + "건이 들어왔습니다!");
+      else if (added > 0 && (HSDB.role === "admin" || HSDB.role === "admin_settle")) toast("🔔 새 상담신청 " + added + "건이 들어왔습니다!");
       /* 진행상황(개통일·만기일·약정·6단계)과 서류 건수, 협력점 승인대기 알림도 함께 당겨옵니다 */
       hsdbMergeOrders();
       if (typeof hsdbPullDocCounts === "function") hsdbPullDocCounts();
@@ -8136,14 +8209,17 @@ body.master-on #modeBar{display:none !important}
     try { return String(window.localStorage.getItem(ADMIN_SEEN_KEY) || ""); } catch (e) { return ""; }
   }
   function adminMarkSeen() {
-    try { window.localStorage.setItem(ADMIN_SEEN_KEY, stampNow()); } catch (e) {}
+    /* 2026.12.13 · millisecond 정밀도로 저장 (같은 분에 들어온 건과 정확히 구분) */
+    try { window.localStorage.setItem(ADMIN_SEEN_KEY, String(Date.now())); } catch (e) {}
   }
   function adminNewCounts() {
     var since = adminSeenAt();
+    var sinceMs = kstStampMs(since);
     var fresh = 0, pending = 0;
     LEADS.forEach(function (l) {
       if (l.status === "pending") pending++;
-      if (!since || String(l.at || "") >= since) fresh++;
+      var atMs = num(l.atMs) || kstStampMs(l.at);
+      if (!sinceMs || atMs >= sinceMs) fresh++;
     });
     var contracts = 0;
     try { contracts = (window.__hansungContractCount ? window.__hansungContractCount() : 0); } catch (e) { contracts = 0; }
@@ -8161,7 +8237,8 @@ body.master-on #modeBar{display:none !important}
     var total = c.fresh;
     if (stats && num(stats.leads_pending) > 0) total = Math.max(total, num(stats.leads_pending));
     total += pPending;
-    var isAdminAuthed = !!(hsdbHasSession() && HSDB.role === "admin");
+    /* 2026.12.13 · 본사 정산 계정(황해진+0701)도 같은 알림을 받아야 합니다 */
+    var isAdminAuthed = !!(hsdbHasSession() && (HSDB.role === "admin" || HSDB.role === "admin_settle"));
     if (topBtn && topNum) {
       if (isAdminAuthed && total > 0) {
         topBtn.hidden = false;
@@ -8206,12 +8283,14 @@ body.master-on #modeBar{display:none !important}
     if (topAlert && !topAlert.getAttribute("data-wired")) {
       topAlert.setAttribute("data-wired", "1");
       topAlert.addEventListener("click", function () {
-        if (MODE !== "admin" && typeof applyMode === "function") {
-          applyMode("admin", HSDB.code || "");
+        /* 2026.12.13 · 본사 세션이 살아 있으면 누를 때 바로 본사 보드로 들어가서 보여 줍니다.
+           (예전에는 없는 applyMode만 찾아서 고객 화면에서는 알림만 지워지고 보드가 안 열렸습니다) */
+        if (MODE !== "admin" && hsdbHasSession() && (HSDB.role === "admin" || HSDB.role === "admin_settle")) {
+          try { setMode("admin"); } catch (eM) {}
         }
         adminMarkSeen();
         updateAdminNewBadge();
-        var wrap = $("adminLeadsWrap") || $("adminPanel");
+        var wrap = $("adminLeadsWrap") || $("adminLeadList") || $("adminPanel");
         if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
@@ -9098,7 +9177,9 @@ body.master-on #modeBar{display:none !important}
         ask.textContent = swap
           ? (open ? "상담 신청" : "상담예약")
           : (open ? "상담 신청하기" : "상담예약하기");
-        ask.hidden = swap ? open : false;
+        /* 2026.12.13 사장님 지시 · 낮에도 전화 통화가 어려운 고객이 있어
+           상담 시간 중에도 [전화 상담] 옆에 [상담 신청/예약] 버튼을 항상 같이 보여 줍니다. */
+        ask.hidden = false;
       }
       box.classList.toggle("is-closed", !open);
     });
@@ -9249,7 +9330,8 @@ body.master-on #modeBar{display:none !important}
     var topic = consultTopicInfo();
     var lead = {
       id: newLeadId(),
-      at: stampNow(),
+      at: hsdbFormatKst(),
+      atMs: Date.now(),
       leadType: "consult",
       agentName: "",
       agentOrg: "견적 계산기 상담신청",
@@ -10938,6 +11020,8 @@ body.master-on #modeBar{display:none !important}
     if (!v) return false;
     var role = PIN_TARGET || "sales";
     var typedName = String(nameArg != null ? nameArg : ($("pinName") ? $("pinName").value : "")).trim();
+    /* 상단 역할 바에 보여 줄 이름 — 이 탭에서만 기억합니다 */
+    setLoginWho(typedName);
     var unified = ( role === "sales" || role === "auto" );
     if (pinMatchesMaster(v)) return enterAsMaster(unified ? "admin" : role, v);
     /* 마스터 코드가 아닌 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
@@ -11198,6 +11282,56 @@ body.master-on #modeBar{display:none !important}
     renderMasterBar();
   }
 
+  /* ============================================================
+     2026.12.13 · 상단 역할 바에 '누가 접속했는지' — 초록 온라인 점 + 이름(상호)
+     · 본사 정산(코드 0701)은 서버가 '본사(정산)'만 돌려주므로, 입장할 때 입력한
+       성함을 이 탭(sessionStorage)에 기억해 두었다가 보여 줍니다. (공개 소스에 이름 평문 없음)
+     ============================================================ */
+  var LOGIN_WHO_KEY = "hansung.who.v1";
+  var LOGIN_WHO = "";
+  function setLoginWho(n) {
+    LOGIN_WHO = String(n == null ? "" : n).trim().slice(0, 40);
+    try { window.sessionStorage.setItem(LOGIN_WHO_KEY, LOGIN_WHO); } catch (e) {}
+    return LOGIN_WHO;
+  }
+  function loadLoginWho() {
+    try { LOGIN_WHO = String(window.sessionStorage.getItem(LOGIN_WHO_KEY) || "").slice(0, 40); } catch (e) { LOGIN_WHO = ""; }
+    return LOGIN_WHO;
+  }
+
+  function modeWhoText(m) {
+    try {
+      if (HSDB.master) return "마스터(대표)";
+      if (m === "admin") {
+        if (isSettleScope()) return LOGIN_WHO || "본사 정산";
+        var st = currentStaff();
+        return (st && st.name) || HSDB.name || LOGIN_WHO || "";
+      }
+      if (m === "agency") {
+        if (partnerStaffOn()) return ((HSDB.agencyName ? HSDB.agencyName + " " : "") + (HSDB.name || LOGIN_WHO || "직원")).trim();
+        var ag = currentAgency();
+        return (ag && ag.name) || HSDB.agencyName || LOGIN_WHO || "";
+      }
+      if (m === "sales") {
+        var rep = ACTIVE_REP;
+        return (rep && rep.name) || HSDB.name || LOGIN_WHO || "";
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function modeBarWhoLabel(m) {
+    var who = modeWhoText(m);
+    var role = (m === "admin")
+      ? (isSettleScope() ? "본사(정산)" : "본사")
+      : (m === "agency" ? (partnerStaffOn() ? "파트너 직원" : "파트너(정산·정책)") : "협력점(영업·정산)");
+    return (who ? who + " · " : "") + role;
+  }
+
+  function renderModeBarWho() {
+    if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(MODE);
+  }
+
   function setMode(m) {
     if (m !== "sales" && m !== "admin" && m !== "agency") m = "customer";
     MODE = m;
@@ -11205,6 +11339,8 @@ body.master-on #modeBar{display:none !important}
     document.body.setAttribute("data-mode", m);
     if (document.body.classList) {
       document.body.classList.toggle("mode-agency", m === "agency");
+      document.body.classList.toggle("mode-staff", m === "sales");
+      document.body.classList.toggle("mode-admin", m === "admin");
       document.body.classList.toggle("is-work-mode", m !== "customer");
       document.body.classList.toggle("work-sales", m === "sales");
       document.body.classList.toggle("work-agency", m === "agency");
@@ -11224,9 +11360,7 @@ body.master-on #modeBar{display:none !important}
     if (m !== "admin" && STAFF_SESSION) clearStaffSession();
     var adminStaff = (m === "admin") ? currentStaff() : null;
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
-    if ($("modeBarLabel")) $("modeBarLabel").textContent = (m === "admin"
-      ? (isSettleScope() ? "본사(정산)" : (adminStaff ? "본사 · " + adminStaff.name + "(" + adminStaff.role + ")" : "본사"))
-      : (agency ? "파트너(정산·정책) · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점(영업·정산)"));
+    if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(m);
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (isSettleScope()
         ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
@@ -11258,6 +11392,8 @@ body.master-on #modeBar{display:none !important}
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
+    /* 2026.12.13 · 고객용 만기 알림 카드는 고객 화면에서만 — 협력점·파트너·본사에서는 숨김 */
+    if ($("expiryAlertCard")) $("expiryAlertCard").hidden = (m !== "customer");
     if (m === "admin") {
       fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); renderMasterCodeNote();
       /* 본사 보드 진입 시 서버 DB 접수를 바로 당겨옵니다 (마스터·정산 계정 포함) */
@@ -14962,6 +15098,16 @@ body.master-on #modeBar{display:none !important}
     return '<b class="lead-handling hq">구내공사 · ' + target + "</b>";
   }
 
+  /* 2026.12.13 · 고객 상담신청이 [주간 상담신청(전화 상담 시간 내)]인지 [야간 상담예약]인지
+     본사·협력점 목록에서 한눈에 보이게 하는 배지. (channel 이 없으면 메모로 판단) */
+  function leadChannelBadge(l) {
+    if (!l || l.leadType !== "consult") return "";
+    var ch = String(l.channel || "");
+    var night = (ch === "after_hours") || (!ch && /상담 시간 외|이후 연락/.test(String(l.memo || "")));
+    if (!ch && !night) return "";
+    return '<span class="lead-type ' + (night ? "night" : "day") + '">' + (night ? "야간 상담예약" : "주간 상담신청") + "</span>";
+  }
+
   function leadDeductLine(l) {
     var hq = leadHqDeductOf(l);
     var build = leadConstructionOf(l);
@@ -15134,7 +15280,7 @@ body.master-on #modeBar{display:none !important}
         "</div>";
       return '<div class="lead-item" data-lead-id="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName) + '</b>' +
-          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
+          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' + leadChannelBadge(l) : "") +
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
@@ -17331,7 +17477,7 @@ body.master-on #modeBar{display:none !important}
         "</div>";
       return '<div class="lead-item" data-al-row="' + esc(l.id) + '">' +
         '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
-          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' : "") +
+          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' + leadChannelBadge(l) : "") +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
@@ -18264,7 +18410,7 @@ body.master-on #modeBar{display:none !important}
           '<label class="admin-field"><span>상담 시작 시각 (0~23시)</span><input type="number" inputmode="numeric" min="0" max="23" step="1" data-cfg="policy.consultStartHour"></label>' +
           '<label class="admin-field"><span>상담 종료 시각 (0~24시)</span><input type="number" inputmode="numeric" min="0" max="24" step="1" data-cfg="policy.consultEndHour"></label>' +
         "</div>" +
-        '<p class="admin-note">지금 설정: <b>' + consultWindowLabel() + '</b> (한국 시간 기준). 이 시간에는 <b>전화 상담</b>이 우선이고, 그 외 시간에는 계산기 버튼이 <b>상담 신청하기</b>로 바뀝니다. (현재 ' + (isConsultOpen() ? "상담 가능" : "상담 시간 외") + ')</p>' +
+        '<p class="admin-note">지금 설정: <b>' + consultWindowLabel() + '</b> (한국 시간 기준). 이 시간에는 <b>전화 상담</b>이 주 버튼이고, <b>상담 신청·예약</b> 버튼은 낮에도 항상 옆에 함께 나옵니다. 상담 시간 외에는 <b>상담예약</b>이 주 버튼이 됩니다. (현재 ' + (isConsultOpen() ? "상담 가능" : "상담 시간 외") + ')</p>' +
       "</details>" +
       alimtalkCardHtml() +
       policySheetCardHtml() +
@@ -24532,7 +24678,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T16:45:00+09:00";
+  var BUILD_VERSION = "2026-12-13T17:25:09+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27552,6 +27698,7 @@ body.master-on #modeBar{display:none !important}
      · 서버가 느리거나 실패하면 내장 엔진 답변으로 자연스럽게 대체합니다.
      ============================================================ */
   var AI_SERVER_HIST = [];      /* [{role:"user"|"bot", text}] 최근 8개만 서버로 보냅니다 */
+  var AI_CONV_SEQ = 0;          /* 대화 초기화 세대 — 초기화 전에 보낸 질문의 늦은 답변을 화면에 붙이지 않습니다 */
 
   /* 버튼으로 진행한 대화도 서버 AI 맥락에 쌓습니다 (버튼 → 자유 문장으로 이어져도 같은 고객으로 기억) */
   function aiServerHistPush(role, text) {
@@ -27644,6 +27791,7 @@ body.master-on #modeBar{display:none !important}
     var q = String(query == null ? "" : query).trim();
     if (!q) return { ok: false, kind: "empty", text: "궁금한 점을 편하게 말씀해 주세요.", actions: [] };
     aiPush("user", q, null);
+    var seq = AI_CONV_SEQ;
     var answer = null;
     try {
       answer = aiBuildAnswer(q);   /* 조건 인식·AI_CTX 갱신·계산기 적용 버튼 담당 */
@@ -27663,6 +27811,7 @@ body.master-on #modeBar{display:none !important}
     var pending = aiPushPending();
     aiServerAsk(q).then(function (text) {
       aiDropPending(pending);
+      if (seq !== AI_CONV_SEQ) return;   /* 그사이 초기화/닫기 → 늦은 답변은 버립니다 */
       var clean = aiFlowReplyGuard(text);
       if (clean) {
         aiPush("bot", clean, acts);   /* 서버 AI 답변 + 내장 엔진의 적용·상담 버튼 */
@@ -27674,6 +27823,7 @@ body.master-on #modeBar{display:none !important}
       aiServerHistPush("bot", fixed);
     }).catch(function () {
       aiDropPending(pending);
+      if (seq !== AI_CONV_SEQ) return;
       var fallback = aiFlowNaturalFallback(q) || localText || "잠시 연결이 느렸어요. 편하게 다시 말씀해 주시거나 1833-8859로 연락 주시면 바로 안내드릴게요.";
       aiPush("bot", fallback, acts);
       aiServerHistPush("bot", fallback);
@@ -27738,6 +27888,21 @@ body.master-on #modeBar{display:none !important}
      지금은 답변 안의 선택 버튼(.aiw-acts)만 대화 흐름에 맞춰 나옵니다.
      AI_CHIPS 는 디버그 API(window.__H.aiChips) 호환용으로만 남겨 둡니다. */
 
+  /* 2026.12.13 사장님 지시 · 고객 AI 상담은 [X]로 닫거나 [초기화]를 누르면
+     대화·선택한 업종·입력값을 모두 지우고, 다음에 열 때 인사말 + 업종 선택부터 깨끗하게 시작합니다.
+     (협력점·파트너·본사 AI는 건드리지 않습니다 — 고객 화면에서만 동작) */
+  function aiResetConversation() {
+    AI_CONV_SEQ++;
+    var log = $("aiAssistantLog");
+    if (log) log.innerHTML = "";
+    AI_GREETED = false;
+    AI_SERVER_HIST = [];
+    AI_FLOW = { industry: "", rooms: null, need: "", needLabel: "", done: false };
+    try { aiResetContext(); } catch (e) {}
+    if ($("aiAssistantInput")) $("aiAssistantInput").value = "";
+    return true;
+  }
+
   function aiGreet() {
     if (AI_GREETED) return;
     AI_GREETED = true;
@@ -27759,8 +27924,10 @@ body.master-on #modeBar{display:none !important}
     return true;
   }
 
-  function aiCloseAssistant() {
+  function aiCloseAssistant(opts) {
     if (!aiHasPanel()) return false;
+    /* 고객 화면에서 X·Esc로 닫으면 대화를 초기화합니다. (계산기 적용 뒤 자동으로 닫힐 때는 대화 유지) */
+    if (MODE === "customer" && opts && opts.reset) { try { aiResetConversation(); } catch (eR) {} }
     $("aiAssistantPanel").hidden = true;
     $("aiAssistantBtn").setAttribute("aria-expanded", "false");
     var shell = $("aiAssistant");
@@ -27786,7 +27953,13 @@ body.master-on #modeBar{display:none !important}
   function wireAiAssistant() {
     if (!aiHasPanel()) return;
     $("aiAssistantBtn").addEventListener("click", function () { aiToggleAssistant(); });
-    if ($("aiAssistantClose")) $("aiAssistantClose").addEventListener("click", function () { aiCloseAssistant(); });
+    if ($("aiAssistantClose")) $("aiAssistantClose").addEventListener("click", function () { aiCloseAssistant({ reset: true }); });
+    if ($("aiAssistantReset")) $("aiAssistantReset").addEventListener("click", function () {
+      aiResetConversation();
+      aiGreet();
+      if ($("aiAssistantInput")) { try { $("aiAssistantInput").focus(); } catch (e) {} }
+      toast("AI 상담 대화를 처음부터 다시 시작합니다");
+    });
     if ($("aiAssistantForm")) {
       $("aiAssistantForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -27802,7 +27975,7 @@ body.master-on #modeBar{display:none !important}
       });
     }
     document.addEventListener("keydown", function (e) {
-      if (e && e.key === "Escape" && aiHasPanel() && $("aiAssistantPanel").hidden === false) aiCloseAssistant();
+      if (e && e.key === "Escape" && aiHasPanel() && $("aiAssistantPanel").hidden === false) aiCloseAssistant({ reset: true });
     });
   }
 
@@ -33360,6 +33533,13 @@ body.master-on #modeBar{display:none !important}
       leadPlaceLabel: leadPlaceLabel,
       stampSettledAt: stampSettledAt,
       askAiAssistant: askAiAssistant,
+      aiResetConversation: aiResetConversation,
+      adminNewCounts: adminNewCounts,
+      adminMarkSeen: adminMarkSeen,
+      renderAdminNewBadge: renderAdminNewBadge,
+      modeBarWhoLabel: modeBarWhoLabel,
+      hsdbFormatKst: hsdbFormatKst,
+      kstStampMs: kstStampMs,
       leadExpiryInfo: leadExpiryInfo,
       leadInstalledAtOf: leadInstalledAtOf,
       leadContractYears: leadContractYears,
