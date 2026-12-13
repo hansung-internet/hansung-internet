@@ -5343,8 +5343,16 @@ body{font-variant-numeric:tabular-nums}
 .seg button[aria-pressed="true"] small,
 .seg button[aria-pressed="true"] span,
 .seg button[aria-pressed="true"] .pname{color:#FFFFFF}
+.seg button[aria-pressed="true"] em.pname,
+.seg button[aria-pressed="true"] .pname,
 .seg button[aria-pressed="true"] em,
-.seg button[aria-pressed="true"] small{color:rgba(226,232,240,.78);opacity:1}
+.seg button[aria-pressed="true"] b,
+.seg button[aria-pressed="true"] small,
+.seg button[aria-pressed="true"] span{color:#FFFFFF;opacity:1}
+.seg button[aria-pressed="true"] em.pname,
+.seg button[aria-pressed="true"] .pname,
+.seg button[aria-pressed="true"] em,
+.seg button[aria-pressed="true"] small{color:rgba(226,232,240,.82)}
 .preset[aria-pressed="true"],
 .sp-chip[aria-pressed="true"],
 .chip[aria-pressed="true"],
@@ -5498,6 +5506,18 @@ body{font-variant-numeric:tabular-nums}
 }
 .res-card.best .res-tier{background:#FFFFFF;color:#334155;border:1px solid rgba(201,154,62,.28)}
 .res-card.best .res-name,.res-card.best[data-carrier] .res-name{color:#0F172A}
+
+/* ---------- 마지막 상담 안내 : 딥 옵시디언 + 사파이어 ---------- */
+.contact{
+  background:
+    radial-gradient(760px 470px at 80% 0%, rgba(37,99,235,.42), transparent 62%),
+    radial-gradient(620px 420px at 6% 100%, rgba(96,165,250,.18), transparent 60%),
+    linear-gradient(168deg,#0B1220,#050914);
+}
+.contact .sec-title{color:#F7FAFF}
+.phone-big{color:#FFFFFF}
+.phone-big small{color:#93C5FD}
+.contact-meta span{background:rgba(255,255,255,.06);border-color:rgba(191,219,254,.18);color:#D7E1F0}
 
 /* ---------- 히어로 아트 · 홍보 영상 · 관리 안내 : 남은 마젠타 장식을 사파이어로 ---------- */
 .hero-art::before{
@@ -24439,7 +24459,7 @@ body{font-variant-numeric:tabular-nums}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T15:44:00+09:00";
+  var BUILD_VERSION = "2026-12-13T16:02:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
