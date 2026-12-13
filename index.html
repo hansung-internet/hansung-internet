@@ -8327,6 +8327,21 @@ body.master-on #modeBar{display:none !important}
     return true;
   }
 
+  /* 추방·복구 같은 상태 변화를 서버에 바로 반영 (서버에 올라간 적 있는 계정만) */
+  function hsdbPushPartnerStatus(p) {
+    if (!p || !p.dbId || !hsdbOn() || !hsdbHasSession()) return false;
+    if (HSDB.role !== "admin" && HSDB.role !== "staff") return false;
+    /* 화면 상태(suspended)와 서버 상태(paused)의 이름이 달라 맞춰 보냅니다. */
+    var sv = p.status === "suspended" ? "paused" : (p.status === "rejected" ? "paused" : p.status);
+    if (["active", "paused", "banned", "pending"].indexOf(sv) < 0) return false;
+    hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: { id: String(p.dbId), kind: "partner", status: sv } })
+      .then(function (r) {
+        if (r && r.ok) return;
+        if (p.status === "banned") toast("서버 반영 실패 · 본사 [서버에 저장]을 한 번 눌러 주세요");
+      }).catch(function () {});
+    return true;
+  }
+
   /* 서버 저장 현황 */
   function hsdbFetchStats() {
     if (!hsdbHasSession()) { hsdbSetMsg("로그인 후 사용할 수 있습니다."); return false; }
@@ -11521,7 +11536,8 @@ body.master-on #modeBar{display:none !important}
     hsdbLogin(role, name, code).then(function (res) {
       if (!res || !res.ok) {
         var why = res && res.error;
-        var msg = why === "blocked" ? "사용이 중지된 계정입니다. 본사에 문의해 주세요."
+        var msg = why === "banned" ? "추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의해 주세요."
+          : why === "blocked" ? "사용이 중지된 계정입니다. 본사에 문의해 주세요."
           : why === "pending" ? ((res && res.message) || "가입 승인 대기 중입니다. 본사 확인 후 입장할 수 있습니다.")
           : why === "name_mismatch" ? "이름과 고유코드가 일치하지 않습니다."
           : why === "offline" || why === "network" ? "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."
@@ -11616,6 +11632,7 @@ body.master-on #modeBar{display:none !important}
         if (res && res.ok) { applyHsdbLogin(res, code, name); return; }
         var why = res && res.error;
         if (why === "rate_limited") { pinError("로그인 시도가 너무 많습니다. 10분 뒤에 다시 시도해 주세요."); return; }
+        if (why === "banned") { pinError("추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의해 주세요."); return; }
         if (why === "blocked") { pinError("사용이 중지된 계정입니다. 본사에 문의해 주세요."); return; }
         if (why === "pending") { pinError((res && res.message) || "가입 승인 대기 중입니다. 본사 확인 후 입장할 수 있습니다."); return; }
         if (why === "name_mismatch") { pinError("이름과 접속코드가 일치하지 않습니다."); return; }
@@ -16987,6 +17004,7 @@ body.master-on #modeBar{display:none !important}
   function setPartnerStatus(id, status, reason) {
     var p = partnerById(id);
     if (!p) return false;
+    var prevStatus = p.status;
     p.status = status;
     if (reason != null) p.reason = String(reason);
     p.decidedAt = stampNow();
@@ -17000,6 +17018,9 @@ body.master-on #modeBar{display:none !important}
     renderRepGate();
     renderRepSelf();
     updateAdminBadge();
+    /* 추방·추방 해제는 서버(sales_partners)에도 바로 알립니다.
+       서버가 알아야 로그인·재가입이 실제로 막히고, 열린 세션도 폐기됩니다. */
+    if (status === "banned" || prevStatus === "banned") { try { hsdbPushPartnerStatus(p); } catch (ePS) {} }
     return true;
   }
 
@@ -17651,7 +17672,7 @@ body.master-on #modeBar{display:none !important}
     if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
     if (!birth) return fail("생년월일을 YYYY-MM-DD · YYYYMMDD · 주민번호 앞 6자리(YYMMDD) 중 하나로 입력하세요.", "applyBirth");
     if (findBannedPartner(phone, name, birth)) {
-      return fail("추방 이력이 확인되어 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
+      return fail("추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
     }
     if (!org) return fail("소속/업종을 입력하세요. 예: 통신영업, 프리랜서, 법인·대리점", "applyOrg");
     if (!area) return fail("주요 활동지역을 입력하세요. 예: 충남 천안, 서울 강남", "applyArea");
@@ -17695,6 +17716,9 @@ body.master-on #modeBar{display:none !important}
       autoTransferCard: docIsAttached(SIGNUP_DOCS, "autoTransferCard") ? clone(SIGNUP_DOCS.autoTransferCard) : null
     };
     var signedAt = kstStampWithSeconds();
+    /* 이 브라우저에 신청을 남기기 전에 서버에 추방 이력을 먼저 확인합니다.
+       이 기기 기록(localStorage)을 지우거나 새 폰으로 들어와도 서버가 최종 판정합니다. */
+    function commitSignup() {
     var res = addPartner({
       name: name, phone: phone, org: org, birth: birth, area: area,
       bank: bank, account: account, holder: holder, code: code,
@@ -17749,6 +17773,21 @@ body.master-on #modeBar{display:none !important}
         agreedAt: stampNow(), signedAt: signedAt, contractVersion: CONTRACT_VERSION
       } }).then(function (dbRes) {
         if (dbRes && dbRes.ok && dbRes.id && res.partner) { res.partner.dbId = dbRes.id; try { persistPartners(); } catch (eP) {} return; }
+        /* 서버가 추방으로 거절하면 이 브라우저에 방금 남긴 신청도 즉시 지웁니다(추방자가 재가입 흔적을 남기지 못하게). */
+        if (dbRes && dbRes.error === "banned_reentry") {
+          for (var bi = 0; bi < PARTNERS.length; bi++) { if (PARTNERS[bi].id === savedPartnerId) { PARTNERS.splice(bi, 1); break; } }
+          if (ACTIVE_REP && ACTIVE_REP.id === savedPartnerId) { try { setActiveRep(null); } catch (eAR) {} }
+          try { persistPartners(); } catch (eP2) {}
+          try { renderPartners(); } catch (eR2) {}
+          try { renderRepSelect(); } catch (eS2) {}
+          try { updateAdminBadge(); } catch (eB2) {}
+          if ($("applyMsg")) {
+            $("applyMsg").textContent = "추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.";
+            $("applyMsg").setAttribute("data-tone", "warn");
+          }
+          try { toast("추방된 계정은 재가입할 수 없습니다"); } catch (eT2) {}
+          return;
+        }
         /* 서버 저장에 실패해도 브라우저에는 남아 있으니, 본사가 볼 수 있게 사실대로 알립니다. */
         var why = (dbRes && (dbRes.error || dbRes.message)) || "서버 응답 없음";
         if ($("applyMsg")) {
@@ -17765,6 +17804,19 @@ body.master-on #modeBar{display:none !important}
     if (msg) { msg.textContent = res.msg; msg.setAttribute("data-tone", ""); }
     toast("회원가입 신청이 접수되었습니다 · 승인 대기");
     return res;
+    }
+    if (hsdbOn()) {
+      if (msg) { msg.textContent = "서버에서 추방 이력을 확인하고 있어요…"; msg.setAttribute("data-tone", ""); }
+      hsdbCall("hs_reentry_check", { p_name: name, p_phone: phone }).then(function (chk) {
+        if (chk && chk.ok === false && chk.error === "banned_reentry") {
+          fail("추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
+          return;
+        }
+        commitSignup();
+      }).catch(function () { commitSignup(); });
+      return { ok: true, pending: true };
+    }
+    return commitSignup();
   }
 
   /* ---------- 증빙 서류 원본 보기 (관리자) ---------- */
@@ -25728,7 +25780,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T20:05:00+09:00";
+  var BUILD_VERSION = "2026-12-13T20:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
