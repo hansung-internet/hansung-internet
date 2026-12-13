@@ -5790,7 +5790,10 @@ body.master-on #modeBar{display:none !important}
 .hero-cta .btn-light,
 .callbar .btn-primary,
 .contact .btn-light{
-  background:linear-gradient(135deg,#F3DFA2 0%,#E2C266 26%,#D4AF37 56%,#C39C2E 78%,#B88E28 100%);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 46%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, rgba(120,82,12,.025) 1px 2px, rgba(255,255,255,0) 2px 4px),
+    linear-gradient(135deg,#F3DFA2 0%,#E2C266 26%,#D4AF37 56%,#C39C2E 78%,#B88E28 100%);
   border:1px solid rgba(255,244,214,.55);
   color:#14171D;
   text-shadow:0 1px 0 rgba(255,255,255,.35);
@@ -5803,7 +5806,10 @@ body.master-on #modeBar{display:none !important}
 .hero-cta .btn-light:hover,
 .callbar .btn-primary:hover,
 .contact .btn-light:hover{
-  background:linear-gradient(135deg,#F8E8B8 0%,#EACB74 26%,#DCBA46 56%,#CBA633 78%,#C0992E 100%);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 46%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, rgba(120,82,12,.025) 1px 2px, rgba(255,255,255,0) 2px 4px),
+    linear-gradient(135deg,#F8E8B8 0%,#EACB74 26%,#DCBA46 56%,#CBA633 78%,#C0992E 100%);
   color:#0E1015;
 }
 .hero-cta .btn-light .ic,
@@ -25194,7 +25200,7 @@ input[type="range"]::-webkit-slider-thumb{background:#14171D}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T15:17:18+09:00";
+  var BUILD_VERSION = "2026-12-13T15:21:45+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
