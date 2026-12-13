@@ -2455,6 +2455,15 @@ body{font-variant-numeric:tabular-nums}
 .f-info{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.8px;color:var(--muted)}
 .f-info b{color:var(--ink-2);font-weight:700}
 .f-legal{font-size:11.5px;line-height:1.7;color:var(--muted);opacity:.9;max-width:60em}
+.f-legal-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.f-legal-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  padding:8px 13px;font-size:12.5px;font-weight:700;font-family:inherit;line-height:1.2;
+  color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+}
+.f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
+.f-legal-btn:active{transform:translateY(1px)}
 
 /* ---------- call bar (mobile) ---------- */
 .callbar{
@@ -2526,7 +2535,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .svc{padding:32px 30px 28px}
   .callbar{display:none}
   body{padding-bottom:0}
-  .footer{padding:44px 0 40px}
+  .footer{padding:44px 0 calc(40px + 18px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:36px}
 }
 @media (min-width:1080px){
@@ -2993,8 +3002,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
    ============================================================ */
 .aiw{
   position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:66;
+  pointer-events:none;
   display:flex;flex-direction:column;align-items:flex-end;gap:8px;
 }
+.aiw-btn,.aiw-panel{pointer-events:auto}
 .aiw-btn{
   display:inline-flex;align-items:center;gap:9px;padding:11px 17px 11px 11px;border-radius:999px;cursor:pointer;
   border:1px solid rgba(255,255,255,.18);color:#fff;
@@ -6941,9 +6952,9 @@ body.master-on #modeBar{display:none !important}
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--muted);opacity:.78;display:flex;flex-direction:column;gap:4px">
       <div>상호: 한성정보통신 · 대표자: 이한성 · 사업자등록번호: 163-75-00390 · 대표번호: 1833-8859 · 이메일: babysochun@naver.com · 주소: 충남 천안시 서북구 봉서산샛길 65</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;font-size:11px;color:inherit;text-decoration:underline;cursor:pointer;font-weight:700">개인정보처리방침</button>
-        <button type="button" onclick="window.openLegalModal('terms')" style="background:none;border:none;padding:0;font-size:11px;color:inherit;text-decoration:underline;cursor:pointer">이용약관</button>
+      <div class="f-legal-nav">
+        <button type="button" class="f-legal-btn" onclick="window.openLegalModal('privacy')">개인정보처리방침</button>
+        <button type="button" class="f-legal-btn" onclick="window.openLegalModal('terms')">이용약관</button>
       </div>
     </div>
   </div>
@@ -25194,7 +25205,8 @@ body.master-on #modeBar{display:none !important}
         '<div class="modal-card" role="dialog" aria-modal="true" style="max-width:560px">' +
         '<button type="button" class="modal-x" onclick="document.getElementById(\'legalPolicyModal\').hidden=true" aria-label="닫기">×</button>' +
         '<h2 id="legalPolicyTitle" style="margin:0 0 10px;font-size:18px"></h2>' +
-        '<div id="legalPolicyBody" style="max-height:65vh;overflow:auto;font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-line"></div>' +
+        '<div id="legalPolicyBody" style="max-height:60vh;overflow:auto;font-size:13px;line-height:1.7;color:var(--ink);white-space:pre-line;-webkit-overflow-scrolling:touch"></div>' +
+        '<div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="btn btn-outline" onclick="document.getElementById(\'legalPolicyModal\').hidden=true">닫기</button></div>' +
         '</div>';
       document.body.appendChild(m);
     }
@@ -25202,10 +25214,10 @@ body.master-on #modeBar{display:none !important}
     var bodyEl = $("legalPolicyBody");
     if (kind === "terms") {
       titleEl.textContent = "견적왕 서비스 이용약관";
-      bodyEl.textContent = "제1조 (목적)\n본 약관은 한성정보통신(브랜드명: 견적왕, 대표 이한성, 사업자등록번호 163-75-00390)이 운영하는 웹사이트(18338859.co.kr)에서 제공하는 통신상품(인터넷·TV·기업회선·CCTV 등) 비교·상담 및 가입 안내 서비스의 이용 조건을 정합니다.\n\n제2조 (상담 및 가입 조건)\n사이트에 표시된 요금·지원금·사은품 및 설치 조건은 통신사 정책, 상품, 약정 기간, 설치 유형에 따라 달라질 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다. 최종 계약 조건은 전문 상담원의 확인을 거쳐 확정됩니다.\n\n제3조 (면책 및 지식재산권)\n표시된 각 통신사 명칭과 로고는 해당 통신사의 상표입니다. 당사의 사전 서면 동의 없이 사이트 내 견적·자료·코드를 무단 복제하거나 상업적으로 이용할 수 없습니다.";
+      bodyEl.textContent = "제1조 (목적)\n본 약관은 한성정보통신(브랜드명: 견적왕, 대표 이한성, 사업자등록번호 163-75-00390, 주소 충남 천안시 서북구 봉서산샛길 65)이 운영하는 웹사이트 18338859.co.kr(이하 \"사이트\")에서 제공하는 인터넷·TV·기업회선·CCTV 등 통신상품의 비교·상담·가입 안내 서비스(이하 \"서비스\")의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정하는 것을 목적으로 합니다.\n\n제2조 (용어의 정의)\n① \"이용자\"란 사이트에 접속해 견적 조회·상담 신청을 하거나, 협력점·파트너·본사 계정으로 업무 화면을 이용하는 사람을 말합니다.\n② \"협력점\"이란 회사와 위탁계약을 맺고 고객 접수·현장 진행을 담당하는 영업점, \"파트너\"란 협력점의 접수를 배정받아 개통·정산을 진행하는 사업자를 말합니다.\n③ \"접수\"란 고객 또는 협력점이 상담·가입을 위해 사이트에 등록한 견적·상담 건을 말합니다.\n\n제3조 (서비스의 내용)\n① 사이트는 통신사별 요금·지원금·설치 조건 비교, 상담 신청 접수, 개통 진행상황 확인, 정산서·서류 제출, 세입자 안내문 작성 등의 기능을 제공합니다.\n② 회사는 서비스의 품질 향상을 위해 화면과 기능을 변경할 수 있으며, 중요한 변경은 사이트 공지를 통해 안내합니다.\n\n제4조 (상담·가입 조건과 요금)\n① 사이트에 표시된 요금·지원금·사은품·설치비는 통신사 정책, 상품, 약정 기간, 설치 유형, 지역에 따라 달라질 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다.\n② 최종 계약 조건은 상담원의 확인과 고객의 동의를 거쳐 확정되며, 통신사 심사·설치 가능 여부에 따라 가입이 제한될 수 있습니다.\n③ 협력점·파트너의 수수료와 정산 조건은 회사와 체결한 별도의 위탁계약 및 정산 정책에 따릅니다.\n\n제5조 (이용자의 의무)\n① 이용자는 허위 정보로 상담·접수를 신청하거나, 다른 사람의 정보를 도용해 서비스를 이용해서는 안 됩니다.\n② 협력점·파트너는 발급받은 접속코드를 제3자에게 알려 주거나 공유해서는 안 되며, 고객 개인정보를 업무 목적 외로 사용할 수 없습니다.\n③ 이용자는 관계 법령과 본 약관, 회사의 안내를 준수해야 합니다.\n\n제6조 (지식재산권)\n사이트의 디자인·문구·견적 계산 방식·자료·코드에 대한 권리는 회사에 있습니다. 회사의 사전 서면 동의 없이 복제·배포·수정하거나 상업적으로 이용할 수 없습니다. 각 통신사 명칭과 로고는 해당 통신사의 상표입니다.\n\n제7조 (서비스의 중단·변경)\n회사는 서버 점검, 통신 장애, 천재지변 등 부득이한 사유가 있을 때 서비스 제공을 일시 중단할 수 있으며, 가능한 범위에서 사전에 안내합니다.\n\n제8조 (책임의 제한)\n① 회사는 통신사 정책 변경, 설치 지역·건물 조건, 고객의 귀책 사유로 발생한 가입 불가·일정 지연에 대해 책임을 지지 않습니다.\n② 회사는 이용자가 사이트에 입력한 정보의 정확성을 확인할 의무를 지지 않으며, 허위 정보로 인한 불이익은 입력한 이용자에게 있습니다.\n\n제9조 (개인정보 보호)\n회사는 이용자의 개인정보를 관련 법령과 개인정보처리방침에 따라 안전하게 처리합니다. 자세한 내용은 사이트 하단의 개인정보처리방침을 참고하시기 바랍니다.\n\n제10조 (약관의 변경)\n회사는 필요한 경우 약관을 변경할 수 있으며, 변경된 약관은 사이트에 게시한 날부터 효력이 발생합니다. 변경 후에도 서비스를 계속 이용하면 변경된 약관에 동의한 것으로 봅니다.\n\n제11조 (분쟁의 해결)\n본 약관은 대한민국 법률에 따라 해석되며, 서비스 이용과 관련한 분쟁은 상호 협의로 해결하고, 협의가 어려운 경우 관할 법원에 제소할 수 있습니다.\n\n부칙\n본 약관은 2026년 12월 13일부터 적용합니다.\n문의: 대표번호 1833-8859 · 이메일 babysochun@naver.com";
     } else {
       titleEl.textContent = "견적왕 개인정보처리방침";
-      bodyEl.textContent = "1. 수집하는 개인정보 항목\n- 상담·접수 시: 성함/업체명, 연락처, 설치 지역·주소, 희망 상품 및 문의 내용\n- 서비스 이용 시: 접속 IP, 브라우저 정보, 유입 경로\n\n2. 수집 및 이용 목적\n- 통신사(LG U+·KT·SK브로드밴드 등) 다회선·기업·소호 상품 가입 상담, 개통 가능 여부 조회, 설치 진행 및 사은품·정산 안내\n\n3. 제3자 제공 및 위탁\n- 인터넷·TV·기업회선 개통 시 고객 동의 하에 해당 통신사 및 공식 개통센터에 전달됩니다.\n- CCTV·보안 상담 신청 시 고객이 선택한 보안 업체(에스원·ADT캡스·KT텔레캅 등)로 상담 이관을 위해 제공됩니다.\n\n4. 보유 및 파기 기간\n- 상담 완료 후 목적 달성 시 지체 없이 파기하며, 관계 법령(전자상거래법 등)에 따라 보관이 필요한 경우 해당 법정 기간 동안 안전하게 보관 후 파기합니다.\n\n5. 개인정보 보호책임자\n- 한성정보통신(브랜드명: 견적왕) 대표 이한성 · 대표번호 1833-8859 · 이메일 babysochun@naver.com";
+      bodyEl.textContent = "한성정보통신(브랜드명: 견적왕)은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 등 관계 법령에 따라 아래와 같이 처리합니다.\n\n1. 수집하는 개인정보 항목\n- 상담·접수 시: 성함 또는 업체명, 연락처, 설치 지역·주소, 희망 상품, 문의 내용\n- 가입·개통 진행 시: 가입 신청에 필요한 서류 사본(신분증·사업자등록증·통장 사본 등)과 설치 현장 사진\n- 협력점·파트너: 상호·대표자명, 연락처, 접속코드, 정산 계좌 정보\n- 서비스 이용 시 자동 수집: 접속 IP, 브라우저·기기 정보, 방문 일시, 유입 경로\n\n2. 수집 및 이용 목적\n- 통신사(LG U+, KT, SK브로드밴드 등) 다회선·기업·소호 상품의 가입 상담, 개통 가능 여부 조회, 설치 일정 안내\n- 견적·지원금 안내, 사은품·정산 처리, 고객 문의 응대\n- 협력점·파트너의 접수·정산 업무 지원 및 부정 이용 방지\n\n3. 보유 및 이용 기간\n- 상담 목적 달성 시 지체 없이 파기합니다.\n- 다만 전자상거래법, 통신사 가입 관련 법령 등에 따라 보관이 필요한 경우 해당 법정 기간 동안 안전하게 보관한 뒤 파기합니다.\n- 협력점·파트너의 계약·정산 자료는 위탁계약 종료 후 정산·분쟁 대응에 필요한 기간 동안 보관합니다.\n\n4. 제3자 제공\n- 인터넷·TV·기업회선 개통을 위해 고객의 동의를 받아 해당 통신사 및 공식 개통센터에 가입 정보를 전달합니다.\n- CCTV·보안 상담 신청 시 고객이 선택한 보안 업체(에스원, ADT캡스, KT텔레캅 등)로 상담 이관을 위해 제공합니다.\n- 위 경우 외에는 이용자의 동의 없이 개인정보를 제공하지 않습니다.\n\n5. 처리의 위탁\n- 회사는 서비스 운영을 위해 서버·데이터 보관, 문자·메일 발송 등의 업무를 외부 전문 업체에 위탁할 수 있으며, 위탁 시 개인정보 보호 관련 법령에 따라 안전하게 관리합니다.\n\n6. 이용자의 권리\n- 이용자는 언제든지 자신의 개인정보를 조회·수정하거나 처리 정지를 요청할 수 있습니다.\n- 상담·접수 정보의 삭제를 원하시면 대표번호 또는 이메일로 요청해 주시면 확인 후 처리합니다.\n\n7. 개인정보의 파기\n- 수집 목적이 달성된 개인정보는 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.\n\n8. 쿠키 및 접속 기록\n- 사이트는 로그인 상태 유지, 화면 설정 저장을 위해 브라우저 저장소(쿠키·localStorage)를 사용합니다.\n- 이용자는 브라우저 설정에서 저장을 거부할 수 있으나, 이 경우 일부 기능 이용이 제한될 수 있습니다.\n\n9. 개인정보 보호책임자\n- 한성정보통신(브랜드명: 견적왕) 대표 이한성\n- 대표번호 1833-8859 · 이메일 babysochun@naver.com\n- 주소 충남 천안시 서북구 봉서산샛길 65\n\n10. 고지의 의무\n- 본 방침의 내용이 추가·삭제·수정될 경우 사이트를 통해 미리 안내합니다.\n- 시행일: 2026년 12월 13일";
     }
     m.hidden = false;
   };
@@ -25417,7 +25429,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T17:43:00+09:00";
+  var BUILD_VERSION = "2026-12-13T17:48:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
