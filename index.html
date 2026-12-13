@@ -21548,8 +21548,8 @@ body.master-on #modeBar{display:none !important}
     return '<span><i>공급가</i><b>' + fmt(c.supply) + '</b></span>' +
       '<span><i>부가세' + (c.tax === "exempt" ? ' (면제·별도)' : ' (10%)') + '</i><b>' + fmt(c.vat) + '</b></span>' +
       '<span class="total"><i>총 정산금</i><b>' + fmt(c.total) + '</b></span>' +
-      '<span><i>기지급·입금</i><b>' + fmt(c.paid) + '</b></span>' +
-      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>잔여 차액</i><b>' + fmt(c.left) + '</b></span>';
+      '<span><i>이미 받은 금액</i><b>' + fmt(c.paid) + '</b></span>' +
+      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>남은 금액</i><b>' + fmt(c.left) + '</b></span>';
   }
 
   function settleDocById(id) {
@@ -21927,10 +21927,10 @@ body.master-on #modeBar{display:none !important}
             ups.map(function (u) {
               return '<option value="' + esc(u.id) + '"' + (String(u.id) === String(owner.id) ? " selected" : "") + '>' + esc(u.name || "(파트너)") + '</option>';
             }).join("") + '</select></label></div>'
-        : '<p class="sd-note">올릴 파트너: <b>' + esc(owner.name) + '</b> · 등록된 파트너가 없어도 배정 건과 상관없이 바로 올릴 수 있습니다.</p>';
+        : '<p class="sd-note">올릴 파트너: <b>' + esc(owner.name) + '</b> · 등록된 파트너가 없어도 맡은 건과 상관없이 바로 올릴 수 있습니다.</p>';
     }
     var list = ag ? agencyLeads() : LEADS.filter(function (l) { return String(l.upstreamId || "") === String(owner.id); });
-    var opts = '<option value="">일반 정산서 (배정 건 없음)</option>' + list.map(function (l) {
+    var opts = '<option value="">일반 정산서 (맡은 건 없음)</option>' + list.map(function (l) {
       return '<option value="' + esc(l.id) + '">' + esc((l.customerName || "고객") + " · " + (l.detail || "")) + '</option>';
     }).join("");
     var docs = settleDocsOf("upstream", owner.id);
@@ -21941,7 +21941,7 @@ body.master-on #modeBar{display:none !important}
     }
     box.innerHTML =
       '<div class="sd-top"><b>정산서 올리기</b>' +
-        '<span>' + esc(owner.name) + ' · 배정 건이 없어도 올리고 받을 수 있습니다 · 보관 ' + docs.length + '건</span></div>' +
+        '<span>' + esc(owner.name) + ' · 맡은 건이 없어도 올리고 받을 수 있습니다 · 보관 ' + docs.length + '건</span></div>' +
       ownerPick +
       '<div class="sd-grid">' +
         '<label><span>① 연결할 접수 건</span><select id="psdLead">' + opts + '</select></label>' +
@@ -22683,7 +22683,7 @@ body.master-on #modeBar{display:none !important}
       }).join("");
     }
     if ($("partnerBoardNote")) {
-      $("partnerBoardNote").textContent = "파트너 " + agName + " · 배정 " + list.length + "건 · 지급 " + won(t.paid) + " / 총 정산 " + won(t.due) + " · 잔여 미지급 " + won(t.left) + (agCancelHidden ? " · 취소 " + agCancelHidden + "건 숨김" : "");
+      $("partnerBoardNote").textContent = "파트너 " + agName + " · 맡은 건 " + list.length + "건 · 지급 " + won(t.paid) + " / 총 정산 " + won(t.due) + " · 잔여 미지급 " + won(t.left) + (agCancelHidden ? " · 취소 " + agCancelHidden + "건 숨김" : "");
     }
     var box = $("partnerLeadList");
     if (!box) return;
@@ -25780,7 +25780,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T22:49:00+09:00";
+  var BUILD_VERSION = "2026-12-13T22:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
