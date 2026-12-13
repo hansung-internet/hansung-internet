@@ -6262,9 +6262,9 @@ body.master-on #modeBar{display:none !important}
               <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터 일정 협의완료 → ⑦ 개통완료 순서입니다.</p>
               <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 초록색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
             </li>
-            <li><b>협력점 승인 · 코드 재발급과 0701(정산 전용) / 마스터 코드 차이</b>
+            <li><b>협력점 승인 · 코드 재발급과 0701(정산 계정) / 마스터 코드 차이</b>
               <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
-              <p><b>0701</b>은 본사 창 정산 전용 코드로, 들어가면 접수·정산 업무만 열립니다. <b>마스터 코드</b>는 협력점 관리·단가표·약정만료·정책·보안까지 모든 탭이 열립니다.</p>
+              <p><b>0701</b>은 본사 정산 계정 코드로, <b>담당자 성함과 코드를 함께</b> 넣어야 들어갑니다. 들어가면 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 모두 열립니다. <b>마스터 코드</b>는 여기에 더해 직원 권한 관리·화면 전환·운영 설정까지 총괄합니다.</p>
             </li>
             <li><b>상부점 계산서 발행 · 하부점 입금완료 처리 &amp; 엑셀 받기</b>
               <p>상부점이 정산서를 올리면 본사에서 확인 후 <b>[🧾 계산서 발행완료]</b>를 눌러 상부점에 알립니다. 하부점이 계산서·3.3% 정산요청을 누르면 송금 후 <b>[💳 입금완료]</b>를 눌러 주면 하부점 화면에도 즉시 반영됩니다.</p>
@@ -6289,7 +6289,7 @@ body.master-on #modeBar{display:none !important}
         <div class="stat-card"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
       </div>
 
-      <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. <b>접수·정산 감독 · 파트너 정산 · 물량·수수료 비교</b>만 열립니다. 협력점 관리·단가표·약정만료·정책·보안·민사·법적조치·계약서 탭은 <b>대표 마스터 코드</b>로 입장해야 열립니다.</p>
+      <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 <b>본사 실무 전체</b>가 열립니다. <b>본사 직원 권한 관리 · 마스터 화면 전환 · 마스터 설정(운영설정·코드·SEO/기밀)</b>은 <b>대표 마스터 코드</b> 전용입니다.</p>
 
       <div class="admin-tabs" role="tablist" aria-label="관리자 핵심 메뉴">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
@@ -6961,7 +6961,7 @@ body.master-on #modeBar{display:none !important}
         <div class="pin-field">
           <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
         </div>
-        <p class="pin-hint" id="pinHint"><b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사·정산 코드는 코드만 넣어도 입장됩니다.</p>
+        <p class="pin-hint" id="pinHint"><b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 정산 계정은 <b>성함과 접속코드</b>를 함께 넣어야 하고, 대표 마스터 코드만 코드만으로 들어갑니다.</p>
         <p class="pin-err" id="pinErr" role="alert"></p>
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
@@ -7528,6 +7528,21 @@ body.master-on #modeBar{display:none !important}
   }
   function hsIsMasterCode(code) { return hsCodeSha256(code) === MASTER_CODE_SHA256; }
 
+  /* 본사 정산 계정 — 접속코드(0701)와 담당자 성함이 **모두** 맞아야 들어갑니다.
+     공개 저장소에 담당자 이름 평문을 남기지 않도록 이름도 SHA-256(공백 제거 · NFC)으로만 비교합니다. */
+  var SETTLE_NAME_SHA256 = "a930ef51d3239f309bc7634fa87aa1b13b72d618d3d6735d50c3ce9e49110be1";
+  function hsSettleNameNorm(name) {
+    var v = String(name == null ? "" : name);
+    try { if (v.normalize) v = v.normalize("NFC"); } catch (e) {}
+    return v.replace(/\s+/g, "").toLowerCase();
+  }
+  function hsSettleNameOk(name) {
+    var v = hsSettleNameNorm(name);
+    if (!v) return false;
+    if (typeof sha256Hex !== "function") return false;
+    return sha256Hex(v) === SETTLE_NAME_SHA256;
+  }
+
   function hsdbLogin(role, name, code) {
     var r = (role === "admin" || role === "agency") ? role : "partner";
     return hsdbCall("hs_login", {
@@ -7877,7 +7892,7 @@ body.master-on #modeBar{display:none !important}
      2026-12-13 : 사이트에서 바로 들어온 회원가입 신청(status=pending)이
      본사 [협력점 관리] 탭의 '승인 대기' 목록에 뜨게 합니다. */
   function hsdbPullPartners(silent) {
-    if (!hsdbHasSession() || HSDB.role !== "admin") return false;
+    if (!hsdbHasSession() || (HSDB.role !== "admin" && HSDB.role !== "admin_settle")) return false;
     hsdbCall("hs_partners_list", { p_token: HSDB.token }).then(function (res) {
       if (!res || !res.ok || !res.rows) return false;
       var added = 0, merged = 0;
@@ -8835,19 +8850,19 @@ body.master-on #modeBar{display:none !important}
       kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
       desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사·정산 코드는 코드만 넣어도 입장됩니다."
+      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 정산 계정은 <b>성함과 접속코드</b>를 함께 넣어야 하고, 대표 마스터 코드만 코드만으로 들어갑니다."
     },
     agency: {
       kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
       desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사·정산 코드는 코드만 넣어도 입장됩니다."
+      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 정산 계정은 <b>성함과 접속코드</b>를 함께 넣어야 하고, 대표 마스터 코드만 코드만으로 들어갑니다."
     },
     admin: {
       kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
       desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사·정산 코드는 코드만 넣어도 입장됩니다."
+      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사 정산 계정은 <b>성함과 접속코드</b>를 함께 넣어야 하고, 대표 마스터 코드만 코드만으로 들어갑니다."
     }
   };
 
@@ -10673,12 +10688,12 @@ body.master-on #modeBar{display:none !important}
   }
 
   /* 본사 정산 코드 — 본사 입장 창 전용. 입장해도 정산 범위 탭만 열립니다. */
-  function enterAsAdminSettle(code) {
+  function enterAsAdminSettle(code, name) {
     closePin();
     clearStaffSession();
     setAdminScope("settle");
     setMode("admin");
-    try { hsdbMasterLogin("admin", code); } catch (eM) {}
+    try { hsdbMasterLogin("admin", code, name); } catch (eM) {}
     toast("본사 정산 계정으로 입장했습니다 · 접수·정산 업무만 열립니다");
     resumeGatePending();
     return true;
@@ -10776,8 +10791,13 @@ body.master-on #modeBar{display:none !important}
        (협력점·파트너·직원·본사 정산 화면에는 전환 바가 절대 뜨지 않게) */
     clearMasterSession();
     if (pinMatchesAdminCode(v)) {
-      /* 이 창 자체가 관계자 로그인입니다 — 본사 정산 코드도 여기서 바로 입장합니다. */
-      return enterAsAdminSettle(v);
+      /* 이 창 자체가 관계자 로그인입니다 — 본사 정산 코드도 여기서 바로 입장합니다.
+         단, 정산 계정은 코드만으로는 안 되고 등록된 담당자 성함과 접속코드가 모두 맞아야 합니다. */
+      if (!hsSettleNameOk(typedName)) {
+        pinError("이름과 접속코드를 함께 확인해 주세요. 본사 정산 계정은 등록된 성함과 접속코드가 모두 맞아야 입장됩니다.");
+        return false;
+      }
+      return enterAsAdminSettle(v, typedName);
     }
     if (unified) {
       if (staffByCode(v)) return enterAdminByNameCode(v, typedName);
@@ -10895,15 +10915,16 @@ body.master-on #modeBar{display:none !important}
     return false;
   }
 
-  function hsdbMasterLogin(role, code) {
+  function hsdbMasterLogin(role, code, name) {
     if (!hsdbOn()) return;
-    if (hsdbLoginDup(role, "", code)) return;
+    var who = String(name || "");
+    if (hsdbLoginDup(role, who, code)) return;
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
-    hsdbLogin(r, "", code || "").then(function (res) {
+    hsdbLogin(r, who, code || "").then(function (res) {
       if (res && res.ok) {
         hsdbStoreSession(res);
         hsdbRenderState();
-        if (MODE === "admin") { try { localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdm) {} hsdbPullLeads(true); updateAdminNewBadge(); try { if (typeof syncMarketReportFromDb === "function") syncMarketReportFromDb(); } catch (eM) {} }
+        if (MODE === "admin") { try { localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdm) {} hsdbPullLeads(true); updateAdminNewBadge(); try { if (typeof syncMarketReportFromDb === "function") syncMarketReportFromDb(); } catch (eM) {} try { hsdbPullPartners(true); } catch (ePP) {} }
         else if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
         else if (MODE === "agency") { try { hsdbPullLeads(true); } catch (eP1) {} try { renderPartnerBoard(); } catch (eP2) {} }
       }
@@ -11040,7 +11061,7 @@ body.master-on #modeBar{display:none !important}
       : (agency ? "파트너(정산·정책) · " + ((currentAgency() && currentAgency().name) || "파트너") : "협력점(영업·정산)"));
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (isSettleScope()
-        ? "본사 정산 계정입니다. 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열려 있습니다. 협력점 관리·단가표·약정만료·정책·법적조치·계약서는 마스터 코드로 입장해야 합니다."
+        ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
         : (adminStaff
           ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
           : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다."))
@@ -11169,7 +11190,7 @@ body.master-on #modeBar{display:none !important}
       if (role && adminNow) role.textContent = "본사 " + adminNow.role;
       if (title && adminNow) title.textContent = adminNow.name + " " + adminNow.role + " 대시보드";
       if (desc) desc.textContent = isSettleScope()
-        ? "본사 정산 계정입니다. 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 한 곳에서 처리합니다."
+        ? "본사 정산 계정입니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료 업무를 한 곳에서 처리합니다."
         : (adminNow
           ? "총괄 관리자가 허용한 업무 탭만 열려 있습니다: " + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ")
           : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.");
@@ -11194,7 +11215,8 @@ body.master-on #modeBar{display:none !important}
     ];
     if (MODE === "admin") {
       if (isSettleScope()) return [
-        ["leads", "접수·정산"], ["upstream", "파트너 정산"], ["agency", "물량·수수료 비교"]
+        ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"],
+        ["expiry", "약정만료"], ["multi", "다회선 단가표"], ["docs", "계약서·구비서류"]
       ];
       return [
         ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
@@ -18366,7 +18388,7 @@ body.master-on #modeBar{display:none !important}
     var el = $("masterCodeNote");
     if (!el) return;
     el.innerHTML = "대표 마스터 코드(별도 보관) — 협력점·파트너·본사 <b>세 창 모두에서 이름 없이</b> 바로 입장하고 <b>본사 전 업무</b>를 총괄합니다. " +
-      "<b>본사 정산 코드 0701</b>은 <b>본사 입장 창에서만</b> 들어가며 접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열립니다(협력점 관리·단가표·약정만료·정책·법적조치·계약서는 마스터 전용). " +
+      "<b>본사 정산 계정(0701)</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다(직원 권한 관리·화면 전환·마스터 설정만 마스터 전용). " +
       "마스터 코드는 서버 설정(master_pin)의 SHA-256 해시로만 보관되므로 화면·소스에 적히지 않고, 바꾸려면 서버 hs_settings.master_pin 해시를 교체합니다.";
   }
 
@@ -21638,6 +21660,8 @@ body.master-on #modeBar{display:none !important}
         if (v.length < 4 || v.length > 8) { pinError("접속코드 4~8자리를 입력하세요."); return; }
         var typed = String($("pinName") ? $("pinName").value : "").trim();
         var ok = enterWithCode(v, typed);
+        /* 본사 정산 계정은 성함 + 접속코드가 모두 맞아야 하므로, 거절되면 서버에 다시 묻지 않습니다. */
+        if (!ok && pinMatchesAdminCode(v)) return;
         if (PIN_TARGET === "sales" || PIN_TARGET === "auto") {
           if (ok) { try { hsdbSilentAuto(v, typed); } catch (eSA) {} return; }
           /* 이 기기에 없는 코드만 서버에서 확인합니다. 이미 알고 거절된 코드는
@@ -23109,15 +23133,18 @@ body.master-on #modeBar{display:none !important}
   }
 
   /* ============================================================
-     본사 두 단계 — 마스터(모든 업무) · 정산(접수·정산만)
+     본사 두 단계 — 마스터(모든 업무 + 직원 권한·화면 전환·마스터 설정) · 정산(본사 실무)
      · 대표 마스터 코드: 협력점·파트너·본사 세 창 + 본사 전체 탭
-     · 본사 정산 코드: 본사 창에서만, 접수·파트너 정산·물량 비교 탭만
+     · 본사 정산 코드(이름+0701): 본사 실무 전체 · 직원 권한·화면 전환·마스터 설정만 제외
      ============================================================ */
   var ADMIN_SCOPE = "master";
   var ADMIN_SCOPE_KEY = "hansung.quote.adminscope.v1";
-  var SETTLE_TABS = { leads: true, upstream: true, agency: true };
-  var ADMIN_MASTER_ONLY_TABS = ["partners", "expiry", "inquiry", "multi", "soho", "policy", "legal", "vault", "docs"];
-  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbSyncPartners", "hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadCsv", "adminLeadJson", "adminLeadImport", "adminSeoDock", "marketReport"];
+  /* 정산 계정(황해진 + 0701) = 본사 실무 전체. 마스터만 남기는 것은
+     ① 본사 직원 권한 관리 ② 마스터 화면 전환 바 ③ 마스터 설정(운영설정·코드변경·SEO/기밀) 뿐입니다. */
+  var SETTLE_TABS = { leads: true, partners: true, agency: true, upstream: true, inquiry: true,
+    expiry: true, multi: true, soho: true, docs: true, visits: true };
+  var ADMIN_MASTER_ONLY_TABS = ["policy", "legal", "vault"];
+  var ADMIN_MASTER_ONLY_BUTTONS = ["hsDbExport", "hsDbExportCsv", "adminReset", "adminLeadJson", "adminLeadImport", "adminSeoDock", "marketReport"];
 
   function adminScope() { return ADMIN_SCOPE === "settle" ? "settle" : "master"; }
   function isSettleScope() { return adminScope() === "settle"; }
@@ -23198,7 +23225,7 @@ body.master-on #modeBar{display:none !important}
     try { renderWorkQuick(); } catch (eQ) {}
     if ($("adminPaneDesc")) {
       $("adminPaneDesc").innerHTML = isSettleScope()
-        ? "접수·정산 감독, 파트너 정산, 물량·수수료 비교만 열려 있습니다. 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정은 <b>대표 마스터 코드</b>로 입장해야 합니다."
+        ? "접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정만 <b>대표 마스터 코드</b> 전용입니다."
         : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.";
     }
     try { locksAdminButtons(); } catch (eL) {}
@@ -23997,7 +24024,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T15:40:36+09:00";
+  var BUILD_VERSION = "2026-12-13T16:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -28939,7 +28966,7 @@ body.master-on #modeBar{display:none !important}
     var tabText = "";
     try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).map(adminTabLabel).join(" · ") : ""; } catch (e) { tabText = ""; }
     return "권한은 두 가지로 나뉩니다.\n" +
-      "· 0701 — 본사 창 정산 전용 코드. 본사 창에서 정산 계정으로 들어가면 접수·정산 감독·파트너 정산·물량 비교 3개 탭만 열립니다.\n" +
+      "· 0701 — 본사 정산 계정 코드. 담당자 성함과 0701을 함께 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다.\n" +
       "· 마스터 코드 — 협력점 관리·단가표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
       (tabText ? "· " + tabText + "\n" : "") +
       "협력점은 이름 + 고유코드로 들어오고, 코드는 [협력점 관리]에서 재발급할 수 있습니다. 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.";
