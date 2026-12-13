@@ -11979,6 +11979,9 @@ input[type="range"]::-webkit-slider-thumb{background:#14171D}
     var typedName = String(nameArg != null ? nameArg : ($("pinName") ? $("pinName").value : "")).trim();
     var unified = ( role === "sales" || role === "auto" );
     if (pinMatchesMaster(v)) return enterAsMaster(unified ? "admin" : role, v);
+    /* 마스터 코드가 아닌 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
+       (협력점·파트너·직원·본사 정산 화면에는 전환 바가 절대 뜨지 않게) */
+    clearMasterSession();
     if (pinMatchesAdminCode(v)) {
       /* 이 창 자체가 관계자 로그인입니다 — 본사 정산 코드도 여기서 바로 입장합니다. */
       return enterAsAdminSettle(v);
@@ -25201,7 +25204,7 @@ input[type="range"]::-webkit-slider-thumb{background:#14171D}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T15:24:57+09:00";
+  var BUILD_VERSION = "2026-12-13T15:27:28+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
