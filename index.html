@@ -5928,7 +5928,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
       </p>
       <div class="calc-lock-actions">
         <button type="button" class="btn btn-solid" id="calcUnlockBtn">협력점·관리자 인증</button>
-        <button type="button" class="btn btn-outline" id="calcSignupBtn">협력점 회원가입</button>
         <a class="btn btn-outline" href="tel:1833-8859">1833-8859 상담</a>
       </div>
     </div>
@@ -7095,10 +7094,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
       </ul>
     </div>
 
-    <div class="gate-tabs" id="gateTabs" role="tablist" aria-label="협력점 입장">
-      <button type="button" role="tab" data-gate-tab="login" aria-selected="true">관계자 로그인</button>
-      <button type="button" role="tab" data-gate-tab="signup" aria-selected="false">가입 신청 (협력점·파트너)</button>
-    </div>
+    <!-- 2026-12-13 : 로그인 창과 가입 신청 창을 분리했습니다. 전환 탭은 두지 않습니다. -->
 
     <div class="gate-view" id="gateLogin">
       <form id="pinForm" novalidate>
@@ -7111,7 +7107,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <p class="pin-err" id="pinErr" role="alert"></p>
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
-      <button type="button" class="rep-apply-link" id="repApplyOpen">처음 오셨나요? 신규 회원가입 (협력점·파트너)</button>
       <p class="modal-foot">본사가 승인하면 <b>협력점 또는 파트너</b>로 접속코드가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있고, 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
     </div>
 
@@ -7264,7 +7259,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
           <button type="button" class="btn btn-outline btn-sm" id="signupContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
         </div>
         <button type="submit" class="btn btn-solid" id="applySubmit">회원가입 신청</button>
-        <button type="button" class="btn btn-outline" id="applyBack">기존 협력점 로그인으로</button>
       </form>
     </div>
   </div>
@@ -9006,12 +9000,12 @@ body.report-mode > *:not(#reportPage){display:none !important}
     if ($("pinKicker")) $("pinKicker").textContent = signup ? "관계자 가입" : h.kicker;
     if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 회원가입 (협력점·파트너)" : h.title;
     if ($("pinDesc")) $("pinDesc").textContent = signup
-      ? "신상정보·정산 계좌·증빙 서류 사진을 등록하면 관리자 확인 후 접속코드로 입장할 수 있습니다."
+      ? "상호·휴대폰·정산 계좌·증빙 서류를 등록하면 본사 확인 후 접속코드가 발급됩니다."
       : h.desc;
     if ($("pinNameLabel")) $("pinNameLabel").textContent = h.name;
     if ($("pinName")) $("pinName").setAttribute("placeholder", h.ph);
     if ($("pinHint")) $("pinHint").innerHTML = signup
-      ? "이름·연락처·정산계좌·증빙서류를 등록하면 관리자 확인 후 고유코드가 부여됩니다."
+      ? "이름·연락처·정산계좌·증빙서류를 등록하면 본사 확인 후 고유코드가 부여됩니다."
       : h.hint;
   }
 
@@ -9021,12 +9015,11 @@ body.report-mode > *:not(#reportPage){display:none !important}
     Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-gate-tab") === GATE_TAB ? "true" : "false");
     });
-    if ($("gateTabs")) $("gateTabs").hidden = (role !== "sales");
+    if ($("gateTabs")) $("gateTabs").hidden = true;
     if ($("gateAgency")) $("gateAgency").hidden = true;
     if ($("gateLogin")) $("gateLogin").hidden = (GATE_TAB !== "login");
     if ($("gateSignup")) $("gateSignup").hidden = (GATE_TAB !== "signup");
     if ($("pinCard")) $("pinCard").classList.toggle("wide", GATE_TAB === "signup");
-    if ($("repApplyOpen")) $("repApplyOpen").hidden = (GATE_TAB === "signup");
     applyGateHead();
   }
 
@@ -16645,24 +16638,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
     Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
       b.addEventListener("click", function () { selectGateTab(b.getAttribute("data-gate-tab")); });
     });
-    if ($("repApplyOpen")) {
-      $("repApplyOpen").addEventListener("click", function () {
-        if ($("applyMsg")) $("applyMsg").textContent = "";
-        selectGateTab("signup");
-      });
-    }
-    if ($("repJoinBtn")) {
-      $("repJoinBtn").addEventListener("click", function () {
-        openPin("sales");
-        selectGateTab("signup");
-      });
-    }
-    if ($("applyBack")) {
-      $("applyBack").addEventListener("click", function () {
-        selectGateTab("login");
-        setTimeout(function () { try { if ($("pinInput")) $("pinInput").focus(); } catch (e) {} }, 30);
-      });
-    }
     if ($("applyForm")) {
       $("applyForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -21637,9 +21612,6 @@ body.report-mode > *:not(#reportPage){display:none !important}
     if ($("calcUnlockBtn")) {
       $("calcUnlockBtn").addEventListener("click", function () { openPin("sales"); });
     }
-    if ($("calcSignupBtn")) {
-      $("calcSignupBtn").addEventListener("click", function () { openSignupGate(); });
-    }
   }
 
   /* ============================================================
@@ -24077,7 +24049,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T14:25:00+09:00";
+  var BUILD_VERSION = "2026-12-13T14:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
