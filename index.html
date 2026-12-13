@@ -26373,6 +26373,79 @@ body.report-mode > *:not(#reportPage){display:none !important}
     return wrap;
   }
 
+  /* ============================================================
+     서버 AI(hs-ai · kind:"customer") 자유 대화 연동
+     · 답변 문장은 서버 AI가 만들고, 조건 인식·계산기 적용·상담 버튼은
+       내장 규칙 엔진(aiBuildAnswer)이 그대로 담당합니다.
+     · 서버가 느리거나 실패하면 내장 엔진 답변으로 자연스럽게 대체합니다.
+     ============================================================ */
+  var AI_SERVER_HIST = [];      /* [{role:"user"|"bot", text}] 최근 8개만 서버로 보냅니다 */
+
+  function aiServerEndpoint() {
+    return (typeof HSDB !== "undefined" && HSDB && HSDB.url ? HSDB.url : "https://zgbbatltjekyzrghsbwi.supabase.co") + "/functions/v1/hs-ai";
+  }
+
+  function aiServerContext() {
+    var ctx = { today: ymdOf(new Date()) };
+    try {
+      var c = AI_CTX || {};
+      var picked = {};
+      var keys = ["type", "rooms", "lines", "speed", "term", "carrier", "product"];
+      for (var i = 0; i < keys.length; i++) if (c[keys[i]]) picked[keys[i]] = c[keys[i]];
+      try { var lead = aiLeadLabel(); if (lead) picked.lead = lead; } catch (e2) {}
+      var n = 0;
+      for (var k in picked) if (Object.prototype.hasOwnProperty.call(picked, k)) n++;
+      if (n) ctx.condition = picked;
+    } catch (e) {}
+    return ctx;
+  }
+
+  function aiServerAsk(q) {
+    if (!q) return Promise.reject(new Error("empty"));
+    var ep = aiServerEndpoint();
+    var hdrs = { "Content-Type": "application/json" };
+    if (typeof HSDB !== "undefined" && HSDB && HSDB.key) { hdrs.apikey = HSDB.key; hdrs.Authorization = "Bearer " + HSDB.key; }
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+    return fetch(ep, {
+      method: "POST",
+      headers: hdrs,
+      body: JSON.stringify({ kind: "customer", message: q, history: AI_SERVER_HIST.slice(-8), context: aiServerContext() }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r || (r.status && r.status >= 400)) throw new Error("http-" + (r && r.status));
+      return r.json();
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res || !res.ok || !res.reply) throw new Error("no-reply");
+      var text = String(res.reply).trim();
+      AI_SERVER_HIST.push({ role: "user", text: q }, { role: "bot", text: text });
+      if (AI_SERVER_HIST.length > 16) AI_SERVER_HIST = AI_SERVER_HIST.slice(-16);
+      return text;
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function aiPushPending() {
+    var log = $("aiAssistantLog");
+    if (!log) return null;
+    var wrap = document.createElement("div");
+    wrap.className = "aiw-msg is-bot";
+    var bubble = document.createElement("p");
+    bubble.className = "aiw-bubble";
+    bubble.textContent = "답변 준비 중이에요…";
+    wrap.appendChild(bubble);
+    log.appendChild(wrap);
+    try { log.scrollTop = log.scrollHeight || 9999; } catch (e) {}
+    return wrap;
+  }
+
+  function aiDropPending(wrap) {
+    try { if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap); } catch (e) {}
+  }
+
   /* 대화 한 번 = 사용자 말풍선 + 비서 답변 (테스트/향후 LLM 연동용 공개 API) */
   function askAiAssistant(query) {
     var q = String(query == null ? "" : query).trim();
@@ -26380,11 +26453,20 @@ body.report-mode > *:not(#reportPage){display:none !important}
     aiPush("user", q, null);
     var answer = null;
     try {
-      answer = aiBuildAnswer(q);
+      answer = aiBuildAnswer(q);   /* 조건 인식·AI_CTX 갱신·계산기 적용 버튼 담당 */
     } catch (e) {
-      answer = { ok: false, kind: "error", text: "잠시 계산이 꼬였어요. 1833-8859로 연락 주시면 바로 안내드릴게요.", actions: [] };
+      answer = { ok: false, kind: "error", text: "잠시 연결이 느렸어요. 편하게 다시 말씀해 주시거나 1833-8859로 연락 주시면 바로 안내드릴게요.", actions: [] };
     }
-    aiPush("bot", answer.text, answer.actions || null);
+    var acts = (answer && answer.actions) || null;
+    var localText = (answer && answer.text) || "";
+    var pending = aiPushPending();
+    aiServerAsk(q).then(function (text) {
+      aiDropPending(pending);
+      aiPush("bot", text, acts);   /* 서버 AI 답변 + 내장 엔진의 적용·상담 버튼 */
+    }).catch(function () {
+      aiDropPending(pending);
+      aiPush("bot", localText || "잠시 연결이 느렸어요. 편하게 다시 말씀해 주시거나 1833-8859로 연락 주시면 바로 안내드릴게요.", acts);
+    });
     return answer;
   }
 
