@@ -1624,6 +1624,8 @@ body.modal-open{overflow:hidden}
   -webkit-appearance:none;appearance:none;
 }
 .pin-field input:focus{outline:none}
+/* 고유코드 입력칸 — 입력한 숫자는 넓게, 안내 문구(placeholder)는 읽기 편하게 */
+.pin-field input::placeholder{font-family:var(--font-body);font-size:13px;letter-spacing:-.01em;color:var(--muted);opacity:1}
 .pin-err{min-height:15px;margin-top:5px;font-size:11px;font-weight:700;color:#D14343}
 .modal-card .btn{width:100%;margin-top:4px}
 .modal-foot{margin-top:9px;text-align:center;font-size:10.2px;line-height:1.6;color:var(--muted)}
@@ -7101,7 +7103,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
         <label class="lead-field" id="pinNameField" style="margin-top:12px"><span id="pinNameLabel">성함 또는 업체명 *</span>
           <input type="text" id="pinName" autocomplete="name" placeholder="등록한 성함 또는 업체명"></label>
         <div class="pin-field">
-          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="부여받은 고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
+          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
         </div>
         <p class="pin-hint" id="pinHint"><b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 본사·정산 코드는 코드만 넣어도 입장됩니다.</p>
         <p class="pin-err" id="pinErr" role="alert"></p>
@@ -16502,9 +16504,10 @@ body.report-mode > *:not(#reportPage){display:none !important}
       });
     } catch (eIng) {}
     /* 서버(수파베이스)에도 협력점 가입 신청을 남깁니다 (승인 대기) */
+    var savedPartnerId = String((res.partner && res.partner.id) || res.id || "");
     try {
       hsdbCall("hs_partner_signup", { p_row: {
-        site_id: "pt:" + (res.id || ""), name: name, org: org, phone: phone,
+        site_id: savedPartnerId ? ("pt:" + savedPartnerId) : "", name: name, org: org, phone: phone,
         code: digits((res.partner || {}).code || ""), birth: String($("applyBirth") ? $("applyBirth").value : ""),
         area: area, bank: bank, holder: holder,
         agreedAt: stampNow(), signedAt: signedAt, contractVersion: CONTRACT_VERSION
@@ -24049,7 +24052,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T14:40:00+09:00";
+  var BUILD_VERSION = "2026-12-13T14:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
