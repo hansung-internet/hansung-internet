@@ -11558,7 +11558,15 @@ body.master-on #modeBar{display:none !important}
     } else if (r === "admin_settle") {
       setAdminScope("settle");
       setMode("admin");
-    } else if (r === "admin") {
+    } else if (r === "admin" || r === "staff") {
+      /* 본사 직원(role=staff)은 맡은 업무 탭만, 마스터·총괄(role=admin)은 전체. */
+      if (r === "staff" && !res.master) {
+        var perms = {};
+        (res.tabs instanceof Array ? res.tabs : []).forEach(function (k) { perms[String(k)] = true; });
+        try { setStaffSession({ id: res.ref_id, name: res.name, role: res.role_label || "본사 직원", perms: perms }); } catch (eSS) {}
+      } else {
+        try { clearStaffSession(); } catch (eCS) {}
+      }
       setAdminScope("master");
       setMode("admin");
     } else {
@@ -25621,7 +25629,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T18:55:00+09:00";
+  var BUILD_VERSION = "2026-12-13T19:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
