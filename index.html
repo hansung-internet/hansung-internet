@@ -6341,9 +6341,9 @@ body.master-on #modeBar{display:none !important}
               <p>① 서류접수 → ② 품의진행 → ③ 품의완료 → ④ 공사진행 → ⑤ 공사완료 → ⑥ 센터 일정 협의완료 → ⑦ 개통완료 순서입니다.</p>
               <p>[접수·정산 감독] 탭에서 접수 건을 열면 단계 버튼이 있고, 누르면 지금 단계가 초록색으로 표시됩니다. 같은 자리에서 협력점에 보낼 알림 문자 문구도 바로 확인할 수 있습니다.</p>
             </li>
-            <li><b>협력점 승인 · 코드 재발급과 0701(정산 계정) / 마스터 코드 차이</b>
+            <li><b>협력점 승인 · 코드 재발급과 본사 정산 계정 / 마스터 코드 차이</b>
               <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
-              <p><b>0701</b>은 본사 정산 계정 코드로, <b>담당자 성함과 코드를 함께</b> 넣어야 들어갑니다. 들어가면 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 모두 열립니다. <b>마스터 코드</b>는 여기에 더해 직원 권한 관리·화면 전환·운영 설정까지 총괄합니다.</p>
+              <p><b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어갑니다. 들어가면 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 모두 열립니다. <b>마스터 코드</b>는 여기에 더해 직원 관리·화면 전환·운영 설정까지 총괄합니다.</p>
             </li>
             <li><b>상부점 계산서 발행 · 하부점 입금완료 처리 &amp; 엑셀 받기</b>
               <p>상부점이 정산서를 올리면 본사에서 확인 후 <b>[🧾 계산서 발행완료]</b>를 눌러 상부점에 알립니다. 하부점이 계산서·3.3% 정산요청을 누르면 송금 후 <b>[💳 입금완료]</b>를 눌러 주면 하부점 화면에도 즉시 반영됩니다.</p>
@@ -7509,7 +7509,7 @@ body.master-on #modeBar{display:none !important}
   var HSDB = {
     url: "https://zgbbatltjekyzrghsbwi.supabase.co",
     key: "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i",
-    token: "", role: "", name: "", refId: "", master: false, scope: "",
+    token: "", role: "", name: "", refId: "", master: false, scope: "", phone: "",
     tokenKey: "hansung.db.session.v1",
     lastError: "",
     checked: false
@@ -7540,6 +7540,7 @@ body.master-on #modeBar{display:none !important}
       HSDB.pstaff = !!o.pa;
       HSDB.agencyRef = String(o.pa || "");
       HSDB.agencyName = String(o.an || "");
+      HSDB.phone = String(o.ph || "");
       HSDB.tabs = (o.pf && o.pf instanceof Array) ? o.pf : [];
     } catch (e) {}
     return HSDB;
@@ -7553,11 +7554,12 @@ body.master-on #modeBar{display:none !important}
     HSDB.pstaff = !!(res.partner_staff || res.role === "pstaff");
     HSDB.agencyRef = String(res.agency_ref || "");
     HSDB.agencyName = String(res.agency_name || "");
+    HSDB.phone = String(res.phone || "");
     HSDB.tabs = (res.tabs instanceof Array) ? res.tabs : [];
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
         t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
-        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow()
+        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone
       }));
     } catch (e) {}
     /* 세션이 늦게 도착해도(마스터 로그인) 상단 역할 바 이름이 바로 맞춰지게 */
@@ -7566,7 +7568,7 @@ body.master-on #modeBar{display:none !important}
   }
 
   function hsdbClearSession() {
-    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = "";
+    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = "";
     try { window.sessionStorage.removeItem(HSDB.tokenKey); } catch (e) {}
     return HSDB;
   }
@@ -7618,29 +7620,38 @@ body.master-on #modeBar{display:none !important}
     }).catch(function () { return { ok: false, error: "network" }; });
   }
 
-  /* 대표 마스터 코드 — 공개 소스에 평문을 남기지 않도록 SHA-256(hex) 해시로만 맞춰 봅니다.
-     서버(public.hs_sha = sha256 hex)와 같은 방식이라, 코드를 바꾸면 이 해시 한 줄만 바꾸면 됩니다. */
-  var MASTER_CODE_SHA256 = "2388268010c142d4be6a879baa1febe3752455186f34bb632af0ebb722d57d43";
+  /* 2026.12.13 보안 조치 — 대표 마스터 코드·본사 정산 코드는 공개 소스에 값도 해시도 두지 않습니다.
+     (7자리·4자리 숫자의 SHA-256 해시는 몇 초면 원래 숫자가 나옵니다. 화면에 두면 코드가 그대로 새어 나갑니다.)
+     코드가 맞는지는 서버(public.hs_login)만 확인합니다. 서버가 확인해 준 뒤에는 그 사실을 '이 기기'에만
+     남겨 두어(폰 저장소), 서버가 잠시 안 될 때도 그 기기에서는 같은 코드로 들어갈 수 있게 합니다. */
   function hsCodeSha256(code) {
     var c = digits(String(code == null ? "" : code));
     if (!c) return "";
     return typeof sha256Hex === "function" ? sha256Hex(c) : "";
   }
-  function hsIsMasterCode(code) { return hsCodeSha256(code) === MASTER_CODE_SHA256; }
-
-  /* 본사 정산 계정 — 접속코드(0701)와 담당자 성함이 **모두** 맞아야 들어갑니다.
-     공개 저장소에 담당자 이름 평문을 남기지 않도록 이름도 SHA-256(공백 제거 · NFC)으로만 비교합니다. */
-  var SETTLE_NAME_SHA256 = "a930ef51d3239f309bc7634fa87aa1b13b72d618d3d6735d50c3ce9e49110be1";
-  function hsSettleNameNorm(name) {
+  var DEVICE_TRUST_KEY = { master: "hansung.trust.master.v1", settle: "hansung.trust.settle.v1", settleCode: "hansung.trust.settlecode.v1" };
+  function hsNameNorm(name) {
     var v = String(name == null ? "" : name);
     try { if (v.normalize) v = v.normalize("NFC"); } catch (e) {}
     return v.replace(/\s+/g, "").toLowerCase();
   }
-  function hsSettleNameOk(name) {
-    var v = hsSettleNameNorm(name);
-    if (!v) return false;
-    if (typeof sha256Hex !== "function") return false;
-    return sha256Hex(v) === SETTLE_NAME_SHA256;
+  /* 정산 계정은 코드 + 담당자 성명이 모두 맞아야 하므로 두 값을 함께 지문으로 남깁니다 */
+  function settleTrustHash(code, name) {
+    var c = digits(String(code == null ? "" : code));
+    var n = hsNameNorm(name);
+    if (!c || !n) return "";
+    return typeof sha256Hex === "function" ? sha256Hex(c + "|" + n) : "";
+  }
+  function deviceTrustGet(kind) {
+    try { return String(window.localStorage.getItem(DEVICE_TRUST_KEY[kind] || "") || ""); } catch (e) { return ""; }
+  }
+  function deviceTrustOk(kind, fingerprint) {
+    var stored = deviceTrustGet(kind);
+    return !!(stored && fingerprint && stored === fingerprint);
+  }
+  function deviceTrustSave(kind, fingerprint) {
+    if (!DEVICE_TRUST_KEY[kind] || !fingerprint) return false;
+    try { window.localStorage.setItem(DEVICE_TRUST_KEY[kind], fingerprint); return true; } catch (e) { return false; }
   }
 
   function hsdbLogin(role, name, code) {
@@ -8406,7 +8417,7 @@ body.master-on #modeBar{display:none !important}
     var total = c.fresh;
     if (stats && num(stats.leads_pending) > 0) total = Math.max(total, num(stats.leads_pending));
     total += pPending;
-    /* 2026.12.13 · 본사 정산 계정(황해진+0701)도 같은 알림을 받아야 합니다 */
+    /* 2026.12.13 · 본사 정산 계정(성명+정산 코드)도 같은 알림을 받아야 합니다 */
     var isAdminAuthed = !!(hsdbHasSession() && (HSDB.role === "admin" || HSDB.role === "admin_settle"));
     if (topBtn && topNum) {
       if (isAdminAuthed && total > 0) {
@@ -8610,7 +8621,8 @@ body.master-on #modeBar{display:none !important}
     version: 11,
     access: {
       salesPinHash: "111021112",
-      adminPinHash: "108858560",
+      /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
+      adminPinHash: "",
       agencyPinHash: pinHash("8859")
     },
     /* 통신사 통합 설정 — 관리자 [정책·보안] 탭에서 사이트 전체를 한 번에 관리 */
@@ -9154,7 +9166,7 @@ body.master-on #modeBar{display:none !important}
   var MODE = "customer";
   var PIN_TARGET = "sales";
   var GATE_TAB = "login";
-  var PIN_HASH = { sales: "111021112", admin: "108858560" };
+  var PIN_HASH = { sales: "111021112", admin: "" };
 
   function pinHash(s) {
     var h = 0;
@@ -9166,10 +9178,9 @@ body.master-on #modeBar{display:none !important}
 
   function pinMatches(target, v) {
     var acc = CONFIG.access || {};
-    var stored = (target === "admin")
-      ? (acc.adminPinHash || PIN_HASH.admin)
-      : (acc.salesPinHash || PIN_HASH.sales);
-    return pinHash(v) === stored;
+    if (target === "admin") return false;   /* 관리자·정산 코드는 서버만 확인합니다 */
+    var stored = acc.salesPinHash || PIN_HASH.sales;
+    return !!stored && pinHash(v) === stored;
   }
 
   function isStaff() { return MODE === "sales" || MODE === "admin"; }
@@ -9601,8 +9612,6 @@ body.master-on #modeBar{display:none !important}
   /* 2026-12-13: 안내문 담당자 연락처에 개인 휴대폰 번호가 기본으로 뜨지 않도록 기본값을 비웠습니다.
      로그인한 협력점·파트너·직원의 등록 연락처가 있을 때만 자동으로 채웁니다. */
   var NOTICE_AGENT_FALLBACK = "";
-  /* 예전 버전이 자동으로 채워 두던 개인 번호 — 폰 저장소에 남은 값을 지우는 데만 씁니다 */
-  var NOTICE_LEGACY_AGENT_PHONE = "010-7773-0200";
   var NOTICE_CONTACT_EMPTY_TEXT = "담당자 연락처 미입력";
   var NOTICE_DEFAULT_PRODUCT = "500M 인터넷, UHD 셋탑(모든 OTT계정은 사용자 본인 계정 사용), WIFI";
   var NOTICE_DEFAULT_TIME = "10시30분~14시";
@@ -9624,10 +9633,9 @@ body.master-on #modeBar{display:none !important}
     return MODE === "admin" ? "admin" : "sales";
   }
 
-  /* 예전 기본값으로 자동 저장된 개인 번호인지 (숫자만 비교) */
-  function noticeIsLegacyPhone(v) {
-    var c = String(v == null ? "" : v).replace(/[^0-9]/g, "");
-    return !!c && c === String(NOTICE_LEGACY_AGENT_PHONE).replace(/[^0-9]/g, "");
+  /* 직접 수정하지 않은(자동·기본값) 담당자 연락처인지 — 저장소 단계에서 지우는 기준 */
+  function noticeIsAutoPhone(n) {
+    return !!(n && !n.agentEdited && String(n.agentPhone || "").replace(/[^0-9]/g, ""));
   }
 
   function emptyNotice() {
@@ -9649,20 +9657,25 @@ body.master-on #modeBar{display:none !important}
     try { parsed = raw ? JSON.parse(raw) : null; } catch (e) { parsed = null; }
     NOTICE_STORE = (parsed && typeof parsed === "object" && parsed.owners) ? parsed : { owners: {} };
     if (!NOTICE_STORE.owners) NOTICE_STORE.owners = {};
-    /* 2026-12-13 : 예전 버전이 자동으로 채워 둔 개인 번호(010-7773-0200)가 폰 저장소에 남아 있으면
-       이 기기의 모든 계정 칸·저장 건물에서 한 번에 지웁니다 (직접 입력한 값은 그대로). */
+    /* 2026-12-13 : 직접 수정하지 않은(자동·기본값) 담당자 연락처는 저장소에서 지우고,
+       로그인한 계정의 등록 연락처로만 다시 채웁니다. 개인 휴대폰 번호가 기본값으로 남지 않습니다.
+       저장 건물 스냅샷 중에도 같은 값이 남아 있으면 함께 지웁니다(다른 번호는 그대로). */
     var scrubbed = false;
     for (var ok in NOTICE_STORE.owners) {
       if (!Object.prototype.hasOwnProperty.call(NOTICE_STORE.owners, ok)) continue;
       var ow = NOTICE_STORE.owners[ok];
       if (!ow || typeof ow !== "object") continue;
-      if (!ow.agentEdited && noticeIsLegacyPhone(ow.agentPhone)) { ow.agentPhone = ""; ow.agentAuto = false; scrubbed = true; }
+      var staleDigits = "";
+      if (!ow.agentEdited && ow.agentPhone) {
+        staleDigits = String(ow.agentPhone).replace(/[^0-9]/g, "");
+        ow.agentPhone = ""; ow.agentAuto = false; scrubbed = true;
+      }
       var bmap = ow.buildings;
-      if (bmap && typeof bmap === "object") {
+      if (staleDigits && bmap && typeof bmap === "object") {
         for (var bkey in bmap) {
           if (!Object.prototype.hasOwnProperty.call(bmap, bkey)) continue;
           var bsnap = bmap[bkey];
-          if (bsnap && noticeIsLegacyPhone(bsnap.agentPhone)) { bsnap.agentPhone = ""; scrubbed = true; }
+          if (bsnap && String(bsnap.agentPhone || "").replace(/[^0-9]/g, "") === staleDigits) { bsnap.agentPhone = ""; scrubbed = true; }
         }
       }
     }
@@ -9688,13 +9701,17 @@ body.master-on #modeBar{display:none !important}
     if (!n.buildings || typeof n.buildings !== "object" || n.buildings instanceof Array) { n.buildings = {}; changed = true; }
     if (!NOTICE_CARRIERS[n.carrier]) { n.carrier = "lg"; changed = true; }
     if (typeof n.carrierName !== "string") { n.carrierName = String(n.carrierName || ""); changed = true; }
-    /* 예전 기본값(개인 번호)이 폰 저장소에 남아 있으면 지웁니다 — 직접 입력한 값(agentEdited)은 그대로 두고,
-       저장해 둔 건물 목록(buildings)에 남은 같은 번호도 함께 지웁니다. */
-    if (!n.agentEdited && noticeIsLegacyPhone(n.agentPhone)) { n.agentPhone = ""; n.agentAuto = false; changed = true; }
+    /* 자동·기본값으로 남아 있는 연락처는 지우고, 로그인한 계정의 등록 연락처로만 다시 채웁니다.
+       직접 입력·수정한 값(agentEdited)은 그대로 두고, 저장 건물 스냅샷의 같은 값도 함께 지웁니다. */
+    var staleDigits = "";
+    if (noticeIsAutoPhone(n)) {
+      staleDigits = String(n.agentPhone).replace(/[^0-9]/g, "");
+      n.agentPhone = ""; n.agentAuto = false; changed = true;
+    }
     for (var bk in n.buildings) {
       if (!Object.prototype.hasOwnProperty.call(n.buildings, bk)) continue;
       var bsnap = n.buildings[bk];
-      if (bsnap && noticeIsLegacyPhone(bsnap.agentPhone)) { bsnap.agentPhone = ""; changed = true; }
+      if (bsnap && staleDigits && String(bsnap.agentPhone || "").replace(/[^0-9]/g, "") === staleDigits) { bsnap.agentPhone = ""; changed = true; }
     }
     /* 코드로 접속한 사람의 등록 연락처를 담당자 연락처로 자동 채움
        — 칸이 비어 있거나 기본값(대표번호)일 때 바꿔 넣고,
@@ -9798,6 +9815,10 @@ body.master-on #modeBar{display:none !important}
   function noticeAgentDefault() {
     function fmt(v) { return normalizePhone(v) || loosePhone(v) || String(v || "").trim(); }
     if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.phone) return fmt(ACTIVE_REP.phone);
+    /* 서버에서 로그인한 계정은 서버가 돌려준 등록 연락처를 씁니다 (이 기기에 명단이 없어도 자동 입력) */
+    var ownPhone = "";
+    try { if (typeof HSDB !== "undefined" && HSDB && HSDB.phone) ownPhone = fmt(HSDB.phone); } catch (eHP) { ownPhone = ""; }
+    if (ownPhone) return ownPhone;
     /* 코드로 로그인한 계정(협력점·파트너·본사 직원)의 등록 연락처를 찾습니다 */
     var ref = "", nm = "";
     if (typeof HSDB !== "undefined" && HSDB) { ref = String(HSDB.refId || ""); nm = String(HSDB.name || ""); }
@@ -11214,7 +11235,7 @@ body.master-on #modeBar{display:none !important}
   /* ============================================================
      접속코드 — 이름 + 고유코드 매칭 · 역할별 창 분리
      · 대표 마스터 코드: 세 창 모두에서 이름 없이 입장 · 본사 전 업무
-     · 본사 정산 코드(0701): 본사 창에서만 · 접수·정산 업무만
+     · 본사 정산 코드: 본사 창에서만 · 접수·정산 업무만 (서버가 이름과 함께 확인)
      · 협력점 고유코드 → 협력점 창 · 상부점 고유코드 → 파트너 창 · 직원 고유코드 → 관리자 창
      · 모든 개별 코드는 서로 겹치지 않습니다(codeTaken).
      ============================================================ */
@@ -11280,8 +11301,8 @@ body.master-on #modeBar{display:none !important}
     var c = digits(String(code == null ? "" : code));
     skip = skip || {};
     if (!c) return "";
-    if (hsIsMasterCode(c)) return "대표 마스터 코드";
-    if (pinMatches("admin", c)) return "본사 정산 코드";
+    if (deviceTrustOk("master", hsCodeSha256(c))) return "대표 마스터 코드";
+    if (deviceTrustOk("settleCode", hsCodeSha256(c))) return "본사 정산 코드";
     if (pinMatches("sales", c)) return "협력점 공용 코드";
     if (agencyPinMatches(c)) return "파트너 공용 코드";
     var p = partnerByCode(c);
@@ -11308,9 +11329,7 @@ body.master-on #modeBar{display:none !important}
     return "";
   }
 
-  function pinMatchesMaster(v) { return hsIsMasterCode(v); }
-  /* 본사 정산 코드(0701) — 본사 입장 창에서만, 정산 업무만 */
-  function pinMatchesAdminCode(v) { return pinMatches("admin", v); }
+  /* 마스터·본사 정산 코드의 판정은 위 주석대로 서버(hs_login)가 합니다. */
 
   function enterAsMaster(role, code) {
     saveMasterSession(code);
@@ -11444,19 +11463,15 @@ body.master-on #modeBar{display:none !important}
     /* 상단 역할 바에 보여 줄 이름 — 이 탭에서만 기억합니다 */
     setLoginWho(typedName);
     var unified = ( role === "sales" || role === "auto" );
-    if (pinMatchesMaster(v)) return enterAsMaster(unified ? "admin" : role, v);
-    /* 마스터 코드가 아닌 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
+    /* 대표 마스터 코드 — 공개 소스에는 값도 해시도 없습니다. 이 기기에서 서버로 한 번 확인받았으면
+       (device trust) 서버가 잠시 안 될 때도 그 기기에서만 그대로 들어갈 수 있습니다. */
+    if (deviceTrustOk("master", hsCodeSha256(v))) return enterAsMaster(unified ? "admin" : role, v);
+    /* 그 밖의 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
        (협력점·파트너·직원·본사 정산 화면에는 전환 바가 절대 뜨지 않게) */
     clearMasterSession();
-    if (pinMatchesAdminCode(v)) {
-      /* 이 창 자체가 관계자 로그인입니다 — 본사 정산 코드도 여기서 바로 입장합니다.
-         단, 정산 계정은 코드만으로는 안 되고 등록된 담당자 성함과 접속코드가 모두 맞아야 합니다. */
-      if (!hsSettleNameOk(typedName)) {
-        pinError("이름과 접속코드를 함께 확인해 주세요. 본사 정산 계정은 등록된 성함과 접속코드가 모두 맞아야 입장됩니다.");
-        return false;
-      }
-      return enterAsAdminSettle(v, typedName);
-    }
+    /* 본사 정산 계정 — 코드 + 담당자 성명이 모두 맞아야 합니다(서버가 확인).
+       이 기기에서 한 번 확인받은 뒤에는 같은 두 값으로 다시 들어갈 수 있습니다. */
+    if (deviceTrustOk("settle", settleTrustHash(v, typedName))) return enterAsAdminSettle(v, typedName);
     if (unified) {
       if (staffByCode(v)) return enterAdminByNameCode(v, typedName);
       if (upstreamByCode(v) || (agencyPinMatches(v) && !partnerByCode(v))) return enterAgencyByNameCode(v, typedName);
@@ -11468,12 +11483,10 @@ body.master-on #modeBar{display:none !important}
   }
 
   /* 이 브라우저가 이미 알고 있는 코드인지 — 알면서 거절한 코드는 서버에 다시 묻지 않습니다.
-     (예: 협력점 창에 넣은 0701, 이름이 틀린 협력점 코드) 서버에 묻는 것은 이 기기에 없는 코드뿐입니다. */
+     (예: 이름이 틀린 협력점 코드) 서버에 묻는 것은 이 기기에 없는 코드뿐입니다. */
   function gateCodeKnownLocally(v) {
     var c = digits(String(v == null ? "" : v));
     if (!c) return false;
-    if (hsIsMasterCode(c)) return true;
-    if (pinMatches("admin", c)) return true;
     if (pinMatches("sales", c)) return true;
     if (agencyPinMatches(c)) return true;
     if (partnerByCode(c)) return true;
@@ -11496,16 +11509,32 @@ body.master-on #modeBar{display:none !important}
         pinError(msg);
         return false;
       }
-      applyHsdbLogin(res);
+      applyHsdbLogin(res, code, name);
       return true;
     });
     return true;
   }
 
   /* 서버 로그인 성공 → 역할에 맞는 화면 하나만 엽니다 */
-  function applyHsdbLogin(res) {
+  function applyHsdbLogin(res, code, typedName) {
     if (!res || !res.ok) return false;
     hsdbStoreSession(res);
+    /* 서버가 master로 확인해 준 경우에만 이 탭에 화면 전환(마스터) 권한을 엽니다.
+       코드를 소스에서 알아보지 않으므로, 여기서 받은 확인이 유일한 근거입니다.
+       같은 사실을 이 기기(폰 저장소)에도 남겨, 서버가 잠시 안 될 때를 대비합니다. */
+    if (res.master) {
+      try { saveMasterSession(code); } catch (eMS) {}
+      try { deviceTrustSave("master", hsCodeSha256(code)); } catch (eMT) {}
+    } else {
+      try { clearMasterSession(); } catch (eMC) {}
+      try {
+        if (res.role === "admin_settle") {
+          deviceTrustSave("settle", settleTrustHash(code, typedName));
+          /* 코드만 따로도 이 기기에 남겨, 코드 중복검사에서 '본사 정산 코드'로 안내합니다 (기기 안에서만) */
+          deviceTrustSave("settleCode", hsCodeSha256(code));
+        }
+      } catch (eST) {}
+    }
     closePin();
     var r = res.role || "partner";
     if (r === "pstaff" || res.partner_staff) {
@@ -11541,11 +11570,13 @@ body.master-on #modeBar{display:none !important}
     return true;
   }
 
-  /* 관계자 로그인 — 코드 소유자를 자동 판별 (협력점 → 파트너 → 본사 순서로 서버 확인) */
+  /* 관계자 로그인 — 코드 소유자를 자동 판별. 코드에 값·해시를 두지 않으므로 서버(hs_login)가 유일한 판정자입니다.
+     · 통합 창(협력점·본사)에서는 본사·직원 → 협력점 → 파트너 순서로 물어 마스터가 본사 화면으로 들어옵니다.
+     · 파트너 창에서는 파트너 → 본사(마스터) → 협력점 순서로 물어 마스터가 파트너 화면으로 들어옵니다. */
   function hsdbTryLoginAuto(name, code) {
     if (!hsdbOn()) return false;
     if ($("pinErr")) $("pinErr").textContent = "서버에서 접속코드를 확인하고 있어요…";
-    var roles = ["partner", "agency", "admin"];
+    var roles = (PIN_TARGET === "agency") ? ["agency", "admin", "partner"] : ["admin", "partner", "agency"];
     var i = 0;
     var step = function () {
       if (i >= roles.length) {
@@ -11554,8 +11585,9 @@ body.master-on #modeBar{display:none !important}
       }
       var r = roles[i++];
       hsdbLogin(r, name, code).then(function (res) {
-        if (res && res.ok) { applyHsdbLogin(res); return; }
+        if (res && res.ok) { applyHsdbLogin(res, code, name); return; }
         var why = res && res.error;
+        if (why === "rate_limited") { pinError("로그인 시도가 너무 많습니다. 10분 뒤에 다시 시도해 주세요."); return; }
         if (why === "blocked") { pinError("사용이 중지된 계정입니다. 본사에 문의해 주세요."); return; }
         if (why === "name_mismatch") { pinError("이름과 접속코드가 일치하지 않습니다."); return; }
         if (why === "offline" || why === "network") { pinError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
@@ -11635,12 +11667,14 @@ body.master-on #modeBar{display:none !important}
     var o = null;
     try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
     var code = digits(String((o && o.code) || ""));
-    MASTER_SESSION = (code && hsIsMasterCode(code)) ? { code: code } : null;
+    /* 서버가 master로 확인해 준 이 탭에서만 저장되므로, 저장된 값 자체를 믿고 복원합니다.
+       (값이 조작돼도 서버 세션 없이는 어떤 자료도 열리지 않습니다) */
+    MASTER_SESSION = code ? { code: code } : null;
     return MASTER_SESSION;
   }
   function saveMasterSession(code) {
     var c = digits(String(code || ""));
-    if (!c || !hsIsMasterCode(c)) return null;
+    if (!c) return null;
     MASTER_SESSION = { code: c };
     try { window.sessionStorage.setItem(MASTER_KEY, JSON.stringify(MASTER_SESSION)); } catch (e) {}
     return MASTER_SESSION;
@@ -11725,7 +11759,7 @@ body.master-on #modeBar{display:none !important}
 
   /* ============================================================
      2026.12.13 · 상단 역할 바에 '누가 접속했는지' — 초록 온라인 점 + 이름(상호)
-     · 본사 정산(코드 0701)은 서버가 '본사(정산)'만 돌려주므로, 입장할 때 입력한
+     · 본사 정산 계정은 서버가 '본사(정산)'만 돌려주므로, 입장할 때 입력한
        성함을 이 탭(sessionStorage)에 기억해 두었다가 보여 줍니다. (공개 소스에 이름 평문 없음)
      ============================================================ */
   var LOGIN_WHO_KEY = "hansung.who.v1";
@@ -19308,14 +19342,13 @@ body.master-on #modeBar{display:none !important}
         '<div class="admin-actions"><button type="button" class="btn btn-outline" id="codeCheckAll">전체 코드 중복검사</button></div>' +
         '<p class="admin-note" id="codeCheckMsg">협력점·상부점·직원 고유코드는 서로 겹치지 않습니다. 아래 협력점 관리 · 파트너 정산 · 직원·권한 관리에서 각자 코드를 확인하고 [코드 재부여]할 수 있습니다.</p>' +
       "</details>" +
-      '<details class="admin-group"><summary>비밀번호(PIN) 변경</summary>' +
+      '<details class="admin-group"><summary>협력점 공용 접속코드 변경</summary>' +
         '<div class="admin-grid">' +
-          '<label class="admin-field col"><span>새 협력점 접속코드 4자리</span><input type="password" id="newSalesPin" maxlength="4" inputmode="numeric" placeholder="변경할 때만 입력"></label>' +
-          '<label class="admin-field col"><span>새 관리자 접속코드 4자리</span><input type="password" id="newAdminPin" maxlength="4" inputmode="numeric" placeholder="변경할 때만 입력"></label>' +
+          '<label class="admin-field col"><span>새 협력점 공용코드 4자리</span><input type="password" id="newSalesPin" maxlength="4" inputmode="numeric" placeholder="변경할 때만 입력"></label>' +
         "</div>" +
         '<div class="admin-actions"><button type="button" class="btn btn-solid" id="pinSave">PIN 변경 저장</button>' +
           '<button type="button" class="btn btn-outline" id="pinReset">기본 PIN으로 재설정</button></div>' +
-        '<p class="admin-note" id="pinMsg">협력점·관리자 PIN은 각 4자리 숫자입니다. 변경한 PIN을 잊었다면 기본 PIN으로 재설정한 뒤 다시 바꾸세요.</p>' +
+        '<p class="admin-note" id="pinMsg">여기는 오프라인에서 협력점 화면을 열 때 쓰는 공용코드만 바뀝니다. 관리자(정산)·마스터 접속코드는 서버에서만 확인하므로 화면에 두지 않습니다. 코드를 바꾸려면 본사에 요청하세요.</p>' +
       "</details>" +
       '<details class="admin-group"><summary>전체 설정 백업 파일 받기 · 되살리기</summary>' +
         '<div style="padding:0 12px 12px">' +
@@ -19545,19 +19578,14 @@ body.master-on #modeBar{display:none !important}
     if ($("pinSave")) {
       $("pinSave").addEventListener("click", function () {
         var s = $("newSalesPin") ? String($("newSalesPin").value).replace(/\D/g, "") : "";
-        var a = $("newAdminPin") ? String($("newAdminPin").value).replace(/\D/g, "") : "";
         var msg = $("pinMsg");
-        if (!s && !a) { if (msg) msg.textContent = "변경할 접속코드를 입력하세요."; return; }
-        if (s && s.length !== 4) { if (msg) msg.textContent = "협력점 접속코드는 4자리 숫자로 입력하세요."; return; }
-        if (a && a.length !== 4) { if (msg) msg.textContent = "관리자 접속코드는 4자리 숫자로 입력하세요."; return; }
-        if (s && a && s === a) { if (msg) msg.textContent = "협력점 접속코드와 관리자 접속코드는 다르게 설정하세요."; return; }
+        if (!s) { if (msg) msg.textContent = "변경할 협력점 공용코드를 입력하세요."; return; }
+        if (s.length !== 4) { if (msg) msg.textContent = "협력점 공용코드는 4자리 숫자로 입력하세요."; return; }
         CONFIG.access = CONFIG.access || {};
-        if (s) CONFIG.access.salesPinHash = pinHash(s);
-        if (a) CONFIG.access.adminPinHash = pinHash(a);
+        CONFIG.access.salesPinHash = pinHash(s);
         saveConfig();
         if ($("newSalesPin")) $("newSalesPin").value = "";
-        if ($("newAdminPin")) $("newAdminPin").value = "";
-        if (msg) msg.textContent = (s ? "협력점 접속코드" : "") + (s && a ? " · " : "") + (a ? "관리자 접속코드" : "") + "을 변경했습니다.";
+        if (msg) msg.textContent = "협력점 공용코드를 변경했습니다.";
         toast("접속코드를 변경했습니다");
       });
     }
@@ -19566,8 +19594,7 @@ body.master-on #modeBar{display:none !important}
         CONFIG.access = clone(DEFAULTS.access);
         saveConfig();
         if ($("newSalesPin")) $("newSalesPin").value = "";
-        if ($("newAdminPin")) $("newAdminPin").value = "";
-        if ($("pinMsg")) $("pinMsg").textContent = "협력점·관리자 접속코드를 기본값으로 재설정했습니다.";
+        if ($("pinMsg")) $("pinMsg").textContent = "협력점 공용코드를 기본값으로 재설정했습니다.";
         toast("접속코드를 기본값으로 재설정했습니다");
       });
     }
@@ -19606,8 +19633,8 @@ body.master-on #modeBar{display:none !important}
     var el = $("masterCodeNote");
     if (!el) return;
     el.innerHTML = "대표 마스터 코드(별도 보관) — 협력점·파트너·본사 <b>세 창 모두에서 이름 없이</b> 바로 입장하고 <b>본사 전 업무</b>를 총괄합니다. " +
-      "<b>본사 정산 계정(0701)</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다(직원 권한 관리·화면 전환·마스터 설정만 마스터 전용). " +
-      "마스터 코드는 서버 설정(master_pin)의 SHA-256 해시로만 보관되므로 화면·소스에 적히지 않고, 바꾸려면 서버 hs_settings.master_pin 해시를 교체합니다.";
+      "<b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다(직원 권한 관리·화면 전환·마스터 설정만 마스터 전용). " +
+      "마스터·정산 코드는 서버 설정(master_pin·admin_pin)에만 해시로 보관되고 화면·소스에는 값도 해시도 두지 않습니다. 한 번 서버에서 확인한 기기는 그 코드를 기기에만 기억해, 서버가 잠시 안 될 때도 들어갈 수 있습니다.";
   }
 
   function codeDupReport() {
@@ -23225,7 +23252,7 @@ body.master-on #modeBar{display:none !important}
         if (nameRuleMsg) { pinError(nameRuleMsg); return; }
         var ok = enterWithCode(v, typed);
         /* 본사 정산 계정은 성함 + 접속코드가 모두 맞아야 하므로, 거절되면 서버에 다시 묻지 않습니다. */
-        if (!ok && pinMatchesAdminCode(v)) return;
+        if (!ok && gateCodeKnownLocally(v)) return;
         if (PIN_TARGET === "sales" || PIN_TARGET === "auto") {
           if (ok) { try { hsdbSilentAuto(v, typed); } catch (eSA) {} return; }
           /* 이 기기에 없는 코드만 서버에서 확인합니다. 이미 알고 거절된 코드는
@@ -24701,11 +24728,11 @@ body.master-on #modeBar{display:none !important}
   /* ============================================================
      본사 두 단계 — 마스터(모든 업무 + 직원 권한·화면 전환·마스터 설정) · 정산(본사 실무)
      · 대표 마스터 코드: 협력점·파트너·본사 세 창 + 본사 전체 탭
-     · 본사 정산 코드(이름+0701): 본사 실무 전체 · 직원 권한·화면 전환·마스터 설정만 제외
+     · 본사 정산 계정(성명+정산 코드): 본사 실무 전체 · 직원 관리·화면 전환·마스터 설정만 제외
      ============================================================ */
   var ADMIN_SCOPE = "master";
   var ADMIN_SCOPE_KEY = "hansung.quote.adminscope.v1";
-  /* 정산 계정(담당자 성함 + 0701) = 본사 실무 전체. 마스터만 남기는 것은
+  /* 정산 계정(담당자 성명 + 정산 코드) = 본사 실무 전체. 마스터만 남기는 것은
      ① 본사 직원 권한 관리 ② 마스터 화면 전환 바 ③ 마스터 설정(운영설정·코드변경·SEO/기밀) 뿐입니다. */
   var SETTLE_TABS = { leads: true, partners: true, agency: true, upstream: true, inquiry: true,
     expiry: true, multi: true, soho: true, docs: true, visits: true };
@@ -24783,7 +24810,7 @@ body.master-on #modeBar{display:none !important}
     var allowed = adminTabsAllowed();
     if (allowed.indexOf(ADMIN_TAB) < 0) selectAdminTab(allowed[0] || "leads");
     var saveBar = $("adminSave") ? $("adminSave").parentNode : null;
-    /* 2026-12-13 : 정산 계정(황해진 + 0701)도 단가표·정책 값 저장까지 할 수 있습니다.
+    /* 2026-12-13 : 정산 계정도 단가표·정책 값 저장까지 할 수 있습니다.
        (본사 직원 권한 관리 · 마스터 전환 바 · 마스터 설정은 그대로 마스터 전용) */
     if (saveBar) saveBar.hidden = !(owner || isSettleScope() || currentStaffPerm("rates"));
     if ($("adminSave")) $("adminSave").hidden = false;
@@ -25594,7 +25621,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T18:08:00+09:00";
+  var BUILD_VERSION = "2026-12-13T18:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30563,7 +30590,7 @@ body.master-on #modeBar{display:none !important}
     var tabText = "";
     try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).map(adminTabLabel).join(" · ") : ""; } catch (e) { tabText = ""; }
     return "권한은 두 가지로 나뉩니다.\n" +
-      "· 0701 — 본사 정산 계정 코드. 담당자 성함과 0701을 함께 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다.\n" +
+      "· 본사 정산 계정 코드 — 담당자 성명과 정산 코드를 함께 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다.\n" +
       "· 마스터 코드 — 협력점 관리·단가표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
       (tabText ? "· " + tabText + "\n" : "") +
       "협력점은 이름 + 고유코드로 들어오고, 코드는 [협력점 관리]에서 재발급할 수 있습니다. 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.";
@@ -30642,7 +30669,7 @@ body.master-on #modeBar{display:none !important}
       "· \"약정만료\" — 7개월 이내 재약정 우선순위\n" +
       "· \"정산 위험\" · \"환수 위험\" — 금액 불일치·환수 대상\n" +
       "· \"LG 단가\" · \"KT 수수료\" — 모든 통신사 다회선·소호 단가표\n" +
-      "· \"0701이랑 마스터 차이\" — 권한·코드 안내\n" +
+      "· \"정산 계정이랑 마스터 차이\" — 권한·코드 안내\n" +
       "· \"계약서 현황\" · \"7단계 진행\" — 서식 보관·진행현황\n" +
       "· \"시장 동향\" — 관리자가 저장한 시장 리포트\n" +
       "궁금한 것을 편하게 말씀하세요. 짧게 물어도 알아서 이어서 답합니다.";
@@ -30730,7 +30757,7 @@ body.master-on #modeBar{display:none !important}
     if (/불일치|위험|환수|경고|점검/.test(t)) { ctx.topic = "risk"; return adminRiskText(); }
 
     /* 권한·코드 */
-    if (/0701|마스터|권한|코드|정산\s*전용|정산계정|계정\s*권한/.test(t)) { ctx.topic = "perm"; return adminPermText(); }
+    if (/정산\s*계정|마스터|권한|코드|정산\s*전용|계정\s*권한/.test(t)) { ctx.topic = "perm"; return adminPermText(); }
 
     /* 계약서·서식·구비서류 */
     if (/계약서|서식|구비서류|양식|자료실|다운로드/.test(t)) { ctx.topic = "docs"; return adminDocsText(); }
@@ -34323,13 +34350,24 @@ body.master-on #modeBar{display:none !important}
     }
     var meta = parseVisitMeta();
     meta.event_type = evType;
+    /* 2026.12.13 : 지역 조회는 무료 외부 API(ipwho.is)라 자주 부르면 429(한도 초과)가 나고
+       방문 로그에도 콘솔 오류가 남았습니다. 한 번 받은 지역을 24시간 기억해 호출 횟수를 줄입니다. */
     var cachedReg = "";
     try { cachedReg = sessionStorage.getItem("hs_visit_reg") || ""; } catch (e) {}
+    if (!cachedReg) {
+      try {
+        var lsReg = JSON.parse(localStorage.getItem("hs_visit_reg_cached") || "null");
+        if (lsReg && lsReg.v && (Date.now() - Number(lsReg.at || 0)) < 86400000) cachedReg = String(lsReg.v);
+      } catch (eLR) { cachedReg = ""; }
+    }
     var send = function (reg) {
       meta.region = reg || "";
       hsdbCall("hs_visit_log", { p_row: meta });
     };
-    if (cachedReg) { send(cachedReg); return; }
+    if (cachedReg) {
+      try { sessionStorage.setItem("hs_visit_reg", cachedReg); } catch (eC) {}
+      send(cachedReg); return;
+    }
     var done = false;
     var timer = setTimeout(function () { if (!done) { done = true; send(""); } }, 1800);
     try {
@@ -34339,6 +34377,7 @@ body.master-on #modeBar{display:none !important}
         done = true;
         var reg = d && (d.region || d.city) ? [d.country_code === "KR" ? "" : d.country_code, d.region, d.city].filter(Boolean).join(" ") : "";
         try { if (reg) sessionStorage.setItem("hs_visit_reg", reg); } catch (e) {}
+        try { if (reg) localStorage.setItem("hs_visit_reg_cached", JSON.stringify({ v: reg, at: Date.now() })); } catch (eL2) {}
         send(reg);
       }).catch(function () {
         clearTimeout(timer);
@@ -34925,8 +34964,12 @@ body.master-on #modeBar{display:none !important}
       canPrintQuote: canPrintQuote,
       hsdbLeadPayload: hsdbLeadPayload,
       hsdbLeadIntoLocal: hsdbLeadIntoLocal,
-      hsIsMasterCode: hsIsMasterCode,
       hsCodeSha256: hsCodeSha256,
+      deviceTrustGet: deviceTrustGet,
+      deviceTrustSave: deviceTrustSave,
+      deviceTrustOk: deviceTrustOk,
+      settleTrustHash: settleTrustHash,
+      hsNameNorm: hsNameNorm,
       adminScope: adminScope,
       isSettleScope: isSettleScope,
       isMasterAccount: isMasterAccount,
