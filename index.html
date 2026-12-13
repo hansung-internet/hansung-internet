@@ -4790,11 +4790,11 @@ body.is-work-mode #workHead{display:block}
 .exp-group{margin:10px 0 2px;font-size:11px;font-weight:900;letter-spacing:-.01em;color:var(--brand-strong,var(--brand))}
 /* 2026-12-13 · 만료 명단 카드 안에서 바로 상담 메모·진행상태 입력·저장 */
 .exp-note{display:grid;gap:6px;margin-top:8px;padding:8px 9px;border-radius:11px;background:var(--surface);border:1px dashed var(--line)}
-.exp-note-row{display:flex;gap:6px;align-items:center}
-.exp-note select{flex:0 0 auto;min-width:104px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink)}
-.exp-note input[type="text"]{flex:1 1 auto;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:700;color:var(--ink)}
-.exp-note input[type="text"]::placeholder{font-weight:600;color:var(--muted)}
-.exp-note button{padding:7px 11px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.exp-note-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.exp-note select{flex:0 0 auto;min-width:108px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink)}
+.exp-note textarea{display:block;width:100%;min-height:48px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--ink);resize:vertical}
+.exp-note textarea::placeholder{font-weight:600;color:var(--muted)}
+.exp-note button{flex:0 0 auto;padding:7px 11px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
 .exp-note button[disabled]{opacity:.55}
 .exp-note-by{margin:0;font-size:10.4px;font-weight:700;color:var(--muted)}
 .exp-note-msg{margin:0;font-size:10.8px;font-weight:800;color:#065F46}
@@ -25728,7 +25728,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T19:45:00+09:00";
+  var BUILD_VERSION = "2026-12-13T20:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -27113,9 +27113,9 @@ body.master-on #modeBar{display:none !important}
     return '<div class="exp-note">' +
       '<div class="exp-note-row">' +
         '<select data-exp-status="' + id + '" aria-label="진행 상태">' + opts + "</select>" +
-        '<input type="text" data-exp-memo="' + id + '" maxlength="200" placeholder="상담 메모 (예: 3/5 통화, 재약정 의사 있음)" value="' + esc(r.memo || "") + '">' +
         '<button type="button" data-exp-save="' + id + '">저장</button>' +
       "</div>" +
+      '<textarea data-exp-memo="' + id + '" rows="2" maxlength="500" placeholder="상담 메모 (예: 3/5 통화, 재약정 의사 있음 · 다음 통화일)">' + esc(r.memo || "") + "</textarea>" +
       '<p class="exp-note-by">' + esc(by) + "</p>" +
       '<p class="exp-note-msg" data-exp-msg="' + id + '"></p>' +
       "</div>";
