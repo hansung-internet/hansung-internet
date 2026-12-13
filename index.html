@@ -2984,7 +2984,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   transition:transform .18s ease,box-shadow .18s ease;
 }
 .aiw-btn:hover{transform:translateY(-2px);box-shadow:0 26px 44px -22px rgba(255,90,44,1),0 0 0 1px rgba(255,255,255,.1) inset}
-.aiw-btn-ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.20);flex:0 0 auto}
+.aiw-btn-ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0F2C55;flex:0 0 auto;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.7) inset,0 2px 6px -2px rgba(0,0,0,.5)}
+.aiw-btn-ico img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .aiw-btn-ico .ic{width:15px;height:15px;stroke-width:2.2}
 .aiw-panel{
   width:min(388px,calc(100vw - 24px));max-height:min(72vh,620px);
@@ -3049,11 +3050,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .aiw-form input:focus{outline:none;border-color:color-mix(in srgb,var(--brand) 55%,transparent);background:var(--surface)}
 /* 모바일: 하단 고정 상담 바와 겹치지 않게 띄우고, 버튼은 동그란 아이콘으로 줄입니다 */
 @media (max-width:560px){
-  .aiw{right:12px;bottom:calc(98px + env(safe-area-inset-bottom,0px))}
-  .aiw-btn{width:52px;height:52px;padding:0;gap:0;justify-content:center;border-radius:50%}
-  .aiw-btn > span:not(.aiw-btn-ico){display:none}
-  .aiw-btn-ico{width:30px;height:30px;background:transparent}
-  .aiw-btn-ico .ic{width:18px;height:18px}
+  .aiw{right:12px;bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+  .aiw-btn{width:auto;height:auto;padding:5px 9px 5px;gap:2px;justify-content:center;border-radius:18px;flex-direction:column}
+  .aiw-btn-ico{width:40px;height:40px}
+  .aiw-btn-label{display:block;font-size:9.5px;line-height:1.1;letter-spacing:0;font-weight:800;color:#fff;opacity:1;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.45)}
   .aiw-panel{width:min(362px,calc(100vw - 20px));max-height:min(72vh,560px)}
 }
 .aiw-send{
@@ -3068,7 +3068,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){
   .aiw{right:12px;left:12px;align-items:flex-end}
   .aiw-panel{width:100%}
-  .aiw-btn{padding:10px 15px 10px 10px;font-size:12.5px}
+  .aiw-btn{padding:5px 9px 5px;font-size:12.5px}
 }
 @media print{
   .aiw{display:none !important}
@@ -5135,6 +5135,7 @@ body.master-on #modeBar{display:none !important}
     </details>
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
+    <p class="ag-note" id="partnerStaffNote" hidden></p>
     <div class="staff-pills" style="margin:10px 0 12px" aria-label="상부점 빠른 이동">
       <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 개소·7단계 체크</a>
       <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
@@ -5183,6 +5184,31 @@ body.master-on #modeBar{display:none !important}
       <p class="fee-note" id="partnerFeeNote"></p>
       <p class="fee-note"><b>.xlsx · .csv · .json 은 그대로 올리면 단가표를 바로 읽습니다.</b> 구형 <b>.xls</b>·PDF·이미지도 올릴 수 있고, 이때는 보관함에 파일로 저장되어 <b>내려받기·미리보기</b>가 됩니다. 이미지·PDF는 피클 채팅에 올리면 AI가 단가를 판독해 표에 채워 드립니다.</p>
       <div class="fee-docs" id="partnerFeeDocs"></div>
+    </section>
+
+    <!-- 📋 파트너 직원 권한 관리 — 파트너 대표(상부점 계정) 또는 마스터만 보입니다 -->
+    <section class="sdz-card" id="partnerStaffCard" hidden aria-label="파트너 직원 권한 관리">
+      <div class="sdz-head">
+        <div>
+          <p class="sdz-kicker">직원 권한</p>
+          <h3 class="fee-title">직원 권한 관리</h3>
+          <p class="fee-desc">정산만 보는 직원, 정책·단가만 올리는 직원처럼 <b>업무별로 코드를 나눠 줄 수 있습니다</b>. 직원은 자기 이름과 코드로 관계자 로그인하면 <b>허용한 칸만</b> 열립니다.</p>
+        </div>
+        <span class="fee-badge" id="partnerStaffBadge">0명</span>
+      </div>
+      <label class="admin-field" id="partnerStaffTargetWrap" hidden><span>직원을 등록할 파트너(상부점) *</span><select id="partnerStaffTarget"></select></label>
+      <div class="admin-grid">
+        <label class="admin-field col"><span>직원 이름 * (띄어쓰기 없이)</span><input type="text" id="pstaffName" autocomplete="off" placeholder="예: 김정산"></label>
+        <label class="admin-field col"><span>직무명</span><input type="text" id="pstaffRole" list="pstaffRoleList" placeholder="예: 정산담당"></label>
+        <label class="admin-field col"><span>전용 접속코드 (4~8자리)</span><input type="text" id="pstaffCode" inputmode="numeric" maxlength="8" placeholder="비우면 자동 발급"></label>
+      </div>
+      <p class="pin-hint" id="pstaffNameHint" hidden></p>
+      <datalist id="pstaffRoleList"><option value="정산담당"></option><option value="정책담당"></option><option value="업체담당"></option><option value="영업담당"></option><option value="고객지원"></option></datalist>
+      <div class="staff-perms" id="pstaffPerms"></div>
+      <div class="admin-actions"><button type="button" class="btn btn-solid" id="pstaffAdd">직원 등록</button></div>
+      <p class="admin-note" id="pstaffMsg"></p>
+      <div class="staff-list" id="pstaffList"></div>
+      <p class="fee-note">직원에게는 <b>이름과 전용 코드</b>를 직접 알려 주세요. 코드는 본사에도 보이지 않고 해시로만 저장됩니다.</p>
     </section>
 
     <div class="role-ai" id="partnerAi">
@@ -6095,8 +6121,8 @@ body.master-on #modeBar{display:none !important}
             📊 엑셀(.xlsx·.csv) 올리기
             <input type="file" id="noticeExcelFile" accept=".xlsx,.xlsm,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
           </label>
-          <label class="btn btn-outline" style="cursor:pointer;margin:0">
-            📷 사진·캡처 AI 읽기
+          <label class="btn btn-outline" id="noticeOcrBtn" style="cursor:pointer;margin:0">
+            <span id="noticeOcrLabel">📷 사진·캡처 AI 읽기</span>
             <input type="file" id="noticeOcrFile" accept="image/*" hidden>
           </label>
           <button type="button" class="btn btn-outline" id="noticeClear">목록 비우기</button>
@@ -6459,8 +6485,10 @@ body.master-on #modeBar{display:none !important}
             <label class="admin-field col"><span>계산서 수신 이메일</span><input type="email" id="upAddEmail" placeholder="tax@example.com"></label>
             <label class="admin-field col"><span>메모</span><input type="text" id="upAddMemo" placeholder="정산 주기·담당자 등"></label>
           </div>
-          <div class="admin-actions"><button type="button" class="btn btn-solid" id="upAddSave">파트너 등록</button></div>
+          <div class="admin-actions"><button type="button" class="btn btn-solid" id="upAddSave">파트너 등록</button>
+            <button type="button" class="admin-io-btn" id="upSyncServer">☁️ 서버에도 파트너 계정 저장</button></div>
           <p class="admin-note" id="upAddMsg"></p>
+          <p class="admin-note">파트너가 <b>자기 직원에게 업무 권한을 나눠 주려면</b> 파트너 계정이 서버에 있어야 합니다. 새로 등록하면 자동으로 서버에도 저장되고, 이미 등록한 파트너는 위 <b>서버에도 파트너 계정 저장</b>을 한 번만 눌러 주세요.</p>
         </details>
 
         <p class="admin-desc" style="margin-top:14px"><b>파트너 × 상품 집계</b> — 접수·완료·받을 정산금·입금완료·미수금</p>
@@ -6898,9 +6926,9 @@ body.master-on #modeBar{display:none !important}
 
 <!-- ===== 견적왕 AI 도우미 (플로팅 · 실제 단가표 기반) ===== -->
 <div class="aiw" id="aiAssistant">
-  <button type="button" class="aiw-btn" id="aiAssistantBtn" aria-expanded="false" aria-controls="aiAssistantPanel">
-    <span class="aiw-btn-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
-    <span>견적왕 AI 비서</span>
+  <button type="button" class="aiw-btn" id="aiAssistantBtn" aria-expanded="false" aria-controls="aiAssistantPanel" aria-label="AI 상담 열기">
+    <span class="aiw-btn-ico" aria-hidden="true"><img src="./shih-tzu-ai-96.png?v=202612131700" alt="" width="30" height="30" decoding="async"></span>
+    <span class="aiw-btn-label">AI 상담</span>
   </button>
   <section class="aiw-panel" id="aiAssistantPanel" hidden aria-label="견적왕 AI 상담 도우미">
     <div class="aiw-head">
@@ -6957,7 +6985,8 @@ body.master-on #modeBar{display:none !important}
     <div class="gate-view" id="gateLogin">
       <form id="pinForm" novalidate>
         <label class="lead-field" id="pinNameField" style="margin-top:12px"><span id="pinNameLabel">성함 또는 업체명 *</span>
-          <input type="text" id="pinName" autocomplete="name" placeholder="등록한 성함 또는 업체명"></label>
+          <input type="text" id="pinName" autocomplete="name" placeholder="등록한 성함 또는 업체명 (띄어쓰기 없이)"></label>
+        <p class="pin-hint" id="pinNameHint" hidden></p>
         <div class="pin-field">
           <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
         </div>
@@ -6981,7 +7010,8 @@ body.master-on #modeBar{display:none !important}
       <form id="applyForm" novalidate>
         <p class="signup-sec">1. 기본 신상정보</p>
         <div class="signup-grid">
-          <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO"></label>
+          <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO (띄어쓰기 없이)"></label>
+          <p class="signup-hint" id="applyNameHint" hidden></p>
           <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
           <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
           <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점">
@@ -7025,7 +7055,8 @@ body.master-on #modeBar{display:none !important}
         </div>
         <div class="signup-grid" id="applyBizFields">
           <label class="lead-field"><span>사업자번호 (선택)</span><input type="text" id="applyBizNo" inputmode="numeric" placeholder="000-00-00000"></label>
-          <label class="lead-field"><span>상호 · 대표자 (선택)</span><input type="text" id="applyBizName" placeholder="OO상회 · 김OO"></label>
+          <label class="lead-field"><span>상호 · 대표자 (선택)</span><input type="text" id="applyBizName" placeholder="OO상회 · 김OO ((주) 없이)">
+            <span class="org-chips" style="margin-top:4px"><small style="color:var(--muted);font-size:10.5px">(주)·주식회사 없이 상호명만, 띄어쓰기 없이 입력합니다</small></span></label>
           <label class="lead-field wide"><span>홈택스(세금계산서 수신) 이메일 <span class="req" id="applyHometaxReq">(계산서 발행 시 필수)</span></span><input type="email" id="applyHometaxEmail" autocomplete="email" placeholder="세금계산서를 받을 이메일"></label>
         </div>
         <p class="bizdoc-note">세금계산서 발행(+10% 부가세)으로 정산하면 공급가에 부가세 10%를 더해 발행합니다. 사업자등록증 사본과 홈택스 수신 이메일이 있으면 관리자 승인 후 바로 발행할 수 있습니다.</p>
@@ -7448,6 +7479,10 @@ body.master-on #modeBar{display:none !important}
       HSDB.token = String(o.t || ""); HSDB.role = String(o.r || "");
       HSDB.name = String(o.n || ""); HSDB.refId = String(o.i || ""); HSDB.master = !!o.m;
       HSDB.scope = String(o.s || "");
+      HSDB.pstaff = !!o.pa;
+      HSDB.agencyRef = String(o.pa || "");
+      HSDB.agencyName = String(o.an || "");
+      HSDB.tabs = (o.pf && o.pf instanceof Array) ? o.pf : [];
     } catch (e) {}
     return HSDB;
   }
@@ -7457,9 +7492,14 @@ body.master-on #modeBar{display:none !important}
     HSDB.token = String(res.token || ""); HSDB.role = String(res.role || "");
     HSDB.name = String(res.name || ""); HSDB.refId = String(res.ref_id || ""); HSDB.master = !!res.master;
     HSDB.scope = String(res.scope || (res.role === "admin_settle" ? "settle" : ""));
+    HSDB.pstaff = !!(res.partner_staff || res.role === "pstaff");
+    HSDB.agencyRef = String(res.agency_ref || "");
+    HSDB.agencyName = String(res.agency_name || "");
+    HSDB.tabs = (res.tabs instanceof Array) ? res.tabs : [];
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
-        t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope, at: stampNow()
+        t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
+        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow()
       }));
     } catch (e) {}
     return HSDB;
@@ -7604,6 +7644,7 @@ body.master-on #modeBar{display:none !important}
       {
         id: String(row.site_id || row.id || ""),
         dbId: String(row.id || ""),
+        partnerRef: String(row.partner_ref || ""),
         at: row.created_at ? String(row.created_at).replace("T", " ").slice(0, 16) : stampNow(),
         corpus: "db",
         leadType: row.lead_type || "consult",
@@ -7750,6 +7791,8 @@ body.master-on #modeBar{display:none !important}
   function hsdbPullLeads(silent) {
     if (!hsdbOn()) { hsdbSetMsg("서버 연결 정보가 없습니다."); return false; }
     if (!hsdbHasSession()) { hsdbSetMsg("본사·협력점 로그인 후 서버 접수를 볼 수 있습니다."); if (!silent) toast("로그인 후 사용할 수 있습니다"); return false; }
+    /* 파트너 직원이 '접수·개통 현황' 권한이 없으면 접수 조회는 서버에서도 거절되므로 부르지 않습니다 */
+    if (partnerStaffOn() && !partnerStaffCan("leads")) return false;
     /* 자동 조회는 같은 세션에서 방금 돌았다면 건너뜁니다 (입장 직후 중복 호출 방지) */
     if (silent && HSDB_PULL_TOKEN === HSDB.token && (Date.now() - HSDB_PULL_AT) < 5000) return true;
     HSDB_PULL_AT = Date.now(); HSDB_PULL_TOKEN = HSDB.token;
@@ -7818,6 +7861,7 @@ body.master-on #modeBar{display:none !important}
   /* 서버 진행상황 → 화면 접수 건에 반영 (개통일·만기일·약정·6단계) */
   function hsdbMergeOrders() {
     if (!hsdbHasSession()) return false;
+    if (partnerStaffOn() && !partnerStaffCan("leads")) return false;
     hsdbCall("hs_orders", { p_token: HSDB.token, p_limit: 500 }).then(function (res) {
       if (!res || !res.ok) return;
       var byRef = {};
@@ -7891,6 +7935,49 @@ body.master-on #modeBar{display:none !important}
   /* 서버(sales_partners) → 화면 협력점 명단
      2026-12-13 : 사이트에서 바로 들어온 회원가입 신청(status=pending)이
      본사 [협력점 관리] 탭의 '승인 대기' 목록에 뜨게 합니다. */
+  /* 화면 파트너(상부점) → 서버 sales_partners(kind='agency')
+     · 파트너가 자기 직원에게 권한을 나눠 주려면 파트너 계정이 서버에 있어야 합니다
+     · site_id 또는 이름으로 이미 있는 행은 그 행을 갱신하고, 없으면 새로 만듭니다 */
+  var AGENCY_SYNC_LOCK = false;
+  function hsdbSyncAgencies(silent) {
+    if (!hsdbOn() || !hsdbHasSession()) { if (!silent) toast("본사(마스터) 로그인 후 서버에 저장할 수 있습니다"); return false; }
+    if (HSDB.role !== "admin") { if (!silent) toast("파트너 계정 서버 저장은 본사 화면에서 할 수 있습니다"); return false; }
+    if (AGENCY_SYNC_LOCK) return false;
+    if (!UPSTREAMS.length) { if (!silent && $("upAddMsg")) $("upAddMsg").textContent = "서버에 올릴 파트너가 없습니다."; return false; }
+    AGENCY_SYNC_LOCK = true;
+    hsdbCall("hs_partners_list", { p_token: HSDB.token, p_kind: "agency" }).then(function (res) {
+      var rows = (res && res.ok && res.rows) || [];
+      var bySite = {}, byName = {};
+      rows.forEach(function (r) { if (r.site_id) bySite[String(r.site_id)] = r; byName[normName(r.name)] = r; });
+      var done = 0, ok = 0, made = 0, fixed = 0, lastErr = "";
+      UPSTREAMS.forEach(function (u) {
+        var hit = bySite[String(u.id)] || byName[normName(u.name)] || null;
+        var row = { kind: "agency", site_id: String(u.id), name: nameClean(u.name || ""),
+          code: digits(String(u.code || "")),
+          phone: digits(String(u.contact || "")), org: String(u.carrier || ""), status: "active" };
+        if (hit) { row.id = hit.id; fixed++; } else made++;
+        hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: row }).then(function (r2) {
+          done++;
+          if (r2 && r2.ok) { ok++; if (r2.id) { u.dbId = String(r2.id); } }
+          else lastErr = (r2 && (r2.error || r2.message)) || "";
+          if (done === UPSTREAMS.length) {
+            AGENCY_SYNC_LOCK = false;
+            try { persistUpstreams(); } catch (eP) {}
+            var msg = "파트너 " + UPSTREAMS.length + "곳 중 " + ok + "곳을 서버에 저장했습니다" + (made ? " (새로 " + made + ")" : "") + (lastErr ? " · 실패: " + lastErr : "");
+            if ($("upAddMsg")) $("upAddMsg").textContent = msg;
+            if (!silent) toast(msg);
+          }
+        });
+      });
+    });
+    return true;
+  }
+
+  function hsdbPushAgency(u) {
+    if (!u || !hsdbOn() || !hsdbHasSession() || HSDB.role !== "admin") return false;
+    return hsdbSyncAgencies(true);
+  }
+
   function hsdbPullPartners(silent) {
     if (!hsdbHasSession() || (HSDB.role !== "admin" && HSDB.role !== "admin_settle")) return false;
     hsdbCall("hs_partners_list", { p_token: HSDB.token }).then(function (res) {
@@ -9515,7 +9602,6 @@ body.master-on #modeBar{display:none !important}
       '<p class="np-strongbox">단체 건물 특성상 하루에 철거 및 설치 진행되어야 <u>모든 세대 정상 사용이 가능한 점</u> 양해 부탁드립니다.</p>' +
       '<p class="np-as">장애발생시 ' + esc(c.as ? "A/S 고객센터: " : c.name + " A/S 고객센터로 문의") + (c.as ? '<b>' + esc(c.as) + "</b>" : "") + "</p>" +
       '<p class="np-sign">감사합니다. <b class="np-brand">' + esc(c.name) + " 설치팀</b></p>" +
-      '<p class="np-foot">견적왕</p>' +
       "</div>";
   }
 
@@ -9693,12 +9779,7 @@ body.master-on #modeBar{display:none !important}
       ctx.font = "bold 28px sans-serif";
       ctx.fillText("감사합니다. " + c.name + " 설치팀", 450, 1172);
 
-      /* 하단 견적왕 바 */
-      ctx.fillStyle = "#0f172a";
-      ctx.fillRect(26, 1206, 848, 48);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText("견적왕 · 1833-8859", 450, 1238);
+      /* 하단 브랜드 띠는 두지 않습니다 (2026-12-13: 세입자 안내문 맨 아래 '견적왕' 표기 제거) */
 
       var dataUrl = canvas.toDataURL("image/png");
       var bin = atob(dataUrl.split(",")[1]);
@@ -9815,15 +9896,34 @@ body.master-on #modeBar{display:none !important}
     }
     return { added: added, updated: updated };
   }
+  /* 사진·캡처 AI 읽기 — 처리 중 문구·반응 표시 (2026-12-13: 모바일 속도 개선) */
+  function noticeOcrBusy(on, label) {
+    var btn = $("noticeOcrBtn"), lab = $("noticeOcrLabel");
+    if (lab) lab.textContent = on ? (label || "🔍 AI가 읽는 중…") : "📷 사진·캡처 AI 읽기";
+    if (btn) {
+      btn.style.opacity = on ? ".65" : "";
+      btn.style.pointerEvents = on ? "none" : "";
+      btn.setAttribute("aria-busy", on ? "true" : "false");
+    }
+    if ($("noticeOcrFile")) $("noticeOcrFile").disabled = !!on;
+  }
+
+  function noticeScrollToList() {
+    var box = $("noticeList");
+    if (!box) return;
+    try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { try { box.scrollIntoView(); } catch (e2) {} }
+  }
+
   function importNoticeImageFile(file) {
     var err = $("noticeErr");
-    if (err) err.textContent = "🔍 AI가 사진에서 호실과 연락처를 읽고 있습니다...";
+    if (err) err.textContent = "🔍 AI가 사진에서 호실과 연락처를 읽고 있습니다... (사진을 줄여서 바로 올리는 중)";
+    noticeOcrBusy(true, "🔍 AI 읽는 중…");
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
         try {
-          var maxDim = 1600;
+          var maxDim = 1100;
           var w = img.naturalWidth || img.width || 1000;
           var h = img.naturalHeight || img.height || 1000;
           if (w > maxDim || h > maxDim) {
@@ -9833,7 +9933,7 @@ body.master-on #modeBar{display:none !important}
           var cv = document.createElement("canvas");
           cv.width = w; cv.height = h;
           cv.getContext("2d").drawImage(img, 0, 0, w, h);
-          var dataUrl = cv.toDataURL("image/jpeg", 0.88);
+          var dataUrl = cv.toDataURL("image/jpeg", 0.80);
           var b64 = dataUrl.split(",")[1] || "";
           var ep = (typeof HSDB !== "undefined" && HSDB && HSDB.url ? HSDB.url : "https://zgbbatltjekyzrghsbwi.supabase.co") + "/functions/v1/hs-ai";
           fetch(ep, {
@@ -9841,6 +9941,7 @@ body.master-on #modeBar{display:none !important}
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "ocr_notice", mimeType: "image/jpeg", imageBase64: b64 })
           }).then(function (r) { return r.json(); }).then(function (res) {
+            noticeOcrBusy(false);
             if (!res || !res.ok) {
               if (err) err.textContent = "사진 읽기에 실패했습니다. 글씨가 더 선명한 사진으로 다시 올려 주세요.";
               return;
@@ -9850,20 +9951,25 @@ body.master-on #modeBar{display:none !important}
             var total = stat.added + stat.updated;
             if (!total) {
               if (err) err.textContent = "사진에서 호실·연락처를 찾지 못했습니다. 숫자가 잘 보이는 캡처·사진으로 다시 올려 주세요.";
+              noticeScrollToList();
               return;
             }
-            if (err) err.textContent = "";
+            if (err) err.textContent = "✅ 사진에서 " + total + "건을 읽었습니다 (신규 " + stat.added + " · 갱신 " + stat.updated + ")";
             persistNotice();
             renderNotice();
             toast("📷 사진에서 " + total + "건(신규 " + stat.added + " · 갱신 " + stat.updated + ")을 자동 기입했습니다!");
+            noticeScrollToList();
           }).catch(function () {
+            noticeOcrBusy(false);
             if (err) err.textContent = "AI 서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.";
           });
         } catch (ex) {
+          noticeOcrBusy(false);
           if (err) err.textContent = "이미지 처리 중 오류가 났습니다.";
         }
       };
       img.onerror = function () {
+        noticeOcrBusy(false);
         if (err) err.textContent = "이미지 파일을 열 수 없습니다.";
       };
       img.src = String(reader.result || "");
@@ -10619,6 +10725,53 @@ body.master-on #modeBar{display:none !important}
     return a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
   }
 
+  /* ============================================================
+     상호명·이름 입력 규칙 (2026-12-13)
+     · (주)·㈜·주식회사·유한회사·합자회사 같은 법인 표기는 넣을 수 없습니다 → 상호명만
+     · 띄어쓰기 금지 — 입력하는 즉시 붙여 쓰게 하고 안내 문구를 띄웁니다
+     · 서버(hs_name_ok · hs_code_problem)에서도 같은 규칙으로 한 번 더 거절합니다
+     ============================================================ */
+  var NAME_CORP_RE = /(\(주\)|㈜|주식회사|\(유\)|유한회사|\(합\)|합자회사|\(사\)|사단법인|재단법인|\(재\)|\(법인\))/;
+  var NAME_SPACE_NOTE = "띄어쓰기 없이 딱 붙여서 입력해 주세요. (예: 한성정보통신)";
+  var NAME_CORP_NOTE = "(주), 주식회사 없이 상호명만 딱 붙여서 입력해 주세요. (예: 한성정보통신)";
+
+  function nameClean(s) { return String(s == null ? "" : s).replace(/\s+/g, ""); }
+
+  function nameRuleProblem(v) {
+    if (NAME_CORP_RE.test(nameClean(v))) return "corp";
+    if (/\s/.test(String(v == null ? "" : v).replace(/^\s+|\s+$/g, ""))) return "space";
+    return "";
+  }
+
+  function nameRuleBlocked(v) {
+    var p = nameRuleProblem(v);
+    if (p === "corp") return NAME_CORP_NOTE;
+    if (p === "space") return NAME_SPACE_NOTE;
+    return "";
+  }
+
+  /* 입력 중: 공백은 즉시 붙여 쓰게 하고, 법인 표기가 보이면 안내합니다 */
+  function wireNameRule(el, hintEl) {
+    if (!el || el.__nameRule) return;
+    el.__nameRule = true;
+    el.addEventListener("input", function () {
+      var raw = String(el.value || "");
+      var joined = nameClean(raw);
+      var hadSpace = joined !== raw;
+      if (hadSpace) {
+        var pos = el.selectionStart;
+        el.value = joined;
+        try { el.setSelectionRange(Math.max(0, pos - (raw.length - joined.length)), Math.max(0, pos - (raw.length - joined.length))); } catch (e) {}
+      }
+      var hint = hintEl || null;
+      if (hint) {
+        if (NAME_CORP_RE.test(joined)) { hint.textContent = NAME_CORP_NOTE; hint.hidden = false; }
+        else if (hadSpace) { hint.textContent = NAME_SPACE_NOTE; hint.hidden = false; }
+        else hint.hidden = true;
+      }
+    });
+  }
+
   /* 이 코드를 이미 누가 쓰고 있는지 — skip: { type:'partner'|'staff'|'upstream', id } */
   function codeTaken(code, skip) {
     var c = digits(String(code == null ? "" : code));
@@ -10850,8 +11003,23 @@ body.master-on #modeBar{display:none !important}
     hsdbStoreSession(res);
     closePin();
     var r = res.role || "partner";
+    if (r === "pstaff" || res.partner_staff) {
+      /* 파트너 직원 — 자기 파트너 화면에서 허용받은 칸만 엽니다 (마스터 전환·직원 관리 불가) */
+      setPartnerStaff({
+        agencyRef: res.agency_ref, agencyName: res.agency_name || res.org || "",
+        name: res.name, tabs: res.tabs || []
+      });
+      try { clearMasterSession(); } catch (eM) {}
+      setActiveAgency(null);
+      setAdminScope("master");
+      setMode("agency");
+      toast((res.name || "직원") + " 계정으로 입장했습니다 · 허용된 업무만 열립니다");
+      resumeGatePending();
+      return true;
+    }
     if (r === "agency") {
       try { setActiveAgency(null); } catch (e) {}
+      try { ensureAgencyLocal(res); } catch (eAL) {}
       if (MODE !== "agency") setMode("agency"); else renderPartnerBoard();
     } else if (r === "admin_settle") {
       setAdminScope("settle");
@@ -11170,15 +11338,31 @@ body.master-on #modeBar{display:none !important}
       var ag = currentAgency();
       var list = agencyLeads();
       var t = ag ? upstreamTotalsFor(ag.id) : { done: 0, due: 0, paid: 0, left: 0 };
+      if (partnerStaffOn()) {
+        var canL = partnerStaffCan("leads"), canS = partnerStaffCan("settle");
+        if (role) role.textContent = "파트너 직원";
+        if (title) title.textContent = (PSTAFF.agencyName || ag.name || "파트너") + " 직원 화면 · " + (PSTAFF.name || "");
+        if (desc) desc.textContent = "허용받은 업무만 열려 있습니다: " + (PSTAFF.tabs || []).map(function (k) { return partnerStaffPermLabel(k); }).join(" · ") + " · 허용되지 않은 탭은 서버에서도 차단됩니다.";
+        if (kpis) {
+          kpis.hidden = !(canL || canS);
+          kpis.innerHTML = workKpiHtml([
+            ["배정 접수", canL ? list.length + "건" : "−"],
+            ["개통완료", canL ? t.done + "건" : "−"],
+            ["지급할 정산금", canS ? won(t.due) : "−"],
+            ["잔여 미지급금", canS ? won(t.left) : "−"]
+          ]);
+        }
+      } else {
        if (role) role.textContent = "파트너(정산·정책)";
       if (title) title.textContent = (ag ? ag.name + " " : "") + "파트너(정산·정책) 대시보드";
       if (desc) desc.textContent = "배정된 접수 건의 개통완료 처리와 정산서 업로드·금액 검증만 모았습니다. 고객용 홍보 화면은 숨겨져 있습니다.";
-      if (kpis) kpis.innerHTML = workKpiHtml([
+      if (kpis) { kpis.hidden = false; kpis.innerHTML = workKpiHtml([
         ["배정 접수", list.length + "건"],
         ["개통완료", t.done + "건"],
         ["지급할 정산금", won(t.due)],
         ["잔여 미지급금", won(t.left)]
-      ]);
+      ]); }
+      }
     } else if (MODE === "admin") {
       var active = PARTNERS.filter(function (p) { return p.status === "active"; }).length;
       var dueAll = 0, leftAll = 0;
@@ -15657,9 +15841,11 @@ body.master-on #modeBar{display:none !important}
 
   function addPartner(data) {
     data = data || {};
-    var name = String(data.name || "").trim();
+    var name = nameClean(String(data.name || "").trim());
     var phone = normalizePhone(data.phone) || String(data.phone || "").trim();
     if (!name) return { ok: false, msg: "이름을 입력하세요." };
+    var nameRule = nameRuleBlocked(data.name);
+    if (nameRule) return { ok: false, msg: nameRule };
     if (!phone) return { ok: false, msg: "연락처를 입력하세요." };
     var code = digits(data.code);
     if (code && (code.length < 4 || code.length > 8)) return { ok: false, msg: "개인 코드는 4~8자리 숫자로 입력하세요." };
@@ -16379,6 +16565,10 @@ body.master-on #modeBar{display:none !important}
     var signatureDataUrl = String((SIGN_STATE && SIGN_STATE.dataUrl) || "");
 
     if (name.length < 2) return fail("이름(실명)을 2자 이상 입력하세요.", "applyName");
+    var nameRuleMsg = nameRuleBlocked(name);
+    if (nameRuleMsg) return fail(nameRuleMsg, "applyName");
+    var bizRuleMsg = bizName ? nameRuleBlocked(bizName) : "";
+    if (bizRuleMsg) return fail(bizRuleMsg.replace("한성정보통신", "OO상회"), "applyBizName");
     if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
     if (!birth) return fail("생년월일을 YYYY-MM-DD · YYYYMMDD · 주민번호 앞 6자리(YYMMDD) 중 하나로 입력하세요.", "applyBirth");
     if (findBannedPartner(phone, name, birth)) {
@@ -16609,6 +16799,7 @@ body.master-on #modeBar{display:none !important}
       b.addEventListener("click", function () { selectGateTab(b.getAttribute("data-gate-tab")); });
     });
     if ($("applyForm")) {
+      try { wireNameRule($("applyName"), $("applyNameHint")); wireNameRule($("applyBizName"), null); } catch (eNR) {}
       $("applyForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
         submitSignup();
@@ -18907,8 +19098,12 @@ body.master-on #modeBar{display:none !important}
 
   function addUpstream(o) {
     o = o || {};
-    var name = String(o.name || "").trim();
+    var name = nameClean(String(o.name || "").trim());
     if (name.length < 1) return { ok: false, msg: "상부점(파트너) 이름을 입력해 주세요." };
+    var nameRule = nameRuleBlocked(o.name);
+    if (nameRule) return { ok: false, msg: nameRule };
+    var nameRule = nameRuleBlocked(o.name);
+    if (nameRule) return { ok: false, msg: nameRule };
     var code = digits(String(o.code || ""));
     if (code && (code.length < 4 || code.length > 8)) return { ok: false, msg: "상부점 고유코드는 4~8자리 숫자로 정해 주세요." };
     if (code && codeTaken(code)) return { ok: false, msg: "이미 다른 사람이 쓰는 코드입니다(" + codeTaken(code) + "). 다른 번호로 정해 주세요." };
@@ -18926,6 +19121,7 @@ body.master-on #modeBar{display:none !important}
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
     updateAdminBadge();
+    try { hsdbPushAgency(u); } catch (ePA) {}
     return { ok: true, msg: "상부점 " + name + "을(를) 등록했습니다. 고유코드 " + code, id: u.id, code: code };
   }
 
@@ -18934,8 +19130,10 @@ body.master-on #modeBar{display:none !important}
     if (!u) return { ok: false, msg: "파트너를 찾지 못했습니다." };
     o = o || {};
     if (o.name != null) {
-      var name = String(o.name).trim();
+      var name = nameClean(String(o.name).trim());
       if (!name) return { ok: false, msg: "파트너명은 비울 수 없습니다." };
+      var nameRuleU = nameRuleBlocked(o.name);
+      if (nameRuleU) return { ok: false, msg: nameRuleU };
       u.name = name;
     }
     if (o.carrier != null) u.carrier = String(o.carrier).trim();
@@ -18952,6 +19150,7 @@ body.master-on #modeBar{display:none !important}
     persistUpstreams();
     setTaxInfo("upstream", u.id, o);
     renderUpstream();
+    try { hsdbPushAgency(u); } catch (ePU) {}
     return { ok: true, msg: "파트너 정보를 저장했습니다." };
   }
 
@@ -19985,6 +20184,13 @@ body.master-on #modeBar{display:none !important}
         }
       });
     }
+    if ($("upstreamSyncServer") || $("upSyncServer")) {
+      var upSyncBtn = $("upSyncServer") || $("upstreamSyncServer");
+      upSyncBtn.addEventListener("click", function () {
+        if ($("upAddMsg")) $("upAddMsg").textContent = "서버에 저장하는 중…";
+        hsdbSyncAgencies(false);
+      });
+    }
     if ($("upstreamSettleCsv")) {
       $("upstreamSettleCsv").addEventListener("click", function () {
         var text = upstreamCsv();
@@ -20847,7 +21053,12 @@ body.master-on #modeBar{display:none !important}
   var ACTIVE_AGENCY = "";
 
   function isAgency() { return MODE === "agency"; }
-  function currentAgency() { return upstreamById(ACTIVE_AGENCY); }
+  function currentAgency() {
+    if (partnerStaffOn()) {
+      return { id: String(PSTAFF.agencyRef || ""), name: String(PSTAFF.agencyName || "우리 파트너"), carrier: "", staff: true };
+    }
+    return upstreamById(ACTIVE_AGENCY);
+  }
 
   function agencyPinMatches(v) {
     var acc = CONFIG.access || {};
@@ -20861,11 +21072,34 @@ body.master-on #modeBar{display:none !important}
     return ACTIVE_AGENCY;
   }
 
+  /* 서버 세션으로 들어온 파트너 — 이 기기에 파트너 명단이 없어도 자기 보드가 열리게
+     (마스터가 아닌 agency 세션만. 서버 id = ref_id) */
+  function ensureAgencyLocal(res) {
+    if (!res || res.master || String(res.ref_id || "") === "master") return "";
+    var id = String(res.ref_id || "");
+    if (!id) return "";
+    if (!upstreamById(id)) {
+      UPSTREAMS.push({
+        id: id, name: String(res.name || res.org || "우리 파트너"), carrier: "",
+        contact: digits(String(res.org || "")), code: "", memo: "서버 계정", at: stampNow(), serverOnly: true
+      });
+    }
+    setActiveAgency(id);
+    return id;
+  }
+
   function agencyLeads() {
+    if (partnerStaffOn()) {
+      var ref = String(PSTAFF.agencyRef || "");
+      return LEADS.filter(function (l) { return ref && String(l.partnerRef || "") === ref; });
+    }
     var id = String(ACTIVE_AGENCY || "");
     if (HSDB.master) return LEADS.slice();
     if (!id) return [];
-    return LEADS.filter(function (l) { return String(l.upstreamId || "") === id; });
+    var sref = String(HSDB.refId || "");
+    return LEADS.filter(function (l) {
+      return String(l.upstreamId || "") === id || (sref && String(l.partnerRef || "") === sref);
+    });
   }
 
   function agencySettleOf(l) {
@@ -21028,14 +21262,264 @@ body.master-on #modeBar{display:none !important}
     return { ok: true, msg: "정산서 " + l.settleFileName + "을(를) 첨부했습니다" };
   }
 
+  /* ============================================================
+     파트너(상부점) 직원 권한 관리 (2026-12-13)
+     · 파트너 대표가 자기 직원에게 업무별 권한만 줍니다
+       (접수·개통 현황 / 정산·계산서·입금 / 정책·단가 / 상부점 AI)
+     · 직원은 관계자 로그인에서 자기 이름+코드로 들어오면 허용한 칸만 열립니다
+     · 서버: sales_partners(kind='staff', agency_ref=파트너 id) · 세션 역할 'pstaff'
+     ============================================================ */
+  var PSTAFF_KEY = "hansung.quote.pstaff.v1";
+  var PSTAFF = null;
+  var PSTAFF_LIST = [];
+  var PSTAFF_TARGET = "";
+  var PSTAFF_LOAD_AT = 0, PSTAFF_LOAD_KEY = "";
+  var PSTAFF_PERMS = [
+    { key: "leads", label: "접수·개통 현황", desc: "배정 개소·7단계 진행" },
+    { key: "settle", label: "정산·계산서·입금", desc: "정산서·금액·입금완료" },
+    { key: "policy", label: "정책·단가", desc: "정책서 등록·수정" },
+    { key: "ai", label: "상부점 AI", desc: "정산 금액 검수" }
+  ];
+
+  function partnerStaffOn() { return !!(PSTAFF && PSTAFF.agencyRef); }
+  function partnerStaffCan(k) {
+    if (!partnerStaffOn()) return true;
+    var t = PSTAFF.tabs || [];
+    for (var i = 0; i < t.length; i++) if (String(t[i]) === String(k)) return true;
+    return false;
+  }
+
+  function partnerStaffPermLabel(k) {
+    for (var i = 0; i < PSTAFF_PERMS.length; i++) if (PSTAFF_PERMS[i].key === k) return PSTAFF_PERMS[i].label;
+    return String(k || "");
+  }
+
+  function setPartnerStaff(o) {
+    if (!o || !o.agencyRef) {
+      PSTAFF = null;
+      try { window.sessionStorage.removeItem(PSTAFF_KEY); } catch (e) {}
+      return null;
+    }
+    var tabs = [];
+    (o.tabs || []).forEach(function (k) { if (k) tabs.push(String(k)); });
+    PSTAFF = { agencyRef: String(o.agencyRef), agencyName: String(o.agencyName || ""), name: String(o.name || ""), tabs: tabs };
+    try { window.sessionStorage.setItem(PSTAFF_KEY, JSON.stringify(PSTAFF)); } catch (e) {}
+    return PSTAFF;
+  }
+
+  function restorePartnerStaff() {
+    var raw = null;
+    try { raw = window.sessionStorage.getItem(PSTAFF_KEY); } catch (e) { raw = null; }
+    if (!raw) { PSTAFF = null; return null; }
+    var o = null;
+    try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!o || !o.agencyRef) { PSTAFF = null; return null; }
+    return setPartnerStaff(o);
+  }
+
+  /* 파트너 직원 화면의 칸 노출 — 허용하지 않은 칸은 화면에서도 감춥니다(서버도 차단) */
+  function applyPartnerSectionPerms() {
+    if (MODE !== "agency") return false;
+    var staff = partnerStaffOn();
+    var canLeads = partnerStaffCan("leads"), canSettle = partnerStaffCan("settle");
+    var canPolicy = partnerStaffCan("policy"), canAI = partnerStaffCan("ai");
+    var showList = !staff || canLeads || canSettle;
+    function set(id, on) { if ($(id)) $(id).hidden = !on; }
+    set("partnerKpi", showList);
+    set("partnerBoardNote", showList);
+    set("partnerLeadList", showList);
+    set("partnerSettleCard", !staff || canSettle);
+    set("partnerFeePanel", !staff || canPolicy);
+    set("partnerAi", !staff || canAI);
+    set("partnerGuide", !staff);
+    var flow = document.querySelector("#partnerBoard .role-flow");
+    if (flow) flow.hidden = staff;
+    var pills = document.querySelector("#partnerBoard .staff-pills");
+    if (pills) pills.hidden = staff;
+    if ($("partnerStaffNote")) {
+      $("partnerStaffNote").hidden = !staff;
+      if (staff) {
+        $("partnerStaffNote").innerHTML = "<b>" + esc(PSTAFF.agencyName || "파트너") + "</b> 소속 <b>" + esc(PSTAFF.name || "직원") +
+          "</b> 계정입니다 · 허용 업무: " +
+          (PSTAFF.tabs || []).map(function (k) { return partnerStaffPermLabel(k); }).join(" · ") +
+          " · 허용되지 않은 화면은 열리지 않습니다";
+      }
+    }
+    try { renderPartnerStaff(); } catch (ePS) {}
+    return true;
+  }
+
+  function isPartnerOwner() {
+    if (MODE !== "agency") return false;
+    if (partnerStaffOn()) return false;
+    if (!hsdbHasSession() || HSDB.role !== "agency") return false;
+    return true;
+  }
+
+  function pstaffMsg(text, bad) {
+    var m = $("pstaffMsg");
+    if (!m) return;
+    m.textContent = text || "";
+    m.setAttribute("data-tone", bad ? "warn" : "ok");
+  }
+
+  function pstaffErrText(res) {
+    if (res && res.message) return String(res.message);
+    var e = (res && res.error) || "";
+    var map = {
+      name_rule: "이름에 (주)·주식회사 같은 법인 표기나 띄어쓰기는 쓸 수 없습니다. 이름만 딱 붙여서 입력해 주세요.",
+      name_required: "직원 이름을 입력해 주세요.",
+      code_length: "전용 접속코드는 숫자 4~8자리로 정해 주세요.",
+      code_reserved: "대표 마스터·본사 정산 코드는 직원 코드로 쓸 수 없습니다.",
+      code_taken: "이미 다른 계정이 쓰는 코드입니다. 다른 번호로 정해 주세요.",
+      tabs_required: "허용할 업무를 하나 이상 체크해 주세요.",
+      agency_required: "직원을 등록할 파트너(상부점)를 먼저 고르세요.",
+      not_partner: "파트너 계정에서만 직원을 관리할 수 있습니다.",
+      not_found: "직원 계정을 찾지 못했습니다.",
+      forbidden: "권한이 없습니다."
+    };
+    return map[e] || ("저장하지 못했습니다 · " + (e || "알 수 없음"));
+  }
+
+  function renderPartnerStaff() {
+    var card = $("partnerStaffCard");
+    if (!card) return 0;
+    var owner = isPartnerOwner();
+    card.hidden = !owner;
+    if (!owner) return 0;
+    if ($("pstaffPerms") && !$("pstaffPerms").children.length) {
+      $("pstaffPerms").innerHTML = PSTAFF_PERMS.map(function (p) {
+        return '<label class="staff-perm"><input type="checkbox" data-pstaff-perm="' + p.key + '"><span><b>' + esc(p.label) +
+          "</b><small>" + esc(p.desc) + "</small></span></label>";
+      }).join("");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pstaff-perm]"), function (cb) {
+        cb.addEventListener("change", function () {});
+      });
+    }
+    var master = !!HSDB.master;
+    if ($("partnerStaffTargetWrap")) $("partnerStaffTargetWrap").hidden = !master;
+    if (master) {
+      var sel = $("partnerStaffTarget");
+      if (sel && !sel.children.length) {
+        hsdbCall("hs_partners_list", { p_token: HSDB.token, p_kind: "agency" }).then(function (res) {
+          if (!res || !res.ok) return;
+          var rows = (res.rows || []).filter(function (p) { return p && p.kind === "agency" && p.status === "active"; });
+          sel.innerHTML = '<option value="">파트너 선택</option>' + rows.map(function (p) {
+            return '<option value="' + esc(p.id) + '">' + esc(p.name + (p.org ? " · " + p.org : "")) + "</option>";
+          }).join("");
+          if (rows.length === 1) { PSTAFF_TARGET = String(rows[0].id); sel.value = PSTAFF_TARGET; loadPartnerStaff(true); }
+        });
+      }
+    }
+    loadPartnerStaff(false);
+    return PSTAFF_LIST.length;
+  }
+
+  function loadPartnerStaff(force) {
+    if (!isPartnerOwner()) return false;
+    var agency = HSDB.master ? String(PSTAFF_TARGET || "") : "";
+    if (HSDB.master && !agency) { PSTAFF_LIST = []; renderPartnerStaffList(); return false; }
+    var key = agency || String(HSDB.refId || "");
+    if (!force && key === PSTAFF_LOAD_KEY && (Date.now() - PSTAFF_LOAD_AT) < 4000) return true;
+    PSTAFF_LOAD_KEY = key; PSTAFF_LOAD_AT = Date.now();
+    hsdbCall("hs_pstaff_list", { p_token: HSDB.token, p_agency: agency || null }).then(function (res) {
+      if (!res || !res.ok) { pstaffMsg(pstaffErrText(res), true); return; }
+      PSTAFF_LIST = res.rows || [];
+      renderPartnerStaffList();
+    });
+    return true;
+  }
+
+  function renderPartnerStaffList() {
+    var list = $("pstaffList");
+    if (!list) return;
+    if ($("partnerStaffBadge")) $("partnerStaffBadge").textContent = PSTAFF_LIST.length + "명";
+    if (!PSTAFF_LIST.length) {
+      list.innerHTML = '<p class="staff-empty">아직 등록된 직원이 없습니다. 위에서 이름·직무·코드와 허용할 업무를 골라 등록하세요.</p>';
+      return;
+    }
+    list.innerHTML = PSTAFF_LIST.map(function (s) {
+      var tabs = (s.tabs || []).map(function (k) { return partnerStaffPermLabel(k); }).join(" · ") || "권한 없음";
+      return '<div class="staff-item" data-pstaff-item="' + esc(s.id) + '">' +
+        '<div class="staff-item-top"><b>' + esc(s.name || "") + "</b>" +
+          '<span class="staff-tag">' + esc(s.role_label || "직원") + "</span>" +
+          '<span class="staff-code">코드 ···' + esc(s.code_hint || "") + "</span>" +
+          '<button type="button" class="up-btn del" data-pstaff-del="' + esc(s.id) + '">삭제</button></div>' +
+        '<p class="staff-note">허용: ' + esc(tabs) + "</p></div>";
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pstaff-del]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-pstaff-del");
+        var hit = null;
+        PSTAFF_LIST.forEach(function (s) { if (String(s.id) === String(id)) hit = s; });
+        var who = hit ? hit.name : "이 직원";
+        if (typeof window.confirm === "function" && !window.confirm(who + " 직원 계정을 삭제할까요? 이 코드로는 더 이상 로그인할 수 없습니다.")) return;
+        hsdbCall("hs_pstaff_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
+          if (!res || !res.ok) { pstaffMsg(pstaffErrText(res), true); return; }
+          pstaffMsg(who + " 직원 계정을 삭제했습니다");
+          loadPartnerStaff(true);
+        });
+      });
+    });
+  }
+
+  function pstaffAddFromForm() {
+    if (!isPartnerOwner()) { pstaffMsg("파트너 대표 계정에서만 직원을 등록할 수 있습니다.", true); return { ok: false }; }
+    var nameRaw = $("pstaffName") ? $("pstaffName").value : "";
+    var role = $("pstaffRole") ? $("pstaffRole").value : "";
+    var code = digits($("pstaffCode") ? $("pstaffCode").value : "");
+    var rule = nameRuleBlocked(nameRaw);
+    if (rule) { pstaffMsg(rule, true); return { ok: false }; }
+    var name = nameClean(nameRaw);
+    if (!name) { pstaffMsg("직원 이름을 입력해 주세요.", true); return { ok: false }; }
+    if (code && (code.length < 4 || code.length > 8)) { pstaffMsg("전용 접속코드는 숫자 4~8자리로 정해 주세요.", true); return { ok: false }; }
+    var tabs = [];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pstaff-perm]"), function (cb) {
+      if (cb.checked) tabs.push(cb.getAttribute("data-pstaff-perm"));
+    });
+    if (!tabs.length) { pstaffMsg("허용할 업무를 하나 이상 체크해 주세요.", true); return { ok: false }; }
+    var agency = HSDB.master ? String(PSTAFF_TARGET || "") : "";
+    if (HSDB.master && !agency) { pstaffMsg("직원을 등록할 파트너(상부점)를 고르세요.", true); return { ok: false }; }
+    if (code && codeTaken(code)) { pstaffMsg("이미 " + codeTaken(code) + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요.", true); return { ok: false }; }
+    pstaffMsg("등록 중…");
+    hsdbCall("hs_pstaff_save", { p_token: HSDB.token, p_row: {
+      name: name, role_label: String(role || "").trim(), code: code, tabs: tabs, agency_ref: agency || null
+    } }).then(function (res) {
+      if (!res || !res.ok) { pstaffMsg(pstaffErrText(res), true); return; }
+      pstaffMsg(name + " 직원을 등록했습니다" + ((res.code || code) ? " · 접속코드 " + (res.code || code) + " (직원에게 이 번호를 알려 주세요)" : ""));
+      ["pstaffName", "pstaffRole", "pstaffCode"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-pstaff-perm]"), function (cb) { cb.checked = false; });
+      loadPartnerStaff(true);
+    });
+    return { ok: true };
+  }
+
+  function wirePartnerStaff() {
+    if ($("pstaffAdd") && !$("pstaffAdd").__wired) {
+      $("pstaffAdd").__wired = true;
+      $("pstaffAdd").addEventListener("click", function () { pstaffAddFromForm(); });
+    }
+    if ($("pstaffName")) wireNameRule($("pstaffName"), $("pstaffNameHint"));
+    if ($("partnerStaffTarget") && !$("partnerStaffTarget").__wired) {
+      $("partnerStaffTarget").__wired = true;
+      $("partnerStaffTarget").addEventListener("change", function () {
+        PSTAFF_TARGET = String($("partnerStaffTarget").value || "");
+        PSTAFF_LOAD_KEY = "";
+        loadPartnerStaff(true);
+      });
+    }
+  }
+
   function renderPartnerBoard() {
     var ag = currentAgency();
     renderPartnerSettleDock();
+    try { wirePartnerStaff(); } catch (eWS) {}
     if (!ag && !HSDB.master) {
       if ($("partnerBoardName")) $("partnerBoardName").textContent = "파트너 보드";
       if ($("partnerLeadList")) $("partnerLeadList").innerHTML = '<p class="ag-empty">파트너가 아직 지정되지 않았습니다. 관리자에게 파트너 등록을 요청하세요.</p>';
       if ($("partnerKpi")) $("partnerKpi").innerHTML = "";
       renderPartnerFeePanel();
+      try { applyPartnerSectionPerms(); } catch (eP0) {}
       return;
     }
     var agName = ag ? ag.name : "전체 개소(마스터)";
@@ -21126,14 +21610,17 @@ body.master-on #modeBar{display:none !important}
         '<p class="ag-empty">아직 접수된 개소가 없습니다. 고객·협력점에서 접수가 들어오면 이곳에 개소 목록이 일렬로 뜨고, 위 7단계를 바로 체크할 수 있습니다.</p>';
       renderPartnerFeePanel();
       renderRecruitCards();
+      try { applyPartnerSectionPerms(); } catch (eP1) {}
       return;
     }
     box.innerHTML = stageHeadHtml + list.map(function (l) {
       var s = agencySettleOf(l);
+      var pCanLead = partnerStaffCan("leads");
+      var pCanSettle = partnerStaffCan("settle");
       var check = { expected: s.expected, submitted: s.supply, diff: s.diff };
       var billDone = !!(l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId)));
       var paidDone = upstreamPaidOf(l);
-      var partnerSettleFlow =
+      var partnerSettleFlow = !pCanSettle ? "" : (
         '<div class="settle-flow">' +
           '<span class="settle-step ' + ((s.fileName || s.supply > 0) ? "done" : "wait") + '">' +
             ((s.fileName || s.supply > 0) ? "① 정산서 업로드 ✓" : "① 정산서 업로드 대기") +
@@ -21146,22 +21633,15 @@ body.master-on #modeBar{display:none !important}
           '<span class="settle-step ' + (paidDone ? "done" : "wait") + '">' +
             (paidDone ? ("③ 입금완료 ✓" + (upstreamPaidAtOf(l) ? " " + esc(upstreamPaidAtOf(l)) : "")) : "③ 입금 대기") +
           "</span>" +
-        "</div>";
-      return '<article class="ag-card' + (s.mismatch ? " ag-error" : "") + '" data-ag-card="' + esc(l.id) + '">' +
-        '<div class="ag-card-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
-          '<span class="lead-badge ' + esc(l.status) + '">' + esc(statusLabel(l.status)) + '</span>' +
-          '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="ag-meta">' + (l.carrier ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span> · " : "") +
-          esc(l.detail || "") + " · 월 " + fmt(l.monthly) + "원<br>" + esc(l.customerPhone || "") +
-          (l.installedAt ? " · 개통일 " + esc(l.installedAt) : "") + "</p>" +
-        partnerSettleFlow +
-        '<div class="ag-actions">' +
-          '<button type="button" class="up-btn pay" data-ag-docs="' + esc(l.id) + '">📥 가입서류 다운받기' + (l.upstreamDocCount ? (" (" + l.upstreamDocCount + "건)") : "") + "</button>" +
-          '<button type="button" class="up-btn pay" data-ag-open="' + esc(l.id) + '">' + (upstreamDoneOf(l) ? "개통완료 ✓" : "개통완료 찍기") + "</button>" +
-          '<button type="button" class="up-btn pay" data-ag-paid-done="' + esc(l.id) + '" aria-pressed="' + (paidDone ? "true" : "false") + '">' + (paidDone ? "💳 입금완료 ✓ " + esc(upstreamPaidAtOf(l)) : "💳 입금완료 찍기") + "</button>" +
+        "</div>");
+      var agActions = '<div class="ag-actions">' +
+          (!pCanLead ? "" : '<button type="button" class="up-btn pay" data-ag-docs="' + esc(l.id) + '">📥 가입서류 다운받기' + (l.upstreamDocCount ? (" (" + l.upstreamDocCount + "건)") : "") + "</button>") +
+          (!pCanLead ? "" : '<button type="button" class="up-btn pay" data-ag-open="' + esc(l.id) + '">' + (upstreamDoneOf(l) ? "개통완료 ✓" : "개통완료 찍기") + "</button>") +
+          (!pCanSettle ? "" : '<button type="button" class="up-btn pay" data-ag-paid-done="' + esc(l.id) + '" aria-pressed="' + (paidDone ? "true" : "false") + '">' + (paidDone ? "💳 입금완료 ✓ " + esc(upstreamPaidAtOf(l)) : "💳 입금완료 찍기") + "</button>") +
           settleContactLinkHtml("up-btn") +
-          (s.fileThumb ? '<img decoding="async" class="ag-thumb" src="' + s.fileThumb + '" alt="정산서 미리보기">' : "") +
-        "</div>" +
+          (!pCanSettle || !s.fileThumb ? "" : '<img decoding="async" class="ag-thumb" src="' + s.fileThumb + '" alt="정산서 미리보기">') +
+        "</div>";
+      var agSettle = !pCanSettle ? "" : (
         '<div class="ag-settle">' +
           '<div class="ag-settle-fields">' +
             '<label><span>정산서 (이미지·PDF)</span><input type="file" data-ag-file="' + esc(l.id) + '" accept="image/*,application/pdf"></label>' +
@@ -21179,7 +21659,17 @@ body.master-on #modeBar{display:none !important}
           '<p class="ag-calc" data-ag-calc="' + esc(l.id) + '">공급가 <b>' + fmt(s.supply) + '</b> · 부가세 <b>' + fmt(s.vat) + '</b> · 총 지급할 금액 <b>' + fmt(s.total) +
             '</b> · 기지급액 <b>' + fmt(s.paid) + '</b> · <span class="left">잔여 미지급금 <b>' + fmt(s.left) + "</b></span>" +
             (s.fileName ? " · 첨부 " + esc(s.fileName) : "") + "</p>" +
-        "</div>" +
+        "</div>");
+      return '<article class="ag-card' + (s.mismatch ? " ag-error" : "") + '" data-ag-card="' + esc(l.id) + '">' +
+        '<div class="ag-card-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
+          '<span class="lead-badge ' + esc(l.status) + '">' + esc(statusLabel(l.status)) + '</span>' +
+          '<span class="when">' + esc(l.at) + "</span></div>" +
+        '<p class="ag-meta">' + (l.carrier ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span> · " : "") +
+          esc(l.detail || "") + " · 월 " + fmt(l.monthly) + "원<br>" + esc(l.customerPhone || "") +
+          (l.installedAt ? " · 개통일 " + esc(l.installedAt) : "") + "</p>" +
+        partnerSettleFlow +
+        agActions +
+        agSettle +
       "</article>";
     }).join("");
     wirePartnerBoard();
@@ -21194,6 +21684,7 @@ body.master-on #modeBar{display:none !important}
     });
     renderPartnerFeePanel();
     renderRecruitCards();
+    try { applyPartnerSectionPerms(); } catch (ePS) {}
   }
 
   function wirePartnerBoard() {
@@ -21639,7 +22130,16 @@ body.master-on #modeBar{display:none !important}
       $("modePartnerAgency").addEventListener("click", function () { openAgencyGate(); });
     }
     if ($("partnerBoardExit")) {
-      $("partnerBoardExit").addEventListener("click", function () { setMode("customer"); toast("고객 화면으로 돌아왔습니다"); });
+      $("partnerBoardExit").addEventListener("click", function () {
+        if (partnerStaffOn()) {
+          try { hsdbLogout(); } catch (eL) {}
+          setPartnerStaff(null);
+          setMode("customer");
+          toast("파트너 직원 계정에서 나왔습니다 · 다시 들어오려면 이름과 코드로 로그인하세요");
+          return;
+        }
+        setMode("customer"); toast("고객 화면으로 돌아왔습니다");
+      });
     }
     if ($("agencyGateOpen")) {
       $("agencyGateOpen").addEventListener("click", function () { openAgencyGate(); });
@@ -21654,11 +22154,14 @@ body.master-on #modeBar{display:none !important}
       b.addEventListener("click", closePin);
     });
     if ($("pinForm")) {
+      try { wireNameRule($("pinName"), $("pinNameHint")); } catch (eNR) {}
       $("pinForm").addEventListener("submit", function (e) {
         if (e && e.preventDefault) e.preventDefault();
         var v = digits(String($("pinInput") ? $("pinInput").value : ""));
         if (v.length < 4 || v.length > 8) { pinError("접속코드 4~8자리를 입력하세요."); return; }
         var typed = String($("pinName") ? $("pinName").value : "").trim();
+        var nameRuleMsg = nameRuleBlocked(typed);
+        if (nameRuleMsg) { pinError(nameRuleMsg); return; }
         var ok = enterWithCode(v, typed);
         /* 본사 정산 계정은 성함 + 접속코드가 모두 맞아야 하므로, 거절되면 서버에 다시 묻지 않습니다. */
         if (!ok && pinMatchesAdminCode(v)) return;
@@ -21672,8 +22175,8 @@ body.master-on #modeBar{display:none !important}
           }
           return;
         }
-        /* 로컬에 없는 코드만 서버 DB에서 확인합니다. (알고 있는데 거절된 코드는 다시 묻지 않음) */
-        if (!ok && !gateCodeKnownLocally(v)) hsdbTryLogin(PIN_TARGET || "sales", typed, v);
+        /* 이 기기에 없는 코드만 서버 DB에서 확인합니다. (알고 있는데 거절된 코드는 다시 묻지 않음) */
+        if (!ok && !gateCodeKnownLocally(v)) hsdbTryLoginAuto(typed, v);
         else try { hsdbSilentLogin(PIN_TARGET || "sales", typed, v); } catch (eS) {}
       });
     }
@@ -23015,10 +23518,12 @@ body.master-on #modeBar{display:none !important}
 
   function addStaff(o) {
     o = o || {};
-    var name = String(o.name || "").trim();
+    var name = nameClean(String(o.name || "").trim());
     var role = String(o.role || "").trim() || "직원";
     var code = digits(String(o.code || ""));
     if (!name) return { ok: false, msg: "직원 이름을 입력해 주세요." };
+    var nameRuleS = nameRuleBlocked(o.name);
+    if (nameRuleS) return { ok: false, msg: nameRuleS };
     if (code.length < 4 || code.length > 8) return { ok: false, msg: "전용 접속코드는 4~8자리 숫자로 정해 주세요." };
     var ownerAdd = codeTaken(code);
     if (ownerAdd) return { ok: false, msg: "이미 " + ownerAdd + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
@@ -23217,7 +23722,10 @@ body.master-on #modeBar{display:none !important}
     var allowed = adminTabsAllowed();
     if (allowed.indexOf(ADMIN_TAB) < 0) selectAdminTab(allowed[0] || "leads");
     var saveBar = $("adminSave") ? $("adminSave").parentNode : null;
-    if (saveBar) saveBar.hidden = !(owner || currentStaffPerm("rates"));
+    /* 2026-12-13 : 정산 계정(황해진 + 0701)도 단가표·정책 값 저장까지 할 수 있습니다.
+       (본사 직원 권한 관리 · 마스터 전환 바 · 마스터 설정은 그대로 마스터 전용) */
+    if (saveBar) saveBar.hidden = !(owner || isSettleScope() || currentStaffPerm("rates"));
+    if ($("adminSave")) $("adminSave").hidden = false;
     if ($("adminJsonGroup")) $("adminJsonGroup").hidden = !owner;
     if ($("adminSummaryBar")) $("adminSummaryBar").hidden = false;
     if ($("adminPanePolicy")) $("adminPanePolicy").hidden = (ADMIN_TAB !== "policy") || !owner;
@@ -23225,7 +23733,7 @@ body.master-on #modeBar{display:none !important}
     try { renderWorkQuick(); } catch (eQ) {}
     if ($("adminPaneDesc")) {
       $("adminPaneDesc").innerHTML = isSettleScope()
-        ? "접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정만 <b>대표 마스터 코드</b> 전용입니다."
+        ? "접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실과 <b>단가·정책 저장</b>까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정만 <b>대표 마스터 코드</b> 전용입니다."
         : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.";
     }
     try { locksAdminButtons(); } catch (eL) {}
@@ -24024,7 +24532,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-13T16:20:00+09:00";
+  var BUILD_VERSION = "2026-12-13T16:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -29802,6 +30310,7 @@ body.master-on #modeBar{display:none !important}
   updateAdminBadge();
   selectAdminTab("leads");
   loadMasterSession();
+  try { if (restorePartnerStaff()) { initialMode = "agency"; ACTIVE_AGENCY = ""; } } catch (ePS0) {}
   setMode(initialMode);
   wireMasterBar();
   try { syncStaffTabbar(); } catch (eST) {}
@@ -33019,6 +33528,22 @@ body.master-on #modeBar{display:none !important}
       getUpstreams: function () { return UPSTREAMS; },
       loadUpstreams: loadUpstreams,
       addUpstream: addUpstream,
+      /* 2026-12-13 · 파트너(상부점) 직원 권한 관리 */
+      partnerStaffOn: function () { return partnerStaffOn(); },
+      getPstaff: function () { return PSTAFF ? JSON.parse(JSON.stringify(PSTAFF)) : null; },
+      setPartnerStaff: setPartnerStaff,
+      getPstaffList: function () { return PSTAFF_LIST.slice(); },
+      loadPartnerStaff: function (force) { return loadPartnerStaff(force); },
+      renderPartnerStaff: renderPartnerStaff,
+      pstaffAddFromForm: pstaffAddFromForm,
+      hsdbSyncAgencies: function (silent) { return hsdbSyncAgencies(silent); },
+      hsdbState: function () { return { role: HSDB.role, refId: HSDB.refId, master: HSDB.master, token: !!HSDB.token, pstaff: !!HSDB.pstaff }; },
+      partnerStaffCan: function (k) { return partnerStaffCan(k); },
+      applyPartnerSectionPerms: applyPartnerSectionPerms,
+      isPartnerOwner: function () { return isPartnerOwner(); },
+      nameRuleBlocked: nameRuleBlocked,
+      nameClean: nameClean,
+      openSignupGate: openSignupGate,
       updateUpstream: updateUpstream,
       removeUpstream: removeUpstream,
       setLeadUpstream: setLeadUpstream,
