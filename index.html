@@ -1295,6 +1295,56 @@ body.modal-open{overflow:hidden}
   background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
 }
 .admin-panel[hidden]{display:none}
+/* ---------- 2026-12-14 · 본사 보드 대형 새 접수 알림 ---------- */
+.admin-big-alert{
+  position:relative;display:flex;align-items:stretch;gap:0;
+  margin:0 0 14px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(118deg,#FF4D1A 0%,#FF7A1F 46%,#FFC24A 100%);
+  border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:0 20px 44px -20px rgba(255,90,44,.85), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.admin-big-alert[hidden]{display:none}
+.admin-big-alert.is-new{animation:adminBigAlertIn .42s cubic-bezier(.2,.9,.25,1) both, adminBigAlertGlow 1.9s ease-out 2}
+.aba-main{
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;
+  padding:16px 14px;border:0;background:none;cursor:pointer;text-align:left;color:#24140A;font:inherit;
+}
+.aba-ico{flex:0 0 auto;font-size:27px;line-height:1;filter:drop-shadow(0 2px 3px rgba(60,20,0,.35))}
+.aba-tx{flex:1 1 auto;min-width:0;display:block}
+.aba-tx b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;color:#1F1105;line-height:1.25}
+.aba-tx small{display:block;margin-top:4px;font-size:11.6px;font-weight:800;line-height:1.45;color:rgba(31,17,5,.82)}
+.aba-go{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 16px;border-radius:12px;background:#1F1105;color:#FFD79A;
+  font-size:13px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.9);
+}
+.aba-main:hover .aba-go{background:#331C0A;color:#FFE7BE}
+.aba-main:active{transform:scale(.994)}
+.aba-x{
+  flex:0 0 auto;width:46px;border:0;border-left:1px solid rgba(60,20,0,.16);
+  background:rgba(31,17,5,.09);color:#24140A;font-size:22px;font-weight:900;line-height:1;cursor:pointer;
+}
+.aba-x:hover{background:rgba(31,17,5,.2)}
+@keyframes adminBigAlertIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes adminBigAlertGlow{
+  0%{box-shadow:0 0 0 0 rgba(255,77,26,.55),0 20px 44px -20px rgba(255,90,44,.85)}
+  70%{box-shadow:0 0 0 16px rgba(255,77,26,0),0 20px 44px -20px rgba(255,90,44,.85)}
+  100%{box-shadow:0 0 0 0 rgba(255,77,26,0),0 20px 44px -20px rgba(255,90,44,.85)}
+}
+@media (max-width:560px){
+  .aba-main{flex-wrap:wrap;padding:13px 12px;gap:8px}
+  .aba-ico{font-size:24px}
+  .aba-tx{flex:1 1 70%}
+  .aba-tx b{font-size:15.6px}
+  .aba-tx small{font-size:11px}
+  .aba-go{width:100%;padding:11px 12px;margin-top:2px;font-size:12.6px}
+  .aba-x{width:42px;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .admin-big-alert.is-new{animation:none}
+}
+
 .admin-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .admin-head h3{font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:-.02em}
 .admin-badge{
@@ -2644,7 +2694,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   white-space:normal;word-break:keep-all;text-align:center;
 }
 @media (min-width:560px){
-  .hero-cta-main{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+  .hero-cta-main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  /* 2026-12-14 · PC에서 두 버튼이 같은 높이·한 줄로 서도록 (전화번호가 두 줄로 접혀 어긋나 보이던 문제) */
+  .hero-cta .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 12px;font-size:14.6px;min-height:54px}
+  .hero-cta .btn-light span{white-space:nowrap}
 }
 .hero-cta .btn-light{
   position:relative;overflow:hidden;
@@ -4172,7 +4225,7 @@ body.is-work-mode #workHead{display:block}
 .pname{display:block;margin-top:3px;font-size:9.6px;font-weight:800;letter-spacing:-.01em;line-height:1.32;color:var(--muted);white-space:normal;opacity:.95}
 .seg button.has-pname{flex-direction:column;gap:0;min-height:64px;padding:9px 5px}
 .seg button.has-pname .brand-slot{margin-bottom:1px}
-.seg button[aria-pressed="true"] .pname{color:var(--brand-strong)}
+.seg button[aria-pressed="true"] .pname{color:rgba(255,255,255,.95);opacity:1;text-shadow:0 1px 1px rgba(150,38,6,.35)}
 .res-prod{margin:7px 0 0;font-size:11.4px;line-height:1.6;color:var(--muted)}
 .res-prod b{color:var(--ink);font-weight:800}
 .res-spec{display:grid;gap:3px;margin:9px 0 0;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--surface-line)}
@@ -6495,6 +6548,18 @@ body.master-on #modeBar{display:none !important}
     </section>
 
     <section class="admin-panel" id="adminPanel" hidden aria-label="관리자 설정">
+      <!-- 2026-12-14 · 새 접수·협력점 가입이 들어오면 본사 보드 맨 위에 크게 뜨는 알림 배너 -->
+      <div class="admin-big-alert" id="adminBigAlert" role="alert" aria-live="assertive" hidden>
+        <button type="button" class="aba-main" id="adminBigAlertMain">
+          <span class="aba-ico" aria-hidden="true">🚨</span>
+          <span class="aba-tx">
+            <b id="adminBigAlertTitle">새 접수 1건 도착!</b>
+            <small id="adminBigAlertSub">누르면 새 접수 목록으로 바로 갑니다</small>
+          </span>
+          <span class="aba-go" aria-hidden="true">지금 확인하기 →</span>
+        </button>
+        <button type="button" class="aba-x" id="adminBigAlertClose" aria-label="새 접수 알림 닫기" title="닫기">×</button>
+      </div>
       <div class="admin-head">
         <h3 id="adminPaneTitle">총괄 관리 콘솔</h3>
         <span class="admin-badge">본사 전용</span>
@@ -6908,6 +6973,7 @@ body.master-on #modeBar{display:none !important}
         <details style="margin-top:6px">
           <summary style="cursor:pointer;font-weight:700;color:var(--ink-2)">최근 누적 글 요약 보기</summary>
           <ul id="adminSeoRecentList" style="margin:6px 0 0 16px;padding:0;color:var(--ink-2)">
+            <li>[12/14 10:05 · 다회선] 인터넷 원룸 단체가입·단체 인터넷 가격비교 기준 — 1:8 회선 설계와 통신 5사 요금</li>
             <li>[12/13 20:15 · 기업 오피스넷] 기업·사무실 인터넷 견적 비교 — 오피스넷 유동IP vs 고정IP 총비용</li>
             <li>[12/13 15:20 · 사업자·매장] 사업자·매장 인터넷 견적 비교 시 꼭 확인해야 할 정상가·할인 함정 7가지</li>
             <li>[12/13 10:05 · 모바일 견적왕] 인터넷 견적 어플 없이 10초 만에 비교하는 모바일 견적왕 사용법</li>
@@ -8642,6 +8708,7 @@ body.master-on #modeBar{display:none !important}
     total += pPending;
     /* 2026.12.13 · 본사 정산 계정(성명+정산 코드)도 같은 알림을 받아야 합니다 */
     var isAdminAuthed = !!(hsdbHasSession() && (HSDB.role === "admin" || HSDB.role === "admin_settle"));
+    try { renderAdminBigAlert(c, total, pPending, isAdminAuthed); } catch (eBA) {}
     if (topBtn && topNum) {
       if (isAdminAuthed && total > 0) {
         topBtn.hidden = false;
@@ -8674,6 +8741,74 @@ body.master-on #modeBar{display:none !important}
     el.setAttribute("title", "새 상담신청·협력점 가입 알림입니다. 확인하면 배지가 줄어듭니다.");
   }
   function updateAdminNewBadge() { renderAdminNewBadge(null); }
+
+  /* ---------- 2026-12-14 · 본사 보드 대형 새 접수 알림 배너 ----------
+     · 새 접수(fresh)·미처리·협력점 가입 신청이 있으면 본사 보드 맨 위에 크게 표시
+     · 누르면 새 접수 목록으로 이동 + adminMarkSeen() (배지·제목 숫자도 함께 정리)
+     · × 로 닫으면 그 건수 기준으로는 다시 뜨지 않고, 새 건이 또 들어오면 다시 뜹니다. */
+  var ADMIN_BIG_ALERT_KEY = "hansung.quote.admin.bigalert.v1";
+  var ADMIN_BIG_ALERT_SIG = "";
+  function adminBigAlertSig(total, c, pPending) {
+    return [num(total), num(c && c.pending), num(pPending)].join("|");
+  }
+  function adminBigAlertDismissed() {
+    try { return String(window.localStorage.getItem(ADMIN_BIG_ALERT_KEY) || ""); } catch (e) { return ""; }
+  }
+  function adminBigAlertSetDismissed(sig) {
+    try { window.localStorage.setItem(ADMIN_BIG_ALERT_KEY, String(sig || "")); } catch (e) {}
+  }
+  function renderAdminBigAlert(c, total, pPending, isAdminAuthed) {
+    var box = $("adminBigAlert");
+    if (!box) return false;
+    if (!isAdminAuthed || !(num(total) > 0) || MODE !== "admin") { box.hidden = true; return false; }
+    var sig = adminBigAlertSig(total, c, pPending);
+    if (adminBigAlertDismissed() === sig) { box.hidden = true; return false; }
+    var fresh = num(c && c.fresh), pending = num(c && c.pending), pend = num(pPending);
+    var title = $("adminBigAlertTitle"), sub = $("adminBigAlertSub");
+    if (title) title.textContent = (fresh > 0 ? "새 접수 " + fresh + "건 도착!" : "새 알림 " + num(total) + "건 도착!");
+    if (sub) {
+      var bits = [];
+      if (fresh > 0) bits.push("상담신청·개통접수 " + fresh + "건");
+      if (pending > 0) bits.push("아직 처리 안 한 접수 " + pending + "건");
+      if (pend > 0) bits.push("협력점 가입 신청 " + pend + "건");
+      sub.textContent = (bits.length ? bits.join(" · ") + " — " : "") + "누르면 새 접수 목록으로 바로 갑니다";
+    }
+    box.hidden = false;
+    if (ADMIN_BIG_ALERT_SIG !== sig) {
+      ADMIN_BIG_ALERT_SIG = sig;
+      try { box.classList.remove("is-new"); void box.offsetWidth; box.classList.add("is-new"); } catch (eA) {}
+    }
+    return true;
+  }
+  function adminBigAlertGo() {
+    var box = $("adminBigAlert");
+    var sig = ADMIN_BIG_ALERT_SIG || "seen";
+    try { adminMarkSeen(); } catch (eS) {}
+    adminBigAlertSetDismissed(sig);
+    if (box) box.hidden = true;
+    try { if (typeof applyAdminLeadFilter === "function") applyAdminLeadFilter("status:all"); } catch (eF) {}
+    try { if (typeof selectAdminTab === "function") selectAdminTab("leads", { scroll: true }); } catch (eT) {}
+    try { updateAdminNewBadge(); } catch (eU) {}
+    try { if (typeof toast === "function") toast("새 접수를 확인했습니다 · 접수 목록으로 이동했습니다"); } catch (eTo) {}
+    return true;
+  }
+  function adminBigAlertClose() {
+    var box = $("adminBigAlert");
+    adminBigAlertSetDismissed(ADMIN_BIG_ALERT_SIG || "seen");
+    if (box) box.hidden = true;
+    return true;
+  }
+  (function wireAdminBigAlert() {
+    var main = $("adminBigAlertMain"), x = $("adminBigAlertClose");
+    if (main && !main.getAttribute("data-ready")) {
+      main.setAttribute("data-ready", "1");
+      main.addEventListener("click", adminBigAlertGo);
+    }
+    if (x && !x.getAttribute("data-ready")) {
+      x.setAttribute("data-ready", "1");
+      x.addEventListener("click", function (e) { if (e && e.stopPropagation) e.stopPropagation(); adminBigAlertClose(); });
+    }
+  })();
 
   function wireDbPanel() {
     if ($("hsDbSyncLeads")) $("hsDbSyncLeads").addEventListener("click", hsdbPushLeads);
@@ -13222,7 +13357,7 @@ body.master-on #modeBar{display:none !important}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { carrier: "lg", ver: "soho", inet: 0, inetQty: 1, payRouter: false, tv: 0, tvMain: 0, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none" };
+  var SOHO = { carrier: "lg", ver: "soho", inet: 0, inetQty: 1, payRouter: false, tv: 0, tvMain: 0, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none", multiCctvQty: 0, multiCctvBrand: "none" };
   /* 지금 화면에 보이는 인터넷 상품이 원래 목록(CONFIG.soho.inet)에서 몇 번째인지 —
      LG U+는 소호 버전과 오피스넷 버전을 따로 보여 주므로 보이는 순서와 실제 순서가 다릅니다. */
   var SOHO_INET_VIEW = [];
@@ -13499,7 +13634,7 @@ body.master-on #modeBar{display:none !important}
   function bump(key, d) {
     var s = steppers[key];
     if (!s) return;
-    SOHO[key] = Math.min(s.max, Math.max(s.min, SOHO[key] + d));
+    SOHO[key] = Math.min(s.max, Math.max(s.min, num(SOHO[key]) + d));
     renderSoho();
   }
 
@@ -13608,7 +13743,8 @@ body.master-on #modeBar{display:none !important}
   function renderSoho() {
     Object.keys(steppers).forEach(function (key) {
       var s = steppers[key];
-      var v = SOHO[key];
+      var v = num(SOHO[key]);           /* 2026-12-14 · 값이 비어 있어도 undefined/NaN이 화면에 새지 않게 */
+      SOHO[key] = v;
       s.out.textContent = String(v);
       s.dec.disabled = (v <= s.min);
       s.inc.disabled = (v >= s.max);
@@ -26224,7 +26360,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T05:20:00+09:00";
+  var BUILD_VERSION = "2026-12-14T10:35:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
