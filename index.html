@@ -27521,7 +27521,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T14:20:00+09:00";
+  var BUILD_VERSION = "2026-12-14T14:35:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -29175,7 +29175,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         '<ul class="rp-list" aria-label="통신 3사 월 요금 비교">' + info.html + "</ul>" +
         '<p class="rp-pick">이 건물 기준 추천: <b>' + esc(REPORT_LABEL[data.c] || "LG U+") + "</b> · 월 " + won(info.chosen ? info.chosen.monthly : 0) +
           (info.best && info.chosen && info.best.key !== info.chosen.key ? " · 3사 최저 " + esc(REPORT_LABEL[info.best.key]) + " " + won(info.best.monthly) : "") + "</p>" +
-        (data.dcs ? '<p class="rp-dcs">☎ 통화 녹취 교환기(DCS) 별도 — <b>일시불 ' + won(dcsPriceOf(info.rooms)) + '</b> (부가세 포함 ' + won(Math.round(dcsPriceOf(info.rooms) * 1.1)) + '원) · 위 월 요금에 미포함</p>' : "") +
+        (data.dcs ? '<p class="rp-dcs">☎ 통화 녹취 교환기(DCS) 별도 — <b>일시불 ' + won(dcsPriceOf(info.rooms)) + '</b> (부가세 포함 ' + won(Math.round(dcsPriceOf(info.rooms) * 1.1)) + ') · 위 월 요금에 미포함</p>' : "") +
         '<div class="rp-cta">' +
           '<a class="rp-btn main" href="' + esc(tel) + '">📞 담당 ' + esc(partnerName) + " " + esc(partnerPhone) + "</a>" +
           '<a class="rp-btn" href="tel:18338859">대표번호 1833-8859</a>' +
