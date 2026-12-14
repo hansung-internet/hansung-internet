@@ -12312,6 +12312,8 @@ body.master-on #modeBar{display:none !important}
       fillAdminForm(); applyAdminPermissions(); selectAdminTab(ADMIN_TAB); renderMasterCodeNote();
       /* 본사 보드 진입 시 서버 DB 접수를 바로 당겨옵니다 (마스터·정산 계정 포함) */
       try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eD) {}
+      /* 본사 화면에 들어올 때 서버 협력점 명단(개별 단가 포함)도 함께 당겨옵니다 */
+      try { if (hsdbHasSession() && (HSDB.role === "admin" || HSDB.role === "admin_settle")) hsdbPullPartners(true); } catch (ePP) {}
       try { updateAdminNewBadge(); } catch (eN) {}
       try { hsdbPullExpiryAlerts(true); } catch (eEx) {}
     }
@@ -26659,7 +26661,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T11:40:00+09:00";
+  var BUILD_VERSION = "2026-12-14T11:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
