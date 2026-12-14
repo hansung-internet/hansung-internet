@@ -840,6 +840,52 @@ input[type="range"]::-moz-range-thumb{
   flex:0 0 auto;font-family:var(--font-num);font-size:12.5px;font-weight:700;color:var(--ink-2);
 }
 
+/* 상품마다 체크 + 그 옆에 개별 수량(− 0 +) — 인터넷·IP-TV·기업전화 공통 (2026-12-14) */
+.pick-list{display:grid;gap:6px}
+.extra-pc{margin-top:7px}
+.pick-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;
+  padding:8px 10px 8px 11px;border-radius:12px;
+  background:var(--surface-soft);border:1px solid var(--surface-line);
+  transition:border-color .2s,background-color .2s,box-shadow .2s;
+}
+.pick-row:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--surface-line))}
+.pick-row[data-on="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 22%,transparent)}
+.pick-main{
+  display:flex;align-items:center;gap:8px;min-width:0;padding:0;
+  border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.pick-check{
+  width:17px;height:17px;flex:0 0 auto;position:relative;border-radius:5px;background:var(--surface);
+  border:2px solid color-mix(in srgb,var(--muted) 55%,transparent);
+}
+.pick-row[data-on="true"] .pick-check{border-color:var(--brand);background:var(--brand)}
+.pick-check::after{
+  content:"";position:absolute;left:4px;top:.5px;width:4px;height:8px;opacity:0;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg);
+}
+.pick-row[data-on="true"] .pick-check::after{opacity:1}
+.pick-body{flex:1;min-width:0;line-height:1.32}
+.pick-body b{display:block;font-size:12.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.pick-body small{display:block;margin-top:1px;font-size:10.4px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.pick-price{flex:0 0 auto;font-family:var(--font-num);font-size:11.6px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.pick-stepper{justify-self:end;background:var(--surface)}
+.pick-unit{font-family:var(--font-body);font-size:10.4px;font-weight:700;color:var(--muted);margin:0 1px}
+.pick-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.pick-sum{font-size:10.6px;font-weight:700;color:var(--muted);line-height:1.4}
+.pick-reset{
+  flex:0 0 auto;padding:6px 10px;border-radius:999px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);background:transparent;
+  font-family:inherit;font-size:10.4px;font-weight:800;color:var(--muted);letter-spacing:-.01em;
+}
+.pick-reset:hover:not(:disabled){color:var(--ink-2);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.pick-reset:disabled{opacity:.42;cursor:default}
+/* 좁은 폰(≤430px)에서는 수량을 둘째 줄 오른쪽에 두어 이름·설명이 깨지지 않게 합니다 */
+@media (max-width:430px){
+  .pick-row{grid-template-columns:minmax(0,1fr);gap:5px}
+  .pick-stepper{justify-self:end}
+}
+
 /* quantity rows */
 .qty-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -5931,27 +5977,25 @@ body.master-on #modeBar{display:none !important}
             </div>
             <div class="q-block">
               <div class="q-label">인터넷 <span class="hint" id="inetHint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
-              <div class="opt-list" role="radiogroup" aria-label="인터넷 상품" id="inetList"></div>
+              <div class="pick-list" role="group" aria-label="인터넷 상품과 회선 수" id="inetList"></div>
+              <div class="pick-foot">
+                <span class="pick-sum" id="inetSum">인터넷 선택 없음</span>
+                <button type="button" class="pick-reset" id="inetReset">전체 0회선 (초기화)</button>
+              </div>
               <div class="qty-row" id="payRouterRow">
                 <span class="qty-name">결제안심 추가 (LTE 무선 라우터)<small>유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한 · 월 3,300원/회선 (부가세 포함)</small></span>
                 <button type="button" class="chip" id="payRouterBtn" aria-pressed="false">추가 안 함</button>
               </div>
-              <div class="qty-row">
-                <span class="qty-name">회선 수<small>인터넷 회선</small></span>
-                <div class="stepper" data-key="inetQty" data-min="1" data-max="20"></div>
-              </div>
+              <!-- PC 추가접속(추가단말) — 통신사마다 상품명·요금이 달라 JS가 그립니다 (오피스넷은 PC 무제한이라 숨김) -->
+              <div class="pick-list extra-pc" id="extraPcBox" hidden></div>
             </div>
 
             <div class="q-block">
               <div class="q-label">IP-TV <span class="hint" id="tvHint">기업 IPTV · 셋탑·공유기 별도</span></div>
-              <div class="opt-list" role="radiogroup" aria-label="TV 등급" id="tvList"></div>
-              <div class="qty-row" id="tvMainRow">
-                <span class="qty-name">TV 주회선<small>대표 채널</small></span>
-                <div class="stepper" data-key="tvMain" data-min="0" data-max="20"></div>
-              </div>
-              <div class="qty-row" id="tvSubRow">
-                <span class="qty-name">TV 부회선<small>추가 객실</small></span>
-                <div class="stepper" data-key="tvSub" data-min="0" data-max="60"></div>
+              <div class="pick-list" role="group" aria-label="IP-TV 등급과 대수" id="tvList"></div>
+              <div class="pick-foot">
+                <span class="pick-sum" id="tvSum">TV 선택 없음</span>
+                <button type="button" class="pick-reset" id="tvReset">전체 0대 (초기화)</button>
               </div>
               <div class="qty-row" id="wifiRow">
                 <span class="qty-name">WIFI 공유기<small>IPTV 1:1 · 월 3,300원 (부가세 포함)</small></span>
@@ -5961,10 +6005,10 @@ body.master-on #modeBar{display:none !important}
 
             <div class="q-block">
               <div class="q-label">기업전화 <span class="hint">3년 약정 · 520S 단말 무상</span></div>
-              <div class="opt-list" role="radiogroup" aria-label="기업전화 상품" id="phoneList"></div>
-              <div class="qty-row">
-                <span class="qty-name">전화 수량<small>회선</small></span>
-                <div class="stepper" data-key="phoneQty" data-min="0" data-max="50"></div>
+              <div class="pick-list" role="group" aria-label="기업전화 상품과 수량" id="phoneList"></div>
+              <div class="pick-foot">
+                <span class="pick-sum" id="phoneSum">전화 선택 없음</span>
+                <button type="button" class="pick-reset" id="phoneReset">전체 0대 (초기화)</button>
               </div>
             </div>
 
@@ -12625,8 +12669,8 @@ body.master-on #modeBar{display:none !important}
       if (quoteKind === "soho" || quoteKind === "office") {
         SOHO.carrier = "lg";
         SOHO.ver = (quoteKind === "office") ? "office" : "soho";
-        SOHO.inet = (quoteKind === "office") ? 3 : 0;
         if (quoteKind === "soho") SOHO.payRouter = false;
+        resetInetDefault();
         selectTab("soho");
         buildAllOptions();
         renderSoho();
@@ -13394,15 +13438,12 @@ body.master-on #modeBar{display:none !important}
       SOHO.carrier = "lg";
       SOHO.ver = "soho";
       SOHO.payRouter = false;
-      SOHO.inet = 0;
-      SOHO.inetQty = Math.max(1, Math.min(20, Math.round(num(p.inetQty) || 1)));
-      var tvOff = -1;
-      for (var i = 0; i < ((CONFIG.soho || {}).tv || []).length; i++) {
-        if (CONFIG.soho.tv[i] && CONFIG.soho.tv[i].off) { tvOff = i; break; }
-      }
-      if (tvOff >= 0) { SOHO.tv = tvOff; SOHO.tvMain = 0; SOHO.tvSub = 0; }
+      /* 프리셋은 사무실·매장 N회선 — 첫 인터넷 상품 하나에 그 회선 수를 넣습니다 */
+      pickOnly("inet", sohoInetViewIdx("lg")[0], Math.max(1, Math.min(PICK_MAX.inet, Math.round(num(p.inetQty) || 1))));
+      SOHO.tvQtys = {};
+      SOHO.extraPcQty = 0;
       SOHO.wifiQty = 0;
-      SOHO.phoneQty = 0;
+      SOHO.phoneQtys = {};
       SOHO.faxQty = 0;
       SOHO.webfaxQty = 0;
       SOHO.cctvQty = 0;
@@ -13427,10 +13468,14 @@ body.master-on #modeBar{display:none !important}
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { carrier: "lg", ver: "soho", inet: 0, inetQty: 1, payRouter: false, tv: 0, tvMain: 0, tvSub: 0, wifiQty: 0, phone: 0, phoneQty: 0, faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none", multiCctvQty: 0, multiCctvBrand: "none" };
+  var SOHO = { carrier: "lg", ver: "soho", inet: 0, payRouter: false, tv: 0, wifiQty: 0,
+    /* 상품마다 수량을 따로 담습니다 (2026-12-14 이한성 “상품마다해줘”) — 키는 목록 순번, 값은 수량 */
+    inetQtys: {}, tvQtys: {}, phoneQtys: {}, extraPcQty: 0,
+    faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none", multiCctvQty: 0, multiCctvBrand: "none" };
   /* 지금 화면에 보이는 인터넷 상품이 원래 목록(CONFIG.soho.inet)에서 몇 번째인지 —
      LG U+는 소호 버전과 오피스넷 버전을 따로 보여 주므로 보이는 순서와 실제 순서가 다릅니다. */
   var SOHO_INET_VIEW = [];
+  var SOHO_INET_READY = false;   /* 인터넷 기본 상품 1회선을 한 번이라도 채웠는지 */
   var SOHO_SEC_LABEL = { none: "미신청", s1: "에스원(세콤)", caps: "SK쉴더스 캡스", telecop: "KT텔레캅", all: "에스원·캡스·텔레캅 3사 비교" };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
@@ -13462,61 +13507,323 @@ body.master-on #modeBar{display:none !important}
     });
   }
 
-  function syncInetPressed(i) {
-    var box = $("inetList");
-    if (!box) return;
-    var inetList = sohoInetListFor(SOHO.carrier);
-    var cur = inetList[i] || {};
-    var view = (SOHO_INET_VIEW && SOHO_INET_VIEW.length) ? SOHO_INET_VIEW : inetList.map(function (x, k) { return k; });
-    var pos = view.indexOf(i);
-    /* 고정IP를 고르면 같은 속도 유동IP 1회선이 의무 포함 — 목록에서 바로 위 3칸이 같은 속도 유동IP입니다. */
-    var posFlow = -1;
-    if (/고정IP/.test(cur.name || "")) {
-      posFlow = view.indexOf(i - 3);
-      if (posFlow < 0 && pos > 0) posFlow = pos - 3;
+  /* ============================================================
+     상품마다 체크 + 그 옆에 개별 수량 − 0 +  (2026.12.14 이한성 요청)
+     · “소호에 전화 개별로도 수량 선택하게해줘 체크옆에 수량 선택” → “상품마다해줘”
+     · 인터넷·IP-TV·기업전화 모두 같은 방식입니다.
+     · 체크를 누르면 1대로 켜지고, 다시 누르면 0대로 꺼집니다.
+     · 옆의 − + 로 상품마다 수량을 따로 정합니다.
+     · “사용 안 함” 별도 버튼 대신 모든 수량이 0이면 자동으로 미신청이 되고,
+       목록 아래 [전체 0 (초기화)]로 한 번에 지웁니다.
+     ============================================================ */
+  var PICK_UI = { inet: {}, tv: {}, phone: {} };
+  var PICK_MAX = { inet: 20, tv: 30, phone: 50 };
+  var PICK_UNIT = { inet: "회선", tv: "대", phone: "대" };
+  var PICK_HINT = { inet: "인터넷 선택 없음", tv: "TV 선택 없음", phone: "전화 선택 없음" };
+
+  function pickMap(kind) {
+    var k = kind + "Qtys";
+    if (!SOHO[k] || typeof SOHO[k] !== "object") SOHO[k] = {};
+    return SOHO[k];
+  }
+
+  function pickListOf(kind) {
+    if (kind === "inet") return sohoInetListFor(SOHO.carrier);
+    if (kind === "tv") return (CONFIG.soho && CONFIG.soho.tv) || [];
+    return (CONFIG.soho && CONFIG.soho.phone) || [];
+  }
+
+  /* 화면에 실제로 보이는 상품 번호 — LG U+는 소호/오피스넷 버전에 따라 목록이 걸러집니다 */
+  function pickViewIdx(kind) {
+    var list = pickListOf(kind);
+    if (kind !== "inet") return list.map(function (x, k) { return k; });
+    return (SOHO_INET_VIEW && SOHO_INET_VIEW.length) ? SOHO_INET_VIEW : list.map(function (x, k) { return k; });
+  }
+
+  function pickQtyOf(kind, i) {
+    var v = num(pickMap(kind)[i]);
+    return Math.max(0, Math.min(PICK_MAX[kind], Math.round(v)));
+  }
+
+  function pickSetQty(kind, i, v) {
+    i = Number(i);
+    if (pickViewIdx(kind).indexOf(i) < 0) return;
+    var n = Math.max(0, Math.min(PICK_MAX[kind], Math.round(num(v))));
+    var m = pickMap(kind);
+    if (n > 0) m[i] = n; else delete m[i];
+    if (n > 0) {
+      if (kind === "inet") SOHO.inet = i;
+      if (kind === "tv") SOHO.tv = i;
     }
-    Array.prototype.forEach.call(box.children, function (b, k) {
-      var on = (k === pos || k === posFlow);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      var tag = b.querySelector(".auto-flow-tag");
-      if (k === posFlow && posFlow >= 0) {
-        if (!tag) {
-          tag = document.createElement("span");
-          tag.className = "auto-flow-tag";
-          tag.style.cssText = "display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;font-size:10.5px;font-weight:800";
-          tag.textContent = "✓ 고정IP 필수 유동 자동포함";
-          var nameEl = b.querySelector(".opt-name") || b;
-          nameEl.appendChild(tag);
-        }
-      } else if (tag) {
-        tag.remove();
+    renderSoho();
+  }
+
+  /* 선택된 상품만 번호 순서대로 — 견적서·요약·설치안내가 모두 이 목록을 씁니다 */
+  function pickRowsOf(kind) {
+    var list = pickListOf(kind), out = [], view = pickViewIdx(kind);
+    Object.keys(pickMap(kind)).map(Number).sort(function (a, b) { return a - b; }).forEach(function (i) {
+      var it = list[i], q = pickQtyOf(kind, i);
+      if (!it || q <= 0 || view.indexOf(i) < 0) return;
+      out.push({ idx: i, item: it, qty: q });
+    });
+    return out;
+  }
+
+  function pickTotalQty(kind) {
+    return pickRowsOf(kind).reduce(function (a, x) { return a + x.qty; }, 0);
+  }
+
+  /* 이 상품 하나만 남기고 수량을 정합니다 (통신사·버전·프리셋 전환이 씁니다) */
+  function pickOnly(kind, i, qty) {
+    i = Number(i);
+    var n = Math.max(0, Math.min(PICK_MAX[kind], Math.round(num(qty))));
+    var m = {};
+    if (n > 0) m[i] = n;
+    SOHO[kind + "Qtys"] = m;
+    if (kind === "inet") SOHO.inet = i;
+    if (kind === "tv") SOHO.tv = i;
+  }
+
+  function pickClear(kind) { SOHO[kind + "Qtys"] = {}; }
+
+  /* 상품 하나의 월 요금(부가세 포함). IP-TV는 첫 1대가 주회선, 나머지는 부회선 요금입니다. */
+  function pickUnitVat(kind, it, nth) {
+    var base = (kind === "tv") ? ((nth && nth > 1) ? num(it.sub) : num(it.main)) : num(it.price);
+    return Math.round(base * 1.1);
+  }
+
+  function pickTotal(kind) {
+    var q = 0, vat = 0;
+    pickRowsOf(kind).forEach(function (x) {
+      q += x.qty;
+      if (kind === "tv") {
+        vat += pickUnitVat("tv", x.item, 1);
+        if (x.qty > 1) vat += pickUnitVat("tv", x.item, 2) * (x.qty - 1);
+      } else {
+        vat += pickUnitVat(kind, x.item) * x.qty;
       }
+    });
+    return { qty: q, vat: vat };
+  }
+
+  /* ============================================================
+     PC 추가접속(추가단말) — 인터넷 섹션 옵션, 체크 + 개별 수량 (2026.12.14)
+     · LG U+ 소호 = 추가접속 패키지 5,500원/대 · KT 소호 = 추가단말 서비스 5,500원/대
+     · SK브로드밴드 소호 = 든든쉐어(IP공유) 2,200원/대
+     · LG U+ 기업 오피스넷은 PC 무제한(추가단말 0원)이라 숨기고 계산에서도 빠뜁니다.
+     ============================================================ */
+  var EXTRA_PC_UI = null;
+  var EXTRA_PC_BUILT = "";
+  var EXTRA_PC_MAX = 10;
+  var EXTRA_PC_DEFAULT = { lg: 5000, kt: 5000, sk: 2000 };   /* 부가세 별도 단가 */
+
+  function extraPcInfo() {
+    var c = SOHO.carrier || "lg";
+    var ov = (CONFIG.soho && CONFIG.soho.extraPc) || {};
+    var unit = num(ov[c]);
+    if (!(unit > 0)) unit = EXTRA_PC_DEFAULT[c] || EXTRA_PC_DEFAULT.lg;
+    if (c === "sk") {
+      return {
+        key: "sk", unit: unit, vat: Math.round(unit * 1.1),
+        label: "든든쉐어 (IP공유서비스)",
+        note: "PC 최대 10대 동시 접속 · 월 " + fmt(Math.round(unit * 1.1)) + "원/회선 (부가세 포함)"
+      };
+    }
+    if (c === "kt") {
+      return {
+        key: "kt", unit: unit, vat: Math.round(unit * 1.1),
+        label: "추가단말 서비스 (PC 추가)",
+        note: "PC 2대 초과 시 대당 · 월 " + fmt(Math.round(unit * 1.1)) + "원 (부가세 포함)"
+      };
+    }
+    return {
+      key: "lg", unit: unit, vat: Math.round(unit * 1.1),
+      label: "추가접속 패키지 (추가단말)",
+      note: "PC 2대 초과 시 대당 · 월 " + fmt(Math.round(unit * 1.1)) + "원 (부가세 포함)"
+    };
+  }
+
+  function extraPcShown() { return sohoVerOf() !== "office"; }
+
+  function extraPcQty() {
+    return Math.max(0, Math.min(EXTRA_PC_MAX, Math.round(num(SOHO.extraPcQty))));
+  }
+
+  function setExtraPcQty(v) {
+    SOHO.extraPcQty = Math.max(0, Math.min(EXTRA_PC_MAX, Math.round(num(v))));
+    renderSoho();
+  }
+
+  function buildExtraPcRow() {
+    var box = $("extraPcBox");
+    if (!box) return;
+    if (!extraPcShown()) { box.hidden = true; return; }
+    box.hidden = false;
+    var info = extraPcInfo();
+    if (EXTRA_PC_BUILT === info.key && box.children.length) { syncExtraPcRow(); return; }
+    EXTRA_PC_BUILT = info.key;
+    box.innerHTML =
+      '<div class="pick-row" data-on="false">' +
+        '<button type="button" class="pick-main" aria-pressed="false">' +
+          '<span class="pick-check" aria-hidden="true"></span>' +
+          '<span class="pick-body"><b>' + esc(info.label) + "</b><small>" + esc(info.note) + "</small></span>" +
+          '<span class="pick-price">' + fmt(info.vat) + "원</span>" +
+        "</button>" +
+        '<div class="stepper pick-stepper" role="group"></div>' +
+      "</div>";
+    var row = box.querySelector(".pick-row");
+    var pick = row.querySelector(".pick-main");
+    var st = row.querySelector(".stepper");
+    pick.setAttribute("aria-label", info.label + " · 눌러서 켜기/끄기");
+    st.setAttribute("aria-label", info.label + " 수량");
+    var dec = document.createElement("button");
+    dec.type = "button";
+    dec.textContent = "−";
+    dec.setAttribute("aria-label", info.label + " 수량 줄이기");
+    var out = document.createElement("output");
+    out.textContent = "0";
+    var unit = document.createElement("span");
+    unit.className = "pick-unit";
+    unit.textContent = "대";
+    var inc = document.createElement("button");
+    inc.type = "button";
+    inc.textContent = "+";
+    inc.setAttribute("aria-label", info.label + " 수량 늘리기");
+    dec.addEventListener("click", function () { setExtraPcQty(extraPcQty() - 1); });
+    inc.addEventListener("click", function () { setExtraPcQty(extraPcQty() + 1); });
+    pick.addEventListener("click", function () { setExtraPcQty(extraPcQty() > 0 ? 0 : 1); });
+    st.appendChild(dec);
+    st.appendChild(out);
+    st.appendChild(unit);
+    st.appendChild(inc);
+    EXTRA_PC_UI = { row: row, pick: pick, dec: dec, out: out, inc: inc };
+    syncExtraPcRow();
+  }
+
+  function syncExtraPcRow() {
+    if (!EXTRA_PC_UI) return;
+    var q = extraPcQty();
+    EXTRA_PC_UI.row.setAttribute("data-on", q > 0 ? "true" : "false");
+    EXTRA_PC_UI.pick.setAttribute("aria-pressed", q > 0 ? "true" : "false");
+    EXTRA_PC_UI.out.textContent = String(q);
+    EXTRA_PC_UI.dec.disabled = (q <= 0);
+    EXTRA_PC_UI.inc.disabled = (q >= EXTRA_PC_MAX);
+  }
+
+  function pickBoxId(kind) {
+    return kind === "inet" ? "inetList" : (kind === "tv" ? "tvList" : "phoneList");
+  }
+
+  /* 이 목록에 실제로 그려야 하는 상품 번호 ('사용 안 함'·0원 자리는 제외) */
+  function pickExpectedIdx(kind) {
+    var list = pickListOf(kind);
+    return pickViewIdx(kind).filter(function (i) {
+      var it = list[i];
+      if (!it) return false;
+      if (kind === "tv" && it.off) return false;
+      if (kind === "phone" && num(it.price) <= 0) return false;
+      return true;
     });
   }
 
-  function pickInet(i) {
-    SOHO.inet = i;
-    syncInetPressed(i);
-    renderSoho();
+  function buildPickRows(kind) {
+    var box = $(pickBoxId(kind));
+    if (!box) return;
+    var list = pickListOf(kind);
+    var view = pickExpectedIdx(kind);
+    box.innerHTML = "";
+    PICK_UI[kind] = {};
+    view.forEach(function (i) {
+      var it = list[i];
+      if (!it) return;
+      if (kind === "tv" && it.off) return;                 /* '사용 안 함' 자리는 행을 만들지 않습니다 */
+      if (kind === "phone" && num(it.price) <= 0) return;
+      var priceHtml = (kind === "tv" && num(it.sub) !== num(it.main))
+        ? (optPrice({ price: it.main }) + " / 부 " + optPrice({ price: it.sub }))
+        : optPrice(it);
+      var row = document.createElement("div");
+      row.className = "pick-row";
+      row.setAttribute("data-pick-row", String(i));
+      row.setAttribute("data-on", "false");
+      row.innerHTML =
+        '<button type="button" class="pick-main" aria-pressed="false">' +
+          '<span class="pick-check" aria-hidden="true"></span>' +
+          '<span class="pick-body"><b>' + esc(it.name) + "</b><small>" + esc(it.note || "") + "</small></span>" +
+          '<span class="pick-price">' + priceHtml + "</span>" +
+        "</button>" +
+        '<div class="stepper pick-stepper" role="group"></div>';
+      box.appendChild(row);
+      var pick = row.querySelector(".pick-main");
+      var st = row.querySelector(".stepper");
+      pick.setAttribute("aria-label", it.name + " · 눌러서 켜기/끄기");
+      st.setAttribute("aria-label", it.name + " 수량");
+      var dec = document.createElement("button");
+      dec.type = "button";
+      dec.textContent = "−";
+      dec.setAttribute("aria-label", it.name + " 수량 줄이기");
+      var out = document.createElement("output");
+      out.textContent = "0";
+      var unit = document.createElement("span");
+      unit.className = "pick-unit";
+      unit.textContent = PICK_UNIT[kind];
+      var inc = document.createElement("button");
+      inc.type = "button";
+      inc.textContent = "+";
+      inc.setAttribute("aria-label", it.name + " 수량 늘리기");
+      dec.addEventListener("click", function () { pickSetQty(kind, i, pickQtyOf(kind, i) - 1); });
+      inc.addEventListener("click", function () { pickSetQty(kind, i, pickQtyOf(kind, i) + 1); });
+      pick.addEventListener("click", function () { pickSetQty(kind, i, pickQtyOf(kind, i) > 0 ? 0 : 1); });
+      st.appendChild(dec);
+      st.appendChild(out);
+      st.appendChild(unit);
+      st.appendChild(inc);
+      PICK_UI[kind][i] = { row: row, pick: pick, dec: dec, out: out, inc: inc };
+    });
+    syncPickRows(kind);
   }
 
-  function pickTv(i) {
-    SOHO.tv = i;
-    var it = CONFIG.soho.tv[i] || { off: true };
-    if (it.off) {
-      SOHO.tvMain = 0;
-      SOHO.tvSub = 0;
-    } else if (SOHO.tvMain === 0 && SOHO.tvSub === 0) {
-      SOHO.tvMain = 1;
+  function syncPickRows(kind) {
+    Object.keys(PICK_UI[kind] || {}).forEach(function (k) {
+      var u = PICK_UI[kind][k];
+      var q = pickQtyOf(kind, k);
+      u.row.setAttribute("data-on", q > 0 ? "true" : "false");
+      u.pick.setAttribute("aria-pressed", q > 0 ? "true" : "false");
+      u.out.textContent = String(q);
+      u.dec.disabled = (q <= 0);
+      u.inc.disabled = (q >= PICK_MAX[kind]);
+    });
+    var sumEl = $(kind + "Sum"), resetEl = $(kind + "Reset");
+    var t = pickTotal(kind);
+    if (sumEl) {
+      sumEl.textContent = t.qty > 0
+        ? ("선택 " + t.qty + PICK_UNIT[kind] + " · 월 " + fmt(t.vat) + "원 (부가세 포함)")
+        : PICK_HINT[kind] + " · 필요한 상품만 체크하세요";
     }
-    syncPressed($("tvList"), i);
-    renderSoho();
+    if (resetEl) resetEl.disabled = !(t.qty > 0);
   }
 
-  function pickPhone(i) {
-    SOHO.phone = i;
-    syncPressed($("phoneList"), i);
-    renderSoho();
+  /* 기존 코드 호환 — 회선 수 하나로 다루던 곳(SOHO.inetQty)은 첫 상품 수량으로 바꿉니다 */
+  function totalInetQty() { return pickTotalQty("inet"); }
+  function totalTvQty() { return pickTotalQty("tv"); }
+
+  function inetPrimaryIdx() {
+    var r = pickRowsOf("inet");
+    if (r.length) return r[0].idx;
+    var v = pickViewIdx("inet");
+    return v.length ? v[0] : 0;
+  }
+
+  function setInetTotalQty(n) {
+    pickOnly("inet", inetPrimaryIdx(), Math.max(1, Math.min(PICK_MAX.inet, Math.round(num(n) || 1))));
+  }
+
+  /* 첫 화면·통신사 전환·버전 전환 때 인터넷 기본 상품 1회선을 켜 둡니다 */
+  function resetInetDefault() {
+    SOHO_INET_READY = true;
+    SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier);
+    var v = SOHO_INET_VIEW.length ? SOHO_INET_VIEW : [0];
+    var want = sohoVerOf() === "office" ? 3 : v[0];
+    pickOnly("inet", (v.indexOf(want) >= 0 ? want : v[0]), 1);
   }
 
   /* 시작 시 코드 정리 — 협력점·직원·파트너 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
@@ -13595,23 +13902,19 @@ body.master-on #modeBar{display:none !important}
   }
 
   function buildAllOptions() {
-    var tv = CONFIG.soho.tv, phone = CONFIG.soho.phone;
-    var inet = sohoInetListFor(SOHO.carrier);
+    /* 첫 화면 — 인터넷 기본 상품이 1회선 켜진 상태로 시작합니다 (이후 사용자가 끈 것은 건드리지 않음) */
+    if (!SOHO_INET_READY) { resetInetDefault(); SOHO_INET_READY = true; }
     var view = sohoInetViewIdx(SOHO.carrier);
     SOHO_INET_VIEW = view;
     if (view.indexOf(SOHO.inet) < 0) SOHO.inet = view[0];
-    if (!(SOHO.tv < tv.length)) SOHO.tv = 0;
-    if (!(SOHO.phone < phone.length)) SOHO.phone = 0;
-    buildOptions($("inetList"), view.map(function (i) { return inet[i]; }), view.indexOf(SOHO.inet), function (pos) {
-      pickInet(view[pos]);
-    });
-    syncInetPressed(SOHO.inet);
+    /* 상품마다 체크+수량 — 인터넷·IP-TV·기업전화를 같은 방식으로 그립니다 (2026-12-14) */
+    buildPickRows("inet");
     var ver = sohoVerOf();
     if ($("sohoVerBlock")) $("sohoVerBlock").hidden = (ver === "single");
     /* 결제안심(LTE 무선 라우터)은 소호(SOHO) 옵션입니다 — 기업 오피스넷·KT·SK에서는 감췄다가 계산에서도 빠집니다. */
     if ($("payRouterRow")) $("payRouterRow").hidden = (ver !== "soho");
-    buildOptions($("tvList"), tv, SOHO.tv, pickTv);
-    buildOptions($("phoneList"), phone, SOHO.phone, pickPhone);
+    buildPickRows("tv");
+    buildPickRows("phone");
   }
 
   function syncMultiSecChips() {
@@ -13701,6 +14004,18 @@ body.master-on #modeBar{display:none !important}
     });
   }
 
+  /* 각 목록의 [전체 0 (초기화)] — 모든 수량을 한 번에 지우고 미신청 상태로 돌립니다 */
+  ["inet", "tv", "phone"].forEach(function (kind) {
+    var btn = $(kind + "Reset");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (!Object.keys(pickMap(kind)).length) return;
+      pickClear(kind);
+      renderSoho();
+      toast((kind === "inet" ? "인터넷" : (kind === "tv" ? "IP-TV" : "기업전화")) + "를 모두 0으로 지웠습니다");
+    });
+  });
+
   function bump(key, d) {
     var s = steppers[key];
     if (!s) return;
@@ -13708,73 +14023,103 @@ body.master-on #modeBar{display:none !important}
     renderSoho();
   }
 
-  function tvOff() {
-    var it = CONFIG.soho.tv[SOHO.tv];
-    return !!(it && it.off);
-  }
+  function tvOff() { return totalTvQty() === 0; }
 
   function sohoData() {
-    var tv = CONFIG.soho.tv[SOHO.tv] || { name: "사용 안 함", main: 0, sub: 0, off: true };
     var rows = [];
+    /* 인터넷 — 체크한 상품마다 한 줄씩. 고정IP는 같은 속도 유동IP 1회선이 함께 붙습니다. */
     var inetList = sohoInetListFor(SOHO.carrier);
-    var inet = inetList[SOHO.inet] || inetList[0] || { name: "", note: "", price: 0 };
-    if (SOHO.inet >= 6 && inet.name.indexOf("고정IP") !== -1) {
-      var flowIdx = SOHO.inet - 3;
-      var flowInet = inetList[flowIdx];
-      if (flowInet) {
+    var inetSel = pickRowsOf("inet");
+    var inetLines = 0;
+    inetSel.forEach(function (x) {
+      var it = x.item;
+      inetLines += x.qty;
+      if (/고정IP/.test(it.name || "") && x.idx >= 3 && inetList[x.idx - 3]) {
+        var flow = inetList[x.idx - 3];
         rows.push({
-          name: "인터넷(기본 필수) · " + flowInet.name,
+          name: "인터넷(기본 필수) · " + flow.name,
           meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
-          qty: SOHO.inetQty,
-          unit: num(flowInet.price),
-          vatFixed: flowInet.vatFixed || 0
+          qty: x.qty,
+          unit: num(flow.price),
+          vatFixed: flow.vatFixed || 0
+        });
+        rows.push({
+          name: "추가(고정IP) · " + it.name,
+          meta: "유동IP 기본 회선 위 고정IP 부가 적용",
+          qty: x.qty,
+          unit: num(it.price),
+          vatFixed: it.vatFixed || 0
+        });
+      } else {
+        rows.push({
+          name: "인터넷 · " + it.name,
+          meta: it.note,
+          qty: x.qty,
+          unit: num(it.price),
+          vatFixed: it.vatFixed || 0
         });
       }
+    });
+    /* PC 추가접속(추가단말) — 오피스넷은 PC 무제한이라 없습니다 */
+    if (extraPcShown() && extraPcQty() > 0) {
+      var ep = extraPcInfo();
       rows.push({
-        name: "추가(고정IP) · " + inet.name,
-        meta: "유동IP 기본 회선 위 고정IP 부가 적용",
-        qty: SOHO.inetQty,
-        unit: num(inet.price),
-        vatFixed: inet.vatFixed || 0
-      });
-    } else {
-      rows.push({
-        name: "인터넷 · " + inet.name,
-        meta: inet.note,
-        qty: SOHO.inetQty,
-        unit: num(inet.price),
-        vatFixed: inet.vatFixed || 0
+        name: "추가옵션 · " + ep.label,
+        meta: ep.note,
+        qty: extraPcQty(),
+        unit: ep.unit,
+        vatFixed: ep.vat
       });
     }
-    if (SOHO.payRouter && sohoVerOf() === "soho") {
+    if (SOHO.payRouter && sohoVerOf() === "soho" && inetLines > 0) {
       rows.push({
         name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
         meta: "유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한",
-        qty: SOHO.inetQty,
+        qty: inetLines,
         unit: num(CONFIG.soho.payRouter != null ? CONFIG.soho.payRouter : 3000)
       });
     }
-    if (!tv.off && SOHO.tvMain > 0) {
-      rows.push({ name: "IP-TV · " + tv.name + " (주회선)", meta: "UHD4 셋탑 별도", qty: SOHO.tvMain, unit: num(tv.main) });
-    }
-    if (!tv.off && SOHO.tvSub > 0) {
-      rows.push({ name: "IP-TV · " + tv.name + " (부회선)", meta: "UHD4 셋탑 별도", qty: SOHO.tvSub, unit: num(tv.sub) });
-    }
-    var phone = CONFIG.soho.phone[SOHO.phone] || { name: "", note: "", price: 0 };
-    if (SOHO.phoneQty > 0 && SOHO.phone > 0) {
-      rows.push({ name: "기업전화 · " + phone.name, meta: phone.note, qty: SOHO.phoneQty, unit: num(phone.price) });
-    }
+    /* IP-TV — 등급마다 첫 1대는 주회선, 나머지는 부회선 요금입니다 */
+    var tvSel = pickRowsOf("tv");
+    var tvLines = 0, tvNames = [];
+    tvSel.forEach(function (x) {
+      var it = x.item, n = x.qty;
+      tvLines += n;
+      tvNames.push(it.name + " " + n + "대");
+      rows.push({
+        name: "IP-TV · " + it.name + " (주회선)",
+        meta: (n > 1 ? "주 1대 + 부 " + (n - 1) + "대 · " : "대표 채널 · ") + "UHD4 셋탑 별도",
+        qty: 1,
+        unit: num(it.main)
+      });
+      if (n > 1) {
+        rows.push({
+          name: "IP-TV · " + it.name + " (부회선)",
+          meta: "추가 " + (n - 1) + "대 · UHD4 셋탑 별도",
+          qty: n - 1,
+          unit: num(it.sub)
+        });
+      }
+    });
+    /* 기업전화 — 체크한 상품마다 한 줄씩, 상품별 수량을 그대로 합산합니다 */
+    pickRowsOf("phone").forEach(function (x) {
+      rows.push({
+        name: "기업전화 · " + x.item.name,
+        meta: x.item.note || "",
+        qty: x.qty,
+        unit: num(x.item.price)
+      });
+    });
     if (SOHO.webfaxQty > 0) {
       rows.push({ name: "웹팩스 · 번호연동형", meta: "기존 팩스 번호 연동", qty: SOHO.webfaxQty, unit: num(CONFIG.soho.webfax) });
     }
     if (SOHO.faxQty > 0) {
       rows.push({ name: "팩스 · 일반형(CPG)", meta: "3년 약정 시 설치비 면제", qty: SOHO.faxQty, unit: num(CONFIG.soho.fax) });
     }
-    var stbLines = tv.off ? 0 : (SOHO.tvMain + SOHO.tvSub);
-    if (stbLines > 0 && num(CONFIG.soho.stb) > 0) {
-      rows.push({ name: "IP-TV 셋탑 · UHD4", meta: "TV 회선당", qty: stbLines, unit: num(CONFIG.soho.stb) });
+    if (tvLines > 0 && num(CONFIG.soho.stb) > 0) {
+      rows.push({ name: "IP-TV 셋탑 · UHD4", meta: "TV 회선당", qty: tvLines, unit: num(CONFIG.soho.stb) });
     }
-    if (!tv.off && SOHO.wifiQty > 0) {
+    if (tvLines > 0 && SOHO.wifiQty > 0) {
       rows.push({ name: "IP-TV · WIFI 공유기", meta: "IPTV 1:1 공유기", qty: SOHO.wifiQty, unit: num(CONFIG.soho.wifi) });
     }
     /* 공급가(원가)로 계산한 뒤, 고객 화면에는 항상 부가세 포함 금액을 씁니다.
@@ -13791,22 +14136,27 @@ body.master-on #modeBar{display:none !important}
     var supply = rows.reduce(function (a, r) { return a + r.qty * r.unit; }, 0);
     var total = rows.reduce(function (a, r) { return a + r.qty * r.vatUnit; }, 0);
     var vat = total - supply;
-    var tvLines = tv.off ? 0 : (SOHO.tvMain + SOHO.tvSub);
+    var phoneSum = pickTotal("phone");
     return {
       rows: rows,
       supply: supply,
       vat: vat,
       total: total,
-      install: SOHO.inetQty * num(CONFIG.soho.install.inet) + tvLines * num(CONFIG.soho.install.tv),
+      install: inetLines * num(CONFIG.soho.install.inet) + tvLines * num(CONFIG.soho.install.tv),
+      inetLines: inetLines,
       tvLines: tvLines,
-      tvOff: !!tv.off
+      tvNames: tvNames,
+      phoneLines: phoneSum.qty,
+      phoneTotal: phoneSum.vat,
+      tvOff: tvLines === 0
     };
   }
 
   function installNote(d) {
-    var s = "인터넷 " + SOHO.inetQty + "회선 + TV " + d.tvLines + "대 기준 예상 금액입니다.";
+    var s = "인터넷 " + (d.inetLines || 0) + "회선 + TV " + d.tvLines + "대 기준 예상 금액입니다.";
     if (d.tvOff) s += " TV는 포함되지 않았습니다.";
-    if (SOHO.phoneQty > 0 || SOHO.faxQty > 0 || SOHO.webfaxQty > 0) s += " 전화·팩스는 3년 약정 시 설치비가 면제됩니다.";
+    if (d.phoneLines > 0) s += " 전화 " + d.phoneLines + "대도 함께 넣었습니다.";
+    if (d.phoneLines > 0 || SOHO.faxQty > 0 || SOHO.webfaxQty > 0) s += " 전화·팩스는 3년 약정 시 설치비가 면제됩니다.";
     return s;
   }
 
@@ -13818,6 +14168,19 @@ body.master-on #modeBar{display:none !important}
       s.out.textContent = String(v);
       s.dec.disabled = (v <= s.min);
       s.inc.disabled = (v >= s.max);
+    });
+
+    /* 상품마다 체크+수량 — 인터넷·IP-TV·기업전화 행은 한 번만 만들고, 이후에는 체크·수량·요약만 갱신합니다 */
+    buildExtraPcRow();
+    ["inet", "tv", "phone"].forEach(function (kind) {
+      var box = $(pickBoxId(kind));
+      if (!box) return;
+      /* 통신사·버전이 바뀌면 인터넷 목록 자체가 달라지므로 그때는 다시 그립니다 */
+      if (!box.children.length || pickExpectedIdx(kind).join(",") !== Object.keys(PICK_UI[kind] || {}).join(",")) {
+        buildPickRows(kind);
+      } else {
+        syncPickRows(kind);
+      }
     });
 
     if ($("payRouterBtn")) {
@@ -13846,15 +14209,8 @@ body.master-on #modeBar{display:none !important}
     }
 
     var off = tvOff();
-    if ($("tvMainRow")) $("tvMainRow").hidden = off;
-    if ($("tvSubRow")) $("tvSubRow").hidden = off;
     if ($("wifiRow")) $("wifiRow").hidden = off;
-    if ($("tvHint")) $("tvHint").textContent = off ? "사용 안 함 · TV 요금 미포함" : "기업 IPTV · 셋탑·공유기 별도";
-    if (steppers.tvMain) steppers.tvMain.dec.disabled = off || SOHO.tvMain <= 0;
-    if (steppers.tvMain) steppers.tvMain.inc.disabled = off;
-    if (steppers.tvSub) steppers.tvSub.dec.disabled = off || SOHO.tvSub <= 0;
-    if (steppers.tvSub) steppers.tvSub.inc.disabled = off;
-
+    if ($("tvHint")) $("tvHint").textContent = off ? "사용 안 함 · TV 요금 미포함" : "기업 IPTV · 첫 1대 주회선";
     var d = sohoData();
 
     var rowsHtml = d.rows.map(function (r) {
@@ -14089,10 +14445,11 @@ body.master-on #modeBar{display:none !important}
 
   function quoteSohoModel() {
     var d = sohoData();
-    var tv = CONFIG.soho.tv[SOHO.tv] || {};
     var key = SOHO.carrier || "lg";
     var inetList = sohoInetListFor(key);
-    var inet = inetList[SOHO.inet] || {};
+    var inet = inetList[inetPrimaryIdx()] || inetList[0] || {};
+    var inetSel = pickRowsOf("inet");
+    var inetNames = inetSel.map(function (x) { return x.item.name + " " + x.qty + "회선"; }).join(" · ");
     var isOffice = /오피스넷/.test(inet.name || "");
     var ipFixed = /고정IP/.test(inet.name || "");
     var kind = isOffice ? "corp" : "soho";
@@ -14104,15 +14461,15 @@ body.master-on #modeBar{display:none !important}
       theme: kind === "corp" ? key : "soho",
       carrier: isOffice ? "기업 오피스넷" : "소호·기업",
       plan: "신규 가입",
-      officeRef: isOffice ? ((ipFixed ? "고정IP" : "유동IP") + " · " + SOHO.inetQty + "회선") : "",
+      officeRef: isOffice ? ((ipFixed ? "고정IP" : "유동IP") + " · " + (d.inetLines || 0) + "회선") : "",
       ip: ipFixed ? "fixed" : "flow",
       rows: [
         ["가입 구분", "신규 가입"],
         ["상품 구분", isOffice ? "기업 오피스넷 (3년 약정)" : "소호·기업 인터넷 (3년 약정)"],
-        ["회선 구성", d.rows.map(function (x) { return x.name + " " + x.qty; }).join(" · ") || inet.name || "상품 선택 없음"],
-        ["인터넷 속도", inet.name || ""],
+        ["회선 구성", d.rows.map(function (x) { return x.name + " " + x.qty; }).join(" · ") || "상품 선택 없음"],
+        ["인터넷 속도", inetNames || "미신청"],
         ["약정 기간", "3년"],
-        ["TV 상품명", d.tvOff ? "미포함" : (tv.name || "IP-TV")],
+        ["TV 상품명", d.tvOff ? "미포함" : ((d.tvNames || []).join(" · ") || "IP-TV")],
         ["셋탑박스", d.tvOff ? "미포함" : ("UHD4 · 대당 " + fmt(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원 (부가세 포함)")],
         ["CCTV·보안 상담", (SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none"))
           ? ((SOHO_SEC_LABEL[SOHO.cctvBrand] || "에스원·캡스·텔레캅") + (SOHO.cctvQty > 0 ? (" · 카메라 " + SOHO.cctvQty + "대") : ""))
@@ -14380,7 +14737,7 @@ body.master-on #modeBar{display:none !important}
       var nm = (inetLabel && sp.name === "인터넷") ? inetLabel : sp.name;
       rows.push(qpDocRow(nm, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
     });
-    rows.push(qpDocRow(wifiName || "GIGA WIFI", "EA", "", SOHO.inetQty, "3년 약정 무상임대"));
+    rows.push(qpDocRow(wifiName || "GIGA WIFI", "EA", "", (d.inetLines || 0), "3년 약정 무상임대"));
     d.rows.filter(function (x) { return !isInet(x); }).forEach(function (x) {
       var sp = qpSplitService(x.name);
       rows.push(qpDocRow(sp.name, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
@@ -24012,7 +24369,7 @@ body.master-on #modeBar{display:none !important}
     if ($("adminReset")) {
       $("adminReset").addEventListener("click", function () {
         CONFIG = clone(DEFAULTS);
-        SOHO.tv = 1; SOHO.tvMain = 1; SOHO.tvSub = 0;
+        pickOnly("tv", 1, 1);
         SALES.lg.support = null; SALES.lg.touched = false; SALES.lg.prepay = 0;
         SALES.sk.support = null; SALES.sk.touched = false; SALES.sk.prepay = 0;
         SALES.kt.support = null; SALES.kt.touched = false; SALES.kt.prepay = 0;
@@ -26465,7 +26822,7 @@ body.master-on #modeBar{display:none !important}
         SOHO.carrier = b.getAttribute("data-soho-carrier") || "lg";
         SOHO.ver = "soho";
         SOHO.payRouter = false;
-        SOHO.inet = 0;
+        resetInetDefault();
         buildAllOptions();
         renderSoho();
         /* 소호 계산기에서 통신사를 고른 것도 견적 조회 1건으로 기록 */
@@ -26479,7 +26836,7 @@ body.master-on #modeBar{display:none !important}
     v = (v === "office") ? "office" : "soho";
     SOHO.carrier = "lg";
     SOHO.ver = v;
-    SOHO.inet = (v === "office") ? 3 : 0;
+    resetInetDefault();
     if (v === "soho") SOHO.payRouter = false;
     buildAllOptions();
     renderSoho();
@@ -26524,7 +26881,7 @@ body.master-on #modeBar{display:none !important}
         if (LEAD_PRODUCT === "soho" || LEAD_PRODUCT === "office") {
           SOHO.carrier = "lg";
           SOHO.ver = (LEAD_PRODUCT === "office") ? "office" : "soho";
-          SOHO.inet = (LEAD_PRODUCT === "office") ? 3 : 0;
+          resetInetDefault();
           if (LEAD_PRODUCT === "soho") SOHO.payRouter = false;
         }
         LEAD_FEE_TOUCHED = false;
@@ -26666,7 +27023,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T12:10:00+09:00";
+  var BUILD_VERSION = "2026-12-14T13:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -28735,11 +29092,11 @@ body.master-on #modeBar{display:none !important}
   }
 
   function aiSohoQuote(c) {
-    var keepQty = SOHO.inetQty;
-    var qty = Math.max(1, Math.min(20, Math.round(num(c.lines) || num(c.rooms) || keepQty || 1)));
-    SOHO.inetQty = qty;
+    var keepMap = JSON.parse(JSON.stringify(SOHO.inetQtys || {}));
+    var qty = Math.max(1, Math.min(20, Math.round(num(c.lines) || num(c.rooms) || totalInetQty() || 1)));
+    setInetTotalQty(qty);
     var d = sohoData();
-    SOHO.inetQty = keepQty;
+    SOHO.inetQtys = keepMap;
     return { d: d, qty: qty };
   }
 
@@ -29914,7 +30271,7 @@ body.master-on #modeBar{display:none !important}
     var speed = btn.getAttribute("data-ai-speed");
     var term = num(btn.getAttribute("data-ai-term"));
     if (tab === "soho" || btype === "soho") {
-      SOHO.inetQty = Math.max(1, Math.min(20, Math.round(lines || SOHO.inetQty || 1)));
+      setInetTotalQty(Math.max(1, Math.min(20, Math.round(lines || totalInetQty() || 1))));
       selectTab("soho");
       renderSoho();
     } else {
@@ -30092,8 +30449,8 @@ body.master-on #modeBar{display:none !important}
       } else if (ctx.tab === "soho") {
         SOHO.carrier = SOHO.carrier || "lg";
         SOHO.ver = ctx.office ? "office" : "soho";
-        SOHO.inet = ctx.office ? 3 : 0;
-        if (ctx.rooms) SOHO.inetQty = Math.max(1, Math.min(20, ctx.rooms > 10 ? 10 : ctx.rooms));
+        resetInetDefault();
+        if (ctx.rooms) setInetTotalQty(Math.max(1, Math.min(20, ctx.rooms > 10 ? 10 : ctx.rooms)));
         selectTab("soho");
         renderSoho();
       } else if (ctx.tab === "multi") {
@@ -35938,7 +36295,13 @@ body.master-on #modeBar{display:none !important}
       getSoho: function () { return SOHO; },
       setSoho: function (v) {
         v = v || {};
-        Object.keys(v).forEach(function (k) { SOHO[k] = v[k]; });
+        Object.keys(v).forEach(function (k) {
+          /* 2026-12-14 · 예전 회선 수 하나(inQtQty·tvMain·tvSub)는 상품별 수량으로 나눠 담습니다 */
+          if (k === "inetQty" || k === "tvMain" || k === "tvSub") return;
+          SOHO[k] = v[k];
+        });
+        if (v.inetQty != null) setInetTotalQty(v.inetQty);
+        if (v.tvMain != null || v.tvSub != null) pickOnly("tv", 1, (num(v.tvMain) + num(v.tvSub)) || 1);
         try { renderSoho(); } catch (e) {}
         return SOHO;
       },
