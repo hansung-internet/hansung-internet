@@ -718,6 +718,23 @@ body[data-mode="customer"] .staff-tabbar{display:none !important}
 }
 .num-field input:focus{outline:none}
 .num-field span{font-size:11.5px;font-weight:700;color:var(--muted)}
+/* 2026-12-14 · 세대 수 슬라이더 — 양옆 1실 미세조절 버튼(44×44 터치 타겟) + 28px 손잡이 */
+.scale-slider-wrap{display:flex;align-items:center;gap:5px;margin-top:8px}
+.scale-slider-wrap input[type="range"]{flex:1 1 auto;width:auto;min-width:0;margin:0}
+.scale-step{
+  flex:0 0 auto;width:40px;height:44px;border-radius:13px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-num);font-size:25px;font-weight:800;line-height:1;letter-spacing:0;
+  background:var(--surface-soft);border:1px solid var(--surface-line);color:var(--ink-2);
+  cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s,transform .06s;
+}
+.scale-step:hover:not(:disabled){color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
+.scale-step:active:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff;transform:scale(.93);box-shadow:0 8px 18px -12px rgba(255,90,44,.9)}
+.scale-step:disabled{opacity:.3;cursor:not-allowed}
+.scale-step svg{display:block;width:20px;height:20px}
+.scale-step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 input[type="range"]{
   -webkit-appearance:none;appearance:none;width:100%;height:34px;margin:8px 0 0;
   background:transparent;cursor:pointer;display:block;
@@ -730,19 +747,22 @@ input[type="range"]::-webkit-slider-runnable-track{
 input[type="range"]::-moz-range-track{height:8px;border-radius:99px;background:var(--surface-soft);box-shadow:inset 0 0 0 1px var(--surface-line)}
 input[type="range"]::-moz-range-progress{height:8px;border-radius:99px;background:var(--brand)}
 input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
-  background:#fff;border:3px solid var(--brand);margin-top:-9px;
+  -webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);margin-top:-10px;
   box-shadow:0 6px 14px -6px rgba(21,24,31,.5);
 }
 input[type="range"]::-moz-range-thumb{
-  width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);
+  width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--brand);
   box-shadow:0 6px 14px -6px rgba(21,24,31,.5);
 }
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* 자주 찾는 실수는 4열 그리드로 정돈 — 폰 390px에서도 한눈에 들어오고 탭하기 쉽게 */
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
 .presets button{
-  padding:7px 12px;border-radius:9px;cursor:pointer;
+  padding:0 4px;min-height:38px;border-radius:10px;cursor:pointer;
   background:transparent;border:1px solid var(--surface-line);
-  font-size:12.5px;font-weight:700;color:var(--muted);
+  font-family:var(--font-num);font-size:13.5px;font-weight:700;color:var(--muted);
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:background-color .18s,color .18s,border-color .18s;
 }
 .presets button:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
@@ -2476,7 +2496,7 @@ body{font-variant-numeric:tabular-nums}
 .calc-tabs button[aria-selected="true"]{box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px -16px rgba(15,23,42,.45)}
 .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:#E5461A;box-shadow:0 12px 24px -15px rgba(240,74,29,.95),inset 0 1px 0 rgba(255,255,255,.3)}
 .seats{background:linear-gradient(180deg,#F8FAFC,#F1F5F9)}
-.num-field,.presets button,.qty-row,.opt{background:#F8FAFC;border-color:#E2E8F0}
+.num-field,.presets button,.qty-row,.opt,.scale-step{background:#F8FAFC;border-color:#E2E8F0}
 .opt[aria-pressed="true"]{background:var(--brand-soft);box-shadow:inset 0 0 0 1px rgba(255,90,44,.25),0 6px 16px -14px rgba(240,74,29,.7)}
 
 /* result cards */
@@ -2547,7 +2567,7 @@ body{font-variant-numeric:tabular-nums}
   .section.soft{background:linear-gradient(180deg,#0C1322,#0A0F1C)}
   .calc-shell{background:linear-gradient(180deg,#121C2E,#0F1728);border-color:#22304A}
   .calc-tabs{background:#0E1728;border-color:#22304A}
-  .num-field,.presets button,.qty-row,.opt{background:#141F33;border-color:#233149}
+  .num-field,.presets button,.qty-row,.opt,.scale-step{background:#141F33;border-color:#233149}
   .seats{background:linear-gradient(180deg,#131E31,#101927)}
   .str,.res-card,.stat-card,.lead-item,.partner-card,.receipt{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line)}
   .res-card.best{color:var(--ink);border-color:rgba(255,122,77,.42);border-top-color:var(--c,var(--brand));
@@ -3780,7 +3800,8 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
   body.easy-mode .num-field{padding:9px 12px}
   body.easy-mode .num-field input{width:76px;font-size:23px}
   body.easy-mode .num-field span{font-size:15px}
-  body.easy-mode .presets button{min-height:48px;font-size:15.5px;padding:10px 15px}
+  body.easy-mode .presets button{min-height:48px;font-size:15.5px;padding:10px 8px}
+  body.easy-mode .scale-step{width:56px;height:56px;font-size:29px;border-radius:16px}
   body.easy-mode .seat-cap{font-size:15px}
   body.easy-mode .calc-tabs button{min-height:64px;font-size:16.5px;padding:12px 8px}
   body.easy-mode .calc-tabs button .t-sub{font-size:13px}
@@ -5949,7 +5970,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
             </div>
 
             <div class="q-block">
-              <div class="q-label"><span>세대(객실) 수</span><span class="hint">6~200실</span></div>
+              <div class="q-label"><span>세대(객실) 수</span><span class="hint">6~200실 · 1실씩 조절</span></div>
               <div class="scale-head">
                 <p class="scale-value"><span id="scaleValue">12</span><span class="unit">실</span></p>
                 <label class="num-field">
@@ -5957,7 +5978,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
                   <span>실</span>
                 </label>
               </div>
-              <input type="range" id="scale" min="6" max="200" step="1" value="12" aria-label="세대 수 조절">
+              <!-- 2026-12-14 · 슬라이더가 6~200실을 한 폭에 담다 보니 손가락 1mm에 2~4실씩 튀었습니다.
+                   양옆에 1실 미세조절 버튼을 달고, 손잡이 위치는 아래쪽(6~50실)일수록 천천히 움직이도록 완만한 곡선으로 매핑합니다.
+                   (슬라이더 value는 실수가 아니라 0~1000 위치값 — scalePos()/scaleNFromPos()가 변환) -->
+              <div class="scale-slider-wrap">
+                <button type="button" class="scale-step" id="scaleMinus" aria-label="1실 줄이기" aria-controls="scale" title="1실 줄이기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+                <input type="range" id="scale" min="0" max="1000" step="1" value="62" aria-label="세대 수 조절" aria-valuetext="12실">
+                <button type="button" class="scale-step" id="scalePlus" aria-label="1실 늘리기" aria-controls="scale" title="1실 늘리기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5.5 12h13M12 5.5v13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
+              </div>
               <div class="presets" id="presets" role="group" aria-label="세대 수 빠른 선택"></div>
               <p class="seat-cap"><span id="seatMode">1칸 = 1실</span><b id="seatCount">12실</b></p>
               <div class="seats" id="seats" aria-hidden="true"></div>
@@ -9435,13 +9463,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       ],
       phone: [
         { name: "사용 안 함", note: "인터넷·TV만 사용", price: 0 },
+        /* 2026-12-14 사용자 요청 — AI전화를 목록 맨 위로 (화면에는 '사용 안 함'이 나오지 않습니다) */
+        { name: "AI전화 (520s)", note: "무료통화 50분 · 단말 무상", price: 7000 },
         { name: "일반형 (070)", note: "신규 070 인터넷전화 1회선", price: 1000 },
         { name: "고급형 센트릭스", note: "02·070 구내 교환 기능", price: 3000 },
         { name: "IPPBX 내선형", note: "02·070 내선형 1회선", price: 2000 },
         { name: "자유통화3 (520s)", note: "무료통화 25분 · 단말 무상", price: 5000 },
         { name: "자유통화4 (520s)", note: "무료통화 50분 · 단말 무상", price: 6000 },
-        { name: "자유통화6 (520s)", note: "무료통화 100분 · 단말 무상", price: 8000 },
-        { name: "AI전화 (520s)", note: "무료통화 50분 · 단말 무상", price: 7000 }
+        { name: "자유통화6 (520s)", note: "무료통화 100분 · 단말 무상", price: 8000 }
       ],
       wifi: 3000,
       webfax: 3000,
@@ -12949,7 +12978,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   /* ============================================================
      2026-12-14 · [🔄 조건 초기화] — 고객·협력점·본사 모두 같은 버튼
      · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
-     · 소호   : LG U+ 소호 · 첫 상품(100M) 1회선 · TV·전화·결제안심·추가접속·팩스 0
+     · 소호   : LG U+ 소호 · 500M 1회선 · TV·전화·결제안심·추가접속·팩스 0
      ============================================================ */
   var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
 
@@ -12983,7 +13012,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     SOHO_SALES.support = 0;
     SOHO_SALES.touched = false;
     SOHO_SALES.includeSupport = true;
-    resetInetDefault();          /* 첫 상품(100M) 1회선만 */
+    resetInetDefault();          /* 기본 500M 1회선만 */
     buildAllOptions();
     renderSoho();
     if (!silent) toast("소호 견적 조건을 초기화했습니다");
@@ -13159,7 +13188,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     $("seats").appendChild(frag);
   })();
 
-  var PRESETS = [8, 12, 16, 24, 30, 50];
+  /* 자주 찾는 실수 — 2026-12-14 사용자 요청으로 10·20·100실을 넣고 4열 그리드(2줄)로 정돈했습니다 */
+  var PRESETS = [8, 10, 12, 16, 20, 30, 50, 100];
   (function buildPresets() {
     var box = $("presets");
     PRESETS.forEach(function (v) {
@@ -13178,10 +13208,113 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     return Math.min(MAX_N, Math.max(MIN_N, v));
   }
 
+  /* ------------------------------------------------------------
+     세대 수 슬라이더 위치 ↔ 실수 변환 (2026-12-14)
+     6~200실(194칸)을 폰 폭 240px 남짓에 그대로 매핑하면 손가락 1mm에 3실씩 튀어
+     "드래그가 너무 휙휙" 문제가 있었습니다. 그래서 슬라이더 값은 0~1000 위치값으로 두고
+     실제 실수는 아래 구간표로 변환합니다 — 원룸·모텔이 몰려 있는 아래쪽일수록 천천히 움직입니다.
+       · 6~20실   : 약 2.5px당 1실 (기존 1.7px → 약 1.5배 섬세)
+       · 20~60실  : 약 1.7px당 1실 (기존과 같음)
+       · 60~200실 : 약 1.0px당 1실 → 큰 건물은 프리셋(100실)·1실 버튼·직접 입력이 담당
+     ------------------------------------------------------------ */
+  var SCALE_POS_MAX = 1000;
+  var SCALE_CURVE = [[6, 0], [20, 0.145], [60, 0.42], [120, 0.70], [200, 1]];
+  function scalePos(n) {
+    n = clampN(n);
+    for (var i = 1; i < SCALE_CURVE.length; i++) {
+      var a = SCALE_CURVE[i - 1], b = SCALE_CURVE[i];
+      if (n <= b[0] || i === SCALE_CURVE.length - 1) {
+        var t = (n - a[0]) / (b[0] - a[0]);
+        t = Math.max(0, Math.min(1, t));
+        return Math.round(SCALE_POS_MAX * (a[1] + (b[1] - a[1]) * t));
+      }
+    }
+    return SCALE_POS_MAX;
+  }
+  function scaleNFromPos(p) {
+    var f = Number(p) / SCALE_POS_MAX;
+    if (isNaN(f)) f = 0;
+    f = Math.max(0, Math.min(1, f));
+    for (var i = 1; i < SCALE_CURVE.length; i++) {
+      var a = SCALE_CURVE[i - 1], b = SCALE_CURVE[i];
+      if (f <= b[1] || i === SCALE_CURVE.length - 1) {
+        var t = (f - a[1]) / (b[1] - a[1]);
+        t = Math.max(0, Math.min(1, t));
+        return clampN(a[0] + (b[0] - a[0]) * t);
+      }
+    }
+    return MAX_N;
+  }
+
+  /* 값 표시·슬라이더 손잡이·좌석 그림·프리셋·1실 버튼 상태만 가볍게 다시 그립니다 (결과 카드 계산 없음) */
+  function syncScaleUi(writeNum) {
+    var n = MULTI.n;
+    if ($("scaleValue")) $("scaleValue").textContent = String(n);
+    var sl = $("scale");
+    if (sl) {
+      var pos = scalePos(n);
+      if (Number(sl.value) !== pos) sl.value = String(pos);
+      sl.style.setProperty("--p", (pos / SCALE_POS_MAX * 100).toFixed(2) + "%");
+      sl.setAttribute("aria-valuetext", n + "실");
+    }
+    if (writeNum !== false && $("scaleNum")) $("scaleNum").value = String(n);
+    if ($("seatCount")) $("seatCount").textContent = n + "실";
+
+    /* 100실까지는 1칸 = 1실, 100실을 넘으면 1칸 = 2실로 칸 수를 맞춥니다 (200실 상한) */
+    var perCell = Math.max(1, Math.ceil(n / (seatEls.length || CELLS)));
+    var litCells = Math.ceil(n / perCell);
+    for (var i = 0; i < seatEls.length; i++) {
+      seatEls[i].classList.toggle("lit", i < litCells);
+    }
+    if ($("seatMode")) $("seatMode").textContent = (perCell > 1) ? ("1칸 = " + perCell + "실") : "1칸 = 1실";
+    if ($("presets")) {
+      Array.prototype.forEach.call($("presets").children, function (b) {
+        b.setAttribute("aria-pressed", Number(b.getAttribute("data-preset")) === n ? "true" : "false");
+      });
+    }
+    if ($("scaleMinus")) $("scaleMinus").disabled = (n <= MIN_N);
+    if ($("scalePlus")) $("scalePlus").disabled = (n >= MAX_N);
+  }
+
   function setN(v) {
     MULTI.n = clampN(v);
     renderMulti(true);
   }
+
+  /* 미세조절 버튼 — 한 번 톡 = 1실, 길게 누르면 150ms 간격으로 이어서 증감 */
+  function stepN(delta) {
+    var next = clampN(MULTI.n + delta);
+    if (next === MULTI.n) { syncScaleUi(true); return; }
+    setN(next);
+  }
+  function bindScaleStep(btn, delta) {
+    if (!btn) return;
+    var holdTimer = 0, repeatTimer = 0, didRepeat = false;
+    function stopHold() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+      if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = 0; }
+    }
+    btn.addEventListener("pointerdown", function (e) {
+      if (btn.disabled) return;
+      didRepeat = false;
+      stopHold();
+      holdTimer = setTimeout(function () {
+        holdTimer = 0;
+        repeatTimer = setInterval(function () { didRepeat = true; stepN(delta); }, 150);
+      }, 420);
+      if (btn.setPointerCapture && e && e.pointerId != null) { try { btn.setPointerCapture(e.pointerId); } catch (er) {} }
+    });
+    ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function (ev) {
+      btn.addEventListener(ev, stopHold);
+    });
+    /* 길게 눌러 이미 여러 번 올렸다면, 손을 뗄 때 따라오는 click은 한 번 더 더하지 않습니다 */
+    btn.addEventListener("click", function () {
+      if (didRepeat) { didRepeat = false; return; }
+      stepN(delta);
+    });
+  }
+  bindScaleStep($("scaleMinus"), -1);
+  bindScaleStep($("scalePlus"), 1);
 
   function setPressed(selector, attr, value) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), function (b) {
@@ -13719,22 +13852,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     renderMultiExtra(resAll);
     syncCarrierProductUi();
 
-    $("scaleValue").textContent = String(MULTI.n);
-    $("scale").value = String(MULTI.n);
-    $("scale").style.setProperty("--p", (((MULTI.n - MIN_N) / (MAX_N - MIN_N)) * 100).toFixed(2) + "%");
-    if (writeNum !== false) $("scaleNum").value = String(MULTI.n);
-    $("seatCount").textContent = MULTI.n + "실";
-
-    /* 100실까지는 1칸 = 1실, 100실을 넘으면 1칸 = 2실로 칸 수를 맞춥니다 (200실 상한) */
-    var perCell = Math.max(1, Math.ceil(MULTI.n / seatEls.length));
-    var litCells = Math.ceil(MULTI.n / perCell);
-    for (var i = 0; i < seatEls.length; i++) {
-      seatEls[i].classList.toggle("lit", i < litCells);
-    }
-    if ($("seatMode")) $("seatMode").textContent = (perCell > 1) ? ("1칸 = " + perCell + "실") : "1칸 = 1실";
-    Array.prototype.forEach.call($("presets").children, function (b) {
-      b.setAttribute("aria-pressed", Number(b.getAttribute("data-preset")) === MULTI.n ? "true" : "false");
-    });
+    /* 값 표시·슬라이더·좌석·프리셋은 syncScaleUi 한 곳에서만 그립니다 (2026-12-14) */
+    syncScaleUi(writeNum);
 
     setPressed("[data-type]", "data-type", MULTI.type);
     setPressed("[data-speed]", "data-speed", MULTI.speed);
@@ -13824,9 +13943,31 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     });
   });
 
+  /* 슬라이더 — 손잡이와 숫자는 손가락을 따라 즉시 반영하고, 결과 카드는 한 프레임에 한 번만 계산합니다 */
+  var scaleRenderRaf = 0;
+  function scheduleMultiRender() {
+    if (scaleRenderRaf) return;
+    var run = function () { scaleRenderRaf = 0; renderMulti(true); };
+    if (window.requestAnimationFrame) scaleRenderRaf = window.requestAnimationFrame(run);
+    else scaleRenderRaf = setTimeout(run, 16);
+  }
   $("scale").addEventListener("input", function () {
-    MULTI.n = clampN(this.value);
-    renderMulti(true);
+    MULTI.n = scaleNFromPos(this.value);
+    syncScaleUi(true);
+    scheduleMultiRender();
+  });
+  /* 위치값(0~1000) 슬라이더라 방향키 기본 동작은 1실도 못 움직입니다 → 키보드는 실 단위로 직접 처리 */
+  $("scale").addEventListener("keydown", function (e) {
+    var k = e.key, d = 0;
+    if (k === "ArrowRight" || k === "ArrowUp") d = 1;
+    else if (k === "ArrowLeft" || k === "ArrowDown") d = -1;
+    else if (k === "PageUp") d = 10;
+    else if (k === "PageDown") d = -10;
+    else if (k === "Home") { e.preventDefault(); setN(MIN_N); return; }
+    else if (k === "End") { e.preventDefault(); setN(MAX_N); return; }
+    if (!d) return;
+    e.preventDefault();
+    stepN(d);
   });
 
   $("scaleNum").addEventListener("input", function () {
@@ -14288,8 +14429,22 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     SOHO_INET_READY = true;
     SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier);
     var v = SOHO_INET_VIEW.length ? SOHO_INET_VIEW : [0];
-    var want = sohoVerOf() === "office" ? 3 : v[0];
-    pickOnly("inet", (v.indexOf(want) >= 0 ? want : v[0]), 1);
+    pickOnly("inet", sohoDefaultInetIdx(v), 1);
+  }
+
+  /* 2026-12-14 사용자 요청 — 기본 인터넷은 100M가 아니라 500M.
+     소호(SOHO)·기업 오피스넷 모두에서 화면에 보이는 500M 상품 1회선을 체크합니다.
+     (오피스넷은 고정IP가 아니라 유동IP 500M · KT·SK는 각 통신사의 500M 상품) */
+  function sohoDefaultInetIdx(view) {
+    var all = sohoInetListFor(SOHO.carrier);
+    for (var i = 0; i < all.length; i++) {
+      if (view.indexOf(i) < 0) continue;
+      var nm = String((all[i] && all[i].name) || "");
+      if (!/500M/.test(nm)) continue;
+      if (/고정IP/.test(nm) || /\+/.test(nm) || /결제안심/.test(nm) || /사장님안심/.test(nm)) continue;
+      return i;
+    }
+    return view[0];
   }
 
   /* 시작 시 코드 정리 — 협력점·직원·파트너 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
@@ -20400,9 +20555,10 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     {
       pane: "soho", title: "소호·기업 · 기업전화",
       fields: [
-        ["soho.phone.1.price", "일반형 (070)"], ["soho.phone.2.price", "고급형 센트릭스"],
-        ["soho.phone.3.price", "IPPBX 내선형"], ["soho.phone.4.price", "자유통화3"],
-        ["soho.phone.5.price", "자유통화4"], ["soho.phone.6.price", "자유통화6"], ["soho.phone.7.price", "AI전화"]
+        ["soho.phone.1.price", "AI전화"], ["soho.phone.2.price", "일반형 (070)"],
+        ["soho.phone.3.price", "고급형 센트릭스"], ["soho.phone.4.price", "IPPBX 내선형"],
+        ["soho.phone.5.price", "자유통화3"], ["soho.phone.6.price", "자유통화4"],
+        ["soho.phone.7.price", "자유통화6"]
       ]
     },
     {
@@ -27521,7 +27677,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T14:35:00+09:00";
+  var BUILD_VERSION = "2026-12-14T15:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -28641,7 +28797,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     var n = Math.round(num(rooms));
     if (n >= 2) {
       MULTI.n = clampN(n);
-      try { if ($("scale")) $("scale").value = MULTI.n; } catch (e1) {}
+      try { if ($("scale")) $("scale").value = String(scalePos(MULTI.n)); } catch (e1) {}
       try { if ($("scaleNum")) $("scaleNum").value = MULTI.n; } catch (e2) {}
       try { renderMulti(true); } catch (e3) {}
     }
