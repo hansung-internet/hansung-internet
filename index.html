@@ -908,6 +908,22 @@ input[type="range"]::-moz-range-thumb{
   min-width:26px;text-align:center;
   font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--ink);
 }
+/* 기업 다회선 현장 조절 — 회선 수·L2 층장비 대수 (2026-12-14) */
+.bizstep{
+  display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;
+  padding:2px;border-radius:10px;background:var(--surface);border:1px solid var(--surface-line);
+}
+.bizstep button{
+  width:30px;height:30px;border:0;border-radius:8px;cursor:pointer;
+  background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;line-height:1;
+}
+.bizstep button:not(:disabled):active{background:var(--surface-soft)}
+.bizstep button:disabled{opacity:.3;cursor:not-allowed}
+.bizstep output{
+  min-width:30px;text-align:center;
+  font-family:var(--font-num);font-size:13.5px;font-weight:800;color:var(--ink);
+}
+.bizstep output.up{color:#0F7A4D}
 
 /* receipt */
 .receipt{
@@ -5929,6 +5945,29 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
               <div class="seats" id="seats" aria-hidden="true"></div>
             </div>
 
+            <!-- 2026-12-14 · 기업 다회선 현장 조절 — 기본값(1:8 회선 · 회선 2개당 L2 1대)에서
+                 배선·층 구성 때문에 더 필요할 때만 ＋로 올립니다. 회선을 올리면 L2도 같이 오릅니다. 원룸(홈 다회선)에서는 숨김 -->
+            <div class="q-block" id="bizExtraBlock" hidden>
+              <div class="q-label">기업 다회선 장비 조절 <span class="hint">기본값에서 더 넣을 때만 ＋</span></div>
+              <div class="qty-row">
+                <span class="qty-name">인터넷 회선<small id="bizInetBase">기본 2회선 (1:8)</small></span>
+                <div class="bizstep">
+                  <button type="button" id="bizInetDec" aria-label="인터넷 회선 줄이기">−</button>
+                  <output id="bizInetQty">2</output>
+                  <button type="button" id="bizInetInc" aria-label="인터넷 회선 늘리기">＋</button>
+                </div>
+              </div>
+              <div class="qty-row">
+                <span class="qty-name">L2 층장비<small id="bizL2Base">기본 1대 (인터넷 회선 2개당 1대)</small></span>
+                <div class="bizstep">
+                  <button type="button" id="bizL2Dec" aria-label="L2 층장비 줄이기">−</button>
+                  <output id="bizL2Qty">1</output>
+                  <button type="button" id="bizL2Inc" aria-label="L2 층장비 늘리기">＋</button>
+                </div>
+              </div>
+              <p class="contract-note" id="bizExtraNote">인터넷 회선 2개당 L2 1대(홀수는 올림)로 자동 계산됩니다. 회선을 ＋로 늘리면 L2도 같이 오르고, L2만 따로 더 넣을 수도 있습니다.</p>
+            </div>
+
             <div class="q-block">
               <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준</span></div>
               <div class="seg" role="group" aria-label="인터넷 속도">
@@ -9292,7 +9331,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         }
       },
       /* LG U+ 기업 다회선 · 기업 단체형 TV (병원·모텔·호텔·요양병원·기숙사·고시원) — 2026-12 공지 기준 · 부가세 별도
-         인터넷 500M 35,000원/회선(1:8) + 기업 단체형 TV 7,000원/실 + L2 층장비 5,000원/회선 + 4K 셋탑 2,000원/실 */
+         인터넷 500M 35,000원/회선(1:8) + 기업 단체형 TV 7,000원/실 + L2 층장비 5,000원/대 + 4K 셋탑 2,000원/실
+         L2 층장비는 회선 수가 아니라 포트 설계로 뽑습니다 — 인터넷 회선 2개당 1대(홀수는 올림) → 30실 2대 · 55실 4대 */
       lgBiz: {
         inet500: 35000,
         iptv: 7000,
@@ -12879,7 +12919,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
      · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
      · 소호   : LG U+ 소호 · 첫 상품(100M) 1회선 · TV·전화·결제안심·추가접속·팩스 0
      ============================================================ */
-  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new" };
+  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0 };
 
   function resetMultiConditions(silent) {
     Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
@@ -12951,7 +12991,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
      ============================================================ */
   var MIN_N = 6, MAX_N = 100, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new" };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0 };
   function lgGuaranteeInfo() {
     if (lgBizNow()) {
       var perB = 38000;
@@ -12980,6 +13020,26 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
      · 원룸·빌라 → LG 홈 다회선 (원룸 전용)
      · 모텔·호텔·펜션·고시원·오피스텔 → LG 기업 다회선 (보증보험 발행 필수) */
   function lgBizNow() { return MULTI.type !== "rent"; }
+  /* LG 기업 다회선 L2 층장비(24포트) 대수 — 회선 수(L)가 아니라 포트 설계 기준
+     · 24포트 중 인터넷 회선이 쓰는 포트를 빼면 유효 16포트 → 인터넷 회선 2개당 1대, 홀수는 올림
+       (= 16실당 1대와 모든 구간에서 같은 값)
+     · 기본: 30실 = 4회선 → 2대 · 55실 = 7회선 → 4대 · 48실 = 6회선 → 3대 (2026-12-14 사용자 기준)
+     · 회선을 현장에서 ＋로 늘리면 L2 기본 대수도 자동으로 따라 오르고, L2만 따로 더 넣을 수도 있습니다 */
+  function bizBaseLines(rooms) { return Math.max(1, Math.ceil(num(rooms) / 8)); }   /* 1:8 기본 회선 수 */
+  var BIZ_STEP_MAX = 6;
+  function bizExtraOf() {
+    return {
+      inet: Math.max(0, Math.min(BIZ_STEP_MAX, Math.round(num(MULTI.bizInet) || 0))),
+      l2: Math.max(0, Math.min(BIZ_STEP_MAX, Math.round(num(MULTI.bizL2) || 0)))
+    };
+  }
+  /* 기업 다회선 최종 회선 수 = 1:8 기본 + 현장 추가 */
+  function lgBizLineQty(rooms) { return bizBaseLines(rooms) + bizExtraOf().inet; }
+  /* L2 기본 대수 = 최종 회선 수 ÷ 2 (홀수는 올림, 최소 1대) */
+  function bizBaseL2Of(finalLines) { return Math.max(1, Math.ceil(num(finalLines) / 2)); }
+  function bizBaseL2(rooms) { return bizBaseL2Of(lgBizLineQty(rooms)); }
+  /* 최종 L2 대수 = 기본(회선 연동) + 현장 추가 */
+  function l2QtyOf(rooms) { return bizBaseL2(rooms) + bizExtraOf().l2; }
   function lgPlanLabel() {
     return lgBizNow() ? "기업 다회선 · 기업 단체형 TV (보증보험 필수)" : "홈 다회선 · 멀티라인 (원룸·빌라 전용)";
   }
@@ -13064,16 +13124,18 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     var lgInet, lgSupply;
     if (lgBiz) {
       var B = C.lgBiz || {};
-      lgInet = num(B.inet500) * L;
+      var Lg = lgBizLineQty(n);
+      lgInet = num(B.inet500) * Lg;
       var lgIptv = num(B.iptv) * n;
-      var lgL2 = num(B.l2 != null ? B.l2 : 5000) * L;
+      var l2Qty = l2QtyOf(n);
+      var lgL2 = num(B.l2 != null ? B.l2 : 5000) * l2Qty;
       var lgStbBiz = num(B.stb4k != null ? B.stb4k : 2000) * n;
       lgSupply = lgInet + lgIptv + lgL2 + lgStbBiz;
-      lgParts = "기업 인터넷 500M " + L + "회선 · 기업 단체형 TV (IPTV 219ch) " + n + "대 · L2 층장비 " + L + "대 · 4K 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
+      lgParts = "기업 인터넷 500M " + Lg + "회선 · 기업 단체형 TV (IPTV 219ch) " + n + "대 · L2 층장비 " + l2Qty + "대 · 4K 셋탑 " + n + "대 · GIGA Wi-Fi 무상";
       lgNotes = [
         "LG 기업 다회선 (기업 단체형 TV) · 3년 약정 · 공사비·설치비 무상",
         lgBizNote(),
-        "기업 단체형 TV (IPTV 219ch 단일) · L2 층장비 " + fmt(Math.round(num(B.l2 != null ? B.l2 : 5000) * 1.1)) + "원/회선 · 4K 셋탑 " + fmt(Math.round(num(B.stb4k != null ? B.stb4k : 2000) * 1.1)) + "원/실 (부가세 포함)"
+        "기업 단체형 TV (IPTV 219ch 단일) · L2 층장비 " + fmt(Math.round(num(B.l2 != null ? B.l2 : 5000) * 1.1)) + "원/대 (인터넷 회선 2개당 1대 · 24포트) · 4K 셋탑 " + fmt(Math.round(num(B.stb4k != null ? B.stb4k : 2000) * 1.1)) + "원/실 (부가세 포함)"
       ];
       if (MULTI.speed !== "500M") lgNotes.push("선택 속도와 무관하게 500M 기준으로 산정");
       if (Number(t) !== 3) lgNotes.push("기업 다회선은 3년 약정 기준");
@@ -13486,6 +13548,45 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if (isStaff()) syncLeadQuote();
   }
 
+  /* 기업 다회선 현장 조절 스테퍼 — 기본(1:8 회선 수 · 16실당 L2 1대) + 현장 추가분을 함께 표시 */
+  function syncBizExtra() {
+    var blk = $("bizExtraBlock");
+    if (!blk) return;
+    var biz = lgBizNow() && MULTI.contract !== "renew";
+    blk.hidden = !biz;
+    if (!biz) return;
+    var B = (CONFIG.multi && CONFIG.multi.lgBiz) || {};
+    var inetUnit = num(B.inet500 != null ? B.inet500 : 35000);
+    var l2Unit = num(B.l2 != null ? B.l2 : 5000);
+    var ex = bizExtraOf();
+    var baseL = bizBaseLines(MULTI.n), baseL2 = bizBaseL2(MULTI.n);
+    if ($("bizInetQty")) {
+      $("bizInetQty").textContent = String(baseL + ex.inet);
+      $("bizInetQty").className = ex.inet ? "up" : "";
+    }
+    if ($("bizL2Qty")) {
+      $("bizL2Qty").textContent = String(baseL2 + ex.l2);
+      $("bizL2Qty").className = ex.l2 ? "up" : "";
+    }
+    if ($("bizInetBase")) $("bizInetBase").textContent = "기본 " + baseL + "회선 (1:8)" + (ex.inet ? " + " + ex.inet + "회선 추가" : "") + " · " + fmt(inetUnit) + "원/회선";
+    if ($("bizL2Base")) $("bizL2Base").textContent = "기본 " + baseL2 + "대 (회선 " + (baseL + ex.inet) + "개 기준)" + (ex.l2 ? " + " + ex.l2 + "대 추가" : "") + " · " + fmt(l2Unit) + "원/대";
+    if ($("bizInetDec")) $("bizInetDec").disabled = ex.inet <= 0;
+    if ($("bizInetInc")) $("bizInetInc").disabled = ex.inet >= BIZ_STEP_MAX;
+    if ($("bizL2Dec")) $("bizL2Dec").disabled = ex.l2 <= 0;
+    if ($("bizL2Inc")) $("bizL2Inc").disabled = ex.l2 >= BIZ_STEP_MAX;
+    if ($("bizExtraNote")) {
+      if (ex.inet || ex.l2) {
+        var addTxt = [];
+        if (ex.inet) addTxt.push("인터넷 +" + ex.inet + "회선 " + fmt(Math.round(inetUnit * ex.inet * 1.1)) + "원");
+        if (ex.l2) addTxt.push("L2 +" + ex.l2 + "대 " + fmt(Math.round(l2Unit * ex.l2 * 1.1)) + "원");
+        $("bizExtraNote").innerHTML = "현장 추가 반영 — " + addTxt.join(" · ") +
+          " (부가세 포함 월) · 기본값(1:8 회선 · 회선 2개당 L2 1대) 아래로는 내려가지 않습니다.";
+      } else {
+        $("bizExtraNote").innerHTML = "인터넷 회선 2개당 L2 1대(홀수는 올림)로 자동 계산됩니다. 회선을 ＋로 늘리면 L2도 같이 오르고, L2만 따로 더 넣을 수도 있습니다.";
+      }
+    }
+  }
+
   function renderMulti(writeNum) {
     if ($("multiSecurityBlock")) $("multiSecurityBlock").hidden = (MULTI.type === "rent");
     var resAll = calcMultiFull();
@@ -13555,6 +13656,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     setPressed("[data-term]", "data-term", MULTI.term);
     setPressed("[data-grade]", "data-grade", MULTI.grade);
     setPressed("[data-skstb]", "data-skstb", MULTI.skStb);
+    syncBizExtra();
     if ($("skStbBlock")) $("skStbBlock").hidden = (MULTI_CARRIER !== "all" && MULTI_CARRIER !== "sk");
 
     $("liveMulti").textContent = MULTI.contract === "renew"
@@ -13605,6 +13707,19 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     });
   });
 
+  /* 기업 다회선 현장 조절 — 회선·L2 대수를 기본값 위로만 올립니다 (최대 +BIZ_STEP_MAX) */
+  function bizStepTo(kind, dir) {
+    var key = (kind === "inet") ? "bizInet" : "bizL2";
+    var cur = Math.round(num(MULTI[key]) || 0);
+    MULTI[key] = Math.max(0, Math.min(BIZ_STEP_MAX, cur + dir));
+    renderMulti(true);
+  }
+  [["bizInetDec", "inet", -1], ["bizInetInc", "inet", 1], ["bizL2Dec", "l2", -1], ["bizL2Inc", "l2", 1]].forEach(function (t) {
+    var el = $(t[0]);
+    if (!el) return;
+    el.addEventListener("click", function () { bizStepTo(t[1], t[2]); });
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-skstb]"), function (b) {
     b.addEventListener("click", function () {
       var nextStb = b.getAttribute("data-skstb");
@@ -13640,6 +13755,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     res.forEach(function (r) {
       lines.push("- " + r.name + " " + won(r.monthly) + " (부가세 포함) · 객실당 " + won(r.perRoom) +
         (r.install === 0 ? " · 설치비 무상" : " · 설치비 " + won(r.install)));
+      /* LG 기업 다회선은 회선·TV·L2 대수까지 같이 적어야 현장에서 포트 설계를 확인할 수 있습니다 */
+      if (r.lgBiz && r.parts) lines.push("  구성: " + r.parts);
     });
     lines.push("대표번호: " + CONFIG.company.phone);
     return lines.join("\n");
@@ -13680,6 +13797,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       MULTI.term = 3;
       MULTI.grade = "value";
       MULTI.skStb = "";
+      MULTI.bizInet = 0;
+      MULTI.bizL2 = 0;
     } else if (p.tab === "soho") {
       SOHO.carrier = "lg";
       SOHO.ver = "soho";
@@ -14894,9 +15013,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       var B = C.lgBiz || {};
       title = biz ? "1. 멀티라인 기업 상품 (3년 약정)" : "1. 멀티라인 홈 상품 (3년 약정)";
       if (biz) {
-        rows.push(qpDocRow("인터넷", "회선", price(B.inet500), L, "속도: 500M"));
+        rows.push(qpDocRow("인터넷", "회선", price(B.inet500), lgBizLineQty(n), "속도: 500M"));
         rows.push(qpDocRow("기업 단체형 TV", "CH", price(B.iptv), n, "219ch"));
-        rows.push(qpDocRow("L2 층장비", "회선", price(B.l2 != null ? B.l2 : 5000), L, "층장비 임대"));
+        rows.push(qpDocRow("L2 층장비", "대", price(B.l2 != null ? B.l2 : 5000), l2QtyOf(n), "24포트 층장비 임대"));
         rows.push(qpDocRow("4K STB", "STB", price(B.stb4k != null ? B.stb4k : 2000), n, "넷플릭스, 디즈니 등 계정 별도"));
       } else {
         var lgPair = C.lg.tv[MULTI.grade][MULTI.term];
@@ -20036,7 +20155,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       fields: [
         ["multi.lgBiz.inet500", "인터넷 500M (회선당)"],
         ["multi.lgBiz.iptv", "기업 단체형 TV 219ch (실당)"],
-        ["multi.lgBiz.l2", "L2 층장비 임대 (회선당)"],
+        ["multi.lgBiz.l2", "L2 층장비 임대 (대당 · 인터넷 회선 2개당 1대)"],
         ["multi.lgBiz.stb4k", "4K STB (실당)"],
         ["sales.lg.bizCommission", "기업 다회선 수수료 (건당 · 보증보험료 포함)"]
       ]
@@ -27271,7 +27390,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T12:20:00+09:00";
+  var BUILD_VERSION = "2026-12-14T13:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -32636,7 +32755,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     var i500 = (lg.inet && lg.inet["500M"]) || {};
     add("lg", "· LG U+ 홈 다회선 500M — 3년 " + won(i500[3]) + "/회선 · 5년 " + won(i500[5]) + "/회선 (부가세 별도) · TV 실속형 3년 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][0] : 0)) + "/실 · 추가 " + won((lg.tv && lg.tv.value && lg.tv.value[3] ? lg.tv.value[3][1] : 0)) + "/실 · 4K4 셋탑 " + won(num(lg.stb)) + "/실");
     var biz = m.lgBiz || {};
-    add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "/회선 · IPTV " + won(num(biz.iptv)) + "/실 · 4K 셋탑 " + won(num(biz.stb4k)) + "/실 (부가세 별도)");
+    add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "/회선 · IPTV " + won(num(biz.iptv)) + "/실 · L2 층장비 " + won(num(biz.l2)) + "/대 (인터넷 회선 2개당 1대 · 24포트) · 4K 셋탑 " + won(num(biz.stb4k)) + "/실 (부가세 별도)");
     var kt = m.kt || {};
     add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "/회선 · TV 메인 " + won(num(kt.tvMain)) + "/실 · 추가 " + won(num(kt.tvAdd)) + "/실 (30회선↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + " · 객실 Wi-Fi " + won(num(kt.wifi)) + "/실");
     var sk = m.sk || {};
