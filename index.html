@@ -2344,21 +2344,21 @@ body.work-sales #leadList{
 .qd-grid tr.amt th,.qd-grid tr.amt td{border-top:1.4px solid #111827;font-weight:700}
 .qd-grid tr.hl th,.qd-grid tr.hl td{background:#FEF08A;font-weight:800}
 .qd-grid-l th{width:40%}
-/* 우측 공급자 블록 — 위: 공급자(왼쪽 심볼·회사명 ↔ 오른쪽 사업자정보 2단) / 아래: 협력 파트너(영업자, 크게) */
-.qd-prov{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 9px 4px;border-bottom:1px dotted #4B5563;line-height:1.5}
+/* 우측 공급자 블록 — 위: 공급자(왼쪽 심볼·견적왕 ↔ 오른쪽 회사명·사업자번호·대표이·대표번호 4줄) / 아래: 협력 파트너(영업자, 크게) */
+.qd-prov{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 9px;border-bottom:1px dotted #4B5563;line-height:1.5}
 .qd-prov p{margin:0;white-space:nowrap;letter-spacing:-.02em}
-.qd-prov-sup{display:flex;align-items:center;gap:7px;min-width:0}
-.qd-prov-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:0;background:transparent;color:#16171A;line-height:1}
-.qd-prov-mark .gw-mark{width:26px;height:26px}
-.qd-prov-sup .sd{min-width:0}
-.qd-prov-sup p.role{margin:0 0 1.5px;font-size:7.8px;font-weight:800;line-height:1.1;letter-spacing:.2em;color:#6B7280}
-.qd-prov-sup p.nm{font-size:12.2px;font-weight:900;line-height:1.18;letter-spacing:-.03em;color:#111827}
-.qd-prov-sup p.sub{margin-top:1.5px;font-size:8.4px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#4B5563}
-.qd-prov-r{text-align:right;min-width:0}
-.qd-prov p.biz{font-size:9.1px;line-height:15px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
-.qd-prov p.ceo{font-size:9.3px;font-weight:700;letter-spacing:.05em;color:#111827}
-.qd-prov p.tel{font-size:9.3px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
-.qd-seal{display:inline-block;width:22px;height:22px;margin-left:4px;vertical-align:-7px}
+.qd-prov-sup{display:flex;align-items:center;gap:9px;min-width:0}
+.qd-prov-mark{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:0;background:transparent;color:#16171A;line-height:1}
+.qd-prov-mark .gw-mark{width:38px;height:38px}
+.qd-prov-sup .sd{min-width:0;padding-left:1px}
+.qd-prov-sup p.role{margin:0 0 3px;font-size:8.4px;font-weight:800;line-height:1;letter-spacing:.24em;color:#6B7280}
+.qd-prov-sup p.nm{font-size:17.6px;font-weight:900;line-height:1;letter-spacing:-.035em;color:#111827}
+.qd-prov-r{text-align:right;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.qd-prov p.co{margin:0;font-size:10.9px;font-weight:900;line-height:14px;letter-spacing:-.03em;color:#111827}
+.qd-prov p.biz{font-size:9.1px;line-height:14.5px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
+.qd-prov p.ceo{position:relative;padding-right:25px;font-size:9.3px;line-height:14.5px;font-weight:700;letter-spacing:.05em;color:#111827}
+.qd-prov p.tel{font-size:9.3px;line-height:14.5px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
+.qd-seal{position:absolute;right:0;top:50%;display:block;width:20px;height:20px;margin:-10px 0 0}
 .qd-partner{flex:1 1 auto;display:flex;align-items:stretch;min-height:54px}
 .qd-partner .lbl{flex:0 0 17%;display:flex;align-items:center;justify-content:center;border-right:1px dotted #4B5563;font-size:10.6px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.22;padding:2px}
 .qd-partner .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px 6px 5px;min-width:0}
@@ -2436,15 +2436,16 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-title b{font-size:26px;line-height:1.22}
   #quotePrintSheet .qd-info{margin-top:11px}
   #quotePrintSheet .qd-grid th,#quotePrintSheet .qd-grid td{padding:7px 9px;font-size:12.8px}
-  #quotePrintSheet .qd-prov{padding:6px 10px 7px}
-  #quotePrintSheet .qd-prov-sup{gap:9px}
-  #quotePrintSheet .qd-prov-mark,#quotePrintSheet .qd-prov-mark .gw-mark{width:32px;height:32px}
-  #quotePrintSheet .qd-prov-sup p.role{font-size:9.4px}
-  #quotePrintSheet .qd-prov-sup p.nm{font-size:15.5px}
-  #quotePrintSheet .qd-prov-sup p.sub{font-size:10px;margin-top:2px}
-  #quotePrintSheet .qd-prov p.biz{font-size:11.6px;line-height:19px}
-  #quotePrintSheet .qd-prov p.ceo,#quotePrintSheet .qd-prov p.tel{font-size:12px}
-  #quotePrintSheet .qd-seal{width:26px;height:26px;vertical-align:-8px}
+  #quotePrintSheet .qd-prov{padding:5px 10px 6px}
+  #quotePrintSheet .qd-prov-sup{gap:10px}
+  #quotePrintSheet .qd-prov-mark,#quotePrintSheet .qd-prov-mark .gw-mark{width:44px;height:44px}
+  #quotePrintSheet .qd-prov-sup p.role{font-size:9.4px;margin-bottom:3px}
+  #quotePrintSheet .qd-prov-sup p.nm{font-size:19px}
+  #quotePrintSheet .qd-prov p.co{font-size:11.6px;line-height:16.5px;margin:0}
+  #quotePrintSheet .qd-prov p.biz{font-size:11.2px;line-height:16.5px}
+  #quotePrintSheet .qd-prov p.ceo,#quotePrintSheet .qd-prov p.tel{font-size:11.2px;line-height:16.5px}
+  #quotePrintSheet .qd-prov p.ceo{padding-right:30px}
+  #quotePrintSheet .qd-seal{width:23px;height:23px;margin:-11.5px 0 0}
   #quotePrintSheet .qd-partner{min-height:76px}
   #quotePrintSheet .qd-partner .lbl{font-size:13px}
   #quotePrintSheet .qd-partner .body{padding:10px 8px 9px}
@@ -2506,8 +2507,9 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-title b{font-size:21px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-logo{flex:0 0 128px;min-height:42px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-grid th,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-grid td{padding:4px 8px;font-size:10.8px}
-  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov-sup p.nm{font-size:13px}
-  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.biz,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.ceo,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.tel{font-size:10.4px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov-sup p.nm{font-size:16.5px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.co{font-size:11px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.biz,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.ceo,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.tel{font-size:10.4px;line-height:15px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-partner{min-height:62px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-n{font-size:18px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-t{font-size:15.5px}
@@ -16828,10 +16830,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             '<div class="sd">' +
               '<p class="role">공급자</p>' +
               '<p class="nm">견적왕</p>' +
-              '<p class="sub">' + esc(co.name) + "</p>" +
             "</div>" +
           "</div>" +
           '<div class="qd-prov-r">' +
+            '<p class="co">' + esc(co.name) + "</p>" +
             '<p class="biz">사업자번호 ' + esc(co.bizNo) + "</p>" +
             '<p class="ceo">대 표 이 한 성<img class="qd-seal" src="' + QP_SEAL_IMG + '" alt="" width="22" height="22"></p>' +
             '<p class="tel">대표번호: ' + esc(co.phone) + "</p>" +
@@ -29184,7 +29186,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T21:12:00+09:00";
+  var BUILD_VERSION = "2026-12-14T21:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
