@@ -2690,9 +2690,11 @@ body{font-variant-numeric:tabular-nums}
 
 /* stats · ledger · receipt · modals */
 .stat-card{background:#FFFFFF;border-color:rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.03),0 12px 32px -16px rgba(15,23,42,.10)}
-.stat-card.hot{background:linear-gradient(150deg,#111C31,#0B1220);border-color:rgba(255,255,255,.12);color:#E9EEF7}
-.stat-card.hot span{color:#A9B6CB}
-.stat-card.hot b{color:#FF9B78}
+/* 2026-12-14 · 강조 카드(.hot)를 밝은 크림+코랄 톤으로 — 위쪽 다크 대시보드와 아래 흰 콘솔 카드가
+   같은 색으로 뭉쳐 보이지 않게(계약현황 카드가 위 대시보드의 연장처럼 보이던 문제) */
+.stat-card.hot{background:linear-gradient(158deg,#FFF7F1 0%,#FFE6D7 100%);border-color:rgba(255,90,44,.52);color:var(--ink);box-shadow:0 0 0 1.5px rgba(255,90,44,.16),0 12px 26px -20px rgba(255,90,44,.6),inset 0 1px 0 #FFFFFF}
+.stat-card.hot span{color:#B4431F}
+.stat-card.hot b{color:#E0430F}
 .lead-item{background:#FFFFFF;border-color:rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.03),0 10px 26px -18px rgba(15,23,42,.10)}
 .partner-card{background:#FFFFFF;border-color:rgba(15,23,42,.08)}
 .receipt{background:#FFFFFF;border-color:rgba(15,23,42,.08);box-shadow:0 1px 2px rgba(15,23,42,.03),0 12px 32px -16px rgba(15,23,42,.10)}
@@ -2714,7 +2716,9 @@ body{font-variant-numeric:tabular-nums}
   .res-card.best .res-rows{border-top-color:rgba(255,255,255,.1)}
   .res-card.best .res-rows dd{color:#fff}
   .res-card.best .res-badge{box-shadow:0 8px 18px -10px rgba(238,68,19,.55)}
-  .stat-card.hot{background:linear-gradient(150deg,#1A2A46,#0F1728)}
+  .stat-card.hot{background:linear-gradient(150deg,#1A2A46,#0F1728);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .stat-card.hot span{color:#A9B6CB}
+  .stat-card.hot b{color:#FF9B78}
   .btn-outline{background:transparent}
 }
 
@@ -4066,8 +4070,14 @@ body.is-work-mode .callbar{display:none !important}
 body.is-work-mode .aiw{display:none !important}
 body.is-work-mode .live-ticker{display:none !important}
 body.is-work-mode #quote .sec-head{display:none}
-body.is-work-mode #quote{padding:18px 0 46px}
+body.is-work-mode #quote{padding:26px 0 46px}
 body.work-agency #quote{display:none !important}
+/* 2026-12-14 · 위 다크 업무 대시보드와 아래 흰 카드(총괄 관리 콘솔·협력점 도구) 사이를
+   간격 + 띠로 확실히 나눕니다 — 색감 때문에 위아래가 한 덩어리로 보이던 문제 */
+body.is-work-mode #adminPanel,body.is-work-mode #staffArea{box-shadow:inset 0 3px 0 0 var(--brand),var(--shadow-sm)}
+@media (prefers-color-scheme: light){
+  body.is-work-mode #quote{background:linear-gradient(180deg,#DFE5EE 0%,#EDF1F6 16%,#F8FAFC 42%)}
+}
 body.work-admin #calcShell,body.work-admin #presetStrip,body.work-admin #easyAssistBar{display:none !important}
 body.is-work-mode .mode-bar{box-shadow:0 10px 24px -20px rgba(2,6,23,.9)}
 body.is-work-mode .footer{margin-top:0}
@@ -4079,7 +4089,7 @@ body.is-work-mode #quote > .wrap{display:flex;flex-direction:column}
 body.work-sales #staffArea{order:2;margin-top:0}
 body.is-work-mode #presetStrip{order:3;margin-top:14px}
 body.is-work-mode #calcShell{order:4;margin-top:14px}
-body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:0 16px;display:block !important}
+body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:12px 16px 0;display:block !important}
 body.work-admin #staffArea{display:none !important}
 /* 2026.12.13 · 고객용 [내 인터넷 만기일 무료 알림] 카드는 고객 화면 전용입니다.
    협력점·파트너·본사 화면에서는 단 1픽셀도 보이지 않게 막습니다. */
@@ -4370,6 +4380,8 @@ body.is-work-mode #workHead{display:block}
 @media (min-width:720px){ .admin-summary{grid-template-columns:repeat(5,1fr)} }
 .admin-summary .stat-card b{font-size:14px}
 .admin-summary .stat-card small{display:block;font-size:9.4px;font-weight:700;color:var(--muted);margin-top:1px}
+.admin-summary .stat-card.hot small{color:#B4431F}
+@media (prefers-color-scheme: dark){ .admin-summary .stat-card.hot small{color:#FFBFA6} }
 .admin-summary[hidden]{display:none}
 .vol-scroll{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
 .vol-table{min-width:800px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -28948,7 +28960,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T19:22:00+09:00";
+  var BUILD_VERSION = "2026-12-14T19:56:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
