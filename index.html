@@ -5407,9 +5407,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 @media (max-width:520px){
   .aq-bar{padding:10px 11px;border-radius:14px}
   .aq-back{width:100%;justify-content:center}
-  .aq-kinds{flex:1 1 0}
+  .aq-kinds{width:100%;flex:0 0 100%}
   .aq-kind{flex:1 1 0;text-align:center}
-  .aq-notice-btn{flex:1 1 0;text-align:center}
+  .aq-notice-btn{flex:1 1 100%;text-align:center;white-space:nowrap}
   .calc-reset-hint{display:none}
 }
 
@@ -28279,7 +28279,7 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T18:10:00+09:00";
+  var BUILD_VERSION = "2026-12-14T18:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
