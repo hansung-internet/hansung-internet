@@ -5184,6 +5184,57 @@ body.master-on #modeBar{display:none !important}
 .admin-subtabs[hidden]{display:none!important}
 @media (max-width:420px){.admin-cat{font-size:10.8px;padding:9px 4px}.admin-cat .ac-txt{display:none}}
 
+/* ============================================================
+   2026-12-14 · 본사 보드에서 바로 견적서 작성 (협력점 모드로 안 바꾸고)
+   ① 본사 보드 탭바의 금색 [📋 견적서 작성]  ② 계산기 안 [🔄 조건 초기화]
+   ③ 본사 직영 견적 작성 모드 머리말·돌아가기 버튼
+   ============================================================ */
+.admin-cat-quote{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:2px;padding:11px 10px;border-radius:12px;cursor:pointer;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55 55%,#DFA53B);border:1.5px solid #C68D2B;box-shadow:0 14px 28px -20px rgba(180,120,20,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.admin-cat-quote .ac-ico{font-size:14px}
+.admin-cat-quote .ac-tx{white-space:nowrap}
+.admin-cat-quote .ac-n{color:#7A4E00;font-size:10.2px}
+.admin-cat-quote:hover{filter:brightness(1.03)}
+.admin-cat-quote:active{transform:scale(.995)}
+
+/* 본사 퀵 버튼 줄의 첫머리 — 금색 강조 */
+.work-quick button.wq-gold{color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55 55%,#DFA53B);border-color:#C68D2B;font-weight:900;box-shadow:0 10px 22px -16px rgba(180,120,20,.95)}
+.work-quick button.wq-gold:hover{color:#241A06;background:linear-gradient(135deg,#FFF0C4,#F8C766)}
+
+/* 본사 직영 견적 작성 모드 — 본사 보드 대신 계산기를 그 자리에 보여 줍니다 */
+body.work-admin.admin-quote #adminPanel{display:none !important}
+body.work-admin.admin-quote #presetStrip,
+body.work-admin.admin-quote #calcShell{display:block !important}
+body.work-admin.admin-quote #quote{padding-top:8px}
+
+/* 계산기 안 [🔄 조건 초기화] — 고객·협력점·본사 모두 같은 자리 */
+.calc-reset-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:9px 2px 0}
+.calc-reset-row[hidden]{display:none !important}
+.calc-reset-hint{font-size:10.8px;line-height:1.5;color:var(--muted);font-weight:600}
+.calc-reset-btn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:8px 13px;min-height:38px;border-radius:999px;font:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);background:var(--surface);border:1.4px solid var(--surface-line)}
+.calc-reset-btn:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
+.calc-reset-btn:active{transform:scale(.985)}
+
+/* 본사 직영 견적 작성 모드 머리말 · 돌아가기 (플로팅 버튼은 머리말이 화면 위로 사라졌을 때만 띄웁니다 — 내용을 가리지 않게) */
+.aq-bar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:11px 13px;border-radius:16px;color:#F6EFDD;background:radial-gradient(520px 200px at 92% -40%,rgba(243,185,76,.34),transparent 62%),linear-gradient(150deg,#1B2436,#101827 68%,#0B1220);border:1px solid rgba(243,185,76,.42);box-shadow:0 20px 40px -30px rgba(2,6,23,.95)}
+body.admin-quote .aq-bar{display:flex}
+.aq-back{display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex:0 0 auto;padding:9px 13px;min-height:40px;border-radius:11px;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border:1px solid #C68D2B;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.aq-back:hover{filter:brightness(1.03)}
+.aq-tx{min-width:0;flex:1 1 240px}
+.aq-tx b{display:block;font-size:13.2px;font-weight:900;letter-spacing:-.02em;color:#FFFFFF}
+.aq-tx span{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:#B9C6DA}
+.aq-kinds{display:flex;gap:6px;flex-wrap:wrap}
+.aq-kind{cursor:pointer;padding:8px 11px;min-height:36px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:800;color:#E5EDF9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.aq-kind[aria-pressed="true"]{color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border-color:#C68D2B}
+.aq-float{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:none;align-items:center;gap:6px;cursor:pointer;padding:11px 15px;min-height:44px;border-radius:999px;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border:1px solid #C68D2B;box-shadow:0 18px 34px -18px rgba(2,6,23,.75)}
+body.admin-quote .aq-float.is-on{display:inline-flex}
+@media (max-width:520px){
+  .aq-bar{padding:10px 11px;border-radius:14px}
+  .aq-back{width:100%;justify-content:center}
+  .aq-kinds{width:100%}
+  .aq-kind{flex:1 1 0;text-align:center}
+  .calc-reset-hint{display:none}
+}
+
 /* 건수·배지·KPI 카드를 눌렀을 때 그 목록으로 이동 + 잠깐 강조 */
 [data-jump],[data-sum-tab],[data-work-kpi],[data-pkpi],[data-pstage],[data-pbn]{cursor:pointer;touch-action:manipulation}
 .stat-card[role="button"]:active,.stat-card[data-jump]:active,.stat-card[data-pkpi]:active,.stat-card[data-work-kpi]:active{transform:scale(.985)}
@@ -5722,6 +5773,20 @@ body.master-on #modeBar{display:none !important}
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
   <div class="wrap">
+    <!-- 2026-12-14 · 본사 직영 견적 작성 모드 머리말 — 본사 보드에서 [📋 견적서 작성]을 누르면 나타납니다
+         (body.admin-quote 클래스가 붙을 때만 보입니다. 협력점·고객 화면에는 나오지 않습니다) -->
+    <div class="aq-bar" id="adminQuoteBar" aria-label="본사 직영 견적 작성 모드">
+      <button type="button" class="aq-back" id="adminQuoteBack">← 본사 보드로 돌아가기</button>
+      <div class="aq-tx">
+        <b>📋 본사 마스터 견적 작성 모드</b>
+        <span>대표번호 1833-8859 기준 · 발행 한성정보통신 본사 · 부가세 포함 정상 요금 (협력점 수수료는 견적서에 표시되지 않습니다)</span>
+      </div>
+      <div class="aq-kinds" role="group" aria-label="견적 종류 바로 열기">
+        <button type="button" class="aq-kind" data-aq-kind="multi" aria-pressed="true">다회선</button>
+        <button type="button" class="aq-kind" data-aq-kind="soho" aria-pressed="false">소호·기업</button>
+      </div>
+    </div>
+    <button type="button" class="aq-float" id="adminQuoteFloat" aria-label="본사 보드로 돌아가기">← 본사 보드</button>
     <!-- 2026.12.12 · 협력점 업무 탭 — 협력점 모드에서만 보이고, 한 번에 한 화면만 표시합니다(스크롤 점프 없음) -->
     <div class="staff-tabbar" id="staffTabbar" role="tablist" aria-label="협력점 업무 네 가지">
       <button type="button" role="tab" class="stb-btn" data-staff-view="quote" aria-selected="true" aria-controls="calcShell"><em>①</em>견적서 만들기</button>
@@ -5803,6 +5868,13 @@ body.master-on #modeBar{display:none !important}
           CCTV·보안
           <span class="t-sub">에스원·캡스·텔레캅</span>
         </button>
+      </div>
+
+      <!-- 2026-12-14 · [🔄 조건 초기화] — 고객이 이것저것 눌러도 한 번에 처음 상태로.
+           고객·협력점·본사(직영 견적) 화면 모두 같은 자리에서 쓸 수 있습니다. -->
+      <div class="calc-reset-row" id="calcResetRow">
+        <span class="calc-reset-hint">조건이 꼬였을 때 한 번에 처음으로</span>
+        <button type="button" class="calc-reset-btn" id="calcResetBtn" aria-label="견적 조건 초기화">🔄 조건 초기화</button>
       </div>
 
       <!-- ---------- tab 1 : 다회선 3사 비교 ---------- -->
@@ -6705,6 +6777,8 @@ body.master-on #modeBar{display:none !important}
         <button type="button" class="admin-cat" role="tab" data-admin-cat="work" aria-selected="true"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">접수·진행</span><span class="ac-n" id="adminCatN_work"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">👥</span><span class="ac-tx">업체 관리</span><span class="ac-n" id="adminCatN_biz"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">단가·설정</span><span class="ac-n" id="adminCatN_set"></span></button>
+        <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길 -->
+        <button type="button" class="admin-cat admin-cat-quote" id="adminQuoteTab" aria-label="본사 직영 견적서 작성 — 계산기로 바로 갑니다"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적서 작성</span><span class="ac-n">본사 직영 →</span></button>
       </div>
       <div class="admin-tabs admin-subtabs" role="tablist" aria-label="접수·진행" id="adminTabBar" data-admin-cat-group="work">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
@@ -9616,6 +9690,7 @@ body.master-on #modeBar{display:none !important}
     if (name === "soho") renderSoho();
     if (name === "cctv" && typeof renderCctvTab === "function") renderCctvTab();
     if (name === "quick") renderQuick();
+    if (typeof syncCalcResetRow === "function") syncCalcResetRow(name);
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
   }
 
@@ -12304,6 +12379,11 @@ body.master-on #modeBar{display:none !important}
       document.body.classList.toggle("work-sales", m === "sales");
       document.body.classList.toggle("work-agency", m === "agency");
       document.body.classList.toggle("work-admin", m === "admin");
+      /* 2026-12-14 · 본사 직영 견적 모드는 본사 화면에서만 — 다른 화면으로 나가면 계산기를 닫습니다 */
+      if (m !== "admin") {
+        ADMIN_QUOTE = false;
+        document.body.classList.remove("admin-quote");
+      }
       /* 2026.12.13 · 협력점 화면을 떠날 때 탭 상태 클래스(staff-view-*)를 남기지 않습니다 */
       if (m !== "sales") {
         ["quote", "lead", "ledger", "docs"].forEach(function (k) {
@@ -12517,11 +12597,14 @@ body.master-on #modeBar{display:none !important}
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
     ];
     if (MODE === "admin") {
+      /* 2026-12-14 · 본사는 협력점 모드로 안 바꾸고 맨 첫 버튼으로 바로 견적서를 씁니다 */
       if (isSettleScope()) return [
+        ["quote-admin", "📋 견적서 작성"],
         ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"],
         ["expiry", "약정만료"], ["multi", "다회선 단가표"], ["docs", "계약서·구비서류"]
       ];
       return [
+        ["quote-admin", "📋 견적서 작성"],
         ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
       ];
     }
@@ -12532,7 +12615,8 @@ body.master-on #modeBar{display:none !important}
     var box = $("workQuick");
     if (!box) return;
     box.innerHTML = workQuickItems().map(function (x) {
-      return '<button type="button" data-work-act="' + esc(x[0]) + '">' + esc(x[1]) + '</button>';
+      var cls = (x[0] === "quote-admin") ? ' class="wq-gold"' : "";
+      return '<button type="button" data-work-act="' + esc(x[0]) + '"' + cls + '>' + esc(x[1]) + '</button>';
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll("[data-work-act]"), function (b) {
       b.addEventListener("click", function () { workQuickGo(b.getAttribute("data-work-act")); });
@@ -12542,6 +12626,8 @@ body.master-on #modeBar{display:none !important}
   function workQuickGo(act) {
     if (!act) return;
     if (act === "quote") { staffStageGo("quote"); return; }
+    /* 2026-12-14 · 본사 직영 견적 작성 — 협력점 모드로 바꾸지 않고 본사 화면 그대로 계산기로 */
+    if (act === "quote-admin") { adminQuoteOpen(); return; }
     if (MODE === "sales" && (act === "lead" || act === "ledger" || act === "rep" || act === "notice")) {
       setStaffView(staffViewOfTab(act));
       return;
@@ -12699,6 +12785,166 @@ body.master-on #modeBar{display:none !important}
       try { window.location.href = "tel:" + digitsOnly; } catch (e) {}
     }
   }
+
+  /* ============================================================
+     2026-12-14 · 본사 직영 견적 작성 모드
+     본사 마스터로 들어온 화면(#adminPanel)에서 협력점 모드로 바꾸지 않고
+     그 자리에서 계산기를 열어 계산·인쇄·복사하고, [← 본사 보드로 돌아가기]로
+     언제든 본사 총괄 콘솔로 돌아옵니다.
+     · 계산기·견적서 로직은 한 줄도 바꾸지 않습니다(보여 주는 위치만 바뀝니다).
+     · 견적서 발행 주체는 admin 모드라서 자동으로 본사(hq)입니다.
+     ============================================================ */
+  var ADMIN_QUOTE = false;                  /* 본사 직영 견적 모드인지 */
+  var ADMIN_QUOTE_KIND = "multi";           /* 마지막으로 연 계산기 종류 */
+
+  function adminQuoteSetKind(kind) {
+    ADMIN_QUOTE_KIND = (kind === "soho") ? "soho" : "multi";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-aq-kind]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-aq-kind") === ADMIN_QUOTE_KIND ? "true" : "false");
+    });
+  }
+
+  /* 본사 보드→계산기. kind 를 주지 않으면 마지막에 보던 계산기를 엽니다. */
+  function adminQuoteOpen(kind) {
+    if (MODE !== "admin") return false;
+    ADMIN_QUOTE = true;
+    if (document.body && document.body.classList) document.body.classList.add("admin-quote");
+    adminQuoteSetKind(kind || ADMIN_QUOTE_KIND);
+    var k = ADMIN_QUOTE_KIND;
+    /* 화면에 자리를 잰 뒤에 계산기를 그립니다 — 숨은 상태에서 그리면 칸 너비를 0으로 읽습니다 */
+    var draw = function () {
+      try {
+        if (k === "soho") { selectTab("soho"); buildAllOptions(); }
+        else { selectTab("multi"); }
+        renderMulti(true);
+        renderSoho();
+        try { renderSohoCompare(); } catch (eC) {}
+        syncCalcResetRow(k);
+      } catch (eR) {}
+      scrollQuoteIntoView();
+      syncAdminQuoteFloat();
+    };
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(function () { requestAnimationFrame(draw); });
+    } else { draw(); }
+    return true;
+  }
+
+  /* 계산기→본사 보드. jump:false 이면 스크롤은 하지 않습니다(이어서 탭 이동을 할 때). */
+  function adminQuoteClose(opts) {
+    opts = opts || {};
+    var was = ADMIN_QUOTE;
+    ADMIN_QUOTE = false;
+    if (document.body && document.body.classList) document.body.classList.remove("admin-quote");
+    try { syncAdminQuoteFloat(); } catch (eF) {}
+    if (was && MODE === "admin" && opts.jump !== false) {
+      try {
+        var el = $("adminPanel");
+        if (el) scrollAdminBoardIntoView(el);
+        else { try { window.scrollTo(0, 0); } catch (eS) {} }
+      } catch (eJ) {}
+    }
+    return was;
+  }
+
+  /* 계산기 머리말이 고정 상단메뉴에 가리지 않게 그 자리로 내립니다 */
+  function scrollQuoteIntoView() {
+    var el = $("adminQuoteBar") || $("calcShell") || $("quote");
+    if (!el || !el.getBoundingClientRect) return false;
+    var hd = document.querySelector("header.topbar");
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + 10;
+    var top = 0;
+    try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
+    try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
+    return true;
+  }
+
+  /* 본사 직영 견적 모드에서만 — 머리말이 화면 위로 사라지면 플로팅 [← 본사 보드]를 띄웁니다 */
+  function syncAdminQuoteFloat() {
+    var fl = $("adminQuoteFloat"), bar = $("adminQuoteBar");
+    if (!fl) return;
+    var show = false;
+    if (document.body && document.body.classList && document.body.classList.contains("admin-quote") && bar && bar.getBoundingClientRect) {
+      var r = bar.getBoundingClientRect();
+      show = (r.bottom <= 2);
+    }
+    if (fl.classList) fl.classList.toggle("is-on", show);
+  }
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("scroll", function () { try { syncAdminQuoteFloat(); } catch (e) {} }, { passive: true });
+  }
+
+  /* ============================================================
+     2026-12-14 · [🔄 조건 초기화] — 고객·협력점·본사 모두 같은 버튼
+     · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
+     · 소호   : LG U+ 소호 · 첫 상품(100M) 1회선 · TV·전화·결제안심·추가접속·팩스 0
+     ============================================================ */
+  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new" };
+
+  function resetMultiConditions(silent) {
+    Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
+    MULTI_CARRIER = "all";
+    MULTI_EXTRA_OPEN = false;
+    SOHO.multiCctvQty = 0;
+    SOHO.multiCctvBrand = "none";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-multi-carrier]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-multi-carrier") === "all" ? "true" : "false");
+    });
+    try { syncCarrierProductUi(); } catch (e1) {}
+    renderMulti(true);
+    try { renderMultiExtra(calcMultiFull()); } catch (e2) {}
+    if (!silent) toast("다회선 견적 조건을 초기화했습니다");
+    return true;
+  }
+
+  function resetSohoConditions(silent) {
+    SOHO.carrier = "lg";
+    SOHO.ver = "soho";
+    SOHO.payRouter = false;
+    SOHO.extraPcQty = 0;
+    SOHO.faxQty = 0;
+    SOHO.webfaxQty = 0;
+    SOHO.wifiQty = 0;
+    SOHO.tvQtys = {};
+    SOHO.tv = 0;
+    SOHO.phoneQtys = {};
+    SOHO_SALES.support = 0;
+    SOHO_SALES.touched = false;
+    SOHO_SALES.includeSupport = true;
+    resetInetDefault();          /* 첫 상품(100M) 1회선만 */
+    buildAllOptions();
+    renderSoho();
+    if (!silent) toast("소호 견적 조건을 초기화했습니다");
+    return true;
+  }
+
+  /* 지금 보고 있는 계산기(다회선/소호)를 초기화 */
+  function resetActiveCalc() {
+    if ($("paneSoho") && !$("paneSoho").hidden) return resetSohoConditions();
+    return resetMultiConditions();
+  }
+
+  /* CCTV·보안 탭에서는 초기화 줄을 감춥니다 */
+  function syncCalcResetRow(name) {
+    var row = $("calcResetRow");
+    if (!row) return;
+    var tab = name;
+    if (!tab) {
+      var on = document.querySelector(".calc-tabs [data-tab][aria-selected='true']");
+      tab = on ? on.getAttribute("data-tab") : "multi";
+    }
+    row.hidden = (tab !== "multi" && tab !== "soho");
+  }
+
+  /* 버튼 연결 */
+  if ($("adminQuoteTab")) $("adminQuoteTab").addEventListener("click", function () { adminQuoteOpen(); });
+  if ($("adminQuoteBack")) $("adminQuoteBack").addEventListener("click", function () { adminQuoteClose(); });
+  if ($("adminQuoteFloat")) $("adminQuoteFloat").addEventListener("click", function () { adminQuoteClose(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-aq-kind]"), function (b) {
+    b.addEventListener("click", function () { adminQuoteOpen(b.getAttribute("data-aq-kind")); });
+  });
+  if ($("calcResetBtn")) $("calcResetBtn").addEventListener("click", function () { resetActiveCalc(); });
+  syncCalcResetRow("multi");
 
   /* ============================================================
      TAB 1 — 다회선 3사 비교
@@ -24164,6 +24410,8 @@ body.master-on #modeBar{display:none !important}
 
   function selectAdminTab(name, opts) {
     if (!name) name = "leads";
+    /* 2026-12-14 · 본사 직영 견적 모드에서 다른 업무 탭을 누르면 먼저 본사 보드로 돌아갑니다 */
+    if (ADMIN_QUOTE && opts && opts.scroll) { try { adminQuoteClose({ jump: false }); } catch (eAQ) {} }
     if (!adminCan(name)) {
       if (name !== ADMIN_TAB) toast("이 업무는 허용된 권한이 없습니다 · 총괄 관리자에게 요청하세요");
       return false;
@@ -27023,7 +27271,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T13:00:00+09:00";
+  var BUILD_VERSION = "2026-12-14T12:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
