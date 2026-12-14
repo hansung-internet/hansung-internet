@@ -8286,8 +8286,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 견적왕 전담 상담팀"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
-      <label class="lead-field" id="qpSupportField"><span>고객 지원금 (원 · 0이면 별도 상담)</span><input type="number" id="qpSupport" inputmode="numeric" min="0" step="10000" value="0"></label>
-      <label class="lead-field" id="qpSupportPerField" hidden><span>객실당 고객 지원금 (원/실)</span><input type="number" id="qpSupportPerUnit" inputmode="numeric" min="0" step="10000" value="0"></label>
+      <label class="lead-field" id="qpSupportPerField" hidden><span>객실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" value="0"></label>
+      <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" value="0"></label>
       <p class="qp-support-calc wide" id="qpSupportCalc" hidden></p>
     </div>
     <div class="qp-preview-frame"><div id="quotePreview"></div></div>
@@ -8324,6 +8324,44 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function num(v, d) {
     var n = Number(v);
     return isFinite(n) ? n : (d == null ? 0 : d);
+  }
+  /* 금액 입력칸 — 세 자리 콤마(,)
+     · 입력칸에는 3,360,000 처럼 콤마를 넣어 보여 주고,
+       읽을 때는 숫자만 남겨 계산합니다. (콤마 때문에 NaN 이 뜨지 않게) */
+  function digitsOf(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function moneyNum(v) {
+    var d = digitsOf(v);
+    if (!d) return 0;
+    var n = Number(d);
+    return isFinite(n) ? n : 0;
+  }
+  function moneyText(n) {
+    var v = Math.max(0, Math.round(num(n)));
+    return v > 0 ? fmt(v) : "0";
+  }
+  /* 입력칸 값을 콤마 형식으로 다시 쓰고, 커서 위치는 숫자 개수 기준으로 지켜 줍니다 */
+  function formatMoneyInput(el) {
+    if (!el) return;
+    var raw = String(el.value == null ? "" : el.value);
+    var caret = null;
+    try { caret = el.selectionStart; } catch (e) { caret = null; }
+    var digits = digitsOf(raw);
+    var out = digits ? fmt(Number(digits)) : "";
+    if (out === raw) return;
+    var keep = digitsOf(caret == null ? raw : raw.slice(0, caret)).length;
+    el.value = out;
+    if (caret != null) {
+      var pos = 0, seen = 0;
+      while (pos < out.length && seen < keep) {
+        if (/[0-9]/.test(out.charAt(pos))) seen++;
+        pos++;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+  }
+  function setMoneyInput(el, n) {
+    if (!el) return;
+    el.value = moneyText(n);
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function isObj(v) { return !!v && typeof v === "object" && !(v instanceof Array); }
@@ -17109,9 +17147,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
       repPhone: ($("qpRepPhone") && $("qpRepPhone").value.trim()) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
-      support: Math.max(0, Math.round(num($("qpSupport") ? $("qpSupport").value : 0))),
+      support: Math.max(0, Math.round(moneyNum($("qpSupport") ? $("qpSupport").value : 0))),
       supportPerUnit: (rooms > 1 && $("qpSupportPerUnit"))
-        ? Math.max(0, Math.round(num($("qpSupportPerUnit").value)))
+        ? Math.max(0, Math.round(moneyNum($("qpSupportPerUnit").value)))
         : 0,
       rooms: rooms,
       at: qpIssuedAt()
@@ -17134,21 +17172,29 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var rooms = Math.max(0, Math.round(num(QP && QP.rooms)));
     var totalEl = $("qpSupport");
     var perEl = $("qpSupportPerUnit");
-    if (perEl && rooms > 1 && from === "per") {
-      var perIn = Math.max(0, Math.round(num(perEl.value)));
-      if (totalEl) totalEl.value = String(perIn * rooms);
-    } else if (perEl && rooms > 1 && from === "total") {
-      var totIn = Math.max(0, Math.round(num(totalEl ? totalEl.value : 0)));
-      perEl.value = totIn > 0 ? String(Math.round(totIn / rooms)) : "0";
+    var multi = !!(perEl && rooms > 1);
+    if (multi && from === "per") {
+      var perIn = Math.max(0, Math.round(moneyNum(perEl.value)));
+      if (totalEl) totalEl.value = moneyText(perIn * rooms);
+    } else if (multi && from === "total") {
+      var totIn = Math.max(0, Math.round(moneyNum(totalEl ? totalEl.value : 0)));
+      perEl.value = moneyText(totIn > 0 ? Math.round(totIn / rooms) : 0);
     }
-    var total = Math.max(0, Math.round(num(totalEl ? totalEl.value : 0)));
-    var per = rooms > 1 ? Math.max(0, Math.round(num(perEl ? perEl.value : 0))) : 0;
+    /* 콤마 표시 — 입력·자동연동·소호 전환 어느 경우에도 두 칸을 다시 정리합니다 */
+    formatMoneyInput(totalEl);
+    if (multi) formatMoneyInput(perEl);
+    var total = Math.max(0, Math.round(moneyNum(totalEl ? totalEl.value : 0)));
+    var per = multi ? Math.max(0, Math.round(moneyNum(perEl ? perEl.value : 0))) : 0;
     var calc = $("qpSupportCalc");
     if (calc) {
-      if (rooms > 1 && total > 0) {
+      if (multi && total > 0) {
         calc.hidden = false;
         calc.innerHTML = "객실당 <b>" + won(per) + "</b> × " + rooms + "실 = <b>총 " + won(total) + "</b>" +
           (per * rooms !== total ? " <span>(총액 직접입력 · 실당은 반올림)</span>" : "");
+      } else if (!(total > 0)) {
+        /* 0원이면 견적서에는 '별도 상담'으로 인쇄됩니다 (예전 라벨 문구를 이 안내로 옮김) */
+        calc.hidden = false;
+        calc.textContent = "0원이면 견적서에 '별도 상담'으로 표시됩니다";
       } else {
         calc.hidden = true;
       }
@@ -17308,18 +17354,19 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     QP.model = model;
     var support = 0;
     if (src && src.kind === "soho" && SOHO_SALES.touched) support = SOHO_SALES.support;
-    else if ($("leadCustomerFee")) support = num($("leadCustomerFee").value);
+    else if ($("leadCustomerFee")) support = moneyNum($("leadCustomerFee").value);
     if ($("qpTitle")) $("qpTitle").textContent = model.carrier + " 견적서 미리보기";
     if ($("qpRepName")) $("qpRepName").value = qpRepName();
     if ($("qpRepPhone")) $("qpRepPhone").value = qpRepPhone();
     if ($("qpCustomer")) $("qpCustomer").value = qpCustomerName();
-    if ($("qpSupport")) $("qpSupport").value = String(Math.max(0, support));
+    if ($("qpSupport")) setMoneyInput($("qpSupport"), Math.max(0, support));
     QP.rooms = qpRoomsOf(model);
     if ($("qpSupportPerField")) $("qpSupportPerField").hidden = !(QP.rooms > 1);
+    if ($("qpSupportLabel")) $("qpSupportLabel").textContent = QP.rooms > 1 ? "전체 고객 지원금 (원)" : "고객 지원금 (원)";
     if ($("qpSupportPerUnit")) {
-      $("qpSupportPerUnit").value = (QP.rooms > 1 && support > 0)
-        ? String(Math.round(support / QP.rooms))
-        : "0";
+      setMoneyInput($("qpSupportPerUnit"), (QP.rooms > 1 && support > 0)
+        ? Math.round(support / QP.rooms)
+        : 0);
     }
     qpSupportSync("total");
     renderQuotePreview();
@@ -17388,6 +17435,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if ($("qpSupportPerUnit")) $("qpSupportPerUnit").addEventListener("input", function () {
       qpSupportSync("per");
       renderQuotePreview();
+    });
+    /* 붙여넣기·자동완성처럼 input 이벤트가 아닌 경로로 값이 들어와도 콤마를 맞춥니다 */
+    ["qpSupport", "qpSupportPerUnit"].forEach(function (id) {
+      if (!$(id)) return;
+      $(id).addEventListener("blur", function () { formatMoneyInput($(id)); });
+      $(id).addEventListener("change", function () { formatMoneyInput($(id)); });
     });
     if ($("sohoQuotePdf")) $("sohoQuotePdf").addEventListener("click", function () {
       if (!canPrintQuote()) { openConsult(this); return; }
@@ -29131,7 +29184,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T20:46:00+09:00";
+  var BUILD_VERSION = "2026-12-14T21:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
