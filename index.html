@@ -8596,8 +8596,9 @@ body.master-on #modeBar{display:none !important}
     try {
       if (typeof HSDB === "undefined" || !HSDB || HSDB.role !== "partner" || !HSDB.refId) return false;
       var c = normalizeCommission(HSDB.commission || {});
-      if (!commissionHasAny(c)) return false;
       if (typeof PARTNERS === "undefined" || !PARTNERS) return false;
+      /* 본사가 단가를 바꿨거나 기본값으로 되돌렸을 수 있으므로 '서버가 준 값 그대로' 맞춥니다.
+         (빈 값이면 이 기기에 남아 있던 예전 개별 단가를 지워 본사 공통 단가로 돌아갑니다) */
       for (var i = 0; i < PARTNERS.length; i++) {
         if (String(PARTNERS[i].dbId || "") !== "" && String(PARTNERS[i].dbId) === String(HSDB.refId)) {
           PARTNERS[i].customCommission = c;
@@ -13912,6 +13913,10 @@ body.master-on #modeBar{display:none !important}
     var d = sohoData();
     var s = CONFIG.sales.lg || {};
     var so = CONFIG.sales.soho || {};
+    var sfSoho = effFeeOf("soho");
+    var sohoNote = sfSoho.custom
+      ? "협력점 개별 단가 · " + won(num(sfSoho.per)) + "/건 (부가세 별도)"
+      : (so.note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도");
     var support = SOHO_SALES.touched ? Math.max(0, Math.round(num(SOHO_SALES.support))) : 0;
     var net = support > 0 ? Math.max(0, Math.round((d.total * 36 - support) / 36)) : d.total;
 
@@ -13921,12 +13926,9 @@ body.master-on #modeBar{display:none !important}
         "<div><dt>엑셀 지원금</dt><dd>" + esc(s.sohoSupport || "명시 없음") + "</dd></div>" +
         "<div><dt>설치비 기준</dt><dd>" + esc(s.sohoInstall || "") + "</dd></div>" +
         "<div><dt>전화·팩스</dt><dd>3년 약정 시 설치비 면제 · 해지 시 대당 22,000원</dd></div>" +
-        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (function () {
-          var sf = effFeeOf("soho");
-          return (num(sf.per) > 0 ? won(sf.per) : "추후 입력 (본사 확인)") + (sf.custom ? " · 개별 단가" : "");
-        })() + " (부가세 별도)</b></dd></div>" +
+        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (num(sfSoho.per) > 0 ? won(num(sfSoho.per)) : "추후 입력 (본사 확인)") + (sfSoho.custom ? " · 개별 단가" : "") + " (부가세 별도)</b></dd></div>" +
       "</dl>" +
-      '<p class="sp-commission" data-soho-notice>' + esc(so.note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도") + "</p>" +
+      '<p class="sp-commission" data-soho-notice>' + esc(sohoNote) + "</p>" +
       '<div class="sp-box">' +
         '<div class="sp-line"><span>실제 고객 제안 지원금</span><span class="sp-input"><input type="number" min="0" step="10000" value="' +
           support + '" data-soho-support aria-label="소호 제안 지원금"><span>원</span></span></div>' +
@@ -15857,9 +15859,12 @@ body.master-on #modeBar{display:none !important}
       "<br>" + baseLine;
     /* 수수료 문구는 바로 아래 [실제 협력점 지급액] · [수수료 안내] 칸에 한 번만 표시합니다(중복 제거). */
     if ($("leadFeeNotice")) {
-      var warn = q.kind === "soho" || num(fee) <= 0;
+      var efSoho = (q.kind === "soho") ? effFeeOf("soho") : null;
+      var warn = (q.kind === "soho" && !(efSoho && efSoho.custom)) || num(fee) <= 0;
       $("leadFeeNotice").textContent = q.kind === "soho"
-        ? ((CONFIG.sales.soho || {}).note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도")
+        ? ((efSoho && efSoho.custom)
+          ? ("협력점 개별 단가 · " + won(num(efSoho.per)) + "/건 (부가세 별도)")
+          : ((CONFIG.sales.soho || {}).note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도"))
         : (num(fee) <= 0
           ? "SK 수수료는 추후 확인입니다. 본사 문의 후 확정하세요. (부가세 별도)"
           : ((CONFIG.policy || {}).vatNote || "모든 정산 수수료는 부가세 별도입니다").replace(/\s*·\s*기업 다회선은 보증보험료 발급 필수/, ""));
@@ -26661,7 +26666,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T11:55:00+09:00";
+  var BUILD_VERSION = "2026-12-14T12:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
