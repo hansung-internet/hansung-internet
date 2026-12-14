@@ -8483,6 +8483,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     HSDB.tabs = (res.tabs instanceof Array) ? res.tabs : [];
     /* 협력점이면 서버가 그 업체 개별 단가를 함께 돌려줍니다 (hs_login → commission) */
     HSDB.commission = (res.commission && typeof res.commission === "object" && !(res.commission instanceof Array)) ? res.commission : {};
+    /* 2026-12-15 : 본사·마스터(대표님) 기기로 들어온 브라우저는 그 기기의 방문을 로그에 남기지 않습니다 */
+    try { if (HSDB.master || HSDB.role === "admin" || HSDB.role === "admin_settle") localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdmDev) {}
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
         t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
@@ -29186,7 +29188,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T21:25:00+09:00";
+  var BUILD_VERSION = "2026-12-15T08:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -38490,9 +38492,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     evType = evType || "visit";
     if (evType === "visit") {
       try {
+        /* 2026-12-15 : 실제 서비스 주소가 아니면 남기지 않습니다
+           (로컬 파일·localhost·미리보기 주소에서 연 화면은 방문자가 아닙니다) */
+        var hsHost = String((typeof location !== "undefined" && location.hostname) || "").toLowerCase();
+        var hsProto = String((typeof location !== "undefined" && location.protocol) || "").toLowerCase();
+        if (hsProto !== "http:" && hsProto !== "https:") return;
+        if (!/^(www\.)?18338859\.co\.kr$/.test(hsHost)) return;
         if (typeof location !== "undefined" && /[?&](t|test)=/i.test(String(location.search || ""))) return;
         if (typeof navigator !== "undefined" && /bot|crawl|spider|headless|slurp|mediapartners|facebookexternalhit/i.test(String(navigator.userAgent || ""))) return;
-        if ((typeof HSDB !== "undefined" && (HSDB.role === "admin" || HSDB.role === "admin_settle")) || localStorage.getItem("hs_is_admin_device") === "1") return;
+        /* 2026-12-15 : 자동화 도구(Playwright·Puppeteer 등)로 연 화면은 남기지 않습니다 */
+        var hsAuto = false;
+        try { hsAuto = (typeof navigator !== "undefined" && navigator.webdriver === true); } catch (eAw) {}
+        if (!hsAuto) {
+          try { hsAuto = !!(window.__playwright || window.__puppeteer || window.__nightmare || window.callPhantom || window.__selenium_evaluate); } catch (eAw2) {}
+        }
+        if (!hsAuto) {
+          try { hsAuto = !!(document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute("webdriver")); } catch (eAw3) {}
+        }
+        if (hsAuto) return;
+        /* 2026-12-15 : 본사·협력점·파트너로 로그인한 상태의 화면도 방문 로그에 남기지 않습니다 */
+        var hsStaffRole = String((typeof HSDB !== "undefined" && HSDB.role) || "");
+        if ((typeof HSDB !== "undefined" && HSDB.master) || /^(admin|admin_settle|partner|agency|pstaff)$/.test(hsStaffRole) || localStorage.getItem("hs_is_admin_device") === "1") return;
         if (sessionStorage.getItem("hs_visit_logged") === "1") return;
         sessionStorage.setItem("hs_visit_logged", "1");
       } catch (e) {}
