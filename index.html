@@ -5445,8 +5445,93 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
 .an-link-btn{cursor:pointer;padding:8px 12px;min-height:36px;border-radius:999px;font:inherit;font-size:11.4px;font-weight:900;color:var(--ink-2);background:var(--surface);border:1.4px solid var(--surface-line)}
 .an-link-btn:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
 .admin-notice-host .staff-panel{padding-top:0}
+/* 2026-12-14 · 3단 바가 머리말을 대신합니다 — 안내문 화면의 중복 머리말은 감춥니다 */
+body.admin-notice .an-bar{display:none!important}
 .aq-notice-btn{cursor:pointer;padding:8px 12px;min-height:36px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFF3D0,#FFE0A0);border:1px solid #C68D2B}
 .aq-notice-btn:hover{filter:brightness(1.03)}
+
+/* ============================================================
+   2026-12-14 · 본사 보드 "너무 많으면 헷갈려" — 확 낮춘 화면
+   ① 대시보드 퀵버튼 9개 → 4개 (2×2, 두 줄)
+   ② 본사 대분류 탭바의 도구 줄: [견적서 작성]+[개통안내문] → [📋 견적·안내문·계약] 하나
+   ③ 그 버튼 안에서 ①견적서 · ②개통안내문 · ③계약·신청서 3단으로만 오갑니다
+   ============================================================ */
+body.work-admin #workQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+body.work-admin #workQuick button{padding:13px 9px;min-height:48px;border-radius:13px;font-size:12.6px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;justify-content:center}
+@media (max-width:420px){
+  body.work-admin #workQuick button{font-size:11.6px;padding:12px 5px;min-height:46px}
+}
+.admin-tools-row .admin-cat-quote{width:100%}
+
+/* 3단 전환 바 — 지금 단계 화면 맨 위로 옮겨 붙습니다(하나만 존재) */
+.ws-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 10px;border-radius:16px;color:#F6EFDD;background:radial-gradient(520px 200px at 92% -40%,rgba(243,185,76,.32),transparent 62%),linear-gradient(150deg,#1B2436,#101827 68%,#0B1220);border:1px solid rgba(243,185,76,.42);box-shadow:0 20px 40px -30px rgba(2,6,23,.95);position:sticky;top:66px;z-index:40}
+.ws-bar[hidden]{display:none!important}
+.ws-back{display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex:0 0 auto;padding:10px 12px;min-height:44px;border-radius:11px;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border:1px solid #C68D2B;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);white-space:nowrap}
+.ws-back:hover{filter:brightness(1.03)}
+.ws-tabs{display:flex;gap:6px;flex:1 1 260px;min-width:0}
+.ws-tab{flex:1 1 0;min-width:0;cursor:pointer;padding:12px 6px;min-height:46px;border-radius:12px;font:inherit;font-size:13.2px;font-weight:900;letter-spacing:-.02em;color:#E5EDF9;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ws-tab em{font-style:normal;font-family:var(--font-num);font-weight:900;color:#FFE7A8;margin-right:3px}
+.ws-tab[aria-selected="true"]{color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border-color:#C68D2B;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ws-tab[aria-selected="true"] em{color:#7A4E00}
+.ws-tab:active{transform:scale(.99)}
+@media (max-width:560px){
+  .ws-bar{padding:8px;gap:6px;border-radius:14px}
+  .ws-back{flex:1 1 100%;min-height:40px;padding:9px 11px;font-size:11.6px}
+  .ws-tabs{flex:1 1 100%}
+  .ws-tab{font-size:12.2px;padding:11px 3px;min-height:44px}
+  .ws-tab em{margin-right:1px}
+}
+
+/* 3단 바 아래 계산기 종류(다회선/소호) — 무게를 빼고 한 줄로 */
+body.admin-quote #adminQuoteBar.aq-bar{background:var(--surface-soft);border-color:var(--surface-line);color:var(--ink-2);box-shadow:none;padding:7px 8px;border-radius:12px;margin-bottom:10px}
+body.admin-quote #adminQuoteBar .aq-tx{display:none}
+body.admin-quote #adminQuoteBar .aq-kinds{flex:1 1 100%}
+body.admin-quote #adminQuoteBar .aq-kind{flex:1 1 0;min-height:38px;color:var(--ink-2);background:var(--surface);border:1.4px solid var(--surface-line)}
+body.admin-quote #adminQuoteBar .aq-kind[aria-pressed="true"]{color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border-color:#C68D2B}
+
+/* ③ 계약카드 — 휴대폰에서 먼저 입력·버튼이 세로로 서도록 */
+body.admin-contract #adminPanel{padding-top:0}
+@media (max-width:560px){
+  .ws-back{min-height:38px;font-size:11.4px}
+}
+.admin-contract-host[hidden]{display:none!important}
+body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat){display:none !important}
+.ac-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.ac-card{padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ac-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ac-head b{font-size:13px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ac-head span{font-size:10.8px;font-weight:700;color:var(--muted)}
+.ac-sum{font-size:12.2px;line-height:1.6;font-weight:800;color:var(--ink-2);overflow-wrap:anywhere}
+.ac-sum em{font-style:normal;font-family:var(--font-num);font-weight:900;color:var(--brand-strong)}
+.ac-price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ac-pick{cursor:pointer;padding:9px 5px;border-radius:11px;border:1.4px solid var(--surface-line);background:var(--surface-soft);font:inherit;font-size:11.4px;font-weight:900;letter-spacing:-.02em;color:var(--ink-2);line-height:1.35;text-align:center}
+.ac-pick small{display:block;margin-top:2px;font-family:var(--font-num);font-size:10.6px;font-weight:900;color:var(--muted)}
+.ac-pick[aria-pressed="true"]{color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55);border-color:#C68D2B}
+.ac-pick[aria-pressed="true"] small{color:#7A4E00}
+.ac-pick[aria-pressed="true"] *{color:inherit}
+.ac-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.ac-form label{display:flex;flex-direction:column;gap:4px;font-size:10.8px;font-weight:800;color:var(--muted)}
+.ac-form label.wide{grid-column:1 / -1}
+.ac-form input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:13px;color:var(--ink);letter-spacing:0;text-align:left;width:100%}
+.ac-go{grid-column:1 / -1;cursor:pointer;padding:14px 10px;min-height:48px;border-radius:12px;font:inherit;font-size:13.4px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFE7A8,#F3BE55 55%,#DFA53B);border:1px solid #C68D2B;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.ac-go:hover{filter:brightness(1.03)}
+.ac-msg{grid-column:1 / -1;margin:0;font-size:11.4px;font-weight:800;line-height:1.55;color:#0B7A55}
+.ac-msg[data-tone="warn"]{color:#A15C00}
+.ac-docs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:2px}
+.ac-doc{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--surface-line);min-width:0}
+.ac-doc-meta{min-width:0;flex:1 1 auto;overflow:hidden}
+.ac-doc-meta b{display:block;font-size:12px;font-weight:900;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-doc-meta span{display:block;margin-top:1px;font-size:10.4px;font-weight:700;color:var(--muted)}
+@media (max-width:520px){
+  .ac-doc-meta b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+.ac-doc-btn{flex:0 0 auto;cursor:pointer;padding:8px 11px;min-height:36px;border-radius:999px;font:inherit;font-size:11.2px;font-weight:900;color:var(--ink-2);background:var(--surface);border:1.4px solid var(--surface-line);text-decoration:none;display:inline-flex;align-items:center}
+.ac-doc-btn:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
+.ac-empty{font-size:11.4px;font-weight:700;line-height:1.6;color:var(--muted);padding:6px 2px}
+.ac-more{margin-top:8px;cursor:pointer;padding:10px 12px;min-height:40px;border-radius:11px;width:100%;font:inherit;font-size:11.8px;font-weight:900;color:var(--ink-2);background:var(--surface-soft);border:1.4px solid var(--surface-line)}
+@media (max-width:420px){
+  .ac-form{grid-template-columns:1fr}
+}
 
 /* 건수·배지·KPI 카드를 눌렀을 때 그 목록으로 이동 + 잠깐 강조 */
 [data-jump],[data-sum-tab],[data-work-kpi],[data-pkpi],[data-pstage],[data-pbn]{cursor:pointer;touch-action:manipulation}
@@ -5992,17 +6077,24 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
   <div class="wrap">
     <!-- 2026-12-14 · 본사 직영 견적 작성 모드 머리말 — 본사 보드에서 [📋 견적서 작성]을 누르면 나타납니다
          (body.admin-quote 클래스가 붙을 때만 보입니다. 협력점·고객 화면에는 나오지 않습니다) -->
+    <!-- 2026-12-14 · [📋 견적·안내문·계약] 원스톱 — ① 견적서 · ② 개통안내문 · ③ 계약·신청서
+         지금 단계 화면의 맨 위로 옮겨 붙습니다(하나만 존재). [← 본사 보드] 한 번이면 복귀 -->
+    <div class="ws-bar" id="adminWsBar" hidden aria-label="본사 견적·안내문·계약 한 화면">
+      <button type="button" class="ws-back" id="adminWsBack">← 본사 보드</button>
+      <div class="ws-tabs" role="tablist" aria-label="단계 전환">
+        <button type="button" class="ws-tab" role="tab" data-ws-stage="quote" aria-selected="true"><em>①</em>견적서</button>
+        <button type="button" class="ws-tab" role="tab" data-ws-stage="notice" aria-selected="false"><em>②</em>개통안내문</button>
+        <button type="button" class="ws-tab" role="tab" data-ws-stage="contract" aria-selected="false"><em>③</em>계약·신청서</button>
+      </div>
+    </div>
     <div class="aq-bar" id="adminQuoteBar" aria-label="본사 직영 견적 작성 모드">
-      <button type="button" class="aq-back" id="adminQuoteBack">← 본사 보드로 돌아가기</button>
       <div class="aq-tx">
-        <b>📋 본사 마스터 견적 작성 모드</b>
-        <span>대표번호 1833-8859 기준 · 발행 한성정보통신 본사 · 부가세 포함 정상 요금 (협력점 수수료는 견적서에 표시되지 않습니다)</span>
+        <b>📋 본사 직영 견적서</b>
+        <span>발행 한성정보통신 본사 · 부가세 포함 정상 요금</span>
       </div>
       <div class="aq-kinds" role="group" aria-label="견적 종류 바로 열기">
         <button type="button" class="aq-kind" data-aq-kind="multi" aria-pressed="true">다회선</button>
         <button type="button" class="aq-kind" data-aq-kind="soho" aria-pressed="false">소호·기업</button>
-        <!-- 2026-12-14 · 견적을 내다가 그 자리에서 세입자 개통안내문으로 -->
-        <button type="button" class="aq-notice-btn" id="adminQuoteNoticeBtn" aria-label="지금 견적 조건으로 본사 개통안내문 작성">📢 개통안내문 작성</button>
       </div>
     </div>
     <button type="button" class="aq-float" id="adminQuoteFloat" aria-label="본사 보드로 돌아가기">← 본사 보드</button>
@@ -7047,10 +7139,9 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
         <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">👥</span><span class="ac-tx">업체 관리</span><span class="ac-n" id="adminCatN_biz"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">단가·설정</span><span class="ac-n" id="adminCatN_set"></span></button>
         <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길
-             + 견적을 내다가 바로 세입자 개통안내문까지 쓰는 길 -->
+             + 견적을 내다가 바로 세입자 개통안내문·계약까지 → 버튼 두 개를 하나로 합쳤습니다 -->
         <div class="admin-tools-row" role="group" aria-label="본사 직영 도구">
-          <button type="button" class="admin-cat admin-cat-quote" id="adminQuoteTab" aria-label="본사 직영 견적서 작성 — 계산기로 바로 갑니다"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적서 작성</span><span class="ac-n">본사 직영 →</span></button>
-          <button type="button" class="admin-cat admin-cat-notice" id="adminNoticeTab" aria-label="본사 직영 개통안내문 — 세입자 A4 안내문·문자 발송"><span class="ac-ico" aria-hidden="true">📢</span><span class="ac-tx">개통안내문</span><span class="ac-n">견적 연동 →</span></button>
+          <button type="button" class="admin-cat admin-cat-quote" id="adminWsTab" aria-label="본사 직영 견적·개통안내문·계약을 한 화면에서"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적 · 안내문 · 계약</span><span class="ac-n">한 화면에서 →</span></button>
         </div>
       </div>
 
@@ -7058,13 +7149,12 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
            (닫으면 원래 자리로 돌려놓습니다 · 기능은 협력점과 100% 같습니다) -->
       <div class="admin-notice-host" id="adminNoticeHost" hidden aria-label="본사 개통안내문">
         <div class="an-bar">
-          <button type="button" class="aq-back" id="adminNoticeBack">← 본사 보드로 돌아가기</button>
           <div class="aq-tx">
             <b>📢 본사 개통안내문 · 문자 발송</b>
-            <span>본사 직영 건물의 세입자에게 붙일 <strong>A4 안내문</strong>과 <strong>문자</strong>를 여기서 바로 만듭니다 · 대표번호 1833-8859</span>
+            <span>세입자 <strong>A4 안내문</strong>과 <strong>문자</strong>를 여기서 바로 · 대표번호 1833-8859</span>
           </div>
         </div>
-        <p class="an-guide" id="adminNoticeGuide">① 통신사 → ② 건물·설치일 → ③ 연락처 → ④ 호실·연락처 → ⑤ 문자 발송 → ⑥ A4 인쇄 순서로만 누르면 됩니다. 통신사·상품은 지금 견적 조건에서 자동으로 들어오고, 담당자 연락처는 본사 대표번호로 채워집니다.</p>
+        <p class="an-guide" id="adminNoticeGuide">통신사 → 건물·설치일 → 연락처 → 호실 → 문자 → A4 인쇄 순서입니다. 통신사·상품은 견적 조건에서 자동으로 들어옵니다.</p>
         <div class="an-link" id="adminNoticeQuoteLink">
           <span class="an-link-k">📋 견적 연동</span>
           <span class="an-link-tx" id="adminNoticeQuoteText">견적 조건을 확인하고 있습니다…</span>
@@ -7072,6 +7162,11 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
         </div>
       </div>
       <button type="button" class="aq-float" id="adminNoticeFloat" aria-label="본사 보드로 돌아가기">← 본사 보드</button>
+
+      <!-- 2026-12-14 · [📋 견적·안내문·계약] ③ 계약·신청서 — 견적 요약 + 본사 직영 접수 등록 + 통신사 신청서 -->
+      <div class="admin-contract-host" id="adminContractHost" hidden aria-label="본사 계약·신청서">
+        <div id="adminContractBody"></div>
+      </div>
       <div class="admin-tabs admin-subtabs" role="tablist" aria-label="접수·진행" id="adminTabBar" data-admin-cat-group="work">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
@@ -12759,6 +12854,10 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
         /* 2026-12-14 · 본사 개통안내문도 본사 화면에서만 — 나가면 안내문 패널을 원래 자리로 돌려놓습니다 */
         if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (eAN) {} }
         document.body.classList.remove("admin-notice");
+        /* 2026-12-14 · ③ 계약·신청서와 3단 바도 본사 화면에서만 */
+        ADMIN_WS_STAGE = "";
+        if (typeof adminContractRestore === "function") { try { adminContractRestore(); } catch (eAC) {} }
+        if (typeof adminWsBarPark === "function") { try { adminWsBarPark(); } catch (eWP) {} }
       }
       /* 2026.12.13 · 협력점 화면을 떠날 때 탭 상태 클래스(staff-view-*)를 남기지 않습니다 */
       if (m !== "sales") {
@@ -12973,15 +13072,14 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
       ["agency-top", "배정 접수·개통완료"], ["agency-ai", "파트너 AI"], ["agency-call", "정산담당 연결"]
     ];
     if (MODE === "admin") {
-      /* 2026-12-14 · 본사는 협력점 모드로 안 바꾸고 맨 첫 버튼으로 바로 견적서를 씁니다 */
-      if (isSettleScope()) return [
-        ["quote-admin", "📋 견적서 작성"], ["notice-admin", "📢 개통안내문"],
-        ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"],
-        ["expiry", "약정만료"], ["multi", "다회선 단가표"], ["docs", "계약서·구비서류"]
-      ];
+      /* 2026-12-14 · "너무 많으면 헷갈려" — 본사 퀵버튼은 딱 4개(2×2 두 줄)
+         ① 견적·안내문·계약 한 화면  ② 접수·정산  ③ 협력점·파트너  ④ 단가·설정
+         나머지 기능(약정만료·파트너 정산·정책·자료실 등)은 그대로 대분류 탭 안에 있습니다. */
       return [
-        ["quote-admin", "📋 견적서 작성"], ["notice-admin", "📢 개통안내문"],
-        ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
+        ["ws", "📋 견적·안내문·계약"],
+        ["leads", "📊 접수·정산"],
+        ["partners", "🤝 협력점·파트너"],
+        ["multi", "⚙️ 단가·설정"]
       ];
     }
     return [];
@@ -12991,7 +13089,7 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     var box = $("workQuick");
     if (!box) return;
     box.innerHTML = workQuickItems().map(function (x) {
-      var cls = (x[0] === "quote-admin") ? ' class="wq-gold"' : "";
+      var cls = (x[0] === "ws" || x[0] === "quote-admin") ? ' class="wq-gold"' : "";
       return '<button type="button" data-work-act="' + esc(x[0]) + '"' + cls + '>' + esc(x[1]) + '</button>';
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll("[data-work-act]"), function (b) {
@@ -13004,6 +13102,8 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     /* 2026-12-14 · 개통안내문을 열어 둔 상태에서 다른 업무 버튼을 누르면 안내문을 먼저 닫습니다 */
     if (act !== "notice-admin" && typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeClose({ jump: false }); } catch (eAN) {} }
     if (act === "quote") { staffStageGo("quote"); return; }
+    /* 2026-12-14 · 본사 4버튼 첫 번째 — 견적·안내문·계약 3단 원스톱 화면 */
+    if (act === "ws") { adminWsOpen("quote"); return; }
     /* 2026-12-14 · 본사 직영 견적 작성 — 협력점 모드로 바꾸지 않고 본사 화면 그대로 계산기로 */
     if (act === "quote-admin") { adminQuoteOpen(); return; }
     /* 2026-12-14 · 본사 개통안내문 — 본사 화면 그대로 안내문·문자로 */
@@ -13218,6 +13318,11 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     var was = ADMIN_QUOTE;
     ADMIN_QUOTE = false;
     if (document.body && document.body.classList) document.body.classList.remove("admin-quote");
+    /* 2026-12-14 · 3단 원스톱 화면에서 빠져나올 때는 상단 3단 바도 함께 걷어 둡니다 */
+    if (typeof ADMIN_WS_STAGE !== "undefined" && ADMIN_WS_STAGE === "quote") {
+      ADMIN_WS_STAGE = "";
+      try { adminWsBarPark(); } catch (eP) {}
+    }
     try { syncAdminQuoteFloat(); } catch (eF) {}
     if (was && MODE === "admin" && opts.jump !== false) {
       try {
@@ -13231,10 +13336,12 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
 
   /* 계산기 머리말이 고정 상단메뉴에 가리지 않게 그 자리로 내립니다 */
   function scrollQuoteIntoView() {
-    var el = $("adminQuoteBar") || $("calcShell") || $("quote");
+    var el = $("adminWsBar") || $("adminQuoteBar") || $("calcShell") || $("quote");
     if (!el || !el.getBoundingClientRect) return false;
     var hd = document.querySelector("header.topbar");
     var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + 10;
+    /* 3단 바가 머리표로 고정되어 있으면 그 높이만큼 더 내립니다 */
+    if (el && el.id !== "adminWsBar") off += adminWsBarHeight();
     var top = 0;
     try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
     try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
@@ -13480,7 +13587,7 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     var el = $("adminNoticeHost");
     if (!el || !el.getBoundingClientRect) return false;
     var hd = document.querySelector("header.topbar");
-    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + 10;
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + adminWsBarHeight() + 10;
     var top = 0;
     try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
     var jump = function () {
@@ -13495,7 +13602,7 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
   function syncAdminNoticeFloat() {
     var fl = $("adminNoticeFloat"), host = $("adminNoticeHost");
     if (!fl || !host) return;
-    var bar = host.querySelector(".an-bar");
+    var bar = $("adminWsBar") || host.querySelector(".an-bar");
     var show = false;
     if (bar && document.body && document.body.classList && document.body.classList.contains("admin-notice")) {
       var r = bar.getBoundingClientRect();
@@ -13541,6 +13648,10 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     if (panel) panel.hidden = (typeof STAFF_TAB !== "undefined" && STAFF_TAB === "notice") ? false : true;
     if (host) host.hidden = true;
     if (document.body && document.body.classList) document.body.classList.remove("admin-notice");
+    if (typeof ADMIN_WS_STAGE !== "undefined" && ADMIN_WS_STAGE === "notice") {
+      ADMIN_WS_STAGE = "";
+      try { adminWsBarPark(); } catch (eP) {}
+    }
     var fl = $("adminNoticeFloat");
     if (fl && fl.classList) fl.classList.remove("is-on");
     restoreNoticeSalesCopy();
@@ -13570,6 +13681,406 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     var changed = applyNoticeQuoteLink(true);
     toast(changed ? "📋 견적 조건을 안내문에 다시 넣었습니다" : "견적 조건이 이미 안내문에 들어가 있습니다");
   });
+
+  /* ============================================================
+     2026-12-14 · [📋 견적 · 안내문 · 계약] 3단 원스톱 워크스페이스
+     · ① 견적서(계산기) → ② 개통안내문 → ③ 계약·신청서 를 탭 하나로 오갑니다.
+     · 3단 바(#adminWsBar)는 지금 단계 화면의 맨 위로 옮겨 붙습니다(하나만 존재).
+     · [← 본사 보드] 한 번이면 본사 대시보드로 복귀합니다.
+     · ①·②는 기존 화면(계산기·안내문 엔진)을 그대로 쓰고, ③만 새로 그렸습니다.
+       (견적 조건 요약 + 본사 직영 계약 접수 + 통신사 신청서·계약서 다운로드)
+     ============================================================ */
+  var ADMIN_WS_STAGE = "";            /* "" | quote | notice | contract */
+  var WS_BAR_HOME = null;
+  var ADMIN_CONTRACT = false;
+  var AC_FORM = { carrier: "", customer: "", phone: "", address: "", memo: "" };
+
+  function adminWsBarInit() {
+    var bar = $("adminWsBar");
+    if (!bar || WS_BAR_HOME) return;
+    WS_BAR_HOME = { parent: bar.parentNode, next: bar.nextSibling };
+  }
+
+  /* 지금 3단 바 높이(없으면 0) — 스크롤 위치를 잡을 때 머리표에 더합니다 */
+  function adminWsBarHeight() {
+    var bar = $("adminWsBar");
+    if (!bar || bar.hidden || !bar.getBoundingClientRect) return 0;
+    try { return Math.max(0, Math.round(bar.getBoundingClientRect().height) + 8); } catch (e) { return 0; }
+  }
+
+  /* 3단 바를 지금 단계 화면 맨 위로 옮기고, 지금 단계를 진하게 표시 */
+  function adminWsMount(stage) {
+    var bar = $("adminWsBar");
+    if (!bar) return false;
+    adminWsBarInit();
+    bar.hidden = false;
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-ws-stage]"), function (b) {
+      b.setAttribute("aria-selected", b.getAttribute("data-ws-stage") === stage ? "true" : "false");
+    });
+    /* 고정 머리말(66/74px) 바로 아래에 붙습니다 */
+    try {
+      var hd = document.querySelector("header.topbar");
+      var hh = (hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66;
+      bar.style.top = (hh > 0 ? hh : 66) + "px";
+    } catch (eT) {}
+    var host = null;
+    if (stage === "notice") host = $("adminNoticeHost");
+    else if (stage === "contract") host = $("adminContractHost");
+    if (host) {
+      if (bar.parentNode !== host) host.insertBefore(bar, host.firstChild);
+      return true;
+    }
+    if (WS_BAR_HOME && WS_BAR_HOME.parent && bar.parentNode !== WS_BAR_HOME.parent) {
+      if (WS_BAR_HOME.next && WS_BAR_HOME.next.parentNode === WS_BAR_HOME.parent) WS_BAR_HOME.parent.insertBefore(bar, WS_BAR_HOME.next);
+      else WS_BAR_HOME.parent.appendChild(bar);
+    }
+    return true;
+  }
+
+  /* 한 화면(3단) 열기 — stage 를 주지 않으면 ① 견적서 */
+  function adminWsOpen(stage) {
+    if (MODE !== "admin") return false;
+    stage = (stage === "notice" || stage === "contract") ? stage : "quote";
+    ADMIN_WS_STAGE = stage;
+    if (stage === "quote") {
+      if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e1) {} }
+      if (ADMIN_CONTRACT) { try { adminContractRestore(); } catch (e2) {} }
+      adminQuoteOpen();
+      adminWsMount("quote");
+      return true;
+    }
+    if (stage === "notice") {
+      if (ADMIN_CONTRACT) { try { adminContractRestore(); } catch (e3) {} }
+      adminNoticeOpen();
+      adminWsMount("notice");
+      return true;
+    }
+    if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) { try { adminQuoteClose({ jump: false }); } catch (e4) {} }
+    if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e5) {} }
+    adminContractOpen();
+    adminWsMount("contract");
+    return true;
+  }
+
+  /* [← 본사 보드] — 열린 단계를 모두 원래 자리로 돌려놓고 본사 대시보드로 */
+  function adminWsClose() {
+    var was = ADMIN_WS_STAGE;
+    ADMIN_WS_STAGE = "";
+    if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) { try { adminQuoteClose({ jump: false }); } catch (e1) {} }
+    if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e2) {} }
+    try { adminContractRestore(); } catch (e3) {}
+    try { adminWsBarPark(); } catch (e4) {}
+    if (was && MODE === "admin") {
+      try { scrollAdminBoardIntoView($("adminCatBar") || $("adminPanel")); } catch (eS) {}
+    }
+    return !!was;
+  }
+
+  function adminContractOpen() {
+    if (MODE !== "admin") return false;
+    var host = $("adminContractHost");
+    if (!host) return false;
+    ADMIN_CONTRACT = true;
+    if (document.body && document.body.classList) document.body.classList.add("admin-contract");
+    host.hidden = false;
+    renderAdminContract();
+    try { adminContractLoadForms(); } catch (e) {}
+    try { scrollAdminContractIntoView(); } catch (e2) {}
+    return true;
+  }
+
+  function adminContractRestore() {
+    var was = ADMIN_CONTRACT;
+    ADMIN_CONTRACT = false;
+    if (document.body && document.body.classList) document.body.classList.remove("admin-contract");
+    var host = $("adminContractHost");
+    if (host) host.hidden = true;
+    if (typeof ADMIN_WS_STAGE !== "undefined" && ADMIN_WS_STAGE === "contract") {
+      ADMIN_WS_STAGE = "";
+      try { adminWsBarPark(); } catch (eP) {}
+    }
+    return was;
+  }
+
+  /* 3단 바를 원래 자리(견적서 화면 맨 위)로 돌려놓고 감춥니다 */
+  function adminWsBarPark() {
+    var bar = $("adminWsBar");
+    if (!bar) return false;
+    bar.hidden = true;
+    adminWsBarInit();
+    if (WS_BAR_HOME && WS_BAR_HOME.parent) {
+      if (WS_BAR_HOME.next && WS_BAR_HOME.next.parentNode === WS_BAR_HOME.parent) WS_BAR_HOME.parent.insertBefore(bar, WS_BAR_HOME.next);
+      else WS_BAR_HOME.parent.appendChild(bar);
+    }
+    return true;
+  }
+
+  function scrollAdminContractIntoView() {
+    var el = $("adminContractHost");
+    if (!el || !el.getBoundingClientRect) return false;
+    var hd = document.querySelector("header.topbar");
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + adminWsBarHeight() + 10;
+    var top = 0;
+    try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
+    try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
+    return true;
+  }
+
+  /* 서버에 올려 둔 통신사 신청서·계약서 목록 한 번만 불러오기 (읽기만) */
+  function adminContractLoadForms() {
+    try {
+      if (typeof hsdbOn !== "function" || !hsdbOn() || !hsdbHasSession()) return false;
+      if (typeof DG_REMOTE === "undefined" || DG_REMOTE.loading) return false;
+      if (DG_REMOTE.loaded && DG_REMOTE.forms) return false;
+      DG_REMOTE.loading = true;
+      hsdbCall("hs_forms", { p_token: HSDB.token, p_carrier: null, p_product: null, p_join: null }).then(function (res) {
+        DG_REMOTE.forms = (res && res.ok && res.rows) ? res.rows : [];
+        DG_REMOTE.loading = false;
+        DG_REMOTE.loaded = true;
+        try { if (ADMIN_CONTRACT) renderAdminContract(); } catch (e) {}
+      });
+      return true;
+    } catch (e) { try { DG_REMOTE.loading = false; } catch (e2) {} return false; }
+  }
+
+  /* 지금 계산기 조건 = ① 견적서 · ② 안내문 · ③ 계약이 같은 값을 봅니다 */
+  function adminContractQuote() {
+    var kind = "multi";
+    try { kind = noticeQuoteContext().kind === "soho" ? "soho" : "multi"; } catch (e) {}
+    if (kind === "soho") {
+      var d = sohoData();
+      var scKey = (SOHO && SOHO.carrier) ? String(SOHO.carrier) : "lg";
+      if (!/^(lg|kt|sk)$/.test(scKey)) scKey = "lg";
+      var ver = "소호";
+      try { ver = (sohoVerOf() === "office") ? "기업 오피스넷" : "소호(SOHO)"; } catch (e2) {}
+      return { kind: "soho", key: scKey, name: CARRIER_NAME[scKey] || "LG U+", monthly: d.total, install: d.install,
+        rooms: 1, term: 3, detail: ver + " · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : "") };
+    }
+    var res = calcMultiFull() || [];
+    var pick = null;
+    for (var i = 0; i < res.length; i++) { if (res[i].key === AC_FORM.carrier) { pick = res[i]; break; } }
+    if (!pick) for (var j = 0; j < res.length; j++) { if (/^(lg|sk|kt)$/.test(res[j].key)) { pick = res[j]; break; } }
+    if (!pick) pick = { key: "lg", name: "LG U+", monthly: 0, install: 0 };
+    var renew = (MULTI.contract === "renew");
+    return { kind: "multi", key: pick.key, name: pick.name, monthly: pick.monthly, install: pick.install,
+      rooms: MULTI.n, term: MULTI.term, lgBiz: pick.lgBiz === true, renew: renew,
+      detail: TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · " +
+        (pick.lgBiz ? "기업 다회선 · 3년" : (GRADE_LABEL[MULTI.grade] || "") + " · " + MULTI.term + "년") };
+  }
+
+  /* 단가 후보 3개 (LG U+ · KT · SK) — 계약 통신사를 여기서 고릅니다 */
+  function adminContractPrices() {
+    var kind = "multi";
+    try { kind = noticeQuoteContext().kind === "soho" ? "soho" : "multi"; } catch (e) {}
+    if (kind === "soho") {
+      var d = sohoData();
+      var scKey = (SOHO && SOHO.carrier) ? String(SOHO.carrier) : "lg";
+      if (!/^(lg|kt|sk)$/.test(scKey)) scKey = "lg";
+      return [{ key: scKey, name: CARRIER_NAME[scKey] || "LG U+", monthly: d.total, unit: "월" }];
+    }
+    var order = { lg: 0, kt: 1, sk: 2 };
+    return (calcMultiFull() || []).filter(function (r) { return /^(lg|sk|kt)$/.test(r.key); })
+      .sort(function (a, b) { return (order[a.key] != null ? order[a.key] : 9) - (order[b.key] != null ? order[b.key] : 9); })
+      .map(function (r) { return { key: r.key, name: r.name, monthly: r.monthly, unit: "월", blocked: !!r.blocked }; });
+  }
+
+  /* ③ 계약·신청서 화면 그리기 */
+  function renderAdminContract() {
+    var box = $("adminContractBody");
+    if (!box) return false;
+    var ctx = null;
+    try { ctx = noticeQuoteContext(); } catch (e) { ctx = null; }
+    var prices = adminContractPrices();
+    if (!AC_FORM.carrier || !prices.some(function (p) { return p.key === AC_FORM.carrier; })) {
+      AC_FORM.carrier = prices.length ? prices[0].key : "lg";
+    }
+    var q = adminContractQuote();
+    var priceHtml = prices.map(function (p) {
+      return '<button type="button" class="ac-pick" data-ac-carrier="' + esc(p.key) + '" aria-pressed="' +
+        (AC_FORM.carrier === p.key ? "true" : "false") + '">' + esc(p.name) +
+        '<small>' + (p.blocked ? "가입 불가" : fmt(p.monthly) + "원") + "</small></button>";
+    }).join("");
+    var sumParts = [];
+    sumParts.push(esc(q.name) + " · " + esc(q.detail));
+    sumParts.push("월 <em>" + fmt(q.monthly) + "원</em> (부가세 포함)");
+    sumParts.push(q.install === 0 ? "설치비 무상" : (q.install > 0 ? "설치비 " + fmt(q.install) + "원" : "설치비 상담"));
+    var docsAll = adminContractDocs();
+    var docs = docsAll.slice(0, 6);
+    var docHtml = docs.length ? docs.map(function (d) {
+      var btn = d.href
+        ? '<a class="ac-doc-btn" href="' + esc(d.href) + '" target="_blank" rel="noopener"' + (d.fileName ? ' download="' + esc(d.fileName) + '"' : "") + ">열기</a>"
+        : (d.path ? '<button type="button" class="ac-doc-btn" data-ac-doc="' + esc(d.path) + '" data-ac-doc-name="' + esc(d.fileName || d.title) + '">받기</button>' : "");
+      return '<div class="ac-doc"><div class="ac-doc-meta"><b>' + esc(d.title) + "</b><span>" + esc(d.meta) + "</span></div>" + btn + "</div>";
+    }).join("") : '<p class="ac-empty">아직 등록된 신청서가 없습니다. 자료실에서 올리면 여기에 바로 나옵니다.</p>';
+    box.innerHTML = "" +
+      '<div class="ac-wrap">' +
+        '<div class="ac-card">' +
+          '<div class="ac-head"><b>① 견적 조건</b><span>계산기에서 고른 조건 그대로</span></div>' +
+          '<div class="ac-sum">' + sumParts.join(" · ") + "</div>" +
+          '<div class="ac-price" role="group" aria-label="계약 통신사 선택">' + priceHtml + "</div>" +
+          '<p class="ac-msg" id="acQuoteMsg" hidden></p>' +
+        "</div>" +
+        '<div class="ac-card">' +
+          '<div class="ac-head"><b>② 본사 직영 계약 등록</b><span>등록하면 접수·정산 목록에 바로 올라갑니다</span></div>' +
+          '<div class="ac-form">' +
+            '<label>고객명 / 상호 *<input type="text" id="acCustomer" autocomplete="off" placeholder="OO모텔 / 김OO" value="' + esc(AC_FORM.customer) + '"></label>' +
+            '<label>연락처 *<input type="tel" id="acPhone" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" value="' + esc(AC_FORM.phone) + '"></label>' +
+            '<label class="wide">설치 주소<input type="text" id="acAddress" autocomplete="off" placeholder="시·도 / 건물명·호수" value="' + esc(AC_FORM.address) + '"></label>' +
+            '<label class="wide">메모<input type="text" id="acMemo" autocomplete="off" placeholder="현장 조건·설치 희망일" value="' + esc(AC_FORM.memo) + '"></label>' +
+            '<button type="button" class="ac-go" id="acSave">📝 계약 접수 등록</button>' +
+            '<p class="ac-msg" id="acMsg"' + (AC_FORM.msg ? "" : " hidden") + '>' + esc(AC_FORM.msg || "") + "</p>" +
+          "</div>" +
+        "</div>" +
+        '<div class="ac-card">' +
+          '<div class="ac-head"><b>③ 통신사 신청서 · 계약서</b><span>' + docsAll.length + "건</span></div>" +
+          '<div class="ac-docs" id="acDocList">' + docHtml + "</div>" +
+          '<button type="button" class="ac-more" id="acDocsManage">' +
+            (docsAll.length > docs.length ? "자료실에서 전체 " + docsAll.length + "건 보기 →" : "계약서·구비서류 관리 열기 →") +
+          "</button>" +
+        "</div>" +
+      "</div>";
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ac-carrier]"), function (b) {
+      b.addEventListener("click", function () {
+        AC_FORM.carrier = b.getAttribute("data-ac-carrier") || "lg";
+        AC_FORM.msg = "";
+        renderAdminContract();
+      });
+    });
+    ["acCustomer", "acPhone", "acAddress", "acMemo"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener("input", function () {
+        if (id === "acCustomer") AC_FORM.customer = el.value;
+        else if (id === "acPhone") AC_FORM.phone = el.value;
+        else if (id === "acAddress") AC_FORM.address = el.value;
+        else AC_FORM.memo = el.value;
+      });
+    });
+    if ($("acSave")) $("acSave").addEventListener("click", adminContractSave);
+    if ($("acDocsManage")) $("acDocsManage").addEventListener("click", function () {
+      adminWsClose();
+      try { selectAdminTab("docs", { scroll: true }); } catch (e) {}
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-ac-doc]"), function (b) {
+      b.addEventListener("click", function () {
+        try { hsdbOpenFile(b.getAttribute("data-ac-doc"), b.getAttribute("data-ac-doc-name") || "계약서"); } catch (e) {}
+      });
+    });
+    return true;
+  }
+
+  /* ③ 신청서 목록 — 계약할 통신사·상품 순서로 먼저, 이 브라우저 서식 + 서버 서식 */
+  function adminContractDocs() {
+    var q = null;
+    try { q = adminContractQuote(); } catch (e) { q = null; }
+    var wantCar = (q && q.key) ? q.key : "";
+    var wantProd = (q && q.kind === "soho") ? ["soho", "office"] : ["multi"];
+    var out = [];
+    function push(o, car, prod) {
+      if (!o) return;
+      var score = (car === wantCar ? 0 : (car === "all" || !car ? 1 : 2));
+      if (wantProd.indexOf(prod) < 0) score += (prod === "all" ? 1 : 2);
+      o._score = score;
+      out.push(o);
+    }
+    try {
+      (contractDocsOf("all", "all", "all") || []).forEach(function (c) {
+        var href = contractHrefOf(c);
+        if (!href) return;
+        push({ title: c.name, meta: carrierLabelOf(c.carrier) + " · " + productLabelOf(c.product) + " · " + joinLabelOf(c.join), href: href, fileName: c.fileName || "" }, c.carrier, c.product);
+      });
+    } catch (e) {}
+    try {
+      var remote = (typeof DG_REMOTE !== "undefined" && DG_REMOTE.forms) ? DG_REMOTE.forms : [];
+      remote.forEach(function (f) {
+        if (!f || !f.file_path) return;
+        push({ title: f.title || f.file_name || "계약서", meta: carrierLabelOf(f.carrier) + " · " + productLabelOf(f.product) + " · " + joinLabelOf(f.join_type), path: f.file_path, fileName: f.file_name || "" }, f.carrier, f.product);
+      });
+    } catch (e2) {}
+    out.sort(function (a, b) { return (a._score || 0) - (b._score || 0); });
+    return out;
+  }
+
+  /* ② 본사 직영 계약 접수 — 접수·정산 목록에 바로 올립니다(수수료 없음·정산 0원) */
+  function adminContractSave() {
+    var customer = String(AC_FORM.customer || "").trim();
+    var phone = String(AC_FORM.phone || "").trim();
+    var msg = $("acMsg");
+    function warn(t) {
+      AC_FORM.msg = t;
+      if (msg) { msg.hidden = false; msg.setAttribute("data-tone", "warn"); msg.textContent = t; }
+      toast(t);
+    }
+    if (!customer) { warn("고객명 또는 상호를 입력하세요"); if ($("acCustomer")) { try { $("acCustomer").focus(); } catch (e) {} } return false; }
+    if (!phone) { warn("고객 연락처를 입력하세요"); if ($("acPhone")) { try { $("acPhone").focus(); } catch (e) {} } return false; }
+    var q = adminContractQuote();
+    if (!q || !q.monthly) { warn("견적 조건이 비어 있습니다. ① 견적서에서 조건을 먼저 골라 주세요"); return false; }
+    var term = (Number(q.term) === 5) ? 5 : 3;
+    var lead = {
+      id: newLeadId(),
+      at: stampNow(),
+      agentName: "한성정보통신 본사",
+      agentOrg: "본사 직영",
+      agentCode: "",
+      agentId: "",
+      customerName: customer,
+      customerPhone: phone,
+      address: String(AC_FORM.address || "").trim(),
+      memo: String(AC_FORM.memo || "").trim(),
+      carrier: q.name,
+      detail: q.detail,
+      monthly: q.monthly,
+      install: q.install,
+      rooms: q.rooms,
+      fee: 0,
+      baseFee: 0,
+      hqDeduct: 0,
+      hqRate: 0,
+      handling: "direct",
+      handlingLabel: "본사 직영 계약",
+      construction: "none",
+      constructionPay: "agent",
+      constructionFee: 0,
+      customerFee: 0,
+      netFee: 0,
+      taxType: "tax_invoice",
+      taxLabel: "세금계산서 발행",
+      taxAdjust: 0,
+      payout: 0,
+      contract: q.renew ? "renew" : "new",
+      term: term,
+      contractYears: term,
+      contractTermYears: term,
+      guideChecked: true,
+      guideAt: stampNow(),
+      installedAt: "",
+      productGroup: (q.kind === "soho" || q.lgBiz) ? "biz" : "multi",
+      status: "pending"
+    };
+    LEADS.unshift(lead);
+    try { persistLeads(); } catch (e) {}
+    try { renderAdminLeads(); } catch (e2) {}
+    try { renderSettledTicker(); } catch (e3) {}
+    AC_FORM.customer = "";
+    AC_FORM.phone = "";
+    AC_FORM.address = "";
+    AC_FORM.memo = "";
+    AC_FORM.msg = "✅ " + customer + " · " + q.name + " " + q.detail + " · 월 " + fmt(q.monthly) + "원 접수 완료 — 접수·정산 목록에 올렸습니다";
+    renderAdminContract();
+    try { scrollAdminContractIntoView(); } catch (e) {}
+    toast("본사 직영 계약을 접수했습니다");
+    return true;
+  }
+
+  /* 버튼 연결 — 3단 바 · 본사 대분류 탭바의 통합 버튼 */
+  if ($("adminWsTab")) $("adminWsTab").addEventListener("click", function () { adminWsOpen("quote"); });
+  if ($("adminWsBack")) $("adminWsBack").addEventListener("click", function () { adminWsClose(); });
+  Array.prototype.forEach.call(document.querySelectorAll("#adminWsBar [data-ws-stage]"), function (b) {
+    b.addEventListener("click", function () { adminWsOpen(b.getAttribute("data-ws-stage")); });
+  });
+  /* 남은 옛 버튼(있으면)도 같은 곳으로 */
+  if ($("adminQuoteTab")) $("adminQuoteTab").addEventListener("click", function () { adminWsOpen("quote"); });
 
   /* ============================================================
      TAB 1 — 다회선 3사 비교
@@ -28279,7 +28790,7 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T18:25:00+09:00";
+  var BUILD_VERSION = "2026-12-14T18:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -37707,6 +38218,14 @@ body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
       saveDocView: saveDocView,
       isMasterSalesPinAllowed: masterSalesPinAllowed,
       selectAdminTab: selectAdminTab,
+      adminWsOpen: adminWsOpen,
+      adminWsClose: adminWsClose,
+      getAdminWsStage: function () { return ADMIN_WS_STAGE; },
+      renderAdminContract: renderAdminContract,
+      adminContractQuote: adminContractQuote,
+      adminContractSave: adminContractSave,
+      setAdminContractForm: function (o) { Object.keys(o || {}).forEach(function (k) { AC_FORM[k] = o[k]; }); return AC_FORM; },
+      getAdminContractForm: function () { return AC_FORM; },
       importLeads: importLeads,
       getAdminTab: function () { return ADMIN_TAB; },
       openQuote: openQuote,
