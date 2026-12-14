@@ -5407,10 +5407,46 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 @media (max-width:520px){
   .aq-bar{padding:10px 11px;border-radius:14px}
   .aq-back{width:100%;justify-content:center}
-  .aq-kinds{width:100%}
+  .aq-kinds{flex:1 1 0}
   .aq-kind{flex:1 1 0;text-align:center}
+  .aq-notice-btn{flex:1 1 0;text-align:center}
   .calc-reset-hint{display:none}
 }
+
+/* ============================================================
+   2026-12-14 · 본사 보드 [📢 개통안내문] — 본사 직영 견적을 내다가 바로 세입자 안내문
+   ① 본사 보드 탭바의 [📋 견적서 작성] 옆 [📢 개통안내문]
+   ② 본사 직영 견적 모드 머리말의 [📢 개통안내문 작성]
+   ③ body.admin-notice 이면 보드의 다른 칸은 감추고 안내문만 크게 보여 줍니다
+   ============================================================ */
+.admin-tools-row{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.admin-tools-row .admin-cat{flex:1 1 0;margin-top:0}
+.admin-cat-notice{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;cursor:pointer;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;color:#0B1220;background:linear-gradient(135deg,#FFFFFF,#FFF6DC 55%,#FFE7A8);border:1.5px solid #C68D2B;box-shadow:0 14px 28px -22px rgba(180,120,20,.7),inset 0 1px 0 rgba(255,255,255,.9)}
+.admin-cat-notice .ac-ico{font-size:14px}
+.admin-cat-notice .ac-tx{white-space:nowrap}
+.admin-cat-notice .ac-n{color:#7A4E00;font-size:10.2px}
+.admin-cat-notice:hover{filter:brightness(1.02)}
+.admin-cat-notice:active{transform:scale(.995)}
+@media (max-width:560px){
+  .admin-tools-row .admin-cat{padding:10px 6px;font-size:11.4px}
+  .admin-tools-row .ac-n{display:none}
+}
+.admin-notice-host[hidden]{display:none !important}
+body.admin-notice #adminPanel > :not(#adminNoticeHost):not(#adminNoticeFloat){display:none !important}
+body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
+.an-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 13px;border-radius:16px;color:#F6EFDD;background:radial-gradient(520px 200px at 92% -40%,rgba(243,185,76,.34),transparent 62%),linear-gradient(150deg,#1B2436,#101827 68%,#0B1220);border:1px solid rgba(243,185,76,.42);box-shadow:0 20px 40px -30px rgba(2,6,23,.95)}
+.an-bar .aq-tx{min-width:0;flex:1 1 220px}
+.an-bar .aq-tx span strong{display:inline;font-weight:900;font-size:inherit;color:#FFE7A8}
+.an-bar .aq-back{flex:0 0 auto;width:auto;white-space:nowrap}
+.an-guide{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:11.6px;line-height:1.65;font-weight:700;color:#7A4E00;background:#FFF8E6;border:1px solid #F3D9A0}
+.an-link{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.an-link-k{font-size:10.6px;font-weight:900;letter-spacing:.02em;color:var(--brand-strong);background:color-mix(in srgb,var(--brand) 14%,transparent);padding:3px 8px;border-radius:999px}
+.an-link-tx{flex:1 1 200px;font-size:11.6px;line-height:1.55;font-weight:700;color:var(--ink-2)}
+.an-link-btn{cursor:pointer;padding:8px 12px;min-height:36px;border-radius:999px;font:inherit;font-size:11.4px;font-weight:900;color:var(--ink-2);background:var(--surface);border:1.4px solid var(--surface-line)}
+.an-link-btn:hover{color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
+.admin-notice-host .staff-panel{padding-top:0}
+.aq-notice-btn{cursor:pointer;padding:8px 12px;min-height:36px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.02em;color:#241A06;background:linear-gradient(135deg,#FFF3D0,#FFE0A0);border:1px solid #C68D2B}
+.aq-notice-btn:hover{filter:brightness(1.03)}
 
 /* 건수·배지·KPI 카드를 눌렀을 때 그 목록으로 이동 + 잠깐 강조 */
 [data-jump],[data-sum-tab],[data-work-kpi],[data-pkpi],[data-pstage],[data-pbn]{cursor:pointer;touch-action:manipulation}
@@ -5965,6 +6001,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       <div class="aq-kinds" role="group" aria-label="견적 종류 바로 열기">
         <button type="button" class="aq-kind" data-aq-kind="multi" aria-pressed="true">다회선</button>
         <button type="button" class="aq-kind" data-aq-kind="soho" aria-pressed="false">소호·기업</button>
+        <!-- 2026-12-14 · 견적을 내다가 그 자리에서 세입자 개통안내문으로 -->
+        <button type="button" class="aq-notice-btn" id="adminQuoteNoticeBtn" aria-label="지금 견적 조건으로 본사 개통안내문 작성">📢 개통안내문 작성</button>
       </div>
     </div>
     <button type="button" class="aq-float" id="adminQuoteFloat" aria-label="본사 보드로 돌아가기">← 본사 보드</button>
@@ -6753,7 +6791,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       </div>
       <div class="staff-panel" id="staffNotice" hidden>
         <div class="staff-head" style="flex-wrap:wrap;gap:8px">
-          <h3>세입자 안내문 · 문자 발송</h3>
+          <h3 id="noticePanelTitle">세입자 안내문 · 문자 발송</h3>
           <span class="staff-note" id="noticeCarrierNote">LG U+ 기준 · A/S 1644-1774</span>
           <button type="button" class="btn btn-outline btn-sm" id="noticeResetAllBtn" style="margin-left:auto">🔄 안내문 초기화</button>
         </div>
@@ -6792,7 +6830,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         <p class="notice-sub"><i>3</i>개통 안내 및 문의 연락처<span>문자 본문과 A4 안내문 양쪽에 이 번호 하나만 들어갑니다</span></p>
         <div class="notice-box">
           <div class="notice-grid">
-            <label class="lead-field wide"><span>영업자 연락처 <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000 (로그인 시 자동 입력)"></label>
+            <label class="lead-field wide"><span><span id="noticeAgentLabelTx">영업자 연락처</span> <em class="notice-src" id="noticeAgentSrc">자동</em></span><input type="tel" id="noticeAgentPhone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000 (로그인 시 자동 입력)"></label>
           </div>
           <p class="notice-hint" id="noticeContactHint"></p>
         </div>
@@ -6829,7 +6867,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
           </div>
         </div>
 
-        <p class="notice-sub"><i>5</i>문자 발송<span>휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (영업자 본인 휴대폰·요금으로 발송)</span></p>
+        <p class="notice-sub"><i>5</i>문자 발송<span id="noticeSmsSubNote">휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (영업자 본인 휴대폰·요금으로 발송)</span></p>
         <div class="notice-box" style="margin-bottom:8px">
           <label class="notice-chk" style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:13.5px">
             <input type="checkbox" id="noticeSaveOnCheck">
@@ -6863,8 +6901,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         </div>
         <div class="notice-frame" id="noticeFrame"><div class="notice-frame-in" id="noticeSheetBox"></div></div>
 
-        <p class="notice-note">버튼을 누르면 영업자 본인 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. (PC에서 작성한 경우 위 <b>폰으로 이어서 발송 (QR)</b>으로 휴대폰에 바로 옮길 수 있습니다.)</p>
-        <p class="notice-note">입력한 호실·연락처 설정은 이 브라우저에만 저장되며, 발송은 협력점 휴대폰에서 직접 확인 후 진행해 주세요.</p>
+        <p class="notice-note" id="noticeNoteA">버튼을 누르면 영업자 본인 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. (PC에서 작성한 경우 위 <b>폰으로 이어서 발송 (QR)</b>으로 휴대폰에 바로 옮길 수 있습니다.)</p>
+        <p class="notice-note" id="noticeNoteB">입력한 호실·연락처 설정은 이 브라우저에만 저장되며, 발송은 협력점 휴대폰에서 직접 확인 후 진행해 주세요.</p>
         <div class="copy-box" id="noticeCopyBox" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
       </div>
       <div class="role-ai" id="staffAi">
@@ -7008,9 +7046,32 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         <button type="button" class="admin-cat" role="tab" data-admin-cat="work" aria-selected="true"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">접수·진행</span><span class="ac-n" id="adminCatN_work"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">👥</span><span class="ac-tx">업체 관리</span><span class="ac-n" id="adminCatN_biz"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">단가·설정</span><span class="ac-n" id="adminCatN_set"></span></button>
-        <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길 -->
-        <button type="button" class="admin-cat admin-cat-quote" id="adminQuoteTab" aria-label="본사 직영 견적서 작성 — 계산기로 바로 갑니다"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적서 작성</span><span class="ac-n">본사 직영 →</span></button>
+        <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길
+             + 견적을 내다가 바로 세입자 개통안내문까지 쓰는 길 -->
+        <div class="admin-tools-row" role="group" aria-label="본사 직영 도구">
+          <button type="button" class="admin-cat admin-cat-quote" id="adminQuoteTab" aria-label="본사 직영 견적서 작성 — 계산기로 바로 갑니다"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적서 작성</span><span class="ac-n">본사 직영 →</span></button>
+          <button type="button" class="admin-cat admin-cat-notice" id="adminNoticeTab" aria-label="본사 직영 개통안내문 — 세입자 A4 안내문·문자 발송"><span class="ac-ico" aria-hidden="true">📢</span><span class="ac-tx">개통안내문</span><span class="ac-n">견적 연동 →</span></button>
+        </div>
       </div>
+
+      <!-- 2026-12-14 · 본사 개통안내문 — 협력점 보드의 안내문 엔진(#staffNotice)을 이 자리로 옮겨와 보여 줍니다
+           (닫으면 원래 자리로 돌려놓습니다 · 기능은 협력점과 100% 같습니다) -->
+      <div class="admin-notice-host" id="adminNoticeHost" hidden aria-label="본사 개통안내문">
+        <div class="an-bar">
+          <button type="button" class="aq-back" id="adminNoticeBack">← 본사 보드로 돌아가기</button>
+          <div class="aq-tx">
+            <b>📢 본사 개통안내문 · 문자 발송</b>
+            <span>본사 직영 건물의 세입자에게 붙일 <strong>A4 안내문</strong>과 <strong>문자</strong>를 여기서 바로 만듭니다 · 대표번호 1833-8859</span>
+          </div>
+        </div>
+        <p class="an-guide" id="adminNoticeGuide">① 통신사 → ② 건물·설치일 → ③ 연락처 → ④ 호실·연락처 → ⑤ 문자 발송 → ⑥ A4 인쇄 순서로만 누르면 됩니다. 통신사·상품은 지금 견적 조건에서 자동으로 들어오고, 담당자 연락처는 본사 대표번호로 채워집니다.</p>
+        <div class="an-link" id="adminNoticeQuoteLink">
+          <span class="an-link-k">📋 견적 연동</span>
+          <span class="an-link-tx" id="adminNoticeQuoteText">견적 조건을 확인하고 있습니다…</span>
+          <button type="button" class="an-link-btn" id="adminNoticeQuoteApply">견적 조건 다시 적용</button>
+        </div>
+      </div>
+      <button type="button" class="aq-float" id="adminNoticeFloat" aria-label="본사 보드로 돌아가기">← 본사 보드</button>
       <div class="admin-tabs admin-subtabs" role="tablist" aria-label="접수·진행" id="adminTabBar" data-admin-cat-group="work">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
@@ -10586,10 +10647,13 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     return NOTICE_CARRIERS[n.carrier] || NOTICE_CARRIERS.lg;
   }
 
-  function setNoticeCarrier(key) {
+  /* auto=true 이면 견적 조건에서 자동으로 넣은 것 — 사람이 직접 고른 것이 아니므로
+     다음에 견적 조건이 바뀌면 다시 맞춥니다. */
+  function setNoticeCarrier(key, auto) {
     var n = currentNotice();
     if (!NOTICE_CARRIERS[key]) return false;
     n.carrier = key;
+    if (!auto) n.carrierEdited = true;
     persistNotice();
     renderNotice();
     return true;
@@ -10654,6 +10718,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   /* ---------- 연락처 ---------- */
   function noticeAgentDefault() {
     function fmt(v) { return normalizePhone(v) || loosePhone(v) || String(v || "").trim(); }
+    /* 2026-12-14 · 본사 보드 개통안내문은 본사 직영이므로 담당자 연락처 기본값을
+       본사 대표번호로 넣습니다 (개인 휴대폰 번호를 기본값으로 쓰지 않는 2026-12-13 기준 그대로). */
+    if (typeof MODE !== "undefined" && MODE === "admin") return fmt(noticeHqOrCompany());
     if (typeof ACTIVE_REP !== "undefined" && ACTIVE_REP && ACTIVE_REP.phone) return fmt(ACTIVE_REP.phone);
     /* 서버에서 로그인한 계정은 서버가 돌려준 등록 연락처를 씁니다 (이 기기에 명단이 없어도 자동 입력) */
     var ownPhone = "";
@@ -11591,12 +11658,16 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     }
     if ($("noticeContactHint")) {
       var nums = noticeContactList(), hint = $("noticeContactHint");
+      /* 2026-12-14 · 본사 보드에서는 '영업자' 대신 '본사 담당'이라고 쉽게 적습니다 */
+      var who = (typeof MODE !== "undefined" && MODE === "admin") ? "본사 담당" : "영업자";
       if (!nums.length) {
         hint.setAttribute("data-tone", "warn");
-        hint.innerHTML = "연락처가 비어 있습니다. 영업자가 자기 접속코드로 로그인하면 등록된 연락처가 자동으로 들어갑니다. 필요하면 여기에 직접 입력하세요.";
+        hint.innerHTML = (who === "본사 담당")
+          ? "연락처가 비어 있습니다. 본사 담당 연락처를 아래 칸에 직접 입력하세요. (기본값 본사 대표번호 " + esc(noticeHqOrCompany()) + ")"
+          : "연락처가 비어 있습니다. 영업자가 자기 접속코드로 로그인하면 등록된 연락처가 자동으로 들어갑니다. 필요하면 여기에 직접 입력하세요.";
       } else {
         hint.setAttribute("data-tone", "");
-        hint.innerHTML = "문자 본문과 A4 안내문에 <b>" + esc(nums[0].tel) + "</b> 이 영업자 연락처로 들어갑니다.";
+        hint.innerHTML = "문자 본문과 A4 안내문에 <b>" + esc(nums[0].tel) + "</b> 이 " + who + " 연락처로 들어갑니다.";
       }
     }
 
@@ -11604,7 +11675,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     var seqTarget = n.seq ? noticeSeqIndex(n) : -1;
     var editIdx = (typeof window._noticeEditIdx === "number") ? window._noticeEditIdx : -1;
     if (!n.tenants.length) {
-      box.innerHTML = '<p class="notice-empty">호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 문자 본문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
+      box.innerHTML = '<p class="notice-empty">' + noticeAdminRoomLeadText() + '호실과 연락처를 넣고 <b>추가</b>를 누르면, 그 호실용 문자 본문이 채워진 문자 앱을 바로 열 수 있습니다.</p>';
     } else {
       box.innerHTML = n.tenants.map(function (t, i) {
         if (i === editIdx) {
@@ -11792,6 +11863,10 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         toast(t.room + " 을(를) 목록에서 삭제했습니다");
       });
     });
+    /* 2026-12-14 · 본사 보드에서는 위쪽 [📋 견적 연동] 줄의 실 수를 같이 맞춥니다 */
+    if (typeof MODE !== "undefined" && MODE === "admin") {
+      try { renderAdminNoticeQuoteLink(); } catch (eQL) {}
+    }
   }
 
   /* 호실·연락처 목록에 추가 (같은 호실은 연락처 갱신) */
@@ -11910,6 +11985,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
           var n = currentNotice();
           n[key] = String($(fid).value || "");
           if (key === "agentPhone") { n.agentAuto = false; n.agentEdited = true; }
+          /* 사람이 직접 고쳐 쓴 상품 문구는 다음 견적 연동에서 엎어쓰지 않습니다 */
+          if (key === "product") n.productAuto = false;
           persistNotice();
           renderNotice();
         });
@@ -11960,9 +12037,11 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         else if (/헬로비전/.test(pLower)) n.carrierName = "LG헬로비전";
         else if (/딜라이브/.test(pLower)) n.carrierName = "딜라이브";
       }
+      /* 접수 건에서 불러온 통신사·상품은 사람이 직접 정한 것으로 바꿉니다 */
+      n.carrierEdited = true;
       n.building = String(ld.buildingName || ld.name || "").trim() || n.building;
       if (ld.address) n.address = String(ld.address).trim();
-      if (pText) n.product = pText;
+      if (pText) { n.product = pText; n.productAuto = false; }
       if (ld.installDate && /^\d{4}-\d{2}-\d{2}$/.test(String(ld.installDate))) n.date = String(ld.installDate);
       persistNotice();
       renderNotice();
@@ -12677,6 +12756,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       if (m !== "admin") {
         ADMIN_QUOTE = false;
         document.body.classList.remove("admin-quote");
+        /* 2026-12-14 · 본사 개통안내문도 본사 화면에서만 — 나가면 안내문 패널을 원래 자리로 돌려놓습니다 */
+        if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (eAN) {} }
+        document.body.classList.remove("admin-notice");
       }
       /* 2026.12.13 · 협력점 화면을 떠날 때 탭 상태 클래스(staff-view-*)를 남기지 않습니다 */
       if (m !== "sales") {
@@ -12893,12 +12975,12 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if (MODE === "admin") {
       /* 2026-12-14 · 본사는 협력점 모드로 안 바꾸고 맨 첫 버튼으로 바로 견적서를 씁니다 */
       if (isSettleScope()) return [
-        ["quote-admin", "📋 견적서 작성"],
+        ["quote-admin", "📋 견적서 작성"], ["notice-admin", "📢 개통안내문"],
         ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"],
         ["expiry", "약정만료"], ["multi", "다회선 단가표"], ["docs", "계약서·구비서류"]
       ];
       return [
-        ["quote-admin", "📋 견적서 작성"],
+        ["quote-admin", "📋 견적서 작성"], ["notice-admin", "📢 개통안내문"],
         ["leads", "접수·정산"], ["partners", "협력점 관리"], ["upstream", "파트너 정산"], ["expiry", "약정만료"], ["policy", "정책·보안"], ["multi", "다회선 단가표"], ["soho", "소호 단가표"]
       ];
     }
@@ -12919,9 +13001,13 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 
   function workQuickGo(act) {
     if (!act) return;
+    /* 2026-12-14 · 개통안내문을 열어 둔 상태에서 다른 업무 버튼을 누르면 안내문을 먼저 닫습니다 */
+    if (act !== "notice-admin" && typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeClose({ jump: false }); } catch (eAN) {} }
     if (act === "quote") { staffStageGo("quote"); return; }
     /* 2026-12-14 · 본사 직영 견적 작성 — 협력점 모드로 바꾸지 않고 본사 화면 그대로 계산기로 */
     if (act === "quote-admin") { adminQuoteOpen(); return; }
+    /* 2026-12-14 · 본사 개통안내문 — 본사 화면 그대로 안내문·문자로 */
+    if (act === "notice-admin") { adminNoticeOpen(); return; }
     if (MODE === "sales" && (act === "lead" || act === "ledger" || act === "rep" || act === "notice")) {
       setStaffView(staffViewOfTab(act));
       return;
@@ -13101,6 +13187,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   /* 본사 보드→계산기. kind 를 주지 않으면 마지막에 보던 계산기를 엽니다. */
   function adminQuoteOpen(kind) {
     if (MODE !== "admin") return false;
+    /* 개통안내문을 열어 둔 상태에서 견적서를 누르면 안내문은 원래 자리로 돌려놓습니다 */
+    if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (eAN) {} }
     ADMIN_QUOTE = true;
     if (document.body && document.body.classList) document.body.classList.add("admin-quote");
     adminQuoteSetKind(kind || ADMIN_QUOTE_KIND);
@@ -13239,6 +13327,249 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   });
   if ($("calcResetBtn")) $("calcResetBtn").addEventListener("click", function () { resetActiveCalc(); });
   syncCalcResetRow("multi");
+
+  /* ============================================================
+     2026-12-14 · 본사 보드 [📢 개통안내문]
+     본사 직영 견적을 내다가 그 자리에서 세입자 개통안내문(A4 부착용·문자)을 씁니다.
+     · 안내문 엔진은 협력점 보드의 것(#staffNotice)을 그대로 재사용합니다 —
+       화면(DOM)만 본사 보드 안(#adminNoticeHost)으로 옮겨 보여 주고, 닫으면
+       원래 자리(#staffArea)로 그대로 돌려놓습니다. 기능은 한 줄도 줄이지 않습니다.
+       (미리보기 · 인쇄/PDF · PNG 저장 · 문자 발송 · 접수 불러오기 · 건물 저장)
+     · 견적 연동 : 지금 계산기의 통신사·속도·실 수를 안내문 기본값에 반영합니다.
+     · 담당자 연락처 기본값은 본사 대표번호 1833-8859 (직접 고쳐 쓸 수 있습니다).
+     ============================================================ */
+  var ADMIN_NOTICE = false;
+  var NOTICE_HOME = null;   /* 안내문 패널을 돌려놓을 자리 {parent, next} */
+
+  function adminNoticeCarrierLabel(key) {
+    var map = { lg: "LG U+", kt: "KT", sk: "SK브로드밴드", sky: "KT스카이라이프", hello: "LG헬로비전" };
+    return map[key] || "";
+  }
+
+  /* 지금 계산기(다회선·소호)의 조건을 안내문 기본값으로 바꿔 쓸 수 있게 뽑아냅니다.
+     — 금액은 넣지 않습니다(안내문은 요금을 말하지 않습니다). */
+  function noticeQuoteContext() {
+    var sohoPane = $("paneSoho"), multiPane = $("paneMulti");
+    var kind = (typeof ADMIN_QUOTE_KIND !== "undefined" && ADMIN_QUOTE_KIND === "soho") ? "soho" : "multi";
+    if (sohoPane && multiPane) {
+      var sohoOn = !sohoPane.hidden, multiOn = !multiPane.hidden;
+      if (sohoOn && !multiOn) kind = "soho";
+      else if (multiOn && !sohoOn) kind = "multi";
+    }
+
+    if (kind === "soho") {
+      var scKey = "lg", scName = "", scLines = 0, scTv = 0, scWifi = 0;
+      try { scKey = (typeof SOHO !== "undefined" && SOHO.carrier) ? String(SOHO.carrier) : "lg"; } catch (eS0) { scKey = "lg"; }
+      if (!/^(lg|kt|sk)$/.test(scKey)) scKey = "lg";
+      try {
+        var inetRows = (typeof pickRowsOf === "function") ? pickRowsOf("inet") : [];
+        if (inetRows.length) {
+          scName = String(inetRows[0].item.name || "");
+          scLines = inetRows.reduce(function (a, x) { return a + num(x.qty); }, 0);
+        }
+      } catch (eS1) {}
+      try { scTv = (typeof pickTotalQty === "function") ? num(pickTotalQty("tv")) : 0; } catch (eS2) { scTv = 0; }
+      try { scWifi = num(SOHO.wifiQty); } catch (eS3) { scWifi = 0; }
+      var scProduct = scName ? scName + " 인터넷" : "";
+      if (scTv > 0) scProduct += (scProduct ? ", " : "") + "TV " + scTv + "대";
+      if (scWifi > 0) scProduct += (scProduct ? ", " : "") + "WIFI";
+      var scVer = "소호";
+      try { scVer = (SOHO.ver === "office") ? "오피스넷" : "소호"; } catch (eS4) {}
+      return {
+        kind: "soho", carrierKey: scKey, carrierName: "",
+        count: scLines, unit: "회선",
+        product: scProduct,
+        summary: adminNoticeCarrierLabel(scKey) + " " + scVer + (scLines ? " · 인터넷 " + scLines + "회선" : "")
+      };
+    }
+
+    var key = "all", n = 12, speed = "500M", term = 3, typeLabel = "";
+    try { key = String(MULTI_CARRIER || "all"); } catch (eM0) { key = "all"; }
+    try { n = num(MULTI.n) || 12; } catch (eM1) { n = 12; }
+    try { speed = String(MULTI.speed || "500M"); } catch (eM2) { speed = "500M"; }
+    try { term = (Number(MULTI.term) === 5) ? 5 : 3; } catch (eM3) { term = 3; }
+    try { typeLabel = TYPE_LABEL[MULTI.type] || ""; } catch (eM4) { typeLabel = ""; }
+    var noticeKey = "", carrierName = "";
+    if (/^(lg|kt|sk)$/.test(key)) noticeKey = key;
+    else if (key === "sky") { noticeKey = "etc"; carrierName = "KT스카이라이프"; }
+    else if (key === "hello") { noticeKey = "etc"; carrierName = "LG헬로비전"; }
+    var product = speed + " 인터넷, UHD 셋탑(모든 OTT계정은 사용자 본인 계정 사용), WIFI";
+    var summary = (noticeKey
+      ? (carrierName || adminNoticeCarrierLabel(key))
+      : "3사 비교 중") + " · " + n + "실" + (typeLabel ? "(" + typeLabel + ")" : "") + " · " + speed + " · " + term + "년 약정";
+    return { kind: "multi", carrierKey: noticeKey, carrierName: carrierName, count: n, unit: "실", product: product, summary: summary };
+  }
+
+  /* 위쪽 [📋 견적 연동] 줄 — 어떤 조건이 들어왔는지, 호실은 몇 개 넣었는지 */
+  function renderAdminNoticeQuoteLink() {
+    if (typeof MODE === "undefined" || MODE !== "admin") return false;
+    var tx = $("adminNoticeQuoteText");
+    if (!tx) return false;
+    var ctx = noticeQuoteContext();
+    var n = currentNotice();
+    var parts = [ctx.summary || "고른 견적 조건이 없습니다"];
+    if (ctx.count && ctx.unit === "실") parts.push("안내문 호실 " + n.tenants.length + " / " + ctx.count + "실");
+    else if (n.tenants.length) parts.push("안내문 호실 " + n.tenants.length + "개");
+    tx.textContent = parts.join(" · ");
+    return true;
+  }
+
+  /* 견적 조건을 안내문에 넣기 — 사람이 직접 고친 통신사·상품은 건드리지 않습니다.
+     force=true 면 [견적 조건 다시 적용]을 누른 것이므로 고친 값도 다시 넣습니다. */
+  function applyNoticeQuoteLink(force) {
+    var n = currentNotice();
+    var ctx = null;
+    try { ctx = noticeQuoteContext(); } catch (eC) { ctx = null; }
+    var changed = false;
+    if (ctx) {
+      if (ctx.carrierKey && (force || !n.carrierEdited)) {
+        if (ctx.carrierKey === "etc") {
+          if (n.carrier !== "etc" || String(n.carrierName || "") !== String(ctx.carrierName || "")) {
+            n.carrier = "etc";
+            n.carrierName = String(ctx.carrierName || "");
+            changed = true;
+          }
+        } else if (n.carrier !== ctx.carrierKey) {
+          n.carrier = ctx.carrierKey;
+          changed = true;
+        }
+        if (changed) n.carrierEdited = false;
+      }
+      if (ctx.product && (force || !n.product || n.productAuto)) {
+        if (String(n.product || "") !== ctx.product) { n.product = ctx.product; changed = true; }
+        n.productAuto = true;
+      }
+    }
+    if (changed) persistNotice();
+    renderNotice();
+    renderAdminNoticeQuoteLink();
+    return changed;
+  }
+
+  /* 안내문 목록이 비었을 때 — 본사에서는 이번 견적의 실 수를 먼저 알려 줍니다 */
+  function noticeAdminRoomLeadText() {
+    if (typeof MODE === "undefined" || MODE !== "admin") return "";
+    try {
+      var ctx = noticeQuoteContext();
+      if (!ctx || !ctx.count) return "";
+      return "이번 견적은 <b>" + ctx.count + ctx.unit + "</b>입니다. ";
+    } catch (e) { return ""; }
+  }
+
+  /* 본사에서는 '영업자·협력점' 대신 '본사 담당'으로 쉽게 적습니다 */
+  var NOTICE_HEAD_TITLE_SALES = "세입자 안내문 · 문자 발송";
+  function applyNoticeAdminCopy() {
+    if ($("noticePanelTitle")) $("noticePanelTitle").textContent = "본사 개통안내문 · 문자 발송";
+    if ($("noticeAgentLabelTx")) $("noticeAgentLabelTx").textContent = "본사 담당 연락처";
+    if ($("noticeSmsSubNote")) $("noticeSmsSubNote").textContent = "휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (본사 담당 휴대폰에서 확인 후 발송)";
+    if ($("noticeNoteA")) $("noticeNoteA").innerHTML = "버튼을 누르면 이 기기의 문자 앱이 안내문이 채워진 채로 열립니다. (PC에서 작성했다면 위 <b>폰으로 이어서 발송 (QR)</b>로 휴대폰에 그대로 옮길 수 있습니다.)";
+    if ($("noticeNoteB")) $("noticeNoteB").innerHTML = "입력한 호실·연락처는 이 브라우저에만 저장됩니다. 문자는 본사 담당 휴대폰에서 내용을 확인한 뒤 보내 주세요.";
+    if ($("noticeAgentPhone")) $("noticeAgentPhone").setAttribute("placeholder", "1833-8859 (본사 대표번호)");
+  }
+  function restoreNoticeSalesCopy() {
+    if ($("noticePanelTitle")) $("noticePanelTitle").textContent = NOTICE_HEAD_TITLE_SALES;
+    if ($("noticeAgentLabelTx")) $("noticeAgentLabelTx").textContent = "영업자 연락처";
+    if ($("noticeSmsSubNote")) $("noticeSmsSubNote").textContent = "휴대폰 문자 앱이 문구가 채워진 채로 열립니다 (영업자 본인 휴대폰·요금으로 발송)";
+    if ($("noticeNoteA")) $("noticeNoteA").innerHTML = "버튼을 누르면 영업자 본인 휴대폰 문자 앱이 안내문이 채워진 채로 열립니다. (PC에서 작성한 경우 위 <b>폰으로 이어서 발송 (QR)</b>으로 휴대폰에 바로 옮길 수 있습니다.)";
+    if ($("noticeNoteB")) $("noticeNoteB").innerHTML = "입력한 호실·연락처 설정은 이 브라우저에만 저장되며, 발송은 협력점 휴대폰에서 직접 확인 후 진행해 주세요.";
+    if ($("noticeAgentPhone")) $("noticeAgentPhone").setAttribute("placeholder", "010-0000-0000 (로그인 시 자동 입력)");
+  }
+
+  /* 본사 보드 → 안내문 화면으로 내려가기 */
+  function scrollAdminNoticeIntoView() {
+    var el = $("adminNoticeHost");
+    if (!el || !el.getBoundingClientRect) return false;
+    var hd = document.querySelector("header.topbar");
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + 10;
+    var top = 0;
+    try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
+    var jump = function () {
+      try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
+    };
+    if (typeof requestAnimationFrame === "function") { requestAnimationFrame(function () { requestAnimationFrame(jump); }); }
+    else { jump(); }
+    return true;
+  }
+
+  /* 안내문이 화면 위로 사라지면 플로팅 [← 본사 보드]를 띄웁니다 */
+  function syncAdminNoticeFloat() {
+    var fl = $("adminNoticeFloat"), host = $("adminNoticeHost");
+    if (!fl || !host) return;
+    var bar = host.querySelector(".an-bar");
+    var show = false;
+    if (bar && document.body && document.body.classList && document.body.classList.contains("admin-notice")) {
+      var r = bar.getBoundingClientRect();
+      show = (r.bottom <= 2);
+    }
+    if (fl.classList) fl.classList.toggle("is-on", show);
+  }
+
+  function adminNoticeOpen(opts) {
+    if (MODE !== "admin") return false;
+    var panel = $("staffNotice"), host = $("adminNoticeHost");
+    if (!panel || !host) return false;
+    opts = opts || {};
+    /* 본사 직영 견적 모드에서 넘어오면 계산기를 닫고 보드로 돌아온 뒤 안내문을 엽니다 */
+    try { if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) adminQuoteClose({ jump: false }); } catch (eQ) {}
+    if (!ADMIN_NOTICE) {
+      NOTICE_HOME = { parent: panel.parentNode, next: panel.nextSibling };
+      try { host.appendChild(panel); } catch (eM) { return false; }
+    }
+    ADMIN_NOTICE = true;
+    if (document.body && document.body.classList) document.body.classList.add("admin-notice");
+    host.hidden = false;
+    panel.hidden = false;
+    applyNoticeAdminCopy();
+    try { applyNoticeQuoteLink(!!opts.force); }
+    catch (eL) { try { renderNotice(); } catch (eR) {} }
+    scrollAdminNoticeIntoView();
+    try { syncAdminNoticeFloat(); } catch (eF) {}
+    return true;
+  }
+
+  /* 안내문 패널을 원래 자리(#staffArea)로 그대로 돌려놓습니다 */
+  function adminNoticeRestore() {
+    var panel = $("staffNotice"), host = $("adminNoticeHost");
+    var was = ADMIN_NOTICE;
+    ADMIN_NOTICE = false;
+    if (panel && NOTICE_HOME && NOTICE_HOME.parent) {
+      try {
+        if (NOTICE_HOME.next && NOTICE_HOME.next.parentNode === NOTICE_HOME.parent) NOTICE_HOME.parent.insertBefore(panel, NOTICE_HOME.next);
+        else NOTICE_HOME.parent.appendChild(panel);
+      } catch (e) { try { NOTICE_HOME.parent.appendChild(panel); } catch (e2) {} }
+    }
+    if (panel) panel.hidden = (typeof STAFF_TAB !== "undefined" && STAFF_TAB === "notice") ? false : true;
+    if (host) host.hidden = true;
+    if (document.body && document.body.classList) document.body.classList.remove("admin-notice");
+    var fl = $("adminNoticeFloat");
+    if (fl && fl.classList) fl.classList.remove("is-on");
+    restoreNoticeSalesCopy();
+    NOTICE_HOME = null;
+    return was;
+  }
+
+  function adminNoticeClose(opts) {
+    opts = opts || {};
+    var was = adminNoticeRestore();
+    if (was && MODE === "admin" && opts.jump !== false) {
+      try { scrollAdminBoardIntoView($("adminCatBar") || $("adminPanel")); } catch (eS) {}
+    }
+    return was;
+  }
+
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("scroll", function () { try { syncAdminNoticeFloat(); } catch (e) {} }, { passive: true });
+  }
+
+  /* 버튼 연결 */
+  if ($("adminNoticeTab")) $("adminNoticeTab").addEventListener("click", function () { adminNoticeOpen(); });
+  if ($("adminQuoteNoticeBtn")) $("adminQuoteNoticeBtn").addEventListener("click", function () { adminNoticeOpen(); });
+  if ($("adminNoticeBack")) $("adminNoticeBack").addEventListener("click", function () { adminNoticeClose(); });
+  if ($("adminNoticeFloat")) $("adminNoticeFloat").addEventListener("click", function () { adminNoticeClose(); });
+  if ($("adminNoticeQuoteApply")) $("adminNoticeQuoteApply").addEventListener("click", function () {
+    var changed = applyNoticeQuoteLink(true);
+    toast(changed ? "📋 견적 조건을 안내문에 다시 넣었습니다" : "견적 조건이 이미 안내문에 들어가 있습니다");
+  });
 
   /* ============================================================
      TAB 1 — 다회선 3사 비교
@@ -18576,7 +18907,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if ($("staffLead")) $("staffLead").hidden = STAFF_TAB !== "lead";
     if ($("staffLedger")) $("staffLedger").hidden = STAFF_TAB !== "ledger";
     if ($("staffRep")) $("staffRep").hidden = STAFF_TAB !== "rep";
-    if ($("staffNotice")) $("staffNotice").hidden = STAFF_TAB !== "notice";
+    /* 2026-12-14 · 본사 보드 개통안내문을 열어 둔 동안에는 그 화면이 주인입니다 */
+    if ($("staffNotice")) $("staffNotice").hidden = (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) ? false : (STAFF_TAB !== "notice");
     renderNotice();
     renderRepGate();
     renderRepSelf();
@@ -27947,7 +28279,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T16:50:00+09:00";
+  var BUILD_VERSION = "2026-12-14T18:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -37252,6 +37584,11 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       quoteCorpModel: function (src) { return quoteCorpModel(src); },
       salesInfo: salesInfo,
       setMode: setMode,
+      /* 2026-12-14 · 본사 보드 개통안내문 */
+      adminNoticeOpen: adminNoticeOpen,
+      adminNoticeClose: adminNoticeClose,
+      isAdminNotice: function () { return ADMIN_NOTICE; },
+      noticeQuoteContext: noticeQuoteContext,
       openPin: openPin,
       getPartners: function () { return PARTNERS; },
       getLeads: function () { return LEADS; },
