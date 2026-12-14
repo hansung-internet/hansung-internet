@@ -1008,44 +1008,54 @@ input[type="range"]::-moz-range-thumb{
 .consult-note .cdot{width:6px;height:6px;border-radius:50%;background:#10B981;flex:0 0 auto;margin-top:6px;box-shadow:0 0 0 3px rgba(16,185,129,.14)}
 .consult-note.is-closed .cdot{background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.16)}
 .consult-note b{color:var(--ink-2);font-weight:800}
+/* ---------- 상담 예약 모달 : 내가 짠 견적 요약 ---------- */
 .consult-quote{
-  margin-top:11px;padding:11px 13px;border-radius:12px;
-  background:var(--surface-soft);border:1px solid var(--line);
-  font-size:11.6px;line-height:1.66;color:var(--ink-2);
+  position:relative;margin-top:12px;padding:12px 14px 11px;border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface));
+  border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));
+  font-size:11.6px;line-height:1.62;color:var(--ink-2);
 }
-.consult-quote .cq-k{display:block;font-size:9.6px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-.consult-quote b{color:var(--ink);font-weight:800}
-.consult-quote p + p{margin-top:3px}
-.consult-quote .cq-topic{display:flex;align-items:center;gap:6px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--brand) 26%,var(--line))}
-.consult-quote .cq-topic span{font-size:9.6px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
-.consult-quote .cq-topic b{font-size:11.8px;color:var(--brand-strong);font-weight:800;letter-spacing:-.02em}
+.consult-quote:empty{display:none}
+.consult-quote .cq-cap{display:flex;align-items:center;gap:6px;font-size:9.8px;font-weight:900;letter-spacing:.07em;color:var(--brand-strong)}
+.consult-quote .cq-cap::before{content:"";width:13px;height:2px;border-radius:2px;background:var(--brand)}
+.consult-quote .cq-main{margin-top:6px;font-size:12.8px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.45;word-break:keep-all}
+.consult-quote .cq-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:3px}
+.consult-quote .cq-price b{font-family:var(--font-num);font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.consult-quote .cq-price span{font-size:10.6px;font-weight:700;color:var(--muted)}
+.consult-quote .cq-sub{margin-top:5px;font-size:10.8px;font-weight:600;color:var(--muted);line-height:1.55}
+.consult-quote .cq-sub b{color:var(--ink-2);font-weight:800}
 
-/* 신청 상품 선택 칩 */
+/* 희망 상담 시간 칩 */
 .consult-card{max-width:376px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
-.consult-topic{margin-top:13px}
-.consult-topic-label{display:flex;align-items:center;gap:6px;font-size:10.4px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
-.consult-topic-label::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--brand)}
-.consult-topic-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
-.ct-chip{
-  display:flex;align-items:center;gap:6px;width:100%;min-height:33px;text-align:left;cursor:pointer;
-  padding:7px 9px;border-radius:10px;
+.consult-when{margin-top:13px}
+.consult-when-label{display:flex;align-items:center;gap:6px;font-size:10.4px;font-weight:800;letter-spacing:.02em;color:var(--muted)}
+.consult-when-label::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--brand)}
+.when-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.when-chip{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:38px;cursor:pointer;
+  padding:9px 8px;border-radius:10px;
   background:var(--surface-soft);border:1px solid var(--surface-line);
-  font-size:10.6px;font-weight:800;letter-spacing:-.035em;line-height:1.32;color:var(--ink-2);
-  transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s;
+  font-family:inherit;font-size:12.2px;font-weight:800;letter-spacing:-.03em;color:var(--ink-2);
+  transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s;
 }
-.ct-chip i{flex:0 0 auto;width:9px;height:9px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink-2) 34%,transparent);transition:background-color .18s,border-color .18s,box-shadow .18s}
-.ct-chip:hover{border-color:color-mix(in srgb,var(--brand) 44%,var(--surface-line));color:var(--brand-strong)}
-.ct-chip:hover i{border-color:var(--brand)}
-.ct-chip[aria-pressed="true"]{
+.when-chip:hover{border-color:color-mix(in srgb,var(--brand) 44%,var(--surface-line));color:var(--brand-strong)}
+.when-chip[aria-pressed="true"]{
   background:color-mix(in srgb,var(--brand) 14%,var(--surface));
   border-color:color-mix(in srgb,var(--brand) 58%,transparent);
   color:var(--brand-strong);
-  box-shadow:0 10px 22px -18px rgba(255,90,44,.95),inset 0 0 0 1px rgba(255,90,44,.12);
+  box-shadow:inset 0 0 0 1px rgba(255,90,44,.12);
 }
-.ct-chip[aria-pressed="true"] i{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,90,44,.16)}
+.consult-when-text{width:100%;margin-top:7px;padding:11px 12px;border-radius:10px;border:1px solid var(--surface-line);background:var(--surface);font-family:inherit;font-size:13px;font-weight:700;color:var(--ink)}
+.consult-agree{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin:2px 0 0}
+.consult-card #consultForm{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.consult-card .consult-when{margin-top:0}
+.consult-card #consultErr:empty{min-height:0;margin:0}
+.consult-submit{width:100%;gap:8px}
+.consult-callalt{margin-top:9px;text-align:center;font-size:11.4px;font-weight:700;color:var(--muted)}
+.consult-callalt a{color:var(--brand-strong);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 @media (prefers-color-scheme: dark){
-  .ct-chip[aria-pressed="true"]{background:rgba(255,122,77,.16);border-color:rgba(255,122,77,.5);color:#FFC0AA}
-  .consult-quote .cq-topic b{color:#FFC0AA}
+  .when-chip[aria-pressed="true"]{background:rgba(255,122,77,.16);border-color:rgba(255,122,77,.5);color:#FFC0AA}
+  .consult-quote .cq-cap,.consult-quote .cq-price b{color:#FFC0AA}
 }
 .lead-type{display:inline-block;font-size:9.4px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);margin-right:4px}
 /* 고객 상담신청의 시간대 — 주간(전화 상담 시간 내) / 야간(상담예약) */
@@ -2394,12 +2404,122 @@ body.is-work-mode .reveal{opacity:1!important;transform:none!important}
 @media print{
   .qd-sheet{min-width:0 !important;padding:0 !important;box-shadow:none !important}
   .qd-items tr,.qd-service,.qd-install,.qd-phone,.qd-warn,.qd-ott,.qd-sec{break-inside:avoid}
+  /* ============================================================
+     2026-12-14 · A4 1장 꽉 채우는 인쇄 전용 확대
+     · 화면 미리보기(.qp-preview-frame)는 그대로 두고 인쇄할 때만 키웁니다.
+     · 상·중·하단이 고르게 퍼지도록 표 행 패딩·글씨·줄간격·박스 여백을 1.45배 기준으로 확대
+     · 남는 높이는 서명란(.qd-corp)이 바닥에 붙도록 flex로 분배
+     ============================================================ */
+  #quotePrintSheet .qd-sheet{
+    min-height:261mm;display:flex;flex-direction:column;
+    font-size:13.4px;line-height:1.5;letter-spacing:-.005em;
+  }
+  #quotePrintSheet .qd-date{font-size:13px;margin:0 0 6px}
+  #quotePrintSheet .qd-head{gap:12px}
+  #quotePrintSheet .qd-logo{flex:0 0 150px;min-height:50px}
+  #quotePrintSheet .qd-title{min-height:62px;padding:11px 12px}
+  #quotePrintSheet .qd-title b{font-size:26px;line-height:1.22}
+  #quotePrintSheet .qd-info{margin-top:11px}
+  #quotePrintSheet .qd-grid th,#quotePrintSheet .qd-grid td{padding:7px 9px;font-size:12.8px}
+  #quotePrintSheet .qd-prov{padding:6px 10px 7px}
+  #quotePrintSheet .qd-prov-sup{gap:9px}
+  #quotePrintSheet .qd-prov-mark,#quotePrintSheet .qd-prov-mark .gw-mark{width:32px;height:32px}
+  #quotePrintSheet .qd-prov-sup p.role{font-size:9.4px}
+  #quotePrintSheet .qd-prov-sup p.nm{font-size:15.5px}
+  #quotePrintSheet .qd-prov-sup p.sub{font-size:10px;margin-top:2px}
+  #quotePrintSheet .qd-prov p.biz{font-size:11.6px;line-height:19px}
+  #quotePrintSheet .qd-prov p.ceo,#quotePrintSheet .qd-prov p.tel{font-size:12px}
+  #quotePrintSheet .qd-seal{width:26px;height:26px;vertical-align:-8px}
+  #quotePrintSheet .qd-partner{min-height:76px}
+  #quotePrintSheet .qd-partner .lbl{font-size:13px}
+  #quotePrintSheet .qd-partner .body{padding:10px 8px 9px}
+  #quotePrintSheet .qd-rep-n{font-size:21.5px}
+  #quotePrintSheet .qd-rep-n.qd-rep-n-hq{font-size:19px}
+  #quotePrintSheet .qd-rep-t{font-size:18.5px;margin-left:11px}
+  #quotePrintSheet .qd-rep-tel{font-size:12px;margin-top:3px}
+  #quotePrintSheet .qd-rep-tel b{font-size:14.5px}
+  #quotePrintSheet .qd-rep-line{font-size:11.6px;margin-top:3px}
+  #quotePrintSheet .qd-rep-mail{font-size:11.6px;margin-top:4px}
+  #quotePrintSheet .qd-greet{padding:13px 10px 12px}
+  #quotePrintSheet .qd-greet p{font-size:13.4px}
+  #quotePrintSheet .qd-greet p.en{font-size:11.4px;margin-top:4px}
+  #quotePrintSheet .qd-sec{margin-top:12px;padding:8px 10px;font-size:12.8px}
+  #quotePrintSheet .qd-sec span:last-child{font-size:11.6px}
+  #quotePrintSheet .qd-items{font-size:12.4px}
+  #quotePrintSheet .qd-items th,#quotePrintSheet .qd-items td{padding:8px 8px}
+  #quotePrintSheet .qd-items thead th{font-size:11.8px;line-height:1.3}
+  #quotePrintSheet .qd-items td.note{font-size:10.6px;line-height:1.4}
+  #quotePrintSheet .qd-items tfoot td.tot{font-size:12.6px}
+  #quotePrintSheet .qd-items tfoot td.tnote{font-size:10.8px}
+  #quotePrintSheet .qd-service{margin-top:12px;padding:10px 13px 11px;width:74%;font-size:11.8px;line-height:1.82}
+  #quotePrintSheet .qd-line{margin:12px 0 0;font-size:11.8px;line-height:1.66}
+  #quotePrintSheet .qd-ott{margin:12px 0 0;padding:9px 11px;font-size:11.6px;line-height:1.6}
+  #quotePrintSheet .qd-warn{margin:12px 0 0;font-size:11.4px;line-height:1.66}
+  #quotePrintSheet .qd-notes{margin:12px 0 0;font-size:11.2px;line-height:1.7}
+  #quotePrintSheet .qd-install{margin-top:10px;padding:7px 10px;font-size:11.8px}
+  #quotePrintSheet .qd-install-h{margin-top:10px;font-size:12.4px}
+  #quotePrintSheet .qd-phone{margin-top:10px;padding:10px 12px}
+  #quotePrintSheet .qd-phone-note{font-size:10.8px;line-height:1.62}
+  #quotePrintSheet .qd-phone-note p.h{font-size:11.4px}
+  #quotePrintSheet .qd-call{font-size:10.4px}
+  #quotePrintSheet .qd-call th,#quotePrintSheet .qd-call td{padding:4px 8px}
+  #quotePrintSheet .qd-export{margin:16px 0 0;font-size:11.2px}
+  #quotePrintSheet .qd-legal{margin:12px 0 0;font-size:8.8px;line-height:1.6}
+  #quotePrintSheet .qd-corp{margin:auto 0 0;padding-top:14px;font-size:20px}
 }
+  /* SK브로드밴드(약관 4줄) — 다회선 견적서가 1장을 넘지 않도록 통신사별로만 밀도를 한 단계 낮춤 */
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"]{font-size:12px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-title{min-height:56px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-title b{font-size:23px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-grid th,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-grid td{padding:5px 8px;font-size:11.6px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-items{font-size:11px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-items th,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-items td{padding:5px 7px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-greet{padding:9px 10px 8px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-greet p{font-size:12px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-sec{margin-top:9px;padding:6px 9px;font-size:11.6px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-service{margin-top:9px;padding:8px 11px 9px;font-size:10.6px;line-height:1.55}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-line{margin-top:9px;font-size:10.6px;line-height:1.5}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-notes{margin-top:8px;font-size:9.4px;line-height:1.45}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-ott{margin-top:9px;padding:7px 10px;font-size:10.4px;line-height:1.5}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-warn{margin-top:9px;font-size:10.2px;line-height:1.52}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-export{margin-top:11px;font-size:10.2px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-legal{margin-top:8px;font-size:8.4px;line-height:1.5}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-corp{font-size:18px;padding-top:10px}
+  /* KT(설치비 표 포함) — 다회선 견적서가 1장을 넘지 않도록 통신사별로만 밀도를 한 단계 낮춤 */
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"]{font-size:11.4px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-title{min-height:52px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-title b{font-size:21px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-logo{flex:0 0 128px;min-height:42px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-grid th,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-grid td{padding:4px 8px;font-size:10.8px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov-sup p.nm{font-size:13px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.biz,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.ceo,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.tel{font-size:10.4px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-partner{min-height:62px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-n{font-size:18px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-t{font-size:15.5px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-items{font-size:10.2px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-items th,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-items td{padding:3px 6px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-items td.note{font-size:9.2px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-install-h{margin-top:7px;font-size:11px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-items.qd-inst{font-size:9.6px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-greet{padding:8px 10px 7px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-greet p{font-size:11.4px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-greet p.en{font-size:9.8px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-sec{margin-top:7px;padding:4px 9px;font-size:11px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-service{margin-top:7px;padding:6px 10px 7px;font-size:10px;line-height:1.45}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-line{margin-top:8px;font-size:10px;line-height:1.45}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-ott{margin-top:7px;padding:5px 9px;font-size:9.8px;line-height:1.42}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-warn{margin-top:7px;font-size:9.6px;line-height:1.4}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-export{margin-top:10px;font-size:9.8px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-legal{margin-top:7px;font-size:8px;line-height:1.45}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-corp{font-size:16.5px;padding-top:4px}
+
 
 
 .qp-card{max-width:740px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
 .qp-controls{display:grid;gap:7px;grid-template-columns:1fr 1fr;margin-top:10px}
 .qp-controls .wide{grid-column:1/-1}
+.qp-support-calc{grid-column:1/-1;margin:-2px 2px 1px;font-size:11.2px;line-height:1.55;font-weight:700;color:var(--muted)}
+.qp-support-calc b{color:var(--ink-2);font-weight:800}
 .qp-preview-frame{max-height:48vh;overflow:auto;margin-top:9px;padding:9px;border-radius:11px;background:#EEF1F5;border:1px solid var(--line)}
 .qp-preview-frame .qp-sheet{padding:13px;border-radius:6px;box-shadow:0 8px 22px -16px rgba(0,0,0,.5)}
 .qp-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
@@ -2586,6 +2706,8 @@ body{font-variant-numeric:tabular-nums}
 @media print{
   @page{size:A4;margin:12mm}
   html,body{background:#fff !important;overflow:visible !important;height:auto !important}
+  /* 2026-12-14 · 화면용 하단 여백(플로팅 바 자리)이 인쇄에 남아 A4 마지막 줄을 2페이지로 밀어내지 않도록 */
+  body{padding:0 !important;margin:0 !important}
   body>*:not(#quotePrintSheet):not(#invoicePrintSheet):not(#noticePrintSheet){display:none !important}
   #quotePrintSheet{display:block !important}
   #invoicePrintSheet{display:none !important}
@@ -2663,11 +2785,11 @@ body{font-variant-numeric:tabular-nums}
 body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 /* 2026.12.13 · 낮에도 [전화 상담]과 [상담 신청]이 하단 바에 나란히 — 390px 폰에서 겹치지 않게 */
 @media (max-width:560px){
-  .callbar{gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))}
-  .callbar-txt{flex:0 1 auto;max-width:32%;overflow:hidden}
-  .callbar-txt b{font-size:12.4px}
-  .callbar-txt span{display:block;font-size:10.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .callbar .btn{flex:1 1 0;min-width:0;justify-content:center;padding:11px 8px;font-size:13.2px;white-space:nowrap}
+  /* 2026.12.14 · [바로 전화걸기]와 [원하는 시간 상담 예약] 두 버튼을 같은 크기로 나란히.
+     390px 폰에서 두 라벨이 한 줄에 다 들어가도록 안내문구는 좁은 화면에서 감춥니다. */
+  .callbar{gap:7px;padding:9px 11px calc(9px + env(safe-area-inset-bottom,0px))}
+  .callbar-txt{display:none}
+  .callbar .btn{flex:1 1 0;min-width:0;justify-content:center;gap:5px;padding:11px 6px;font-size:12.2px;letter-spacing:-.035em;white-space:nowrap}
   .callbar .btn .ic{width:15px;height:15px}
 }
 
@@ -3845,7 +3967,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     border-width:2px;border-color:color-mix(in srgb,var(--ink) 22%,var(--line));
   }
   body.easy-mode .seg button,body.easy-mode .opt,body.easy-mode .lead-field input,
-  body.easy-mode .lead-field textarea,body.easy-mode .chip,body.easy-mode .ct-chip,
+  body.easy-mode .lead-field textarea,body.easy-mode .chip,body.easy-mode .ct-chip,body.easy-mode .when-chip,
   body.easy-mode .preset,body.easy-mode .presets button,body.easy-mode .easy-toggle{
     border-width:2px;border-color:color-mix(in srgb,var(--ink) 24%,var(--line));
   }
@@ -5425,6 +5547,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     <path d="M6.4 3.4h2.3l1.7 4.2-2.1 1.5a13 13 0 0 0 6.6 6.6l1.5-2.1 4.2 1.7v2.3a2.2 2.2 0 0 1-2.4 2.2A17.7 17.7 0 0 1 4.2 5.8 2.2 2.2 0 0 1 6.4 3.4Z"/>
   </symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.6 4.6L19.5 6.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="2.4"/><path d="M8 3.2v3.4M16 3.2v3.4M3.4 10.4h17.2M8.2 14.2h.02M12 14.2h.02M15.8 14.2h.02M8.2 17.4h.02M12 17.4h.02"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24">
     <path d="M11.4 3.2l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z"/>
     <path d="M18.7 15.1l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"/>
@@ -5720,11 +5843,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       </div>
       <div class="hero-cta hero-cta-sl" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
         <div class="hero-cta-main">
-          <a class="btn btn-light" href="tel:1833-8859" data-consult-call data-label-closed="1833-8859 전화 (상담시간 외)">
+          <a class="btn btn-light cta-call" href="tel:1833-8859" data-consult-call aria-label="1833-8859로 바로 전화걸기">
             <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
-            <span data-consult-call-label>1833-8859 전화 상담</span>
+            <span data-consult-call-label>1833-8859 바로 전화걸기</span>
           </a>
-          <button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>
+          <button type="button" class="btn btn-ghost cta-book" data-consult-open aria-label="원하는 시간 상담 예약">
+            <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span data-consult-open-label>원하는 시간 상담 예약</span>
+          </button>
         </div>
         <a class="hero-calc-link" href="#quote">
           요금 계산하기
@@ -6093,11 +6219,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
               약정 기간 안에 해지하면 위약금과 할인 반환금이 청구되니 상담 때 함께 확인하세요.
             </p>
             <div class="calc-actions consult-actions" data-consult-actions>
-              <a class="btn btn-solid" href="tel:1833-8859" data-consult-call>
+              <a class="btn btn-solid cta-call" href="tel:1833-8859" data-consult-call>
                 <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span data-consult-call-label>1833-8859 전화 상담</span>
+                <span data-consult-call-label>1833-8859 바로 전화걸기</span>
               </a>
-              <button type="button" class="btn btn-outline" data-consult-open>상담 신청하기</button>
+              <button type="button" class="btn btn-outline cta-book" data-consult-open>
+                <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-calendar"/></svg>
+                <span data-consult-open-label>원하는 시간 상담 예약</span>
+              </button>
               <button type="button" class="btn btn-outline" data-copy="multi" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
                 이 견적 복사
@@ -6201,11 +6330,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
             <p class="res-label"><span>견적서 미리보기</span><span class="hint">3년 약정 · 부가세 포함</span></p>
             <div id="receiptBox"></div>
             <div class="calc-actions consult-actions" data-consult-actions>
-              <a class="btn btn-solid" href="tel:1833-8859" data-consult-call>
+              <a class="btn btn-solid cta-call" href="tel:1833-8859" data-consult-call>
                 <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span data-consult-call-label>1833-8859 전화 상담</span>
+                <span data-consult-call-label>1833-8859 바로 전화걸기</span>
               </a>
-              <button type="button" class="btn btn-outline" data-consult-open>상담 신청하기</button>
+              <button type="button" class="btn btn-outline cta-book" data-consult-open>
+                <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-calendar"/></svg>
+                <span data-consult-open-label>원하는 시간 상담 예약</span>
+              </button>
               <button type="button" class="btn btn-outline" id="sohoQuotePdf" data-print-only="1" hidden>견적서 파일 출력(인쇄)</button>
               <button type="button" class="btn btn-outline" data-copy="soho" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -7322,8 +7454,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     </div>
     <div class="dg-cta">
       <button type="button" class="btn btn-solid" id="docGuideOpen">필수 구비서류 가이드 보기</button>
-      <button type="button" class="btn btn-outline" data-consult-open>바로 상담신청하기</button>
-      <a class="btn btn-outline" href="tel:1833-8859">서류 확인 전화 상담</a>
+      <button type="button" class="btn btn-outline" data-consult-open>원하는 시간 상담 예약</button>
+      <a class="btn btn-outline" href="tel:1833-8859">1833-8859 바로 전화걸기</a>
     </div>
     <p class="dg-note">계약서·서식 양식 파일은 협력점(영업·정산)·파트너·본사 화면에서만 열람·다운로드됩니다. 고객님께는 담당자가 가입 유형에 맞는 서류만 골라 안내드리고, 작성·제출도 함께 도와드립니다.</p>
       </div>
@@ -7481,16 +7613,19 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 </footer>
 
 <!-- ===== mobile call bar ===== -->
-<div class="callbar" data-consult-actions data-consult-swap="1" data-primary-class="btn btn-primary" data-secondary-class="btn btn-outline">
+<div class="callbar" data-consult-actions data-primary-class="btn btn-primary" data-secondary-class="btn btn-outline">
   <div class="callbar-txt">
     <b>무료 견적 상담</b>
     <span>전 통신사 비교 · 전국 설치</span>
   </div>
-  <a class="btn btn-primary" href="tel:1833-8859" data-consult-call>
-    <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
-    <span data-consult-call-label-short>1833-8859</span>
+  <a class="btn btn-primary cta-call" href="tel:1833-8859" data-consult-call aria-label="1833-8859로 바로 전화걸기">
+    <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+    <span data-consult-call-label>1833-8859 바로 전화걸기</span>
   </a>
-  <button type="button" class="btn btn-primary" data-consult-open hidden>상담 신청</button>
+  <button type="button" class="btn btn-outline cta-book" data-consult-open aria-label="원하는 시간 상담 예약">
+    <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+    <span data-consult-open-label>원하는 시간 상담 예약</span>
+  </button>
 </div>
 
 <!-- ===== 견적왕 AI 도우미 (플로팅 · 실제 단가표 기반) ===== -->
@@ -7764,35 +7899,36 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   <div class="modal-back" data-consult-close></div>
   <div class="modal-card consult-card" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
     <button type="button" class="modal-x" data-consult-close aria-label="닫기">×</button>
-    <p class="modal-kicker">무료 상담 신청</p>
-    <h2 id="consultTitle">상담 신청하기</h2>
-    <p class="modal-desc">지금 보고 계신 견적 조건을 그대로 담아 접수합니다. 성함과 연락처만 입력하시면 담당자가 확인 후 바로 연락드립니다.</p>
+    <p class="modal-kicker">상담 예약 · 평일 10:00~21:00</p>
+    <h2 id="consultTitle">원하는 시간에 전화드립니다</h2>
+    <p class="modal-desc">이미 짠 견적 그대로 접수됩니다. 성함·연락처·희망 시간만 남겨 주세요.</p>
     <p class="easy-consult-note" id="easyConsultNote" hidden>어려우시면 번호만 남겨 주세요. 담당자가 직접 전화드려 계산해 드립니다!</p>
     <div class="consult-quote" id="consultQuote"></div>
     <form id="consultForm" novalidate>
-      <div class="consult-topic">
-        <p class="consult-topic-label" id="consultTopicLabel">신청 상품 선택</p>
-        <div class="consult-topic-chips" id="consultTopicChips" role="group" aria-labelledby="consultTopicLabel">
-          <button type="button" class="ct-chip" data-consult-topic="rent" aria-pressed="false"><i aria-hidden="true"></i>원룸·빌라 다회선</button>
-          <button type="button" class="ct-chip" data-consult-topic="stay" aria-pressed="false"><i aria-hidden="true"></i>모텔·호텔·펜션 다회선</button>
-          <button type="button" class="ct-chip" data-consult-topic="gosiwon" aria-pressed="false"><i aria-hidden="true"></i>고시원·오피스텔</button>
-          <button type="button" class="ct-chip" data-consult-topic="soho" aria-pressed="false"><i aria-hidden="true"></i>기업·공장·사무실 (소호)</button>
-          <button type="button" class="ct-chip" data-consult-topic="cctv" aria-pressed="false"><i aria-hidden="true"></i>CCTV·보안 (업체 이관)</button>
-          <button type="button" class="ct-chip" data-consult-topic="renew" aria-pressed="false"><i aria-hidden="true"></i>LG 다회선 재약정</button>
-          <button type="button" class="ct-chip" data-consult-topic="other" aria-pressed="false"><i aria-hidden="true"></i>기타 문의</button>
-        </div>
-      </div>
       <label class="lead-field"><span>성함 / 업체명 *</span><input type="text" id="consultName" autocomplete="name" placeholder="김OO / 한빛모텔"></label>
       <label class="lead-field"><span>연락처 *</span><input type="tel" id="consultPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-      <label class="lead-field"><span>희망 통화시간 · 문의 메모 (선택)</span><input type="text" id="consultMemo" placeholder="예: 오후 3시 이후 / 설치 가능일 문의"></label>
-      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin:4px 0 8px">
+      <div class="consult-when">
+        <p class="consult-when-label" id="consultWhenLabel">희망 상담 시간</p>
+        <div class="when-chips" id="consultTimeChips" role="group" aria-labelledby="consultWhenLabel">
+          <button type="button" class="when-chip" data-consult-when="now" aria-pressed="true">지금 바로</button>
+          <button type="button" class="when-chip" data-consult-when="am" aria-pressed="false">오전 10~12시</button>
+          <button type="button" class="when-chip" data-consult-when="pm" aria-pressed="false">오후 2~6시</button>
+          <button type="button" class="when-chip" data-consult-when="etc" aria-pressed="false">직접 입력</button>
+        </div>
+        <input type="text" class="consult-when-text" id="consultMemo" maxlength="60" placeholder="예: 오후 7시 이후 · 내일 오전" aria-label="희망 상담 시간 직접 입력" hidden>
+      </div>
+      <label class="consult-agree">
         <input type="checkbox" id="consultAgree" style="margin-top:2px;flex:0 0 auto">
         <span><b>[필수]</b> 상담 안내 및 가입 진행을 위한 개인정보 수집·이용에 동의합니다. <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px">개인정보처리방침 보기</button></span>
       </label>
       <p class="pin-err" id="consultErr" role="alert"></p>
-      <button type="submit" class="btn btn-solid" id="consultSubmit">상담 신청 완료</button>
+      <button type="submit" class="btn btn-solid consult-submit" id="consultSubmit">
+        <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-calendar"/></svg>
+        <span>이 견적으로 상담 예약하기</span>
+      </button>
     </form>
-    <p class="modal-foot" id="consultDone" hidden>상담 신청이 완료되었습니다. 담당자가 확인 후 빠르게 연락드리겠습니다!</p>
+    <p class="modal-foot" id="consultDone" hidden>상담 예약이 접수되었습니다. 희망하신 시간에 담당자가 전화드립니다.</p>
+    <p class="consult-callalt">지금 통화가 편하시면 <a href="tel:1833-8859">1833-8859 바로 전화걸기</a></p>
     <p class="modal-foot">입력하신 연락처는 상담 안내 목적으로만 사용합니다.</p>
   </div>
 </div>
@@ -7916,7 +8052,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 견적왕 전담 상담팀"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
-      <label class="lead-field"><span>고객 지원금 (원 · 0이면 별도 상담)</span><input type="number" id="qpSupport" inputmode="numeric" min="0" step="10000" value="0"></label>
+      <label class="lead-field" id="qpSupportField"><span>고객 지원금 (원 · 0이면 별도 상담)</span><input type="number" id="qpSupport" inputmode="numeric" min="0" step="10000" value="0"></label>
+      <label class="lead-field" id="qpSupportPerField" hidden><span>객실당 고객 지원금 (원/실)</span><input type="number" id="qpSupportPerUnit" inputmode="numeric" min="0" step="10000" value="0"></label>
+      <p class="qp-support-calc wide" id="qpSupportCalc" hidden></p>
     </div>
     <div class="qp-preview-frame"><div id="quotePreview"></div></div>
     <div class="qp-actions">
@@ -9973,7 +10111,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 
   function phoneHref() {
     var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
-    return "tel:" + phone.replace(/[^\d+]/g, "");
+    /* 2026-12-14 · 대표번호 표기 그대로(1833-8859) 살려 tel 링크 */
+    return "tel:" + phone.replace(/[^\d+\-]/g, "");
   }
 
   /* 버튼·안내 문구를 지금 시간대에 맞춰 바꿉니다 (모든 탭 공통)
@@ -9988,25 +10127,16 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       var swap = box.getAttribute("data-consult-swap") === "1";
       var call = box.querySelector("[data-consult-call]");
       var callLabel = box.querySelector("[data-consult-call-label]");
-      var shortLabel = box.querySelector("[data-consult-call-label-short]");
       var ask = box.querySelector("[data-consult-open]");
       if (call) {
         call.setAttribute("href", phoneHref());
-        call.className = open ? P : S;
-        call.hidden = swap && !open;
+        call.className = (open ? P : S) + " cta-call";
+        call.hidden = false;
       }
-      if (callLabel) {
-        var closedLabel = call && call.getAttribute("data-label-closed");
-        callLabel.textContent = open ? phone + " 전화 상담" : (closedLabel || phone + " 전화 연결 (상담시간 외)");
-      }
-      if (shortLabel) shortLabel.textContent = phone;
+      if (callLabel) callLabel.textContent = phone + " 바로 전화걸기";
       if (ask) {
-        ask.className = open ? S : P;
-        ask.textContent = swap
-          ? (open ? "상담 신청" : "상담예약")
-          : (open ? "상담 신청하기" : "상담예약하기");
-        /* 2026.12.13 사장님 지시 · 낮에도 전화 통화가 어려운 고객이 있어
-           상담 시간 중에도 [전화 상담] 옆에 [상담 신청/예약] 버튼을 항상 같이 보여 줍니다. */
+        ask.className = (open ? S : P) + " cta-book";
+        /* 2026.12.14 · 라벨은 고정 — [바로 전화걸기]와 역할이 섞이지 않도록 */
         ask.hidden = false;
       }
       box.classList.toggle("is-closed", !open);
@@ -10040,27 +10170,44 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   }
 
   function consultSummaryHtml(q) {
+    var topic = consultTopicInfo();
     if (CONSULT_TOPIC === "cctv" || ($("paneCctv") && !$("paneCctv").hidden)) {
       var bLabel = (SOHO_SEC_LABEL && SOHO_SEC_LABEL[SOHO.cctvBrand || "all"]) || "에스원·캡스·텔레캅 3사 비교";
       var qty = Math.max(1, num(SOHO.cctvQty || 4));
-      var topic = consultTopicInfo();
-      return (topic ? '<p class="cq-topic"><span>신청 상품</span><b>' + esc(topic.label) + "</b></p>" : "") +
-        '<span class="cq-k">CCTV·보안 이관 상담 조건</span>' +
-        '<p><b>' + esc(bLabel) + ' · 카메라 ' + qty + '대</b></p>' +
-        '<p>선택하신 보안 업체로 이관되어 전문 담당자가 직접 연락드립니다.</p>';
+      return '<p class="cq-cap">내가 짠 견적 요약</p>' +
+        '<p class="cq-main">CCTV·보안 업체 이관 상담</p>' +
+        '<p class="cq-price"><b>' + esc(bLabel) + '</b><span>카메라 ' + qty + '대</span></p>' +
+        '<p class="cq-sub">선택하신 보안 업체로 이관되어 전문 담당자가 직접 연락드립니다.</p>';
     }
     q = q || leadQuote();
-    var price = q.kind === "renew" ? "재약정 · 별도 문의" : (num(q.monthly) > 0 ? "월 " + won(num(q.monthly)) + " (부가세 포함)" : "요금 상담 후 안내");
-    var topic = consultTopicInfo();
-    return (topic ? '<p class="cq-topic"><span>신청 상품</span><b>' + esc(topic.label) + "</b></p>" : "") +
-      '<span class="cq-k">선택하신 견적</span>' +
-      '<p><b>' + esc(q.detail || "") + "</b></p>" +
-      "<p>" + esc(q.name || "") + " · " + esc(price) + (num(q.rooms) > 1 ? " · " + num(q.rooms) + "실 기준" : "") + "</p>";
+    var priceHtml = '<p class="cq-price"><b>요금 상담 후 안내</b></p>';
+    if (q.kind === "renew") priceHtml = '<p class="cq-price"><b>재약정</b><span>요금·지원금 별도 상담</span></p>';
+    else if (num(q.monthly) > 0) {
+      priceHtml = '<p class="cq-price"><b>월 ' + won(num(q.monthly)) + '</b><span>부가세 포함' +
+        (num(q.rooms) > 1 ? " · " + num(q.rooms) + "실(세대) 기준" : " · 3년 약정") + '</span></p>';
+    }
+    var subBits = [];
+    if (num(q.rooms) > 1) subBits.push("객실·세대 " + num(q.rooms) + "실");
+    if (q.install === 0) subBits.push("설치비 무상");
+    else if (num(q.install) > 0) subBits.push("설치비 " + won(num(q.install)) + " (1회성)");
+    if (topic && topic.key === "renew") subBits.push("LG U+ 재약정");
+    return '<p class="cq-cap">내가 짠 견적 요약</p>' +
+      '<p class="cq-main">' + (q.name ? esc(q.name) + " · " : "") + esc(q.detail || "상담 신청") + '</p>' +
+      priceHtml +
+      (subBits.length ? '<p class="cq-sub">' + subBits.join(" · ") + '</p>' : "");
   }
 
-  /* ---------- 신청 상품 선택 칩 ----------
-     계산기 탭에서 열면 그 탭의 상품을 미리 골라 두고,
-     히어로·하단 바에서 열면 손님이 직접 고릅니다. */
+  /* ---------- 신청 상품 — 2026.12.14부터 손님이 다시 고르지 않습니다.
+     지금 보고 있는 계산기·견적서에서 자동으로 정해지고, 라벨만 서버 기록에 남깁니다. */
+  var CONSULT_TOPIC_LABEL = {
+    rent: "원룸·빌라 다회선",
+    stay: "모텔·호텔·펜션 다회선",
+    gosiwon: "고시원·오피스텔",
+    soho: "기업·공장·사무실 (소호)",
+    cctv: "CCTV·보안 (업체 이관)",
+    renew: "LG 다회선 재약정",
+    other: "기타 문의"
+  };
   var CONSULT_TOPIC = "";
 
   function consultTopicChips() {
@@ -10069,7 +10216,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   }
 
   function setConsultTopic(key) {
-    CONSULT_TOPIC = key || "";
+    CONSULT_TOPIC = CONSULT_TOPIC_LABEL[key] ? key : "";
     consultTopicChips().forEach(function (c) {
       var on = c.getAttribute("data-consult-topic") === CONSULT_TOPIC;
       c.setAttribute("aria-pressed", on ? "true" : "false");
@@ -10079,12 +10226,46 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 
   function consultTopicInfo() {
     if (!CONSULT_TOPIC) return null;
-    var hit = null;
-    consultTopicChips().forEach(function (c) {
-      if (!hit && c.getAttribute("data-consult-topic") === CONSULT_TOPIC) hit = c;
+    var label = CONSULT_TOPIC_LABEL[CONSULT_TOPIC];
+    return label ? { key: CONSULT_TOPIC, label: label } : null;
+  }
+
+  /* ---------- 희망 상담 시간 (지금 바로 / 오전 / 오후 / 직접 입력) ---------- */
+  var CONSULT_WHEN = "now";
+
+  function consultWhenChips() {
+    var box = $("consultTimeChips");
+    return box ? Array.prototype.slice.call(box.querySelectorAll("[data-consult-when]")) : [];
+  }
+
+  function consultMemoText() {
+    return $("consultMemo") ? String($("consultMemo").value || "").trim() : "";
+  }
+
+  function consultSyncMemo() {
+    var el = $("consultMemo");
+    if (!el) return;
+    el.hidden = !(CONSULT_WHEN === "etc" || consultMemoText());
+  }
+
+  function setConsultWhen(key) {
+    CONSULT_WHEN = ["now", "am", "pm", "etc"].indexOf(key) >= 0 ? key : "now";
+    consultWhenChips().forEach(function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-consult-when") === CONSULT_WHEN ? "true" : "false");
     });
-    if (!hit) return null;
-    return { key: CONSULT_TOPIC, label: String(hit.textContent || "").replace(/\s+/g, " ").trim() };
+    consultSyncMemo();
+    return CONSULT_WHEN;
+  }
+
+  function consultWhenLabel() {
+    if (CONSULT_WHEN === "am") return "오전 10~12시";
+    if (CONSULT_WHEN === "pm") return "오후 2~6시";
+    if (CONSULT_WHEN === "etc") return consultMemoText() || "직접 입력";
+    return "지금 바로";
+  }
+
+  function consultDefaultWhen() {
+    return isConsultOpen() ? "now" : "am";
   }
 
   /* 버튼이 어느 계산기 탭 안에서 눌렸는지 (히어로·하단 바면 "") */
@@ -10128,6 +10309,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if ($("consultForm")) $("consultForm").hidden = false;
     if ($("consultDone")) $("consultDone").hidden = true;
     if ($("consultErr")) $("consultErr").textContent = "";
+    /* 손님이 적어 둔 메모(AI 상담 메모 포함)가 있으면 [직접 입력]을 골라 둡니다 */
+    setConsultWhen(consultMemoText() ? "etc" : consultDefaultWhen());
     if ($("consultModal")) $("consultModal").hidden = false;
     document.body.classList.add("modal-open");
     if ($("consultName")) { try { $("consultName").focus(); } catch (e) {} }
@@ -10141,7 +10324,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   function submitConsult() {
     var name = $("consultName") ? String($("consultName").value).trim() : "";
     var phone = normalizePhone($("consultPhone") ? $("consultPhone").value : "");
-    var memo = $("consultMemo") ? String($("consultMemo").value).trim() : "";
+    var whenExtra = CONSULT_WHEN === "etc" ? "" : consultMemoText();
     var err = $("consultErr");
     function fail(msg, id) {
       if (err) err.textContent = msg;
@@ -10150,12 +10333,19 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     }
     if (name.length < 2) return fail("성함 또는 업체명을 입력해 주세요.", "consultName");
     if (!phone) return fail("연락처를 정확히 입력해 주세요.", "consultPhone");
+    if (CONSULT_WHEN === "etc" && !consultMemoText()) return fail("희망하시는 시간을 짧게 적어 주세요.", "consultMemo");
     if ($("consultAgree") && !$("consultAgree").checked) return fail("개인정보 수집·이용에 동의해 주세요.", "consultAgree");
 
     var q = leadQuote();
     var open = isConsultOpen();
     var summary = consultSummaryText(q);
     var topic = consultTopicInfo();
+    var whenLabel = consultWhenLabel();
+    var memoBits = ["희망 상담 시간 · " + whenLabel];
+    if (whenExtra) memoBits.push(whenExtra);
+    memoBits.push(open
+      ? "상담 가능 시간 내 신청"
+      : "상담 시간 외 신청 · " + consultStartLabel() + " 이후 연락 요청");
     var lead = {
       id: newLeadId(),
       at: hsdbFormatKst(),
@@ -10168,13 +10358,12 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       customerName: name,
       customerPhone: phone,
       address: "",
-      memo: (memo ? memo + " · " : "") + (open
-        ? "상담 가능 시간 내 신청"
-        : "상담 시간 외 신청 · " + consultStartLabel() + " 이후 연락 요청"),
+      memo: memoBits.join(" · "),
       carrier: q.name || "",
       detail: (topic ? "[" + topic.label + "] " : "") + (q.detail || "상담 신청"),
       consultTopic: topic ? topic.label : "",
       consultTopicKey: topic ? topic.key : "",
+      consultWhen: whenLabel,
       monthly: num(q.monthly),
       install: q.install == null ? null : num(q.install),
       rooms: num(q.rooms) || 1,
@@ -10229,8 +10418,11 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if (MODE === "admin") renderAdminLeads();
     if ($("consultForm")) $("consultForm").hidden = true;
     if ($("consultErr")) $("consultErr").textContent = "";
-    if ($("consultDone")) $("consultDone").hidden = false;
-    toast("상담 신청이 완료되었습니다 · 담당자가 빠르게 연락드립니다");
+    if ($("consultDone")) {
+      $("consultDone").textContent = "상담 예약이 접수되었습니다. " + whenLabel + "에 담당자가 전화드립니다.";
+      $("consultDone").hidden = false;
+    }
+    toast("상담 예약이 접수되었습니다 · " + whenLabel + " 연락");
     /* 상세 견적서·지원금을 눌러 접수한 경우 → 접수 직후 바로 열어 줍니다 */
     if (GATE_PENDING) {
       var pend = GATE_PENDING;
@@ -13707,7 +13899,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       return '<button type="button" class="res-quote-btn" data-quote-btn="' + esc(kind) + '" data-quote-key="' + esc(key || "") + '">' + esc(label || "견적서 파일 출력(인쇄)") + "</button>";
     }
     return '<button type="button" class="res-quote-btn res-quote-consult" data-quote-cta="' + esc(kind) + '" data-quote-key="' + esc(key || "") + '">' +
-      '<svg class="ic" aria-hidden="true" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px"><use href="#i-phone"/></svg>바로 상담신청하기</button>';
+      '<svg class="ic" aria-hidden="true" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px"><use href="#i-calendar"/></svg>이 견적으로 상담 예약</button>';
   }
 
   function renewCardHtml(r) {
@@ -15031,6 +15223,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       monthly: r.monthly,
       supply: r.supply,
       perRoom: r.perRoom,
+      rooms: MULTI.n,
       install: r.install,
       dcs: dcsInfo(),
       installVat: "부가세 포함",
@@ -15061,6 +15254,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       monthly: null,
       supply: null,
       perRoom: null,
+      rooms: MULTI.n,
       install: null,
       installVat: "부가세 포함",
       consult: true,
@@ -15525,8 +15719,17 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 
   function qpMultiFooter(key, doc, model, o) {
     var brand = qpDocBrand(model.brand);
+    o = o || {};
     var support = Math.max(0, Math.round(num(o.support)));
-    var supportTxt = support > 0 ? won(support) : "별도 상담";
+    var perUnit = Math.max(0, Math.round(num(o.supportPerUnit)));
+    var rooms = Math.max(0, Math.round(num(o.rooms)));
+    /* 2026-12-14 · 객실당 지원금 × 객실 수 = 총 지원금을 견적서에 함께 표기 */
+    var supportTxt = "별도 상담";
+    if (support > 0) {
+      supportTxt = (perUnit > 0 && rooms > 1)
+        ? "총 " + won(support) + " (객실당 " + won(perUnit) + " × " + rooms + "실)"
+        : "총 " + won(support);
+    }
     var installTxt = (model.install === 0 || model.install == null)
       ? "공사비, 설치비 무상"
       : "1회성 설치비 " + won(model.install) + " 발생 (부가세 포함)";
@@ -15543,7 +15746,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         '<p class="h">※서비스 안내※</p>' +
         "<p>☞ " + esc(installTxt) + "</p>" +
         dcsLine +
-        "<p>☞ 지원금 " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금 · " + esc(brand.short) + " 직접 지급</p>" +
+        "<p>☞ 고객 지원금(사은품): " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금 · " + esc(brand.short) + " 직접 지급</p>" +
       "</div>" +
       '<p class="qd-line">' + esc(termLine) + "</p>" +
       (key === "sk" ? qpSkNotesHtml() : "") +
@@ -15751,14 +15954,56 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     return body;
   }
   function quoteOpts() {
+    var rooms = Math.max(0, Math.round(num(QP && QP.rooms)));
     return {
       issuer: (MODE === "sales" && ACTIVE_REP) ? "partner" : "hq",
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
       repPhone: ($("qpRepPhone") && $("qpRepPhone").value.trim()) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
       support: Math.max(0, Math.round(num($("qpSupport") ? $("qpSupport").value : 0))),
+      supportPerUnit: (rooms > 1 && $("qpSupportPerUnit"))
+        ? Math.max(0, Math.round(num($("qpSupportPerUnit").value)))
+        : 0,
+      rooms: rooms,
       at: qpIssuedAt()
     };
+  }
+
+  /* ============================================================
+     객실당 고객 지원금 ↔ 총 지원금 상호 계산
+     · 다회선이면 [원/실] 칸을 보여 주고, 한쪽을 고치면 다른 쪽이 따라갑니다.
+     · 소호·오피스넷은 기존처럼 총액만 받습니다.
+     ============================================================ */
+  function qpRoomsOf(model) {
+    if (!model) return 0;
+    if (num(model.rooms) > 1) return Math.round(num(model.rooms));
+    if (model.kind === "multi" || model.kind === "renew") return Math.max(1, Math.round(num(MULTI.n)));
+    return 0;
+  }
+
+  function qpSupportSync(from) {
+    var rooms = Math.max(0, Math.round(num(QP && QP.rooms)));
+    var totalEl = $("qpSupport");
+    var perEl = $("qpSupportPerUnit");
+    if (perEl && rooms > 1 && from === "per") {
+      var perIn = Math.max(0, Math.round(num(perEl.value)));
+      if (totalEl) totalEl.value = String(perIn * rooms);
+    } else if (perEl && rooms > 1 && from === "total") {
+      var totIn = Math.max(0, Math.round(num(totalEl ? totalEl.value : 0)));
+      perEl.value = totIn > 0 ? String(Math.round(totIn / rooms)) : "0";
+    }
+    var total = Math.max(0, Math.round(num(totalEl ? totalEl.value : 0)));
+    var per = rooms > 1 ? Math.max(0, Math.round(num(perEl ? perEl.value : 0))) : 0;
+    var calc = $("qpSupportCalc");
+    if (calc) {
+      if (rooms > 1 && total > 0) {
+        calc.hidden = false;
+        calc.innerHTML = "객실당 <b>" + won(per) + "</b> × " + rooms + "실 = <b>총 " + won(total) + "</b>" +
+          (per * rooms !== total ? " <span>(총액 직접입력 · 실당은 반올림)</span>" : "");
+      } else {
+        calc.hidden = true;
+      }
+    }
   }
 
   function renderQuotePreview() {
@@ -15920,6 +16165,14 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if ($("qpRepPhone")) $("qpRepPhone").value = qpRepPhone();
     if ($("qpCustomer")) $("qpCustomer").value = qpCustomerName();
     if ($("qpSupport")) $("qpSupport").value = String(Math.max(0, support));
+    QP.rooms = qpRoomsOf(model);
+    if ($("qpSupportPerField")) $("qpSupportPerField").hidden = !(QP.rooms > 1);
+    if ($("qpSupportPerUnit")) {
+      $("qpSupportPerUnit").value = (QP.rooms > 1 && support > 0)
+        ? String(Math.round(support / QP.rooms))
+        : "0";
+    }
+    qpSupportSync("total");
     renderQuotePreview();
     if ($("quoteModal")) $("quoteModal").hidden = false;
     document.body.classList.add("modal-open");
@@ -15976,8 +16229,16 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       b.addEventListener("click", closeQuote);
     });
     if ($("qpPrint")) $("qpPrint").addEventListener("click", printQuote);
-    ["qpRepName", "qpRepPhone", "qpCustomer", "qpSupport"].forEach(function (id) {
+    ["qpRepName", "qpRepPhone", "qpCustomer"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("input", renderQuotePreview);
+    });
+    if ($("qpSupport")) $("qpSupport").addEventListener("input", function () {
+      qpSupportSync("total");
+      renderQuotePreview();
+    });
+    if ($("qpSupportPerUnit")) $("qpSupportPerUnit").addEventListener("input", function () {
+      qpSupportSync("per");
+      renderQuotePreview();
     });
     if ($("sohoQuotePdf")) $("sohoQuotePdf").addEventListener("click", function () {
       if (!canPrintQuote()) { openConsult(this); return; }
@@ -16033,14 +16294,20 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   Array.prototype.forEach.call(document.querySelectorAll("[data-consult-close]"), function (b) {
     b.addEventListener("click", closeConsult);
   });
-  /* 신청 상품 칩 — 눌러서 바로 고르기 */
-  consultTopicChips().forEach(function (c) {
+  /* 희망 상담 시간 칩 — 라디오처럼 하나만 선택 */
+  consultWhenChips().forEach(function (c) {
     c.addEventListener("click", function () {
-      setConsultTopic(c.getAttribute("data-consult-topic"));
-      if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
+      setConsultWhen(c.getAttribute("data-consult-when"));
       if ($("consultErr")) $("consultErr").textContent = "";
+      if (CONSULT_WHEN === "etc" && $("consultMemo")) { try { $("consultMemo").focus(); } catch (e) {} }
     });
   });
+  if ($("consultMemo")) {
+    $("consultMemo").addEventListener("input", function () {
+      if (CONSULT_WHEN !== "etc") setConsultWhen("etc");
+      if ($("consultErr")) $("consultErr").textContent = "";
+    });
+  }
   if ($("consultForm")) {
     $("consultForm").addEventListener("submit", function (e) {
       if (e && e.preventDefault) e.preventDefault();
@@ -16194,10 +16461,12 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         "</div>" +
         '<div class="ai-compare">' + compare + "</div>" +
         '<div class="ai-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">' +
-          '<a class="btn btn-light" href="tel:' + esc(CONFIG.company.phone) + '" data-consult-call>' +
+          '<a class="btn btn-light cta-call" href="tel:' + esc(CONFIG.company.phone) + '" data-consult-call>' +
             '<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-phone"/></svg>' +
-            '<span data-consult-call-label>' + esc(CONFIG.company.phone) + " 전화 연결</span></a>" +
-          '<button type="button" class="btn btn-ghost" data-consult-open>상담 신청하기</button>' +
+            '<span data-consult-call-label>' + esc(CONFIG.company.phone) + " 바로 전화걸기</span></a>" +
+          '<button type="button" class="btn btn-ghost cta-book" data-consult-open>' +
+            '<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-calendar"/></svg>' +
+            '<span data-consult-open-label>원하는 시간 상담 예약</span></button>' +
           (isStaff() ? '<button type="button" class="btn btn-ghost" data-copy="quick">견적 조건 복사</button>' : "") +
         "</div>" +
         '<p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>' +
@@ -27678,7 +27947,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T15:22:00+09:00";
+  var BUILD_VERSION = "2026-12-14T16:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30516,7 +30785,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         "원하시는 방향을 편하게 말씀해 주세요.",
       actions: [
         { act: "flow", flow: "industry", flowValue: "rent", label: "원룸·건물이에요" },
-        { act: "consult", label: "바로 상담신청하기", topic: "other" }
+        { act: "consult", label: "원하는 시간 상담 예약", topic: "other" }
       ]
     };
   }
@@ -30960,6 +31229,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       if (cur.indexOf("AI 상담 메모") < 0) $("consultMemo").value = "AI 상담 메모 · " + lead + (cur ? " · " + cur : "");
     }
     openConsult();
+    /* AI가 채운 메모가 바로 보이도록 [직접 입력] 칩을 골라 둡니다 */
+    if (consultMemoText()) setConsultWhen("etc");
     var topic = btn.getAttribute("data-ai-topic");
     if (topic) setConsultTopic(topic);
     if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
@@ -31279,6 +31550,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         var cur = String($("consultMemo").value || "").trim();
         if (cur.indexOf("AI 상담 메모") < 0) $("consultMemo").value = "AI 상담 메모 · " + lead + (cur ? " · " + cur : "");
       }
+      if (consultMemoText()) setConsultWhen("etc");
       if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
     } catch (eO) {}
     return true;
@@ -35544,8 +35816,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         '<p class="dg-note">모든 사본은 글자가 잘리지 않게 찍어 보내 주세요. 신분증과 자동이체 통장사본(또는 신용카드)만 있으면 되고, 위임장·인감증명서는 <b>3개월 이내 발급분</b>만 인정됩니다.</p></div>' +
       '<div class="dg-hint">계약서·서식 파일은 <b>협력점·파트너·본사 화면</b>에서만 열람·다운로드하고, 고객님께는 따로 보내드리지 않습니다. 담당자가 가입 유형에 맞는 서류만 골라 안내드리고, 계약서 작성·자필서명도 상담 자리에서 함께 진행합니다.</div>' +
       '<div class="dg-actions">' +
-        '<button type="button" class="btn btn-solid btn-sm" data-consult-open>바로 상담신청하기</button>' +
-        '<a class="btn btn-outline btn-sm" href="tel:1833-8859">1833-8859 전화 상담</a>' +
+        '<button type="button" class="btn btn-solid btn-sm" data-consult-open>원하는 시간 상담 예약</button>' +
+        '<a class="btn btn-outline btn-sm" href="tel:1833-8859">1833-8859 바로 전화걸기</a>' +
       "</div>";
     var sel = $("dgType");
     if (sel) sel.addEventListener("change", function () { DOC_GUIDE.type = sel.value || "self"; renderDocGuide(); });
