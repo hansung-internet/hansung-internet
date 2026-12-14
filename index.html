@@ -1532,6 +1532,30 @@ body.modal-open{overflow:hidden}
 .partner-empty{padding:18px;text-align:center;font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .partner-add{margin-top:9px}
 
+/* ---------- 협력점 개별 단가 (본사 > 협력점 관리) ---------- */
+.pfc{display:grid;gap:7px;margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line)}
+.pfc[data-on="1"]{border-style:solid;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+.pfc-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pfc-badge{font-size:9.6px;font-weight:900;padding:3px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.pfc-badge[data-tone="base"]{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.pfc-badge[data-tone="custom"]{background:#FFF3E0;color:#A15C00;border-color:#FFE0B2}
+.pfc-sum{font-size:9.8px;font-weight:800;color:var(--ink-2);line-height:1.5;word-break:break-all}
+.pfc-toggle{margin-left:auto;padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-size:10px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.pfc-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.pfc-body{display:grid;gap:5px;margin-top:2px}
+.pfc-row{display:grid;grid-template-columns:1fr 116px 14px;align-items:center;gap:6px}
+.pfc-row>span:first-child{font-size:10.6px;font-weight:800;color:var(--ink-2)}
+.pfc-row>span:first-child i{font-style:normal;font-weight:700;color:var(--muted);font-size:9.6px}
+.pfc-row input{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:11px;text-align:right}
+.pfc-row .pfc-unit{font-size:9.6px;font-weight:800;color:var(--muted)}
+.pfc-note{margin:2px 0 0;font-size:9.8px;line-height:1.6;color:var(--muted)}
+.pfc-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:3px}
+.pfc-btns button{padding:8px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:10.4px;font-weight:900;color:var(--ink-2);cursor:pointer}
+.pfc-btns button.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.pfc-btns button.main:hover{background:var(--brand-strong)}
+@media (prefers-color-scheme: dark){ .pfc-badge[data-tone="custom"]{background:#3A2A14;color:#FFC786;border-color:#5A3F1F} }
+@media (max-width:400px){ .pfc-row{grid-template-columns:1fr 96px 12px} .pfc-btns{grid-template-columns:1fr} }
+
 /* ---------- rep gate / staff rep panel ---------- */
 .rep-gate{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:#FDECEC;border:1px solid #F2BFBF;color:#8C2222}
 .rep-gate[hidden]{display:none}
@@ -6904,6 +6928,7 @@ body.master-on #modeBar{display:none !important}
           <div class="admin-actions"><button type="button" class="btn btn-solid" id="partnerAddSave">등록 (승인대기)</button></div>
           <p class="admin-note" id="partnerAddMsg"></p>
         </details>
+        <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 본사 공통 단가가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 계산기·접수 예상 수수료가 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
         <div class="lead-filter-row">
           <span class="lead-filter-label">상태</span>
           <div class="lead-filter" id="partnerFilter" role="group" aria-label="협력점 상태 필터"></div>
@@ -7778,7 +7803,7 @@ body.master-on #modeBar{display:none !important}
   var HSDB = {
     url: "https://zgbbatltjekyzrghsbwi.supabase.co",
     key: "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i",
-    token: "", role: "", name: "", refId: "", master: false, scope: "", phone: "",
+    token: "", role: "", name: "", refId: "", master: false, scope: "", phone: "", commission: {},
     tokenKey: "hansung.db.session.v1",
     lastError: "",
     checked: false
@@ -7811,6 +7836,7 @@ body.master-on #modeBar{display:none !important}
       HSDB.agencyName = String(o.an || "");
       HSDB.phone = String(o.ph || "");
       HSDB.tabs = (o.pf && o.pf instanceof Array) ? o.pf : [];
+      HSDB.commission = (o.cm && typeof o.cm === "object" && !(o.cm instanceof Array)) ? o.cm : {};
     } catch (e) {}
     return HSDB;
   }
@@ -7825,19 +7851,24 @@ body.master-on #modeBar{display:none !important}
     HSDB.agencyName = String(res.agency_name || "");
     HSDB.phone = String(res.phone || "");
     HSDB.tabs = (res.tabs instanceof Array) ? res.tabs : [];
+    /* 협력점이면 서버가 그 업체 개별 단가를 함께 돌려줍니다 (hs_login → commission) */
+    HSDB.commission = (res.commission && typeof res.commission === "object" && !(res.commission instanceof Array)) ? res.commission : {};
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
         t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
-        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone
+        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone,
+        cm: HSDB.commission
       }));
     } catch (e) {}
+    /* 협력점 계정이면 그 업체 단가로 이 기기 명부를 맞추고 계산기를 다시 그립니다 */
+    try { if (HSDB.role === "partner") refreshRepFeeViews(); } catch (eRC) {}
     /* 세션이 늦게 도착해도(마스터 로그인) 상단 역할 바 이름이 바로 맞춰지게 */
     try { if (typeof renderModeBarWho === "function") renderModeBarWho(); } catch (eW) {}
     return HSDB;
   }
 
   function hsdbClearSession() {
-    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = "";
+    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = ""; HSDB.commission = {};
     try { window.sessionStorage.removeItem(HSDB.tokenKey); } catch (e) {}
     return HSDB;
   }
@@ -8521,6 +8552,8 @@ body.master-on #modeBar{display:none !important}
         if (hit) {
           hit.dbId = String(row.id || hit.dbId || "");
           if (row.status) hit.status = hsdbPartnerStatusLocal(row.status);
+          var rowFee = normalizeCommission(row.commission || {});
+          if (commissionHasAny(rowFee)) hit.customCommission = rowFee;
           merged++;
           return;
         }
@@ -8539,6 +8572,7 @@ body.master-on #modeBar{display:none !important}
           holder: su.holder || "",
           agreedAt: su.agreedAt || "",
           signedAt: su.signedAt || "",
+          customCommission: normalizeCommission(row.commission || {}),
           source: "server"
         });
         added++;
@@ -8554,6 +8588,37 @@ body.master-on #modeBar{display:none !important}
       return true;
     });
     return true;
+  }
+
+  /* 협력점이 자기 코드로 들어오면 서버가 준 그 업체 단가를 이 기기 명부에도 맞추고,
+     다회선·소호 계산기와 접수 예상 수수료를 그 단가로 다시 그립니다. */
+  function applyRepCommissionFromSession() {
+    try {
+      if (typeof HSDB === "undefined" || !HSDB || HSDB.role !== "partner" || !HSDB.refId) return false;
+      var c = normalizeCommission(HSDB.commission || {});
+      if (!commissionHasAny(c)) return false;
+      if (typeof PARTNERS === "undefined" || !PARTNERS) return false;
+      for (var i = 0; i < PARTNERS.length; i++) {
+        if (String(PARTNERS[i].dbId || "") !== "" && String(PARTNERS[i].dbId) === String(HSDB.refId)) {
+          PARTNERS[i].customCommission = c;
+          try { persistPartners(); } catch (e) {}
+          break;
+        }
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function refreshRepFeeViews() {
+    var changed = false;
+    try { changed = applyRepCommissionFromSession(); } catch (e0) { changed = false; }
+    try {
+      if (typeof MODE === "string" && MODE === "sales") {
+        renderMulti(true);
+        renderSoho();
+        syncLeadQuote();
+      }
+    } catch (e1) {}
+    return changed;
   }
 
   /* 로컬 협력점·파트너 계정 → 서버 (코드는 해시로만 저장됩니다) */
@@ -12945,16 +13010,18 @@ body.master-on #modeBar{display:none !important}
 
   function multiCommissionLabel(key) {
     var s = CONFIG.sales[key] || {};
-    var per = num(s.commission);
-    if (key === "sk" && per <= 0) return "추후 확인 (본사 문의)";
+    var ef = effFeeOf(key);
+    var per = num(ef.per);
+    var tag = ef.custom ? "개별 단가 · " : "";
+    if (key === "lg" && lgBizNow()) return won(num(s.bizCommission)) + "/건 (부가세 별도 · 보증보험료 포함) · 본사 공통";
+    if (!(per > 0)) return "추후 확인 (본사 문의)";
     if (key === "lg") {
-      if (lgBizNow()) return won(num(s.bizCommission)) + "/건 (부가세 별도 · 보증보험료 포함)";
       var basic = num(s.commissionBasicAdd);
       var five = num(s.commission5yrAdd);
-      return won(per) + "/실 (부가세 별도) · 기본형 " + won(per + basic) + "/실 (프리미엄 동일)" +
+      return tag + won(per) + "/실 (부가세 별도) · 기본형 " + won(per + basic) + "/실 (프리미엄 동일)" +
         (five > 0 ? " · 5년 " + won(per + five) + "/실" : "");
     }
-    return won(per) + "/실 (부가세 별도)";
+    return tag + won(per) + "/실 (부가세 별도)";
   }
 
   function salesPanelHtml(key, r) {
@@ -13852,7 +13919,10 @@ body.master-on #modeBar{display:none !important}
         "<div><dt>엑셀 지원금</dt><dd>" + esc(s.sohoSupport || "명시 없음") + "</dd></div>" +
         "<div><dt>설치비 기준</dt><dd>" + esc(s.sohoInstall || "") + "</dd></div>" +
         "<div><dt>전화·팩스</dt><dd>3년 약정 시 설치비 면제 · 해지 시 대당 22,000원</dd></div>" +
-        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (num(so.commission) > 0 ? won(num(so.commission)) : "추후 입력 (본사 확인)") + " (부가세 별도)</b></dd></div>" +
+        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (function () {
+          var sf = effFeeOf("soho");
+          return (num(sf.per) > 0 ? won(sf.per) : "추후 입력 (본사 확인)") + (sf.custom ? " · 개별 단가" : "");
+        })() + " (부가세 별도)</b></dd></div>" +
       "</dl>" +
       '<p class="sp-commission" data-soho-notice>' + esc(so.note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도") + "</p>" +
       '<div class="sp-box">' +
@@ -15373,13 +15443,111 @@ body.master-on #modeBar{display:none !important}
     };
   }
 
+  /* ============================================================
+     협력점(하부점)별 개별 단가 — 2026-12-14
+     · 본사 [협력점 관리]에서 업체마다 통신사별 수수료를 따로 정합니다.
+       (다회선 = 실당 / 소호·기업 오피스넷 = 건당, 모두 부가세 별도)
+     · 비워 둔 통신사는 본사 공통 단가(CONFIG.sales)를 그대로 씁니다.
+     · 협력점이 자기 접속코드로 들어오면 다회선·소호 계산기와 접수 예상 수수료가
+       본사 공통 단가가 아니라 그 업체 단가로 자동 계산됩니다.
+     ============================================================ */
+  var PARTNER_FEE_KEYS = ["lg", "kt", "sk", "sky", "hello", "soho"];
+  var PARTNER_FEE_LABEL = { lg: "LG U+", kt: "KT", sk: "SK브로드밴드", sky: "KT스카이라이프", hello: "LG헬로비전", soho: "소호·기업" };
+  var PARTNER_FEE_UNIT = { lg: "실", kt: "실", sk: "실", sky: "실", hello: "실", soho: "건" };
+  /* 서버·예전 자료에 skylife / skb / lgu 같은 이름으로 들어와도 같은 칸으로 봅니다 */
+  var PARTNER_FEE_ALIAS = {
+    lg: "lg", lgu: "lg", lguplus: "lg", lgtel: "lg",
+    kt: "kt", ktcom: "kt",
+    sk: "sk", skb: "sk", skbroadband: "sk", broadN: "sk",
+    sky: "sky", skylife: "sky", ktskylife: "sky",
+    hello: "hello", hellovision: "hello", lghello: "hello", lghellovision: "hello",
+    soho: "soho", office: "soho", officeNet: "soho", biz: "soho"
+  };
+
+  function feeAmount(v) {
+    if (v === null || v === undefined) return null;
+    var t = String(v).replace(/[,\s원만]/g, "");
+    if (!t) return null;
+    var n = Math.round(num(t));
+    return (isFinite(n) && n > 0) ? n : null;
+  }
+  /* 저장 형태 정리 — 빈칸·0·모르는 키는 버리고 { lg:250000, kt:240000 } 만 남깁니다 */
+  function normalizeCommission(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || raw instanceof Array) return out;
+    Object.keys(raw).forEach(function (k) {
+      var key = PARTNER_FEE_ALIAS[String(k || "").toLowerCase().replace(/[^a-z]/g, "")] || "";
+      if (!key) return;
+      var n = feeAmount(raw[k]);
+      if (n != null && out[key] == null) out[key] = n;
+    });
+    return out;
+  }
+  function commissionHasAny(c) {
+    if (!c || typeof c !== "object") return false;
+    for (var i = 0; i < PARTNER_FEE_KEYS.length; i++) if (c[PARTNER_FEE_KEYS[i]] != null) return true;
+    return false;
+  }
+  /* 화면 표시용 짧은 금액 — 250,000 → 25만 */
+  function feeShort(n) {
+    var v = Math.round(num(n));
+    if (!(v > 0)) return "0원";
+    if (v >= 10000) {
+      var man = Math.round(v / 1000) / 10;
+      return (man % 1 === 0 ? String(man) : man.toFixed(1)) + "만";
+    }
+    return fmt(v) + "원";
+  }
+  /* 본사 공통 단가 (실당 · 소호는 건당) */
+  function hqFeeOf(key) {
+    var s = (CONFIG && CONFIG.sales) ? (CONFIG.sales[key] || {}) : {};
+    return num(s.commission);
+  }
+  /* 지금 로그인한 협력점 — 이 기기 명부(ACTIVE_REP) → 서버 세션(HSDB.refId) 순서로 찾습니다 */
+  function activeRepPartner() {
+    try {
+      if (typeof PARTNERS !== "undefined" && PARTNERS && ACTIVE_REP && ACTIVE_REP.id) {
+        var p = partnerById(ACTIVE_REP.id);
+        if (p) return p;
+      }
+      if (typeof PARTNERS !== "undefined" && PARTNERS && typeof HSDB !== "undefined" && HSDB && HSDB.role === "partner" && HSDB.refId) {
+        for (var i = 0; i < PARTNERS.length; i++) {
+          if (String(PARTNERS[i].dbId || "") !== "" && String(PARTNERS[i].dbId) === String(HSDB.refId)) return PARTNERS[i];
+        }
+        var c = normalizeCommission(HSDB.commission || {});
+        if (commissionHasAny(c)) return { id: "server", customCommission: c };
+      }
+    } catch (e) {}
+    return null;
+  }
+  /* 협력점 화면에서 그 협력점의 단가 — 다른 화면(고객·본사·파트너)에서는 빈 값입니다 */
+  function activeRepFee() {
+    if (typeof MODE !== "string" || MODE !== "sales") return {};
+    var p = activeRepPartner();
+    if (!p) return {};
+    return normalizeCommission(p.customCommission || {});
+  }
+  /* 통신사 한 칸의 실제 적용 단가 — 개별 단가가 있으면 그것, 없으면 본사 공통 */
+  function effFeeOf(key) {
+    var c = activeRepFee();
+    if (c && c[key] != null) return { per: c[key], custom: true };
+    return { per: hqFeeOf(key), custom: false };
+  }
+  function activeRepFeeNote() {
+    var c = activeRepFee();
+    if (!commissionHasAny(c)) return "";
+    return "협력점 개별 단가 적용 중 · " + PARTNER_FEE_KEYS.filter(function (k) { return c[k] != null; })
+      .map(function (k) { return PARTNER_FEE_LABEL[k] + " " + feeShort(c[k]) + "/" + PARTNER_FEE_UNIT[k]; }).join(" · ");
+  }
+
   function commissionFor(q) {
     if (q && q.kind === "renew") return 0;
-    if (q && q.kind === "soho") return Math.round(num((CONFIG.sales.soho || {}).commission));
-    /* LG 기업 다회선은 원룸 홈 다회선(27만/실)이 아니라 건당 수수료(보증보험료 포함) */
+    /* 협력점 개별 단가가 있으면 그 값, 없으면 본사 공통 단가 (effFeeOf) */
+    if (q && q.kind === "soho") return Math.round(num(effFeeOf("soho").per));
+    /* LG 기업 다회선은 원룸 홈 다회선(27만/실)이 아니라 건당 수수료(보증보험료 포함) — 본사 공통값 그대로 */
     if (q && q.lgBiz) return Math.round(num((CONFIG.sales.lg || {}).bizCommission));
     var s = CONFIG.sales[q.key] || {};
-    var per = num(s.commission);
+    var per = num(effFeeOf(q.key).per);
     if (q.key === "lg") {
       if (q.grade === "basic" || q.grade === "premium") per += num(s.commissionBasicAdd);
       if (Number(q.term) === 5) per += num(s.commission5yrAdd);
@@ -15388,22 +15556,26 @@ body.master-on #modeBar{display:none !important}
   }
 
   function commissionNoteFor(q) {
+    var tag = "협력점 개별 단가 · ";
     if (q && q.kind === "renew") return "LG 다회선 재약정 · 별도 문의";
     if (q && q.kind === "soho") {
+      var so = effFeeOf("soho");
+      if (so.custom) return tag + won(so.per) + "/건 (부가세 별도)";
       return (CONFIG.sales.soho || {}).commissionNote || "보증보험료 포함 · 부가세 별도";
     }
     if (q && q.lgBiz) {
       return "LG 기업 다회선 · 보증보험료 포함 " + won(num((CONFIG.sales.lg || {}).bizCommission)) + "/건 (부가세 별도)";
     }
     var s = CONFIG.sales[q.key] || {};
-    if (num(s.commission) <= 0) return (q.key === "sk" ? "SK 수수료 추후 확인 (본사 문의)" : "수수료 추후 확인 (본사 문의)");
+    var ef = effFeeOf(q.key);
+    if (num(ef.per) <= 0) return (q.key === "sk" ? "SK 수수료 추후 확인 (본사 문의)" : "수수료 추후 확인 (본사 문의)");
     if (q.key === "lg") {
-      var per = num(s.commission) + ((q.grade === "basic" || q.grade === "premium") ? num(s.commissionBasicAdd) : 0) +
+      var per = num(ef.per) + ((q.grade === "basic" || q.grade === "premium") ? num(s.commissionBasicAdd) : 0) +
         (Number(q.term) === 5 ? num(s.commission5yrAdd) : 0);
       var tierName = q.grade === "basic" ? "기본형" : (q.grade === "premium" ? "프리미엄" : "실속형");
-      return "LG U+ " + tierName + " " + q.term + "년 " + won(per) + "/실 (부가세 별도)";
+      return (ef.custom ? tag : "") + "LG U+ " + tierName + " " + q.term + "년 " + won(per) + "/실 (부가세 별도)";
     }
-    return s.commissionNote || "부가세 별도";
+    return (ef.custom ? tag : "") + (s.commissionNote || "부가세 별도");
   }
 
   var LEAD_HANDLING_LABEL = { direct: "직접계약", hq_visit: "본사대면" };
@@ -17411,6 +17583,8 @@ body.master-on #modeBar{display:none !important}
     renderRepSelf();
     renderRepSelect();
     renderNotice();
+    /* 접속한 협력점이 바뀌면 그 업체 개별 단가로 계산기·접수 예상 수수료를 바로 다시 그립니다 */
+    try { refreshRepFeeViews(); } catch (eRF) {}
     if ($("modeBarNote") && isStaff() && MODE === "sales") {
       $("modeBarNote").textContent = ACTIVE_REP
         ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
@@ -20347,6 +20521,114 @@ body.master-on #modeBar{display:none !important}
     "</div>";
   }
 
+  /* ---------- 협력점별 개별 단가 (본사 > 협력점 관리) ---------- */
+  var PARTNER_FEE_OPEN = {};
+
+  function partnerFeeOf(p) { return normalizeCommission(p && p.customCommission); }
+  function partnerFeeSummaryText(p) {
+    var c = partnerFeeOf(p);
+    return PARTNER_FEE_KEYS.filter(function (k) { return c[k] != null; }).map(function (k) {
+      return PARTNER_FEE_LABEL[k] + " " + feeShort(c[k]) + "/" + PARTNER_FEE_UNIT[k];
+    }).join(" · ");
+  }
+  /* 단가를 바꾸는 것은 본사(마스터·본사 계정)만 — 본사 직원 계정은 보기만 합니다 */
+  function partnerFeeCanEdit() {
+    try {
+      if (typeof HSDB === "undefined" || !HSDB || !HSDB.token) return true; /* 서버 로그인 전(이 기기 전용) */
+      return HSDB.role === "admin";
+    } catch (e) { return true; }
+  }
+
+  function partnerFeePanelHtml(p) {
+    var id = esc(p.id);
+    var c = partnerFeeOf(p);
+    var on = commissionHasAny(c);
+    var open = !!PARTNER_FEE_OPEN[p.id];
+    var can = partnerFeeCanEdit();
+    var head = '<div class="pfc-head">' +
+      '<span class="pfc-badge" data-tone="' + (on ? "custom" : "base") + '">' +
+        (on ? "🎯 개별 단가 적용 중" : "기본 단가 사용 중") + '</span>' +
+      (on ? '<span class="pfc-sum">' + esc(partnerFeeSummaryText(p)) + '</span>' : "") +
+      '<button type="button" class="pfc-toggle" data-p-act="feepanel" data-p-id="' + id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (open ? "단가 접기" : "🎯 개별 단가 설정") + '</button>' +
+    '</div>';
+    if (!open) return '<div class="pfc" data-on="' + (on ? "1" : "0") + '">' + head + '</div>';
+    var rows = PARTNER_FEE_KEYS.map(function (k) {
+      var base = hqFeeOf(k);
+      var ph = (num(base) > 0) ? "기본 " + fmt(num(base)) + "원" : "미정";
+      var unit = PARTNER_FEE_UNIT[k] === "실" ? "실당" : "건당";
+      return '<label class="pfc-row"><span>' + PARTNER_FEE_LABEL[k] + ' <i>' + unit + '</i></span>' +
+        '<input type="number" inputmode="numeric" min="0" step="10000" data-p-fee-key="' + k + '" data-p-id="' + id + '"' +
+        ' value="' + (c[k] != null ? String(c[k]) : "") + '" placeholder="' + esc(ph) + '"' + (can ? "" : " disabled") + '>' +
+        '<span class="pfc-unit">원</span></label>';
+    }).join("");
+    return '<div class="pfc" data-on="' + (on ? "1" : "0") + '">' + head +
+      '<div class="pfc-body">' + rows +
+        '<p class="pfc-note">빈칸은 <b>본사 공통 단가</b>를 그대로 씁니다 (칸 안 회색 글씨가 지금 본사 단가). 다회선은 <b>실당</b>, 소호·기업은 <b>건당</b>이고 모두 <b>부가세 별도</b>입니다. ' +
+          'LG는 여기에 기본형·프리미엄 추가금과 5년 추가금이 본사 설정대로 더해집니다. 저장하면 그 협력점이 자기 코드로 들어왔을 때 계산기·접수 예상 수수료·AI 안내가 이 단가로 바뀝니다.</p>' +
+        (can
+          ? '<div class="pfc-btns">' +
+              '<button type="button" class="main" data-p-act="savepartnerfee" data-p-id="' + id + '">개별 단가 저장</button>' +
+              '<button type="button" data-p-act="resetpartnerfee" data-p-id="' + id + '">기본 단가로 초기화</button>' +
+            '</div>'
+          : '<p class="pfc-note">본사(마스터) 계정에서만 단가를 바꿀 수 있습니다. 지금은 보기만 됩니다.</p>') +
+      '</div></div>';
+  }
+
+  /* 개별 단가 저장 — 이 기기(브라우저) + 서버 sales_partners.commission + 감사로그(hs_audit) */
+  function savePartnerCommission(id, vals) {
+    var p = partnerById(id);
+    if (!p) return { ok: false, msg: "협력점을 찾지 못했습니다." };
+    if (!partnerFeeCanEdit()) return { ok: false, msg: "본사(마스터) 계정에서만 단가를 바꿀 수 있습니다." };
+    var before = partnerFeeOf(p);
+    var next = normalizeCommission(vals);
+    p.customCommission = next;
+    p.feeUpdatedAt = stampNow();
+    p.feeUpdatedBy = (typeof HSDB !== "undefined" && HSDB && HSDB.name) ? String(HSDB.name) : "본사";
+    try { persistPartners(); } catch (e) {}
+    try { renderPartners(); } catch (e2) {}
+    var server = "local";
+    try { server = pushPartnerCommission(p); } catch (e4) { server = "local"; }
+    var msg = commissionHasAny(next)
+      ? p.name + " 개별 단가를 저장했습니다 · " + partnerFeeSummaryText(p)
+      : p.name + " 협력점을 본사 기본 단가로 되돌렸습니다";
+    if (server === "queued") msg += " (서버 반영 중)";
+    else if (server === "nosession") msg += " · 이 기기에만 저장했습니다. 본사 로그인 후 [서버에 저장]을 누르면 서버에도 반영됩니다";
+    return { ok: true, msg: msg, commission: next, before: before, server: server };
+  }
+
+  /* 서버(sales_partners)에 그 협력점 개별 단가를 올립니다 — 본사 계정만 */
+  function pushPartnerCommission(p) {
+    if (!p) return "nosession";
+    if (typeof hsdbOn !== "function" || !hsdbOn() || !hsdbHasSession()) return "nosession";
+    if (HSDB.role !== "admin") return "nosession";
+    var send = function (dbId) {
+      hsdbCall("hs_partner_fee_save", { p_token: HSDB.token, p_id: String(dbId), p_commission: partnerFeeOf(p) })
+        .then(function (res) {
+          if (res && res.ok) return;
+          var why = (res && (res.error || res.message)) || "권한을 확인하세요";
+          if (typeof toast === "function") toast("개별 단가 서버 반영 실패 · " + why);
+        })
+        .catch(function () {});
+      return "queued";
+    };
+    if (p.dbId) return send(p.dbId);
+    /* 이 기기에만 있는 협력점은 서버 명단에서 같은 site_id 행을 찾아 그 행에 저장합니다 */
+    hsdbCall("hs_partners_list", { p_token: HSDB.token }).then(function (res) {
+      var rows = (res && res.ok && res.rows) || [];
+      var hit = null;
+      rows.forEach(function (r) { if (String(r.site_id || "") === ("pt:" + p.id)) hit = r; });
+      if (hit && hit.id) {
+        p.dbId = String(hit.id);
+        try { persistPartners(); } catch (e) {}
+        send(hit.id);
+      } else if (typeof toast === "function") {
+        toast("이 협력점은 아직 서버 명단에 없습니다 · 위 [서버에 저장]을 한 번 누른 뒤 다시 저장해 주세요");
+      }
+    }).catch(function () {});
+    return "queued";
+  }
+
   function partnerCardHtml(p) {
     var acts = "";
     var id = esc(p.id);
@@ -20360,7 +20642,6 @@ body.master-on #modeBar{display:none !important}
       acts += '<button type="button" class="primary" data-p-act="restore" data-p-id="' + id + '">복구(승인)</button>';
     }
     if (p.status !== "banned") acts += '<button type="button" class="danger" data-p-act="ban" data-p-id="' + id + '">추방(차단)</button>';
-    acts += '<button type="button" data-p-act="savefee" data-p-id="' + id + '">수수료 메모 저장</button>';
     acts += '<button type="button" class="danger" data-p-act="delete" data-p-id="' + id + '">삭제</button>';
 
     return '<div class="partner-card" data-partner="' + id + '">' +
@@ -20369,6 +20650,7 @@ body.master-on #modeBar{display:none !important}
         '<span class="when">' + esc(p.at || "") + "</span></div>" +
       partnerSafetyCheckHtml(p) +
       partnerInfoHtml(p) +
+      partnerFeePanelHtml(p) +
       '<div class="partner-code-row">' +
         '<span class="partner-code-now">접속코드 <b>' + esc(p.code || "-") + '</b></span>' +
         '<input type="text" inputmode="numeric" maxlength="8" data-p-code data-p-id="' + id + '" value="' + esc(p.code || "") + '" placeholder="접속코드 4~8자리">' +
@@ -20381,11 +20663,10 @@ body.master-on #modeBar{display:none !important}
       partnerDocMetaHtml(p) +
       (p.decidedAt ? '<p class="partner-memo">처리 ' + esc(p.decidedAt) + "</p>" : "") +
       (p.memo ? '<p class="partner-memo">관리 메모: ' + esc(p.memo) + "</p>" : "") +
-      (p.feeMemo ? '<p class="partner-memo">개별 수수료 메모: ' + esc(p.feeMemo) + "</p>" : "") +
+      (p.feeMemo ? '<p class="partner-memo">수수료 메모(예전 기록): ' + esc(p.feeMemo) + "</p>" : "") +
       (p.reason ? '<p class="partner-memo">정지·추방 사유: ' + esc(p.reason) + "</p>" : "") +
       '<div class="partner-edit">' +
         '<input type="text" data-p-reason data-p-id="' + id + '" value="' + esc(p.reason || "") + '" placeholder="정지·추방 사유">' +
-        '<input type="text" data-p-fee data-p-id="' + id + '" value="' + esc(p.feeMemo || "") + '" placeholder="개별 수수료 메모 (예: 실당 25만)">' +
         '<button type="button" data-p-act="savememo" data-p-id="' + id + '">사유·메모 저장</button>' +
       "</div>" +
       '<div class="partner-actions">' + acts + "</div>" +
@@ -20472,6 +20753,24 @@ body.master-on #modeBar{display:none !important}
           persistPartners();
           renderPartners();
           toast("개별 수수료 메모를 저장했습니다");
+        } else if (act === "feepanel") {
+          PARTNER_FEE_OPEN[id] = !PARTNER_FEE_OPEN[id];
+          renderPartners();
+        } else if (act === "savepartnerfee") {
+          var feeVals = {};
+          Array.prototype.forEach.call(box.querySelectorAll('[data-p-fee-key][data-p-id="' + id + '"]'), function (inp) {
+            feeVals[inp.getAttribute("data-p-fee-key")] = inp.value;
+          });
+          var fres = savePartnerCommission(id, feeVals);
+          toast(fres.msg);
+        } else if (act === "resetpartnerfee") {
+          if (b.getAttribute("data-armed") !== "1") {
+            b.setAttribute("data-armed", "1");
+            b.textContent = "정말 초기화?";
+            return;
+          }
+          var fres2 = savePartnerCommission(id, {});
+          toast(fres2.msg);
         } else if (act === "savecode") {
           var codeEl = box.querySelector('[data-p-code][data-p-id="' + id + '"]');
           var res = setPartnerCode(id, codeEl ? codeEl.value : "");
@@ -26360,7 +26659,7 @@ body.master-on #modeBar{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T10:35:00+09:00";
+  var BUILD_VERSION = "2026-12-14T11:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -32057,7 +32356,8 @@ body.master-on #modeBar{display:none !important}
   }
 
   function staffQuoteText(carrier, rooms, term, detail) {
-    var per = num((CONFIG.sales[carrier] || {}).commission) || 270000;
+    var aiFee = effFeeOf(carrier);
+    var per = num(aiFee.per) || 270000;
     var gross = per * rooms;
     var net = gross;
     var p33 = payoutFor(net, "withholding_33");
@@ -32069,7 +32369,7 @@ body.master-on #modeBar{display:none !important}
       "· 세금계산서 발행(+10% 부가세) → " + won(net) + " + 부가세 " + won(pVat - net) + " = " + won(pVat)];
     lines.push("· 회선 구성: 인터넷 1회선당 TV 8대(1:8)라 " + rooms + "실이면 인터넷 " + Math.ceil(rooms / 8) + "회선 + TV " + rooms + "대입니다.");
     if (detail) {
-      lines.push("· 계산 근거: [단가표]의 " + aiCarrierLabel(carrier) + " 협력점 수수료 " + won(per) + "/실을 실수만큼 곱했습니다.");
+      lines.push("· 계산 근거: " + (aiFee.custom ? "이 협력점 개별 단가 " : "[단가표]의 ") + aiCarrierLabel(carrier) + " 협력점 수수료 " + won(per) + "/실을 실수만큼 곱했습니다.");
       lines.push("· 본사 대면계약이면 실당 " + won(num(CONFIG.sales.hqVisitDeductPerRoom)) + "원이 차감되고, 구내공사비를 협력점이 부담하면 그만큼 더 빠집니다.");
       lines.push("· 사업자 정산이면 사업자등록증과 홈택스 이메일을 [내 계정·사업자 정보]에 먼저 저장해 두세요.");
     }
@@ -35702,6 +36002,16 @@ body.master-on #modeBar{display:none !important}
       toggleAiAssistant: aiToggleAssistant,
       aiChips: AI_CHIPS,
       getActiveRep: function () { return ACTIVE_REP; },
+      getPartnerFee: function (id) { var p = partnerById(id); return p ? partnerFeeOf(p) : {}; },
+      savePartnerCommission: savePartnerCommission,
+      partnerFeePanelHtml: partnerFeePanelHtml,
+      partnerFeeSummaryText: partnerFeeSummaryText,
+      normalizeCommission: normalizeCommission,
+      activeRepFee: activeRepFee,
+      activeRepFeeNote: activeRepFeeNote,
+      effFeeOf: effFeeOf,
+      multiCommissionLabel: multiCommissionLabel,
+      setHsdbCommission: function (c) { HSDB.commission = c || {}; return HSDB.commission; },
       addPartner: addPartner,
       setPartnerStatus: setPartnerStatus,
       setActiveRep: setActiveRep,
