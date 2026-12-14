@@ -924,6 +924,21 @@ input[type="range"]::-moz-range-thumb{
   font-family:var(--font-num);font-size:13.5px;font-weight:800;color:var(--ink);
 }
 .bizstep output.up{color:#0F7A4D}
+/* 통화 녹취용 교환기(DCS) 선택 카드 — 월 요금이 아닌 일시불 별도 비용 (2026-12-14) */
+.dcs-card{
+  display:flex;align-items:flex-start;gap:11px;margin-top:8px;padding:12px 13px;border-radius:13px;
+  background:var(--surface-soft);border:1px solid var(--surface-line);cursor:pointer;
+  transition:border-color .18s ease,background-color .18s ease;
+}
+.dcs-card.is-on{
+  border-color:#FF5A2C;background:color-mix(in srgb,#FF5A2C 8%,var(--surface));
+}
+.dcs-card input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#FF5A2C;cursor:pointer}
+.dcs-card-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dcs-card-body b{font-size:12.6px;font-weight:800;color:var(--ink);line-height:1.35}
+.dcs-card-body b small{display:block;font-size:10.9px;font-weight:600;color:var(--muted)}
+.dcs-price{font-family:var(--font-num);font-size:12.7px;font-weight:800;color:#C2410C}
+.dcs-price em{font-style:normal;font-family:inherit;font-size:11px;font-weight:600;color:var(--muted)}
 
 /* receipt */
 .receipt{
@@ -4973,6 +4988,9 @@ body.report-mode > *:not(#reportPage){display:none !important}
 .rp-inst{grid-column:1 / -1;margin-top:3px;font-size:10.8px;font-weight:700;color:#64748B}
 .rp-pick{margin:12px 0 0;font-size:12.4px;font-weight:800;color:#334155;text-align:center}
 .rp-pick b{color:#B4243A;font-weight:900}
+/* 통화 녹취 교환기(DCS) — 월 요금과 섮이지 않는 일시불 비용 (2026-12-14) */
+.rp-dcs{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF7ED;border:1px solid #FED7AA;font-size:11.6px;font-weight:700;line-height:1.5;color:#9A3412;text-align:center}
+.rp-dcs b{font-family:var(--font-num);font-size:13px;font-weight:900;color:#C2410C}
 .rp-cta{display:grid;gap:7px;margin-top:14px}
 .rp-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 14px;border-radius:13px;background:#fff;border:1px solid #E3E8F0;font-size:13.6px;font-weight:900;color:#0F172A;text-decoration:none;letter-spacing:-.02em}
 .rp-btn.main{background:#FF5A2C;border-color:#FF5A2C;color:#fff}
@@ -5931,15 +5949,15 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
             </div>
 
             <div class="q-block">
-              <div class="q-label"><span>세대(객실) 수</span><span class="hint">6~100실</span></div>
+              <div class="q-label"><span>세대(객실) 수</span><span class="hint">6~200실</span></div>
               <div class="scale-head">
                 <p class="scale-value"><span id="scaleValue">12</span><span class="unit">실</span></p>
                 <label class="num-field">
-                  <input type="number" id="scaleNum" min="6" max="100" step="1" value="12" inputmode="numeric" aria-label="세대 수 직접 입력">
+                  <input type="number" id="scaleNum" min="6" max="200" step="1" value="12" inputmode="numeric" aria-label="세대 수 직접 입력">
                   <span>실</span>
                 </label>
               </div>
-              <input type="range" id="scale" min="6" max="100" step="1" value="12" aria-label="세대 수 조절">
+              <input type="range" id="scale" min="6" max="200" step="1" value="12" aria-label="세대 수 조절">
               <div class="presets" id="presets" role="group" aria-label="세대 수 빠른 선택"></div>
               <p class="seat-cap"><span id="seatMode">1칸 = 1실</span><b id="seatCount">12실</b></p>
               <div class="seats" id="seats" aria-hidden="true"></div>
@@ -5966,6 +5984,20 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
                 </div>
               </div>
               <p class="contract-note" id="bizExtraNote">인터넷 회선 2개당 L2 1대(홀수는 올림)로 자동 계산됩니다. 회선을 ＋로 늘리면 L2도 같이 오르고, L2만 따로 더 넣을 수도 있습니다.</p>
+            </div>
+
+            <!-- 2026-12-14 · 통화 녹취용 교환기(DCS) — 호텔·모텔 등 기업 다회선에서 녹취가 필요할 때만 선택합니다.
+                 월 요금과 섞이지 않게 일시불 별도 비용으로만 표시하고, 원룸·빌라(홈 다회선)에서는 숨깁니다. -->
+            <div class="q-block" id="dcsBlock" hidden>
+              <div class="q-label">통화 녹취 <span class="hint">녹취가 필요한 호텔·모텔만 선택</span></div>
+              <label class="dcs-card" id="dcsCard" for="dcsCheck">
+                <input type="checkbox" id="dcsCheck">
+                <span class="dcs-card-body">
+                  <b>통화 녹취용 교환기(DCS) 포함<small>객실 전화 통화 녹취 · 장비 값 일시불</small></b>
+                  <span class="dcs-price" id="dcsPrice">110회선 이하 750,000원 <em>(부가세 포함 825,000원 · 일시불)</em></span>
+                </span>
+              </label>
+              <p class="contract-note" id="dcsNote">110회선(객실) 이하 750,000원 · 111회선 이상 2,200,000원 (부가세 별도 · 일시불). 월 요금 합계에는 들어가지 않습니다.</p>
             </div>
 
             <div class="q-block">
@@ -12919,7 +12951,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
      · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
      · 소호   : LG U+ 소호 · 첫 상품(100M) 1회선 · TV·전화·결제안심·추가접속·팩스 0
      ============================================================ */
-  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0 };
+  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
 
   function resetMultiConditions(silent) {
     Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
@@ -12989,9 +13021,11 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   /* ============================================================
      TAB 1 — 다회선 3사 비교
      ============================================================ */
-  var MIN_N = 6, MAX_N = 100, CELLS = 100;
+  /* 2026-12-14 · 교환기(DCS) 220만원 구간(111회선 이상)을 실제 호텔·모텔 규모에서 쓸 수 있게 상한을 200실로 넓혔습니다.
+     좌석 그림은 100칸을 그대로 두고, 100실을 넘으면 1칸이 2실을 뜻하도록 표시합니다. */
+  var MIN_N = 6, MAX_N = 200, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0 };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
   function lgGuaranteeInfo() {
     if (lgBizNow()) {
       var perB = 38000;
@@ -13042,6 +13076,50 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   function l2QtyOf(rooms) { return bizBaseL2(rooms) + bizExtraOf().l2; }
   function lgPlanLabel() {
     return lgBizNow() ? "기업 다회선 · 기업 단체형 TV (보증보험 필수)" : "홈 다회선 · 멀티라인 (원룸·빌라 전용)";
+  }
+
+  /* ============================================================
+     통화 녹취용 교환기(DCS) — 선택 옵션 (2026-12-14 사장님 기준)
+     "기업 다회선 전화 녹취 필요할 경우는 교환기(DCS) 110회선 까지는 75만원(VAT 별도),
+      그 이상은 220만원" · 원룸·빌라(홈 다회선)에는 표시하지 않습니다.
+     월 요금 합계와 절대 섞지 않고 일시불 장비 비용으로만 계산·표기합니다.
+     ============================================================ */
+  function dcsPriceOf(rooms) { return num(rooms) <= 110 ? 750000 : 2200000; }
+  function dcsInfo() {
+    var rooms = Math.max(0, Math.round(num(MULTI.n) || 0));
+    var supply = dcsPriceOf(rooms);
+    return {
+      on: !!MULTI.dcs && !!(MULTI.type && MULTI.type !== "rent"),
+      checked: !!MULTI.dcs,
+      rooms: rooms,
+      supply: supply,
+      vat: Math.round(supply * 1.1),
+      tier: (rooms <= 110) ? "110회선 이하" : "111회선 이상"
+    };
+  }
+  function dcsAmountText(d) {
+    d = d || dcsInfo();
+    return fmt(d.supply) + "원 (부가세 포함 " + fmt(d.vat) + "원 · 일시불)";
+  }
+  /* 교환기 블록은 기업 다회선(모텔·숙박·고시원·병원)에서만 보이고, 금액은 객실 수에 따라 바로 바뀝니다 */
+  function syncDcs() {
+    var blk = $("dcsBlock");
+    if (!blk) return;
+    var show = !!(MULTI.type && MULTI.type !== "rent");
+    var d = dcsInfo();
+    /* 숨김 상태에서도 체크 표시는 상태와 맞춰 둡니다 (원룸으로 돌아갔다 와도 어긋나지 않게) */
+    if ($("dcsCheck")) $("dcsCheck").checked = !!MULTI.dcs;
+    if ($("dcsCard")) $("dcsCard").classList.toggle("is-on", !!MULTI.dcs);
+    blk.hidden = !show;
+    if (!show) return;
+    if ($("dcsPrice")) {
+      $("dcsPrice").innerHTML = d.tier + " " + fmt(d.supply) + "원 <em>(부가세 포함 " + fmt(d.vat) + "원 · 일시불)</em>";
+    }
+    if ($("dcsNote")) {
+      $("dcsNote").innerHTML = MULTI.dcs
+        ? "<b>포함됨</b> — 이 견적 " + d.rooms + "실 기준 " + fmt(d.supply) + "원 (부가세 포함 " + fmt(d.vat) + "원) 일시불 · 월 요금 합계와는 별도입니다."
+        : "110회선(객실) 이하 750,000원 · 111회선 이상 2,200,000원 (부가세 별도 · 일시불). 월 요금 합계에는 들어가지 않습니다.";
+    }
   }
 
   /* 결과 카드에 통신사 공식 상품명을 그대로 보여 줍니다 */
@@ -13304,7 +13382,8 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
           '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · 부가세 포함</span>' +
             '<small>객실당 ' + fmt(r.perRoom) + "원</small></p>" +
           '<dl class="x-rows"><div><dt>회선 구성</dt><dd>' + esc(r.parts) + "</dd></div>" +
-            "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install)) + "</dd></div></dl>" +
+            "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install)) + "</dd></div>" +
+            (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd>일시불 ' + fmt(dcsInfo().supply) + '원 (부가세 포함 ' + fmt(dcsInfo().vat) + '원)</dd></div>' : "") + "</dl>" +
           '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
           '<a class="x-call" href="tel:18338859">1833-8859 상담</a>' +
         "</article>";
@@ -13589,6 +13668,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 
   function renderMulti(writeNum) {
     if ($("multiSecurityBlock")) $("multiSecurityBlock").hidden = (MULTI.type === "rent");
+    syncDcs();
     var resAll = calcMultiFull();
     var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
     var min = Math.min.apply(null, res.filter(function (r) { return !r.blocked; }).map(function (r) { return r.monthly; }));
@@ -13625,6 +13705,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
           "<div><dt>TV 상품명</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
           "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
           "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install)) + "</dd></div>" +
+          (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd><b>일시불 ' + fmt(dcsInfo().supply) + '원</b> (부가세 포함 ' + fmt(dcsInfo().vat) + '원) · 월 요금 별도</dd></div>' : "") +
           '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
         "</dl>" +
         '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
@@ -13644,9 +13725,13 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     if (writeNum !== false) $("scaleNum").value = String(MULTI.n);
     $("seatCount").textContent = MULTI.n + "실";
 
+    /* 100실까지는 1칸 = 1실, 100실을 넘으면 1칸 = 2실로 칸 수를 맞춥니다 (200실 상한) */
+    var perCell = Math.max(1, Math.ceil(MULTI.n / seatEls.length));
+    var litCells = Math.ceil(MULTI.n / perCell);
     for (var i = 0; i < seatEls.length; i++) {
-      seatEls[i].classList.toggle("lit", i < MULTI.n);
+      seatEls[i].classList.toggle("lit", i < litCells);
     }
+    if ($("seatMode")) $("seatMode").textContent = (perCell > 1) ? ("1칸 = " + perCell + "실") : "1칸 = 1실";
     Array.prototype.forEach.call($("presets").children, function (b) {
       b.setAttribute("aria-pressed", Number(b.getAttribute("data-preset")) === MULTI.n ? "true" : "false");
     });
@@ -13720,6 +13805,17 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     el.addEventListener("click", function () { bizStepTo(t[1], t[2]); });
   });
 
+  /* 통화 녹취용 교환기(DCS) 체크 — 월 요금은 그대로, 일시불 비용만 카드·견적서·복사에 함께 표기 */
+  if ($("dcsCheck")) $("dcsCheck").addEventListener("change", function () {
+    MULTI.dcs = !!this.checked;
+    renderMulti(true);
+    if (isStaff()) { try { if ($("staffArea") && !$("staffArea").hidden) syncLeadQuote(); } catch (e) {} }
+    var d = dcsInfo();
+    toast(MULTI.dcs
+      ? "교환기(DCS) 통화 녹취 포함 · 일시불 " + fmt(d.supply) + "원 (부가세 포함 " + fmt(d.vat) + "원)"
+      : "교환기(DCS) 통화 녹취를 뺐습니다");
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-skstb]"), function (b) {
     b.addEventListener("click", function () {
       var nextStb = b.getAttribute("data-skstb");
@@ -13758,6 +13854,11 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       /* LG 기업 다회선은 회선·TV·L2 대수까지 같이 적어야 현장에서 포트 설계를 확인할 수 있습니다 */
       if (r.lgBiz && r.parts) lines.push("  구성: " + r.parts);
     });
+    /* 통화 녹취 교환기(DCS)는 월 요금이 아닌 일시불 구축비로 따로 적습니다 */
+    var dcs = dcsInfo();
+    if (dcs.on) {
+      lines.push("교환기(DCS) 녹취 구축비: " + fmt(dcs.supply) + "원 (VAT 포함 " + fmt(dcs.vat) + "원 / 일시불) · " + dcs.tier + " · 월 요금 별도");
+    }
     lines.push("대표번호: " + CONFIG.company.phone);
     return lines.join("\n");
   }
@@ -14756,6 +14857,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       ["TV 상품명", tvTierLabel(key)],
       ["셋탑박스", qpStbLabel(key)]
     ];
+    if (dcsInfo().on) rows.push(["통화 녹취 교환기(DCS)", dcsInfo().tier + " · 일시불 " + fmt(dcsInfo().supply) + "원 (부가세 포함 " + fmt(dcsInfo().vat) + "원)"]);
     if (MULTI.type !== "rent" && ((SOHO.multiCctvQty || 0) > 0 || (SOHO.multiCctvBrand && SOHO.multiCctvBrand !== "none"))) {
       rows.push(["CCTV·보안 상담", (SOHO_SEC_LABEL[SOHO.multiCctvBrand] || "에스원·캡스·텔레캅") + ((SOHO.multiCctvQty || 0) > 0 ? (" · 카메라 " + SOHO.multiCctvQty + "대") : "")]);
     }
@@ -14774,6 +14876,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       supply: r.supply,
       perRoom: r.perRoom,
       install: r.install,
+      dcs: dcsInfo(),
       installVat: "부가세 포함",
       consult: false,
       note: note
@@ -14798,6 +14901,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         ["TV 상품명", tvTierLabel("lg")],
         ["셋탑박스", qpStbLabel("lg")]
       ],
+      dcs: dcsInfo(),
       monthly: null,
       supply: null,
       perRoom: null,
@@ -15272,6 +15376,9 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       : "1회성 설치비 " + won(model.install) + " 발생 (부가세 포함)";
     var termLine = "☞ 3년 약정 시 WIFI, " + (doc && doc.biz ? "4K" : "4K4") +
       " STB 개통 전 할인 적용 (개통 후 가입시 대 당 월 4,400원vat포함/약정별도)";
+    var dcsLine = (model && model.dcs && model.dcs.on)
+      ? "<p>☞ ☎ 통화 녹취용 교환기(DCS) " + esc(model.dcs.tier) + " " + esc(fmt(num(model.dcs.supply))) + "원 (부가세 포함 " + esc(fmt(num(model.dcs.vat))) + "원) · 일시불 · 위 월 요금과 별도</p>"
+      : "";
     if (key === "sk") termLine = "☞ ※ 36개월 약정 기준 · 3년 약정 시 공유기 기본 포함 (별도 Wi-Fi 추가금 없음)";
     else if (key === "kt") termLine = "☞ 3년 약정 시 객실 Wi-Fi 실당 월 1,100원 (부가세 포함)";
     else if (key === "sky") termLine = "☞ 3년 약정 시 공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · 부가세 별도)";
@@ -15279,6 +15386,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     return '<div class="qd-service">' +
         '<p class="h">※서비스 안내※</p>' +
         "<p>☞ " + esc(installTxt) + "</p>" +
+        dcsLine +
         "<p>☞ 지원금 " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금 · " + esc(brand.short) + " 직접 지급</p>" +
       "</div>" +
       '<p class="qd-line">' + esc(termLine) + "</p>" +
@@ -15411,6 +15519,28 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     return "multi";
   }
 
+  /* 통화 녹취용 교환기(DCS) — 월 이용료 표와 섮이지 않게 ‘초기 설치·장비 비용(일시불)’으로 따로 넣습니다.
+     2026-12-14 사장님 기준: 110회선 이하 750,000원 · 111회선 이상 2,200,000원 (VAT 별도) */
+  function qpDcsTable(model) {
+    var d = (model && model.dcs && model.dcs.supply) ? model.dcs : dcsInfo();
+    var sub = Math.round(num(d.supply));
+    var total = Math.round(num(d.vat));
+    var vat = Math.max(0, total - sub);
+    return '<div class="qd-install-h">** 초기 설치·장비 비용 (일시불 · 월 요금 별도) **</div>' +
+      '<table class="qd-items qd-inst qd-dcs">' +
+        '<colgroup><col style="width:34px"><col><col style="width:50px"><col style="width:78px"><col style="width:44px"><col style="width:84px"><col style="width:29%"></colgroup>' +
+        "<thead><tr><th>번호</th><th>품 명</th><th>단 위</th><th>단 가</th><th>수량</th><th>공급 가액</th><th>비 고</th></tr></thead>" +
+        "<tbody><tr><td class=\"no\">1</td><td class=\"name\">교환기(DCS) 통화 녹취 장비</td><td class=\"unit\">식</td>" +
+          '<td class="price">' + fmt(sub) + '</td><td class="qty">1</td><td class="amt">' + fmt(sub) + '</td>' +
+          '<td class="note">' + esc(d.tier + " (" + num(d.rooms) + "실 기준) · 부가세 포함 " + fmt(total) + "원 · 일시불") + "</td></tr></tbody>" +
+        "<tfoot>" +
+          '<tr class="sub"><td class="tot" colspan="5">소 계 (부가세 별도)</td><td class="amt">' + fmt(sub) + '</td><td class="tnote"></td></tr>' +
+          '<tr class="sub"><td class="tot" colspan="5">세 액(V.A.T)</td><td class="amt">' + fmt(vat) + '</td><td class="tnote"></td></tr>' +
+          '<tr class="totrow"><td class="tot" colspan="5">교환기(DCS) 청구 합계 (1회성)</td><td class="amt">' + fmt(total) + '</td><td class="tnote">(부가세 포함 · 월 요금 미포함)</td></tr>' +
+        "</tfoot>" +
+      "</table>";
+  }
+
   /* 통신사 + 상품유형별 견적서 제목 */
   function qpDocTitleOf(key, kind) {
     var name = qpDocBrand(key).title || "통신";
@@ -15452,6 +15582,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         qpDocSpecTable(model);
     }
     if (doc && kind === "multi" && brandKey === "kt") body += qpKtInstallTable(model, doc);
+    if (doc && kind === "multi" && model.dcs && model.dcs.on) body += qpDcsTable(model);
     if (doc && kind === "multi") body += qpMultiFooter(brandKey, doc, model, o);
     else if (doc && kind === "soho") body += qpSohoFooter(brandKey, model);
     else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
@@ -27390,7 +27521,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T13:42:00+09:00";
+  var BUILD_VERSION = "2026-12-14T14:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -28939,6 +29070,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       g: MULTI.grade,
       t: Number(MULTI.term) === 5 ? 5 : 3,
       ty: MULTI.type,
+      dcs: dcsInfo().on ? 1 : 0,
       c: chosen ? chosen.key : "lg",
       p: who.name.slice(0, 30),
       ph: digits(who.phone) || "18338859"
@@ -29043,6 +29175,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
         '<ul class="rp-list" aria-label="통신 3사 월 요금 비교">' + info.html + "</ul>" +
         '<p class="rp-pick">이 건물 기준 추천: <b>' + esc(REPORT_LABEL[data.c] || "LG U+") + "</b> · 월 " + won(info.chosen ? info.chosen.monthly : 0) +
           (info.best && info.chosen && info.best.key !== info.chosen.key ? " · 3사 최저 " + esc(REPORT_LABEL[info.best.key]) + " " + won(info.best.monthly) : "") + "</p>" +
+        (data.dcs ? '<p class="rp-dcs">☎ 통화 녹취 교환기(DCS) 별도 — <b>일시불 ' + won(dcsPriceOf(info.rooms)) + '</b> (부가세 포함 ' + won(Math.round(dcsPriceOf(info.rooms) * 1.1)) + '원) · 위 월 요금에 미포함</p>' : "") +
         '<div class="rp-cta">' +
           '<a class="rp-btn main" href="' + esc(tel) + '">📞 담당 ' + esc(partnerName) + " " + esc(partnerPhone) + "</a>" +
           '<a class="rp-btn" href="tel:18338859">대표번호 1833-8859</a>' +
@@ -36654,6 +36787,21 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
       calcMulti: calcMulti,
       calcMultiFull: calcMultiFull,
       calcMultiFor: calcMultiFor,
+      /* 2026-12-14 · 교환기(DCS) 검증용 */
+      getMulti: function () { return { type: MULTI.type, n: MULTI.n, speed: MULTI.speed, term: MULTI.term, grade: MULTI.grade, skStb: MULTI.skStb, contract: MULTI.contract, bizInet: MULTI.bizInet, bizL2: MULTI.bizL2, dcs: MULTI.dcs }; },
+      setMulti: function (v) {
+        v = v || {};
+        Object.keys(v).forEach(function (k) {
+          if (k === "n") { MULTI.n = clampN(v[k]); return; }
+          if (k === "dcs") { MULTI.dcs = !!v[k]; return; }
+          if (k === "term") { MULTI.term = (Number(v[k]) === 5) ? 5 : 3; return; }
+          if (k in MULTI) MULTI[k] = v[k];
+        });
+        renderMulti(true);
+        return { type: MULTI.type, n: MULTI.n, dcs: MULTI.dcs };
+      },
+      dcsInfo: dcsInfo,
+      multiCopyText: multiCopyText,
       /* 내부 점검용 — 플랫폼 카테고리 레지스트리 (화면에는 enabled 카테고리만 그립니다) */
       platformCategories: function () { return PLATFORM_CATEGORIES; },
       platformEnabled: platformEnabledList,
