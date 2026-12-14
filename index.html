@@ -4625,6 +4625,17 @@ body.is-work-mode #workHead{display:block}
 .dg-item span{display:block;margin-top:2px;font-size:9.8px;font-weight:700;color:var(--muted)}
 .dg-item a,.dg-item button{flex:0 0 auto}
 .dg-empty{padding:12px;border-radius:11px;border:1px dashed var(--line);background:var(--surface-soft);font-size:10.8px;line-height:1.62;color:var(--muted)}
+/* 2026-12-14 · ④ 계약·서류 — 서버 자료실 목록의 [받기 / 새 파일로 교체 / 삭제] */
+.dbf-host{margin-top:4px}
+.dgf-acts{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.dgf-acts .admin-io-btn.del{color:#B3261E;border-color:#E9B7B1;background:#FFF6F5}
+.dbf-replace{margin:9px 0 0;padding:9px 11px;border-radius:11px;font-size:11.4px;line-height:1.6;font-weight:800;color:#7A4E00;background:#FFF8E6;border:1px solid #F3D9A0}
+.dbf-replace[hidden]{display:none!important}
+@media (max-width:560px){
+  .dgf-acts{width:100%;justify-content:stretch}
+  .dgf-acts>*{flex:1 1 auto}
+  .dgf-acts .admin-io-btn{min-height:40px}
+}
 .dg-off{display:grid;gap:6px;margin-top:10px}
 .dg-off a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2);font-size:10.8px;font-weight:800;text-decoration:none}
 .dg-off a span{font-size:9.4px;font-weight:700;color:var(--muted)}
@@ -5504,8 +5515,11 @@ body.work-admin #workQuick button{padding:13px 9px;min-height:48px;border-radius
 @media (max-width:560px){
   .ws-bar{padding:8px;gap:6px;border-radius:14px}
   .ws-back{flex:1 1 100%;min-height:40px;padding:9px 11px;font-size:11.6px}
-  .ws-tabs{flex:1 1 100%}
-  .ws-tab{font-size:12.2px;padding:11px 3px;min-height:44px}
+  /* 2026-12-14 · ④ 계약·서류가 붙어 4단이 되었습니다 — 폰에서는 한 줄(넘치면 옆으로 밀기)로 두어 바가 두꺼워지지 않게 */
+  .ws-tabs{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ws-tabs::-webkit-scrollbar{display:none}
+  .ws-tabs{gap:4px}
+  .ws-tab{flex:0 0 auto;min-width:0;font-size:11.4px;letter-spacing:-.03em;padding:11px 5px;min-height:44px}
   .ws-tab em{margin-right:1px}
 }
 
@@ -5523,6 +5537,15 @@ body.admin-contract #adminPanel{padding-top:0}
 }
 .admin-contract-host[hidden]{display:none!important}
 body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat){display:none !important}
+/* 2026-12-14 · [📋 견적·안내문·계약] ④ 계약·서류 — 위탁계약서 보관함 + 계약서·구비서류 자료실을
+   이 자리로 옮겨 와 한 세트(① 견적서 → ② 안내문 → ③ 접수 → ④ 계약·서류)로 이어 줍니다 */
+.admin-archive-host[hidden]{display:none!important}
+body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){display:none !important}
+.admin-archive-host .admin-pane{padding-top:0}
+.admin-archive-host .admin-pane + .admin-pane{margin-top:14px;padding-top:14px;border-top:1px dashed var(--surface-line)}
+.admin-archive-host .admin-pane[hidden]{display:none!important}
+.arc-set-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-size:11.6px;line-height:1.65;font-weight:700;color:#7A4E00;background:#FFF8E6;border:1px solid #F3D9A0}
+.arc-set-note b{color:#5A3A00}
 .ac-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .ac-card{padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .ac-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
@@ -6106,12 +6129,13 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
          (body.admin-quote 클래스가 붙을 때만 보입니다. 협력점·고객 화면에는 나오지 않습니다) -->
     <!-- 2026-12-14 · [📋 견적·안내문·계약] 원스톱 — ① 견적서 · ② 개통안내문 · ③ 계약·신청서
          지금 단계 화면의 맨 위로 옮겨 붙습니다(하나만 존재). [← 본사 보드] 한 번이면 복귀 -->
-    <div class="ws-bar" id="adminWsBar" hidden aria-label="본사 견적·안내문·계약 한 화면">
+    <div class="ws-bar" id="adminWsBar" hidden aria-label="본사 견적·안내문·계약 한 세트">
       <button type="button" class="ws-back" id="adminWsBack">← 본사 보드</button>
       <div class="ws-tabs" role="tablist" aria-label="단계 전환">
         <button type="button" class="ws-tab" role="tab" data-ws-stage="quote" aria-selected="true"><em>①</em>견적서</button>
         <button type="button" class="ws-tab" role="tab" data-ws-stage="notice" aria-selected="false"><em>②</em>개통안내문</button>
         <button type="button" class="ws-tab" role="tab" data-ws-stage="contract" aria-selected="false"><em>③</em>계약·신청서</button>
+        <button type="button" class="ws-tab" role="tab" data-ws-stage="archive" aria-selected="false"><em>④</em>계약·서류</button>
       </div>
     </div>
     <div class="aq-bar" id="adminQuoteBar" aria-label="본사 직영 견적 작성 모드">
@@ -7147,7 +7171,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
               <p>[상부점 정산] 탭에서 <b>[엑셀 파일(.csv)로 받기]</b>를 누르면 홈택스·팝빌용 파일이 내려받아집니다.</p>
             </li>
             <li><b>계약서 · 서식 올리기 (협력점이 내려받는 자료)</b>
-              <p>[기타 관리 메뉴 더보기] → [계약서·구비서류]에서 통신사·상품·가입유형을 고르고 파일을 올리면 협력점 화면의 자료실에 바로 나타납니다.</p>
+              <p><b>[📋 견적·안내문·계약] → ④ 계약·서류 보관함</b>에서 통신사·상품·가입유형을 고르고 파일을 올리면 협력점 화면의 자료실에 바로 나타납니다. 서명된 위탁계약서도 같은 ④번 화면에 모입니다.</p>
             </li>
             <li><b>약정만료 · 환수 · 민사 서식 쓰는 법</b>
               <p>[약정만료 임박] 탭은 만기 7개월 전(214일)부터 자동으로 목록에 올려 재약정 연락 대상을 보여 줍니다. [⚖️ 민사·법적조치] 탭에서는 환수·미수금 건을 골라 내용증명·지급명령 서식을 채우고 인쇄할 수 있습니다. (개통 1년 이내 해지 시 100% 전액 환수)</p>
@@ -7160,15 +7184,17 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
 
       <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 <b>본사 실무 전체</b>가 열립니다. <b>본사 직원 권한 관리 · 마스터 화면 전환 · 마스터 설정(운영설정·코드·SEO/기밀)</b>은 <b>대표 마스터 코드</b> 전용입니다.</p>
 
-      <!-- 13개 탭은 하나도 줄이지 않고 3대 분류로 나눠 담았습니다 (2026-12-13) -->
-      <div class="admin-catbar" id="adminCatBar" role="tablist" aria-label="본사 업무 대분류">
-        <button type="button" class="admin-cat" role="tab" data-admin-cat="work" aria-selected="true"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">접수·진행</span><span class="ac-n" id="adminCatN_work"></span></button>
-        <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">👥</span><span class="ac-tx">업체 관리</span><span class="ac-n" id="adminCatN_biz"></span></button>
+      <!-- 2026-12-14 · 본사 업무는 4대 영역으로 취합했습니다
+           📋 견적·안내문·계약(한 세트) / 📊 접수·정산 / 🤝 협력점·파트너 / ⚙️ 단가·설정
+           탭은 줄이지 않고 3대 영역에만 담고, 위탁계약서·계약서서식은 위 견적 세트의 ④로 옮겼습니다 -->
+      <div class="admin-catbar" id="adminCatBar" role="tablist" aria-label="본사 업무 4대 영역">
+        <button type="button" class="admin-cat" role="tab" data-admin-cat="work" aria-selected="true"><span class="ac-ico" aria-hidden="true">📊</span><span class="ac-tx">접수·정산</span><span class="ac-n" id="adminCatN_work"></span></button>
+        <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">🤝</span><span class="ac-tx">협력점·파트너</span><span class="ac-n" id="adminCatN_biz"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">단가·설정</span><span class="ac-n" id="adminCatN_set"></span></button>
         <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길
              + 견적을 내다가 바로 세입자 개통안내문·계약까지 → 버튼 두 개를 하나로 합쳤습니다 -->
         <div class="admin-tools-row" role="group" aria-label="본사 직영 도구">
-          <button type="button" class="admin-cat admin-cat-quote" id="adminWsTab" aria-label="본사 직영 견적·개통안내문·계약을 한 화면에서"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적 · 안내문 · 계약</span><span class="ac-n">한 화면에서 →</span></button>
+          <button type="button" class="admin-cat admin-cat-quote" id="adminWsTab" aria-label="본사 직영 견적·개통안내문·계약·서류를 한 세트로"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적 · 안내문 · 계약</span><span class="ac-n">한 세트로 →</span></button>
         </div>
       </div>
 
@@ -7194,51 +7220,30 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
       <div class="admin-contract-host" id="adminContractHost" hidden aria-label="본사 계약·신청서">
         <div id="adminContractBody"></div>
       </div>
-      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="접수·진행" id="adminTabBar" data-admin-cat-group="work">
+
+      <!-- 2026-12-14 · [📋 견적·안내문·계약] ④ 계약·서류 보관함
+           업체 관리·단가·설정에 따로 있던 [위탁계약서 보관함]과 [계약서·구비서류] 패널을
+           이 자리로 옮겨 와 ①견적서 → ②안내문 → ③접수 → ④계약·서류 한 세트로 이어 줍니다 -->
+      <div class="admin-archive-host" id="adminArchiveHost" hidden aria-label="본사 계약·서류 보관함">
+        <p class="arc-set-note" id="adminArchiveGuide">① 견적서 → ② 개통안내문 → ③ 계약·신청서 → ④ <b>계약·서류 보관함</b> 순서로 한 세트입니다. 위에서 <b>통신사 계약서·구비서류 서식</b>을 올리고 바꾸고 지우면 업체 화면에 바로 반영되고, 그 아래에 <b>서명된 위탁계약서</b>가 모입니다.</p>
+      </div>
+
+      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="접수·정산" id="adminTabBar" data-admin-cat-group="work">
         <button type="button" role="tab" data-admin-tab="leads" aria-selected="true">접수·정산 감독</button>
         <button type="button" role="tab" data-admin-tab="expiry" aria-selected="false">약정만료 임박 <span class="admin-tab-count" id="adminExpiryCount"></span></button>
+        <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">기업 제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
       </div>
-      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="업체 관리" id="adminTabBarBiz" data-admin-cat-group="biz" hidden>
-        <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
+      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="협력점·파트너" id="adminTabBarBiz" data-admin-cat-group="biz" hidden>
+        <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점·파트너 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
         <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너(상부점) 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="vault" aria-selected="false">📜 위탁계약서 보관함 <span class="admin-tab-count" id="adminVaultCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="inquiry" aria-selected="false">제휴 문의 <span class="admin-tab-count" id="adminInquiryCount"></span></button>
-        <button type="button" role="tab" data-admin-tab="agency" aria-selected="false">물량·수수료 비교</button>
       </div>
       <div class="admin-tabs admin-subtabs" role="tablist" aria-label="단가·설정" id="adminTabBarSet" data-admin-cat-group="set" hidden>
         <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 단가표</button>
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
-        <button type="button" role="tab" data-admin-tab="docs" aria-selected="false">계약서·구비서류</button>
         <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
         <button type="button" role="tab" data-admin-tab="visits" aria-selected="false">📊 방문·검색어 로그</button>
       </div>
-      <!-- 🤖 관리자 AI — 화면을 밀어내지 않게 접어 둡니다 (펼치면 그대로 동작) -->
-      <details class="admin-group admin-help role-ai-fold" id="adminAiFold">
-        <summary>🤖 관리자 AI 업무 브리핑 · 상담 열기 (펼치기)</summary>
-        <div class="role-ai role-ai-inner" id="adminAi">
-        <div class="role-ai-log" id="adminAiLog" role="log" aria-live="polite"></div>
-        <div class="role-ai-chips" id="adminAiChips"></div>
-        <form class="role-ai-form" id="adminAiForm" autocomplete="off">
-          <input type="text" id="adminAiInput" placeholder="궁금한 내용을 입력해 주세요">
-          <button type="submit">보내기</button>
-        </form>
-        <div class="market-report" id="marketReport">
-          <div class="market-head">
-            <b>시장 동향 · 단가 리포트</b>
-            <span>백원(AI) 일일 브리핑을 붙여넣어 저장하거나, 검색 API 연동 시 자동 수신</span>
-          </div>
-          <textarea id="marketReportText" spellcheck="false" placeholder="예: 오늘 통신사 지원금 동향 — LG U+ 500M 지원금 17~23만 유지, SKB 소매 코드 조기 마감 주의 …"></textarea>
-          <div class="market-actions">
-            <button type="button" class="btn btn-solid btn-sm" id="marketReportSave">리포트 저장</button>
-            <button type="button" class="btn btn-outline btn-sm" id="marketReportClear">비우기</button>
-            <input type="url" id="marketReportApiUrl" placeholder="검색 API 주소 (선택 · 추후 연동)">
-            <button type="button" class="btn btn-outline btn-sm" id="marketReportFetch">API에서 받기</button>
-          </div>
-          <p class="market-note" id="marketReportNote">아직 저장된 시장 리포트가 없습니다. 숫자를 지어내지 않고, 관리자가 확인한 브리핑만 보관합니다.</p>
-        </div>
-      </div>
-      </details>
 
 
       <!-- 1) leads / settlement oversight -->
@@ -7381,10 +7386,11 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
           거래명세표는 화면 확인·인쇄(PDF)용입니다. <b>국세청 전자세금계산서 자동 전송</b>은 추후 서버 연동
           (팝빌·바로빌·볼타 API) 시 연결됩니다. 그 전까지는 <b>홈택스·팝빌용 계산서 엑셀 파일</b>를 그대로 올려 발행하세요.
         </p>
-      </div>
 
-      <!-- 1d) 상부점 물량 현황판 · 수수료 비교 · 본사 AI 배분 추천 -->
-      <div class="admin-pane" id="adminPaneAgency" data-admin-pane="agency" hidden>
+        <!-- 2026-12-14 · 물량 현황판·수수료 비교는 상부점 정산과 같은 성격이라 여기로 접어 넣었습니다 (옛 탭은 열면 여기로 옵니다) -->
+        <details class="admin-group" id="agencyFold">
+          <summary>📦 상부점 물량 현황판 · 수수료 비교 · AI 배분 추천 (펼치기)</summary>
+          <div class="agency-inner">
         <p class="admin-desc">
           상부점(파트너)이 올린 <b>상품별 수수료</b>와 지금까지 들어간 <b>물량</b>을 한 화면에서 비교합니다.
           상부점은 <b>파트너 모드</b>에서 수수료 정책서(엑셀·엑셀 파일·JSON)를 올리거나 표에 직접 입력할 수 있습니다.
@@ -7407,6 +7413,8 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         <p class="admin-note"><b>정산·환수 기준 (상부점 12월 통합정책)</b> — 정산은 전주 월~일 개통분을 <b>익주 금요일</b> 지급합니다.
           LG U+는 요금완납 7회 이하 해지 시 전액 환수, SKB는 실사용 90/120/150/180/270/360일 단계별 환수(90일 이하 100%),
           KT는 90일 이하 100% · 지니셋탑 9개월 이내 전액 환수입니다. 파트너 정산표의 금액 검증은 이 기준과 함께 확인하세요.</p>
+          </div>
+        </details>
       </div>
 
       <!-- 1e) 기업·브랜드 제휴 문의 (B2B) -->
@@ -7428,44 +7436,58 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
 
       <!-- 2) partners -->
       <div class="admin-pane" id="adminPanePartners" hidden>
-        <div class="up-tools">
-          <button type="button" class="admin-io-btn" id="partnerInvoiceCsv">🧾 협력점 세금계산서 엑셀 파일 (홈택스·팝빌용)</button>
-        </div>
-        <section class="recruit-card" id="recruitCardAdmin" aria-label="협력점 모집 홍보 공유">
-          <div class="recruit-head"><b>협력점 모집 안내문 · 가입 링크</b><span>카톡·문자로 그대로 보내기</span></div>
-          <pre class="recruit-text" data-recruit-text></pre>
-          <div class="recruit-actions">
-            <button type="button" class="btn btn-solid btn-sm" data-recruit-copy="admin">안내문 + 링크 복사</button>
-            <button type="button" class="btn btn-outline btn-sm" data-recruit-share="admin">카톡 바로 공유</button>
-            <button type="button" class="btn btn-outline btn-sm" data-recruit-link="admin">가입 링크만 복사</button>
-          </div>
-          <span class="recruit-link" data-recruit-linktext></span>
-          <div class="copy-box" id="recruitCopyBoxAdmin" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
-        </section>
-        <details class="admin-group" id="policySendGroup" open>
-          <summary>이번 달 정책서 발송 체크</summary>
-          <p class="admin-note" id="policySendSummary"></p>
-          <div class="policy-send-list" id="policySendList"></div>
-          <p class="admin-note">정책서 본분은 <b>정책·보안</b> 탭의 [월간 정책서 · 카톡 발송]에서 복사·공유·PDF로 보낸 뒤, 보낸 협력점을 여기에서 체크하세요.</p>
-        </details>
-        <details class="admin-group partner-add">
-          <summary>협력점 직접 등록</summary>
-          <div class="admin-grid">
-            <label class="admin-field col"><span>이름 *</span><input type="text" id="partnerAddName" placeholder="김OO"></label>
-            <label class="admin-field col"><span>소속</span><input type="text" id="partnerAddOrg" placeholder="소속 / 상호명"></label>
-            <label class="admin-field col"><span>연락처 *</span><input type="tel" id="partnerAddPhone" placeholder="010-0000-0000"></label>
-            <label class="admin-field col"><span>개인 코드 4자리</span><input type="text" id="partnerAddCode" maxlength="4" inputmode="numeric" placeholder="미입력 시 자동 발급"></label>
-            <label class="admin-field col"><span>관리 메모</span><input type="text" id="partnerAddMemo" placeholder="추천인·계약 조건 등"></label>
-          </div>
-          <div class="admin-actions"><button type="button" class="btn btn-solid" id="partnerAddSave">등록 (승인대기)</button></div>
-          <p class="admin-note" id="partnerAddMsg"></p>
-        </details>
-        <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 본사 공통 단가가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 계산기·접수 예상 수수료가 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
-        <div class="lead-filter-row">
+        <!-- 2026-12-14 · [🤝 협력점·파트너] 누르면 맨 위에 필터 + 명단이 바로 보입니다
+             (예전에 화면을 덮던 모집 안내문·정책서·직접 등록·세금계산서 엑셀은 명단 아래로 내려 접었습니다) -->
+        <div class="lead-filter-row partner-topbar">
           <span class="lead-filter-label">상태</span>
           <div class="lead-filter" id="partnerFilter" role="group" aria-label="협력점 상태 필터"></div>
         </div>
         <div class="partner-list" id="partnerList"></div>
+        <p class="admin-note" id="partnerListNote">승인대기 → 활동중 순서로 보입니다. 카드에서 승인·정지·개별 단가·서류를 그 자리에서 처리하세요.</p>
+        <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 본사 공통 단가가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 계산기·접수 예상 수수료가 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
+
+        <!-- ↓ 명단 아래 보조 도구 — 필요할 때만 펼쳐 씁니다 -->
+        <div class="partner-tools-fold">
+          <details class="admin-group" id="recruitFold">
+            <summary>📣 협력점 모집 안내문 · 가입 링크 보내기</summary>
+            <section class="recruit-card" id="recruitCardAdmin" aria-label="협력점 모집 홍보 공유">
+              <div class="recruit-head"><b>협력점 모집 안내문 · 가입 링크</b><span>카톡·문자로 그대로 보내기</span></div>
+              <pre class="recruit-text" data-recruit-text></pre>
+              <div class="recruit-actions">
+                <button type="button" class="btn btn-solid btn-sm" data-recruit-copy="admin">안내문 + 링크 복사</button>
+                <button type="button" class="btn btn-outline btn-sm" data-recruit-share="admin">카톡 바로 공유</button>
+                <button type="button" class="btn btn-outline btn-sm" data-recruit-link="admin">가입 링크만 복사</button>
+              </div>
+              <span class="recruit-link" data-recruit-linktext></span>
+              <div class="copy-box" id="recruitCopyBoxAdmin" hidden><p class="copy-box-cap">아래 문구를 길게 눌러 복사하세요</p><p class="copy-box-text"></p></div>
+            </section>
+          </details>
+          <details class="admin-group partner-add">
+            <summary>협력점 직접 등록</summary>
+            <div class="admin-grid">
+              <label class="admin-field col"><span>이름 *</span><input type="text" id="partnerAddName" placeholder="김OO"></label>
+              <label class="admin-field col"><span>소속</span><input type="text" id="partnerAddOrg" placeholder="소속 / 상호명"></label>
+              <label class="admin-field col"><span>연락처 *</span><input type="tel" id="partnerAddPhone" placeholder="010-0000-0000"></label>
+              <label class="admin-field col"><span>개인 코드 4자리</span><input type="text" id="partnerAddCode" maxlength="4" inputmode="numeric" placeholder="미입력 시 자동 발급"></label>
+              <label class="admin-field col"><span>관리 메모</span><input type="text" id="partnerAddMemo" placeholder="추천인·계약 조건 등"></label>
+            </div>
+            <div class="admin-actions"><button type="button" class="btn btn-solid" id="partnerAddSave">등록 (승인대기)</button></div>
+            <p class="admin-note" id="partnerAddMsg"></p>
+          </details>
+          <details class="admin-group" id="policySendGroup">
+            <summary>이번 달 정책서 발송 체크</summary>
+            <p class="admin-note" id="policySendSummary"></p>
+            <div class="policy-send-list" id="policySendList"></div>
+            <p class="admin-note">정책서 본문은 <b>정책·보안</b> 탭의 [월간 정책서 · 카톡 발송]에서 복사·공유·PDF로 보낸 뒤, 보낸 협력점을 여기에서 체크하세요.</p>
+          </details>
+          <details class="admin-group" id="partnerInvoiceFold">
+            <summary>🧾 협력점 세금계산서 엑셀 파일 (홈택스·팝빌용)</summary>
+            <div class="up-tools">
+              <button type="button" class="admin-io-btn" id="partnerInvoiceCsv">🧾 협력점 세금계산서 엑셀 파일 받기</button>
+            </div>
+            <p class="admin-note">협력점별 사업자·계산서 정보를 그대로 담아 .csv로 내려받습니다. 협력점 카드의 [세금계산서 정보]를 먼저 채워 두세요.</p>
+          </details>
+        </div>
       </div>
 
       <!-- 3~5) rate tables and policy -->
@@ -7506,6 +7528,34 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         <button type="button" class="btn btn-solid" id="adminSave">저장하고 적용</button>
         <button type="button" class="btn btn-outline" id="adminReset">단가·정책 기본값으로</button>
       </div>
+
+      <!-- 🤖 관리자 AI — 화면을 밀어내지 않게 접어 둡니다 (펼치면 그대로 동작) -->
+      <details class="admin-group admin-help role-ai-fold" id="adminAiFold">
+        <summary>🤖 관리자 AI 업무 브리핑 · 상담 열기 (펼치기)</summary>
+        <div class="role-ai role-ai-inner" id="adminAi">
+        <div class="role-ai-log" id="adminAiLog" role="log" aria-live="polite"></div>
+        <div class="role-ai-chips" id="adminAiChips"></div>
+        <form class="role-ai-form" id="adminAiForm" autocomplete="off">
+          <input type="text" id="adminAiInput" placeholder="궁금한 내용을 입력해 주세요">
+          <button type="submit">보내기</button>
+        </form>
+        <div class="market-report" id="marketReport">
+          <div class="market-head">
+            <b>시장 동향 · 단가 리포트</b>
+            <span>백원(AI) 일일 브리핑을 붙여넣어 저장하거나, 검색 API 연동 시 자동 수신</span>
+          </div>
+          <textarea id="marketReportText" spellcheck="false" placeholder="예: 오늘 통신사 지원금 동향 — LG U+ 500M 지원금 17~23만 유지, SKB 소매 코드 조기 마감 주의 …"></textarea>
+          <div class="market-actions">
+            <button type="button" class="btn btn-solid btn-sm" id="marketReportSave">리포트 저장</button>
+            <button type="button" class="btn btn-outline btn-sm" id="marketReportClear">비우기</button>
+            <input type="url" id="marketReportApiUrl" placeholder="검색 API 주소 (선택 · 추후 연동)">
+            <button type="button" class="btn btn-outline btn-sm" id="marketReportFetch">API에서 받기</button>
+          </div>
+          <p class="market-note" id="marketReportNote">아직 저장된 시장 리포트가 없습니다. 숫자를 지어내지 않고, 관리자가 확인한 브리핑만 보관합니다.</p>
+        </div>
+      </div>
+      </details>
+
       <details class="admin-group" id="adminJsonGroup">
         <summary>단가·정책 백업 파일 내려받기 · 불러오기</summary>
         <div style="padding:0 12px 12px">
@@ -7530,6 +7580,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         <details style="margin-top:6px">
           <summary style="cursor:pointer;font-weight:700;color:var(--ink-2)">최근 누적 글 요약 보기</summary>
           <ul id="adminSeoRecentList" style="margin:6px 0 0 16px;padding:0;color:var(--ink-2)">
+            <li>[12/14 20:15 · 기업 오피스넷] 사무실 인터넷 요금과 오피스넷 회선 수 산정법 — PC·AP·키폰·CCTV 기준</li>
             <li>[12/14 15:20 · 상가·소호] 상가 인터넷 설치 전 꼭 따져볼 소호 인터넷 요금·사은품과 개통 절차</li>
             <li>[12/14 10:05 · 다회선] 인터넷 원룸 단체가입·단체 인터넷 가격비교 기준 — 1:8 회선 설계와 통신 5사 요금</li>
             <li>[12/13 20:15 · 기업 오피스넷] 기업·사무실 인터넷 견적 비교 — 오피스넷 유동IP vs 고정IP 총비용</li>
@@ -9077,7 +9128,13 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     if (!hsdbHasSession() || (HSDB.role !== "admin" && HSDB.role !== "admin_settle")) return false;
     hsdbCall("hs_partners_list", { p_token: HSDB.token }).then(function (res) {
       if (!res || !res.ok || !res.rows) return false;
-      var added = 0, merged = 0;
+      var added = 0, merged = 0, pruned = 0;
+      /* 2026-12-14 · 서버에서 지운 협력점(예: 테스트 더미)은 이 기기 명단에서도 함께 정리합니다.
+         · 서버에서 불러온 행(source:"server")만 대상 — 이 기기에서 직접 만든 협력점은 건드리지 않습니다. */
+      var seenIds = {};
+      (res.rows || []).forEach(function (row) {
+        if (row && row.id) seenIds[String(row.id)] = 1;
+      });
       (res.rows || []).forEach(function (row) {
         if (!row) return;
         var siteId = String(row.site_id || "");
@@ -9116,11 +9173,20 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         });
         added++;
       });
-      if (added || merged) {
+      /* 서버 명단에 없는 서버 유래 협력점은 지움 (서버에서 삭제된 건) */
+      for (var pi = PARTNERS.length - 1; pi >= 0; pi--) {
+        var pp = PARTNERS[pi];
+        if (!pp || pp.source !== "server") continue;
+        if (pp.dbId && seenIds[String(pp.dbId)]) continue;
+        PARTNERS.splice(pi, 1);
+        pruned++;
+      }
+      if (added || merged || pruned) {
         try { persistPartners(); } catch (eP) {}
         try { renderPartners(); } catch (eR) {}
         try { renderRepSelect(); } catch (eS) {}
         try { updateAdminBadge(); } catch (eB) {}
+        try { renderAdminSummaryBar(); } catch (eSB) {}
       }
       if (added && !silent) hsdbSetMsg("서버 가입 신청 " + added + "건을 승인 대기 목록에 불러왔습니다");
       if (added) toast("🔔 새 협력점 가입 신청 " + added + "건을 승인 대기 목록에 불러왔습니다");
@@ -13878,6 +13944,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     var host = null;
     if (stage === "notice") host = $("adminNoticeHost");
     else if (stage === "contract") host = $("adminContractHost");
+    else if (stage === "archive") host = $("adminArchiveHost");
     if (host) {
       if (bar.parentNode !== host) host.insertBefore(bar, host.firstChild);
       return true;
@@ -13889,26 +13956,37 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     return true;
   }
 
-  /* 한 화면(3단) 열기 — stage 를 주지 않으면 ① 견적서 */
+  /* 한 화면(4단) 열기 — stage 를 주지 않으면 ① 견적서 */
   function adminWsOpen(stage) {
     if (MODE !== "admin") return false;
-    stage = (stage === "notice" || stage === "contract") ? stage : "quote";
+    stage = (stage === "notice" || stage === "contract" || stage === "archive") ? stage : "quote";
     ADMIN_WS_STAGE = stage;
     if (stage === "quote") {
       if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e1) {} }
       if (ADMIN_CONTRACT) { try { adminContractRestore(); } catch (e2) {} }
+      if (ADMIN_ARCHIVE) { try { adminArchiveRestore(); } catch (e2b) {} }
       adminQuoteOpen();
       adminWsMount("quote");
       return true;
     }
     if (stage === "notice") {
       if (ADMIN_CONTRACT) { try { adminContractRestore(); } catch (e3) {} }
+      if (ADMIN_ARCHIVE) { try { adminArchiveRestore(); } catch (e3b) {} }
       adminNoticeOpen();
       adminWsMount("notice");
       return true;
     }
+    if (stage === "archive") {
+      if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) { try { adminQuoteClose({ jump: false }); } catch (e6) {} }
+      if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e7) {} }
+      if (ADMIN_CONTRACT) { try { adminContractRestore(); } catch (e8) {} }
+      adminArchiveOpen();
+      adminWsMount("archive");
+      return true;
+    }
     if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) { try { adminQuoteClose({ jump: false }); } catch (e4) {} }
     if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e5) {} }
+    if (ADMIN_ARCHIVE) { try { adminArchiveRestore(); } catch (e5b) {} }
     adminContractOpen();
     adminWsMount("contract");
     return true;
@@ -13921,6 +13999,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     if (typeof ADMIN_QUOTE !== "undefined" && ADMIN_QUOTE) { try { adminQuoteClose({ jump: false }); } catch (e1) {} }
     if (typeof ADMIN_NOTICE !== "undefined" && ADMIN_NOTICE) { try { adminNoticeRestore(); } catch (e2) {} }
     try { adminContractRestore(); } catch (e3) {}
+    try { adminArchiveRestore(); } catch (e3b) {}
     try { adminWsBarPark(); } catch (e4) {}
     if (was && MODE === "admin") {
       try { scrollAdminBoardIntoView($("adminCatBar") || $("adminPanel")); } catch (eS) {}
@@ -13952,6 +14031,82 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
       try { adminWsBarPark(); } catch (eP) {}
     }
     return was;
+  }
+
+  /* ============================================================
+     2026-12-14 · [📋 견적·안내문·계약] ④ 계약·서류 보관함
+     · 협력점·단원 영역에 따로 있던 [📜 위탁계약서 보관함](#adminPaneVault)과
+       [계약서·구비서류](#adminPaneDocs)를 이 자리로 옮겨 와
+       ① 견적서 → ② 개통안내문 → ③ 계약·신청서 → ④ 계약·서류 한 세트로 이어 줍니다.
+     · 닫으면 원래 자리로 그대로 돌려놓습니다 (기능은 100% 같습니다).
+     ============================================================ */
+  var ADMIN_ARCHIVE = false;
+  var ARCHIVE_HOME = null;
+
+  function adminArchiveOpen() {
+    if (MODE !== "admin") return false;
+    var host = $("adminArchiveHost");
+    if (!host) return false;
+    var vault = $("adminPaneVault"), docs = $("adminPaneDocs");
+    if (!ADMIN_ARCHIVE) {
+      ARCHIVE_HOME = {
+        vault: (vault ? { parent: vault.parentNode, next: vault.nextSibling } : null),
+        docs: (docs ? { parent: docs.parentNode, next: docs.nextSibling } : null)
+      };
+    }
+    ADMIN_ARCHIVE = true;
+    /* 권한: 위탁계약서는 대표(마스터), 계약서·구비서류는 정산·자료 권한까지 — 없는 칸은 열지 않습니다 */
+    var showVault = !!adminCan("vault"), showDocs = !!adminCan("docs");
+    /* 서식 자료실(올리기·교체·삭제)을 먼저, 서명된 위탁계약서 보관함을 그 아래에 */
+    if (docs) { if (showDocs) { try { host.appendChild(docs); } catch (eM2) {} docs.hidden = false; } else docs.hidden = true; }
+    if (vault) { if (showVault) { try { host.appendChild(vault); } catch (eM1) {} vault.hidden = false; } else vault.hidden = true; }
+    if (document.body && document.body.classList) document.body.classList.add("admin-archive");
+    host.hidden = false;
+    if (showVault) { try { renderContractVault(); } catch (e1) {} try { renderDbContracts(); } catch (e2) {} }
+    if (showDocs) { try { renderContractAdmin(); } catch (e3) {} }
+    /* ③ 계약·신청서에 보여 준 서식 목록도 함께 최신으로 */
+    try { adminContractLoadForms(); } catch (e4) {}
+    scrollAdminArchiveIntoView();
+    return true;
+  }
+
+  function adminArchiveRestore() {
+    var was = ADMIN_ARCHIVE;
+    ADMIN_ARCHIVE = false;
+    var host = $("adminArchiveHost");
+    var vault = $("adminPaneVault"), docs = $("adminPaneDocs");
+    var putBack = function (el, home) {
+      if (!el || !home || !home.parent) return;
+      try {
+        if (home.next && home.next.parentNode === home.parent) home.parent.insertBefore(el, home.next);
+        else home.parent.appendChild(el);
+      } catch (e) { try { home.parent.appendChild(el); } catch (e2) {} }
+      el.hidden = true;
+    };
+    if (ARCHIVE_HOME) { putBack(vault, ARCHIVE_HOME.vault); putBack(docs, ARCHIVE_HOME.docs); }
+    if (host) host.hidden = true;
+    if (document.body && document.body.classList) document.body.classList.remove("admin-archive");
+    if (typeof ADMIN_WS_STAGE !== "undefined" && ADMIN_WS_STAGE === "archive") {
+      ADMIN_WS_STAGE = "";
+      try { adminWsBarPark(); } catch (eP) {}
+    }
+    ARCHIVE_HOME = null;
+    return was;
+  }
+
+  function scrollAdminArchiveIntoView() {
+    var el = $("adminArchiveHost");
+    if (!el || !el.getBoundingClientRect) return false;
+    var hd = document.querySelector("header.topbar");
+    var off = ((hd && hd.getBoundingClientRect) ? Math.round(hd.getBoundingClientRect().height) : 66) + adminWsBarHeight() + 10;
+    var top = 0;
+    try { top = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off)); } catch (e) { return false; }
+    var jump = function () {
+      try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (e2) { try { window.scrollTo(0, top); } catch (e3) {} }
+    };
+    if (typeof requestAnimationFrame === "function") { requestAnimationFrame(function () { requestAnimationFrame(jump); }); }
+    else { jump(); }
+    return true;
   }
 
   /* 3단 바를 원래 자리(견적서 화면 맨 위)로 돌려놓고 감춥니다 */
@@ -14111,8 +14266,8 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     });
     if ($("acSave")) $("acSave").addEventListener("click", adminContractSave);
     if ($("acDocsManage")) $("acDocsManage").addEventListener("click", function () {
-      adminWsClose();
-      try { selectAdminTab("docs", { scroll: true }); } catch (e) {}
+      /* 2026-12-14 · 계약서·구비서류는 같은 세트의 ④ 계약·서류로 이어서 열립니다 */
+      try { adminWsOpen("archive"); } catch (e) { try { selectAdminTab("docs", { scroll: true }); } catch (e2) {} }
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-ac-doc]"), function (b) {
       b.addEventListener("click", function () {
@@ -22979,7 +23134,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     var list = PARTNERS.filter(function (p) { return PARTNER_FILTER === "all" || p.status === PARTNER_FILTER; });
     if (!list.length) {
       box.innerHTML = '<p class="partner-empty">' +
-        (PARTNERS.length ? "해당 상태의 협력점이 없습니다." : "등록된 협력점이 없습니다. 협력점 모드의 [협력점 등록 신청] 또는 위 [협력점 직접 등록]으로 추가하세요.") +
+        (PARTNERS.length ? "해당 상태의 협력점이 없습니다." : "등록된 협력점이 없습니다. 협력점 모드의 [협력점 등록 신청] 또는 아래 [협력점 직접 등록]으로 추가하세요.") +
         "</p>";
       return;
     }
@@ -25999,8 +26154,8 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
   var ADMIN_CAT = "work";
   var ADMIN_CATS = ["work", "biz", "set"];
   var ADMIN_CAT_OF = {
-    leads: "work", expiry: "work",
-    partners: "biz", upstream: "biz", vault: "biz", inquiry: "biz", agency: "biz",
+    leads: "work", expiry: "work", inquiry: "work",
+    partners: "biz", upstream: "biz", vault: "biz", agency: "biz",
     multi: "set", soho: "set", docs: "set", legal: "set", policy: "set", visits: "set"
   };
   var ADMIN_CAT_GROUP_ID = { work: "adminTabBar", biz: "adminTabBarBiz", set: "adminTabBarSet" };
@@ -26091,6 +26246,14 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
 
   function selectAdminTab(name, opts) {
     if (!name) name = "leads";
+    /* 2026-12-14 · 위탁계약서 보관함·계약서·구비서류는 [📋 견적·안내문·계약] ④ 계약·서류로 합쳤습니다.
+       (예전 탭 이름이나 옛 링크로 들어와도 그 세트의 ④가 열립니다) */
+    if ((name === "vault" || name === "docs") && MODE === "admin") {
+      try { if (adminCan(name)) { adminWsOpen("archive"); return true; } } catch (eArc) {}
+    }
+    /* 2026-12-14 · 물량·수수료 비교는 [파트너(상부점) 정산] 안으로 접어 넣었습니다 (누르면 그 자리로) */
+    var agencyJump = (name === "agency");
+    if (agencyJump) name = "upstream";
     /* 2026-12-14 · 본사 직영 견적 모드에서 다른 업무 탭을 누르면 먼저 본사 보드로 돌아갑니다 */
     if (ADMIN_QUOTE && opts && opts.scroll) { try { adminQuoteClose({ jump: false }); } catch (eAQ) {} }
     if (!adminCan(name)) {
@@ -26110,7 +26273,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     var map = {
       leads: $("adminPaneLeads"), partners: $("adminPanePartners"),
       expiry: $("adminPaneExpiry"), upstream: $("adminPaneUpstream"),
-      agency: $("adminPaneAgency"), inquiry: $("adminPaneInquiry"),
+      inquiry: $("adminPaneInquiry"),
       multi: $("adminPaneMulti"), soho: $("adminPaneSoho"), policy: $("adminPanePolicy"),
       legal: $("adminPaneLegal"), vault: $("adminPaneVault"), docs: $("adminPaneDocs"), visits: $("adminPaneVisits")
     };
@@ -26120,7 +26283,6 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     if (name === "leads") renderAdminLeads();
     if (name === "expiry") renderExpiry();
     if (name === "upstream") renderUpstream();
-    if (name === "agency") renderAgencyPanel();
     if (name === "inquiry") renderBizInquiry();
     if (name === "partners") { renderPartners(); updateAdminBadge(); }
     if (name === "legal") { try { renderLegal(); } catch (e1) {} }
@@ -26146,6 +26308,15 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
           if (flashEl) boardFlash(flashEl);
         } catch (eFl) {}
       }
+    }
+    /* 2026-12-14 · 옛 [물량·수수료 비교]로 들어오면 상부점 정산 안의 접힌 표를 펼쳐 그 자리로 */
+    if (agencyJump) {
+      try { renderAgencyPanel(); } catch (eAg1) {}
+      try {
+        var fold = $("agencyFold");
+        if (fold) fold.open = true;
+        if (opts && opts.scroll) boardJump(fold || map.upstream, { flash: true });
+      } catch (eAg2) {}
     }
     return true;
   }
@@ -28960,7 +29131,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-14T19:56:00+09:00";
+  var BUILD_VERSION = "2026-12-14T20:46:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -37109,6 +37280,17 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
   }
 
   /* 관리자 — 계약서·구비서류 관리 */
+  /* ============================================================
+     2026-12-14 · ④ 계약·서류 — 서버 자료실(협력점·파트너가 실제로 받는 곳)을 맨 위로
+     · 새 계약서·서식을 올리면 협력점·파트너 화면 [계약서·서식 다운로드]에 바로 나옵니다.
+     · 양식이 바뀌면 목록의 [새 파일로 교체]로 조건이 채워지고, 올린 뒤 예전 파일은
+       서버에서 내려갑니다(carrier_forms 비활성 + 저장소 파일 삭제) — 업체가 옛 서식을 받지 않습니다.
+     · 이 브라우저에만 저장되는 예전 등록분은 아래에 접어 두었습니다(업체는 받지 못합니다).
+     ============================================================ */
+  var DGF_LIST = null;      /* 서버 자료실 목록 (carrier_forms) */
+  var DGF_REPLACE = "";     /* [새 파일로 교체] 대상 id */
+  var DGF_LOADING = false;
+
   function renderContractAdmin() {
     var box = $("contractAdminBody");
     if (!box) return false;
@@ -37117,26 +37299,29 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
       return arr.map(function (c) { return '<option value="' + c.key + '"' + (sel === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>"; }).join("");
     };
     box.innerHTML = "" +
-      '<p class="admin-desc"><b>계약서 · 구비서류 등록</b> — 통신사 · 상품군 · 가입유형별 양식을 등록하면 고객·협력점 화면의 [구비서류 및 계약서 다운로드]에 바로 나타납니다.</p>' +
-      '<div class="admin-grid">' +
-        '<label class="admin-field"><span>통신사</span><select id="cdCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
-        '<label class="admin-field"><span>상품군</span><select id="cdProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
-        '<label class="admin-field"><span>가입유형</span><select id="cdJoin">' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
-        '<label class="admin-field"><span>문서명 *</span><input type="text" id="cdName" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
-        '<label class="admin-field wide"><span>외부 URL (구글 드라이브·통신사 서식 링크)</span><input type="url" id="cdUrl" placeholder="https://drive.google.com/..."></label>' +
-        '<label class="admin-field wide"><span>파일 업로드 (PDF·HWP·DOCX·이미지 · 400KB 이하)</span><input type="file" id="cdFile" accept=".pdf,.hwp,.hwpx,.docx,.doc,.xlsx,.xls,image/*"></label>' +
-      "</div>" +
-      '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="cdAdd">계약서 등록</button>' +
-        '<span class="admin-note" id="cdMsg" style="margin-left:8px"></span></div>' +
-      '<p class="admin-note">파일을 400KB 이하로 올리면 이 브라우저에 저장되어 다른 기기에서도 링크 없이 열립니다. 그보다 큰 파일은 <b>구글 드라이브에 올린 뒤 링크를 등록</b>하세요(정적 사이트라 대용량 파일은 사이트에 담을 수 없습니다).</p>' +
-      '<p class="admin-desc" style="margin-top:14px"><b>등록된 계약서</b> · ' + list.length + "건</p>" +
-      '<div class="dg-list">' + (list.length ? list.map(function (c) {
-        var href = contractHrefOf(c);
-        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(c.name) + "</b><span>" + esc(carrierLabelOf(c.carrier)) + " · " + esc(productLabelOf(c.product)) + " · " + esc(joinLabelOf(c.join)) +
-          (c.fileName ? " · " + esc(c.fileName) : "") + (c.url ? " · 링크" : "") + " · " + esc(c.at) + "</span></div>" +
-          (href ? '<a class="btn btn-outline btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">열기</a>' : "") +
-          '<button type="button" class="admin-io-btn" data-cd-del="' + esc(c.id) + '">삭제</button></div>';
-      }).join("") : '<p class="dg-empty">아직 등록된 계약서가 없습니다. 위에서 통신사·상품·가입유형을 고르고 양식을 등록하세요.</p>') + "</div>";
+      '<p class="admin-desc"><b>계약서 · 구비서류 자료실</b> — 여기서 <b>올리고 지운 것이 그대로</b> 협력점·파트너 화면의 [계약서·서식 다운로드]에 나옵니다. 통신사 양식이 바뀌면 아래 목록의 <b>[새 파일로 교체]</b>를 눌러 새 파일을 올리세요. 교체하면 <b>예전 파일은 서버에서 내려가</b> 업체가 옛 서식을 받지 않습니다.</p>' +
+      '<div id="dbfHost"></div>' +
+      '<details class="admin-group" id="legacyDocsFold">' +
+        '<summary>🖥️ 이 브라우저에만 있는 예전 등록분 (' + list.length + '건 · 서버로 올리지 않은 파일은 업체가 받지 못합니다)</summary>' +
+        '<p class="admin-note">예전 방식으로 이 브라우저에만 저장된 파일입니다. 업체가 받게 하려면 위 <b>서버 자료실</b>에서 다시 올려 주세요.</p>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field"><span>통신사</span><select id="cdCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
+          '<label class="admin-field"><span>상품군</span><select id="cdProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
+          '<label class="admin-field"><span>가입유형</span><select id="cdJoin">' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
+          '<label class="admin-field"><span>문서명 *</span><input type="text" id="cdName" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+          '<label class="admin-field wide"><span>외부 URL (구글 드라이브·통신사 서식 링크)</span><input type="url" id="cdUrl" placeholder="https://drive.google.com/..."></label>' +
+          '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 400KB 이하)</span><input type="file" id="cdFile" accept=".pdf,.hwp,.hwpx,.docx,.doc,.xlsx,.xls,image/*"></label>' +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="cdAdd">이 브라우저에만 등록</button>' +
+          '<span class="admin-note" id="cdMsg" style="margin-left:8px"></span></div>' +
+        '<div class="dg-list">' + (list.length ? list.map(function (c) {
+          var href = contractHrefOf(c);
+          return '<div class="dg-item"><div class="dg-meta"><b>' + esc(c.name) + "</b><span>" + esc(carrierLabelOf(c.carrier)) + " · " + esc(productLabelOf(c.product)) + " · " + esc(joinLabelOf(c.join)) +
+            (c.fileName ? " · " + esc(c.fileName) : "") + (c.url ? " · 링크" : "") + " · " + esc(c.at) + "</span></div>" +
+            (href ? '<a class="btn btn-outline btn-sm" href="' + esc(href) + '" target="_blank" rel="noopener">열기</a>' : "") +
+            '<button type="button" class="admin-io-btn del" data-cd-del="' + esc(c.id) + '">삭제</button></div>';
+        }).join("") : '<p class="dg-empty">아직 이 브라우저에만 등록한 계약서가 없습니다.</p>') + "</div>" +
+      "</details>";
     if ($("cdAdd")) {
       $("cdAdd").addEventListener("click", function () {
         var name = $("cdName") ? $("cdName").value.trim() : "";
@@ -37155,7 +37340,7 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         if (!name) { if ($("cdMsg")) $("cdMsg").textContent = "문서명을 입력하세요."; return; }
         if (f && contractFileOk(f)) {
           if (f.size > 400 * 1024 && !url) {
-            if ($("cdMsg")) $("cdMsg").textContent = "파일이 400KB를 넘습니다. 구글 드라이브에 올려 URL을 등록하세요.";
+            if ($("cdMsg")) $("cdMsg").textContent = "파일이 400KB를 넘습니다. 위 서버 자료실에 올리거나 구글 드라이브 링크를 넣으세요.";
             return;
           }
           if (f.size <= 400 * 1024 && typeof FileReader === "function") {
@@ -37171,8 +37356,14 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
         save("", "", "");
       });
     }
+    /* 삭제는 한 번 더 눌러야 지워집니다 (실수 방지) */
     Array.prototype.forEach.call(box.querySelectorAll("[data-cd-del]"), function (b) {
       b.addEventListener("click", function () {
+        if (b.getAttribute("data-armed") !== "1") {
+          b.setAttribute("data-armed", "1");
+          b.textContent = "정말 삭제?";
+          return;
+        }
         removeContractDoc(b.getAttribute("data-cd-del"));
         toast("계약서를 삭제했습니다");
       });
@@ -37181,65 +37372,195 @@ body.admin-contract #adminPanel > :not(#adminContractHost):not(#adminNoticeFloat
     return true;
   }
 
-  /* 본사 → 비공개 저장소에 계약서·서식 PDF 업로드 (협력점·파트너가 내려받음) */
+  /* ---------- 서버 자료실 (협력점·파트너가 실제로 받는 곳) ---------- */
   function renderDbFormAdmin(box) {
-    if (!box || $("dbfWrap")) return;
-    var wrap = document.createElement("div");
-    wrap.className = "hsdb-card";
-    wrap.id = "dbfWrap";
+    box = box || $("contractAdminBody");
+    if (!box) return false;
+    var host = $("dbfHost");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dbfHost";
+      if (box.firstChild) box.insertBefore(host, box.firstChild); else box.appendChild(host);
+    }
     function opt(arr, sel) {
       return arr.map(function (c) { return '<option value="' + c.key + '"' + (sel === c.key ? " selected" : "") + ">" + esc(c.label) + "</option>"; }).join("");
     }
-    wrap.innerHTML = '<div class="hsdb-head"><b>🔐 서버 보관함에 계약서·서식 올리기</b><span id="dbfState">' + (hsdbHasSession() ? "본사 세션 확인" : "로그인 필요") + '</span></div>' +
-      '<p class="hsdb-desc">PDF·HWP·이미지를 비공개 저장소(<b>hansung-private</b>)에 올리고, 협력점·파트너 화면의 [계약서·서식 열기]에 바로 나타납니다. 고객 화면에는 보이지 않습니다.</p>' +
-      '<div class="admin-grid">' +
-        '<label class="admin-field"><span>통신사</span><select id="dbfCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
-        '<label class="admin-field"><span>상품군</span><select id="dbfProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
-        '<label class="admin-field"><span>가입유형</span><select id="dbfJoin"><option value="all">전체</option>' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
-        '<label class="admin-field"><span>문서명 (비워두면 통신사·상품 기준 자동 생성)</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
-        '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
+    host.innerHTML = "" +
+      '<div class="hsdb-card" id="dbfWrap">' +
+        '<div class="hsdb-head"><b>☁️ 서버 자료실 — 새 계약서·서식 올리기</b><span id="dbfState">' + (hsdbHasSession() ? "올리면 업체 화면에 바로 반영" : "본사 로그인 필요") + "</span></div>" +
+        '<p class="hsdb-desc">PDF·HWP·이미지를 비공개 저장소(<b>hansung-private</b>)에 올리고, 협력점·파트너 화면의 [계약서·서식 열기]에 바로 나타납니다. 고객 화면에는 보이지 않습니다.</p>' +
+        '<p class="dbf-replace" id="dbfReplaceNote" hidden></p>' +
+        '<div class="admin-grid">' +
+          '<label class="admin-field"><span>통신사</span><select id="dbfCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
+          '<label class="admin-field"><span>상품군</span><select id="dbfProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
+          '<label class="admin-field"><span>가입유형</span><select id="dbfJoin"><option value="all">전체</option>' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
+          '<label class="admin-field"><span>문서명 (비워두면 통신사·상품 기준 자동 생성)</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+          '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
+        "</div>" +
+        '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="dbfAdd">서버에 올리기</button>' +
+          '<button type="button" class="admin-io-btn" id="dbfReplaceCancel" hidden>교체 취소</button>' +
+          '<span class="admin-note" id="dbfMsg" style="margin-left:8px"></span></div>' +
       "</div>" +
-      '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="dbfAdd">서버에 올리기</button>' +
-        '<span class="admin-note" id="dbfMsg" style="margin-left:8px"></span></div>';
-    box.appendChild(wrap);
-    if ($("dbfAdd")) {
-      $("dbfAdd").addEventListener("click", function () {
-        var car = $("dbfCarrier") ? $("dbfCarrier").value : "lg";
-        var prod = $("dbfProduct") ? $("dbfProduct").value : "multi";
-        var jn = $("dbfJoin") ? $("dbfJoin").value : "all";
-        var title = $("dbfTitle") ? String($("dbfTitle").value || "").trim() : "";
-        var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
-        function say(t) { if ($("dbfMsg")) $("dbfMsg").textContent = t; }
-        if (!hsdbHasSession()) { say("본사(마스터)로 입장한 뒤 올릴 수 있습니다."); return; }
-        if (!f) { say("파일을 골라 주세요."); return; }
-        if (!title) {
-          title = carrierLabelOf(car) + " " + productLabelOf(prod) + (jn && jn !== "all" ? " " + joinLabelOf(jn) : "") + " 신청서";
-          if ($("dbfTitle")) $("dbfTitle").value = title;
-        }
-        if (f.size > 8 * 1024 * 1024) { say("8MB를 넘습니다. 나누거나 압축해 주세요."); return; }
-        var fr = new FileReader();
-        fr.onload = function () {
-          var extM = String(f.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
-          var ext = extM ? extM[1].toLowerCase() : "pdf";
-          var path = "forms/" + String(car) + "/" + String(Date.now()) + "-form." + ext;
-          say("올리는 중…");
-          hsdbFileCall({ action: "upload", path: path, dataUrl: String(fr.result || "") }).then(function (res) {
-            if (!res || !res.ok) { say("저장 실패 · " + ((res && res.error) || "")); return; }
-            hsdbCall("hs_form_add", { p_token: HSDB.token, p_row: {
-              carrier: car,
-              product: prod,
-              join: jn,
-              title: title, file_path: path, file_name: title + "." + ext, file_type: f.type, size_bytes: String(f.size)
-            } }).then(function (r2) {
-              if (r2 && r2.ok) { say("서버에 올렸습니다 · 협력점 화면에 바로 보입니다"); toast("계약서를 서버에 올렸습니다"); DG_REMOTE.loaded = false; }
-              else say("목록 등록 실패 · " + ((r2 && r2.error) || ""));
-            });
-          });
-        };
-        try { fr.readAsDataURL(f); } catch (eR) { say("파일을 읽지 못했습니다"); }
-      });
-    }
+      '<p class="admin-desc" style="margin-top:14px"><b>서버에 올라간 계약서·서식</b> · <span id="dgfCount">' + (DGF_LIST ? DGF_LIST.length : 0) + "건</span></p>" +
+      '<div class="dg-list" id="dgfList">' + (hsdbHasSession() ? '<p class="dg-empty">서버 목록을 불러오는 중…</p>' : '<p class="dg-empty">본사로 입장하면 업체가 받는 서버 목록이 여기에 나옵니다.</p>') + "</div>";
+    if ($("dbfAdd")) $("dbfAdd").addEventListener("click", dbfUpload);
+    if ($("dbfReplaceCancel")) $("dbfReplaceCancel").addEventListener("click", function () { dbfClearReplace(); });
+    if (DGF_LIST) dgfRender();
+    if (hsdbHasSession()) dgfLoad(true);
+    return true;
   }
+
+  function dbfSay(t) { if ($("dbfMsg")) $("dbfMsg").textContent = t; }
+
+  function dbfClearReplace() {
+    DGF_REPLACE = "";
+    var note = $("dbfReplaceNote");
+    if (note) { note.hidden = true; note.textContent = ""; }
+    var btn = $("dbfReplaceCancel");
+    if (btn) btn.hidden = true;
+  }
+
+  /* 목록에서 [새 파일로 교체] — 조건을 위 칸에 채우고 교체 대기 상태로 둡니다 */
+  function dbfStartReplace(id) {
+    var row = null;
+    (DGF_LIST || []).forEach(function (f) { if (String(f.id) === String(id)) row = f; });
+    if (!row) { toast("교체할 서식을 찾지 못했습니다"); return false; }
+    DGF_REPLACE = String(id);
+    if ($("dbfCarrier") && row.carrier) $("dbfCarrier").value = String(row.carrier);
+    if ($("dbfProduct") && row.product) $("dbfProduct").value = String(row.product);
+    if ($("dbfJoin")) $("dbfJoin").value = String(row.join_type || "all");
+    if ($("dbfTitle")) $("dbfTitle").value = String(row.title || "");
+    var note = $("dbfReplaceNote");
+    if (note) {
+      note.hidden = false;
+      note.textContent = "🔄 [" + String(row.title || "서식") + "] 을(를) 새 파일로 교체합니다. 새 파일을 고르고 [서버에 올리기]를 누르면 예전 파일은 서버에서 자동으로 내려갑니다.";
+    }
+    var btn = $("dbfReplaceCancel");
+    if (btn) btn.hidden = false;
+    try { if ($("dbfWrap") && $("dbfWrap").scrollIntoView) $("dbfWrap").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    return true;
+  }
+
+  function dbfUpload() {
+    var car = $("dbfCarrier") ? $("dbfCarrier").value : "lg";
+    var prod = $("dbfProduct") ? $("dbfProduct").value : "multi";
+    var jn = $("dbfJoin") ? $("dbfJoin").value : "all";
+    var title = $("dbfTitle") ? String($("dbfTitle").value || "").trim() : "";
+    var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
+    if (!hsdbHasSession()) { dbfSay("본사(마스터)로 입장한 뒤 올릴 수 있습니다."); return false; }
+    if (!f) { dbfSay("파일을 골라 주세요."); return false; }
+    if (!title) {
+      title = carrierLabelOf(car) + " " + productLabelOf(prod) + (jn && jn !== "all" ? " " + joinLabelOf(jn) : "") + " 신청서";
+      if ($("dbfTitle")) $("dbfTitle").value = title;
+    }
+    if (f.size > 8 * 1024 * 1024) { dbfSay("8MB를 넘습니다. 나누거나 압축해 주세요."); return false; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var extM = String(f.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
+      var ext = extM ? extM[1].toLowerCase() : "pdf";
+      var path = "forms/" + String(car) + "/" + String(Date.now()) + "-form." + ext;
+      dbfSay("올리는 중…");
+      hsdbFileCall({ action: "upload", path: path, dataUrl: String(fr.result || "") }).then(function (res) {
+        if (!res || !res.ok) { dbfSay("저장 실패 · " + ((res && res.error) || "")); return; }
+        hsdbCall("hs_form_add", { p_token: HSDB.token, p_row: {
+          carrier: car,
+          product: prod,
+          join: jn,
+          title: title, file_path: path, file_name: title + "." + ext, file_type: f.type, size_bytes: String(f.size)
+        } }).then(function (r2) {
+          if (!r2 || !r2.ok) { dbfSay("목록 등록 실패 · " + ((r2 && r2.error) || "")); return; }
+          var oldId = DGF_REPLACE;
+          dbfClearReplace();
+          if ($("dbfFile")) { try { $("dbfFile").value = ""; } catch (eF0) {} }
+          dbfSay(oldId ? "교체 완료 · 예전 파일은 서버에서 내려갔습니다" : "서버에 올렸습니다 · 협력점 화면에 바로 보입니다");
+          toast(oldId ? "새 계약서로 교체했습니다 · 업체는 새 파일만 받습니다" : "계약서를 서버에 올렸습니다");
+          DG_REMOTE.loaded = false;
+          if (oldId) dgfRemove(oldId, true);
+          dgfLoad(true);
+        });
+      });
+    };
+    try { fr.readAsDataURL(f); } catch (eR) { dbfSay("파일을 읽지 못했습니다"); }
+    return true;
+  }
+
+  function dgfLoad(force) {
+    if (!hsdbHasSession()) return false;
+    var listEl = $("dgfList");
+    if (listEl && force && !DGF_LIST) listEl.innerHTML = '<p class="dg-empty">서버 목록을 불러오는 중…</p>';
+    DGF_LOADING = true;
+    hsdbCall("hs_forms", { p_token: HSDB.token, p_carrier: null, p_product: null, p_join: null }).then(function (res) {
+      DGF_LOADING = false;
+      DGF_LIST = (res && res.ok && res.rows) ? res.rows : (DGF_LIST || []);
+      DG_REMOTE.forms = DGF_LIST;
+      DG_REMOTE.loaded = true;
+      dgfRender();
+    });
+    return true;
+  }
+
+  function dgfRender() {
+    var el = $("dgfList");
+    var rows = DGF_LIST || [];
+    if ($("dgfCount")) $("dgfCount").textContent = rows.length + "건";
+    if (!el) return false;
+    el.innerHTML = rows.length ? rows.map(function (f) {
+      var path = String(f.file_path || "");
+      var when = f.uploaded_at ? hsdbFormatKst(f.uploaded_at) : "";
+      return '<div class="dg-item dgf-item" data-dgf-row="' + esc(String(f.id)) + '">' +
+        '<div class="dg-meta"><b>' + esc(f.title || f.file_name || "계약서") + "</b><span>" +
+          esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
+          (f.file_name ? " · " + esc(f.file_name) : "") + (when ? " · " + esc(when) : "") + "</span></div>" +
+        '<div class="dgf-acts">' +
+          (path ? '<button type="button" class="btn btn-outline btn-sm" data-dgf-open="' + esc(path) + '" data-dgf-name="' + esc(f.file_name || f.title || "계약서") + '">받기</button>' : "") +
+          '<button type="button" class="admin-io-btn" data-dgf-replace="' + esc(String(f.id)) + '">새 파일로 교체</button>' +
+          '<button type="button" class="admin-io-btn del" data-dgf-del="' + esc(String(f.id)) + '">삭제</button>' +
+        "</div></div>";
+    }).join("") : '<p class="dg-empty">서버에 올린 계약서·서식이 없습니다. 위에서 파일을 골라 [서버에 올리기]를 누르면 협력점·파트너 화면에 바로 나옵니다.</p>';
+    Array.prototype.forEach.call(el.querySelectorAll("[data-dgf-open]"), function (b) {
+      b.addEventListener("click", function () {
+        try { hsdbOpenFile(b.getAttribute("data-dgf-open"), b.getAttribute("data-dgf-name") || "계약서"); }
+        catch (e) { toast("파일을 열지 못했습니다"); }
+      });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-dgf-replace]"), function (b) {
+      b.addEventListener("click", function () { dbfStartReplace(b.getAttribute("data-dgf-replace")); });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll("[data-dgf-del]"), function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("data-armed") !== "1") {
+          b.setAttribute("data-armed", "1");
+          b.textContent = "정말 삭제?";
+          return;
+        }
+        dgfRemove(b.getAttribute("data-dgf-del"), false);
+      });
+    });
+    return true;
+  }
+
+  /* 서버 목록에서 삭제 — DB(비활성) + 저장소 파일까지 지워 업체가 더는 받지 않게 합니다 */
+  function dgfRemove(id, silent) {
+    if (!hsdbHasSession()) { toast("본사 로그인 후 삭제할 수 있습니다"); return false; }
+    var row = null;
+    (DGF_LIST || []).forEach(function (f) { if (String(f.id) === String(id)) row = f; });
+    hsdbCall("hs_form_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
+      if (!res || !res.ok) {
+        toast("서버 삭제 실패 · " + ((res && (res.error || res.message)) || "다시 시도해 주세요"));
+        return;
+      }
+      var path = (row && row.file_path) ? String(row.file_path) : "";
+      if (path) { try { hsdbFileCall({ action: "remove", path: path }); } catch (eF) {} }
+      if (DGF_LIST) DGF_LIST = DGF_LIST.filter(function (f) { return String(f.id) !== String(id); });
+      DG_REMOTE.loaded = false;
+      dgfRender();
+      if (!silent) toast("계약서를 서버에서 삭제했습니다 · 업체는 더 이상 받지 않습니다");
+    });
+    return true;
+  }
+
+
+
 
   function wireDocGuide() {
     if ($("docGuideOpen")) $("docGuideOpen").addEventListener("click", openDocGuide);
