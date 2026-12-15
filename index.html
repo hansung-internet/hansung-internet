@@ -6541,6 +6541,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
                 <span class="qty-name">결제안심 추가 (LTE 무선 라우터)<small>유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한 · 월 3,300원/회선 (부가세 포함)</small></span>
                 <button type="button" class="chip" id="payRouterBtn" aria-pressed="false">추가 안 함</button>
               </div>
+              <!-- 2026-12-15 이한성 "오피스넷에 L2를 넣을지 말지 선택으로 빼줘 인터넷 아래로"
+                   · LG U+ 기업 오피스넷(버전 2)일 때만 인터넷 목록 아래에 나오고, 기본은 '추가 안 함'(0원)입니다.
+                   · '추가함'을 누를 때만 기기L2(L2 스위치) 임대료가 오피스넷 회선 수만큼 붙습니다. -->
+              <div class="qty-row" id="gigaL2Row" hidden>
+                <span class="qty-name">장비 임대료 · 기가L2 추가 (L2 스위치)<small id="gigaL2Note">LG U+ 오피스넷 · 오피스넷 회선당 월 5,500원 (부가세 포함)</small></span>
+                <button type="button" class="chip" id="gigaL2Btn" aria-pressed="false">추가 안 함</button>
+              </div>
               <!-- PC 추가접속(추가단말) — 통신사마다 상품명·요금이 달라 JS가 그립니다 (오피스넷은 PC 무제한이라 숨김) -->
               <div class="pick-list extra-pc" id="extraPcBox" hidden></div>
             </div>
@@ -15754,7 +15761,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   /* ============================================================
      TAB 2 — 소호·기업 견적서
      ============================================================ */
-  var SOHO = { carrier: "lg", ver: "soho", inet: 0, payRouter: false, tv: 0, wifiQty: 0,
+  var SOHO = { carrier: "lg", ver: "soho", inet: 0, payRouter: false, gigaL2: false, tv: 0, wifiQty: 0,
     /* 상품마다 수량을 따로 담습니다 (2026-12-14 이한성 “상품마다해줘”) — 키는 목록 순번, 값은 수량 */
     inetQtys: {}, tvQtys: {}, phoneQtys: {}, extraPcQty: 0,
     faxQty: 0, webfaxQty: 0, cctvQty: 0, cctvBrand: "none", multiCctvQty: 0, multiCctvBrand: "none" };
@@ -16223,8 +16230,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           var sp = sohoInetSplitNow();
           sumText += " (소호 " + sp.soho + " · 오피스넷 " + sp.office + ")";
           /* 2026-12-15 · LG U+ 오피스넷 기기L2 임대료도 이 합계에 함께 넣어 계산기와 숫자가 어긋나지 않게
-             — 기기L2는 회선(유동IP)당 1대라서 고정IP 부가서비스는 세지 않습니다 */
-          if ((SOHO.carrier || "lg") === "lg") {
+             — 다만 인터넷 목록 아래 '기가L2 추가함'을 눌렀을 때만(SOHO.gigaL2) 넣습니다.
+             기기L2는 회선(유동IP)당 1대라서 고정IP 부가서비스는 세지 않습니다 */
+          if ((SOHO.carrier || "lg") === "lg" && SOHO.gigaL2) {
             var officeFlowLines = 0;
             pickRowsOf("inet").forEach(function (x) {
               if (/고정IP/.test(String((x.item && x.item.name) || ""))) return;
@@ -16288,6 +16296,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     SOHO_INET_READY = true;
     SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier);
     SOHO_AUTO_FLOW = {};   /* 목록이 바뀌면 상품 번호의 뜻도 바뀌므로 자동 유동IP 표시를 비웁니다 */
+    SOHO.gigaL2 = false;   /* 통신사 전환·초기화로 인터넷을 모두 지우면 기기L2 선택도 '추가 안 함'으로 */
     pickClear("inet");
   }
 
@@ -16419,6 +16428,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if ($("sohoVerBlock")) $("sohoVerBlock").hidden = (ver === "single");
     /* 결제안심(LTE 무선 라우터)은 LG U+ 소호(SOHO) 전용 옵션입니다 */
     if ($("payRouterRow")) $("payRouterRow").hidden = !((SOHO.carrier || "lg") === "lg" && ver === "soho");
+    /* 기기L2(L2 스위치) 임대료 선택은 LG U+ 기업 오피스넷(버전 2) 전용 — 인터넷 목록 아래 */
+    if ($("gigaL2Row")) $("gigaL2Row").hidden = !((SOHO.carrier || "lg") === "lg" && ver === "office");
     buildPickRows("tv");
     buildPickRows("phone");
   }
@@ -16510,6 +16521,14 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     });
   }
 
+  /* 장비 임대료 · 기가L2(L2 스위치) — 누를 때마다 '추가 안 함 ↔ 추가함'만 바꿉니다 */
+  if ($("gigaL2Btn")) {
+    $("gigaL2Btn").addEventListener("click", function () {
+      SOHO.gigaL2 = !SOHO.gigaL2;
+      renderSoho();
+    });
+  }
+
   /* 각 목록의 [전체 0 (초기화)] — 모든 수량을 한 번에 지우고 미신청 상태로 돌립니다 */
   ["inet", "tv", "phone"].forEach(function (kind) {
     var btn = $(kind + "Reset");
@@ -16517,6 +16536,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     btn.addEventListener("click", function () {
       if (!Object.keys(pickMap(kind)).length) return;
       pickClear(kind);
+      /* 인터넷을 모두 0회선으로 지우면 기기L2 선택도 '추가 안 함'으로 되돌립니다 */
+      if (kind === "inet") SOHO.gigaL2 = false;
       renderSoho();
       toast((kind === "inet" ? "인터넷" : (kind === "tv" ? "IP-TV" : "기업전화")) + "를 모두 0으로 지웠습니다");
     });
@@ -16603,15 +16624,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     });
     if (pairAdded) inetSplit.office += pairAdded;
     /* ============================================================
-       2026-12-15 이한성 "기가 L2는 넣어줘"
+       2026-12-15 이한성 "기가 L2는 넣어줘" → 같은 날 "오피스넷에 L2를 넣을지 말지 선택으로 빼줘 인터넷 아래로"
        · LG U+ 오피스넷은 오피스넷 회선마다 기기L2(L2 스위치) 임대료가 따로 붙습니다.
          실제 견적서(2026-12-15): 오피스넷_500M 유동 40,000 + 고정 45,000 + 기가L2 5,000 = 90,000 (VAT 별도)
          → 고객 표시는 부가세 포함 5,500원
+       · 이제 자동으로 넣지 않습니다. 인터넷 목록 아래 #gigaL2Row의 '추가함'을 눌렀을 때만(SOHO.gigaL2)
+         오피스넷 회선 수만큼 합산합니다 — 500M 고정IP 1회선이면 93,500원 / 99,000원.
        · 소호(SOHO) 일반 회선만 담았을 때는 붙지 않습니다(오피스넷 회선 여부에만 연동)
        · 아무것도 안 고른 0원 상태에서는 행 자체가 생기지 않습니다
        ============================================================ */
     var gigaL2Unit = num(CONFIG.soho.gigaL2 != null ? CONFIG.soho.gigaL2 : 5000);
-    if ((SOHO.carrier || "lg") === "lg" && inetSplit.office > 0 && gigaL2Unit > 0) {
+    if ((SOHO.carrier || "lg") === "lg" && SOHO.gigaL2 && inetSplit.office > 0 && gigaL2Unit > 0) {
       rows.push({
         name: "장비 임대료 · 기가L2",
         meta: "LG U+ 오피스넷 3년 약정 · L2 스위치 회선당 1대 (VAT 별도 " + fmt(gigaL2Unit) + "원)",
@@ -16952,12 +16975,24 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       $("payRouterBtn").textContent = SOHO.payRouter ? "✓ 추가함 (+3,300원)" : "추가 안 함";
     }
 
+    /* 장비 임대료 · 기가L2(L2 스위치) — LG U+ 오피스넷(버전 2)에서만 인터넷 목록 아래에 나옵니다 */
+    var gigaL2VatUnit = Math.round(num(CONFIG.soho.gigaL2 != null ? CONFIG.soho.gigaL2 : 5000) * 1.1);
+    if ($("gigaL2Btn")) {
+      $("gigaL2Btn").setAttribute("aria-pressed", SOHO.gigaL2 ? "true" : "false");
+      $("gigaL2Btn").textContent = SOHO.gigaL2 ? "✓ 추가함 (+" + fmt(gigaL2VatUnit) + "원)" : "추가 안 함";
+    }
+    if ($("gigaL2Note")) {
+      $("gigaL2Note").textContent = "LG U+ 오피스넷 · 오피스넷 회선당 월 " + fmt(gigaL2VatUnit) + "원 (부가세 포함)";
+    }
+
     /* 소호 / 기업 오피스넷 버전 표시 — LG · KT · SK 모두 같은 방식 (2026-12-15) */
     var sohoVer = sohoVerOf();
     var cpNow = (SOHO.carrier || "lg");
     var cNameNow = ({ lg: "LG U+", kt: "KT", sk: "SK브로드밴드" })[cpNow] || "LG U+";
     /* 결제안심(LTE 무선 라우터)은 LG U+ 소호 전용 옵션입니다 */
     if ($("payRouterRow")) $("payRouterRow").hidden = !(cpNow === "lg" && sohoVer === "soho");
+    /* 기기L2(L2 스위치) 임대료 선택은 LG U+ 기업 오피스넷(버전 2) 전용 — 인터넷 목록 바로 아래 */
+    if ($("gigaL2Row")) $("gigaL2Row").hidden = !(cpNow === "lg" && sohoVer === "office");
     if ($("sohoVerBlock")) {
       $("sohoVerBlock").hidden = (sohoVer === "single");
       Array.prototype.forEach.call($("sohoVerBlock").querySelectorAll("[data-soho-ver]"), function (b) {
@@ -30376,7 +30411,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T20:20:00+09:00";
+  var BUILD_VERSION = "2026-12-15T21:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
