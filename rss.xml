@@ -7,6 +7,14 @@
   <language>ko</language>
   <atom:link href="https://18338859.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>수원·성남(판교)·평택 기업 고정IP 용도별 판단 — ERP·CCTV 외부접속·서버 회선 선택법과 DDNS·VPN 대안</title>
+    <link>https://18338859.co.kr/tips/2026-12-15-2015-suwon-seongnam-pyeongtaek-fixed-ip-erp-cctv-guide.html</link>
+    <guid>https://18338859.co.kr/tips/2026-12-15-2015-suwon-seongnam-pyeongtaek-fixed-ip-erp-cctv-guide.html</guid>
+    <pubDate>Tue, 15 Dec 2026 20:15:00 +0900</pubDate>
+    <description>수원 광교·영통, 성남 판교·상대원, 평택 포승·고덕 사무실·지식산업센터·공장에서 고정IP가 필요한 네 가지 경우(외부 사내자원 접속·화이트리스트 IP 등록·사내장비 원격관제·서버·VPN 게이트웨이)와 용도별 판단표 12종, 클라우드형 vs 구축형 ERP 구분, CCTV P2P vs 포트포워딩 vs 고정IP vs VPN 비교, 공인IP(CGNAT) 판별법, IP 1개로 여러 장비를 커버하는 방화벽 설계, 본사-지사 IPsec 허브-스포크, DDNS·VPN·클라우드·아웃바운드 터널 대안, 3사 오피스넷 500M 고정IP 요금(LG 99,000·KT 93,500·SKB 93,500원 VAT 포함)과 36개월 총액, 회선당 고정IP 개수 한도(KT 3·LG 20), 계약 전 체크리스트 10항목</description>
+  </item>
+
+  <item>
     <title>대전·청주 사업자 인터넷 사은품·설치비·3년 약정 위약금 총정리 — 할인반환금 산식과 36개월 총액 비교</title>
     <link>https://18338859.co.kr/tips/2026-12-15-1520-daejeon-cheongju-business-internet-penalty-install-fee.html</link>
     <guid>https://18338859.co.kr/tips/2026-12-15-1520-daejeon-cheongju-business-internet-penalty-install-fee.html</guid>
