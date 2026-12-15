@@ -7183,7 +7183,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         <summary>🧭 본사 가이드·사용 설명서 보기 (펼치기)</summary>
         <div class="admin-help-body">
       <p class="admin-desc" id="adminPaneDesc">
-        접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다.
+        접수·정산 감독, 협력점 승인·정지·추방, 전체 요금표, 정책·보안 설정을 한 곳에서 관리합니다.
         모든 접수·정산·서류는 <b>서버(수파베이스)에 안전하게 저장</b>되며 고객 화면에는 보이지 않습니다.
       </p>
       <p class="admin-note" id="visitNote">서버(수파베이스)에 실시간 기록되는 <b>방문자·유입 검색어·지역·접속 IP</b>를 관리자 보드 안에서 바로 확인할 수 있습니다.</p>
@@ -7213,7 +7213,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </li>
             <li><b>협력점 승인 · 코드 재발급과 본사 정산 계정 / 마스터 코드 차이</b>
               <p>[협력점 관리] 탭에서 신분증·통장·사업자등록증을 확인한 뒤 <b>수락</b>을 누르면 협력점이 들어올 수 있습니다. 코드를 잊어버렸으면 같은 자리에서 <b>코드 재발급</b>을 누르세요.</p>
-              <p><b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어갑니다. 들어가면 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 모두 열립니다. <b>마스터 코드</b>는 여기에 더해 직원 관리·화면 전환·운영 설정까지 총괄합니다.</p>
+              <p><b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어갑니다. 들어가면 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실까지 본사 실무가 모두 열립니다. <b>마스터 코드</b>는 여기에 더해 직원 관리·화면 전환·운영 설정까지 총괄합니다.</p>
             </li>
             <li><b>상부점 계산서 발행 · 하부점 입금완료 처리 &amp; 엑셀 받기</b>
               <p>상부점이 정산서를 올리면 본사에서 확인 후 <b>[🧾 계산서 발행완료]</b>를 눌러 상부점에 알립니다. 하부점이 계산서·3.3% 정산요청을 누르면 송금 후 <b>[💳 입금완료]</b>를 눌러 주면 하부점 화면에도 즉시 반영됩니다.</p>
@@ -7231,7 +7231,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         </div>
       </details>
 
-      <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실까지 <b>본사 실무 전체</b>가 열립니다. <b>본사 직원 권한 관리 · 마스터 화면 전환 · 마스터 설정(운영설정·코드·SEO/기밀)</b>은 <b>대표 마스터 코드</b> 전용입니다.</p>
+      <p class="admin-note" id="adminMasterOnlyNotice" hidden>본사 <b>정산 계정</b>으로 입장했습니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료, 요금표·자료실까지 <b>본사 실무 전체</b>가 열립니다. <b>본사 직원 권한 관리 · 마스터 화면 전환 · 마스터 설정(운영설정·코드·SEO/기밀)</b>은 <b>대표 마스터 코드</b> 전용입니다.</p>
 
       <!-- 2026-12-14 · 본사 업무는 4대 영역으로 취합했습니다
            📋 견적·안내문·계약(한 세트) / 📊 접수·정산 / 🤝 협력점·파트너 / ⚙️ 단가·설정
@@ -7287,8 +7287,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너(상부점) 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
       </div>
       <div class="admin-tabs admin-subtabs" role="tablist" aria-label="단가·설정" id="adminTabBarSet" data-admin-cat-group="set" hidden>
-        <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 단가표</button>
-        <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 단가표</button>
+        <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 요금표</button>
+        <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 요금표</button>
         <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
         <button type="button" role="tab" data-admin-tab="policy" aria-selected="false">정책·보안 설정</button>
         <button type="button" role="tab" data-admin-tab="visits" aria-selected="false">📊 방문·검색어 로그</button>
@@ -10037,7 +10037,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         note: "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도",
         commissionNote: "소호·기업 오피스넷 기본 수수료 미정 · 추후 본사 입력 (부가세 별도)"
       },
-      /* 본사 대면 계약(조인) 요청 시 다회선 호실당 차감액 — 관리자모드 → 다회선 단가표에서 조정 */
+      /* 본사 대면 계약(조인) 요청 시 다회선 호실당 차감액 — 관리자모드 → 다회선 요금표에서 조정 */
       hqVisitDeductPerRoom: 20000
     }
   };
@@ -13134,10 +13134,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(m);
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (isSettleScope()
-        ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
+        ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
         : (adminStaff
           ? adminStaff.role + " 계정입니다. 총괄 관리자가 체크한 업무 탭 " + adminTabsAllowed().length + "개만 열립니다. (" + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ") + ")"
-          : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 단가표·정책 설정이 열립니다."))
+          : "본사 총괄 화면입니다. 접수·정산 감독, 협력점 관리, 파트너 정산, 요금표·정책 설정이 열립니다."))
       : (agency
         ? "배정된 접수 건의 개통완료를 찍고 정산서를 올려 주세요. 본사 기준 금액과 다르면 다시 입력을 요청합니다."
         : (ACTIVE_REP ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
@@ -13311,7 +13311,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         ? "본사 정산 계정입니다. 접수·정산, 파트너 정산, 협력점 관리, 약정만료 업무를 한 곳에서 처리합니다."
         : (adminNow
           ? "총괄 관리자가 허용한 업무 탭만 열려 있습니다: " + adminTabsAllowed().map(function (t) { return adminTabLabel(t); }).join(" · ")
-          : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 단가표·약정만료·정책 설정을 한 곳에서 처리합니다.");
+          : "협력점 승인·관리, 전체 접수·정산, 파트너 정산, 요금표·약정만료·정책 설정을 한 곳에서 처리합니다.");
       if (kpis) kpis.innerHTML = workKpiHtml([
         ["오늘 접수", todayLeadCount() + "건", "admin-leads", "접수·정산 목록 보기"],
         ["전체 접수", LEADS.length + "건", "admin-leads", "접수·정산 목록 보기"],
@@ -16643,7 +16643,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
   }
 
-  /* 2026-12-15 · 소호 2·3종 결합 할인 · 설치비 면제 조건 (관리자 단가표 값에서 그립니다) */
+  /* 2026-12-15 · 소호 2·3종 결합 할인 · 설치비 면제 조건 (관리자 요금표 값에서 그립니다) */
   function renderSohoBundleNote() {
     var box = $("sohoBundleNote");
     if (!box) return;
@@ -22809,7 +22809,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   /* ============================================================
-     월간 통신 정책서 보관 · 단가표 반영
+     월간 통신 정책서 보관 · 요금표 반영
      · 파일은 이 브라우저(localStorage)에 보관합니다.
      · 엑셀 파일·JSON 은 경로→값으로 읽어 CONFIG에 바로 적용합니다.
      · 이미지·PDF 는 보관만 하고, 판독은 피클 채팅방 업로드로 안내합니다.
@@ -22978,7 +22978,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     }).join("");
     return '<div class="policy-preview"><table><thead><tr><th>경로</th><th>현재</th><th>적용값</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       (parsed.pairs.length > 12 ? '<p class="policy-preview-more">외 ' + (parsed.pairs.length - 12) + '개 항목</p>' : "") +
-      '<div class="admin-actions"><button type="button" class="btn btn-solid" id="policyDocApply">단가표에 적용</button>' +
+      '<div class="admin-actions"><button type="button" class="btn btn-solid" id="policyDocApply">요금표에 적용</button>' +
       '<button type="button" class="btn btn-outline" id="policyDocCancel">취소</button></div></div>';
   }
 
@@ -23051,7 +23051,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         policyDocAdd({ name: f.name, type: ext, carrier: carrier, memo: memo, size: f.size });
         if (parsed.ok) {
           renderPolicyPreview(parsed);
-          if ($("policyDocMsg")) $("policyDocMsg").textContent = "단가표 " + parsed.pairs.length + "개 항목을 읽었습니다. 미리보기에서 확인 후 [단가표에 적용]을 누르세요.";
+          if ($("policyDocMsg")) $("policyDocMsg").textContent = "요금표 " + parsed.pairs.length + "개 항목을 읽었습니다. 미리보기에서 확인 후 [요금표에 적용]을 누르세요.";
         } else {
           if ($("policyDocPreview")) { $("policyDocPreview").hidden = true; $("policyDocPreview").innerHTML = ""; }
           if ($("policyDocMsg")) $("policyDocMsg").textContent = parsed.msg;
@@ -23107,7 +23107,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return "" +
       '<details class="admin-group" id="policyDocsGroup" open><summary>월간 통신 정책서 업로드 · 반영</summary>' +
         '<div style="padding:0 12px 12px">' +
-          '<p class="admin-note">매달 받은 통신사 정책서를 여기에 보관하면 이 브라우저에 저장되고, 엑셀 파일·JSON 단가표는 바로 사이트 전체에 적용됩니다. 고객 화면에는 정책표 날짜가 표시되지 않습니다.</p>' +
+          '<p class="admin-note">매달 받은 통신사 정책서를 여기에 보관하면 이 브라우저에 저장되고, 엑셀 파일·JSON 요금표는 바로 사이트 전체에 적용됩니다. 고객 화면에는 정책표 날짜가 표시되지 않습니다.</p>' +
           '<div class="admin-grid">' +
             '<label class="admin-field"><span>통신사</span><select id="policyDocCarrier"><option value="공통">공통</option><option value="LG U+">LG U+</option><option value="SK브로드밴드">SK브로드밴드</option><option value="KT">KT</option><option value="기타">기타</option></select></label>' +
             '<label class="admin-field"><span>메모 (선택)</span><input type="text" id="policyDocMemo" placeholder="예: 12월 본사 정책서 · 가정용/소호"></label>' +
@@ -23433,7 +23433,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var el = $("masterCodeNote");
     if (!el) return;
     el.innerHTML = "대표 마스터 코드(별도 보관) — 협력점·파트너·본사 <b>세 창 모두에서 이름 없이</b> 바로 입장하고 <b>본사 전 업무</b>를 총괄합니다. " +
-      "<b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다(직원 권한 관리·화면 전환·마스터 설정만 마스터 전용). " +
+      "<b>본사 정산 계정</b>은 <b>담당자 성함과 접속코드를 함께</b> 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실 등 본사 실무가 모두 열립니다(직원 권한 관리·화면 전환·마스터 설정만 마스터 전용). " +
       "마스터·정산 코드는 서버 설정(master_pin·admin_pin)에만 해시로 보관되고 화면·소스에는 값도 해시도 두지 않습니다. 한 번 서버에서 확인한 기기는 그 코드를 기기에만 기억해, 서버가 잠시 안 될 때도 들어갈 수 있습니다.";
   }
 
@@ -28710,7 +28710,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     { key: "partners", label: "협력점 관리", desc: "승인·정지·추방" },
     { key: "agency", label: "파트너 정산·물량·수수료 비교", desc: "물량·단가 비교" },
     { key: "renewal", label: "약정만료", desc: "만기 7개월 전" },
-    { key: "rates", label: "단가표·정책서", desc: "다회선·소호 단가" },
+    { key: "rates", label: "요금표·정책서", desc: "다회선·소호 요금" },
     { key: "settleDocs", label: "정산서 업로드·다운로드", desc: "명세표·계산서" }
   ];
   var STAFF_PERM_KEYS = ["leads", "partners", "agency", "renewal", "rates", "settleDocs"];
@@ -28732,7 +28732,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   var ADMIN_TAB_ORDER = ["leads", "partners", "agency", "upstream", "inquiry", "expiry", "multi", "soho", "policy", "legal", "vault", "docs"];
   var ADMIN_TAB_LABELS = {
     leads: "접수·정산", partners: "협력점 관리", agency: "물량·수수료", upstream: "파트너 정산",
-    inquiry: "제휴 문의", expiry: "약정만료", multi: "다회선 단가표", soho: "소호 단가표", policy: "정책·보안",
+    inquiry: "제휴 문의", expiry: "약정만료", multi: "다회선 요금표", soho: "소호 요금표", policy: "정책·보안",
     legal: "민사·법적조치", vault: "위탁계약서 보관함", docs: "계약서·구비서류"
   };
   function adminTabLabel(t) { return ADMIN_TAB_LABELS[t] || String(t || ""); }
@@ -29077,7 +29077,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (curG && curG.hidden && firstVisibleCat) adminCatShow(firstVisibleCat);
     } catch (eCatP) {}
     var saveBar = $("adminSave") ? $("adminSave").parentNode : null;
-    /* 2026-12-13 : 정산 계정도 단가표·정책 값 저장까지 할 수 있습니다.
+    /* 2026-12-13 : 정산 계정도 요금표·정책 값 저장까지 할 수 있습니다.
        (본사 직원 권한 관리 · 마스터 전환 바 · 마스터 설정은 그대로 마스터 전용) */
     if (saveBar) saveBar.hidden = !(owner || isSettleScope() || currentStaffPerm("rates"));
     if ($("adminSave")) $("adminSave").hidden = false;
@@ -29088,8 +29088,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     try { renderWorkQuick(); } catch (eQ) {}
     if ($("adminPaneDesc")) {
       $("adminPaneDesc").innerHTML = isSettleScope()
-        ? "접수·정산, 파트너 정산, 협력점 관리, 약정만료, 단가표·자료실과 <b>단가·정책 저장</b>까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정만 <b>대표 마스터 코드</b> 전용입니다."
-        : "접수·정산 감독, 협력점 승인·정지·추방, 전체 단가표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.";
+        ? "접수·정산, 파트너 정산, 협력점 관리, 약정만료, 요금표·자료실과 <b>요금·정책 저장</b>까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정만 <b>대표 마스터 코드</b> 전용입니다."
+        : "접수·정산 감독, 협력점 승인·정지·추방, 전체 요금표, 정책·보안 설정을 한 곳에서 관리합니다. 저장 값은 이 브라우저의 <b>보관함</b>에 저장되며 고객 화면에는 보이지 않습니다.";
     }
     try { locksAdminButtons(); } catch (eL) {}
     return true;
@@ -29892,7 +29892,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T15:40:00+09:00";
+  var BUILD_VERSION = "2026-12-15T16:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30318,7 +30318,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
   /* ============================================================
      소호 · 기업 오피스넷 상품별 요금 비교 (부가세 포함 · 3년 약정)
-     · 요금은 관리자 [소호·기업 단가표]에서 언제든 바꿀 수 있습니다(CONFIG).
+     · 요금은 관리자 [소호·기업 요금표]에서 언제든 바꿀 수 있습니다(CONFIG).
      · 고객 화면에는 월 요금만 보이고 내부 수수료 원가는 보이지 않습니다.
      ============================================================ */
   var SOHO_VIEW = { mode: "safe", speed: "500M", ip: "flow", link: "single", phone: "일반형", tv: "기본형", cctv: false, lines: 1 };
@@ -35142,7 +35142,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
      ============================================================ */
   var ROLE_AI_STATE = {};
   var AI_TOPIC_LABEL = {
-    briefing: "오늘 브리핑", expiry: "약정만료", risk: "정산·환수 위험", rates: "단가표",
+    briefing: "오늘 브리핑", expiry: "약정만료", risk: "정산·환수 위험", rates: "요금표",
     perm: "권한·코드", docs: "계약서·서식", progress: "7단계 진행", partners: "협력점",
     settle: "정산서·정책서", market: "시장 리포트", quote: "수수료 계산", notice: "세입자 안내문",
     pitch: "건물주 설득", checklist: "서류 체크", compare: "단가 비교", money: "정산 금액",
@@ -35321,8 +35321,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var tabText = "";
     try { tabText = (ADMIN_MASTER_ONLY_TABS || []).length ? "마스터 전용 탭: " + ADMIN_MASTER_ONLY_TABS.slice(0, 8).map(adminTabLabel).join(" · ") : ""; } catch (e) { tabText = ""; }
     return "권한은 두 가지로 나뉩니다.\n" +
-      "· 본사 정산 계정 코드 — 담당자 성명과 정산 코드를 함께 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·단가표·자료실 등 본사 실무가 모두 열립니다.\n" +
-      "· 마스터 코드 — 협력점 관리·단가표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
+      "· 본사 정산 계정 코드 — 담당자 성명과 정산 코드를 함께 넣어야 들어가며, 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실 등 본사 실무가 모두 열립니다.\n" +
+      "· 마스터 코드 — 협력점 관리·요금표·약정만료·정책·보안·민사·계약서까지 모든 탭이 열립니다.\n" +
       (tabText ? "· " + tabText + "\n" : "") +
       "협력점은 이름 + 고유코드로 들어오고, 코드는 [협력점 관리]에서 재발급할 수 있습니다. 추방된 협력점은 휴대폰·이름+생년월일로 재가입이 막힙니다.";
   }
@@ -35399,7 +35399,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       "· \"오늘 몇 건?\" · \"오늘 브리핑\" — 오늘 접수·개통·정산·협력점 숫자\n" +
       "· \"약정만료\" — 7개월 이내 재약정 우선순위\n" +
       "· \"정산 위험\" · \"환수 위험\" — 금액 불일치·환수 대상\n" +
-      "· \"LG 단가\" · \"KT 수수료\" — 모든 통신사 다회선·소호 단가표\n" +
+      "· \"LG 단가\" · \"KT 수수료\" — 모든 통신사 다회선·소호 요금표\n" +
       "· \"정산 계정이랑 마스터 차이\" — 권한·코드 안내\n" +
       "· \"계약서 현황\" · \"7단계 진행\" — 서식 보관·진행현황\n" +
       "· \"시장 동향\" — 관리자가 저장한 시장 리포트\n" +
@@ -35431,7 +35431,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     /* 인사·감사·정체성 — 딱딱한 키워드 안내 대신 사람처럼 받아 줍니다 */
     if (aiIsGreeting(t) && t.length <= 12) {
       ctx.topic = "greeting";
-      return "안녕하세요 😊 본사 AI입니다. 오늘 접수·개통·정산 숫자부터 단가표·권한·약정만료까지 바로 확인해 드릴게요. 지금 궁금한 것을 말씀해 주세요.";
+      return "안녕하세요 😊 본사 AI입니다. 오늘 접수·개통·정산 숫자부터 요금표·권한·약정만료까지 바로 확인해 드릴게요. 지금 궁금한 것을 말씀해 주세요.";
     }
     if (aiIsThanks(t)) {
       ctx.topic = "thanks";
@@ -35439,7 +35439,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     }
     if (aiIsIdentity(t)) {
       ctx.topic = "help";
-      return "저는 견적왕 본사 화면을 돕는 AI입니다. 화면에 저장된 접수·정산·협력점·단가표를 그때그때 읽어서 숫자로 답합니다. 없는 자료는 지어내지 않고 확인이 필요하다고 말씀드려요.";
+      return "저는 견적왕 본사 화면을 돕는 AI입니다. 화면에 저장된 접수·정산·협력점·요금표를 그때그때 읽어서 숫자로 답합니다. 없는 자료는 지어내지 않고 확인이 필요하다고 말씀드려요.";
     }
     if (aiIsHelp(t) && !/(단가|요금|수수료)/.test(t)) { ctx.topic = "help"; return adminHelpText(); }
 
@@ -35455,7 +35455,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if ((aiIsWhy(t) || aiIsDetail(t)) && ctx.topic && ctx.topic !== "greeting" && ctx.topic !== "thanks") {
       var topic = ctx.topic;
       if (topic === "rates") {
-        return "단가표 근거입니다 (지금 저장된 단가표 그대로)\n" + adminRateLines(ctx.carrier).join("\n") +
+        return "요금표 근거입니다 (지금 저장된 요금표 그대로)\n" + adminRateLines(ctx.carrier).join("\n") +
           "\n· 고객에게 보이는 월 요금은 부가세 포함, 협력점 수수료·정산은 부가세 별도입니다.\n" +
           "· 다회선은 인터넷 1회선당 TV 8대(1:8) 기준이고, 10실이면 2회선(메인 TV 2 + 추가 TV 8), 20실이면 3회선(메인 3 + 추가 17)입니다.";
       }
@@ -35477,7 +35477,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var idx = order.indexOf(ctx.carrier);
       var next = carrier || order[(idx + 1 + order.length) % order.length];
       ctx.carrier = next;
-      return aiCarrierLabel(next) + " 단가입니다 (지금 저장된 단가표)\n" + adminRateLines(next).join("\n") +
+      return aiCarrierLabel(next) + " 단가입니다 (지금 저장된 요금표)\n" + adminRateLines(next).join("\n") +
         "\n다른 통신사도 보시려면 \"KT 단가\"처럼 통신사 이름만 말씀해 주세요.";
     }
 
@@ -35505,7 +35505,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     /* 단가표·요금·수수료 */
     if (/단가|요금|가격|수수료|원가|마진|지원금|설치비|셋탑|요율|정산금/.test(t)) {
       ctx.topic = "rates";
-      var head = carrier ? aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 단가표)\n" : "모든 통신사 다회선·소호 단가입니다 (지금 저장된 단가표)\n";
+      var head = carrier ? aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 요금표)\n" : "모든 통신사 다회선·소호 단가입니다 (지금 저장된 요금표)\n";
       return head + adminRateLines(carrier || "").join("\n") +
         "\n· 특정 통신사만 보시려면 \"LG 단가\", \"KT 수수료\"처럼 물어보세요.";
     }
@@ -35516,7 +35516,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     /* 통신사 이름만 말한 경우 — 직전 주제(단가)로 이어서 */
     if (carrier && (!ctx.topic || ctx.topic === "rates")) {
       ctx.topic = "rates";
-      return aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 단가표)\n" + adminRateLines(carrier).join("\n");
+      return aiCarrierLabel(carrier) + " 단가입니다 (지금 저장된 요금표)\n" + adminRateLines(carrier).join("\n");
     }
 
     /* 알아듣지 못한 질문 — 예시 나열 없이 현재 상태만 짧게 짚어 줍니다 */
