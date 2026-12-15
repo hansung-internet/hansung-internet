@@ -2850,10 +2850,6 @@ body{font-variant-numeric:tabular-nums}
   /* 390px 폰에서는 지역·이름·연락처 칸을 한 줄에 하나씩 — 연락처 안내문이 잘리지 않게 */
   .cctv-form-row{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  /* 010-5426-2677은 대표번호보다 글자가 길어 390px에서 잘리지 않게 살짝 줄입니다 */
-  .callbar.is-cctv .btn{font-size:11.4px;letter-spacing:-.05em}
-}
 
 /* ---------- call bar (mobile) ---------- */
 .callbar{
@@ -6651,7 +6647,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             <div class="cctv-choice" id="cctvChoice">
               <div class="cctv-choice-card is-call">
                 <p class="cctv-choice-head"><span class="cctv-choice-no" aria-hidden="true">①</span><span>바로 전화걸기</span><span class="cctv-choice-hint">지금 바로 통화</span></p>
-                <a class="btn btn-solid cta-call" href="tel:010-5426-2677" data-cctv-call aria-label="010-5426-2677로 CCTV·보안 상담 바로 전화걸기"><span aria-hidden="true">📞</span><span>010-5426-2677 바로 전화걸기</span></a>
+                <a class="btn btn-solid cta-call" href="tel:010-5426-2677" data-cctv-call aria-label="CCTV·보안 상담 바로 전화걸기"><span aria-hidden="true">📞</span><span>바로 전화걸기</span></a>
                 <p class="cctv-choice-desc">CCTV·보안 <b>직통 상담</b> 번호입니다. 상담 가능 시간 <b>10:00~21:00</b></p>
               </div>
 
@@ -10608,23 +10604,20 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return "tel:" + phone.replace(/[^\d+\-]/g, "");
   }
 
-  /* 2026.12.15 · CCTV·보안은 010-5426-2677 직통 상담 — 하단 고정바 전화 버튼도 지금 탭에 맞춰 바꿉니다 */
+  /* 2026.12.15 · CCTV·보안은 010-5426-2677 직통 상담 — 하단 고정바 전화 버튼도 지금 탭에 맞춰 바꿉니다
+     번호는 화면 문구에 쓰지 않고 tel: 링크로만 연결합니다 */
   var CCTV_DIRECT_TEL = "tel:010-5426-2677";
-  var CCTV_DIRECT_LABEL = "010-5426-2677";
   function syncCallbarPhone() {
     var pane = $("paneCctv");
     var on = !!(pane && !pane.hidden);
     var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
     var tel = on ? CCTV_DIRECT_TEL : phoneHref();
-    var label = (on ? CCTV_DIRECT_LABEL : phone) + " 바로 전화걸기";
+    var label = on ? "바로 전화걸기" : phone + " 바로 전화걸기";
     Array.prototype.forEach.call(document.querySelectorAll(".callbar [data-consult-call]"), function (a) {
       a.setAttribute("href", tel);
-      a.setAttribute("aria-label", label);
+      a.setAttribute("aria-label", on ? "CCTV·보안 상담 바로 전화걸기" : label);
       var lab = a.querySelector("[data-consult-call-label]");
       if (lab) lab.textContent = label;
-    });
-    Array.prototype.forEach.call(document.querySelectorAll(".callbar"), function (b) {
-      b.classList.toggle("is-cctv", on);
     });
   }
 
@@ -30157,7 +30150,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T18:10:00+09:00";
+  var BUILD_VERSION = "2026-12-15T18:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
