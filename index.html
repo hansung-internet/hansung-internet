@@ -894,6 +894,16 @@ input[type="range"]::-moz-range-thumb{
 .pick-unit{font-family:var(--font-body);font-size:10.4px;font-weight:700;color:var(--muted);margin:0 1px}
 .pick-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
 .pick-sum{font-size:10.6px;font-weight:700;color:var(--muted);line-height:1.4}
+/* 2026-12-15 이한성 "고정ip를 선택하면 유동을 해야한다고 저번처럼 글씨 파란색으로 나오게해줘"
+   · 고정IP 행의 '동일 속도 유동IP 1회선 의무' 문구와, 고정IP를 고르면 목록 아래에 뜨는 안내를 파란 글씨로 */
+.pick-row[data-fixed="true"] .pick-body small{color:#2563EB;font-weight:800}
+.pick-ip-note{margin:7px 0 0;padding:8px 10px;border-radius:9px;border:1px solid rgba(37,99,235,.34);background:rgba(37,99,235,.07);font-size:11px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:#2563EB}
+.pick-ip-note[hidden]{display:none}
+.pick-ip-note b{font-weight:900}
+@media (prefers-color-scheme:dark){
+  .pick-row[data-fixed="true"] .pick-body small{color:#60A5FA}
+  .pick-ip-note{color:#93C5FD;border-color:rgba(96,165,250,.45);background:rgba(37,99,235,.18)}
+}
 .pick-reset{
   flex:0 0 auto;padding:6px 10px;border-radius:999px;cursor:pointer;
   border:1px dashed color-mix(in srgb,var(--muted) 45%,transparent);background:transparent;
@@ -6522,6 +6532,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             <div class="q-block">
               <div class="q-label">인터넷 <span class="hint" id="inetHint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
               <div class="pick-list" role="group" aria-label="인터넷 상품과 회선 수" id="inetList"></div>
+              <p class="pick-ip-note" id="inetIpNote" role="status" hidden>※ 고정IP를 선택하면 같은 속도 유동IP 1회선 이상이 필수라 함께 적용됩니다.</p>
               <div class="pick-foot">
                 <span class="pick-sum" id="inetSum">인터넷 선택 없음</span>
                 <button type="button" class="pick-reset" id="inetReset">전체 0회선 (초기화)</button>
@@ -16103,6 +16114,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       row.className = "pick-row";
       row.setAttribute("data-pick-row", String(i));
       row.setAttribute("data-on", "false");
+      /* 고정IP 행은 '동일 속도 유동IP 1회선 의무' 안내를 파란 글씨로 보여 줍니다 */
+      if (kind === "inet") row.setAttribute("data-fixed", /고정IP/.test(String(it.name || "")) ? "true" : "false");
       row.innerHTML =
         '<button type="button" class="pick-main" aria-pressed="false">' +
           '<span class="pick-check" aria-hidden="true"></span>' +
@@ -16159,6 +16172,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         u.price.setAttribute("data-multi", q >= 2 ? "true" : "false");
       }
     });
+    /* 2026-12-15 · 고정IP를 1회선이라도 고르면 목록 바로 아래 파란 안내를 켜고, 0건이면 숨깁니다 */
+    if (kind === "inet") syncInetIpNote();
     var sumEl = $(kind + "Sum"), resetEl = $(kind + "Reset");
     var t = pickTotal(kind);
     if (sumEl) {
@@ -16186,6 +16201,29 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       sumEl.textContent = t.qty > 0 ? sumText : (PICK_HINT[kind] + " · 필요한 상품만 체크하세요");
     }
     if (resetEl) resetEl.disabled = !(t.qty > 0);
+  }
+
+  /* ============================================================
+     2026-12-15 이한성 — “고정ip를 선택하면 유동을 해야한다고 저번처럼 글씨 파란색으로 나오게”
+     고정IP 상품이 1회선이라도 담겨 있으면(같은 속도 유동IP 짝이 있는 상품) #inetList 아래
+     파란 안내(#inetIpNote)를 보이고, 모두 0회선이 되거나 다른 통신사·소호 목록으로 바뀌어
+     고정IP가 없어지면 자동으로 숨깁니다.
+     ============================================================ */
+  function inetFixedPickedQty() {
+    var list = pickListOf("inet"), n = 0;
+    pickRowsOf("inet").forEach(function (x) {
+      if (!/고정IP/.test(String((x.item && x.item.name) || ""))) return;
+      if (inetFlowTwinIdx(list, x.idx) < 0) return;   /* 짝이 되는 유동IP 상품이 없는 행은 제외 */
+      n += x.qty;
+    });
+    return n;
+  }
+
+  function syncInetIpNote() {
+    var el = $("inetIpNote");
+    if (!el) return;
+    if (inetFixedPickedQty() > 0) el.removeAttribute("hidden");
+    else el.setAttribute("hidden", "");
   }
 
   /* 기존 코드 호환 — 회선 수 하나로 다루던 곳(SOHO.inetQty)은 첫 상품 수량으로 바꿉니다 */
@@ -30300,7 +30338,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T18:20:00+09:00";
+  var BUILD_VERSION = "2026-12-15T20:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
