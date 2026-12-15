@@ -2831,6 +2831,30 @@ body{font-variant-numeric:tabular-nums}
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
 
+/* ---------- 2026.12.15 · CCTV·보안 : [① 바로 전화걸기] / [② 상담 예약] 두 방법으로 분류 ---------- */
+.cctv-choice{display:grid;gap:10px;margin-top:14px}
+.cctv-choice-card{display:grid;gap:9px;padding:14px 15px 13px;border-radius:16px;border:1px solid var(--surface-line);background:var(--surface)}
+.cctv-choice-card.is-call{border-color:rgba(255,90,44,.42);background:linear-gradient(180deg,rgba(255,90,44,.07),rgba(255,90,44,0) 64%),var(--surface);box-shadow:0 10px 24px -22px rgba(255,90,44,.95)}
+.cctv-choice-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cctv-choice-no{color:var(--brand);font-size:16px;font-weight:900;line-height:1}
+.cctv-choice-hint{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.cctv-choice-desc{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.cctv-choice-desc b{color:var(--ink-2)}
+.cctv-choice-card .btn{width:100%;justify-content:center;gap:8px;font-size:15.5px;padding:14px 16px;white-space:nowrap}
+.cctv-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.cctv-form-row > *{min-width:0}
+.cctv-choice-or{display:flex;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.04em}
+.cctv-choice-or::before,.cctv-choice-or::after{content:"";flex:1 1 auto;height:1px;background:var(--surface-line)}
+@media (max-width:420px){
+  .cctv-choice-card .btn{font-size:14.5px;padding:13px 12px;letter-spacing:-.03em}
+  /* 390px 폰에서는 지역·이름·연락처 칸을 한 줄에 하나씩 — 연락처 안내문이 잘리지 않게 */
+  .cctv-form-row{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  /* 010-5426-2677은 대표번호보다 글자가 길어 390px에서 잘리지 않게 살짝 줄입니다 */
+  .callbar.is-cctv .btn{font-size:11.4px;letter-spacing:-.05em}
+}
+
 /* ---------- call bar (mobile) ---------- */
 .callbar{
   position:fixed;left:0;right:0;bottom:0;z-index:60;
@@ -6612,7 +6636,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           </div>
 
           <div class="calc-col">
-            <p class="res-label"><span>CCTV·보안 상담 안내</span><span class="hint">업체 이관 전용</span></p>
+            <p class="res-label"><span>CCTV·보안 상담 안내</span><span class="hint">전화 또는 예약 선택</span></p>
             <article class="res-card best" style="padding:18px 20px">
               <div class="res-top" style="margin-bottom:8px">
                 <h3 class="res-name" id="cctvSummaryBrand">에스원·캡스·텔레캅 3사 비교 상담</h3>
@@ -6623,34 +6647,46 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
                 CCTV·출동보안은 견적왕 직접 상담이 아닌 <b>선택하신 공식 보안 업체(에스원·SK쉴더스 캡스·KT텔레캅)</b>로 접수 내용을 이관하여, 전문 보안 담당자가 직접 연락드리고 현장 맞춤 견적을 안내해 드립니다.
               </p>
             </article>
-            <div class="calc-actions" style="margin-top:14px">
-              <form id="cctvDirectForm" style="display:grid;gap:8px;width:100%" novalidate>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                  <select id="cctvDirectSido" aria-label="설치 지역 시/도 선택" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)">
-                    <option value="">시/도 선택</option>
-                  </select>
-                  <select id="cctvDirectSigungu" aria-label="설치 지역 시/군/구 선택" disabled style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)">
-                    <option value="">시/군/구 선택</option>
-                  </select>
+            <!-- 2026.12.15 · CCTV·보안 상담은 [① 바로 전화걸기] / [② 상담 예약] 두 방법으로 나눠 보여 줍니다 -->
+            <div class="cctv-choice" id="cctvChoice">
+              <div class="cctv-choice-card is-call">
+                <p class="cctv-choice-head"><span class="cctv-choice-no" aria-hidden="true">①</span><span>바로 전화걸기</span><span class="cctv-choice-hint">지금 바로 통화</span></p>
+                <a class="btn btn-solid cta-call" href="tel:010-5426-2677" data-cctv-call aria-label="010-5426-2677로 CCTV·보안 상담 바로 전화걸기"><span aria-hidden="true">📞</span><span>010-5426-2677 바로 전화걸기</span></a>
+                <p class="cctv-choice-desc">CCTV·보안 <b>직통 상담</b> 번호입니다. 상담 가능 시간 <b>10:00~21:00</b></p>
+              </div>
+
+              <p class="cctv-choice-or" aria-hidden="true"><span>또는</span></p>
+
+              <div class="cctv-choice-card">
+                <p class="cctv-choice-head"><span class="cctv-choice-no" aria-hidden="true">②</span><span>CCTV·보안 상담 예약</span><span class="cctv-choice-hint">원하는 시간에 연락</span></p>
+                <form id="cctvDirectForm" style="display:grid;gap:8px;width:100%" novalidate>
+                  <div class="cctv-form-row">
+                    <select id="cctvDirectSido" aria-label="설치 지역 시/도 선택" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)">
+                      <option value="">시/도 선택</option>
+                    </select>
+                    <select id="cctvDirectSigungu" aria-label="설치 지역 시/군/구 선택" disabled style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)">
+                      <option value="">시/군/구 선택</option>
+                    </select>
+                  </div>
+                  <div class="cctv-form-row">
+                    <input type="text" id="cctvDirectName" placeholder="이름 또는 업체명" autocomplete="name" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
+                    <input type="tel" id="cctvDirectPhone" placeholder="연락처 (010-0000-0000)" autocomplete="tel" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
+                  </div>
+                  <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin-top:2px">
+                    <input type="checkbox" id="cctvAgree" style="margin-top:2px;flex:0 0 auto">
+                    <span><b>[필수]</b> 상담 진행을 위한 개인정보 수집·이용 및 선택하신 <b>외부 보안 업체(제3자) 이관·제공</b>에 동의합니다. <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px">내용 보기</button></span>
+                  </label>
+                  <p id="cctvDirectErr" style="margin:0;color:#DC2626;font-size:12.5px;font-weight:700;min-height:16px"></p>
+                  <button type="submit" class="btn btn-solid" id="cctvDirectSubmitBtn" style="width:100%;justify-content:center;font-size:15.5px;padding:14px 18px">📅 CCTV·보안 상담 예약하기</button>
+                </form>
+                <div id="cctvDirectDone" hidden style="width:100%;padding:14px 16px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13.5px;font-weight:700;line-height:1.5">
+                  ✅ CCTV·보안 상담 예약이 정상 접수되었습니다!<br>
+                  <span style="font-weight:500;color:#047857">선택하신 보안 업체로 이관되어 곧 담당자가 연락드릴 예정입니다.</span>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                  <input type="text" id="cctvDirectName" placeholder="이름 또는 업체명" autocomplete="name" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
-                  <input type="tel" id="cctvDirectPhone" placeholder="연락처 (010-0000-0000)" autocomplete="tel" style="width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--surface-line);background:var(--surface);font-size:14px;font-weight:600">
-                </div>
-                <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);line-height:1.45;cursor:pointer;margin-top:2px">
-                  <input type="checkbox" id="cctvAgree" style="margin-top:2px;flex:0 0 auto">
-                  <span><b>[필수]</b> 상담 진행을 위한 개인정보 수집·이용 및 선택하신 <b>외부 보안 업체(제3자) 이관·제공</b>에 동의합니다. <button type="button" onclick="window.openLegalModal('privacy')" style="background:none;border:none;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:12px">내용 보기</button></span>
-                </label>
-                <p id="cctvDirectErr" style="margin:0;color:#DC2626;font-size:12.5px;font-weight:700;min-height:16px"></p>
-                <button type="submit" class="btn btn-solid" id="cctvDirectSubmitBtn" style="width:100%;justify-content:center;font-size:15.5px;padding:14px 18px">📹 CCTV·보안 상담 신청하기</button>
-              </form>
-              <div id="cctvDirectDone" hidden style="width:100%;padding:14px 16px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13.5px;font-weight:700;line-height:1.5">
-                ✅ CCTV·보안 상담이 정상 접수되었습니다!<br>
-                <span style="font-weight:500;color:#047857">선택하신 보안 업체로 이관되어 곧 담당자가 연락드릴 예정입니다.</span>
               </div>
             </div>
             <p class="calc-note" style="margin-top:10px">
-              접수해 주시면 담당 업체로 바로 이관되어 연락드립니다. (인터넷·TV와 함께 필요하신 경우 다회선·소호 탭에서 별도 신청해 주세요.)
+              전화 주시면 바로 안내드리고, 예약을 남겨 주시면 담당 업체로 이관되어 연락드립니다. 인터넷·TV 상담은 <b>1833-8859</b> 또는 다회선·소호 탭을 이용해 주세요.
             </p>
           </div>
         </div>
@@ -10386,6 +10422,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if (name === "quick") renderQuick();
     if (typeof syncCalcResetRow === "function") syncCalcResetRow(name);
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
+    /* 2026.12.15 · CCTV·보안 탭 ↔ 다른 탭 전환 시 하단 고정바 전화번호 연동 */
+    syncCallbarPhone();
   }
 
   tabBtns.forEach(function (b, i) {
@@ -10569,6 +10607,26 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return "tel:" + phone.replace(/[^\d+\-]/g, "");
   }
 
+  /* 2026.12.15 · CCTV·보안은 010-5426-2677 직통 상담 — 하단 고정바 전화 버튼도 지금 탭에 맞춰 바꿉니다 */
+  var CCTV_DIRECT_TEL = "tel:010-5426-2677";
+  var CCTV_DIRECT_LABEL = "010-5426-2677";
+  function syncCallbarPhone() {
+    var pane = $("paneCctv");
+    var on = !!(pane && !pane.hidden);
+    var phone = String((CONFIG.company && CONFIG.company.phone) || DEFAULTS.company.phone);
+    var tel = on ? CCTV_DIRECT_TEL : phoneHref();
+    var label = (on ? CCTV_DIRECT_LABEL : phone) + " 바로 전화걸기";
+    Array.prototype.forEach.call(document.querySelectorAll(".callbar [data-consult-call]"), function (a) {
+      a.setAttribute("href", tel);
+      a.setAttribute("aria-label", label);
+      var lab = a.querySelector("[data-consult-call-label]");
+      if (lab) lab.textContent = label;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".callbar"), function (b) {
+      b.classList.toggle("is-cctv", on);
+    });
+  }
+
   /* 버튼·안내 문구를 지금 시간대에 맞춰 바꿉니다 (모든 탭 공통)
      hourOverride는 테스트용 시각 지정(0~23) */
   function renderConsultCTA(hourOverride) {
@@ -10603,6 +10661,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         ? "상담 가능 시간 <b>" + win + "</b> · 지금 전화 주시면 바로 안내해 드립니다."
         : "<b>현재 상담 시간(" + win + ") 외</b> · 담당자가 확인 후 통화가능시간에 연락드립니다.";
     });
+    /* 2026.12.15 · CCTV·보안 탭이면 하단 고정바 전화번호도 CCTV 직통으로 */
+    syncCallbarPhone();
   }
 
   /* 지금 선택된 견적을 사람이 읽는 한 줄 요약으로 */
@@ -23693,8 +23753,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function applyPhone() {
     var phone = String(CONFIG.company.phone || "").trim() || DEFAULTS.company.phone;
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="tel:"]'), function (a) {
+      /* 2026.12.15 · CCTV·보안 직통(010-5426-2677) 링크는 대표번호로 덮어쓰지 않습니다 */
+      if (a.hasAttribute("data-cctv-call")) return;
       a.setAttribute("href", "tel:" + phone.replace(/[^\d+]/g, ""));
     });
+    /* 대표번호가 바뀌어도 CCTV·보안 탭이면 하단 고정바는 CCTV 직통 번호 유지 */
+    syncCallbarPhone();
     if (phone === PHONE_SHOWN) return;
     Array.prototype.forEach.call(document.body.querySelectorAll("*"), function (el) {
       if (el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
@@ -30092,7 +30156,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T17:40:00+09:00";
+  var BUILD_VERSION = "2026-12-15T18:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
