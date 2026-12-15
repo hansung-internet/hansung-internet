@@ -9960,15 +9960,18 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       ],
       phone: [
         { name: "사용 안 함", note: "인터넷·TV만 사용", price: 0 },
-        /* 2026-12-14 사용자 요청 — AI전화를 목록 맨 위로 (화면에는 '사용 안 함'이 나오지 않습니다) */
+        /* 2026-12-14 사용자 요청 — AI전화를 목록 맨 위로 (화면에는 '사용 안 함'이 나오지 않습니다)
+           2026-12-15 사용자 요청 "자유통화들을 ai부터 아래로 나열해줘" → 이어서
+           "자유를 6543으로하자" — AI전화 바로 아래에 자유통화6 → 4 → 3 내림차순으로
+           이어지게 정렬했습니다 (일반형·센트릭스·IPPBX는 그 아래). */
         { name: "AI전화 (520s)", note: "무료통화 50분 · 단말 무상", price: 7000 },
+        { name: "자유통화6 (520s)", note: "무료통화 100분 · 단말 무상", price: 8000 },
+        { name: "자유통화4 (520s)", note: "무료통화 50분 · 단말 무상", price: 6000 },
+        { name: "자유통화3 (520s)", note: "무료통화 25분 · 단말 무상", price: 5000 },
         /* 2026-12-15 · 070 일반형 2,000원(VAT 별도) → 2,200원 포함 (공식 소상공인 요금표 · VAT 포함 2,200) */
         { name: "일반형 (070)", note: "신규 070 인터넷전화 1회선 · 3년 약정", price: 2000 },
         { name: "고급형 센트릭스", note: "02·070 구내 교환 기능", price: 3000 },
-        { name: "IPPBX 내선형", note: "02·070 내선형 1회선", price: 2000 },
-        { name: "자유통화3 (520s)", note: "무료통화 25분 · 단말 무상", price: 5000 },
-        { name: "자유통화4 (520s)", note: "무료통화 50분 · 단말 무상", price: 6000 },
-        { name: "자유통화6 (520s)", note: "무료통화 100분 · 단말 무상", price: 8000 }
+        { name: "IPPBX 내선형", note: "02·070 내선형 1회선", price: 2000 }
       ],
       wifi: 3000,
       webfax: 3000,
@@ -22679,10 +22682,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     {
       pane: "soho", title: "소호·기업 · 기업전화",
       fields: [
-        ["soho.phone.1.price", "AI전화"], ["soho.phone.2.price", "일반형 (070)"],
-        ["soho.phone.3.price", "고급형 센트릭스"], ["soho.phone.4.price", "IPPBX 내선형"],
-        ["soho.phone.5.price", "자유통화3"], ["soho.phone.6.price", "자유통화4"],
-        ["soho.phone.7.price", "자유통화6"]
+        ["soho.phone.1.price", "AI전화"], ["soho.phone.2.price", "자유통화6"],
+        ["soho.phone.3.price", "자유통화4"], ["soho.phone.4.price", "자유통화3"],
+        ["soho.phone.5.price", "일반형 (070)"], ["soho.phone.6.price", "고급형 센트릭스"],
+        ["soho.phone.7.price", "IPPBX 내선형"]
       ]
     },
     {
@@ -29839,7 +29842,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T14:05:00+09:00";
+  var BUILD_VERSION = "2026-12-15T15:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
