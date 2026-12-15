@@ -15761,6 +15761,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
      LG U+는 소호 버전과 오피스넷 버전을 따로 보여 주므로 보이는 순서와 실제 순서가 다릅니다. */
   var SOHO_INET_VIEW = [];
   var SOHO_INET_READY = false;   /* 인터넷 기본 상품 1회선을 한 번이라도 채웠는지 */
+  /* 2026-12-15 이한성 — “오피스넷 동일속도로 클릭후 해제시 아직 남아있어”
+     고정IP를 켜서 ‘자동으로’ 함께 켜진 같은 속도 유동IP를 이 표에 적어 둡니다(키 = 유동IP 상품 번호).
+     · 고정IP를 다시 해제하면 여기 적힌 유동IP만 함께 0회선으로 내립니다.
+     · 사용자가 직접 고른 유동IP(자동으로 켜지기 전부터 1회선 이상, 또는 자동으로 켜진 뒤
+       직접 2회선 이상으로 올린 경우)는 이 표에 없으므로 고정IP를 해제해도 그대로 남습니다.
+     · 통신사 전환·초기화·한 상품만 남기는 전환에서는 비웁니다. */
+  var SOHO_AUTO_FLOW = {};
   var SOHO_SEC_LABEL = { none: "미신청", s1: "에스원(세콤)", caps: "SK쉴더스 캡스", telecop: "KT텔레캅", all: "에스원·캡스·텔레캅 3사 비교" };
   var SOHO_SALES = { support: 0, touched: false, includeSupport: true };
 
@@ -15839,11 +15846,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if (pickViewIdx(kind).indexOf(i) < 0) return;
     var n = Math.max(0, Math.min(PICK_MAX[kind], Math.round(num(v))));
     var m = pickMap(kind);
+    var wasOn = pickQtyOf(kind, i) > 0;
+    /* 2026-12-15 · 유동IP를 직접 1회선 이상 올리면 ‘내가 직접 고른 유동IP’로 보고 자동 표시를 지웁니다
+       (자동으로 켜진 뒤 +로 2회선 이상 올린 경우에도 직접 고른 것으로 봅니다) */
+    if (kind === "inet" && n >= 1) delete SOHO_AUTO_FLOW[i];
     if (n > 0) m[i] = n; else delete m[i];
     if (n > 0) {
       if (kind === "inet") SOHO.inet = i;
       if (kind === "tv") SOHO.tv = i;
     }
+    /* 고정IP를 해제하면 그 때문에 자동으로 켜졌던 같은 속도 유동IP도 함께 0회선으로 내립니다 */
+    if (kind === "inet" && n <= 0 && wasOn) releaseAutoFlowOf(i);
     /* 고정IP를 켜면 같은 속도 유동IP도 최소 1회선 함께 켜집니다 */
     if (kind === "inet") enforceInetIpPair();
     renderSoho();
@@ -15874,9 +15887,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (pickQtyOf("inet", i) <= 0) return;
       var flowIdx = inetFlowTwinIdx(list, i);
       if (flowIdx < 0 || list[flowIdx].off) return;
-      if (pickQtyOf("inet", flowIdx) < 1) { m[flowIdx] = 1; changed = true; }
+      if (pickQtyOf("inet", flowIdx) < 1) {
+        m[flowIdx] = 1;
+        /* 내가 고른 게 아니라 고정IP 때문에 자동으로 켠 유동IP — 고정IP를 해제하면 함께 내립니다 */
+        SOHO_AUTO_FLOW[flowIdx] = true;
+        changed = true;
+      }
     });
     return changed;
+  }
+
+  /* 2026-12-15 이한성 — “오피스넷 동일속도로 클릭후 해제시 아직 남아있어”
+     고정IP 상품 하나를 0회선으로 내릴 때, 그 고정IP 때문에 자동으로 켜 두었던 같은 속도 유동IP도
+     함께 0회선으로 내립니다. 사용자가 직접 고른 유동IP(SOHO_AUTO_FLOW에 없음)는 그대로 둡니다.
+     같은 속도 유동IP 짝은 상품마다 하나뿐이라, 남은 다른 고정IP가 이 유동IP를 다시 필요로 하지 않습니다. */
+  function releaseAutoFlowOf(fixedIdx) {
+    var flowIdx = inetFlowTwinIdx(pickListOf("inet"), fixedIdx);
+    if (flowIdx < 0) return false;
+    if (!SOHO_AUTO_FLOW[flowIdx]) return false;
+    delete pickMap("inet")[flowIdx];
+    delete SOHO_AUTO_FLOW[flowIdx];
+    return true;
   }
 
   /* 선택된 상품만 번호 순서대로 — 견적서·요약·설치안내가 모두 이 목록을 씁니다
@@ -15906,12 +15937,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var m = {};
     if (n > 0) m[i] = n;
     SOHO[kind + "Qtys"] = m;
+    /* 한 상품만 남기는 전환이라 자동으로 켜 둔 유동IP 표시도 함께 비웁니다 */
+    if (kind === "inet") SOHO_AUTO_FLOW = {};
     if (kind === "inet") SOHO.inet = i;
     if (kind === "tv") SOHO.tv = i;
     if (kind === "inet") enforceInetIpPair();
   }
 
-  function pickClear(kind) { SOHO[kind + "Qtys"] = {}; }
+  function pickClear(kind) {
+    SOHO[kind + "Qtys"] = {};
+    if (kind === "inet") SOHO_AUTO_FLOW = {};
+  }
 
   /* 상품 하나의 월 요금(부가세 포함). IP-TV는 첫 1대가 주회선, 나머지는 부회선 요금입니다. */
   function pickUnitVat(kind, it, nth) {
@@ -16250,6 +16286,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function clearInetPicks() {
     SOHO_INET_READY = true;
     SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier);
+    SOHO_AUTO_FLOW = {};   /* 목록이 바뀌면 상품 번호의 뜻도 바뀌므로 자동 유동IP 표시를 비웁니다 */
     pickClear("inet");
   }
 
@@ -30338,7 +30375,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T20:05:00+09:00";
+  var BUILD_VERSION = "2026-12-15T20:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -32526,10 +32563,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
   function aiSohoQuote(c) {
     var keepMap = JSON.parse(JSON.stringify(SOHO.inetQtys || {}));
+    var keepAuto = JSON.parse(JSON.stringify(SOHO_AUTO_FLOW || {}));   /* AI 답변용 임시 계산 — 자동 유동IP 표시도 되돌립니다 */
     var qty = Math.max(1, Math.min(20, Math.round(num(c.lines) || num(c.rooms) || totalInetQty() || 1)));
     setInetTotalQty(qty);
     var d = sohoData();
     SOHO.inetQtys = keepMap;
+    SOHO_AUTO_FLOW = keepAuto;
     return { d: d, qty: qty };
   }
 
