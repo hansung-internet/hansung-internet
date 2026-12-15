@@ -3936,7 +3936,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
     .easy-toggle .et-ic{font-size:13px}
     .easy-toggle[aria-pressed="true"] .et-lbl-on{display:none}
     .easy-toggle[aria-pressed="true"] .et-lbl-on-sm{display:inline}
-    /* 모바일 헤더는 상호 + 큰글씨만 — 방문 배지·상단 전화 버튼은 아래 고정 상담바가 대신합니다 */
+    /* 모바일 헤더는 견적왕 로고만 — 방문 배지·상단 전화 버튼은 아래 고정 상담바가 대신합니다 */
     .visit-pill{display:none}
     .topbar-call{display:none}
     body.easy-mode .brand-txt strong{font-size:18px}
@@ -5774,6 +5774,42 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 @media (max-width:520px){
   .hero-search .hero-facts-sl{display:none}
 }
+/* ============================================================
+   상단 바 — 견적왕 로고·이름을 정중앙에 크게 (2026-12-15)
+   · 헤더의 '🔍 큰글씨' 토글을 걷어낸 자리에 브랜드를 가운데로 키웠습니다.
+   · 좌우 칸 폭을 똑같이(1fr) 두어 어떤 화면 폭에서도 정확히 가운데입니다.
+   · 관리자 알림·전화 버튼은 오른쪽 칸에 그대로 붙어 중앙 정렬을 밀지 않습니다.
+   ============================================================ */
+.topbar-in{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  column-gap:10px;
+  height:70px;
+}
+.tb-side{display:flex;align-items:center;min-width:0}
+.tb-left{justify-content:flex-start}
+.tb-right{justify-content:flex-end;gap:10px}
+.topbar-in .brand{justify-self:center;margin-right:0;gap:11px}
+.topbar-in .brand-mark{width:48px;height:48px;border-radius:13px}
+.topbar-in .brand-txt strong{font-size:26px;line-height:1.04;letter-spacing:-.045em}
+.topbar-in .brand-txt small{font-size:11.5px;margin-top:3px}
+/* 좌우에 메뉴·전화가 함께 들어가는 넓은 화면에서만 상단 메뉴를 보여 줍니다 (중앙 브랜드와 겹치지 않게) */
+@media (max-width:1119.98px){ .topbar-in .nav{display:none} }
+@media (min-width:1120px){
+  .topbar-in{height:88px;column-gap:16px}
+  .topbar-in .brand{gap:14px}
+  .topbar-in .brand-mark{width:60px;height:60px;border-radius:16px}
+  .topbar-in .brand-txt strong{font-size:34px}
+  .topbar-in .brand-txt small{font-size:13px}
+  .topbar-in .nav{gap:2px}
+  .topbar-in .nav a{font-size:13.5px;padding:8px 8px;white-space:nowrap}
+}
+@media (max-width:640px){
+  .topbar-in .brand{gap:9px}
+  .topbar-in .brand-mark{width:46px;height:46px;border-radius:12px}
+  .topbar-in .brand-txt strong{font-size:25px}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -5844,6 +5880,15 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 <!-- ===== header ===== -->
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
+    <div class="tb-side tb-left">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#overview">서비스</a>
+        <a href="#carriers">취급 통신사</a>
+        <a href="#quote">요금 계산</a>
+        <a href="#process">진행 절차</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
     <a class="brand" href="#top" aria-label="견적왕, 맨 위로">
       <span class="brand-mark"><svg class="gw-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="gw-g" fill="#C99A3E" fill-rule="evenodd" d="M16.00 23.52 12.99 28.12 32.06 55.78 32.06 49.56 17.24 28.12 18.86 25.49ZM40.85 22.37 40.30 22.25 23.52 33.71 25.37 36.57 42.36 25.23 42.47 24.68ZM64.00 6.28 46.67 17.97 48.72 20.83 58.01 14.61 50.46 40.42 37.03 31.28 36.60 31.28 33.82 33.24 52.46 46.06ZM32.06 0.14 20.17 17.39 22.83 19.44 23.26 19.21 32.06 6.37Z"/><path class="gw-k" fill="currentColor" fill-rule="evenodd" d="M39.23 39.26 32.09 49.56 32.09 55.78 42.13 41.32ZM0.03 6.16 11.69 46.06 19.44 40.65 17.48 37.87 13.54 40.39 6.13 14.61 26.99 28.82 27.54 28.82 30.44 26.76ZM32.09 0.03 32.20 6.60 46.90 27.92 43.31 33.13 46.18 35.30 51.15 27.92Z"/></svg><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg></span>
       <span class="brand-txt">
@@ -5851,23 +5896,15 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         <small>다회선 · 기업용 인터넷</small>
       </span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#overview">서비스</a>
-      <a href="#carriers">취급 통신사</a>
-      <a href="#quote">요금 계산</a>
-      <a href="#process">진행 절차</a>
-      <a href="#faq">자주 묻는 질문</a>
-    </nav>
-    <button type="button" class="top-admin-alert" id="topAdminAlertBtn" hidden aria-label="본사 새 상담신청 알림">
-      <span aria-hidden="true">🔔</span><b id="topAdminAlertNum">0</b>
-    </button>
-    <button type="button" class="easy-toggle" id="easyModeToggle" aria-pressed="false" aria-controls="easyAssistBar" aria-label="큰글씨·쉬운보기 모드 켜기">
-      <span class="et-ic" aria-hidden="true">🔍</span><span class="et-lbl et-lbl-off">큰글씨</span><span class="et-lbl et-lbl-on">큰글씨 켜짐</span><span class="et-lbl et-lbl-on-sm">켜짐</span>
-    </button>
-    <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
-      <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
-      <span>1833-8859</span>
-    </a>
+    <div class="tb-side tb-right">
+      <button type="button" class="top-admin-alert" id="topAdminAlertBtn" hidden aria-label="본사 새 상담신청 알림">
+        <span aria-hidden="true">🔔</span><b id="topAdminAlertNum">0</b>
+      </button>
+      <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
+        <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
+        <span>1833-8859</span>
+      </a>
+    </div>
   </div>
   <div class="mode-bar" id="modeBar" hidden>
     <div class="wrap mode-bar-in">
@@ -30399,7 +30436,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T21:52:00+09:00";
+  var BUILD_VERSION = "2026-12-15T22:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -36594,8 +36631,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return next;
   }
 
-  /* 저장된 선택을 그대로 되살립니다 (첫 화면·새로고침) */
-  function bootEasyMode() { return setEasyMode(easyStored(), false); }
+  /* 저장된 선택을 그대로 되살립니다 (첫 화면·새로고침)
+     헤더의 큰글씨 토글을 걷어낸 뒤로는 되살리지 않습니다 —
+     끌 방법이 없는 큰글씨 모드가 남지 않도록 항상 기본 화면으로 시작합니다. */
+  function bootEasyMode() {
+    if (!$("easyModeToggle")) { EASY_ON = false; return false; }
+    return setEasyMode(easyStored(), false);
+  }
 
   function easyOpenConsult() {
     openConsult();
