@@ -8336,7 +8336,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 견적왕 전담 상담팀"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
-      <label class="lead-field" id="qpSupportPerField" hidden><span>객실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" value="0"></label>
+      <label class="lead-field" id="qpSupportPerField" hidden><span>호실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" value="0"></label>
       <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" value="0"></label>
       <p class="qp-support-calc wide" id="qpSupportCalc" hidden></p>
     </div>
@@ -15058,7 +15058,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var total = (key === "lg" && Number(MULTI.term) === 5 && num(s.cash5yr) > 0)
       ? num(s.cash5yr) : num(s.cash) + num(s.voucher);
     var perUnit = num(s.base) > 0 ? Math.round(total / num(s.base)) : 0;
-    var auto = Math.round(perUnit * MULTI.n / 10000) * 10000;
+    /* 호실당 1,000원 단위 × 실수 — 호실당 입력칸과 총액이 1원까지 맞습니다 */
+    var auto = Math.round(perUnit / 1000) * 1000 * Math.max(1, Math.round(num(MULTI.n)));
     var support = st.touched && st.support != null ? Math.max(0, Math.round(num(st.support))) : auto;
     var prepay = num(st.prepay);
     var after = Math.max(0, r.monthly - prepay * MULTI.n);
@@ -15074,6 +15075,18 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       includeSupport: st.includeSupport !== false,
       total: total
     };
+  }
+
+  /* 호실당 고객 지원금 ↔ 총액 (다회선 패널) */
+  function spRoomsNow() {
+    return Math.max(1, Math.round(num(MULTI.n)));
+  }
+  function spPerRoom(info) {
+    return Math.max(0, Math.round(num(info.support) / spRoomsNow()));
+  }
+  function spTotalHtml(info) {
+    var n = spRoomsNow(), per = spPerRoom(info);
+    return "호실당 <b>" + won(per) + "</b> × " + n + "실 = <b>총 " + won(per * n) + "</b>";
   }
 
   function spOutHtml(info, r) {
@@ -15134,9 +15147,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       (s.commissionNote && !isLgBiz ? '<p class="sp-commission">' + esc(s.commissionNote) + "</p>" : "") +
       '<p class="sp-note">' + esc(isLgBiz ? (s.bizNote || lgBizNote()) : s.note) + "</p>" +
       '<div class="sp-box">' +
-        '<div class="sp-line"><span>실당 환산</span><span>' + won(info.perUnit) + " × " + MULTI.n + "실</span></div>" +
-        '<div class="sp-line"><span>실제 고객 제안 지원금</span><span class="sp-input"><input type="number" min="0" step="10000" value="' +
-          info.support + '" data-sp-support aria-label="' + esc(r.name) + ' 제안 지원금"><span>원</span></span></div>' +
+        '<div class="sp-line"><span>호실당 고객 지원금</span><span class="sp-input"><input type="number" min="0" step="10000" value="' +
+          spPerRoom(info) + '" data-sp-support aria-label="' + esc(r.name) + ' 호실당 고객 지원금"><span>원/실</span></span></div>' +
+        '<p class="sp-out" data-sp-total>' + spTotalHtml(info) + "</p>" +
         '<p class="sp-out" data-sp-out>' + spOutHtml(info, r) + "</p>" +
         chipHtml +
         '<div class="sp-actions">' +
@@ -15157,6 +15170,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var r = findRes(key);
     if (!r || !panel) return;
     var info = salesInfo(key, r);
+    var totalLine = panel.querySelector("[data-sp-total]");
+    if (totalLine) totalLine.innerHTML = spTotalHtml(info);
     var out = panel.querySelector("[data-sp-out]");
     if (out) out.innerHTML = spOutHtml(info, r);
     var pout = panel.querySelector("[data-sp-prepay-out]");
@@ -15169,8 +15184,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var input = panel.querySelector("[data-sp-support]");
       if (input) {
         input.addEventListener("input", function () {
+          /* 호실당 입력 × 실수 = 총 지원금 (견적서·월 실부담에 그대로 반영) */
           SALES[key].touched = true;
-          SALES[key].support = Math.max(0, Math.round(num(this.value)));
+          SALES[key].support = Math.max(0, Math.round(num(this.value))) * spRoomsNow();
           refreshSalesPanel(key, panel);
         });
       }
@@ -17581,9 +17597,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   /* ============================================================
-     객실당 고객 지원금 ↔ 총 지원금 상호 계산
-     · 다회선이면 [원/실] 칸을 보여 주고, 한쪽을 고치면 다른 쪽이 따라갑니다.
-     · 소호·오피스넷은 기존처럼 총액만 받습니다.
+     다회선 고객 지원금 — 호실당 1칸 입력, 총액은 자동 합산
+     · 다회선(2실 이상)은 [호실당 원/실] 칸 하나만 보이고 총 지원금 칸은 숨깁니다.
+       입력값 × 실수로 #qpSupport(총액)를 채워 견적서 본문·월 실부담이 그대로 맞습니다.
+     · 소호·오피스넷(1실 이하)은 기존처럼 총액 1칸만 받습니다.
      ============================================================ */
   function qpRoomsOf(model) {
     if (!model) return 0;
@@ -17592,29 +17609,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return 0;
   }
 
-  function qpSupportSync(from) {
+  function qpSupportSync() {
     var rooms = Math.max(0, Math.round(num(QP && QP.rooms)));
     var totalEl = $("qpSupport");
     var perEl = $("qpSupportPerUnit");
     var multi = !!(perEl && rooms > 1);
-    if (multi && from === "per") {
-      var perIn = Math.max(0, Math.round(moneyNum(perEl.value)));
-      if (totalEl) totalEl.value = moneyText(perIn * rooms);
-    } else if (multi && from === "total") {
-      var totIn = Math.max(0, Math.round(moneyNum(totalEl ? totalEl.value : 0)));
-      perEl.value = moneyText(totIn > 0 ? Math.round(totIn / rooms) : 0);
+    var total = 0, per = 0;
+    if (multi) {
+      /* 호실당 한 칸만 입력 → 총 지원금은 자동 합산 (총액 칸은 숨겨 둔 저장용) */
+      formatMoneyInput(perEl);
+      per = Math.max(0, Math.round(moneyNum(perEl.value)));
+      total = per * rooms;
+      if (totalEl) totalEl.value = moneyText(total);
+    } else {
+      formatMoneyInput(totalEl);
+      total = Math.max(0, Math.round(moneyNum(totalEl ? totalEl.value : 0)));
     }
-    /* 콤마 표시 — 입력·자동연동·소호 전환 어느 경우에도 두 칸을 다시 정리합니다 */
-    formatMoneyInput(totalEl);
-    if (multi) formatMoneyInput(perEl);
-    var total = Math.max(0, Math.round(moneyNum(totalEl ? totalEl.value : 0)));
-    var per = multi ? Math.max(0, Math.round(moneyNum(perEl ? perEl.value : 0))) : 0;
     var calc = $("qpSupportCalc");
     if (calc) {
       if (multi && total > 0) {
         calc.hidden = false;
-        calc.innerHTML = "객실당 <b>" + won(per) + "</b> × " + rooms + "실 = <b>총 " + won(total) + "</b>" +
-          (per * rooms !== total ? " <span>(총액 직접입력 · 실당은 반올림)</span>" : "");
+        calc.innerHTML = "호실당 <b>" + won(per) + "</b> × " + rooms + "실 = <b>총 " + won(total) + "</b>";
       } else if (!(total > 0)) {
         /* 0원이면 견적서에는 '별도 상담'으로 인쇄됩니다 (예전 라벨 문구를 이 안내로 옮김) */
         calc.hidden = false;
@@ -17785,14 +17800,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if ($("qpCustomer")) $("qpCustomer").value = qpCustomerName();
     if ($("qpSupport")) setMoneyInput($("qpSupport"), Math.max(0, support));
     QP.rooms = qpRoomsOf(model);
-    if ($("qpSupportPerField")) $("qpSupportPerField").hidden = !(QP.rooms > 1);
-    if ($("qpSupportLabel")) $("qpSupportLabel").textContent = QP.rooms > 1 ? "전체 고객 지원금 (원)" : "고객 지원금 (원)";
+    var supportMulti = QP.rooms > 1;
+    /* 다회선은 호실당 1칸만, 소호·오피스넷은 총 지원금 1칸만 보이게 합니다 */
+    if ($("qpSupportPerField")) $("qpSupportPerField").hidden = !supportMulti;
+    if ($("qpSupportField")) $("qpSupportField").hidden = supportMulti;
+    if ($("qpSupportLabel")) $("qpSupportLabel").textContent = "고객 지원금 (원)";
     if ($("qpSupportPerUnit")) {
-      setMoneyInput($("qpSupportPerUnit"), (QP.rooms > 1 && support > 0)
+      setMoneyInput($("qpSupportPerUnit"), (supportMulti && support > 0)
         ? Math.round(support / QP.rooms)
         : 0);
     }
-    qpSupportSync("total");
+    qpSupportSync();
     renderQuotePreview();
     if ($("quoteModal")) $("quoteModal").hidden = false;
     document.body.classList.add("modal-open");
@@ -29892,7 +29910,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T16:00:00+09:00";
+  var BUILD_VERSION = "2026-12-15T16:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
