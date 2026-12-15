@@ -15806,7 +15806,39 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (kind === "inet") SOHO.inet = i;
       if (kind === "tv") SOHO.tv = i;
     }
+    /* 고정IP를 켜면 같은 속도 유동IP도 최소 1회선 함께 켜집니다 */
+    if (kind === "inet") enforceInetIpPair();
     renderSoho();
+  }
+
+  /* ============================================================
+     2026-12-15 이한성 요청 — “기업에 고정ip선택하면 유동ip가 같이 되어야하는데 안되어있어”
+     고정IP는 같은 속도의 유동IP 회선 위에 얹는 부가서비스입니다(통신사 규칙).
+     · 고정IP 상품을 1대 이상 켜면 같은 속도 유동IP 상품도 최소 1대 함께 켜집니다
+       (목록에 체크·수량 1대로 보입니다)
+     · 유동IP를 0으로 내리려 해도 고정IP가 남아 있으면 유동IP 1회선을 유지합니다
+     · 이미 켜 둔 유동IP가 있으면 수량은 그대로 두고 중복으로 더하지 않습니다
+     ============================================================ */
+  function inetFlowTwinIdx(list, idx) {
+    var it = list[idx];
+    if (!it || !/고정IP/.test(String(it.name || ""))) return -1;
+    var want = String(it.name).replace("고정IP", "유동IP");
+    for (var k = 0; k < list.length; k++) {
+      if (k !== idx && String(list[k].name) === want) return k;
+    }
+    return -1;
+  }
+
+  function enforceInetIpPair() {
+    var list = pickListOf("inet"), m = pickMap("inet"), changed = false;
+    Object.keys(m).forEach(function (key) {
+      var i = Number(key);
+      if (pickQtyOf("inet", i) <= 0) return;
+      var flowIdx = inetFlowTwinIdx(list, i);
+      if (flowIdx < 0 || list[flowIdx].off) return;
+      if (pickQtyOf("inet", flowIdx) < 1) { m[flowIdx] = 1; changed = true; }
+    });
+    return changed;
   }
 
   /* 선택된 상품만 번호 순서대로 — 견적서·요약·설치안내가 모두 이 목록을 씁니다
@@ -15838,6 +15870,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     SOHO[kind + "Qtys"] = m;
     if (kind === "inet") SOHO.inet = i;
     if (kind === "tv") SOHO.tv = i;
+    if (kind === "inet") enforceInetIpPair();
   }
 
   function pickClear(kind) { SOHO[kind + "Qtys"] = {}; }
@@ -16398,31 +16431,45 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
   function sohoData() {
     var rows = [];
-    /* 인터넷 — 체크한 상품마다 한 줄씩. 고정IP는 같은 속도 유동IP 1회선이 함께 붙습니다. */
+    /* 인터넷 — 체크한 상품마다 한 줄씩.
+       2026-12-15 이한성 — 고정IP를 고르면 같은 속도 유동IP 회선이 함께 붙어야 합니다.
+       · 목록 UI가 고정IP를 켜면 유동IP도 같이 켜 두지만(enforceInetIpPair),
+         이미 담긴 유동IP가 있을 때 또 더하면 2회선으로 중복되므로
+         유동IP 회선이 없을 때만 의무 1회선을 보충합니다. */
     var inetList = sohoInetListFor(SOHO.carrier);
     var inetSel = pickRowsOf("inet");
-    var inetLines = 0;
+    var inetLines = 0, pairAdded = 0, ipAddonLines = 0;
+    var flowSelQty = {};
+    inetSel.forEach(function (x) {
+      var nm = String((x.item && x.item.name) || "");
+      if (/고정IP/.test(nm)) return;
+      flowSelQty[nm] = (flowSelQty[nm] || 0) + x.qty;
+    });
     inetSel.forEach(function (x) {
       var it = x.item;
       var isOffice = sohoInetIsOffice(it);
-      inetLines += x.qty;
+      var isFixed = /고정IP/.test(it.name || "");
       var flowPair = null;
-      if (/고정IP/.test(it.name || "")) {
+      if (isFixed) {
         var wantFlow = String(it.name).replace("고정IP", "유동IP");
         for (var fi = 0; fi < inetList.length; fi++) {
           if (String(inetList[fi].name) === wantFlow) { flowPair = inetList[fi]; break; }
         }
       }
-      if (flowPair) {
+      if (isFixed && flowPair) {
         var flow = flowPair;
-        rows.push({
-          name: "인터넷(기본 필수) · " + flow.name,
-          meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
-          qty: x.qty,
-          unit: num(flow.price),
-          vatFixed: flow.vatFixed || 0,
-          inetKind: "office"
-        });
+        if (!(flowSelQty[String(flow.name)] > 0)) {
+          rows.push({
+            name: "인터넷(기본 필수) · " + flow.name,
+            meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
+            qty: 1,
+            unit: num(flow.price),
+            vatFixed: flow.vatFixed || 0,
+            inetKind: "office"
+          });
+          inetLines += 1;
+          pairAdded += 1;
+        }
         rows.push({
           name: "추가(고정IP) · " + it.name,
           meta: "유동IP 기본 회선 위 고정IP 부가 적용",
@@ -16431,6 +16478,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           vatFixed: it.vatFixed || 0,
           inetKind: "office"
         });
+        /* 고정IP는 기존 회선 위에 얹는 부가서비스라 설치비·공유기 기준 회선 수에는 넣지 않습니다 */
+        ipAddonLines += x.qty;
       } else {
         rows.push({
           name: "인터넷 · " + it.name,
@@ -16440,14 +16489,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           vatFixed: it.vatFixed || 0,
           inetKind: isOffice ? "office" : "soho"
         });
+        inetLines += x.qty;
       }
     });
     /* 소호 인터넷과 오피스넷 인터넷을 따로 세어 둡니다.
        번들 할인·결제안심·PC 추가접속은 소호 회선에만 붙어야 합니다. */
     var inetSplit = { soho: 0, office: 0, total: inetLines };
     inetSel.forEach(function (x) {
+      if (/고정IP/.test(String((x.item && x.item.name) || ""))) return;   /* 고정IP는 회선 수에 더하지 않습니다 */
       if (sohoInetIsOffice(x.item)) inetSplit.office += x.qty; else inetSplit.soho += x.qty;
     });
+    if (pairAdded) inetSplit.office += pairAdded;
     /* PC 추가접속(추가단말) — 오피스넷은 PC 무제한이라 없습니다 */
     if (extraPcShown() && extraPcQty() > 0 && inetSplit.soho > 0) {
       var ep = extraPcInfo();
@@ -16679,6 +16731,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       total: total,
       install: sohoInstallTotal(inetLines, tvLines, telLines, inetSplit.office),
       inetLines: inetLines,
+      ipAddonLines: ipAddonLines,
       sohoInetLines: inetSplit.soho,
       officeInetLines: inetSplit.office,
       mode: sohoBasketMode(),
@@ -17103,6 +17156,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var isOffice = mode === "office";
     var mixed = mode === "mixed";
     var ipFixed = inetSel.some(function (x) { return /고정IP/.test(x.item.name || ""); });
+    var fixedLines = inetSel.reduce(function (a, x) { return a + (/고정IP/.test(x.item.name || "") ? x.qty : 0); }, 0);
     var kind = isOffice ? "corp" : "soho";
     var docTitle = mixed ? "1. SOHO · 오피스넷 상품 (3년 약정)"
       : (isOffice ? "1. 오피스넷 상품 (3년 약정)" : "1. SOHO 상품 (3년 약정)");
@@ -17117,7 +17171,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       titleOverride: mixed ? (qpDocBrand(key).title + " SOHO·오피스넷 견적서") : "",
       refNote: mixed ? "SOHO · 오피스넷 인터넷 · 신규 가입" : "",
       officeRef: (isOffice || mixed)
-        ? ((ipFixed ? "고정IP" : "유동IP") + " · " + (d.inetLines || 0) + "회선") : "",
+        ? (ipFixed ? ("유동IP 1회선 + 고정IP " + fixedLines + "회선") : ("유동IP " + (d.inetLines || 0) + "회선")) : "",
       ip: ipFixed ? "fixed" : "flow",
       rows: [
         ["가입 구분", "신규 가입"],
@@ -17168,13 +17222,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       ip: ip,
       lines: lines,
       link: link,
-      officeRef: speed + " · " + (ip === "fixed" ? "고정IP" : "유동IP") + " · " + lines + "회선",
+      officeRef: speed + " · " + (ip === "fixed" ? "유동IP 1회선 + 고정IP " + lines + "회선" : "유동IP " + lines + "회선"),
       rows: [
         ["가입 구분", "신규 가입"],
         ["상품 구분", "기업 오피스넷 (3년 약정)"],
         ["상품명", productOfficeName(key, speed)],
-        ["IP 구분", ip === "fixed" ? "고정IP (같은 속도 유동IP 1회선 필수)" : "유동IP"],
-        ["회선 수", lines + "회선"],
+        ["IP 구분", ip === "fixed" ? "고정IP (같은 속도 유동IP 1회선 포함)" : "유동IP"],
+        ["회선 수", ip === "fixed" ? ("유동IP 1회선 + 고정IP " + lines + "회선") : (lines + "회선")],
         ["약정 기간", "3년"]
       ],
       monthly: Math.round(doc.sum * 1.1),
@@ -17378,6 +17432,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var n = i > 0 ? full.slice(0, i) : full;
     var d = i > 0 ? full.slice(i + 3) : "";
     if (n === "추가(고정IP)") n = "인터넷(고정IP)";
+    /* 고정IP와 함께 자동으로 붙는 의무 유동IP 회선 — 견적서에는 '인터넷(유동IP)'로 적습니다 */
+    if (n === "인터넷(기본 필수)") n = "인터넷(유동IP)";
     if (n === "IP-TV" && d.indexOf("WIFI") === 0) return { name: "IP-TV WIFI 공유기", detail: "" };
     return { name: n, detail: d };
   }
@@ -17444,10 +17500,21 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var unitVat = officeUnitPrice(key, speed, ip, link);
     var unit = Math.round(unitVat / 1.1);
     var ipLabel = ip === "fixed" ? "고정IP" : "유동IP";
-    var note = "속도: " + speed + " · " + ipLabel + (key === "lg" && link === "two" ? " · 2개 결합" : " · 단독");
-    if (ip === "fixed") note += " · 유동IP 회선 별도";
-    rows.push(qpDocRow(productOfficeName(key, speed), "회선", unit, lines, note));
-    rows.push(qpDocRow(qpWifiName(key), "EA", "", lines, "3년 약정 무상임대"));
+    var linkTxt = (key === "lg" && link === "two" ? " · 2개 결합" : " · 단독");
+    /* 2026-12-15 이한성 — 고정IP 선택 시 유동IP가 같이 계산되어야 합니다.
+       고정IP는 같은 속도 유동IP 1회선을 기본으로 깔고 그 위에 얹는 부가서비스라,
+       견적서에도 유동IP 1회선을 함께 넣습니다. */
+    if (ip === "fixed") {
+      var flowUnit = Math.round(officeUnitPrice(key, speed, "flow", link) / 1.1);
+      rows.push(qpDocRow(productOfficeName(key, speed) + " (유동IP)", "회선", flowUnit, 1,
+        "속도: " + speed + " · 유동IP · 고정IP 가입 시 필수 1회선" + linkTxt));
+      rows.push(qpDocRow(productOfficeName(key, speed) + " (고정IP)", "회선", unit, lines,
+        "속도: " + speed + " · 고정IP" + linkTxt));
+    } else {
+      rows.push(qpDocRow(productOfficeName(key, speed), "회선", unit, lines,
+        "속도: " + speed + " · " + ipLabel + linkTxt));
+    }
+    rows.push(qpDocRow(qpWifiName(key), "EA", "", (ip === "fixed" ? 1 : lines), "3년 약정 무상임대"));
     return { title: docTitle, rows: rows, sum: qpDocRowsSum(rows) };
   }
 
@@ -17648,7 +17715,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   /* 기업 오피스넷·기업(비즈) 견적서 하단 안내 — 통신사별 */
   function qpCorpFooter(key, model) {
     var fixedNote = model && model.ip === "fixed"
-      ? '<p class="red">** 고정IP는 같은 속도의 유동IP 회선이 함께 있어야 신청할 수 있으며, 유동IP 회선 요금은 별도로 청구됩니다.</p>'
+      ? '<p class="red">** 고정IP는 같은 속도의 유동IP 회선이 함께 있어야 신청할 수 있습니다. 위 견적에는 같은 속도 유동IP 1회선 요금이 함께 포함되어 있습니다.</p>'
       : "";
     var phoneHtml = "";
     if (key === "lg") {
@@ -30150,7 +30217,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T18:40:00+09:00";
+  var BUILD_VERSION = "2026-12-15T18:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30658,7 +30725,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return Math.max(0, total);
   }
 
-  /* 기업 오피스넷 3사 월 요금 */
+  /* 기업 오피스넷 3사 월 요금
+     2026-12-15 이한성 — “기업에 고정ip선택하면 유동ip가 같이 되어야하는데 안되어있어”
+     고정IP는 같은 속도 유동IP 회선 위에 얹는 부가서비스라, 고정IP를 고르면
+     같은 속도 유동IP 1회선 + 고정IP N회선을 함께 합산합니다.
+     (예: LG U+ 오피스넷 500M 1회선 = 유동 44,000 + 고정 49,500 = 93,500원) */
   function officePrice(carrier, speed, ip, link) {
     var o = officeCfg()[carrier];
     if (!o) return 0;
@@ -30666,16 +30737,19 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if (carrier === "lg" && link === "two" && o[speed + "_2"]) key = speed + "_2";
     var row = o[key];
     if (!row) return 0;
-    var unit = num(ip === "fixed" ? row.fixed : row.flow);
-    return unit * Math.max(1, Math.round(num(SOHO_VIEW.lines) || 1));
+    var lines = Math.max(1, Math.round(num(SOHO_VIEW.lines) || 1));
+    if (ip === "fixed") return num(row.flow) + num(row.fixed) * lines;
+    return num(row.flow) * lines;
   }
 
+  /* 회선 1개당 단가 (참고용) — 고정IP면 같은 속도 유동IP + 고정IP를 합친 한 회선 금액입니다 */
   function r_unit(carrier) {
     var o = officeCfg()[carrier] || {};
     var key = SOHO_VIEW.speed;
     if (carrier === "lg" && SOHO_VIEW.link === "two" && o[SOHO_VIEW.speed + "_2"]) key = SOHO_VIEW.speed + "_2";
     var row = o[key] || {};
-    return num(SOHO_VIEW.ip === "fixed" ? row.fixed : row.flow);
+    if (SOHO_VIEW.ip === "fixed") return num(row.flow) + num(row.fixed);
+    return num(row.flow);
   }
 
   function officeLinkAvailable(carrier) {
@@ -30685,14 +30759,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function sohoCompareRows() {
     var out = [], keys = ["lg", "kt", "sk"];
     if (SOHO_VIEW.mode === "office") {
+      var nLines = Math.max(1, Math.round(num(SOHO_VIEW.lines) || 1));
       keys.forEach(function (k) {
         var spName = productOfficeName(k, SOHO_VIEW.speed);
         out.push({
           key: k,
           name: cpOf(k).label,
-          product: spName + (SOHO_VIEW.lines > 1 ? " × " + SOHO_VIEW.lines + "회선" : " 1회선"),
+          product: spName + (SOHO_VIEW.ip === "fixed"
+            ? " · 유동IP 1회선 + 고정IP " + nLines + "회선"
+            : (nLines > 1 ? " × " + nLines + "회선" : " 1회선")),
           price: officePrice(k, SOHO_VIEW.speed, SOHO_VIEW.ip, SOHO_VIEW.link),
-          note: (SOHO_VIEW.ip === "fixed" ? "고정IP · 같은 속도 유동IP 1회선 필수" : "유동IP") + " · 부가세 포함" +
+          note: (SOHO_VIEW.ip === "fixed" ? "고정IP · 같은 속도 유동IP 1회선 포함" : "유동IP") + " · 부가세 포함" +
             (SOHO_VIEW.link === "two" ? (k === "lg" ? " · 2개 결합" : " · 결합 요금 미제공") : " · 단독")
         });
       });
@@ -30794,7 +30871,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           sohoViewChip("soho-link", "single", "단독", SOHO_VIEW.link === "single") +
           sohoViewChip("soho-link", "two", "2개 결합(LG)", SOHO_VIEW.link === "two") + "</div></div>";
         if (SOHO_VIEW.ip === "fixed") {
-          html += '<p class="sc-note" style="margin:8px 0 0">고정IP는 같은 속도의 <b>유동IP 회선이 있어야</b> 신청할 수 있는 부가서비스입니다 — 유동IP 회선 요금은 별도로 함께 정산됩니다.</p>';
+          html += '<p class="sc-note" style="margin:8px 0 0">고정IP는 같은 속도의 <b>유동IP 회선이 있어야</b> 신청할 수 있는 부가서비스입니다 — 아래 금액은 <b>유동IP 1회선 + 고정IP 회선</b>을 합쳐 보여 줍니다.</p>';
         }
       } else if (SOHO_VIEW.mode === "bundle") {
         html += '<div class="sc-opt"><span>속도</span><div class="chips">' + ["100M", "500M", "1G"].map(function (s) {
