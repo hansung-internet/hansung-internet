@@ -995,6 +995,16 @@ input[type="range"]::-moz-range-thumb{
 }
 .r-install b{font-family:var(--font-num);font-size:11.8px;color:var(--ink-2);font-weight:700}
 .r-note{margin-top:9px;font-size:10.6px;line-height:1.6;color:var(--muted)}
+/* 2026-12-15 · 소호 견적 공지사항(LG U+ SOHO 견적 엑셀 공지 5줄) */
+.r-notice{margin-top:9px;padding-top:7px;border-top:1px dashed var(--line);display:grid;gap:1px;font-size:10.4px;line-height:1.58;color:var(--muted);letter-spacing:-.02em}
+.r-notice b{font-size:10.8px;font-weight:800;color:var(--ink-2)}
+/* 2026-12-15 · 소호 2·3종 결합할인 · 설치비 면제 안내 */
+.bn-list{display:grid;gap:7px;margin-top:8px}
+.bn-row{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface)}
+.bn-row>span.k{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.bn-row p{margin:0;font-size:11.6px;line-height:1.62;color:var(--ink-2);letter-spacing:-.02em}
+.bn-row p em{font-style:normal;font-weight:800;color:#B91C1C}
+.bn-row p small{display:block;margin-top:2px;font-size:10.8px;color:var(--muted)}
 
 /* actions & notes */
 .calc-actions{display:grid;gap:8px;margin-top:14px}
@@ -2411,8 +2421,9 @@ body.work-sales #leadList{
 .qd-install{margin-top:7px;background:#FEF08A;padding:4px 8px;font-weight:800;font-size:9.9px;display:inline-block;min-width:58%;letter-spacing:-.02em}
 .qd-phone{margin-top:7px;border:1.6px solid #111827;padding:7px 9px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 /* 2026-12-15 · 통화료 옆 단말기 사진 (스펙 문구 대신 사진만) */
-.qd-phone.qd-phone-photo{align-items:center;justify-content:flex-start;gap:16px}
-.qd-phone.qd-phone-photo .qd-call{margin-left:auto}
+/* 2026-12-15 사용자 지시 "전화 이미지를 통화료쪽이랑 붙여줘" — 사진과 통화료 표를 10px 간격으로 붙여 오른쪽에 나란히 */
+.qd-phone.qd-phone-photo{align-items:center;justify-content:flex-end;gap:10px}
+.qd-phone.qd-phone-photo .qd-call{margin-left:0}
 .qd-phone-img{flex:0 0 auto;display:block;height:58px;width:auto;max-width:40%;object-fit:contain;border-radius:3px}
 .qd-phone-note{flex:1 1 auto;font-size:9px;line-height:1.55;color:#1F2937;letter-spacing:-.03em}
 .qd-phone-note p{margin:0}
@@ -6537,6 +6548,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
               </div>
             </div>
 
+            <div class="q-block" id="sohoBundleBlock">
+              <div class="q-label">2·3종 결합 할인 · 설치비 면제 <span class="hint">통신사 공식 기준 · 부가세 별도</span></div>
+              <div class="bn-list" id="sohoBundleNote"></div>
+            </div>
+
           </div>
 
           <div class="calc-col">
@@ -9724,7 +9740,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 11,
+    version: 13,
     access: {
       salesPinHash: "111021112",
       /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
@@ -9817,14 +9833,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         general: { "100M": 23100, "500M": 34100, "1G": 39600 },
         safe: { "100M": 27500, "500M": 38500, "1G": 44000 }
       },
+      /* 2026-12-15 공식·타사 전수 대조 — KT 소상공인 요금표(23,100/34,100/38,500) · 결제안심 100M 25,300
+         (기존 22,000/33,000은 KT 가정용 요금표였다) · 결합가(bundle)는 TV 결합 인터넷 요금 그대로 */
       kt: {
-        general: { "100M": 22000, "500M": 33000, "1G": 38500 },
-        safe: { "100M": 30800, "500M": 36300, "1G": 41800 },
+        general: { "100M": 23100, "500M": 34100, "1G": 38500 },
+        safe: { "100M": 25300, "500M": 36300, "1G": 41800 },
         bundle: { "100M": 25300, "500M": 30800, "1G": 36300 }
       },
-      phone: { "일반형": 2200, "고급형": 3300, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 8800 },
+      /* 070 전화 · AI전화는 3년 약정가 7,700원 (8,800은 2년 약정가) */
+      phone: { "일반형": 2200, "고급형": 3300, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 7700 },
       tv: { "실속형": 12000, "기본형": 13000, "프리미엄": 15000 },
-      cctv: 13200
+      cctv: 13200,
+      /* 2·3종 결합 할인 (통신사 공식 요금표 · 월 · 부가세 별도)
+         · LG : 인터넷(500M·1G) + IPTV 또는 지능형CCTV 2종 -5,500 / 3종(인터넷+CCTV+IPTV·인터넷전화) 500M -6,600 · 1G -8,800
+                (100M은 결합 할인 없음 · 인터넷+인터넷전화 세트 할인은 soho 금액에서 따로 뺍니다)
+         · KT : TV 결합 -5,500 · GiGAeyes(CCTV) -4,400 · 인터넷전화 -2,200
+         · SK : Smart Biz 2개 결합 100M -3,300·500M -4,400·1G -5,500 / 3개 결합 -4,400·-5,500·-6,600 */
+      bundle: {
+        lg: { two: { "100M": 0, "500M": 5500, "1G": 5500 }, three: { "100M": 0, "500M": 6600, "1G": 8800 } },
+        kt: { tv: 5500, eyes: 4400, phone: 2200 },
+        sk: { two: { "100M": 3300, "500M": 4400, "1G": 5500 }, three: { "100M": 4400, "500M": 5500, "1G": 6600 } }
+      }
     },
     officeRates: {
       lg: {
@@ -9910,6 +9939,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         { name: "안심보상인터넷 100M", note: "SOHO 100M · 스미싱·피싱 자동 차단 · PC 10대 동시접속", price: 23000 },
         { name: "안심보상인터넷 500M", note: "SOHO 500M · 스미싱 차단 · 금융피해 연 300만 보상 · PC 10대", price: 33000 },
         { name: "안심보상인터넷 1G", note: "SOHO 1G · 금융피해 연 300만 + 기기수리 연 50만 · PC 10대", price: 39000 },
+        /* 2026-12-15 사용자 확정 · 계산기 목록에는 일반(와이파이기본) 행을 두지 않습니다 — 안심보상 3종만 */
         { name: "오피스넷 100M (유동IP)", note: "기업전용 · 3년 약정", price: 28000 },
         { name: "오피스넷 500M (유동IP)", note: "기업전용 · 3년 약정", price: 40000 },
         { name: "오피스넷 1G (유동IP)", note: "기업전용 · 3년 약정", price: 45000 },
@@ -9918,17 +9948,22 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 55000 }
       ],
       payRouter: 3000,
+      /* 2026-12-15 · LG U+ SOHO 견적 엑셀(견적서-1) IP-TV 주/부 단가
+         주 1대 = 채널요금 + UHD4 셋탑 4,000 → 실속 16,000 · 기본 17,000 · 프리미엄 19,000 (VAT 별도)
+         부 추가대 = 부 채널요금 + UHD4 셋탑 4,000 → 실속 11,000 · 기본 11,500 · 프리미엄 12,500 (VAT 별도) */
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
-        { name: "기업 IPTV 기본형 (211ch)", note: "셋탑·공유기 별도", main: 13000, sub: 13000 },
-        { name: "기업 IPTV 프리미엄 (254ch)", note: "넷플릭스 가능 · 셋탑 별도", main: 15000, sub: 15000 },
+        { name: "기업 IPTV 실속형 (217ch)", note: "주 1대 16,000 · 부 추가대 11,000 (UHD4 셋탑 포함)", main: 12000, sub: 7000 },
+        { name: "기업 IPTV 기본형 (211ch)", note: "주 1대 17,000 · 부 추가대 11,500 (UHD4 셋탑 포함)", main: 13000, sub: 7500 },
+        { name: "기업 IPTV 프리미엄 (254ch)", note: "넷플릭스 가능 · 주 19,000 · 부 12,500 (UHD4 셋탑 포함)", main: 15000, sub: 8500 },
         { name: "기업 IPTV 단체형 (8회선↑)", note: "최소 8회선 · 인터넷 1:8 · 공유기 별도", main: 7000, sub: 7000 }
       ],
       phone: [
         { name: "사용 안 함", note: "인터넷·TV만 사용", price: 0 },
         /* 2026-12-14 사용자 요청 — AI전화를 목록 맨 위로 (화면에는 '사용 안 함'이 나오지 않습니다) */
         { name: "AI전화 (520s)", note: "무료통화 50분 · 단말 무상", price: 7000 },
-        { name: "일반형 (070)", note: "신규 070 인터넷전화 1회선", price: 1000 },
+        /* 2026-12-15 · 070 일반형 2,000원(VAT 별도) → 2,200원 포함 (공식 소상공인 요금표 · VAT 포함 2,200) */
+        { name: "일반형 (070)", note: "신규 070 인터넷전화 1회선 · 3년 약정", price: 2000 },
         { name: "고급형 센트릭스", note: "02·070 구내 교환 기능", price: 3000 },
         { name: "IPPBX 내선형", note: "02·070 내선형 1회선", price: 2000 },
         { name: "자유통화3 (520s)", note: "무료통화 25분 · 단말 무상", price: 5000 },
@@ -9937,10 +9972,16 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       ],
       wifi: 3000,
       webfax: 3000,
+      /* 팩스(CPG) 2,000원(VAT 별도 → 2,200원 포함) — 통신사 공식표 1,100원이 아니라
+         이한성님 실제 LG U+ SOHO 영업 엑셀(견적서-1) 기준으로 유지합니다 (2026-12-15 확정) */
       fax: 2000,
       cctv: 12000,
-      stb: 3000,
-      install: { inet: 36300, tv: 20000 }
+      /* UHD4 셋탑 대당 4,000원(VAT 별도 → 4,400원 포함) — 견적 엑셀 · 공식 3년 약정 셋탑 임대료 */
+      stb: 4000,
+      /* 설치비(부가세 포함) · 인터넷만 36,300원
+         인터넷+TV 동시 = 인터넷 34,100원(TV 동시 -2,200) + TV 대당 22,000원 = 1회선+1대 56,100원 (공식 설치비표)
+         주말·공휴일은 25% 할증 — 인터넷 45,000원 / 인터넷+TV 70,300원 */
+      install: { inet: 36300, inetTv: 34100, tv: 22000 }
     },
     sales: {
       sohoFees: {
@@ -9960,7 +10001,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         note: "4K4 셋탑 기본 포함 · 실당 월 2,200원 (부가세 포함). 3년 약정 시 GIGA Wi-Fi 무상. 약정 이내 해지 시 위약금·셋탑 반환 조건 확인.",
         prepay: [],
         prepayNote: "LG U+ 엑셀 기준 미운용",
-        sohoInstall: "인터넷 회선당 36,300원 · TV 대당 20,000원 (부가세 포함, 1회성 · 본사 기준)",
+        sohoInstall: "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준)",
         sohoSupport: "SOHO 지원금은 엑셀에 명시 없음 · 현장 조건 협의"
       },
       sk: {
@@ -9979,7 +10020,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         commissionNote: "250,000원/실 (부가세 별도)",
         payout: "3.3% 공제 또는 계산서 발행 후 개통 익월 20일 입금 · 상품권 140,000원 별도",
         install: "1회성 설치비 213,400원 고객부담 (15실 기준)",
-        note: "500M·라이트·HD 셋탑 3년 약정. 30회선 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
+        note: "500M·라이트·HD 셋탑 3년 약정. 20실 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
         prepay: [1100, 2200, 3300, 4400],
         prepayNote: "",
         sohoInstall: "",
@@ -10038,7 +10079,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (getPath(s, "sales.lg.cash5yr") == null) { ensure("sales.lg.cash5yr"); setPath(s, "sales.lg.cash5yr", 3000000); }
       swap("soho.install.tv", 19800, 20000);
       if (getPath(s, "multi.kt.wifi") == null) { ensure("multi.kt.wifi"); setPath(s, "multi.kt.wifi", 1000); }
-      swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 19,800원 (부가세 포함, 1회성)", "인터넷 회선당 36,300원 · TV 대당 20,000원 (부가세 포함, 1회성 · 본사 기준)");
+      swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 19,800원 (부가세 포함, 1회성)", "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준)");
       swapText("sales.sk.note", "26년 10월 기준 · 36개월 약정 · WIFI 500 1대당 500원, WIFI 100 무료. 30회선 미만 기준.", DEFAULTS.sales.sk.note);
       swapText("sales.sk.install", "1회성 설치비 215,600원 고객부담", DEFAULTS.sales.sk.install);
       s.version = 2;
@@ -10194,6 +10235,50 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (!s.sales.lg) s.sales.lg = {};
       if (getPath(s, "sales.lg.bizCommission") == null) s.sales.lg.bizCommission = 250000;
       s.version = 12;
+    }
+    /* v13 (2026-12-15 통신사 공식·타사 전수 대조 반영)
+       · LG 070 일반형 2,000원(별도·포함 2,200) · AI전화 3년가 7,700원
+       · IP-TV 실속형 추가 · 부회선 7,000/7,500/8,500 · UHD4 셋탑 4,000원
+       · 설치비 인터넷 36,300 / 인터넷+TV 34,100 + TV 22,000 = 56,100
+       · KT 소상공인 100M 23,100 · 500M 34,100 · 결제안심 100M 25,300 (계산기 목록은 안심보상 3종 유지)
+       · 2·3종 결합할인 설정 신설 (관리자가 고친 값은 그대로 둡니다) */
+    if (num(s.version) < 13) {
+      var oldN = function (path, oldV, newV) {
+        if (num(getPath(s, path)) === Number(oldV)) setPath(s, path, newV);
+      };
+      if (!s.sohoCompare) s.sohoCompare = clone(DEFAULTS.sohoCompare);
+      oldN("sohoCompare.kt.general.100M", 22000, 23100);
+      oldN("sohoCompare.kt.general.500M", 33000, 34100);
+      oldN("sohoCompare.kt.safe.100M", 30800, 25300);
+      oldN("sohoCompare.phone.AI전화", 8800, 7700);
+      if (getPath(s, "sohoCompare.bundle") == null) setPath(s, "sohoCompare.bundle", clone(DEFAULTS.sohoCompare.bundle));
+      if (!s.soho) s.soho = {};
+      var m13 = {};
+      ((s.soho.inet instanceof Array) ? s.soho.inet : []).forEach(function (it) {
+        if (it && it.name) m13[String(it.name)] = it.price;
+      });
+      var inet13 = clone(DEFAULTS.soho.inet);
+      inet13.forEach(function (it) {
+        var v = m13[it.name];
+        if (v != null && isFinite(Number(v)) && Number(v) > 0) it.price = Number(v);
+      });
+      s.soho.inet = inet13;
+      var p13 = {};
+      ((s.soho.phone instanceof Array) ? s.soho.phone : []).forEach(function (it) {
+        if (it && it.name) p13[String(it.name)] = it.price;
+      });
+      var phones13 = clone(DEFAULTS.soho.phone);
+      phones13.forEach(function (it) {
+        var v = p13[it.name];
+        if (v != null && isFinite(Number(v)) && Number(v) > 0) it.price = Number(v);
+      });
+      s.soho.phone = phones13;
+      s.soho.tv = clone(DEFAULTS.soho.tv);
+      oldN("soho.stb", 3000, 4000);
+      oldN("soho.install.tv", 20000, 22000);
+      if (getPath(s, "soho.install.inetTv") == null) setPath(s, "soho.install.inetTv", 34100);
+      swapText("sales.kt.note", "500M·라이트·HD 셋탑 3년 약정. 30회선 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).", DEFAULTS.sales.kt.note);
+      s.version = 13;
     }
     return s;
   }
@@ -14824,14 +14909,14 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     });
 
     /* ---- KT 비즈 (500M·라이트·셋탑, 3년) ---- */
-    var bulk = n >= 30;
+    var bulk = n >= 20;   /* 2026-12-15 · KT 추가 TV 10% 할인 기준은 20실 이상 (공식·타사 확인) */
     var kt = C.kt;
     var ktSupply = num(kt.inet) * L +
       num(kt.tvMain) * L + (bulk ? num(kt.tvAddBulk) : num(kt.tvAdd)) * (n - L) +
       num(kt.stbMain) * L + (bulk ? num(kt.stbAddBulk) : num(kt.stbAdd)) * (n - L) +
       num(kt.wifi) * n;
     var ktNotes = ["500M·라이트·셋탑(HD) 기준 · 3년 약정",
-      bulk ? "30회선 이상 공동청약 10% 할인 반영" : "30회선 이상 시 추가단말 10% 할인"];
+      bulk ? "20실 이상 공동청약 10% 할인 반영" : "20실 이상이면 추가 TV·셋탑 10% 할인"];
     if (MULTI.speed !== "500M") ktNotes.push("선택 속도와 무관하게 500M 기준");
     ktNotes.push("Wi-Fi 실당 " + fmt(Math.round(num(kt.wifi) * 1.1)) + "원 (부가세 포함)");
     if (MULTI.grade !== "basic") ktNotes.push("TV는 라이트 기준");
@@ -16120,8 +16205,15 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var it = x.item;
       var isOffice = sohoInetIsOffice(it);
       inetLines += x.qty;
-      if (/고정IP/.test(it.name || "") && x.idx >= 3 && inetList[x.idx - 3]) {
-        var flow = inetList[x.idx - 3];
+      var flowPair = null;
+      if (/고정IP/.test(it.name || "")) {
+        var wantFlow = String(it.name).replace("고정IP", "유동IP");
+        for (var fi = 0; fi < inetList.length; fi++) {
+          if (String(inetList[fi].name) === wantFlow) { flowPair = inetList[fi]; break; }
+        }
+      }
+      if (flowPair) {
+        var flow = flowPair;
         rows.push({
           name: "인터넷(기본 필수) · " + flow.name,
           meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
@@ -16217,6 +16309,18 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     if (tvLines > 0 && SOHO.wifiQty > 0) {
       rows.push({ name: "IP-TV · WIFI 공유기", meta: "IPTV 1:1 공유기", qty: SOHO.wifiQty, unit: num(CONFIG.soho.wifi) });
     }
+    /* 2026-12-15 · LG U+ 지능형 CCTV(에스원 안심) — 인터넷+CCTV+TV·전화 3종 결합의 CCTV 축입니다.
+       에스원(세콤)을 고른 경우에만 LG U+ 상품으로 보고 대당 12,000원(VAT 별도)을 계산에 넣습니다.
+       SK쉴더스·KT텔레캅·3사 비교는 별도 상담이라 금액을 넣지 않습니다. */
+    var lgCctvCharge = ((SOHO.carrier || "lg") === "lg") && SOHO.cctvBrand === "s1" && num(SOHO.cctvQty) > 0;
+    if (lgCctvCharge) {
+      rows.push({
+        name: "CCTV · 지능형 (에스원 안심)",
+        meta: "LG U+ 지능형 CCTV · 카메라 대당 12,000원 (VAT 별도) · 3년 약정 시 설치비 할인",
+        qty: num(SOHO.cctvQty),
+        unit: num(CONFIG.soho.cctv)
+      });
+    }
     /* ============================================================
        2026-12-15 · 인터넷 + 기업전화 동시 가입 번들 할인 (VAT 별도)
        · "소호 인터넷과 전화가 셋트로 들어가면 번들 할인이 들어가 3000원 vat별도로
@@ -16224,13 +16328,100 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
        · 세트 수 = min(인터넷 회선, 전화 회선) — 인터넷 2 + 전화 8이면 2세트
        · 계산기·견적서·계약이 모두 이 sohoData() 한 곳을 보므로 금액이 어긋나지 않습니다.
        ============================================================ */
+    /* ============================================================
+       2026-12-15 · LG 소호 2·3종 결합 할인 (통신사 공식 요금표 · 부가세 별도)
+       · 인터넷 + TV(IPTV) 또는 TV 없이 CCTV → 2종 -5,500원
+       · 인터넷 + CCTV + (TV 또는 인터넷전화)     → 3종 500M -6,600 · 1G -8,800원
+       · 3종·2종 할인이 붙으면 아래 인터넷+전화 세트(-3,000원)와 겹치지 않게 한 번만 뺍니다
+         (통신사도 3종 할인 한 번만 주기 때문에 두 번 빼면 실제 청구보다 싸게 안내됩니다)
+       ============================================================ */
     var telLines = pickTotal("phone").qty;
-    var bundleSets = ((SOHO.carrier || "lg") === "lg")
-      ? Math.min(inetSplit.soho, telLines) : 0;
+    var isLgSoho = (SOHO.carrier || "lg") === "lg";
+    var hasCctvAny = (num(SOHO.cctvQty) > 0) || (!!SOHO.cctvBrand && SOHO.cctvBrand !== "none");
+    var hasCctvNow = lgCctvCharge;   /* 3종 결합의 CCTV 축은 LG U+ 지능형 CCTV(에스원)일 때만 */
+    var lgBundleApplied = { rate: 0, kind: "" };
+    if (isLgSoho && inetSplit.soho > 0) {
+      var bySpeed = { "100M": 0, "500M": 0, "1G": 0 }, kindNow = "";
+      pickRowsOf("inet").forEach(function (x) {
+        if (sohoInetIsOffice(x.item)) return;
+        var nm = String((x.item && x.item.name) || "");
+        var sp = /1G/.test(nm) ? "1G" : (/500M/.test(nm) ? "500M" : "100M");
+        var bd = sohoLgBundleDiscount(sp, tvLines > 0, telLines > 0, hasCctvNow);
+        if (bd.rate > 0) { bySpeed[sp] += x.qty * bd.rate; if (!kindNow) kindNow = bd.kind; }
+      });
+      var rateSum = bySpeed["100M"] + bySpeed["500M"] + bySpeed["1G"];
+      if (rateSum > 0) {
+        lgBundleApplied = { rate: rateSum, kind: kindNow };
+        rows.push({
+          name: "LG " + kindNow + " 할인",
+          meta: (kindNow === "3종 결합"
+            ? "인터넷 + 지능형CCTV + TV·인터넷전화 3종 결합"
+            : "인터넷 + IPTV 또는 지능형CCTV 2종 결합") +
+            " · 500M -6,600 · 1G -8,800 (100M 제외) · VAT 별도",
+          qty: 1,
+          unit: -rateSum
+        });
+      }
+    }
+    /* ============================================================
+       2026-12-15 · KT · SK 소호 결합 할인 (통신사 공식 요금표 · 인터넷 회선 기준 · 부가세 별도)
+       · KT  : TV 결합 -5,500(500M·1G) / 지능형CCTV(GiGAeyes) -4,400 / 인터넷전화 -2,200
+       · SK  : Smart Biz 2개 결합 100M -3,300·500M -4,400·1G -5,500 / 3개 이상 -4,400·-5,500·-6,600
+       · KT·SK 소호는 TV·전화 단가표가 사이트에 없어, TV·전화는 '상담 확정'으로 두고
+         결합 할인만 인터넷 회선 수에 맞춰 계산합니다.
+       ============================================================ */
+    if (!isLgSoho && inetSplit.total > 0) {
+      var bKt = (sohoCfg().bundle || {}).kt || {};
+      var bSk = (sohoCfg().bundle || {}).sk || {};
+      var parts = 1 + (tvLines > 0 ? 1 : 0) + (telLines > 0 ? 1 : 0) + (hasCctvAny ? 1 : 0);
+      var perLine = 0, dName = "", dMeta = "";
+      pickRowsOf("inet").forEach(function (x) {
+        var nm = String((x.item && x.item.name) || "");
+        var sp2 = /1G/.test(nm) ? "1G" : (/500M/.test(nm) ? "500M" : "100M");
+        var one = 0;
+        if ((SOHO.carrier || "") === "kt") {
+          if (tvLines > 0 && sp2 !== "100M") one += num(bKt.tv);
+          if (hasCctvAny) one += num(bKt.eyes);
+          if (telLines > 0) one += num(bKt.phone);
+          if (one > 0) { dName = "KT 결합 할인"; dMeta = "TV " + fmt(num(bKt.tv)) + " · CCTV " + fmt(num(bKt.eyes)) + " · 전화 " + fmt(num(bKt.phone)) + "원/월 (VAT 별도)"; }
+        } else if ((SOHO.carrier || "") === "sk") {
+          var tbl = (parts >= 3) ? (bSk.three || {}) : (bSk.two || {});
+          one += num(tbl[sp2]);
+          if (one > 0) { dName = "SK Smart Biz " + (parts >= 3 ? "3개" : "2개") + " 결합 할인"; dMeta = "인터넷 + TV·전화·CCTV " + parts + "개 결합 (VAT 별도)"; }
+        }
+        if (one > 0) perLine += x.qty * one;
+      });
+      if (perLine > 0) {
+        rows.push({ name: dName, meta: dMeta + " · 인터넷 " + inetSplit.total + "회선 기준", qty: 1, unit: -perLine });
+      }
+    }
+    /* ============================================================
+       2026-12-15 사용자 검증(브이원·이득온·LG U+ 가입신청서 대조) — 인전(인터넷+전화) 번들 할인 적용 규칙
+       · 인터넷은 소호 500M·1G만 (100M은 인전 번들 대상 아님)
+       · 전화는 AI전화·자유통화 정액형(월 5,000원 이상)만 — 일반형(070·2,000원)·고급형센트릭스·IPPBX 제외
+       · IPTV·CCTV로 2종·3종 결합이 붙으면 인전 -3,000원은 겹쳐 빼지 않습니다(위 lgBundleApplied)
+       → 일반형(070) 2대만 담으면 번들 할인 0원, 500M 2회선 + AI전화 2대면 -6,000원
+       ============================================================ */
+    var bundleInetQty = 0;
+    pickRowsOf("inet").forEach(function (x) {
+      if (sohoInetIsOffice(x.item)) return;
+      var nm = String((x.item && x.item.name) || "");
+      if (/100M/.test(nm)) return;                       /* 100M 제외 */
+      bundleInetQty += x.qty;
+    });
+    var bundleTelQty = 0;
+    pickRowsOf("phone").forEach(function (x) {
+      var pr = num(x.item && x.item.price);
+      if (pr < 5000) return;                             /* 일반형 2,000 · 센트릭스 3,000 · IPPBX 2,000 제외 */
+      bundleTelQty += x.qty;
+    });
+    var bundleSets = (isLgSoho && !lgBundleApplied.rate)
+      ? Math.min(bundleInetQty, bundleTelQty) : 0;
     if (bundleSets > 0) {
       rows.push({
         name: "인터넷+전화 결합(번들) 할인",
-        meta: "인터넷 " + inetSplit.soho + "회선 + 기업전화 " + telLines + "회선 · " + bundleSets + "세트 × 3,000원 (VAT 별도)",
+        meta: "인터넷 500M·1G " + bundleInetQty + "회선 + 정액형 전화(AI전화·자유통화) " + bundleTelQty +
+          "회선 · " + bundleSets + "세트 × 3,000원 (VAT 별도) · 일반형(070)·센트릭스 제외",
         qty: bundleSets,
         unit: -3000
       });
@@ -16255,7 +16446,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       supply: supply,
       vat: vat,
       total: total,
-      install: inetLines * num(CONFIG.soho.install.inet) + tvLines * num(CONFIG.soho.install.tv),
+      install: sohoInstallTotal(inetLines, tvLines),
       inetLines: inetLines,
       sohoInetLines: inetSplit.soho,
       officeInetLines: inetSplit.office,
@@ -16268,11 +16459,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     };
   }
 
+  /* LG U+ 소호 설치비(부가세 포함) — 인터넷만 36,300원
+     인터넷+TV를 함께 넣으면 인터넷 설치비가 34,100원(TV 동시 -2,200)으로 내려가고 TV는 대당 22,000원
+     → 1회선 + 1대 = 56,100원 (통신사 공식 설치비표 · 견적 엑셀 설치비 56,100원과 일치) */
+  function sohoInstallTotal(inetLines, tvLines) {
+    var ins = CONFIG.soho.install || {};
+    var inetOnly = num(ins.inet) || 36300;
+    var inetCombo = num(ins.inetTv != null ? ins.inetTv : 34100);
+    var tvUnit = num(ins.tv != null ? ins.tv : 22000);
+    var i = Math.max(0, num(inetLines)), t = Math.max(0, num(tvLines));
+    if (t > 0) return i * inetCombo + t * tvUnit;
+    return i * inetOnly;
+  }
+
   function installNote(d) {
     var s = "인터넷 " + (d.inetLines || 0) + "회선 + TV " + d.tvLines + "대 기준 예상 금액입니다.";
     if (d.tvOff) s += " TV는 포함되지 않았습니다.";
     if (d.phoneLines > 0) s += " 전화 " + d.phoneLines + "대도 함께 넣었습니다.";
-    if (d.phoneLines > 0 || SOHO.faxQty > 0 || SOHO.webfaxQty > 0) s += " 전화·팩스는 3년 약정 시 설치비가 면제됩니다.";
+    if ((SOHO.carrier || "lg") !== "lg") s += " KT·SK 소호의 TV·전화 단가는 상담에서 확정하며, 아래 IP-TV·기업전화 금액은 LG U+ 기준 참고 금액입니다.";
+    else if (d.tvLines > 0) s += " 인터넷과 TV를 함께 넣으면 인터넷 설치비가 2,200원 할인됩니다.";
+    if (d.phoneLines > 0 || SOHO.faxQty > 0 || SOHO.webfaxQty > 0) s += " 전화·팩스는 3년 약정 시 설치비가 면제됩니다(해지 시 대당 22,000원).";
+    s += " 주말·공휴일 설치는 25% 할증됩니다.";
     return s;
   }
 
@@ -16361,17 +16568,53 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         '<dl class="r-grand"><dt>월 청구 금액 (부가세 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
         '<div class="r-install">1회성 설치비 예상 <b>' + fmt(d.install) + "원</b> (부가세 포함)<br>" +
           esc(installNote(d)) + "</div>" +
-        ((SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none"))
+        ((!((SOHO.carrier || "lg") === "lg" && SOHO.cctvBrand === "s1" && num(SOHO.cctvQty) > 0) && (SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none")))
           ? '<div class="r-install" style="margin-top:6px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A">📹 <b>CCTV · 보안 상담</b>: ' +
               esc(SOHO_SEC_LABEL[SOHO.cctvBrand] || "에스원·캡스·텔레캅") +
               (SOHO.cctvQty > 0 ? (" · 카메라 <b>" + SOHO.cctvQty + "대</b>") : "") +
               " (현장 맞춤 견적 별도 안내)</div>"
           : "") +
         '<p class="r-note">' + esc(CONFIG.company.sohoNotice) + "</p>" +
+        '<div class="r-notice"><b>공지사항</b>' +
+          "<span>· 가입비 · 전화 설치비 · 무상지원 대금은 약정기간 내 해지 시 정상금액이 위약금으로 부과됩니다.</span>" +
+          "<span>· 전화 · 팩스 설치비는 3년 약정 시 면제됩니다 [해지 시 위약금 반환청구 대당 22,000원].</span>" +
+          "<span>· 청구방법을 지로로 변경하면 설치비가 정상 청구됩니다.</span>" +
+          "<span>· 약정기간 내 해지 시 정상요금이 위약금으로 일괄 청구됩니다.</span>" +
+          "<span>· 전화 · 팩스 번호에 대해 신규 지역번호 진행 시 채번 비용은 별도입니다.</span>" +
+          "<span>· 주말 · 공휴일 설치는 25% 할증됩니다.</span>" +
+        "</div>" +
       "</div>";
 
+    renderSohoBundleNote();
     renderSohoSales();
     if (isStaff() && $("staffArea") && !$("staffArea").hidden) syncLeadQuote();
+  }
+
+  /* 2026-12-15 · 소호 2·3종 결합 할인 · 설치비 면제 조건 (관리자 단가표 값에서 그립니다) */
+  function renderSohoBundleNote() {
+    var box = $("sohoBundleNote");
+    if (!box) return;
+    var b = sohoCfg().bundle || {};
+    var lg = b.lg || {}, kt = b.kt || {}, sk = b.sk || {};
+    var lgTwo = num((lg.two || {})["500M"]), lgThree500 = num((lg.three || {})["500M"]), lgThree1G = num((lg.three || {})["1G"]);
+    var skTwo = [num((sk.two || {})["100M"]), num((sk.two || {})["500M"]), num((sk.two || {})["1G"])].filter(function (v) { return v > 0; });
+    var skThree = [num((sk.three || {})["100M"]), num((sk.three || {})["500M"]), num((sk.three || {})["1G"])].filter(function (v) { return v > 0; });
+    function rng(a) { return a.length ? fmt(Math.min.apply(null, a)) + "~" + fmt(Math.max.apply(null, a)) + "원" : "상담"; }
+    box.innerHTML =
+      '<div class="bn-row"><span class="k">LG U+ 소호</span><p>' +
+        "2종 결합(인터넷 500M·1G + IPTV 또는 지능형CCTV) <em>-" + fmt(lgTwo) + "원</em> · " +
+        "3종 결합(인터넷 + CCTV + IPTV·인터넷전화) 500M <em>-" + fmt(lgThree500) + "원</em> / 1G <em>-" + fmt(lgThree1G) + "원</em>" +
+        "<small>100M은 결합 할인 대상이 아닙니다 · 인터넷(500M·1G)+AI전화·자유통화는 세트당 -3,000원(본사 정책, 일반형 070·센트릭스 제외) · TV를 함께 넣으면 U+tv 요금 할인 2,200원이 TV 단가에 이미 반영</small></p></div>" +
+      '<div class="bn-row"><span class="k">KT 소호</span><p>' +
+        "TV 결합 <em>-" + fmt(num(kt.tv)) + "원</em> · 지능형CCTV(GiGAeyes) <em>-" + fmt(num(kt.eyes)) + "원</em> · 인터넷전화 <em>-" + fmt(num(kt.phone)) + "원</em>" +
+        "<small>3년 약정 · 인터넷 100M은 TV 결합 할인 없음</small></p></div>" +
+      '<div class="bn-row"><span class="k">SK브로드밴드 Smart Biz</span><p>' +
+        "2개 결합 <em>-" + rng(skTwo) + "</em> · 3개 결합 <em>-" + rng(skThree) + "</em>" +
+        "<small>100M -3,300 / 500M -4,400 / 1G -5,500 (2개) · 3개는 -4,400 / -5,500 / -6,600</small></p></div>" +
+      '<div class="bn-row"><span class="k">설치비 면제 조건</span><p>' +
+        "<b>LG U+</b> 전화·팩스 설치비 3년 약정 시 면제(해지 시 대당 22,000원) · Wi-Fi 공유기·AI전화·자유통화는 인터넷 동시 가입 시 설치비 면제 · 지능형CCTV 3년 약정 설치비 면제(정상 94,600·126,500원 → 14,300원) · 인터넷만 36,300원 / 인터넷+TV 56,100원" +
+        "<small><b>KT</b> TV 동시 출동비 -4,000원 · 복수 인터넷 2번째 회선부터 -16,000원 · Wi-Fi 출동비(29,000원)는 인터넷 동시 설치 시 면제 · 오피스넷 모뎀 3년 약정 무료 (인터넷 36,000원 / 주말·야간 45,000원)</small>" +
+        "<small><b>SK</b> 오피스넷은 설치비 면제 · 소상공인은 인터넷 36,300원 / 인터넷+TV 56,100원 고객 부담 · 전화·팩스 6,600원/대 · 사업자용 1년 약정은 설치비 무료</small></p></div>";
   }
 
   function sohoSalesOut(d, support, net) {
@@ -16812,7 +17055,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       rows.push(qpDocRow("GIGA WIFI", "EA", num(C.sk.wifi[sp]) > 0 ? price(C.sk.wifi[sp]) : "", n, "공유기 기본 포함"));
     } else if (key === "kt") {
       var kt = C.kt;
-      var bulk = n >= 30;
+      var bulk = n >= 20;   /* 2026-12-15 · KT 추가 TV 10% 할인 기준은 20실 이상 (공식·타사 확인) */
       var ktTv = productTvName("kt", MULTI.grade);
       var ktCh = productTvCh("kt", MULTI.grade);
       rows.push(qpDocRow("인터넷", "회선", price(kt.inet), L, "속도: 500M"));
@@ -17101,6 +17344,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담</p>");
       notes.push("<p>** 구내 공사 필요 시 고객 협의 후 진행, 공사비 발생 시 고객 부담</p>");
       notes.push("<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>");
+      notes.push("<p>** 전화·팩스 설치비 3년 약정 면제 [해지 시 위약금 반환청구 대당 22,000원] · 신규 지역번호 채번 비용 별도</p>");
+      notes.push("<p>** 청구방법 지로 변경 시 설치비 정상 청구 · 가입비·전화 설치비·무상지원 대금은 약정기간 내 해지 시 정상금액이 위약금으로 부과됩니다.</p>");
+      notes.push("<p>** 주말·공휴일 설치는 25% 할증 (인터넷 45,000원 / 인터넷+TV 70,300원)</p>");
     } else if (key === "sk") {
       notes.push("<p>** 허브, 랜 포설 등 구내 공사 필요 시 고객 부담 · 구내 공사는 고객 협의 후 진행합니다.</p>");
     } else if (key === "kt") {
@@ -22362,8 +22608,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       pane: "multi", title: "다회선 · KT", carrier: "kt",
       fields: [
         ["multi.kt.inet", "인터넷 500M"], ["multi.kt.tvMain", "TV 라이트 주회선"], ["multi.kt.tvAdd", "TV 추가단말"],
-        ["multi.kt.tvAddBulk", "TV 추가단말 (30회선↑)"], ["multi.kt.stbMain", "셋탑 주회선"], ["multi.kt.stbAdd", "셋탑 추가"],
-        ["multi.kt.stbAddBulk", "셋탑 추가 (30회선↑)"], ["multi.kt.wifi", "Wi-Fi (실당)"],
+        ["multi.kt.tvAddBulk", "TV 추가단말 (20실↑)"], ["multi.kt.stbMain", "셋탑 주회선"], ["multi.kt.stbAdd", "셋탑 추가"],
+        ["multi.kt.stbAddBulk", "셋탑 추가 (20실↑)"], ["multi.kt.wifi", "Wi-Fi (실당)"],
         ["multi.kt.install.inet", "설치비 · 인터넷"], ["multi.kt.install.inetAdd", "설치비 · 인터넷 추가"],
         ["multi.kt.install.tvMain", "설치비 · TV 주"], ["multi.kt.install.tvAdd", "설치비 · TV 추가"]
       ]
@@ -22448,7 +22694,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     {
       pane: "soho", title: "소호 · 설치비 · 기업 수수료",
       fields: [
-        ["soho.install.inet", "설치비 · 인터넷 회선"], ["soho.install.tv", "설치비 · TV 대"],
+        ["soho.install.inet", "설치비 · 인터넷만 (회선)"], ["soho.install.inetTv", "설치비 · 인터넷(TV 동시 · 회선)"], ["soho.install.tv", "설치비 · TV 대"],
         ["sales.soho.commission", "소호·기업 오피스넷 수수료 (건당 · 0이면 미정)"]
       ]
     },
@@ -29593,7 +29839,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T13:10:00+09:00";
+  var BUILD_VERSION = "2026-12-15T14:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -29890,7 +30136,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     kt: {
       wifi: "객실 Wi-Fi 실당 월 1,100원",
       wifiFee: "다회선 전용 · 인터넷 1회선당 TV 8대(1:8)",
-      stb: "기본 셋탑 포함 · 4K 추가 실당 1,100원(30회선↑ 550원)",
+      stb: "기본 셋탑 포함 · 4K 추가 실당 1,100원(20실↑ 550원)",
       stbNote: "지니 TV 베이직·라이트·에센스 (단체형)",
       install: "설치비 회선·현장 조건 별도",
       feat: "숙박·고시원·오피스텔·병원 등 전 업종 기업 다회선 · 단체형 TV"
@@ -30038,7 +30284,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     safe: { "100M": "안심보상인터넷 100M", "500M": "안심보상인터넷 500M", "1G": "안심보상인터넷 1G" },
     tv: "TV UHD 실속형",
     cctv: "CCTV 에스원 안심",
-    install: "인터넷·인+전 36,300원 / 인+TV 56,100원 (주말·공휴일 45,400 / 59,200원)"
+    install: "인터넷만 36,300원 · 인터넷+TV 동시 56,100원(인터넷 34,100 + TV 22,000 · TV 동시 가입 시 인터넷 설치비 2,200원 할인) · 주말·공휴일 25% 할증 45,000 / 70,300원"
   };
   var SK_SOHO_NAME = {
     general: { "100M": "든든 광랜 100M", "500M": "든든 기가라이트 500M", "1G": "든든 기가 1G" },
@@ -30073,14 +30319,32 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return num(row[speed]);
   }
 
-  /* 결합 총액 = 인터넷(일반) + 070 전화 + TV + CCTV */
+  /* ============================================================
+     2026-12-15 · 소호 2·3종 결합 할인 (통신사 공식 요금표)
+     · 2종 = 인터넷(500M·1G) + IPTV 또는 지능형CCTV  → -5,500원/월
+     · 3종 = 인터넷 + 지능형CCTV + (IPTV 또는 인터넷전화) → 500M -6,600 / 1G -8,800원/월
+     · 100M은 공식 결합 할인 대상이 아닙니다.
+     ============================================================ */
+  function sohoLgBundleDiscount(speed, hasTv, hasPhone, hasCctv) {
+    var b = (sohoCfg().bundle || {}).lg || {};
+    var two = num((b.two || {})[speed]);
+    var three = num((b.three || {})[speed]);
+    if (hasCctv && (hasTv || hasPhone) && three > 0) return { rate: three, kind: "3종 결합" };
+    if ((hasTv || hasCctv) && two > 0) return { rate: two, kind: "2종 결합" };
+    return { rate: 0, kind: "" };
+  }
+
+  /* 결합 총액 = 인터넷(일반) + 070 전화 + TV + CCTV − LG 2·3종 결합 할인 */
   function sohoBundlePrice(sel) {
     var c = sohoCfg();
+    var hasPhone = !!(sel.phone && sel.phone !== "없음");
+    var hasTv = !!(sel.tv && sel.tv !== "없음");
     var total = num(c.general && c.general[sel.speed]);
-    if (sel.phone && sel.phone !== "없음") total += num(c.phone && c.phone[sel.phone]);
-    if (sel.tv && sel.tv !== "없음") total += num(c.tv && c.tv[sel.tv]);
+    if (hasPhone) total += num(c.phone && c.phone[sel.phone]);
+    if (hasTv) total += num(c.tv && c.tv[sel.tv]);
     if (sel.cctv) total += num(c.cctv);
-    return total;
+    total -= sohoLgBundleDiscount(sel.speed, hasTv, hasPhone, !!sel.cctv).rate;
+    return Math.max(0, total);
   }
 
   /* 기업 오피스넷 3사 월 요금 */
@@ -30127,12 +30391,31 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       out.push({
         key: "lg", name: "LG U+", product: "U+ 소호 인터넷 결합",
         price: sohoBundlePrice(SOHO_VIEW),
-        note: ("인터넷 " + SOHO_VIEW.speed + " + " +
+        note: (("인터넷 " + SOHO_VIEW.speed + " + " +
           (SOHO_VIEW.phone === "없음" ? "" : "070 " + SOHO_VIEW.phone + " + ") +
-          (SOHO_VIEW.tv === "없음" ? "" : SOHO_VIEW.tv)).replace(/ \+ $/, "")
+          (SOHO_VIEW.tv === "없음" ? "" : SOHO_VIEW.tv)).replace(/ \+ $/, "")) +
+          (function () {
+            var bd = sohoLgBundleDiscount(SOHO_VIEW.speed, SOHO_VIEW.tv !== "없음", SOHO_VIEW.phone !== "없음", !!SOHO_VIEW.cctv);
+            return bd.rate ? " · " + bd.kind + " -" + fmt(bd.rate) + "원 반영" : "";
+          })()
       });
-      out.push({ key: "kt", name: "KT", product: "KT 소호성공팩", price: 0, note: "결합 상품은 상담으로 확정" });
-      out.push({ key: "sk", name: "SK브로드밴드", product: "SKB 소호 인터넷", price: 0, note: "결합 상품은 상담으로 확정" });
+      var kb = (sohoCfg().bundle || {}).kt || {};
+      var sb = (sohoCfg().bundle || {}).sk || {};
+      var spd = SOHO_VIEW.speed;
+      out.push({
+        key: "kt", name: "KT", product: "KT 소호성공팩 (TV·전화 결합)",
+        price: 0,
+        note: "결합 시 인터넷 TV -" + fmt(num(kb.tv)) + " · CCTV(GiGAeyes) -" + fmt(num(kb.eyes)) + " · 전화 -" + fmt(num(kb.phone)) + "원/월(별도) · 상담 확정"
+      });
+      var skTwo = num(((sb.two || {})[spd]));
+      var skThree = num(((sb.three || {})[spd]));
+      out.push({
+        key: "sk", name: "SK브로드밴드", product: "SKB Smart Biz 결합",
+        price: 0,
+        note: (skTwo || skThree)
+          ? ("2개 결합 -" + fmt(skTwo) + " · 3개 결합 -" + fmt(skThree) + "원/월(별도) · 상담 확정")
+          : "결합 상품은 상담으로 확정"
+      });
       return out;
     }
     var modeLabel = (SOHO_VIEW.mode === "safe") ? " 안심보상" : (SOHO_VIEW.mode === "pay" ? " 결제안심" : "");
@@ -34965,7 +35248,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var biz = m.lgBiz || {};
     add("lg", "· LG U+ 기업 다회선 — 인터넷 500M " + won(num(biz.inet500)) + "/회선 · IPTV " + won(num(biz.iptv)) + "/실 · L2 층장비 " + won(num(biz.l2)) + "/대 (인터넷 회선 2개당 1대 · 24포트) · 4K 셋탑 " + won(num(biz.stb4k)) + "/실 (부가세 별도)");
     var kt = m.kt || {};
-    add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "/회선 · TV 메인 " + won(num(kt.tvMain)) + "/실 · 추가 " + won(num(kt.tvAdd)) + "/실 (30회선↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + " · 객실 Wi-Fi " + won(num(kt.wifi)) + "/실");
+    add("kt", "· KT 다회선 — 인터넷 500M " + won(num(kt.inet)) + "/회선 · TV 메인 " + won(num(kt.tvMain)) + "/실 · 추가 " + won(num(kt.tvAdd)) + "/실 (20실↑ " + won(num(kt.tvAddBulk)) + ") · 셋탑 " + won(num(kt.stbMain)) + " · 객실 Wi-Fi " + won(num(kt.wifi)) + "/실");
     var sk = m.sk || {};
     add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)));
     var sky = m.sky || {};
