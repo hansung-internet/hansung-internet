@@ -889,6 +889,7 @@ input[type="range"]::-moz-range-thumb{
 .pick-body b{display:block;font-size:12.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
 .pick-body small{display:block;margin-top:1px;font-size:10.4px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
 .pick-price{flex:0 0 auto;font-family:var(--font-num);font-size:11.6px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.pick-price[data-multi="true"]{color:var(--brand);font-weight:900}
 .pick-stepper{justify-self:end;background:var(--surface)}
 .pick-unit{font-family:var(--font-body);font-size:10.4px;font-weight:700;color:var(--muted);margin:0 1px}
 .pick-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
@@ -15719,14 +15720,49 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var q = 0, vat = 0;
     pickRowsOf(kind).forEach(function (x) {
       q += x.qty;
-      if (kind === "tv") {
-        vat += pickUnitVat("tv", x.item, 1);
-        if (x.qty > 1) vat += pickUnitVat("tv", x.item, 2) * (x.qty - 1);
-      } else {
-        vat += pickUnitVat(kind, x.item) * x.qty;
-      }
+      vat += pickRowVat(kind, x.item, x.qty);
     });
     return { qty: q, vat: vat };
+  }
+
+  /* ============================================================
+     행 오른쪽 금액 — 수량이 올라갈 때마다 그 행의 합산 금액도 함께 올라갑니다 (2026-12-15 이한성 요청)
+     · “금액을 올라가게해야해 / 갯수가 올라갈때마다..”
+     · 0대  : 안내용 1대 단가 그대로 (TV는 “주회선 / 부회선” 두 금액)
+     · 1대  : 1대 금액
+     · 2대~ : 그 행의 실제 합산 금액(부가세 포함) — pickTotal·견적서와 같은 계산 한 곳(pickRowVat)을 씁니다
+     · IP-TV는 첫 1대가 주회선(main), 나머지는 부회선(sub) 단가입니다. 셋탑박스는 별도 상품이라 여기 안 들어갑니다.
+     ============================================================ */
+  function pickRowVat(kind, it, q) {
+    q = Math.max(0, Math.round(num(q)));
+    if (q <= 0) return 0;
+    if (kind === "tv") {
+      return pickUnitVat("tv", it, 1) + (q > 1 ? pickUnitVat("tv", it, 2) * (q - 1) : 0);
+    }
+    return pickUnitVat(kind, it) * q;
+  }
+
+  function pickRowPriceBase(kind, it) {
+    return (kind === "tv" && num(it.sub) !== num(it.main))
+      ? (optPrice({ price: it.main }) + " / 부 " + optPrice({ price: it.sub }))
+      : optPrice(it);
+  }
+
+  function pickRowPriceText(kind, it, q) {
+    var n = Math.max(0, Math.round(num(q)));
+    if (!it) return "";
+    if (n <= 0) return pickRowPriceBase(kind, it);
+    return fmt(pickRowVat(kind, it, n)) + "원";
+  }
+
+  function pickRowPriceTitle(kind, it, q) {
+    var n = Math.max(0, Math.round(num(q)));
+    if (!it || n <= 0) return "";
+    if (kind === "tv") {
+      if (n <= 1) return "1대(주회선) " + fmt(pickUnitVat("tv", it, 1)) + "원 (부가세 포함)";
+      return "주회선 1대 " + fmt(pickUnitVat("tv", it, 1)) + "원 + 부회선 " + (n - 1) + "대 × " + fmt(pickUnitVat("tv", it, 2)) + "원 = " + fmt(pickRowVat("tv", it, n)) + "원 (부가세 포함)";
+    }
+    return n + PICK_UNIT[kind] + " × " + fmt(pickUnitVat(kind, it)) + "원 = " + fmt(pickRowVat(kind, it, n)) + "원 (부가세 포함)";
   }
 
   /* ============================================================
@@ -15821,7 +15857,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     st.appendChild(out);
     st.appendChild(unit);
     st.appendChild(inc);
-    EXTRA_PC_UI = { row: row, pick: pick, dec: dec, out: out, inc: inc };
+    EXTRA_PC_UI = { row: row, pick: pick, dec: dec, out: out, inc: inc, price: row.querySelector(".pick-price"), unit: info.vat, label: info.label };
     syncExtraPcRow();
   }
 
@@ -15833,6 +15869,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     EXTRA_PC_UI.out.textContent = String(q);
     EXTRA_PC_UI.dec.disabled = (q <= 0);
     EXTRA_PC_UI.inc.disabled = (q >= EXTRA_PC_MAX);
+    /* 수량이 올라가면 오른쪽 금액도 그 행의 합산 금액으로 함께 올라갑니다 */
+    if (EXTRA_PC_UI.price) {
+      var u = num(EXTRA_PC_UI.unit);
+      EXTRA_PC_UI.price.textContent = fmt(u * Math.max(1, q)) + "원";
+      EXTRA_PC_UI.price.setAttribute("title", (q > 0 ? q : 1) + "대 × " + fmt(u) + "원 = " + fmt(u * Math.max(1, q)) + "원 (부가세 포함)");
+      EXTRA_PC_UI.price.setAttribute("data-multi", q >= 2 ? "true" : "false");
+    }
   }
 
   function pickBoxId(kind) {
@@ -15863,9 +15906,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (!it) return;
       if (kind === "tv" && it.off) return;                 /* '사용 안 함' 자리는 행을 만들지 않습니다 */
       if (kind === "phone" && num(it.price) <= 0) return;
-      var priceHtml = (kind === "tv" && num(it.sub) !== num(it.main))
-        ? (optPrice({ price: it.main }) + " / 부 " + optPrice({ price: it.sub }))
-        : optPrice(it);
+      var priceHtml = pickRowPriceBase(kind, it);
       var row = document.createElement("div");
       row.className = "pick-row";
       row.setAttribute("data-pick-row", String(i));
@@ -15902,12 +15943,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       st.appendChild(out);
       st.appendChild(unit);
       st.appendChild(inc);
-      PICK_UI[kind][i] = { row: row, pick: pick, dec: dec, out: out, inc: inc };
+      PICK_UI[kind][i] = { row: row, pick: pick, dec: dec, out: out, inc: inc, price: row.querySelector(".pick-price") };
     });
     syncPickRows(kind);
   }
 
   function syncPickRows(kind) {
+    var list = pickListOf(kind);
     Object.keys(PICK_UI[kind] || {}).forEach(function (k) {
       var u = PICK_UI[kind][k];
       var q = pickQtyOf(kind, k);
@@ -15916,6 +15958,14 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       u.out.textContent = String(q);
       u.dec.disabled = (q <= 0);
       u.inc.disabled = (q >= PICK_MAX[kind]);
+      /* 수량이 바뀔 때마다 행 오른쪽 금액도 그 자리에서 함께 올라가고 내려갑니다 */
+      if (u.price) {
+        var it = list[Number(k)];
+        u.price.textContent = pickRowPriceText(kind, it, q);
+        var ttl = pickRowPriceTitle(kind, it, q);
+        if (ttl) u.price.setAttribute("title", ttl); else u.price.removeAttribute("title");
+        u.price.setAttribute("data-multi", q >= 2 ? "true" : "false");
+      }
     });
     var sumEl = $(kind + "Sum"), resetEl = $(kind + "Reset");
     var t = pickTotal(kind);
@@ -29842,7 +29892,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T15:20:00+09:00";
+  var BUILD_VERSION = "2026-12-15T15:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
