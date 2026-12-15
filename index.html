@@ -9773,7 +9773,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 13,
+    version: 14,
     access: {
       salesPinHash: "111021112",
       /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
@@ -9886,7 +9886,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         fax: 2000,
         wifi: 0,
         cctv: { name: "SK쉴더스(ADT캡스)", main: 0, sub: 0 },
-        install: { inet: 36300, inetTv: 56100, inetAdd: 36300, tvAdd: 17600, phone: 6600, office: 0 }
+        install: { inet: 36300, inetTv: 56100, inetAdd: 36300, tvAdd: 17600, phone: 6600, fax: 6600, office: 0 }
       },
       /* 2026-12-15 공식·타사 전수 대조 — KT 소상공인 요금표(23,100/34,100/38,500) · 결제안심 100M 25,300
          (기존 22,000/33,000은 KT 가정용 요금표였다) · 결합가(bundle)는 TV 결합 인터넷 요금 그대로 */
@@ -9913,7 +9913,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         fax: 2000,
         wifi: 0,
         cctv: { name: "KT GiGAeyes i-view", main: 12000, sub: 10000 },
-        install: { inet: 36000, inetTv: 32000, inetAdd: 20000, tvAdd: 22000, phone: 11000, office: 36000 }
+        /* 2026-12-15 KT 공식 출동비 표(shop.kt.com · ktmarket · homelan 대조)
+           · 인터넷 36,000 / 인터넷+TV 동시 = 인터넷 32,000 + 기본 셋톱 24,200 = 56,200
+           · 2번째 셋톱부터 15,400 · 전화(센트릭스) 11,000 · 팩스 32,000 · 복수 인터넷 2번째부터 20,000(-16,000)
+           · 오피스넷 36,000원(면제 없음 · 주말·공휴일·야간 45,000) */
+        install: { inet: 36000, inetTv: 56200, inetAdd: 20000, tvAdd: 15400, tvFirst: 24200, phone: 11000, fax: 32000, office: 36000 }
       },
       /* 070 전화 · AI전화는 3년 약정가 7,700원 (8,800은 2년 약정가) */
       phone: { "일반형": 2200, "고급형": 3300, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 7700 },
@@ -10023,6 +10027,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         { name: "오피스넷 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", price: 55000 }
       ],
       payRouter: 3000,
+      /* 2026-12-15 이한성 "기가 L2는 넣어줘" — LG U+ 오피스넷 장비 임대료(기가L2 · L2 스위치)
+         · 실제 LG 견적서(2026-12-15): 오피스넷_500M 유동 40,000 + 고정 45,000 + 기가L2 5,000 = 90,000 (VAT 별도 · 부가세 포함 99,000)
+         · 3년 약정 5,000원(VAT 별도) / 4·5년 약정은 0원 · 오피스넷 회선에만 붙고 소호 일반 회선에는 붙지 않습니다 */
+      gigaL2: 5000,
       /* 2026-12-15 · LG U+ SOHO 견적 엑셀(견적서-1) IP-TV 주/부 단가
          주 1대 = 채널요금 + UHD4 셋탑 4,000 → 실속 16,000 · 기본 17,000 · 프리미엄 19,000 (VAT 별도)
          부 추가대 = 부 채널요금 + UHD4 셋탑 4,000 → 실속 11,000 · 기본 11,500 · 프리미엄 12,500 (VAT 별도) */
@@ -10079,7 +10087,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         note: "4K4 셋탑 기본 포함 · 실당 월 2,200원 (부가세 포함). 3년 약정 시 GIGA Wi-Fi 무상. 약정 이내 해지 시 위약금·셋탑 반환 조건 확인.",
         prepay: [],
         prepayNote: "LG U+ 엑셀 기준 미운용",
-        sohoInstall: "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준)",
+        sohoInstall: "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준) · 오피스넷 회선은 3년 약정 시 설치비 면제(정상 110,000원)",
         sohoSupport: "SOHO 지원금은 엑셀에 명시 없음 · 현장 조건 협의"
       },
       sk: {
@@ -10357,6 +10365,25 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (getPath(s, "soho.install.inetTv") == null) setPath(s, "soho.install.inetTv", 34100);
       swapText("sales.kt.note", "500M·라이트·HD 셋탑 3년 약정. 30회선 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).", DEFAULTS.sales.kt.note);
       s.version = 13;
+    }
+    /* v14 (2026-12-15 이한성 "기가 L2는 넣어줘" + "설치비관련은 모든 사이트를 확인해서 수정해")
+       · LG U+ 오피스넷 기기L2 임대료 5,000원(VAT 별도) 신설 — 오피스넷 회선에만 붙습니다
+       · LG 오피스넷 설치비 : 36,300(소호 값) → 0원 (3년 약정 시 정상 110,000원 면제)
+       · KT 소호 설치비 정본 : 인터넷+TV 56,200(인터넷 32,000 + 셋톱 24,200) · 2번째 셋톱부터 15,400 · 팩스 32,000
+       · SK 소호 팩스 설치비 6,600원 추가 */
+    if (num(s.version) < 14) {
+      var oldN14 = function (path, oldV, newV) {
+        if (num(getPath(s, path)) === Number(oldV)) setPath(s, path, newV);
+      };
+      if (!s.soho) s.soho = {};
+      if (s.soho.gigaL2 == null) s.soho.gigaL2 = 5000;
+      if (getPath(s, "sohoCompare.kt.install.fax") == null) setPath(s, "sohoCompare.kt.install.fax", 32000);
+      if (getPath(s, "sohoCompare.kt.install.tvFirst") == null) setPath(s, "sohoCompare.kt.install.tvFirst", 24200);
+      oldN14("sohoCompare.kt.install.inetTv", 32000, 56200);
+      oldN14("sohoCompare.kt.install.tvAdd", 22000, 15400);
+      if (getPath(s, "sohoCompare.sk.install.fax") == null) setPath(s, "sohoCompare.sk.install.fax", 6600);
+      swapText("sales.lg.sohoInstall", "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준)", "인터넷 회선당 36,300원 · TV 대당 22,000원 (부가세 포함, 1회성 · 본사 기준) · 오피스넷 회선은 3년 약정 시 설치비 면제(정상 110,000원)");
+      s.version = 14;
     }
     return s;
   }
@@ -16139,11 +16166,22 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (t.qty > 0) {
         sumText = "선택 " + t.qty + PICK_UNIT[kind];
         /* 인터넷은 소호·오피스넷을 함께 담으므로, 어느 쪽에서 몇 회선이 담겼는지 풀어 보여 줍니다 */
+        var l2Add = 0;
         if (kind === "inet" && sohoVerOf() !== "single") {
           var sp = sohoInetSplitNow();
           sumText += " (소호 " + sp.soho + " · 오피스넷 " + sp.office + ")";
+          /* 2026-12-15 · LG U+ 오피스넷 기기L2 임대료도 이 합계에 함께 넣어 계산기와 숫자가 어긋나지 않게
+             — 기기L2는 회선(유동IP)당 1대라서 고정IP 부가서비스는 세지 않습니다 */
+          if ((SOHO.carrier || "lg") === "lg") {
+            var officeFlowLines = 0;
+            pickRowsOf("inet").forEach(function (x) {
+              if (/고정IP/.test(String((x.item && x.item.name) || ""))) return;
+              if (sohoInetIsOffice(x.item)) officeFlowLines += x.qty;
+            });
+            if (officeFlowLines > 0) l2Add = officeL2Price("lg", officeFlowLines);
+          }
         }
-        sumText += " · 월 " + fmt(t.vat) + "원 (부가세 포함)";
+        sumText += " · 월 " + fmt(t.vat + l2Add) + "원 (부가세 포함)" + (l2Add > 0 ? " · 기기L2 " + fmt(l2Add) + "원 포함" : "");
       }
       sumEl.textContent = t.qty > 0 ? sumText : (PICK_HINT[kind] + " · 필요한 상품만 체크하세요");
     }
@@ -16488,6 +16526,23 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (sohoInetIsOffice(x.item)) inetSplit.office += x.qty; else inetSplit.soho += x.qty;
     });
     if (pairAdded) inetSplit.office += pairAdded;
+    /* ============================================================
+       2026-12-15 이한성 "기가 L2는 넣어줘"
+       · LG U+ 오피스넷은 오피스넷 회선마다 기기L2(L2 스위치) 임대료가 따로 붙습니다.
+         실제 견적서(2026-12-15): 오피스넷_500M 유동 40,000 + 고정 45,000 + 기가L2 5,000 = 90,000 (VAT 별도)
+         → 고객 표시는 부가세 포함 5,500원
+       · 소호(SOHO) 일반 회선만 담았을 때는 붙지 않습니다(오피스넷 회선 여부에만 연동)
+       · 아무것도 안 고른 0원 상태에서는 행 자체가 생기지 않습니다
+       ============================================================ */
+    var gigaL2Unit = num(CONFIG.soho.gigaL2 != null ? CONFIG.soho.gigaL2 : 5000);
+    if ((SOHO.carrier || "lg") === "lg" && inetSplit.office > 0 && gigaL2Unit > 0) {
+      rows.push({
+        name: "장비 임대료 · 기가L2",
+        meta: "LG U+ 오피스넷 3년 약정 · L2 스위치 회선당 1대 (VAT 별도 " + fmt(gigaL2Unit) + "원)",
+        qty: inetSplit.office,
+        unit: gigaL2Unit
+      });
+    }
     /* PC 추가접속(추가단말) — 오피스넷은 PC 무제한이라 없습니다 */
     if (extraPcShown() && extraPcQty() > 0 && inetSplit.soho > 0) {
       var ep = extraPcInfo();
@@ -16733,13 +16788,16 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
   /* LG U+ 소호 설치비(부가세 포함) — 인터넷만 36,300원
      인터넷+TV를 함께 넣으면 인터넷 설치비가 34,100원(TV 동시 -2,200)으로 내려가고 TV는 대당 22,000원
-     → 1회선 + 1대 = 56,100원 (통신사 공식 설치비표 · 견적 엑셀 설치비 56,100원과 일치) */
+     → 1회선 + 1대 = 56,100원 (통신사 공식 설치비표 · 견적 엑셀 설치비 56,100원과 일치)
+     2026-12-15 이한성 — LG U+ 오피스넷은 3년 약정 시 가입설치비(정상 110,000원 · VAT 포함)가
+     면제되므로 오피스넷 회선은 0원입니다. 설치비는 소호(SOHO) 회선에만 붙습니다. */
   function sohoInstallTotal(inetLines, tvLines, phoneLines, officeLines) {
     var i = Math.max(0, num(inetLines)), t = Math.max(0, num(tvLines)), p = Math.max(0, num(phoneLines));
     var ofc = Math.min(i, Math.max(0, num(officeLines)));
     /* 2026-12-15 · KT·SK 소호는 통신사 공식 설치비표를 씁니다 (부가세 포함)
-       · KT : 인터넷 36,000 / 인터넷+TV 32,000(TV 동시 -4,000) / 추가 회선 20,000(2번째부터 -16,000)
-              추가 TV 22,000 / 전화 11,000
+       · KT : 인터넷 36,000 / 인터넷+TV 동시 56,200(인터넷 32,000 + 기본 셋톱 24,200)
+              추가 회선 20,000(2번째부터 -16,000) / 2번째 셋톱부터 15,400 / 전화 11,000 / 팩스 32,000
+              (출처: shop.kt.com·ktmarket 출동비 표 · KT Enterprise 오피스넷 출동비 36,000원)
        · SK : 인터넷 36,300 / 인터넷+TV 56,100 / 추가 TV 17,600 / 전화·팩스 6,600 */
     var cp = SOHO.carrier || "lg";
     if (cp === "kt" || cp === "sk") {
@@ -16748,17 +16806,22 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var base = (sohoN > 0)
         ? ((t > 0 ? num(ci.inetTv != null ? ci.inetTv : ci.inet) : num(ci.inet)) + Math.max(0, sohoN - 1) * num(ci.inetAdd))
         : 0;
-      /* 기업 오피스넷 회선 설치비 — SK는 면제(0원), KT는 36,000원 (관리자 요금표에서 수정) */
+      /* 기업 오피스넷 회선 설치비 — SK는 3년 약정 시 면제(0원), KT는 36,000원 (관리자 요금표에서 수정) */
       base += ofc * num(ci.office != null ? ci.office : ((cp === "sk") ? 0 : num(ci.inet)));
       base += Math.max(0, t - 1) * num(ci.tvAdd) + p * num(ci.phone);
+      /* 오피스넷 회선만 있고 TV를 함께 넣은 경우 — 첫 셋톱 설치비(24,200)가 빠지지 않게 */
+      if (t > 0 && sohoN <= 0) base += num(ci.tvFirst != null ? ci.tvFirst : 24200);
+      /* 팩스 설치비 — KT 32,000 / SK 6,600 (대당 · LG는 3년 약정 면제라 0원) */
+      if (num(SOHO.faxQty) > 0) base += num(SOHO.faxQty) * num(ci.fax);
       return base;
     }
     var ins = CONFIG.soho.install || {};
     var inetOnly = num(ins.inet) || 36300;
     var inetCombo = num(ins.inetTv != null ? ins.inetTv : 34100);
     var tvUnit = num(ins.tv != null ? ins.tv : 22000);
-    if (t > 0) return i * inetCombo + t * tvUnit;
-    return i * inetOnly;
+    var lgSohoLines = Math.max(0, i - ofc);      /* 오피스넷 회선은 3년 약정 시 설치비 면제 */
+    if (t > 0) return lgSohoLines * inetCombo + t * tvUnit;
+    return lgSohoLines * inetOnly;
   }
 
   /* 2026-12-15 · 통신사별 견적서 안내문 — KT·SK 견적서에 'LG U+' 문구가 나가지 않게 */
@@ -16776,9 +16839,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var s = "인터넷 " + (d.inetLines || 0) + "회선 + TV " + d.tvLines + "대 기준 예상 금액입니다.";
     if (d.tvOff) s += " TV는 포함되지 않았습니다.";
     if (d.phoneLines > 0) s += " 전화 " + d.phoneLines + "대도 함께 넣었습니다.";
-    if ((SOHO.carrier || "lg") === "kt") s += " KT 기준: 인터넷 36,000원 · 인터넷+TV 동시 32,000원(TV 출동비 -4,000) · 추가 TV 22,000원 · 전화 11,000원. 주말·야간은 45,000원입니다.";
+    if ((SOHO.carrier || "lg") === "kt") s += " KT 기준: 인터넷 36,000원 · 인터넷+TV 동시 56,200원(인터넷 32,000 + 기본 셋톱 24,200) · 2번째 셋톱부터 15,400원 · 전화 11,000원 · 팩스 32,000원. 주말·공휴일·야간은 45,000원입니다.";
     else if ((SOHO.carrier || "lg") === "sk") s += " SK 기준: 인터넷 36,300원 · 인터넷+TV 동시 56,100원 · 추가 TV 17,600원 · 전화·팩스 6,600원/대 (소상공인은 설치비 면제 없음).";
     else if (d.tvLines > 0) s += " 인터넷과 TV를 함께 넣으면 인터넷 설치비가 2,200원 할인됩니다.";
+    if ((SOHO.carrier || "lg") === "lg" && num(d.officeInetLines) > 0) s += " LG U+ 오피스넷 회선은 3년 약정 시 가입설치비(정상 110,000원)가 면제됩니다.";
     if ((SOHO.carrier || "lg") === "lg" && (d.phoneLines > 0 || SOHO.faxQty > 0 || SOHO.webfaxQty > 0)) s += " 전화·팩스는 3년 약정 시 설치비가 면제됩니다(해지 시 대당 22,000원).";
     s += " 주말·공휴일 설치는 25% 할증됩니다.";
     return s;
@@ -16887,7 +16951,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         '<div class="r-head"><span>품목 / 수량 · 단가</span><span>월 제안가</span></div>' +
         (rowsHtml || '<p class="r-empty">상품을 선택해 주세요</p>') +
         '<dl class="r-grand"><dt>월 청구 금액 (부가세 포함)</dt><dd>' + fmt(d.total) + "</dd></dl>" +
-        '<div class="r-install">1회성 설치비 예상 <b>' + fmt(d.install) + "원</b> (부가세 포함)<br>" +
+        '<div class="r-install">1회성 설치비 예상 <b>' + fmt(d.install) + "원</b> (부가세 포함)" +
+          (d.install === 0 && ((SOHO.carrier || "lg") === "lg" && num(d.officeInetLines) > 0)
+            ? " · 오피스넷 3년 약정 면제" : (d.install === 0 ? " · 설치비 없음" : "")) + "<br>" +
           esc(installNote(d)) + "</div>" +
         ((!((SOHO.carrier || "lg") === "lg" && SOHO.cctvBrand === "s1" && num(SOHO.cctvQty) > 0) && (SOHO.cctvQty > 0 || (SOHO.cctvBrand && SOHO.cctvBrand !== "none")))
           ? '<div class="r-install" style="margin-top:6px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A">📹 <b>CCTV · 보안 상담</b>: ' +
@@ -16933,9 +16999,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         "2개 결합 <em>-" + rng(skTwo) + "</em> · 3개 결합 <em>-" + rng(skThree) + "</em>" +
         "<small>100M -3,300 / 500M -4,400 / 1G -5,500 (2개) · 3개는 -4,400 / -5,500 / -6,600</small></p></div>" +
       '<div class="bn-row"><span class="k">설치비 면제 조건</span><p>' +
-        "<b>LG U+</b> 전화·팩스 설치비 3년 약정 시 면제(해지 시 대당 22,000원) · Wi-Fi 공유기·AI전화·자유통화는 인터넷 동시 가입 시 설치비 면제 · 지능형CCTV 3년 약정 설치비 면제(정상 94,600·126,500원 → 14,300원) · 인터넷만 36,300원 / 인터넷+TV 56,100원" +
-        "<small><b>KT</b> TV 동시 출동비 -4,000원 · 복수 인터넷 2번째 회선부터 -16,000원 · Wi-Fi 출동비(29,000원)는 인터넷 동시 설치 시 면제 · 오피스넷 모뎀 3년 약정 무료 (인터넷 36,000원 / 주말·야간 45,000원)</small>" +
-        "<small><b>SK</b> 오피스넷은 설치비 면제 · 소상공인은 인터넷 36,300원 / 인터넷+TV 56,100원 고객 부담 · 전화·팩스 6,600원/대 · 사업자용 1년 약정은 설치비 무료</small></p></div>";
+        "<b>LG U+</b> <b>오피스넷은 3년 약정 시 가입설치비 면제(정상 110,000원)</b> · 기기L2 임대료 5,000원(VAT 별도 · 부가세 포함 5,500원) · 전화·팩스 설치비 3년 약정 시 면제(해지 시 대당 22,000원) · Wi-Fi 공유기·AI전화·자유통화는 인터넷 동시 가입 시 설치비 면제 · 지능형CCTV 3년 약정 설치비 면제(정상 94,600·126,500원 → 14,300원) · 소호 인터넷만 36,300원 / 인터넷+TV 56,100원" +
+        "<small><b>KT</b> 오피스넷 출동비 회선당 36,000원(면제 없음 · 주말·공휴일·야간 45,000원) · 소상공인 인터넷 36,000원 / 인터넷+TV 56,200원(인터넷 32,000 + 셋톱 24,200) / 2번째 셋톱부터 15,400원 / 전화 11,000원 / 팩스 32,000원 · 복수 인터넷 2번째 회선부터 -16,000원 · Wi-Fi 출동비(29,000원)는 인터넷 동시 설치 시 면제 · 오피스넷 모뎀 3년 약정 무료</small>" +
+        "<small><b>SK</b> 오피스넷(기가비즈/Biz인터넷)은 3년 이상 약정 시 가입설치비 110,000원 면제 · 소상공인은 인터넷 36,300원 / 인터넷+TV 56,100원 고객 부담 · 추가 TV 17,600원 · 전화·팩스 6,600원/대 · 사업자용 1년 약정은 설치비 무료</small></p></div>";
   }
 
   function sohoSalesOut(d, support, net) {
@@ -17225,7 +17291,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       install: null,
       installVat: "",
       consult: false,
-      note: "기업 오피스넷은 3년 약정 기준이며, 구내 공사·배선은 현장 확인 후 별도입니다."
+      note: "기업 오피스넷은 3년 약정 기준이며, 구내 공사·배선은 현장 확인 후 별도입니다." +
+        (key === "lg"
+          ? " LG U+ 오피스넷은 3년 약정 시 가입설치비(정상 110,000원)가 면제됩니다(약정 기간 내 해지 시 반환)."
+          : (key === "sk"
+            ? " SK브로드밴드 오피스넷(기가비즈)은 3년 이상 약정 시 가입설치비 110,000원이 면제됩니다."
+            : " KT 오피스넷 출동비는 회선당 36,000원(부가세 포함, 주말·공휴일·야간 45,000원)입니다."))
     };
   }
 
@@ -17503,6 +17574,15 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         "속도: " + speed + " · " + ipLabel + linkTxt));
     }
     rows.push(qpDocRow(qpWifiName(key), "EA", "", (ip === "fixed" ? 1 : lines), "3년 약정 무상임대"));
+    /* 2026-12-15 이한성 "기가 L2는 넣어줘" — LG U+ 오피스넷 견적서에도 기기L2 임대료를 별도 행으로
+       (실제 LG 견적서 2026-12-15: 기기L2 임대료 5,000 × 1 = 5,000 · VAT 별도) */
+    if (key === "lg") {
+      var l2Unit = Math.round(num((CONFIG.soho || {}).gigaL2 != null ? CONFIG.soho.gigaL2 : 5000));
+      if (l2Unit > 0) {
+        rows.push(qpDocRow("기가L2 임대료", "대", l2Unit, lines,
+          "L2 스위치 임대 · 3년 약정 (VAT 별도 " + fmt(l2Unit) + "원 · 오피스넷 회선당 1대)"));
+      }
+    }
     return { title: docTitle, rows: rows, sum: qpDocRowsSum(rows) };
   }
 
@@ -17665,9 +17745,16 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
   function qpSohoFooter(key, model) {
     var install = model.install;
-    var installTxt = (install == null || install === 0)
-      ? "**** 기본 설치비 전액 무상 (3년 약정 특별 지원)"
-      : "**** 1회성 설치비 " + fmt(install) + "원 발생 (부가세 포함)";
+    var installTxt;
+    if (install == null || install === 0) {
+      /* 2026-12-15 · 오피스넷만 담은 견적서는 '3년 약정 시 가입설치비 면제'가 정확한 표기입니다
+         (LG U+ · SK 모두 정상 110,000원 → 3년 이상 약정 시 면제) */
+      installTxt = (model.officeRef && (key === "lg" || key === "sk"))
+        ? "**** 오피스넷 3년 약정 시 가입설치비 면제 (정상 110,000원 · 약정 기간 내 해지 시 반환)"
+        : "**** 기본 설치비 전액 무상 (3년 약정 특별 지원)";
+    } else {
+      installTxt = "**** 1회성 설치비 " + fmt(install) + "원 발생 (부가세 포함)";
+    }
     var phoneHtml = "";
     if (key === "lg") {
       phoneHtml = '<div class="qd-phone qd-phone-photo">' +
@@ -23058,6 +23145,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       pane: "soho", title: "소호 · 설치비 · 기업 수수료",
       fields: [
         ["soho.install.inet", "설치비 · 인터넷만 (회선)"], ["soho.install.inetTv", "설치비 · 인터넷(TV 동시 · 회선)"], ["soho.install.tv", "설치비 · TV 대"],
+        ["soho.gigaL2", "기기L2 임대료 · LG 오피스넷 회선당 (VAT 별도)"],
         ["sales.soho.commission", "소호·기업 오피스넷 수수료 (건당 · 0이면 미정)"]
       ]
     },
@@ -30212,7 +30300,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T18:12:00+09:00";
+  var BUILD_VERSION = "2026-12-15T18:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30657,7 +30745,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     safe: { "100M": "안심보상인터넷 100M", "500M": "안심보상인터넷 500M", "1G": "안심보상인터넷 1G" },
     tv: "TV UHD 실속형",
     cctv: "CCTV 에스원 안심",
-    install: "인터넷만 36,300원 · 인터넷+TV 동시 56,100원(인터넷 34,100 + TV 22,000 · TV 동시 가입 시 인터넷 설치비 2,200원 할인) · 주말·공휴일 25% 할증 45,000 / 70,300원"
+    install: "인터넷만 36,300원 · 인터넷+TV 동시 56,100원(인터넷 34,100 + TV 22,000 · TV 동시 가입 시 인터넷 설치비 2,200원 할인) · 오피스넷 3년 약정 시 설치비 면제(정상 110,000원) · 기기L2 5,000원(VAT 별도) · 주말·공휴일 25% 할증 45,000 / 70,300원"
   };
   var SK_SOHO_NAME = {
     general: { "100M": "든든 광랜 100M", "500M": "든든 기가라이트 500M", "1G": "든든 기가 1G" },
@@ -30733,8 +30821,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var row = o[key];
     if (!row) return 0;
     var lines = Math.max(1, Math.round(num(SOHO_VIEW.lines) || 1));
-    if (ip === "fixed") return num(row.flow) + num(row.fixed) * lines;
-    return num(row.flow) * lines;
+    var price = (ip === "fixed") ? (num(row.flow) + num(row.fixed) * lines) : (num(row.flow) * lines);
+    /* 2026-12-15 · LG U+ 오피스넷은 회선마다 기기L2(L2 스위치) 임대료 5,500원(부가세 포함)이 붙습니다
+       — 실제 LG 견적서(2026-12-15): 500M 유동+고정 93,500 + 기기L2 5,500 = 99,000원 */
+    return price + officeL2Price(carrier, lines);
+  }
+
+  /* LG U+ 오피스넷 기기L2 임대료(부가세 포함) — 오피스넷 회선 수만큼, 다른 통신사는 0원 */
+  function officeL2Price(carrier, lines) {
+    if (carrier !== "lg") return 0;
+    var unit = num((CONFIG.soho || {}).gigaL2 != null ? CONFIG.soho.gigaL2 : 5000);
+    return Math.round(unit * 1.1) * Math.max(1, Math.round(num(lines) || 1));
   }
 
   /* 회선 1개당 단가 (참고용) — 고정IP면 같은 속도 유동IP + 고정IP를 합친 한 회선 금액입니다 */
@@ -30743,8 +30840,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var key = SOHO_VIEW.speed;
     if (carrier === "lg" && SOHO_VIEW.link === "two" && o[SOHO_VIEW.speed + "_2"]) key = SOHO_VIEW.speed + "_2";
     var row = o[key] || {};
-    if (SOHO_VIEW.ip === "fixed") return num(row.flow) + num(row.fixed);
-    return num(row.flow);
+    var unit = (SOHO_VIEW.ip === "fixed") ? (num(row.flow) + num(row.fixed)) : num(row.flow);
+    return unit + officeL2Price(carrier, 1);
   }
 
   function officeLinkAvailable(carrier) {
@@ -30765,6 +30862,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             : (nLines > 1 ? " × " + nLines + "회선" : " 1회선")),
           price: officePrice(k, SOHO_VIEW.speed, SOHO_VIEW.ip, SOHO_VIEW.link),
           note: (SOHO_VIEW.ip === "fixed" ? "고정IP · 같은 속도 유동IP 1회선 포함" : "유동IP") + " · 부가세 포함" +
+            (k === "lg" ? " · 기기L2 임대료 " + fmt(officeL2Price("lg", 1) * nLines) + "원 포함" : "") +
             (SOHO_VIEW.link === "two" ? (k === "lg" ? " · 2개 결합" : " · 결합 요금 미제공") : " · 단독")
         });
       });
@@ -32184,10 +32282,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var orow = (ocfg[k] || {})[speed];
       if (!orow) return;
       lines.push("· " + cpOf(k).label + " " + productOfficeName(k, speed) + " — 유동IP 월 " + won(num(orow.flow)) +
-        " · 고정IP 월 " + won(num(orow.fixed)) + " (부가세 포함)");
+        " · 고정IP 월 " + won(num(orow.fixed)) + " (부가세 포함" +
+        (k === "lg" ? " · 여기에 기기L2 임대료 " + won(officeL2Price("lg", 1)) + "원이 회선마다 붙습니다" : "") + ")");
     });
     lines.push("중요: 고정IP 상품은 같은 속도 유동IP 1회선을 반드시 함께 가입해야 하고, 고정IP만 단독 가입은 안 됩니다.");
-    lines.push("설치비는 인터넷 단독 36,000원(KT)·36,300원(LG U+·SK) 선이고, 기업 회선은 보증보험 발급이 필요할 수 있어요.");
+    lines.push("설치비: LG U+ 오피스넷은 3년 약정 시 면제(정상 110,000원) · KT 오피스넷은 회선당 36,000원(주말·공휴일·야간 45,000원) · SK 오피스넷(기가비즈)은 3년 이상 약정 시 110,000원 면제입니다.");
     lines.push("회선 수와 필요 IP(유동/고정)를 알려 주시면 계산기에서 바로 합계를 확인해 드릴게요.");
     return {
       ok: true, kind: "quote", text: lines.join("\n"),
@@ -33050,7 +33149,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         label: "고정IP 필요",
         text: "오피스넷(고정IP) 기준으로 볼게요.\n" +
           "· 고정IP는 같은 속도 유동IP 1회선을 같이 가입해야 하고, 고정IP만 단독 가입은 안 됩니다.\n" +
-          "· 기업 회선이라 보증보험이 붙고, 설치비는 회선당 36,300원(부가세 포함)이에요.\n" +
+          "· 기업 회선이라 보증보험이 붙을 수 있고, 설치비는 LG U+와 SK(기가비즈)는 3년 약정 시 면제, KT는 회선당 36,000원(부가세 포함)이에요.\n" +
           "· 서버·CCTV·재택 접속처럼 밖에서 들어와야 하는 일이 있으면 고정IP가 맞습니다."
       },
       dynamic: {
@@ -33225,7 +33324,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (AI_CTX.product === "officenet") {
         return {
           ok: true, kind: "info",
-          text: "오피스넷 요금이 속도와 IP 종류에 따라 달라지는 이유입니다.\n· 유동IP와 고정IP는 같은 속도라도 요금이 다르고, 고정IP는 같은 속도 유동IP 1회선을 반드시 함께 가입해야 합니다.\n· 기업 회선은 보증보험 발급이 필요할 수 있고, 설치비는 회선당 36,300원(부가세 포함)입니다.\n속도와 IP를 알려 주시면 정확한 합계를 계산해 드릴게요.",
+          text: "오피스넷 요금이 속도와 IP 종류에 따라 달라지는 이유입니다.\n· 유동IP와 고정IP는 같은 속도라도 요금이 다르고, 고정IP는 같은 속도 유동IP 1회선을 반드시 함께 가입해야 합니다.\n· LG U+ 오피스넷은 장비 임대료(기기L2) 5,000원(VAT 별도 · 부가세 포함 5,500원)이 회선마다 붙고, 3년 약정 시 설치비는 면제입니다.\n· SK 오피스넷(기가비즈)도 3년 이상 약정 시 가입설치비 110,000원이 면제되고, KT는 회선당 출동비 36,000원이 붙습니다(면제 없음).\n속도와 IP를 알려 주시면 정확한 합계를 계산해 드릴게요.",
           actions: [aiConsultAction()]
         };
       }
