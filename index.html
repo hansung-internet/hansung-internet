@@ -13713,7 +13713,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         SOHO.carrier = "lg";
         SOHO.ver = (quoteKind === "office") ? "office" : "soho";
         if (quoteKind === "soho") SOHO.payRouter = false;
-        resetInetDefault();
+        clearInetPicks();
         selectTab("soho");
         buildAllOptions();
         renderSoho();
@@ -13877,7 +13877,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     SOHO_SALES.support = 0;
     SOHO_SALES.touched = false;
     SOHO_SALES.includeSupport = true;
-    resetInetDefault();          /* 기본 500M 1회선만 */
+    clearInetPicks();            /* 인터넷 선택도 0회선으로 */
     buildAllOptions();
     renderSoho();
     if (!silent) toast("소호 견적 조건을 초기화했습니다");
@@ -16167,27 +16167,14 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     pickOnly("inet", inetPrimaryIdx(), Math.max(1, Math.min(PICK_MAX.inet, Math.round(num(n) || 1))));
   }
 
-  /* 첫 화면·통신사 전환·버전 전환 때 인터넷 기본 상품 1회선을 켜 둡니다 */
-  function resetInetDefault() {
+  /* 첫 화면·통신사 전환·버전 전환 때 인터넷 선택을 0으로 비웁니다.
+     2026-12-15 이한성 — “소호에 버전1.2 선택하면 기존에 클릭이 되어있는거를 없애
+     요금이 이상해져 그냥 사람이 직접 클릭해서 요금올리게해야해”
+     → 기본으로 1회선을 미리 켜 두지 않습니다. 사람이 직접 체크한 상품만 요금에 들어갑니다. */
+  function clearInetPicks() {
     SOHO_INET_READY = true;
     SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier);
-    var v = SOHO_INET_VIEW.length ? SOHO_INET_VIEW : [0];
-    pickOnly("inet", sohoDefaultInetIdx(v), 1);
-  }
-
-  /* 2026-12-14 사용자 요청 — 기본 인터넷은 100M가 아니라 500M.
-     소호(SOHO)·기업 오피스넷 모두에서 화면에 보이는 500M 상품 1회선을 체크합니다.
-     (오피스넷은 고정IP가 아니라 유동IP 500M · KT·SK는 각 통신사의 500M 상품) */
-  function sohoDefaultInetIdx(view) {
-    var all = sohoInetListFor(SOHO.carrier);
-    for (var i = 0; i < all.length; i++) {
-      if (view.indexOf(i) < 0) continue;
-      var nm = String((all[i] && all[i].name) || "");
-      if (!/500M/.test(nm)) continue;
-      if (/고정IP/.test(nm) || /\+/.test(nm) || /결제안심/.test(nm) || /사장님안심/.test(nm)) continue;
-      return i;
-    }
-    return view[0];
+    pickClear("inet");
   }
 
   /* 시작 시 코드 정리 — 협력점·직원·파트너 코드가 서로 겹치면 뒤에 로드된 쪽을 새 코드로 바꿉니다.
@@ -16306,8 +16293,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   function buildAllOptions() {
-    /* 첫 화면 — 인터넷 기본 상품이 1회선 켜진 상태로 시작합니다 (이후 사용자가 끈 것은 건드리지 않음) */
-    if (!SOHO_INET_READY) { resetInetDefault(); SOHO_INET_READY = true; }
+    /* 2026-12-15 이한성 — 처음 열어도 아무 상품도 미리 체크하지 않습니다(0회선·0원).
+       사람이 직접 클릭한 상품만 요금에 들어갑니다. */
+    if (!SOHO_INET_READY) { SOHO_INET_READY = true; SOHO_INET_VIEW = sohoInetViewIdx(SOHO.carrier); }
     var view = sohoInetViewIdx(SOHO.carrier);
     SOHO_INET_VIEW = view;
     if (view.indexOf(SOHO.inet) < 0) SOHO.inet = view[0];
@@ -30008,10 +29996,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         SOHO.ver = "soho";
         SOHO.payRouter = false;
         /* 2026-12-15 · 통신사마다 TV·전화 목록이 달라 목록 번호가 뜻하는 상품이 바뀝니다.
-           그래서 통신사를 바꾸면 TV·전화 선택만 비우고(인터넷은 기본 500M 1회선) 새 목록으로 그립니다. */
+           그래서 통신사를 바꾸면 TV·전화·인터넷 선택을 모두 비우고(0대·0원) 새 목록으로 그립니다.
+           (2026-12-15 이한성 — 기본으로 켜 두지 않고 사람이 직접 클릭하게) */
         SOHO.tvQtys = {};
         SOHO.phoneQtys = {};
-        resetInetDefault();
+        clearInetPicks();
         buildAllOptions();
         renderSoho();
         /* 소호 계산기에서 통신사를 고른 것도 견적 조회 1건으로 기록 */
@@ -30075,7 +30064,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         if (LEAD_PRODUCT === "soho" || LEAD_PRODUCT === "office") {
           SOHO.carrier = "lg";
           SOHO.ver = (LEAD_PRODUCT === "office") ? "office" : "soho";
-          resetInetDefault();
+          clearInetPicks();
           if (LEAD_PRODUCT === "soho") SOHO.payRouter = false;
         }
         LEAD_FEE_TOUCHED = false;
@@ -30217,7 +30206,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T18:50:00+09:00";
+  var BUILD_VERSION = "2026-12-15T18:04:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -33752,7 +33741,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       } else if (ctx.tab === "soho") {
         SOHO.carrier = SOHO.carrier || "lg";
         SOHO.ver = ctx.office ? "office" : "soho";
-        resetInetDefault();
+        clearInetPicks();
         if (ctx.rooms) setInetTotalQty(Math.max(1, Math.min(20, ctx.rooms > 10 ? 10 : ctx.rooms)));
         selectTab("soho");
         renderSoho();
