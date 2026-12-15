@@ -6474,8 +6474,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
               </div>
               <div class="soho-ver" id="sohoVerBlock" hidden>
                 <div class="soho-ver-head">
-                  <b>LG U+ · 버전 2가지 중 하나를 고르세요</b>
-                  <span>소호(매장·식당·카페)와 기업 오피스넷(사무실·공장)은 상품도 요금도 다릅니다.</span>
+                  <b>LG U+ · 소호·오피스넷 목록 (둘 다 담을 수 있습니다)</b>
+                  <span>소호(매장·식당·카페)와 기업 오피스넷(사무실·공장)은 상품도 요금도 다릅니다. 지금 고른 목록에서 담고 다른 목록으로 바꿔 더 담아도 한 장의 견적서에 함께 나옵니다.</span>
                 </div>
                 <div class="soho-ver-grid" role="group" aria-label="LG U+ 상품 버전 선택">
                   <button type="button" class="soho-ver-btn" data-soho-ver="soho" aria-pressed="true">
@@ -6485,7 +6485,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
                     <em>버전 2</em><b>기업 오피스넷</b><small>사무실·공장 · 유동IP·고정IP 100M·500M·1G</small>
                   </button>
                 </div>
-                <p class="soho-ver-note" id="sohoVerNote">지금 <b>소호(SOHO)</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 SOHO 견적서</b>로 나갑니다.</p>
+                <p class="soho-ver-note" id="sohoVerNote">지금 <b>소호(SOHO)</b> 목록입니다 · 오피스넷에서 고른 회선도 <b>같은 견적서에 함께</b> 담깁니다.</p>
               </div>
             </div>
             <div class="q-block">
@@ -13774,7 +13774,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if (scTv > 0) scProduct += (scProduct ? ", " : "") + "TV " + scTv + "대";
       if (scWifi > 0) scProduct += (scProduct ? ", " : "") + "WIFI";
       var scVer = "소호";
-      try { scVer = (SOHO.ver === "office") ? "오피스넷" : "소호"; } catch (eS4) {}
+      try {
+        var bmSc = sohoBasketMode();
+        scVer = (bmSc === "mixed") ? "소호+오피스넷" : (bmSc === "office" ? "오피스넷" : "소호");
+      } catch (eS4) {}
       return {
         kind: "soho", carrierKey: scKey, carrierName: "",
         count: scLines, unit: "회선",
@@ -14234,7 +14237,10 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var scKey = (SOHO && SOHO.carrier) ? String(SOHO.carrier) : "lg";
       if (!/^(lg|kt|sk)$/.test(scKey)) scKey = "lg";
       var ver = "소호";
-      try { ver = (sohoVerOf() === "office") ? "기업 오피스넷" : "소호(SOHO)"; } catch (e2) {}
+      try {
+        var bmAc = sohoBasketMode();
+        ver = (bmAc === "mixed") ? "소호(SOHO)+오피스넷" : (bmAc === "office" ? "기업 오피스넷" : "소호(SOHO)");
+      } catch (e2) {}
       return { kind: "soho", key: scKey, name: CARRIER_NAME[scKey] || "LG U+", monthly: d.total, install: d.install,
         rooms: 1, term: 3, detail: ver + " · " + d.rows.length + "개 품목" + (d.tvOff ? " · TV 미포함" : "") };
     }
@@ -15582,12 +15588,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     renderSoho();
   }
 
-  /* 선택된 상품만 번호 순서대로 — 견적서·요약·설치안내가 모두 이 목록을 씁니다 */
+  /* 선택된 상품만 번호 순서대로 — 견적서·요약·설치안내가 모두 이 목록을 씁니다
+     2026-12-15 · 소호 + 오피스넷 통합 — 인터넷은 두 목록(소호·오피스넷)에서 고른 상품을
+     모두 담습니다. 화면에는 지금 고른 버전의 목록만 보이지만, 반대쪽에서 고른 회선은
+     지워지지 않고 같은 견적서에 함께 들어갑니다. */
   function pickRowsOf(kind) {
     var list = pickListOf(kind), out = [], view = pickViewIdx(kind);
     Object.keys(pickMap(kind)).map(Number).sort(function (a, b) { return a - b; }).forEach(function (i) {
       var it = list[i], q = pickQtyOf(kind, i);
-      if (!it || q <= 0 || view.indexOf(i) < 0) return;
+      if (!it || q <= 0) return;
+      if (it.off) return;
+      if (kind !== "inet" && view.indexOf(i) < 0) return;
       out.push({ idx: i, item: it, qty: q });
     });
     return out;
@@ -15667,7 +15678,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     };
   }
 
-  function extraPcShown() { return sohoVerOf() !== "office"; }
+  /* 오피스넷만 담겼을 때는 PC 추가접속이 없습니다(오피스넷은 PC 무제한).
+     소호 회선이 함께 담겨 있으면(통합 견적) 다시 보여 줍니다. */
+  function extraPcShown() { return sohoBasketMode() !== "office"; }
 
   function extraPcQty() {
     return Math.max(0, Math.min(EXTRA_PC_MAX, Math.round(num(SOHO.extraPcQty))));
@@ -15819,9 +15832,17 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var sumEl = $(kind + "Sum"), resetEl = $(kind + "Reset");
     var t = pickTotal(kind);
     if (sumEl) {
-      sumEl.textContent = t.qty > 0
-        ? ("선택 " + t.qty + PICK_UNIT[kind] + " · 월 " + fmt(t.vat) + "원 (부가세 포함)")
-        : PICK_HINT[kind] + " · 필요한 상품만 체크하세요";
+      var sumText = "";
+      if (t.qty > 0) {
+        sumText = "선택 " + t.qty + PICK_UNIT[kind];
+        /* 인터넷은 소호·오피스넷을 함께 담으므로, 어느 쪽에서 몇 회선이 담겼는지 풀어 보여 줍니다 */
+        if (kind === "inet" && sohoVerOf() !== "single") {
+          var sp = sohoInetSplitNow();
+          sumText += " (소호 " + sp.soho + " · 오피스넷 " + sp.office + ")";
+        }
+        sumText += " · 월 " + fmt(t.vat) + "원 (부가세 포함)";
+      }
+      sumEl.textContent = t.qty > 0 ? sumText : (PICK_HINT[kind] + " · 필요한 상품만 체크하세요");
     }
     if (resetEl) resetEl.disabled = !(t.qty > 0);
   }
@@ -15831,9 +15852,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function totalTvQty() { return pickTotalQty("tv"); }
 
   function inetPrimaryIdx() {
-    var r = pickRowsOf("inet");
-    if (r.length) return r[0].idx;
     var v = pickViewIdx("inet");
+    var r = pickRowsOf("inet");
+    /* 지금 보고 있는 목록에서 고른 상품을 먼저 — 없으면 담긴 것 중 첫 회선 */
+    for (var i = 0; i < r.length; i++) if (v.indexOf(r[i].idx) >= 0) return r[i].idx;
+    if (r.length) return r[0].idx;
     return v.length ? v[0] : 0;
   }
 
@@ -15925,6 +15948,30 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   function sohoVerOf() {
     if ((SOHO.carrier || "lg") !== "lg") return "single";
     return SOHO.ver === "office" ? "office" : "soho";
+  }
+
+  /* ============================================================
+     2026-12-15 이한성 요청 — “소호 견적내면서 오피스넷 견적을 내더라도
+     같은 견적서에 나오게 해야 해. 지금은 소호 견적하다가 오피스로 바꾸면 사라져.”
+     · 탭(버전)은 ‘지금 고를 목록’만 바꿉니다. 담긴 상품은 지우지 않습니다.
+     · 견적서에는 소호(SOHO) 회선과 오피스넷 회선이 한 표에 함께 들어갑니다.
+     ============================================================ */
+  function sohoInetSplitNow() {
+    var sp = { soho: 0, office: 0, total: 0 };
+    pickRowsOf("inet").forEach(function (x) {
+      if (sohoInetIsOffice(x.item)) sp.office += x.qty; else sp.soho += x.qty;
+      sp.total += x.qty;
+    });
+    return sp;
+  }
+
+  /* 지금 견적서에 담긴 구성 — soho / office / mixed (KT·SK는 single) */
+  function sohoBasketMode() {
+    if ((SOHO.carrier || "lg") !== "lg") return "single";
+    var sp = sohoInetSplitNow();
+    if (!sp.soho && !sp.office) return sohoVerOf() === "office" ? "office" : "soho";
+    if (sp.soho > 0 && sp.office > 0) return "mixed";
+    return sp.office > 0 ? "office" : "soho";
   }
   function sohoInetIsOffice(it) { return /오피스넷/.test((it && it.name) || ""); }
   function sohoInetViewIdx(carrier) {
@@ -16071,6 +16118,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var inetLines = 0;
     inetSel.forEach(function (x) {
       var it = x.item;
+      var isOffice = sohoInetIsOffice(it);
       inetLines += x.qty;
       if (/고정IP/.test(it.name || "") && x.idx >= 3 && inetList[x.idx - 3]) {
         var flow = inetList[x.idx - 3];
@@ -16079,14 +16127,16 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           meta: "고정IP 가입 시 동일 속도 유동IP 1회선 의무",
           qty: x.qty,
           unit: num(flow.price),
-          vatFixed: flow.vatFixed || 0
+          vatFixed: flow.vatFixed || 0,
+          inetKind: "office"
         });
         rows.push({
           name: "추가(고정IP) · " + it.name,
           meta: "유동IP 기본 회선 위 고정IP 부가 적용",
           qty: x.qty,
           unit: num(it.price),
-          vatFixed: it.vatFixed || 0
+          vatFixed: it.vatFixed || 0,
+          inetKind: "office"
         });
       } else {
         rows.push({
@@ -16094,12 +16144,19 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           meta: it.note,
           qty: x.qty,
           unit: num(it.price),
-          vatFixed: it.vatFixed || 0
+          vatFixed: it.vatFixed || 0,
+          inetKind: isOffice ? "office" : "soho"
         });
       }
     });
+    /* 소호 인터넷과 오피스넷 인터넷을 따로 세어 둡니다.
+       번들 할인·결제안심·PC 추가접속은 소호 회선에만 붙어야 합니다. */
+    var inetSplit = { soho: 0, office: 0, total: inetLines };
+    inetSel.forEach(function (x) {
+      if (sohoInetIsOffice(x.item)) inetSplit.office += x.qty; else inetSplit.soho += x.qty;
+    });
     /* PC 추가접속(추가단말) — 오피스넷은 PC 무제한이라 없습니다 */
-    if (extraPcShown() && extraPcQty() > 0) {
+    if (extraPcShown() && extraPcQty() > 0 && inetSplit.soho > 0) {
       var ep = extraPcInfo();
       rows.push({
         name: "추가옵션 · " + ep.label,
@@ -16109,11 +16166,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         vatFixed: ep.vat
       });
     }
-    if (SOHO.payRouter && sohoVerOf() === "soho" && inetLines > 0) {
+    if (SOHO.payRouter && (SOHO.carrier || "lg") === "lg" && inetSplit.soho > 0) {
       rows.push({
         name: "추가옵션 · 결제안심 (LTE 무선 라우터)",
         meta: "유선 끊김 시 LTE 1초 자동 전환·복구 · 카드결제 데이터 무제한",
-        qty: inetLines,
+        qty: inetSplit.soho,
         unit: num(CONFIG.soho.payRouter != null ? CONFIG.soho.payRouter : 3000)
       });
     }
@@ -16168,12 +16225,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
        · 계산기·견적서·계약이 모두 이 sohoData() 한 곳을 보므로 금액이 어긋나지 않습니다.
        ============================================================ */
     var telLines = pickTotal("phone").qty;
-    var bundleSets = (sohoVerOf() === "soho" && (SOHO.carrier || "lg") === "lg")
-      ? Math.min(inetLines, telLines) : 0;
+    var bundleSets = ((SOHO.carrier || "lg") === "lg")
+      ? Math.min(inetSplit.soho, telLines) : 0;
     if (bundleSets > 0) {
       rows.push({
         name: "인터넷+전화 결합(번들) 할인",
-        meta: "인터넷 " + inetLines + "회선 + 기업전화 " + telLines + "회선 · " + bundleSets + "세트 × 3,000원 (VAT 별도)",
+        meta: "인터넷 " + inetSplit.soho + "회선 + 기업전화 " + telLines + "회선 · " + bundleSets + "세트 × 3,000원 (VAT 별도)",
         qty: bundleSets,
         unit: -3000
       });
@@ -16200,6 +16257,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       total: total,
       install: inetLines * num(CONFIG.soho.install.inet) + tvLines * num(CONFIG.soho.install.tv),
       inetLines: inetLines,
+      sohoInetLines: inetSplit.soho,
+      officeInetLines: inetSplit.office,
+      mode: sohoBasketMode(),
       tvLines: tvLines,
       tvNames: tvNames,
       phoneLines: phoneSum.qty,
@@ -16255,8 +16315,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     }
     if ($("sohoVerNote")) {
       $("sohoVerNote").innerHTML = (sohoVer === "office")
-        ? "지금 <b>기업 오피스넷</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 오피스넷 견적서</b>로 나갑니다."
-        : "지금 <b>소호(SOHO)</b> 목록입니다 · 견적서 제목도 <b>LG유플러스 SOHO 견적서</b>로 나갑니다.";
+        ? "지금 <b>기업 오피스넷</b> 목록입니다 · 소호에서 고른 항목은 그대로 두고 <b>오피스넷 회선을 함께</b> 담습니다."
+        : "지금 <b>소호(SOHO)</b> 목록입니다 · 오피스넷에서 고른 회선도 <b>같은 견적서에 함께</b> 담깁니다.";
     }
     if ($("inetHint")) {
       $("inetHint").textContent = (sohoVer === "office")
@@ -16280,9 +16340,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 
     var cMap = { lg: "LG U+", kt: "KT", sk: "SK브로드밴드" };
     var cName = cMap[SOHO.carrier || "lg"] || "LG U+";
-    var verTitle = (SOHO.carrier || "lg") === "lg"
-      ? (sohoVer === "office" ? "LG U+ 기업 오피스넷 견적서" : "LG U+ SOHO 견적서")
-      : (cName + " 소호 견적서");
+    var basketMode = sohoBasketMode();
+    var verTitle = ((SOHO.carrier || "lg") !== "lg")
+      ? (cName + " 소호 견적서")
+      : (basketMode === "mixed"
+        ? "LG U+ SOHO·오피스넷 통합 견적서"
+        : (basketMode === "office" ? "LG U+ 기업 오피스넷 견적서" : "LG U+ SOHO 견적서"));
     if ($("sohoCarrierChips")) {
       Array.prototype.forEach.call($("sohoCarrierChips").querySelectorAll("[data-soho-carrier]"), function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-soho-carrier") === (SOHO.carrier || "lg") ? "true" : "false");
@@ -16512,22 +16575,31 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var inet = inetList[inetPrimaryIdx()] || inetList[0] || {};
     var inetSel = pickRowsOf("inet");
     var inetNames = inetSel.map(function (x) { return x.item.name + " " + x.qty + "회선"; }).join(" · ");
-    var isOffice = /오피스넷/.test(inet.name || "");
-    var ipFixed = /고정IP/.test(inet.name || "");
+    /* 2026-12-15 · 소호 + 오피스넷 통합 — 담긴 구성에 따라 제목과 구분을 정합니다 */
+    var mode = d.mode || sohoBasketMode();
+    var isOffice = mode === "office";
+    var mixed = mode === "mixed";
+    var ipFixed = inetSel.some(function (x) { return /고정IP/.test(x.item.name || ""); });
     var kind = isOffice ? "corp" : "soho";
-    var docTitle = isOffice ? "1. 오피스넷 상품 (3년 약정)" : "1. SOHO 상품 (3년 약정)";
+    var docTitle = mixed ? "1. SOHO · 오피스넷 상품 (3년 약정)"
+      : (isOffice ? "1. 오피스넷 상품 (3년 약정)" : "1. SOHO 상품 (3년 약정)");
     return {
       kind: kind,
       brand: key,
       doc: qpSohoDoc(d, docTitle, qpWifiName(key), isOffice ? "인터넷 (오피스넷)" : ""),
       theme: kind === "corp" ? key : "soho",
-      carrier: isOffice ? "기업 오피스넷" : "소호·기업",
+      carrier: mixed ? "소호·오피스넷" : (isOffice ? "기업 오피스넷" : "소호·기업"),
       plan: "신규 가입",
-      officeRef: isOffice ? ((ipFixed ? "고정IP" : "유동IP") + " · " + (d.inetLines || 0) + "회선") : "",
+      /* 통합(소호+오피스넷)일 때만 제목·참조를 따로 지정 — 한쪽만이면 기존 그대로 */
+      titleOverride: mixed ? (qpDocBrand(key).title + " SOHO·오피스넷 견적서") : "",
+      refNote: mixed ? "SOHO · 오피스넷 인터넷 · 신규 가입" : "",
+      officeRef: (isOffice || mixed)
+        ? ((ipFixed ? "고정IP" : "유동IP") + " · " + (d.inetLines || 0) + "회선") : "",
       ip: ipFixed ? "fixed" : "flow",
       rows: [
         ["가입 구분", "신규 가입"],
-        ["상품 구분", isOffice ? "기업 오피스넷 (3년 약정)" : "소호·기업 인터넷 (3년 약정)"],
+        ["상품 구분", mixed ? "SOHO + 기업 오피스넷 (3년 약정)"
+          : (isOffice ? "기업 오피스넷 (3년 약정)" : "소호·기업 인터넷 (3년 약정)")],
         ["회선 구성", d.rows.map(function (x) { return x.name + " " + x.qty; }).join(" · ") || "상품 선택 없음"],
         ["인터넷 속도", inetNames || "미신청"],
         ["약정 기간", "3년"],
@@ -16788,6 +16860,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   /* SOHO·기업 품목 — 소호 엔진이 계산한 행을 그대로 옮긴다 */
   function qpSohoDoc(d, titleText, wifiName, inetLabel) {
     var rows = [];
+    var mixedInet = (d && d.mode === "mixed");
     function unitOf(name) {
       if (/결합\(번들\)/.test(name)) return "세트";
       if (/인터넷|결제안심|기업전화|오피스넷/.test(name)) return "회선";
@@ -16800,7 +16873,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     function isInet(x) { return /^(인터넷|추가\(고정IP\))/.test(x.name); }
     d.rows.filter(isInet).forEach(function (x) {
       var sp = qpSplitService(x.name);
-      var nm = (inetLabel && sp.name === "인터넷") ? inetLabel : sp.name;
+      var nm = sp.name;
+      if (sp.name === "인터넷") {
+        /* 통합 견적에서는 소호 회선과 오피스넷 회선을 구분해 적습니다 */
+        if (mixedInet) nm = (x.inetKind === "office") ? "인터넷 (오피스넷)" : "인터넷 (SOHO)";
+        else if (inetLabel) nm = inetLabel;
+      }
       rows.push(qpDocRow(nm, unitOf(x.name), x.unit, x.qty, qpJoinNote(sp.detail, x.meta)));
     });
     rows.push(qpDocRow(wifiName || "GIGA WIFI", "EA", "", (d.inetLines || 0), "3년 약정 무상임대"));
@@ -17155,7 +17233,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var doc = model.doc || null;
     var supply = consult ? null : (model.supply != null ? Math.round(model.supply) : (doc ? doc.sum : null));
     var vatInc = consult ? null : (model.monthly != null ? Math.round(model.monthly) : null);
-    var titleText = qpDocTitleOf(brandKey, kind);
+    var titleText = model.titleOverride || qpDocTitleOf(brandKey, kind);
     var refText = model.refNote || (kind === "soho"
       ? ("소호·기업 인터넷 · " + (model.plan || "신규 가입"))
       : (kind === "corp"
@@ -29319,16 +29397,20 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     });
   }
 
-  /* LG U+ 버전 1(소호) / 버전 2(기업 오피스넷) 전환 */
+  /* LG U+ 버전 1(소호) / 버전 2(기업 오피스넷) 전환
+     2026-12-15 이한성 요청 — 전환해도 담아 둔 상품을 지우지 않습니다. 보이는 목록만 바뀌고,
+     반대쪽에서 고른 회선은 그대로 남아 한 장의 견적서에 함께 들어갑니다. */
   function pickSohoVer(v) {
     v = (v === "office") ? "office" : "soho";
     SOHO.carrier = "lg";
     SOHO.ver = v;
-    resetInetDefault();
-    if (v === "soho") SOHO.payRouter = false;
+    SOHO_INET_VIEW = sohoInetViewIdx("lg");
+    if (SOHO_INET_VIEW.indexOf(SOHO.inet) < 0) SOHO.inet = SOHO_INET_VIEW[0];
     buildAllOptions();
     renderSoho();
-    toast(v === "office" ? "버전 2 · 기업 오피스넷 견적서 (유동IP·고정IP)" : "버전 1 · 소호(SOHO) 견적서 (매장·식당·카페)");
+    toast(v === "office"
+      ? "기업 오피스넷 목록 · 소호에서 고른 항목은 그대로 두고 오피스넷 회선을 함께 담습니다"
+      : "소호(SOHO) 목록 · 오피스넷 회선도 같은 견적서에 함께 담깁니다");
   }
   if ($("sohoVerBlock")) {
     Array.prototype.forEach.call($("sohoVerBlock").querySelectorAll("[data-soho-ver]"), function (b) {
@@ -29511,7 +29593,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T12:45:00+09:00";
+  var BUILD_VERSION = "2026-12-15T13:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
