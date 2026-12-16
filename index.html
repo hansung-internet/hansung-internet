@@ -5454,6 +5454,89 @@ body.master-on #modeBar{display:none !important}
 }
 
 /* ============================================================
+   2026-12-16 · 메인 히어로 큰 제목 리듬 + 반짝임 (오로라 네이비 × 주황·골드)
+   제목 : 「아무 데나 맡기실 건가요?」 / 「대한민국 다회선의 기준」
+   · 둘째 줄 : 고정 그라디언트 위로 빛줄기가 9.4초마다 스쳐 지나갑니다(h1Glint)
+     — 빛줄기를 글자 모양으로 잘라(background-clip:text) 글자에서만 빛나게 했습니다
+   · 첫째 줄 : 또렷한 화이트 + 얕은 입체 그림자 + 은은한 글로우 (움직이지 않아 읽기 편합니다)
+   · 별빛 : 글자 영역을 비켜 위·오른쪽 여백·아래쪽에만 (휴대폰)
+   · prefers-reduced-motion 이면 아래 마지막 규칙에서 모두 정지
+   ============================================================ */
+/* 첫째 줄 대비 · 입체감 · 은은한 글로우 */
+.hero h1{
+  color:#F8FAFF;
+  text-shadow:0 1px 0 rgba(255,255,255,.10), 0 2px 10px rgba(2,6,23,.42), 0 10px 30px rgba(2,6,23,.58), 0 0 38px rgba(125,211,252,.16);
+}
+/* 둘째 줄 : 화이트 → 살구 → 코랄 → 골드 그라디언트 (고정) + 그 위를 빛줄기가 스침 */
+.hero h1 em{
+  background-image:
+    linear-gradient(102deg,rgba(255,255,255,0) 36%,rgba(255,246,230,.18) 43%,rgba(255,252,242,.98) 50%,rgba(255,246,230,.18) 57%,rgba(255,255,255,0) 64%),
+    linear-gradient(100deg,#FFF6EC 0%,#FFB679 10%,#FF6B3D 26%,#FF5F33 40%,#FF7A45 54%,#FFA263 68%,#FFCE93 82%,#FFE9CC 94%,#FFF6EC 100%);
+  background-size:38% 100%,100% 100%;
+  background-repeat:no-repeat,no-repeat;
+  background-position:-75% 50%,0% 50%;
+  animation:h1Glint 9.4s cubic-bezier(.45,.05,.25,1) infinite;
+}
+/* 빛줄기 : 글자 위에서만 빛나도록 배경 레이어를 글자 모양으로 잘라 이동시킵니다 */
+@keyframes h1Glint{
+  0%,6%{background-position:-75% 50%,0% 50%}
+  52%{background-position:175% 50%,0% 50%}
+  60%,100%{background-position:175% 50%,0% 50%}
+}
+/* 둘째 줄 끝에 작게 반짝이는 별 하나 (글자를 가리지 않는 오른쪽 여백) */
+.hero h1 em::after{
+  content:"";position:absolute;right:-.36em;top:-.2em;width:.28em;height:.28em;pointer-events:none;
+  background:radial-gradient(circle,#FFFAEE 0%,#FFD07A 46%,rgba(255,150,90,0) 78%);
+  clip-path:polygon(50% 0%,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0% 50%,41% 41%);
+  animation:h1Sparkle 4.6s ease-in-out infinite;
+}
+@keyframes h1Sparkle{
+  0%,100%{opacity:0;transform:rotate(0deg) scale(.45)}
+  38%{opacity:.95;transform:rotate(45deg) scale(1)}
+  68%{opacity:.28;transform:rotate(72deg) scale(.78)}
+}
+/* 예전 면(sheen) 오버레이 스팬은 쓰지 않습니다 — 빛줄기가 이제 글자 모양으로만 흐릅니다 */
+.h1-flow-clip{display:none}
+/* 두 줄이 예쁘게 떨어지는 폰트 크기 (글자 폭 ≈ 10.7em 실측 기준) */
+@media (max-width:899px){
+  .hero h1{font-size:clamp(26px,8vw,56px);line-height:1.26;letter-spacing:-.038em;margin-top:16px}
+}
+@media (min-width:900px){
+  .hero h1{font-size:clamp(38px,calc(4.545vw - 2.9px),48px);line-height:1.22;margin-top:18px}
+}
+/* 휴대폰 : 별빛을 글자 영역 밖으로 옮기고 한결 잔잔하게 */
+@media (max-width:820px){
+  .hero-sparks i:nth-child(1){left:60%;top:1.4%}
+  .hero-sparks i:nth-child(2){left:88%;top:2.8%;animation-duration:9.4s}
+  .hero-sparks i:nth-child(3){left:95%;top:24%;animation-duration:7.6s}
+  .hero-sparks i:nth-child(4){left:97%;top:46%;animation-duration:8.6s}
+  .hero-sparks i:nth-child(5){left:96%;top:66%;animation-duration:9.2s}
+  .hero-sparks i:nth-child(6){left:94%;top:85%;animation-duration:8.2s}
+  .hero-sparks i:nth-child(7){left:26%;top:94%;animation-duration:6.4s}
+  .hero-sparks i:nth-child(8){left:72%;top:92%;animation-duration:7.4s}
+  .hero-sparks i:nth-child(9){left:45%;top:96%;animation-duration:8s}
+  .hero-sparks i:nth-child(10){left:97%;top:8%;animation-duration:9s}
+  /* 제목 글로우는 한 겹으로 줄여 휴대폰 부담을 덜고, 히어로 전체 빛줄기는 더 느리고 은은하게 */
+  .hero h1 em{filter:drop-shadow(0 8px 18px rgba(255,90,44,.30))}
+  .hero-sheen{
+    display:block!important;
+    background:linear-gradient(104deg,rgba(255,255,255,0) 43%,rgba(255,240,216,.06) 50%,rgba(255,255,255,0) 57%);
+    animation:heroSheenSoft 26s ease-in-out infinite!important;
+  }
+}
+@keyframes heroSheenSoft{
+  0%{transform:translate3d(-24%,0,0);opacity:0}
+  20%{opacity:.5}
+  72%{transform:translate3d(22%,0,0);opacity:.55}
+  100%{transform:translate3d(30%,0,0);opacity:0}
+}
+/* 움직임 최소화 설정은 그대로 존중 */
+@media (prefers-reduced-motion:reduce){
+  .hero-sheen,.h1-flow-clip{display:none!important}
+  .hero h1 em{animation:none!important;background-position:-75% 50%,0% 50%!important}
+}
+
+/* ============================================================
    2026-12-13 · 본사 보드 정돈 (13개 탭 100% 유지 · 3대 분류)
    ============================================================ */
 .admin-help{margin-top:8px}
@@ -6009,7 +6092,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
-      <h1>건물 규모에 맞춘<br><em>다회선·기업 인터넷<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em></h1>
+      <h1>아무 데나 맡기실 건가요?<br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em></h1>
       <p class="hero-sub">
         견적왕은 원룸·호텔·기업 다회선 인터넷의 모든 통신사 조건 비교와 지원금 최대 지급까지 한 번에 진행합니다.
         상담부터 사후관리까지 한 담당자가 끝까지 맡습니다.
@@ -30337,7 +30420,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T12:35:00+09:00";
+  var BUILD_VERSION = "2026-12-16T13:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
