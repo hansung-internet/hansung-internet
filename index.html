@@ -290,6 +290,25 @@ body[data-mode="admin"] #staffArea{display:none !important}
 body[data-mode="customer"] #staffTabbar,
 body[data-mode="customer"] #staffFlowNote,
 body[data-mode="customer"] .staff-tabbar{display:none !important}
+/* 2026-12-16 · 역할 간 격리 보강 — 협력점(sales)은 본사·파트너 것, 파트너(agency)는 본사·협력점 것을 절대 보지 못합니다 */
+body[data-mode="sales"] #adminPanel,
+body[data-mode="sales"] .admin-pane,
+body[data-mode="sales"] #adminSummaryBar,
+body[data-mode="sales"] #partnerBoard,
+body[data-mode="agency"] #adminPanel,
+body[data-mode="agency"] .admin-pane,
+body[data-mode="agency"] #adminSummaryBar,
+body[data-mode="agency"] #staffTabbar,
+body[data-mode="agency"] #staffGuide,
+body[data-mode="agency"] #staffFlowNote,
+body[data-mode="agency"] .staff-tabbar,
+body[data-mode="customer"] #adminPanel,
+body[data-mode="customer"] .admin-pane,
+body[data-mode="customer"] #adminSummaryBar,
+body[data-mode="customer"] #partnerBoard,
+body[data-mode="customer"] #staffGuide{display:none !important}
+/* 마스터(대표 코드)로 입장해 켜진 경우에만 전환 바가 보입니다 */
+body:not(.master-on) .master-bar{display:none !important}
 
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .ic{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -5474,29 +5493,43 @@ body.master-on #modeBar{display:none !important}
 
 /* ============================================================
    2026-12-16 · 메인 히어로 큰 제목 반짝임·화려함 대폭 강화 (오로라 네이비 × 주황·골드)
-   제목 : 「아무 데나 맡기실 건가요?」 / 「대한민국 다회선의 기준」
+   제목 : 「가입만 하고 끝낼 건가요?」 / 「대한민국 다회선의 기준」
    · 둘째 줄 : 선명한 화이트·골드·오렌지 그라디언트 위로 백금/화이트 광택 띠가
      3초마다 빠르게 훑고 지나갑니다(h1Glint) — 페이지를 열자마자 1.5초 안에 보입니다
    · 첫째 줄 : 순백 #FFFFFF + 화이트/골드 글로우로 입체감
    · 별빛 : 제목 위·아래·좌우 여백에 4각 별(✦) 8개 — 1.4~2.4초 주기로 교차 트윙클
    · prefers-reduced-motion 이면 아래 마지막 규칙에서 모두 정지
    ============================================================ */
-/* 첫째 줄 : 선명한 순백 + 화이트·골드 광택 글로우로 입체감 */
+/* 첫째 줄 : 순백 + 짙은 다중 그림자로 오로라 배경 위에서도 한눈에 또렷하게 (시인성 강화) */
 .hero h1{
   position:relative;
   color:#FFFFFF;
-  font-weight:700;
+  font-weight:800;
   text-shadow:
-    0 1px 0 rgba(255,255,255,.95),
-    0 2px 5px rgba(2,6,23,.50),
-    0 14px 38px rgba(2,6,23,.64),
-    0 0 16px rgba(255,255,255,.78),
-    0 0 34px rgba(255,224,130,.55),
-    0 0 72px rgba(255,179,0,.34);
+    0 1px 1px rgba(0,0,0,.95),
+    0 2px 4px rgba(3,6,16,.98),
+    0 3px 14px rgba(5,8,20,.96),
+    0 6px 28px rgba(5,8,20,.82);
+}
+/* 제목 뒤 어두운 비네트 — 밝은 오로라가 글자에 닿지 않게 눌러 줍니다 (오로라 네이비×주황 색감 유지) */
+.hero h1::before{
+  content:"";position:absolute;z-index:-1;left:-10%;right:-8%;top:-16%;bottom:-12%;
+  pointer-events:none;
+  background:radial-gradient(58% 60% at 34% 42%, rgba(4,7,16,.66) 0%, rgba(4,7,16,.44) 48%, rgba(4,7,16,0) 78%);
+}
+/* 첫째 줄 : 순백 + 또렷한 어두운 테두리 · 한 줄 고정 */
+.hero h1 .h1-l1{
+  color:#FFFFFF;
+  white-space:nowrap;
+  -webkit-text-stroke:.5px rgba(5,8,20,.55);
+  paint-order:stroke fill;
+  text-shadow:
+    0 1px 1px rgba(0,0,0,.98),
+    0 2px 4px rgba(3,6,16,.98),
+    0 3px 14px rgba(5,8,20,.96),
+    0 8px 30px rgba(5,8,20,.85);
 }
 .hero h1 em{-webkit-text-stroke:0;text-shadow:none}
-/* 첫째 줄만 살짝 테두리를 더해 어떤 기기에서든 또렷하고 묵직하게 */
-.hero h1 .h1-l1{color:#FFFFFF;-webkit-text-stroke:.7px rgba(255,255,255,.92)}
 /* 둘째 줄 : 선명한 화이트 · 골드 · 오렌지 그라디언트 + 백금/화이트 광택 스윕 (3초 주기) */
 .hero h1 em{
   background-image:
@@ -5590,6 +5623,64 @@ body.master-on #modeBar{display:none !important}
   .hero h1 em{animation:none!important;background-position:-95% 50%,-72% 50%,0% 50%!important}
   .hero-sparks i,.h1-stars i{animation:none!important}
   .h1-stars i{opacity:.75;transform:translate3d(-50%,-50%,0) rotate(0deg) scale(.9)}
+}
+
+/* ============================================================
+   2026-12-16 · 고객 메인 '협력점 모집중' 배너 + 하부 협력점 회원가입 안내
+   · 고객 첫 화면(히어로)에만 보이는 공개 모집 배너 — 내부 수수료·정산·단가 정보 없음
+   · 누르면 하부 #partnerJoin 으로 부드럽게 이동한 뒤 협력점 회원가입 창을 바로 엽니다
+   ============================================================ */
+.hero .partner-recruit{
+  display:flex;align-items:center;gap:11px;
+  width:100%;max-width:480px;margin:15px 0 0;padding:11px 13px 11px 12px;
+  border-radius:15px;border:1px solid rgba(255,246,214,.92);
+  background:linear-gradient(135deg,#FFF0A8 0%,#FFD24D 30%,#FFA51F 66%,#FF7A1A 100%);
+  color:#1B1306;text-decoration:none;text-align:left;cursor:pointer;
+  box-shadow:0 14px 32px -10px rgba(255,140,30,.72),0 0 0 3px rgba(255,205,90,.22),inset 0 1px 0 rgba(255,255,255,.8);
+  position:relative;overflow:hidden;isolation:isolate;
+}
+.hero .partner-recruit::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(112deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 66%);
+  transform:translateX(-120%);animation:prSheen 4.6s ease-in-out infinite;
+}
+@keyframes prSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.pr-live{position:relative;flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#E11D48;box-shadow:0 0 0 4px rgba(225,29,72,.22),0 0 10px rgba(225,29,72,.65)}
+.pr-txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.2;position:relative;z-index:1}
+.pr-txt b{font-size:15.5px;font-weight:900;letter-spacing:-.03em;color:#1B1306;white-space:nowrap}
+.pr-txt span{font-size:11.8px;font-weight:800;letter-spacing:-.01em;color:#5A3200;margin-top:3px;white-space:nowrap}
+.pr-go{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:11px;background:#0B1220;color:#FFE082;font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.65)}
+.pr-go .ic{width:13px;height:13px;stroke-width:2.4}
+@media (max-width:370px){
+  .hero .partner-recruit{gap:8px;padding:10px}
+  .pr-txt b{font-size:14px}
+  .pr-txt span{font-size:10.8px}
+  .pr-go{padding:7px 8px;font-size:11px}
+}
+@media (max-width:820px),(prefers-reduced-motion:reduce){
+  .hero .partner-recruit::after{animation:none!important;display:none!important}
+}
+/* 하부 협력점 회원가입 안내 (고객 화면 전용 · 작업 모드에서는 is-work-mode 규칙으로 숨김) */
+.partner-join{padding:36px 0 14px;background:var(--bg)}
+.pj-card{
+  position:relative;overflow:hidden;border-radius:22px;padding:24px 20px;
+  background:linear-gradient(135deg,#FFF7DE 0%,#FFE9AE 44%,#FFD56B 100%);
+  border:1px solid rgba(255,165,40,.55);
+  box-shadow:0 24px 54px -30px rgba(180,90,0,.55),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.pj-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#0B1220;color:#FFE082;font-size:12px;font-weight:900;letter-spacing:.02em}
+.pj-kicker i{width:8px;height:8px;border-radius:50%;background:#FF4D6A;box-shadow:0 0 0 3px rgba(255,77,106,.25)}
+.pj-title{margin-top:14px;font-family:var(--font-display);font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:-.035em;color:#1B1306;line-height:1.25}
+.pj-desc{margin-top:9px;max-width:44em;font-size:14.5px;line-height:1.7;color:#4A3108;word-break:keep-all}
+.pj-desc b{color:#1B1306}
+.pj-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.pj-actions .btn{min-height:48px;padding:13px 18px;font-size:14.5px;border-radius:13px;white-space:normal}
+.pj-actions .btn-outline{border-color:rgba(27,19,6,.35);color:#1B1306;background:rgba(255,255,255,.42)}
+.pj-note{margin-top:12px;font-size:12px;line-height:1.6;color:#6B4A12}
+@media (max-width:480px){
+  .partner-join .wrap{padding:0 14px}
+  .pj-card{padding:20px 16px;border-radius:18px}
+  .pj-actions .btn{flex:1 1 100%}
 }
 
 /* ============================================================
@@ -6148,7 +6239,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
-      <h1><span class="h1-l1">아무 데나 맡기실 건가요?</span><br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
+      <h1><span class="h1-l1">가입만 하고 끝낼 건가요?</span><br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
+      <a class="partner-recruit" id="partnerRecruitHero" href="#partnerJoin" aria-label="협력점 모집중 · 전국 파트너 영업점 신청 · 협력점 회원가입으로 이동">
+        <span class="pr-live" aria-hidden="true"></span>
+        <span class="pr-txt"><b>협력점 모집중</b><span>전국 파트너 · 영업점 신청</span></span>
+        <span class="pr-go">회원가입 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
       <p class="hero-sub">
         견적왕은 원룸·호텔·기업 다회선 인터넷의 모든 통신사 조건 비교와 지원금 최대 지급까지 한 번에 진행합니다.
         상담부터 사후관리까지 한 담당자가 끝까지 맡습니다.
@@ -7962,6 +8058,22 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <span>전 통신사 비교</span>
       <span>무료 맞춤 견적</span>
       <span>사은품·현금 지원 상담</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 협력점 모집 · 회원가입 (공개 고객 화면 전용 · 내부 수수료·정산 정보 없음) ===== -->
+<section class="partner-join" id="partnerJoin" aria-label="협력점 모집">
+  <div class="wrap">
+    <div class="pj-card">
+      <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
+      <h2 class="pj-title">전국 파트너 · 영업점을 모십니다</h2>
+      <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점·파트너</b>를 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
+      <div class="pj-actions">
+        <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
+        <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
+      </div>
+      <p class="pj-note">이미 접속코드를 받으신 협력점·파트너는 페이지 맨 아래 <b>관계자 로그인</b>을 이용해 주세요.</p>
     </div>
   </div>
 </section>
@@ -27994,9 +28106,43 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     selectGateTab("signup");
   }
 
+  /* 2026-12-16 · 메인 '협력점 모집중' 배너 → 하부 #partnerJoin 으로 부드럽게 스크롤을 마친 뒤 협력점 회원가입 창을 바로 엽니다
+     (스크롤 도중 모달이 열려 overflow:hidden 으로 스크롤이 끊기지 않도록 도착 후 여는 방식) */
+  function goPartnerJoinSignup() {
+    var target = $("partnerJoin");
+    var reduced = false;
+    try { reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+    var opened = false;
+    function openNow() { if (opened) return; opened = true; try { openSignupGate(); } catch (e) {} }
+    if (!target) { openNow(); return; }
+    try { target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); }
+    catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
+    if (reduced) { window.setTimeout(openNow, 40); return; }
+    var t0 = Date.now(), last = -1, still = 0;
+    (function waitScroll() {
+      var y = Math.round(window.scrollY || 0);
+      if (y === last) still++; else { still = 0; last = y; }
+      var elapsed = Date.now() - t0;
+      if ((elapsed >= 260 && still >= 4) || elapsed >= 1500) { openNow(); return; }
+      window.requestAnimationFrame(waitScroll);
+    })();
+  }
+
   function wireMode() {
     if ($("modeSignup")) {
       $("modeSignup").addEventListener("click", openSignupGate);
+    }
+    if ($("partnerRecruitHero")) {
+      $("partnerRecruitHero").addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        goPartnerJoinSignup();
+      });
+    }
+    if ($("partnerJoinSignup")) {
+      $("partnerJoinSignup").addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        openSignupGate();
+      });
     }
     ["refOpen"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("click", openReferral);
@@ -30542,7 +30688,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T17:10:00+09:00";
+  var BUILD_VERSION = "2026-12-16T17:23:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
