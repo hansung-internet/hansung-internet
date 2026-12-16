@@ -6598,7 +6598,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
                 <button type="button" class="pick-reset" id="tvReset">전체 0대 (초기화)</button>
               </div>
               <div class="qty-row" id="wifiRow">
-                <span class="qty-name">WIFI 공유기<small>IPTV 1:1 · 월 3,300원 (부가세 포함)</small></span>
+                <span class="qty-name">추가 WIFI 공유기(AP)<small>기가와이파이는 기본 제공 · 추가 AP만 월 3,300원 (부가세 포함)</small></span>
                 <div class="stepper" data-key="wifiQty" data-min="0" data-max="60"></div>
               </div>
             </div>
@@ -6625,7 +6625,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block" id="sohoBundleBlock">
-              <div class="q-label">2·3종 결합 할인 · 설치비 면제 <span class="hint">통신사 공식 기준 · 부가세 별도</span></div>
+              <div class="q-label">2·3종 결합 할인 · 설치비 면제 <span class="hint">통신사 공식 할인액 · 부가세 포함</span></div>
               <div class="bn-list" id="sohoBundleNote"></div>
             </div>
 
@@ -9956,7 +9956,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
                    2대째부터 복수단말 50% (7,370 · 7,920 · 10,120)
            · 셋탑: 지니TV 셋톱 UHD 3,300 (일반형 2,200) · 전화: 매장전화 기본형 2,200 · 센트릭스 3,300
            · CCTV: GiGAeyes i-view 13,200(1대) · 2대째부터 +11,000 (2대 24,200 · 3대 35,200 · 4대 46,200)
-           · 설치: 인터넷 36,000 / 인터넷+TV 32,000(TV 동시 -4,000) / 추가 회선 20,000(2번째 -16,000) / 추가 TV 22,000 / 전화 11,000 */
+           · 설치: 인터넷 36,000 / 인터넷+TV 56,200(인터넷 32,000 + 기본 셋톱 24,200) / 추가 회선 20,000(2번째 -16,000) / 추가 TV(2번째 셋톱부터) 15,400 / 전화 11,000 */
         tv: [
           { name: "지니TV Biz 베이직 (236ch)", note: "인터넷 결합 3년 · 2대째 7,370원", main: 11000, sub: 6700 },
           { name: "지니TV Biz 라이트 (240ch)", note: "인터넷 결합 3년 · 2대째 7,920원", main: 12000, sub: 7200 },
@@ -9980,7 +9980,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       phone: { "일반형": 2200, "고급형": 3300, "자유3": 5500, "자유4": 6600, "자유6": 8800, "AI전화": 7700 },
       tv: { "실속형": 12000, "기본형": 13000, "프리미엄": 15000 },
       cctv: 13200,
-      /* 2·3종 결합 할인 (통신사 공식 요금표 · 월 · 부가세 별도)
+      /* 2·3종 결합 할인 (통신사 공식 요금표 · 월 · 부가세 포함 — 화면에서 ×1.1을 다시 곱하지 않습니다)
          · LG : 인터넷(500M·1G) + IPTV 또는 지능형CCTV 2종 -5,500 / 3종(인터넷+CCTV+IPTV·인터넷전화) 500M -6,600 · 1G -8,800
                 (100M은 결합 할인 없음 · 인터넷+인터넷전화 세트 할인은 soho 금액에서 따로 뺍니다)
          · KT : TV 결합 -5,500 · GiGAeyes(CCTV) -4,400 · 인터넷전화 -2,200
@@ -10093,9 +10093,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
          부 추가대 = 부 채널요금 + UHD4 셋탑 4,000 → 실속 11,000 · 기본 11,500 · 프리미엄 12,500 (VAT 별도) */
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
-        { name: "기업 IPTV 실속형 (217ch)", note: "주 1대 16,000 · 부 추가대 11,000 (UHD4 셋탑 포함)", main: 12000, sub: 7000 },
-        { name: "기업 IPTV 기본형 (211ch)", note: "주 1대 17,000 · 부 추가대 11,500 (UHD4 셋탑 포함)", main: 13000, sub: 7500 },
-        { name: "기업 IPTV 프리미엄 (254ch)", note: "넷플릭스 가능 · 주 19,000 · 부 12,500 (UHD4 셋탑 포함)", main: 15000, sub: 8500 },
+        { name: "기업 IPTV 실속형 (217ch)", note: "217ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 12000, sub: 7000 },
+        { name: "기업 IPTV 기본형 (211ch)", note: "211ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 13000, sub: 7500 },
+        { name: "기업 IPTV 프리미엄 (254ch)", note: "넷플릭스 가능 · UHD4 셋탑 대당 4,400원 별도", main: 15000, sub: 8500 },
         { name: "기업 IPTV 단체형 (8회선↑)", note: "최소 8회선 · 인터넷 1:8 · 공유기 별도", main: 7000, sub: 7000 }
       ],
       phone: [
@@ -16083,7 +16083,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return {
       key: "lg", unit: unit, vat: Math.round(unit * 1.1),
       label: "추가접속 패키지 (추가단말)",
-      note: "PC 2대 초과 시 대당 · 월 " + fmt(Math.round(unit * 1.1)) + "원 (부가세 포함)"
+      note: "100M은 PC 2대 초과 시 필요 · 500M·1G 안심보상은 PC 10대까지 기본 포함 · 월 " + fmt(Math.round(unit * 1.1)) + "원 (부가세 포함)"
     };
   }
 
@@ -16781,7 +16781,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
        · 계산기·견적서·계약이 모두 이 sohoData() 한 곳을 보므로 금액이 어긋나지 않습니다.
        ============================================================ */
     /* ============================================================
-       2026-12-15 · LG 소호 2·3종 결합 할인 (통신사 공식 요금표 · 부가세 별도)
+       2026-12-15 · LG 소호 2·3종 결합 할인 (통신사 공식 요금표 · 부가세 포함 · 2026-12-16 ×1.1 중복 제거)
        · 인터넷 + TV(IPTV) 또는 TV 없이 CCTV → 2종 -5,500원
        · 인터넷 + CCTV + (TV 또는 인터넷전화)     → 3종 500M -6,600 · 1G -8,800원
        · 3종·2종 할인이 붙으면 아래 인터넷+전화 세트(-3,000원)와 겹치지 않게 한 번만 뺍니다
@@ -16804,19 +16804,23 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       var rateSum = bySpeed["100M"] + bySpeed["500M"] + bySpeed["1G"];
       if (rateSum > 0) {
         lgBundleApplied = { rate: rateSum, kind: kindNow };
+        /* 2026-12-16 이한성 "전부 오류를 잡아야해" — U+ 소상공인 가입신청서의 결합 할인액은 표 제목부터
+           「U+인터넷 이용요금 및 할인액 — 부가세 포함」입니다(2종 3년 5,500 · 3종 6,600/8,800).
+           부가세 별도로 저장해 화면에서 ×1.1(5,500→6,050)을 다시 곱하던 것을 바로잡아,
+           공식 할인액을 부가세 포함 값 그대로 뺍니다(vatFixed = 부가세 포함 금액). */
         rows.push({
           name: "LG " + kindNow + " 할인",
           meta: (kindNow === "3종 결합"
-            ? "인터넷 + 지능형CCTV + TV·인터넷전화 3종 결합"
-            : "인터넷 + IPTV 또는 지능형CCTV 2종 결합") +
-            " · 500M -6,600 · 1G -8,800 (100M 제외) · VAT 별도",
+            ? "인터넷 + 지능형CCTV + TV·인터넷전화 3종 결합 · 500M 6,600 · 1G 8,800원/월"
+            : "인터넷 + IPTV 또는 지능형CCTV 2종 결합 · 500M·1G 5,500원/월") +
+            " (100M 제외 · 부가세 포함)",
           qty: 1,
-          unit: -rateSum
+          vatFixed: -rateSum
         });
       }
     }
     /* ============================================================
-       2026-12-15 · KT · SK 소호 결합 할인 (통신사 공식 요금표 · 인터넷 회선 기준 · 부가세 별도)
+       2026-12-15 · KT · SK 소호 결합 할인 (통신사 공식 요금표 · 인터넷 회선 기준 · 부가세 포함)
        · KT  : TV 결합 -5,500(500M·1G) / 지능형CCTV(GiGAeyes) -4,400 / 인터넷전화 -2,200
        · SK  : Smart Biz 2개 결합 100M -3,300·500M -4,400·1G -5,500 / 3개 이상 -4,400·-5,500·-6,600
        · KT·SK 소호는 TV·전화 단가표가 사이트에 없어, TV·전화는 '상담 확정'으로 두고
@@ -16834,19 +16838,25 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         var sp2 = /1G/.test(nm) ? "1G" : (/500M/.test(nm) ? "500M" : "100M");
         var one = 0;
         if ((SOHO.carrier || "") === "kt") {
-          if (tvLines > 0 && sp2 !== "100M") one += num(bKt.tv);
-          if (hasCctvAny) one += num(bKt.eyes);
-          if (telLines > 0) one += num(bKt.phone);
-          if (one > 0) { dName = "KT 결합 할인"; dMeta = "TV " + fmt(num(bKt.tv)) + " · CCTV " + fmt(num(bKt.eyes)) + " · 전화 " + fmt(num(bKt.phone)) + "원/월 (VAT 별도)"; }
+          /* 2026-12-16 · KT 사장님성공팩 공식 요금표(biz.kt.com·product.kt.com): TV 결합 -5,500(500M·1G)
+             · 인터넷전화 결합 -2,200 · GiGAeyes -4,400 — 모두 부가세 포함 금액입니다.
+             "인터넷 최대 100M 상품의 경우 결합할인 미적용"이므로 100M 회선은 세 항목 모두 0원입니다. */
+          if (sp2 !== "100M") {
+            if (tvLines > 0) one += num(bKt.tv);
+            if (hasCctvAny) one += num(bKt.eyes);
+            if (telLines > 0) one += num(bKt.phone);
+          }
+          if (one > 0) { dName = "KT 결합 할인"; dMeta = "TV " + fmt(num(bKt.tv)) + " · CCTV " + fmt(num(bKt.eyes)) + " · 전화 " + fmt(num(bKt.phone)) + "원/월 (부가세 포함 · 인터넷 100M 제외)"; }
         } else if ((SOHO.carrier || "") === "sk") {
           var tbl = (parts >= 3) ? (bSk.three || {}) : (bSk.two || {});
           one += num(tbl[sp2]);
-          if (one > 0) { dName = "SK Smart Biz " + (parts >= 3 ? "3개" : "2개") + " 결합 할인"; dMeta = "인터넷 + TV·전화·CCTV " + parts + "개 결합 (VAT 별도)"; }
+          if (one > 0) { dName = "SK Smart Biz " + (parts >= 3 ? "3개" : "2개") + " 결합 할인"; dMeta = "인터넷 + TV·전화·CCTV " + parts + "개 결합 (부가세 포함)"; }
         }
         if (one > 0) perLine += x.qty * one;
       });
       if (perLine > 0) {
-        rows.push({ name: dName, meta: dMeta + " · 인터넷 " + inetSplit.total + "회선 기준", qty: 1, unit: -perLine });
+        /* 결합 할인액도 통신사 공식 표가 부가세 포함이라 ×1.1 없이 그대로 뺍니다 */
+        rows.push({ name: dName, meta: dMeta + " · 인터넷 " + inetSplit.total + "회선 기준", qty: 1, vatFixed: -perLine });
       }
     }
     /* ============================================================
@@ -17130,7 +17140,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         "<small>100M은 결합 할인 대상이 아닙니다 · 인터넷(500M·1G)+AI전화·자유통화는 세트당 -3,000원(본사 정책, 일반형 070·센트릭스 제외) · TV를 함께 넣으면 U+tv 요금 할인 2,200원이 TV 단가에 이미 반영</small></p></div>" +
       '<div class="bn-row"><span class="k">KT 소호</span><p>' +
         "TV 결합 <em>-" + fmt(num(kt.tv)) + "원</em> · 지능형CCTV(GiGAeyes) <em>-" + fmt(num(kt.eyes)) + "원</em> · 인터넷전화 <em>-" + fmt(num(kt.phone)) + "원</em>" +
-        "<small>3년 약정 · 인터넷 100M은 TV 결합 할인 없음</small></p></div>" +
+        "<small>3년 약정 · 인터넷 100M은 결합 할인 대상이 아닙니다(TV·CCTV·전화 모두)</small></p></div>" +
       '<div class="bn-row"><span class="k">SK브로드밴드 Smart Biz</span><p>' +
         "2개 결합 <em>-" + rng(skTwo) + "</em> · 3개 결합 <em>-" + rng(skThree) + "</em>" +
         "<small>100M -3,300 / 500M -4,400 / 1G -5,500 (2개) · 3개는 -4,400 / -5,500 / -6,600</small></p></div>" +
@@ -30436,7 +30446,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-15T22:15:00+09:00";
+  var BUILD_VERSION = "2026-12-16T09:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -30938,7 +30948,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     var hasTv = !!(sel.tv && sel.tv !== "없음");
     var total = num(c.general && c.general[sel.speed]);
     if (hasPhone) total += num(c.phone && c.phone[sel.phone]);
-    if (hasTv) total += num(c.tv && c.tv[sel.tv]);
+    if (hasTv) total += Math.round(num(c.tv && c.tv[sel.tv]) * 1.1);   /* TV 단가표만 부가세 별도로 저장돼 있어 부가세 포함으로 맞춥니다 */
     if (sel.cctv) total += num(c.cctv);
     total -= sohoLgBundleDiscount(sel.speed, hasTv, hasPhone, !!sel.cctv).rate;
     return Math.max(0, total);
@@ -31022,7 +31032,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       out.push({
         key: "kt", name: "KT", product: "KT 소호성공팩 (TV·전화 결합)",
         price: 0,
-        note: "결합 시 인터넷 TV -" + fmt(num(kb.tv)) + " · CCTV(GiGAeyes) -" + fmt(num(kb.eyes)) + " · 전화 -" + fmt(num(kb.phone)) + "원/월(별도) · 상담 확정"
+        note: "결합 시 인터넷 TV -" + fmt(num(kb.tv)) + " · CCTV(GiGAeyes) -" + fmt(num(kb.eyes)) + " · 전화 -" + fmt(num(kb.phone)) + "원/월(부가세 포함, 100M 제외) · 상담 확정"
       });
       var skTwo = num(((sb.two || {})[spd]));
       var skThree = num(((sb.three || {})[spd]));
