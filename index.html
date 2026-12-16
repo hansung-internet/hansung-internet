@@ -8651,13 +8651,12 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   function hsdbCall(fn, args) {
-    if (!hsdbOn()) return { ok: false, error: "offline" };
+    if (!hsdbOn()) return Promise.resolve({ ok: false, error: "offline" });
     var payload = args || {};
     return fetch(HSDB.url + "/rest/v1/rpc/" + fn, {
       method: "POST",
       headers: hsdbHeaders(),
-      body: JSON.stringify(payload),
-      keepalive: true
+      body: JSON.stringify(payload)
     }).then(function (r) {
       return r.text().then(function (txt) {
         var data = hsdbParse(txt);
@@ -8674,14 +8673,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   function hsdbFileCall(body) {
-    if (!hsdbOn()) return { ok: false, error: "offline" };
+    if (!hsdbOn()) return Promise.resolve({ ok: false, error: "offline" });
     var payload = body || {};
     payload.token = HSDB.token;
     return fetch(hsdbFnUrl(), {
       method: "POST",
       headers: hsdbHeaders(),
-      body: JSON.stringify(payload),
-      keepalive: true
+      body: JSON.stringify(payload)
     }).then(function (r) {
       return r.text().then(function (txt) {
         var data = hsdbParse(txt);
@@ -30447,7 +30445,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T09:20:00+09:00";
+  var BUILD_VERSION = "2026-12-16T10:18:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
