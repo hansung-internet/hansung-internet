@@ -2744,6 +2744,13 @@ body{font-variant-numeric:tabular-nums}
 .pref-vatdual b{font-family:var(--font-num);color:#F2F6FD;font-weight:800}
 .qd-items tfoot tr.sub td{background:#EFF1F4;font-weight:700}
 .qd-items tfoot tr.totrow td{background:#DBEAFE;font-weight:800;color:#1E3A8A}
+/* 2026-12-16 추가지시 · 계산기·견적서에 VAT 별도 명시 */
+.vat-basis{display:flex;gap:8px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#F1F5F9;border:1px solid #CBD5E1;font-size:12px;font-weight:700;line-height:1.55;color:#334155;letter-spacing:-.01em}
+.vat-basis b{color:#0F172A;font-weight:800}
+.vat-basis .vb-ic{flex:0 0 auto;font-size:13px;line-height:1.35}
+.vat-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#E2E8F0;color:#334155;font-size:10px;font-weight:800;letter-spacing:-.01em;vertical-align:1px;white-space:nowrap}
+.qd-vatnote{margin:5px 0 0;padding:4px 8px;border:1px dashed #94A3B8;background:#F8FAFC;font-size:10px;font-weight:700;line-height:1.45;color:#334155;letter-spacing:-.01em}
+@media print{ #quotePrintSheet .qd-vatnote{font-size:11.5px;padding:5px 9px} }
 
 /* 최저가 — crisp white card with a refined coral frame */
 .res-card.best{color:var(--ink);
@@ -6377,6 +6384,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <div class="pane" id="paneMulti" role="tabpanel" aria-labelledby="tabMulti">
         <div class="calc-grid">
           <div class="calc-col">
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
             <div class="q-block carrier-first">
               <div class="q-label">1단계 · 통신사 선택 <span class="hint">고르면 아래 상품명이 그 통신사 공식 이름으로 바뀝니다</span></div>
               <div class="seg four" role="group" aria-label="통신사 선택">
@@ -6435,7 +6443,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             <!-- 2026-12-14 · 기업 다회선 현장 조절 — 기본값(1:8 회선 · 회선 2개당 L2 1대)에서
                  배선·층 구성 때문에 더 필요할 때만 ＋로 올립니다. 회선을 올리면 L2도 같이 오릅니다. 원룸(홈 다회선)에서는 숨김 -->
             <div class="q-block" id="bizExtraBlock" hidden>
-              <div class="q-label">기업 다회선 장비 조절 <span class="hint">기본값에서 더 넣을 때만 ＋</span></div>
+              <div class="q-label">기업 다회선 장비 조절 <span class="hint">기본값에서 더 넣을 때만 ＋</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="qty-row">
                 <span class="qty-name">인터넷 회선<small id="bizInetBase">기본 2회선 (1:8)</small></span>
                 <div class="bizstep">
@@ -6458,7 +6466,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             <!-- 2026-12-14 · 통화 녹취용 교환기(DCS) — 호텔·모텔 등 기업 다회선에서 녹취가 필요할 때만 선택합니다.
                  월 요금과 섞이지 않게 일시불 별도 비용으로만 표시하고, 원룸·빌라(홈 다회선)에서는 숨깁니다. -->
             <div class="q-block" id="dcsBlock" hidden>
-              <div class="q-label">통화 녹취 <span class="hint">녹취가 필요한 호텔·모텔만 선택</span></div>
+              <div class="q-label">통화 녹취 <span class="hint">녹취가 필요한 호텔·모텔만 선택</span><span class="vat-chip">금액 VAT 별도</span></div>
               <label class="dcs-card" id="dcsCard" for="dcsCheck">
                 <input type="checkbox" id="dcsCheck">
                 <span class="dcs-card-body">
@@ -6470,7 +6478,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준</span></div>
+              <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="seg" role="group" aria-label="인터넷 속도">
                 <button type="button" data-speed="100M" aria-pressed="false">100M</button>
                 <button type="button" data-speed="500M" aria-pressed="true">500M</button>
@@ -6479,7 +6487,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">약정 기간 <span class="hint">SK·KT는 3년 기준</span></div>
+              <div class="q-label">약정 기간 <span class="hint">SK·KT는 3년 기준</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="seg two" role="group" aria-label="약정 기간">
                 <button type="button" data-term="3" aria-pressed="true">3년 약정</button>
                 <button type="button" data-term="5" aria-pressed="false">5년 약정</button>
@@ -6487,7 +6495,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">TV 등급 <span class="hint">주력 기본: LG U+ 실속형 · SK B tv 스탠다드 · KT 지니TV 라이트</span></div>
+              <div class="q-label">TV 등급 <span class="hint">주력 기본: LG U+ 실속형 · SK B tv 스탠다드 · KT 지니TV 라이트</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="seg" role="group" aria-label="TV 등급">
                 <button type="button" data-grade="value" aria-pressed="true">실속·베이직</button>
                 <button type="button" data-grade="basic" aria-pressed="false">기본·라이트</button>
@@ -6496,7 +6504,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block" id="skStbBlock">
-              <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span></div>
+              <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
                 <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD3 · OTT 불가 · 기본 포함</button>
                 <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,100원/실</button>
@@ -6520,7 +6528,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           </div>
 
           <div class="calc-col">
-            <p class="res-label"><span>월 청구 금액 비교</span><span class="hint">VAT 별도 · VAT 포함 함께 표시</span></p>
+            <p class="res-label"><span>월 청구 금액 비교</span><span class="hint">항목 VAT 별도 · 최종 합계 VAT 별도·포함</span></p>
             <div id="resList"></div>
             <div id="resListExtra" class="res-extra" hidden></div>
             <div class="res-extra-toggle" id="multiExtraToggleWrap" hidden>
@@ -6568,6 +6576,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <div class="pane" id="paneSoho" role="tabpanel" aria-labelledby="tabSoho" hidden>
         <div class="calc-grid">
           <div class="calc-col">
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
             <div class="q-block" id="sohoCarrierBlock">
               <div class="q-label">희망 통신사 <span class="hint">통신사를 선택하면 해당 통신사 상품·단가로 바뀝니다</span></div>
               <div class="chips" id="sohoCarrierChips" role="group" aria-label="소호·기업 통신사">
@@ -6592,7 +6601,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
               </div>
             </div>
             <div class="q-block">
-              <div class="q-label">인터넷 <span class="hint" id="inetHint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span></div>
+              <div class="q-label">인터넷 <span class="hint" id="inetHint">기본 안심보상 · GIGA-WIFI 3년 약정 무상임대</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="pick-list" role="group" aria-label="인터넷 상품과 회선 수" id="inetList"></div>
               <p class="pick-ip-note" id="inetIpNote" role="status" hidden>※ 고정IP를 선택하면 같은 속도 유동IP 1회선 이상이 필수라 함께 적용됩니다.</p>
               <div class="pick-foot">
@@ -6616,7 +6625,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">IP-TV <span class="hint" id="tvHint">기업 IPTV · 셋탑·공유기 별도</span></div>
+              <div class="q-label">IP-TV <span class="hint" id="tvHint">기업 IPTV · 셋탑·공유기 별도</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="pick-list" role="group" aria-label="IP-TV 등급과 대수" id="tvList"></div>
               <div class="pick-foot">
                 <span class="pick-sum" id="tvSum">TV 선택 없음</span>
@@ -6629,7 +6638,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">기업전화 <span class="hint">3년 약정 · 520S 단말 무상</span></div>
+              <div class="q-label">기업전화 <span class="hint">3년 약정 · 520S 단말 무상</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="pick-list" role="group" aria-label="기업전화 상품과 수량" id="phoneList"></div>
               <div class="pick-foot">
                 <span class="pick-sum" id="phoneSum">전화 선택 없음</span>
@@ -6638,7 +6647,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block">
-              <div class="q-label">팩스 <span class="hint">필요한 만큼만</span></div>
+              <div class="q-label">팩스 <span class="hint">필요한 만큼만</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="qty-row">
                 <span class="qty-name">웹팩스 번호연동형<small>월 3,000원 (VAT 별도)</small></span>
                 <div class="stepper" data-key="webfaxQty" data-min="0" data-max="10"></div>
@@ -6650,7 +6659,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
             </div>
 
             <div class="q-block" id="sohoBundleBlock">
-              <div class="q-label">2·3종 결합 할인 · 설치비 면제 <span class="hint">통신사 공식 할인액 · VAT 별도</span></div>
+              <div class="q-label">2·3종 결합 할인 · 설치비 면제 <span class="hint">통신사 공식 할인액 · VAT 별도</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="bn-list" id="sohoBundleNote"></div>
             </div>
 
@@ -6774,6 +6783,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       <div class="pane" id="paneQuick" role="tabpanel" aria-labelledby="tabQuick" hidden>
         <div class="quick-wrap">
           <div class="quick-col">
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
             <div class="quick-block">
               <div class="quick-label">1단계 · 희망 통신사</div>
               <div class="chips" role="group" aria-label="통신사">
@@ -17907,7 +17917,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           '<tr class="totrow"><td class="tot" colspan="5">최종 합계 (VAT 포함)</td><td class="amt">' + inclSum + "</td></tr></tfoot>";
     return '<table class="qd-items">' +
       '<colgroup><col style="width:34px"><col><col style="width:50px"><col style="width:78px"><col style="width:44px"><col style="width:84px"><col style="width:29%"></colgroup>' +
-      "<thead><tr><th>구분</th><th>서비스명</th><th>단 위</th><th>견적 금액</th><th>수량</th><th>합 계</th><th>비 고</th></tr></thead>" +
+      "<thead><tr><th>구분</th><th>서비스명</th><th>단 위</th><th>견적 금액<br>(VAT 별도)</th><th>수량</th><th>합 계<br>(VAT 별도)</th><th>비 고</th></tr></thead>" +
       "<tbody>" + rows + "</tbody>" + foot +
     "</table>";
   }
@@ -18147,12 +18157,13 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       qpDocHead(model, titleText) +
       qpDocInfoTable(refText, supply, vatInc, consult, o) +
       '<div class="qd-greet"><p>다음과 같이 견적서를 제출합니다.</p>' +
-        '<p class="en">We have the pleasure to offer you the under-mentioned services.</p></div>';
+        '<p class="en">We have the pleasure to offer you the under-mentioned services.</p></div>' +
+      '<p class="qd-vatnote">※ 이 견적서의 모든 단가·항목 금액은 <b>VAT 별도(공급가액)</b> 기준입니다. 최종 합계는 공급가액(VAT 별도) · 부가세(10%) · 최종 합계(VAT 포함)로 표기합니다.</p>';
     if (doc) {
-      body += '<div class="qd-sec"><span>' + esc(doc.title) + '</span><span>[단위: 원/월]</span></div>' +
+      body += '<div class="qd-sec"><span>' + esc(doc.title) + '</span><span>[단위: 원/월 · 단가·금액 VAT 별도]</span></div>' +
         qpDocItemsTable(doc, consult, tnote, vatInc);
     } else {
-      body += '<div class="qd-sec"><span>1. 상품 상세 (' + esc(model.plan || "신규 가입") + ')</span><span>[단위: 원/월]</span></div>' +
+      body += '<div class="qd-sec"><span>1. 상품 상세 (' + esc(model.plan || "신규 가입") + ')</span><span>[단위: 원/월 · 단가·금액 VAT 별도]</span></div>' +
         qpDocSpecTable(model);
     }
     if (doc && kind === "multi" && brandKey === "kt") body += qpKtInstallTable(model, doc);
@@ -30531,7 +30542,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T17:00:00+09:00";
+  var BUILD_VERSION = "2026-12-16T17:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
