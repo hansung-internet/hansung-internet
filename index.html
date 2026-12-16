@@ -30445,7 +30445,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T10:52:00+09:00";
+  var BUILD_VERSION = "2026-12-16T12:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -39174,6 +39174,8 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     ["cctv", ["cctv"]],
     ["bizcall", ["ai비즈콜"]],
     ["mobile", ["휴대폰", "이동전화"]],
+    ["dagagu", ["다가구"]],
+    ["officetel", ["오피스텔"]],
     ["new", ["신규"]],
     ["renew", ["재약정"]]
   ];
@@ -39195,7 +39197,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     return out;
   }
   /* 구분 키워드 중 ‘서식이 다르다’를 판단하는 강한 키워드 — '신규'·'변경'·'설치' 같은 말은 약관·안내문에도 흔해 뺍니다 */
-  var DBF_STRONG = ["jiphap", "namechange", "poa", "unitA", "unitB", "over10", "under10", "cctv", "bizcall", "soho", "office"];
+  var DBF_STRONG = ["jiphap", "namechange", "poa", "unitA", "unitB", "over10", "under10", "cctv", "bizcall", "soho", "office", "dagagu", "officetel"];
   function dbfDiscClash(a, b) {
     function strong(x) {
       var out = [];
