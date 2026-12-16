@@ -30445,7 +30445,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T10:18:00+09:00";
+  var BUILD_VERSION = "2026-12-16T10:52:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -38594,6 +38594,27 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     tryLoad(0);
   }
 
+  /* pdf-lib 지연 로드 (약관 페이지를 걷어낸 실제 계약서만 새 PDF로 만들 때) */
+  function loadPdfLib(cb) {
+    if (typeof window !== "undefined" && window.PDFLib) { cb(window.PDFLib); return; }
+    if (typeof document === "undefined") { cb(null); return; }
+    var srcs = [
+      "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+      "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+    ];
+    function tryLoad(idx) {
+      if (idx >= srcs.length) { cb(null); return; }
+      var s = document.createElement("script");
+      s.src = srcs[idx];
+      s.onload = function () {
+        if (window.PDFLib) { cb(window.PDFLib); } else { tryLoad(idx + 1); }
+      };
+      s.onerror = function () { tryLoad(idx + 1); };
+      document.head.appendChild(s);
+    }
+    tryLoad(0);
+  }
+
   /* 비공개 저장소 파일 미리보기 */
   function hsdbPreviewFile(path, title) {
     if (!path) return false;
@@ -38834,6 +38855,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
           '<label class="admin-field"><span>문서명 (비워두면 통신사·상품 기준 자동 생성)</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
           '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
         "</div>" +
+        '<div id="dbfPageBox" hidden></div>' +
         '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="dbfAdd">서버에 올리기</button>' +
           '<button type="button" class="admin-io-btn" id="dbfReplaceCancel" hidden>교체 취소</button>' +
           '<span class="admin-note" id="dbfMsg" style="margin-left:8px"></span></div>' +
@@ -38841,6 +38863,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       '<p class="admin-desc" style="margin-top:14px"><b>서버에 올라간 계약서·서식</b> · <span id="dgfCount">' + (DGF_LIST ? DGF_LIST.length : 0) + "건</span></p>" +
       '<div class="dg-list" id="dgfList">' + (hsdbHasSession() ? '<p class="dg-empty">서버 목록을 불러오는 중…</p>' : '<p class="dg-empty">본사로 입장하면 업체가 받는 서버 목록이 여기에 나옵니다.</p>') + "</div>";
     if ($("dbfAdd")) $("dbfAdd").addEventListener("click", dbfUpload);
+    if ($("dbfFile")) $("dbfFile").addEventListener("change", function () { dbfFileChosen(); });
     if ($("dbfReplaceCancel")) $("dbfReplaceCancel").addEventListener("click", function () { dbfClearReplace(); });
     if (DGF_LIST) dgfRender();
     if (hsdbHasSession()) dgfLoad(true);
@@ -38848,6 +38871,381 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   function dbfSay(t) { if ($("dbfMsg")) $("dbfMsg").textContent = t; }
+
+  /* ---------- 2026-12-16 · 약관 페이지 자동 제외 (실제 계약서·신청서만 업로드) ---------- */
+  var DBF_SCAN = { key: "", name: "", status: "idle", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "" };
+  var DBF_BUSY = false;
+  var DBF_MAX_SCAN_BYTES = 40 * 1024 * 1024;
+
+  function dbfFileKey(f) {
+    if (!f) return "";
+    return [String(f.name || ""), String(f.size || 0), String(f.lastModified || 0)].join("|");
+  }
+  function dbfIsPdf(f) {
+    if (!f) return false;
+    if (/\.pdf$/i.test(String(f.name || ""))) return true;
+    return String(f.type || "").toLowerCase() === "application/pdf";
+  }
+  function dbfFlat(s) { return String(s == null ? "" : s).replace(/\s+/g, ""); }
+
+  /* 페이지 한 장의 성격 — 약관(제외) / 계약서·신청서·동의서(유지) / 스캔(유지)
+     · 약관 신호: '약관 주요 내용', '서비스 이용 안내 및 요금', '약관', [대괄호 조항] 2개 이상, 제N조 3개 이상 …
+     · 유지 신호: 체크박스 □, 활용동의서·필수동의, 신청인, 서명/인, 생년월일, 가입신청서·이용계약서 …
+     · 약관 점수가 3점 이상이면서 유지 점수보다 2점 이상 높은 페이지만 제외합니다(계약서·동의서는 지우지 않음). */
+  function dbfClassifyPage(text) {
+    var raw = String(text || "");
+    var c = dbfFlat(raw);
+    var L = c.length;
+    var box = (c.match(/[□■◯☐☑]/g) || []).length;
+    var br = (c.match(/\[[가-힣]{2,8}\]/g) || []).length;
+    var art = (raw.match(/제\s*\d+\s*조/g) || []).length;
+    var terms = 0, form = 0;
+    if (c.indexOf("약관주요내용") >= 0) terms += 3;
+    if (c.indexOf("서비스이용안내및요금") >= 0) terms += 2;
+    if (c.indexOf("약관") >= 0) terms += 1;
+    if (br >= 2) terms += 2;
+    if (br >= 5) terms += 3;
+    if (art >= 3) terms += 1;
+    if (art >= 6) terms += 1;
+    if (c.indexOf("표준약관") >= 0) terms += 1;
+    if (c.indexOf("개인정보처리방침") >= 0) terms += 1;
+    if (box >= 3) form += 3;
+    if (c.indexOf("활용동의서") >= 0) form += 3;
+    if (c.indexOf("필수동의") >= 0 || c.indexOf("선택동의") >= 0) form += 2;
+    if (c.indexOf("신청인") >= 0) form += 2;
+    if (c.indexOf("생년월일") >= 0) form += 2;
+    if (c.indexOf("서명/인") >= 0 || c.indexOf("서명인") >= 0) form += 2;
+    if (c.indexOf("가입신청서") >= 0) form += 2;
+    if (c.indexOf("이용계약서") >= 0) form += 2;
+    if (c.indexOf("변경신청서") >= 0) form += 2;
+    if (c.indexOf("성명") >= 0) form += 1;
+    if (c.indexOf("동의합니다") >= 0 || c.indexOf("동의함") >= 0) form += 1;
+    var kind = "doc";
+    if (L < 30) kind = "scan";
+    else if (terms >= 3 && terms > form + 1) kind = "terms";
+    return { kind: kind, terms: terms, form: form, len: L };
+  }
+
+  function dbfPageLabel(text, kind) {
+    if (kind === "terms") return "약관";
+    if (kind === "scan") return "스캔";
+    var c = dbfFlat(text);
+    if (c.indexOf("활용동의서") >= 0) return "활용동의서";
+    if (c.indexOf("위임장") >= 0) return "위임장";
+    if (c.indexOf("가입신청서") >= 0 || c.indexOf("신청서") >= 0) return "신청서";
+    if (c.indexOf("동의서") >= 0) return "동의서";
+    if (c.indexOf("계약서") >= 0) return "계약서";
+    if (c.indexOf("동의") >= 0) return "동의서";
+    return "내용";
+  }
+
+  function dbfScanClear() {
+    DBF_SCAN = { key: "", name: "", status: "idle", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "" };
+    dbfPageBoxRender();
+  }
+
+  function dbfReadBytes(f, ok, fail) {
+    try {
+      if (f && typeof f.arrayBuffer === "function") {
+        f.arrayBuffer().then(function (buf) {
+          try { ok(new Uint8Array(buf)); } catch (e0) { fail(); }
+        })["catch"](function () { fail(); });
+        return;
+      }
+    } catch (e1) {}
+    try {
+      var fr = new FileReader();
+      fr.onload = function () { try { ok(new Uint8Array(fr.result)); } catch (e2) { fail(); } };
+      fr.onerror = function () { fail(); };
+      fr.readAsArrayBuffer(f);
+    } catch (e3) { fail(); }
+  }
+
+  function dbfBytesToDataUrl(bytes) {
+    var chunk = 0x8000, bin = "";
+    for (var i = 0; i < bytes.length; i += chunk) {
+      var part = bytes.subarray ? bytes.subarray(i, i + chunk) : bytes.slice(i, i + chunk);
+      bin += String.fromCharCode.apply(null, part);
+    }
+    return "data:application/pdf;base64," + btoa(bin);
+  }
+
+  /* 고른 PDF를 백그라운드로 한 장씩 읽어 약관/계약서/스캔을 나눕니다 */
+  function dbfScanPdf(f) {
+    var key = dbfFileKey(f);
+    if (DBF_SCAN.key === key && DBF_SCAN.promise && (DBF_SCAN.status === "scanning" || DBF_SCAN.status === "done")) return DBF_SCAN.promise;
+    DBF_SCAN = { key: key, name: String(f && f.name || ""), status: "scanning", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "" };
+    dbfPageBoxRender();
+    DBF_SCAN.promise = new Promise(function (resolve) {
+      function stop(msg) {
+        DBF_SCAN.status = "error";
+        DBF_SCAN.msg = msg;
+        dbfPageBoxRender();
+        resolve(DBF_SCAN);
+      }
+      function finish(pages, scans, texts) {
+        var keep = [];
+        for (var i = 0; i < pages.length; i++) { if (pages[i].kind !== "terms") keep.push(pages[i].n); }
+        var note = "";
+        if (!pages.length) {
+          note = "페이지를 읽지 못해 원본 그대로 올립니다";
+        } else if (!keep.length) {
+          for (var j = 0; j < pages.length; j++) keep.push(pages[j].n);
+          note = "모든 페이지가 약관으로 보여 그대로 올립니다";
+        }
+        if (scans.length) note = (note ? note + " · " : "") + "스캔 페이지라 글자를 읽을 수 없어 유지했어요 (" + scans.join(", ") + "p)";
+        /* 내용 구분 키워드 — 첫 유지 페이지 본문에서만 뽑습니다(약관 조문의 '변경' 같은 말은 빼기 위해) */
+        var body = texts[keep[0]] || texts[1] || "";
+        DBF_SCAN.disc = dbfDisc(body);
+        DBF_SCAN.head = String(body || "").slice(0, 80);
+        DBF_SCAN.pages = pages;
+        DBF_SCAN.keep = keep;
+        DBF_SCAN.autoKeep = keep.slice();
+        DBF_SCAN.note = note;
+        DBF_SCAN.status = "done";
+        dbfPageBoxRender();
+        resolve(DBF_SCAN);
+      }
+      /* 한글 PDF는 글꼴 CMap이 있어야 글자를 읽습니다 — 한 곳이 막히면 다른 배포처로 한 번 더 */
+      var CMAP_URLS = [
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/",
+        "https://unpkg.com/pdfjs-dist@3.11.174/cmaps/"
+      ];
+      function attempt(ci) {
+        loadPdfJs(function (pdfjs) {
+          if (!pdfjs) { stop("PDF를 읽는 도구를 불러오지 못해 원본 그대로 올립니다"); return; }
+          dbfReadBytes(f, function (bytes) {
+            var task = null;
+            try {
+              task = pdfjs.getDocument({
+                data: bytes,
+                cMapUrl: CMAP_URLS[ci],
+                cMapPacked: true,
+                disableWorker: true
+              });
+            } catch (eG) { stop("PDF를 열지 못해 원본 그대로 올립니다"); return; }
+            task.promise.then(function (pdf) {
+              var total = pdf.numPages || 0;
+              DBF_SCAN.total = total;
+              var pages = [], scans = [], n = 0, texts = {};
+              function next() {
+                if (n >= total) {
+                  var anyText = false;
+                  for (var k = 0; k < pages.length; k++) { if (pages[k].len > 0) { anyText = true; break; } }
+                  if (!anyText && total > 0 && ci + 1 < CMAP_URLS.length) { attempt(ci + 1); return; }
+                  finish(pages, scans, texts);
+                  return;
+                }
+                n++;
+                var num = n;
+                pdf.getPage(num).then(function (page) {
+                  return page.getTextContent().then(function (tc) {
+                    var txt = "";
+                    var items = (tc && tc.items) ? tc.items : [];
+                    for (var i = 0; i < items.length; i++) { txt += String(items[i].str || "") + " "; }
+                    var cls = dbfClassifyPage(txt);
+                    pages.push({ n: num, kind: cls.kind, label: dbfPageLabel(txt, cls.kind), len: cls.len });
+                    texts[num] = dbfFlat(txt).slice(0, 4000);
+                    if (cls.kind === "scan") scans.push(num);
+                  });
+                })["catch"](function () {
+                  pages.push({ n: num, kind: "scan", label: "스캔", len: 0 });
+                  scans.push(num);
+                }).then(function () { next(); });
+              }
+              next();
+            })["catch"](function () { stop("PDF를 열지 못해 원본 그대로 올립니다"); });
+          }, function () { stop("파일을 읽지 못해 원본 그대로 올립니다"); });
+        });
+      }
+      attempt(0);
+    });
+    return DBF_SCAN.promise;
+  }
+
+  function dbfPageBoxRender() {
+    var box = $("dbfPageBox");
+    if (!box) return;
+    var st = DBF_SCAN;
+    if (st.status === "idle" && !st.key) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var wrap = "margin-top:10px;border:1px solid #d7e3f3;border-radius:12px;padding:10px 12px;background:#f6faff";
+    if (st.status === "other") {
+      box.innerHTML = '<div style="' + wrap + ';font-size:12.5px;color:#41556b;line-height:1.55">📎 ' + esc(st.msg || "PDF가 아니라서 페이지 정리 없이 그대로 올립니다") + (st.name ? ' <b>' + esc(st.name) + "</b>" : "") + "</div>";
+      return;
+    }
+    if (st.status === "scanning") {
+      box.innerHTML = '<div style="' + wrap + ';font-size:12.5px;color:#41556b;line-height:1.55">🔍 페이지를 한 장씩 살펴보고 있어요… (긴 PDF는 조금 걸립니다)</div>';
+      return;
+    }
+    if (st.status === "error") {
+      box.innerHTML = '<div style="' + wrap + ';font-size:12.5px;color:#8a4b00;line-height:1.55">⚠️ ' + esc(st.msg || "PDF를 읽지 못해 그대로 올립니다") + "</div>";
+      return;
+    }
+    var total = st.total || 0;
+    var keep = st.keep || [];
+    var ex = Math.max(0, total - keep.length);
+    var head = ex > 0
+      ? ("총 " + total + "페이지 중 약관 " + ex + "페이지 자동 제외 → 실제 계약서 " + keep.length + "페이지만 올립니다")
+      : ("총 " + total + "페이지 모두 계약서·신청서로 보여 그대로 올립니다");
+    if (st.changed) head += " (직접 고른 " + keep.length + "페이지)";
+    var chips = "";
+    var list = st.pages || [];
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      var on = keep.indexOf(p.n) >= 0;
+      chips += '<button type="button" data-dbf-page="' + p.n + '" aria-pressed="' + (on ? "true" : "false") + '" style="' +
+        "font:600 12px/1.25 inherit;padding:7px 10px;border-radius:999px;cursor:pointer;" +
+        (on ? "background:#e7f4ea;border:1px solid #8bc79a;color:#1d6b34;" : "background:#fff1f1;border:1px dashed #e0a3a3;color:#9b3b3b;text-decoration:line-through;") +
+        '">' + p.n + "p " + esc(p.label) + (on ? " ✓" : " (제외)") + "</button>";
+    }
+    box.innerHTML = '<div style="' + wrap + '">' +
+      '<div style="font-size:12.5px;font-weight:700;color:#12395f;line-height:1.5">📄 ' + esc(head) + "</div>" +
+      (st.note ? '<div style="font-size:11.5px;color:#6b7a8d;margin-top:4px;line-height:1.5">' + esc(st.note) + "</div>" : "") +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + chips + "</div>" +
+      '<div style="font-size:11px;color:#8595a8;margin-top:7px;line-height:1.55">페이지를 한 번 누르면 서버에 올릴지 뺄지 바꿀 수 있어요.' +
+        (st.changed ? ' <button type="button" id="dbfPageReset" style="font:600 11px/1.2 inherit;padding:3px 8px;border-radius:8px;border:1px solid #b9c9dd;background:#fff;color:#2c4a6b;cursor:pointer">자동 판별로 되돌리기</button>' : "") +
+      "</div></div>";
+    Array.prototype.forEach.call(box.querySelectorAll("[data-dbf-page]"), function (b) {
+      b.addEventListener("click", function () {
+        var num = parseInt(b.getAttribute("data-dbf-page"), 10);
+        if (!num) return;
+        var idx = DBF_SCAN.keep.indexOf(num);
+        if (idx >= 0) {
+          if (DBF_SCAN.keep.length <= 1) { toast("최소 1페이지는 올려야 합니다"); return; }
+          DBF_SCAN.keep.splice(idx, 1);
+        } else {
+          DBF_SCAN.keep.push(num);
+          DBF_SCAN.keep.sort(function (a, b2) { return a - b2; });
+        }
+        DBF_SCAN.changed = true;
+        dbfPageBoxRender();
+      });
+    });
+    if ($("dbfPageReset")) $("dbfPageReset").addEventListener("click", function () {
+      DBF_SCAN.keep = (DBF_SCAN.autoKeep || []).slice();
+      DBF_SCAN.changed = false;
+      dbfPageBoxRender();
+    });
+  }
+
+  /* 파일을 고르면 바로 페이지를 살펴봅니다 (PDF가 아니면 그대로 올린다고 알려 줌) */
+  function dbfFileChosen() {
+    var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
+    if (!f) { dbfScanClear(); return; }
+    if (f.size > DBF_MAX_SCAN_BYTES) {
+      DBF_SCAN = { key: dbfFileKey(f), name: String(f.name || ""), status: "other", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "파일이 40MB를 넘어 페이지를 살펴보지 않습니다. 나누어 올려 주세요." };
+      dbfPageBoxRender();
+      return;
+    }
+    if (!dbfIsPdf(f)) {
+      DBF_SCAN = { key: dbfFileKey(f), name: String(f.name || ""), status: "other", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "PDF가 아니라서 페이지 정리 없이 그대로 올립니다." };
+      dbfPageBoxRender();
+      return;
+    }
+    dbfScanPdf(f);
+  }
+
+  /* 같은 통신사 안에서 ‘제목과 내용이 같은’ 중복 계약서만 정리합니다.
+     · 제목 비교: 괄호·날짜·'약관 제외 Np'·'작성본' 같은 부가표기를 빼고, 멀티라인↔다회선을 같은 말로 봅니다.
+     · 내용 비교: PDF 본문에서 뽑은 구분 키워드(집합건물·변경·위임장·통합A/B·10대 이상/미만·소호·오피스넷 등)가
+       서로 어긋나면 제목이 비슷해도 다른 계약서로 보고 지우지 않습니다. */
+  var DBF_SYN = [["멀티라인", "다회선"], ["멀티 라인", "다회선"]];
+  var DBF_DECO = [
+    /\([^)]*\)/g,
+    /\[[^\]]*\]/g,
+    /약관\s*제외\s*\d*\s*p?/g,
+    /\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]?\s*\d{0,2}\s*일?/g,
+    /\d{2}\s*\.\s*\d{1,2}/g,
+    /ver\.?\s*\d+(\.\d+)*/g,
+    /작성본|최신|공란|공식|정본|사본|스캔|서식|양식/g
+  ];
+  var DBF_DISC = [
+    ["jiphap", ["집합건물"]],
+    ["namechange", ["명의변경"]],
+    ["change", ["변경"]],
+    ["poa", ["위임장"]],
+    ["unitA", ["통합a"]],
+    ["unitB", ["통합b"]],
+    ["soho", ["우리가게", "소호"]],
+    ["office", ["오피넷", "오피스넷"]],
+    ["over10", ["10대이상"]],
+    ["under10", ["10대미만"]],
+    ["cctv", ["cctv"]],
+    ["bizcall", ["ai비즈콜"]],
+    ["mobile", ["휴대폰", "이동전화"]],
+    ["new", ["신규"]],
+    ["renew", ["재약정"]]
+  ];
+  function dbfTitleBase(s) {
+    var v = String(s == null ? "" : s).toLowerCase().replace(/\.[a-z0-9]{1,6}$/, "");
+    for (var i = 0; i < DBF_DECO.length; i++) { v = v.replace(DBF_DECO[i], " "); }
+    for (var j = 0; j < DBF_SYN.length; j++) { v = v.split(DBF_SYN[j][0]).join(DBF_SYN[j][1]); }
+    return v.replace(/[^가-힣a-z0-9]+/g, "");
+  }
+  function dbfDisc(s) {
+    var v = dbfFlat(String(s == null ? "" : s)).toLowerCase();
+    var out = [];
+    for (var i = 0; i < DBF_DISC.length; i++) {
+      var keys = DBF_DISC[i][1];
+      for (var j = 0; j < keys.length; j++) {
+        if (v.indexOf(dbfFlat(keys[j])) >= 0) { out.push(DBF_DISC[i][0]); break; }
+      }
+    }
+    return out;
+  }
+  /* 구분 키워드 중 ‘서식이 다르다’를 판단하는 강한 키워드 — '신규'·'변경'·'설치' 같은 말은 약관·안내문에도 흔해 뺍니다 */
+  var DBF_STRONG = ["jiphap", "namechange", "poa", "unitA", "unitB", "over10", "under10", "cctv", "bizcall", "soho", "office"];
+  function dbfDiscClash(a, b) {
+    function strong(x) {
+      var out = [];
+      for (var i = 0; i < (x || []).length; i++) { if (DBF_STRONG.indexOf(x[i]) >= 0) out.push(x[i]); }
+      return out;
+    }
+    var x = strong(a), y = strong(b);
+    for (var i = 0; i < x.length; i++) { if (y.indexOf(x[i]) < 0) return true; }
+    for (var j = 0; j < y.length; j++) { if (x.indexOf(y[j]) < 0) return true; }
+    return false;
+  }
+  function dbfIsDup(row, car, title, fileName, disc) {
+    if (!row) return false;
+    if (car && String(row.carrier || "") !== String(car)) return false;
+    var nb = dbfTitleBase(title);
+    var nf = dbfTitleBase(fileName);
+    var rb = dbfTitleBase(row.title);
+    var rf = dbfTitleBase(row.file_name);
+    var sameName = (!!nb && nb === rb) || (!!nf && nf === rf) || (!!nb && nb === rf) || (!!nf && nf === rb);
+    if (!sameName) return false;
+    /* 제목이 같아도 내용 구분 키워드가 어긋나면(예: 집합건물·변경·위임장·통합A/B) 다른 계약서입니다 */
+    var nd = dbfDisc(title + " " + fileName).concat(disc || []);
+    var rd = dbfDisc(String(row.title || "") + " " + String(row.file_name || ""));
+    return !dbfDiscClash(nd, rd);
+  }
+
+  function dbfPurgeOld(car, title, fileName, disc, newPath, extraId) {
+    var rows = (DGF_LIST || []).slice().filter(function (f) {
+      if (!f || !f.id) return false;
+      if (newPath && String(f.file_path || "") === String(newPath)) return false;
+      if (extraId && String(f.id) === String(extraId)) return true;
+      return dbfIsDup(f, car, title, fileName, disc);
+    });
+    if (!rows.length) return Promise.resolve({ count: 0, ids: [], titles: [] });
+    var ids = [], titles = [];
+    var chain = Promise.resolve();
+    rows.forEach(function (row) {
+      chain = chain.then(function () {
+        return hsdbCall("hs_form_remove", { p_token: HSDB.token, p_id: row.id }).then(function (res) {
+          if (res && res.ok) {
+            ids.push(String(row.id));
+            titles.push(String(row.title || ""));
+            var p = String(row.file_path || "");
+            if (p) { try { hsdbFileCall({ action: "remove", path: p }); } catch (eF) {} }
+          }
+        });
+      });
+    });
+    return chain.then(function () { return { count: ids.length, ids: ids, titles: titles }; });
+  }
 
   function dbfClearReplace() {
     DGF_REPLACE = "";
@@ -38879,6 +39277,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   }
 
   function dbfUpload() {
+    if (DBF_BUSY) return false;
     var car = $("dbfCarrier") ? $("dbfCarrier").value : "lg";
     var prod = $("dbfProduct") ? $("dbfProduct").value : "multi";
     var jn = $("dbfJoin") ? $("dbfJoin").value : "all";
@@ -38890,34 +39289,126 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       title = carrierLabelOf(car) + " " + productLabelOf(prod) + (jn && jn !== "all" ? " " + joinLabelOf(jn) : "") + " 신청서";
       if ($("dbfTitle")) $("dbfTitle").value = title;
     }
-    if (f.size > 8 * 1024 * 1024) { dbfSay("8MB를 넘습니다. 나누거나 압축해 주세요."); return false; }
-    var fr = new FileReader();
-    fr.onload = function () {
-      var extM = String(f.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
-      var ext = extM ? extM[1].toLowerCase() : "pdf";
+    var isPdf = dbfIsPdf(f);
+    var key = dbfFileKey(f);
+
+    /* PDF는 페이지 판별이 끝난 뒤에 올립니다 — 아직이면 다 볼 때까지 기다렸다가 이어서 */
+    if (isPdf) {
+      if (DBF_SCAN.key === key && DBF_SCAN.status === "scanning" && DBF_SCAN.promise) {
+        dbfSay("페이지를 살펴보는 중… 잠시만 기다려 주세요");
+        DBF_SCAN.promise.then(function () { try { dbfUpload(); } catch (e0) {} });
+        return false;
+      }
+      if (DBF_SCAN.key !== key || (DBF_SCAN.status !== "done" && DBF_SCAN.status !== "error" && DBF_SCAN.status !== "other")) {
+        dbfScanPdf(f);
+        dbfSay("페이지를 살펴보는 중… 잠시만 기다려 주세요");
+        if (DBF_SCAN.promise) DBF_SCAN.promise.then(function () { try { dbfUpload(); } catch (e1) {} });
+        return false;
+      }
+    }
+
+    var keep = [];
+    var exCount = 0;
+    if (isPdf && DBF_SCAN.key === key && DBF_SCAN.status === "done") {
+      keep = (DBF_SCAN.keep || []).slice();
+      keep.sort(function (a, b) { return a - b; });
+      exCount = Math.max(0, (DBF_SCAN.total || 0) - keep.length);
+    }
+
+    DBF_BUSY = true;
+    function release() { DBF_BUSY = false; }
+    function stop(t) { release(); dbfSay(t); }
+    function extOf() {
+      var m = String(f.name || "").match(/\.([a-zA-Z0-9]{1,8})$/);
+      return m ? m[1].toLowerCase() : "pdf";
+    }
+
+    function sendData(dataUrl, ext, sizeBytes, ftype, strip) {
       var path = "forms/" + String(car) + "/" + String(Date.now()) + "-form." + ext;
-      dbfSay("올리는 중…");
-      hsdbFileCall({ action: "upload", path: path, dataUrl: String(fr.result || "") }).then(function (res) {
-        if (!res || !res.ok) { dbfSay("저장 실패 · " + ((res && res.error) || "")); return; }
+      dbfSay(strip && strip.ex ? ("약관 " + strip.ex + "쪽을 뺀 PDF를 올리는 중…") : "올리는 중…");
+      hsdbFileCall({ action: "upload", path: path, dataUrl: dataUrl }).then(function (res) {
+        if (!res || !res.ok) { stop("저장 실패 · " + ((res && res.error) || "")); return; }
         hsdbCall("hs_form_add", { p_token: HSDB.token, p_row: {
           carrier: car,
           product: prod,
           join: jn,
-          title: title, file_path: path, file_name: title + "." + ext, file_type: f.type, size_bytes: String(f.size)
+          title: title, file_path: path, file_name: title + "." + ext, file_type: ftype || "application/pdf", size_bytes: String(sizeBytes)
         } }).then(function (r2) {
-          if (!r2 || !r2.ok) { dbfSay("목록 등록 실패 · " + ((r2 && r2.error) || "")); return; }
+          if (!r2 || !r2.ok) { stop("목록 등록 실패 · " + ((r2 && r2.error) || "")); return; }
           var oldId = DGF_REPLACE;
           dbfClearReplace();
-          if ($("dbfFile")) { try { $("dbfFile").value = ""; } catch (eF0) {} }
-          dbfSay(oldId ? "교체 완료 · 예전 파일은 서버에서 내려갔습니다" : "서버에 올렸습니다 · 협력점 화면에 바로 보입니다");
-          toast(oldId ? "새 계약서로 교체했습니다 · 업체는 새 파일만 받습니다" : "계약서를 서버에 올렸습니다");
-          DG_REMOTE.loaded = false;
-          if (oldId) dgfRemove(oldId, true);
-          dgfLoad(true);
+          dbfPurgeOld(car, title, title + "." + ext, (isPdf && DBF_SCAN.key === key ? DBF_SCAN.disc : null), path, oldId).then(function (purged) {
+            var n = (purged && purged.count) || 0;
+            if (purged && purged.ids && purged.ids.length) {
+              var gone = purged.ids;
+              DGF_LIST = (DGF_LIST || []).filter(function (r) { return gone.indexOf(String(r.id)) < 0; });
+            }
+            if ($("dbfFile")) { try { $("dbfFile").value = ""; } catch (eF0) {} }
+            if ($("dbfTitle")) { try { $("dbfTitle").value = ""; } catch (eT0) {} }
+            dbfScanClear();
+            var base = (strip && strip.ex)
+              ? ("약관 " + strip.ex + "쪽을 빼고 실제 계약서 " + strip.keep + "쪽만 서버에 올렸습니다")
+              : (oldId ? "교체 완료 · 예전 파일은 서버에서 내려갔습니다" : "서버에 올렸습니다 · 협력점 화면에 바로 보입니다");
+            var tail = n > 0
+              ? (" · 기존 중복 계약서 " + n + "건 정리" + (purged.titles && purged.titles.length && n <= 2 ? (" (" + purged.titles.join(", ") + ")") : "") + " · 최신 계약서만 남겼습니다")
+              : "";
+            dbfSay(base + tail);
+            toast((strip && strip.ex ? ("약관 " + strip.ex + "쪽을 빼고 ") : "") + "최신 계약서만 남겼습니다");
+            DG_REMOTE.loaded = false;
+            dgfLoad(true);
+            release();
+          })["catch"](function () {
+            if ($("dbfFile")) { try { $("dbfFile").value = ""; } catch (eF1) {} }
+            if ($("dbfTitle")) { try { $("dbfTitle").value = ""; } catch (eT1) {} }
+            dbfScanClear();
+            dbfSay("서버에 올렸습니다 · 예전 계약서 정리는 다시 확인해 주세요");
+            DG_REMOTE.loaded = false;
+            dgfLoad(true);
+            release();
+          });
+        });
+      })["catch"](function () { stop("저장 실패 · 네트워크를 확인해 주세요"); });
+    }
+
+    function sendOriginal() {
+      var size = f.size || 0;
+      if (size > 8 * 1024 * 1024) { stop("8MB를 넘습니다. 나누거나 압축해 주세요."); return; }
+      var fr = new FileReader();
+      fr.onload = function () { sendData(String(fr.result || ""), extOf(), size, f.type, null); };
+      fr.onerror = function () { stop("파일을 읽지 못했습니다"); };
+      try { fr.readAsDataURL(f); } catch (eR) { stop("파일을 읽지 못했습니다"); }
+    }
+
+    if (!isPdf || exCount < 1) { sendOriginal(); return true; }
+
+    /* 약관 페이지를 빼고 실제 계약서 페이지만 새 PDF로 묶어서 올립니다 */
+    dbfSay("약관 " + exCount + "쪽을 빼는 중…");
+    dbfReadBytes(f, function (bytes) {
+      loadPdfLib(function (PDFLib) {
+        if (!PDFLib) { dbfSay("약관 정리 도구를 불러오지 못해 원본 그대로 올립니다"); sendOriginal(); return; }
+        var srcDoc = null, outDoc = null;
+        PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true }).then(function (d) {
+          srcDoc = d;
+          return PDFLib.PDFDocument.create();
+        }).then(function (o) {
+          outDoc = o;
+          var idx = [];
+          for (var i = 0; i < keep.length; i++) idx.push(keep[i] - 1);
+          return outDoc.copyPages(srcDoc, idx);
+        }).then(function (copies) {
+          for (var i = 0; i < copies.length; i++) outDoc.addPage(copies[i]);
+          return outDoc.save();
+        }).then(function (saved) {
+          var nBytes = saved.length || saved.byteLength || 0;
+          if (!nBytes) { dbfSay("PDF를 다시 묶지 못해 원본 그대로 올립니다"); sendOriginal(); return; }
+          if (nBytes > 8 * 1024 * 1024) { stop("약관을 빼고도 8MB를 넘습니다. 나누어 올려 주세요."); return; }
+          sendData(dbfBytesToDataUrl(saved), "pdf", nBytes, "application/pdf", { ex: exCount, keep: keep.length, total: DBF_SCAN.total });
+        })["catch"](function () {
+          dbfSay("PDF를 다시 묶지 못해 원본 그대로 올립니다");
+          sendOriginal();
         });
       });
-    };
-    try { fr.readAsDataURL(f); } catch (eR) { dbfSay("파일을 읽지 못했습니다"); }
+    }, function () { dbfSay("파일을 읽지 못해 원본 그대로 올립니다"); sendOriginal(); });
     return true;
   }
 
@@ -40397,6 +40888,11 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       isWorkMode: function () { return MODE !== "customer"; },
       /* 2026-12-09 파트너 수수료·물량·직원 권한·제휴 문의·배포 버전 */
       buildVersion: function () { return BUILD_VERSION; },
+      /* 2026-12-16 · 약관 자동 제외·중복 계약서 판별 확인용 */
+      dbfDupCheck: function (row, car, title, fileName, disc) { return dbfIsDup(row, car, title, fileName, disc); },
+      dbfTitleBase: dbfTitleBase,
+      dbfDisc: dbfDisc,
+      dbfScanInfo: function () { return { status: DBF_SCAN.status, disc: DBF_SCAN.disc || [], keep: DBF_SCAN.keep || [], total: DBF_SCAN.total || 0 }; },
       buildNoticeSheetPngFile: buildNoticeSheetPngFile,
       noticeSheetNumbers: noticeSheetNumbers,
       noticeSheetAddressLine: noticeSheetAddressLine,
