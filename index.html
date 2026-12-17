@@ -3973,6 +3973,33 @@ body.mode-agency .topbar-call{display:none}
 /* 압은 화면 — 5번째(가입서류) 칸은 한 줄을 다 쓰고, 종류 선택은 폭을 줄입니다 */
 @media (max-width:559px){.doc-slot[data-doc-slot="papers"]{grid-column:1/-1;min-height:56px}}
 #leadDocKind{flex:1 1 200px;max-width:400px}
+/* 2026-12-17 · 자동 타임스탬프 스위치 + 스탬프 사진 칩 */
+.lead-stamp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:8px;padding:8px 11px;border-radius:11px;border:1.5px solid color-mix(in srgb,#12805C 32%,var(--surface-line));background:color-mix(in srgb,#12805C 6%,var(--surface))}
+.lead-stamp-bar>label{display:inline-flex;align-items:flex-start;gap:8px;flex:1 1 240px;min-width:0;font-size:12px;font-weight:900;color:var(--ink-2);line-height:1.3;cursor:pointer}
+.lead-stamp-bar input[type=checkbox]{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#12805C;cursor:pointer}
+.lead-stamp-bar small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.lead-stamp-bar .ls-state{flex:0 0 auto;margin-left:auto;padding:4px 9px;border-radius:999px;background:rgba(18,128,92,.15);color:#0B7A55;font-size:10px;font-weight:900;white-space:nowrap}
+.lead-stamp-bar[data-on="0"]{border-color:var(--surface-line);background:var(--surface-soft)}
+.lead-stamp-bar[data-on="0"] .ls-state{background:var(--surface);color:var(--muted)}
+#leadDocPendingList .doc-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 6px 4px 5px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:11.5px;font-weight:800;color:var(--ink-2)}
+#leadDocPendingList .doc-chip-thumb{width:38px;height:38px;flex:0 0 auto;border-radius:8px;border:1px solid var(--surface-line);background:#0f172a;object-fit:cover;cursor:zoom-in}
+#leadDocPendingList .doc-chip-txt{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;line-height:1.32;word-break:break-all}
+#leadDocPendingList .doc-chip-tag{display:inline-flex;padding:1px 5px;border-radius:999px;background:rgba(18,128,92,.16);color:#0B7A55;font-size:9.5px;font-style:normal;font-weight:900;white-space:nowrap}
+#leadDocPendingList .doc-chip-save{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:3px 8px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink-2);font-size:10.5px;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer}
+#leadDocPendingList .doc-chip-save:hover{border-color:#FF5A2C;color:#FF5A2C}
+#leadDocPendingList .doc-chip-x{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:900;line-height:1;cursor:pointer;padding:2px 3px}
+#leadStampPreview{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,16,.82);backdrop-filter:blur(2px)}
+#leadStampPreview .lsp-box{display:flex;flex-direction:column;gap:10px;max-width:min(94vw,760px);max-height:92vh}
+#leadStampPreview img{max-width:100%;max-height:76vh;border-radius:12px;border:1px solid rgba(255,255,255,.24);object-fit:contain;background:#0b1220}
+#leadStampPreview .lsp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800}
+#leadStampPreview .lsp-bar>span{flex:1 1 140px;min-width:0}
+#leadStampPreview .lsp-save,#leadStampPreview .lsp-close{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 12px;border-radius:9px;font-size:12px;font-weight:900;text-decoration:none;cursor:pointer}
+#leadStampPreview .lsp-save{background:#FF5A2C;border:1px solid #FF5A2C;color:#fff}
+#leadStampPreview .lsp-close{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+@media (prefers-color-scheme:dark){
+  #leadDocPendingList .doc-chip-tag{background:rgba(52,211,153,.18);color:#86EFAC}
+  .lead-stamp-bar .ls-state{background:rgba(52,211,153,.2);color:#86EFAC}
+}
 @media (prefers-color-scheme:dark){
   .doc-slot[data-done="1"]{background:rgba(18,128,92,.2);border-color:#34D399}
   .doc-slot[data-done="1"] .ds-count{color:#86EFAC}
@@ -7399,6 +7426,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             사은품은 해당 통신사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. (민원 방지 증빙으로 접수 건에 저장됩니다)</span></label>
           <div class="lead-field wide" id="leadDocUploadWrap">
             <span>고객 가입서류 · 현장 사진 <small style="color:var(--muted);font-weight:600">(칸을 누르면 그 종류로 바로 담깁니다)</small></span>
+            <!-- 2026-12-17 · 자동 타임스탬프 — 올리는 현장사진에 날짜·시간·도로명주소를 자동으로 새깁니다 -->
+            <div class="lead-stamp-bar" id="leadStampBar" data-on="1">
+              <label for="leadAutoStamp">
+                <input type="checkbox" id="leadAutoStamp" checked>
+                <span>자동 타임스탬프 찍기 (날짜·시간·주소)
+                  <small>사진 오른쪽 아래에 3줄로 새깁니다 · 이미 타임스탬프 앱으로 찍어 둔 사진만 끄세요</small>
+                </span>
+              </label>
+              <span class="ls-state" id="leadStampState" aria-live="polite">켜짐 · 사진에 3줄 스탬프</span>
+            </div>
             <!-- 2026-12-17 · 원터치 슬롯 5종 — 누르면 종류가 자동 선택된 채로 사진·PDF 선택창이 열립니다 -->
             <div class="doc-slots" id="leadDocSlots" role="group" aria-label="현장사진·가입서류 원터치 슬롯">
               <button type="button" class="doc-slot" data-doc-slot="mailbox" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
@@ -21151,11 +21188,47 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   var LEAD_PENDING_DOCS = [];
-  function readDocFileToCompressed(file, docKind, cb) {
+
+  function leadAutoStampSyncLabel() {
+    var cb = $("leadAutoStamp");
+    var tag = $("leadStampState");
+    var bar = $("leadStampBar");
+    var on = !!(cb && cb.checked);
+    if (bar) bar.setAttribute("data-on", on ? "1" : "0");
+    if (tag) tag.textContent = on ? "켜짐 · 사진에 3줄 스탬프" : "꺼짐 · 원본 그대로 담김";
+  }
+
+  function wireLeadAutoStamp() {
+    var cb = $("leadAutoStamp");
+    if (!cb) return false;
+    if (cb.getAttribute("data-wired") !== "1") {
+      cb.setAttribute("data-wired", "1");
+      cb.addEventListener("change", leadAutoStampSyncLabel);
+    }
+    leadAutoStampSyncLabel();
+    return true;
+  }
+
+  /* 사진을 1280px JPEG로 줄이고, 자동 타임스탬프가 켜져 있으면 날짜·시간·주소 3줄을 새깁니다.
+     PDF는 스탬프 없이 기존 그대로 담습니다. */
+  function readDocFileToCompressed(file, docKind, cb, opts) {
     if (!file) return;
+    opts = opts || {};
+    var wantStamp = (opts.autoStamp !== undefined) ? !!opts.autoStamp : leadAutoStampOn();
     var mime = String(file.type || "");
     var name = String(file.name || "서류");
-    if (mime.indexOf("image/") === 0 && typeof Image === "function") {
+    var imageLike = (mime.indexOf("image/") === 0 && typeof Image === "function");
+
+    function keepPdf() {
+      if (file.size > 4 * 1024 * 1024) { toast(name + ": 4MB 이하 파일만 올릴 수 있습니다"); return; }
+      var fr2 = new FileReader();
+      fr2.onload = function () {
+        cb({ docKind: docKind, name: name, mime: mime || "application/pdf", dataUrl: String(fr2.result || ""), stamped: false });
+      };
+      fr2.readAsDataURL(file);
+    }
+
+    function withImage(stamp) {
       var fr = new FileReader();
       fr.onload = function () {
         var img = new Image();
@@ -21170,44 +21243,89 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             cv.width = w; cv.height = h;
             var ctx = cv.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
+            var stamped = false;
+            if (stamp) {
+              try {
+                drawLeadTimestamp(ctx, w, h, { when: stamp.when, addr: stamp.addr, docKind: docKind });
+                stamped = true;
+              } catch (eW) {}
+            }
+            var thumb = "";
             try {
-              var addrTxt = ($("leadAddress") && $("leadAddress").value.trim()) ? $("leadAddress").value.trim() : "";
-              var stampLine = stampNow() + (addrTxt ? " · " + addrTxt.slice(0, 36) : "") + " · " + String(docKind || "");
-              var fs = Math.max(12, Math.round(w * 0.022));
-              ctx.font = "700 " + fs + "px sans-serif";
-              var tw = ctx.measureText(stampLine).width;
-              var pad = Math.round(fs * 0.55);
-              ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
-              ctx.fillRect(Math.max(0, w - tw - pad * 2 - 10), h - fs - pad * 2 - 8, tw + pad * 2, fs + pad * 2);
-              ctx.fillStyle = "#FACC15";
-              ctx.fillText(stampLine, Math.max(pad, w - tw - pad - 10), h - pad - 10);
-            } catch (eW) {}
-            cb({ docKind: docKind, name: name, mime: "image/jpeg", dataUrl: cv.toDataURL("image/jpeg", 0.78) });
+              var tw = 120, th = Math.max(1, Math.round(h * tw / Math.max(1, w)));
+              var tc = document.createElement("canvas");
+              tc.width = tw; tc.height = th;
+              tc.getContext("2d").drawImage(cv, 0, 0, tw, th);
+              thumb = tc.toDataURL("image/jpeg", 0.6);
+            } catch (eT) { thumb = ""; }
+            cb({
+              docKind: docKind, name: name, mime: "image/jpeg",
+              dataUrl: cv.toDataURL("image/jpeg", 0.78),
+              thumb: thumb,
+              stamped: stamped,
+              stampAddr: stamp ? String(stamp.addr || "") : "",
+              stampAt: stamp ? new Date(stamp.when.getTime()).toISOString() : "",
+              geo: stamp ? (stamp.geo || null) : null
+            });
           } catch (e) {
-            cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || "") });
+            cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || ""), stamped: false });
           }
         };
-        img.onerror = function () { cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || "") }); };
+        img.onerror = function () { cb({ docKind: docKind, name: name, mime: mime, dataUrl: String(fr.result || ""), stamped: false }); };
         img.src = String(fr.result || "");
       };
       fr.readAsDataURL(file);
-    } else {
-      if (file.size > 4 * 1024 * 1024) { toast(name + ": 4MB 이하 파일만 올릴 수 있습니다"); return; }
-      var fr2 = new FileReader();
-      fr2.onload = function () {
-        cb({ docKind: docKind, name: name, mime: mime || "application/pdf", dataUrl: String(fr2.result || "") });
-      };
-      fr2.readAsDataURL(file);
     }
+
+    if (!imageLike) { keepPdf(); return; }
+    if (!wantStamp) { withImage(null); return; }
+    leadStampAddress(function (res) {
+      withImage({ when: new Date(), addr: (res && res.addr) || "현장 촬영", geo: (res && res.geo) || null });
+    });
   }
+
+  function closeLeadStampPreview() {
+    var ov = $("leadStampPreview");
+    if (ov) ov.style.display = "none";
+  }
+
+  function openLeadStampPreview(idx) {
+    var d = LEAD_PENDING_DOCS[idx];
+    if (!d || !d.dataUrl) return;
+    var ov = $("leadStampPreview");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "leadStampPreview";
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML =
+      '<div class="lsp-box">' +
+        '<img src="' + esc(d.dataUrl) + '" alt="현장사진 타임스탬프 미리보기">' +
+        '<div class="lsp-bar"><span>' + esc(d.docKind) + ' · ' + (d.stamped ? "타임스탬프 찍힘" : "스탬프 없음") +
+          (d.stampAddr ? ' · ' + esc(d.stampAddr) : '') + '</span>' +
+        '<a class="lsp-save" href="' + esc(d.dataUrl) + '" download="' + esc(leadStampFileName(d, idx)) + '">📥 저장</a>' +
+        '<button type="button" class="lsp-close" data-lsp-close="1">닫기</button></div>' +
+      '</div>';
+    ov.style.display = "flex";
+    var btn = ov.querySelector("[data-lsp-close]");
+    if (btn) btn.addEventListener("click", closeLeadStampPreview);
+    ov.onclick = function (e) { if (e.target === ov) closeLeadStampPreview(); };
+  }
+
   function renderLeadPendingDocs() {
     var box = $("leadDocPendingList");
     if (!box) return;
     if (!LEAD_PENDING_DOCS.length) { box.innerHTML = ""; try { renderLeadDocSlots(); } catch (e0) {} return; }
     box.innerHTML = LEAD_PENDING_DOCS.map(function (d, idx) {
-      return '<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:12px;font-weight:700">' +
-        '<span>[' + esc(d.docKind) + '] ' + esc(d.name) + '</span>' +
-        '<button type="button" data-rm-pending-doc="' + idx + '" aria-label="삭제" style="border:0;background:transparent;color:var(--muted);font-weight:900;cursor:pointer">×</button>' +
+      var dataUrl = String(d.dataUrl || "");
+      var isImg = dataUrl.indexOf("data:image") === 0;
+      return '<span class="doc-chip">' +
+        (isImg ? '<img class="doc-chip-thumb" data-doc-preview="' + idx + '" src="' + esc(d.thumb || dataUrl) + '" alt="' + esc(d.docKind) + ' 미리보기" title="눌러서 크게 보기">' : '') +
+        '<span class="doc-chip-txt"><b>[' + esc(d.docKind) + ']</b> ' + esc(d.name) +
+          (isImg ? ' <i class="doc-chip-tag">' + (d.stamped ? "⏱ 스탬프" : "스탬프 없음") + '</i>' : '') +
+        '</span>' +
+        (isImg ? '<a class="doc-chip-save" data-doc-save="' + idx + '" href="' + esc(dataUrl) + '" download="' + esc(leadStampFileName(d, idx)) + '" aria-label="' + esc(d.docKind) + ' 사진을 폰에 저장">📥 저장</a>' : '') +
+        '<button type="button" class="doc-chip-x" data-rm-pending-doc="' + idx + '" aria-label="삭제">×</button>' +
       '</span>';
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll("[data-rm-pending-doc]"), function (b) {
@@ -21217,8 +21335,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         renderLeadPendingDocs();
       });
     });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-doc-preview]"), function (im) {
+      im.addEventListener("click", function () { openLeadStampPreview(num(im.getAttribute("data-doc-preview"))); });
+    });
     try { renderLeadDocSlots(); } catch (eS) {}
   }
+
   function hsdbPullDocCounts() {
     if (!hsdbHasSession()) return;
     if (HSDB.role === "staff" && !adminStaffCan("leads")) return;
@@ -21558,6 +21680,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function wireStaff() {
     /* 2026-12-17 · ② 계약 접수 원터치 서류 슬롯 (한 번만 연결) */
     try { wireLeadDocSlots(); } catch (eDS) {}
+    try { wireLeadAutoStamp(); } catch (eAS) {}
     Array.prototype.forEach.call(document.querySelectorAll("[data-staff-view]"), function (b) {
       b.addEventListener("click", function () { setStaffView(b.getAttribute("data-staff-view"), { scroll: true }); });
     });
@@ -22144,6 +22267,179 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     ctx.fill();
     ctx.fillStyle = "#ffffff";
     lines.forEach(function (t, i) { ctx.fillText(t, x + pad, y + pad + i * lineH); });
+    ctx.restore();
+  }
+
+  /* ---------- 2026-12-17 · 현장사진 자동 타임스탬프 (날짜·시간·도로명주소) ---------- */
+  var LEAD_STAMP_WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  /* 최근 3분 안에 받은 좌표·주소 — 같은 현장에서 4장 연속으로 찍을 때 다시 묻지 않습니다 */
+  var LEAD_STAMP_CACHE = { lat: null, lng: null, addr: "", at: 0 };
+
+  function leadAutoStampOn() {
+    var cb = $("leadAutoStamp");
+    if (!cb || !cb.checked) return false;
+    /* ② 계약 접수 폼이 실제로 화면에 떠 있을 때만 — 고객·파트너·본사 화면 업로드는 건드리지 않습니다 */
+    if (!cb.getClientRects().length) return false;
+    return true;
+  }
+
+  function leadStampDateLine(when) {
+    var d = (when instanceof Date) ? when : new Date(when || Date.now());
+    if (isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) +
+      " (" + LEAD_STAMP_WEEK[d.getDay()] + ") " +
+      pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+
+  function leadStampFileStamp(when) {
+    var d = (when instanceof Date) ? when : new Date(when || Date.now());
+    if (isNaN(d.getTime())) d = new Date();
+    return String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "_" +
+      pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+
+  function leadStampFileName(d, idx) {
+    var when = null;
+    try { when = (d && d.stampAt) ? new Date(d.stampAt) : null; } catch (eW) { when = null; }
+    if (!when || isNaN(when.getTime())) when = new Date();
+    return "현장사진_" + leadStampFileStamp(when) + "_" + (num(idx) + 1) + ".jpg";
+  }
+
+  /* Nominatim 역지오코딩 응답을 한국어 도로명주소 순서(도 · 시 · 구 · 도로+번호)로 다시 만듭니다. */
+  function leadStampAddrFromJson(j) {
+    if (!j) return "";
+    var a = j.address || {}, out = [];
+    function add(v) {
+      v = String(v || "").replace(/\s+/g, " ").trim();
+      if (v && out.indexOf(v) < 0) out.push(v);
+    }
+    add(a.province || a.state || a.region);
+    add(a.city || a.town || a.municipality || a.county || a.city_district);
+    add(a.borough || a.district || a.suburb || a.quarter);
+    var road = String(a.road || a.pedestrian || a.footway || a.residential || a.path || "").trim();
+    if (road) add(road + (a.house_number ? " " + String(a.house_number).trim() : ""));
+    else add(a.neighbourhood || a.quarter || a.village || a.hamlet);
+    if (out.length) return out.join(" ");
+    return String(j.display_name || "").replace(/\s*,\s*/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function leadStampGeocode(lat, lng, cb) {
+    var done = false, timer = null;
+    function finish(addr) {
+      if (done) return;
+      done = true;
+      if (timer) { try { clearTimeout(timer); } catch (eT) {} }
+      cb(String(addr || ""));
+    }
+    try {
+      if (typeof fetch !== "function") { finish(""); return; }
+      var url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=ko" +
+        "&lat=" + encodeURIComponent(String(lat)) + "&lon=" + encodeURIComponent(String(lng));
+      timer = setTimeout(function () { finish(""); }, 2600);
+      fetch(url, { method: "GET", mode: "cors", headers: { "Accept": "application/json" } })
+        .then(function (r) { return (r && r.ok) ? r.json() : null; })
+        .then(function (j) { finish(leadStampAddrFromJson(j)); })
+        .catch(function () { finish(""); });
+    } catch (e) { finish(""); }
+  }
+
+  /* 위치 권한 거부·실패·주소 변환 실패 → 접수 폼 주소 → 좌표 → '현장 촬영' 순서로 내려갑니다. */
+  function leadStampFallbackAddr(formAddr, geo) {
+    if (formAddr) return { addr: formAddr, geo: geo || null, source: "form" };
+    if (geo && geo.lat != null && geo.lng != null) {
+      return { addr: "위도 " + Number(geo.lat).toFixed(5) + ", 경도 " + Number(geo.lng).toFixed(5), geo: geo, source: "coords" };
+    }
+    return { addr: "현장 촬영", geo: null, source: "none" };
+  }
+
+  function leadStampAddress(cb) {
+    var formAddr = ($("leadAddress") && $("leadAddress").value.trim()) ? $("leadAddress").value.trim() : "";
+    if (LEAD_STAMP_CACHE.at && LEAD_STAMP_CACHE.addr && (Date.now() - LEAD_STAMP_CACHE.at) < 180000) {
+      cb({ addr: LEAD_STAMP_CACHE.addr, geo: { lat: LEAD_STAMP_CACHE.lat, lng: LEAD_STAMP_CACHE.lng }, source: "cache" });
+      return;
+    }
+    var settled = false, guard = null;
+    function done(res) {
+      if (settled) return;
+      settled = true;
+      if (guard) { try { clearTimeout(guard); } catch (eG) {} }
+      cb(res);
+    }
+    guard = setTimeout(function () { done(leadStampFallbackAddr(formAddr, null)); }, 3600);
+    if (typeof navigator === "undefined" || !navigator.geolocation) { done(leadStampFallbackAddr(formAddr, null)); return; }
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        leadStampGeocode(lat, lng, function (addr) {
+          if (addr) {
+            LEAD_STAMP_CACHE.lat = lat; LEAD_STAMP_CACHE.lng = lng;
+            LEAD_STAMP_CACHE.addr = addr; LEAD_STAMP_CACHE.at = Date.now();
+            done({ addr: addr, geo: { lat: lat, lng: lng }, source: "gps" });
+          } else {
+            done(leadStampFallbackAddr(formAddr, { lat: lat, lng: lng }));
+          }
+        });
+      }, function () { done(leadStampFallbackAddr(formAddr, null)); },
+        { enableHighAccuracy: false, timeout: 3500, maximumAge: 60000 });
+    } catch (e) { done(leadStampFallbackAddr(formAddr, null)); }
+  }
+
+  /* 사진 오른쪽 아래에 타임스탬프 카메라처럼 날짜·시간(요일) · 도로명주소 · [종류 · 견적왕] 3줄을 새깁니다. */
+  function drawLeadTimestamp(ctx, w, h, meta) {
+    meta = meta || {};
+    var when = (meta.when instanceof Date) ? meta.when : new Date();
+    var addr = String(meta.addr || "현장 촬영").replace(/\s+/g, " ").trim();
+    var kind = String(meta.docKind || "현장사진").replace(/\s+/g, " ").trim();
+    var fontStack = "system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var base = Math.max(14, Math.round(w * 0.023));
+    var pad = Math.round(base * 0.72);
+    var lineH = Math.round(base * 1.46);
+    var maxW = Math.round(w * 0.9) - pad * 4;
+    function measure(px, t) {
+      ctx.font = "800 " + px + "px " + fontStack;
+      return ctx.measureText(t).width;
+    }
+    function fit(px, t, minPx) {
+      while (px > minPx && measure(px, t) > maxW) px -= 1;
+      return px;
+    }
+    function clip(px, t) {
+      if (measure(px, t) <= maxW) return t;
+      var s = String(t);
+      while (s.length > 3 && measure(px, s + "…") > maxW) s = s.slice(0, -1);
+      return s + "…";
+    }
+    var l1 = leadStampDateLine(when);
+    var f1 = fit(Math.round(base * 1.08), l1, 11);
+    l1 = clip(f1, l1);
+    var f2 = fit(base, addr, 10);
+    var l2 = clip(f2, addr);
+    var kindRaw = "[" + kind + " · 견적왕]";
+    var f3 = fit(Math.round(base * 0.9), kindRaw, 9);
+    var l3 = clip(f3, kindRaw);
+
+    var bw = Math.max(measure(f1, l1), measure(f2, l2), measure(f3, l3));
+    var accent = Math.max(3, Math.round(base * 0.18));
+    var innerX = pad + accent + Math.round(pad * 0.55);
+    var panelW = Math.round(bw + innerX + pad);
+    var panelH = Math.round(lineH * 3 + pad * 2 - Math.round(base * 0.34));
+    var margin = Math.round(w * 0.025);
+    var x = Math.max(margin, w - panelW - margin);
+    var y = Math.max(Math.round(h * 0.025), h - panelH - margin);
+
+    ctx.save();
+    ctx.fillStyle = "rgba(8, 12, 20, 0.66)";
+    fillRoundRect(ctx, x, y, panelW, panelH, Math.max(6, Math.round(base * 0.5)));
+    ctx.fill();
+    ctx.fillStyle = "#FF5A2C";
+    ctx.fillRect(x + Math.round(pad * 0.4), y + pad, accent, panelH - pad * 2);
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#ffffff";
+    measure(f1, l1); ctx.fillText(l1, x + innerX, y + pad);
+    ctx.fillStyle = "rgba(255,255,255,0.97)";
+    measure(f2, l2); ctx.fillText(l2, x + innerX, y + pad + lineH);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    measure(f3, l3); ctx.fillText(l3, x + innerX, y + pad + lineH * 2);
     ctx.restore();
   }
 
@@ -31247,7 +31543,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T19:30:00+09:00";
+  var BUILD_VERSION = "2026-12-17T20:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
