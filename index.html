@@ -5972,6 +5972,54 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   .topbar-in .brand-mark{width:46px;height:46px;border-radius:12px}
   .topbar-in .brand-txt strong{font-size:25px}
 }
+/* ============================================================
+   2026-12-17 · 첫 화면 PC 비율 — 히어로 좌(카피) / 우(14초 홍보 영상 카드) 2단
+   · PC에서 오른쪽 절반이 비어 있던 히어로를 2단으로 채우고, 아래로 밀려 있던 영상 카드를
+     첫 화면 오른쪽으로 올렸습니다. 좌우 비율과 카드 높이만 맞추고 색·요금·계산기는 그대로입니다.
+   · 민트 '협력점 모집중' 배너는 히어로에서 걷어 내고 하단 #partnerJoin 섹션에만 남깁니다.
+   ============================================================ */
+/* ---------- 영상 카드 : 히어로 안 글래스 카드 ---------- */
+.hero .hero-promo{
+  position:relative;margin:0;padding:16px 16px 14px;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(124% 96% at 8% -12%, rgba(255,90,44,.24), rgba(255,90,44,0) 62%),
+    radial-gradient(120% 96% at 104% 108%, rgba(14,165,233,.20), rgba(14,165,233,0) 62%),
+    linear-gradient(158deg, rgba(28,34,58,.74), rgba(11,17,32,.86));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 42px 84px -48px rgba(2,6,23,.98), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.hero .hero-promo::after{inset:-34% -14% auto;height:158%;opacity:.72}
+.hero .hero-promo .promo-in{grid-template-columns:minmax(0,1fr);gap:12px}
+.hero .hero-promo .promo-kicker{font-size:11px;padding:5px 11px}
+.hero .hero-promo .promo-title{margin-top:9px;font-size:clamp(22px,4.8vw,26px);line-height:1.24;letter-spacing:-.04em}
+.hero .hero-promo .promo-desc{margin-top:7px;font-size:13px;line-height:1.6;color:#B9C6D9}
+.hero .hero-promo .promo-frame{padding:7px;border-radius:18px;box-shadow:0 26px 50px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.16)}
+.hero .hero-promo .promo-frame video{border-radius:12px}
+.hero .hero-promo .promo-actions{margin-top:0;gap:8px}
+.hero .hero-promo .promo-sound,.hero .hero-promo .promo-cta{min-height:44px;padding:10px 16px;font-size:13.5px;border-radius:12px}
+.hero .hero-promo .promo-note{display:none}
+@media (max-width:899.98px){
+  .hero .hero-promo{margin-top:2px}
+}
+/* ---------- 태블릿(640~899) : 카드 안에서도 좌(문구)·우(영상)로 나눠 영상이 화면을 독차지하지 않게 ---------- */
+@media (min-width:640px) and (max-width:899.98px){
+  .hero .hero-promo{padding:16px}
+  .hero .hero-promo .promo-in{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:14px 18px;align-items:center}
+  .hero .hero-promo .promo-copy{grid-column:1;grid-row:1;align-self:end}
+  .hero .hero-promo .promo-actions{grid-column:1;grid-row:2;align-self:start}
+  .hero .hero-promo .promo-frame{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .hero .hero-promo .promo-desc{font-size:12.5px}
+  .hero .hero-promo .promo-sound,.hero .hero-promo .promo-cta{min-height:42px;padding:9px 14px;font-size:13px}
+}
+/* ---------- PC : 좌 카피 · 우 영상 카드 ---------- */
+@media (min-width:900px){
+  .hero-in{grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);gap:40px}
+  /* 큰 제목이 오른쪽 카드를 밀지 않도록, 좌우 칸 폭에 맞춰 제목 크기를 함께 맞춥니다 */
+  .hero h1{font-size:clamp(36px,4.75vw,54px)}
+  .hero .hero-promo{padding:18px 18px 16px;border-radius:26px}
+  .hero .hero-promo .promo-title{font-size:clamp(24px,2.1vw,29px);white-space:nowrap}
+  .hero .hero-promo .promo-desc{font-size:13.5px}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -6263,11 +6311,6 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     <div class="hero-copy">
       <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
       <h1><span class="h1-l1">가입만 하고 끝낼 건가요?</span><br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
-      <a class="partner-recruit" id="partnerRecruitHero" href="#partnerJoin" aria-label="협력점 모집중 · 전국 파트너 영업점 신청 · 협력점 회원가입으로 이동">
-        <span class="pr-live" aria-hidden="true"></span>
-        <span class="pr-txt"><b>협력점 모집중</b><span>전국 파트너 · 영업점 신청</span></span>
-        <span class="pr-go">회원가입 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </a>
       <p class="hero-sub">
         견적왕은 원룸·호텔·기업 다회선 인터넷의 모든 통신사 조건 비교와 지원금 최대 지급까지 한 번에 진행합니다.
         상담부터 사후관리까지 한 담당자가 끝까지 맡습니다.
@@ -6295,6 +6338,24 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사은품·현금 지원</li>
       </ul>
     </div>
+    <!-- 2026-12-17 · 14초 홍보 영상 카드 — PC 히어로 오른쪽 칸으로 올려 좌우 비율을 맞춥니다 -->
+    <section class="promo-sec hero-promo" id="promo" aria-label="견적왕 14초 홍보 영상">
+      <div class="promo-in">
+        <div class="promo-copy">
+          <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 14초 안내</p>
+          <h2 class="promo-title">14초로 보는 견적왕</h2>
+          <p class="promo-desc">모든 통신사 요금 비교부터 지원금 최대 지급까지, 14초로 정리했습니다.</p>
+        </div>
+        <div class="promo-frame">
+          <video id="promoVideo" loop src="./promo.mp4?v=202612122010" poster="./promo-poster.jpg?v=202612122010" autoplay muted playsinline controls preload="metadata" aria-label="견적왕 14초 홍보 영상"></video>
+        </div>
+        <div class="promo-actions">
+          <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
+          <a class="promo-cta" href="#quote">요금 계산하기</a>
+        </div>
+        <p class="promo-note">소리는 필요할 때 켜세요.</p>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -6326,25 +6387,6 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
         </span>
       </li>
     </ul>
-  </div>
-</section>
-
-<!-- ===== AI 홍보 영상 (14초) ===== -->
-<section class="promo-sec" id="promo" aria-label="견적왕 14초 홍보 영상">
-  <div class="wrap promo-in">
-    <div class="promo-copy">
-      <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 14초 안내</p>
-      <h2 class="promo-title">14초로 보는<br>견적왕</h2>
-      <p class="promo-desc">모든 통신사 요금 비교부터 지원금 최대 지급까지, 14초로 정리했습니다.</p>
-      <div class="promo-actions">
-        <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
-        <a class="promo-cta" href="#quote">요금 계산하기</a>
-      </div>
-      <p class="promo-note">소리는 필요할 때 켜세요.</p>
-    </div>
-    <div class="promo-frame">
-      <video id="promoVideo" loop src="./promo.mp4?v=202612122010" poster="./promo-poster.jpg?v=202612122010" autoplay muted playsinline controls preload="metadata" aria-label="견적왕 14초 홍보 영상"></video>
-    </div>
   </div>
 </section>
 
@@ -30713,7 +30755,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-16T18:47:00+09:00";
+  var BUILD_VERSION = "2026-12-17T15:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
