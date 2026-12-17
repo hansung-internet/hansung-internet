@@ -5974,12 +5974,7 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 .apl-tx b{display:block;font-size:13.4px;font-weight:900;letter-spacing:-.02em;color:#FFFFFF}
 .apl-tx span{display:block;margin-top:3px;font-size:11px;line-height:1.55;font-weight:700;color:#AEBBD0}
 .apl-x{flex:0 0 auto;padding:2px 4px;border:0;background:transparent;color:#9FB0C8;font-size:19px;line-height:1;cursor:pointer}
-.apl-make{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:10px;border-radius:12px;border:1px solid #C68D2B;background:linear-gradient(135deg,#FFE7A8,#F3BE55 55%,#DFA53B);color:#241A06;font:inherit;font-size:13.6px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 28px -20px rgba(180,120,20,.95),inset 0 1px 0 rgba(255,255,255,.6)}
-.apl-make[disabled]{opacity:.58;cursor:default}
-.apl-out{margin-top:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-.apl-out[hidden]{display:none!important}
-.apl-exp{margin:0 0 6px;font-size:10.8px;font-weight:800;color:#FFB59B}
-.apl-url{margin:0;padding:9px 10px;border-radius:9px;background:#070C15;border:1px solid rgba(255,255,255,.14);color:#DCE6F5;font-family:var(--font-num);font-size:11.4px;line-height:1.55;word-break:break-all;-webkit-user-select:all;user-select:all}
+.apl-url{margin:0;padding:9px 10px;border-radius:9px;background:#070C15;border:1px solid rgba(255,255,255,.14);color:#DCE6F5;font-family:var(--font-num);font-size:11.4px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:all;user-select:all}
 .apl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .apl-btns button{flex:1 1 0;min-width:calc(50% - 3px);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#F3F7FD;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
 .apl-btns button.apl-copy-msg{background:linear-gradient(135deg,#FF7A4D,#E5461A);border-color:#E5461A;color:#FFFFFF}
@@ -5987,11 +5982,17 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
 .apl-msg{margin:8px 0 0;min-height:14px;font-size:11px;line-height:1.5;font-weight:800;color:#B9C6DA;text-align:center}
 .apl-msg[data-tone="ok"]{color:#7BE0B6}
 .apl-msg[data-tone="err"]{color:#FFB4A5}
+/* 2026-12-17 · 원클릭 발급 — 상태 한 줄 + 주소 한 줄 + 버튼 2~3개로 줄였습니다 */
+.apl-head .apl-msg{margin:3px 0 0;min-height:0;text-align:left;font-size:11.4px;font-weight:900}
+.apl-url[hidden],.apl-btns button[hidden]{display:none!important}
+.apl-url{margin-top:8px}
 .apl-ta{width:100%;min-height:86px;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#070C15;color:#DCE6F5;font:inherit;font-size:11.6px;line-height:1.55;resize:vertical}
 .apl-ta[hidden]{display:none!important}
 @media (max-width:420px){
   .apl{padding:11px 10px;border-radius:14px}
-  .apl-btns button{min-width:100%;font-size:12.4px}
+  /* 2026-12-17 · 원클릭 발급 — 버튼 2개는 한 줄에 나란히(패널이 길어지지 않게), 폴백 문구 버튼만 전체 폭 */
+  .apl-btns button{min-width:calc(50% - 3px);font-size:12.2px}
+  .apl-btns button.apl-copy-msg{min-width:100%}
 }
 .admin-notice-host[hidden]{display:none !important}
 body.admin-notice #adminPanel > :not(#adminNoticeHost):not(#adminNoticeFloat){display:none !important}
@@ -7903,26 +7904,23 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         </div>
       </div>
 
-      <!-- 2026-12-17 · 본사 전용 고객 사진링크 발급 — 이 링크를 받은 고객만 현장사진을 올릴 수 있습니다 -->
+      <!-- 2026-12-17 · 본사 전용 고객 사진링크 — 버튼 한 번이면 발급 + 안내문구 복사까지 끝납니다
+           (링크를 받은 고객만 현장사진을 올릴 수 있습니다 · 48시간 · 최대 3회) -->
       <section class="apl" id="adminPhotoPanel" hidden aria-label="고객 현장사진 링크 발급">
         <div class="apl-head">
           <div class="apl-tx">
-            <b>📷 고객 현장사진 링크 발급</b>
-            <span>전화로 통화한 고객에게만 이 링크를 보내세요. 링크를 받은 고객만 사진을 올릴 수 있고, 다른 사람은 열 수 없습니다. (48시간 · 최대 3회 제출)</span>
+            <b>📷 고객 사진링크</b>
+            <p class="apl-msg" id="adminPhotoMsg" role="status" aria-live="polite">새 링크를 만드는 중…</p>
           </div>
           <button type="button" class="apl-x" id="adminPhotoClose" aria-label="사진링크 창 닫기" title="닫기">×</button>
         </div>
-        <button type="button" class="apl-make" id="adminPhotoIssue">🔗 새 촬영 링크 발급하기</button>
-        <div class="apl-out" id="adminPhotoOut" hidden>
-          <p class="apl-exp" id="adminPhotoExp"></p>
-          <p class="apl-url" id="adminPhotoUrl"></p>
-          <div class="apl-btns">
-            <button type="button" class="apl-copy" id="adminPhotoCopyUrl">🔗 링크만 복사</button>
-            <button type="button" class="apl-copy apl-copy-msg" id="adminPhotoCopyMsg">💬 안내문구+링크 복사</button>
-          </div>
-          <textarea class="apl-ta" id="adminPhotoManual" hidden readonly aria-label="복사할 문구"></textarea>
-          <p class="apl-msg" id="adminPhotoMsg" role="status" aria-live="polite"></p>
+        <p class="apl-url" id="adminPhotoUrl" hidden></p>
+        <div class="apl-btns" id="adminPhotoBtns">
+          <button type="button" class="apl-copy apl-copy-msg" id="adminPhotoCopyMsg" hidden>💬 안내문구+링크 복사</button>
+          <button type="button" class="apl-copy" id="adminPhotoCopyUrl" hidden>🔗 링크만 복사</button>
+          <button type="button" class="apl-copy" id="adminPhotoIssue" hidden>🔄 새로 발급</button>
         </div>
+        <textarea class="apl-ta" id="adminPhotoManual" hidden readonly aria-label="복사할 문구"></textarea>
       </section>
 
       <!-- 2026-12-14 · 본사 개통안내문 — 협력점 보드의 안내문 엔진(#staffNotice)을 이 자리로 옮겨와 보여 줍니다
@@ -8607,7 +8605,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <button type="button" class="modal-x" data-cp-close="1" aria-label="닫기">×</button>
     <p class="modal-kicker">견적왕 · 고객용</p>
     <h2 id="custPhotoTitle">📷 현장사진·서류 보내기</h2>
-    <p class="modal-desc" id="custPhotoDesc">설치 현장 사진과 가입서류를 찍어 본사로 바로 보내 주세요. <b>로그인 없이</b> 보낼 수 있고, 사진에는 <b>날짜·시간·도로명주소</b>가 자동으로 찍힙니다.</p>
+    <p class="modal-desc" id="custPhotoDesc"><b>① 이름·연락처 → ② 사진 칸을 눌러 찍기 → ③ 보내기</b><br>사진에 <b>날짜·시간·주소</b>가 자동으로 찍힙니다.</p>
     <!-- 본사가 발급한 링크가 아니거나 만료·폐기된 경우 — 이 안내만 보입니다 -->
     <div class="cp-denied" id="custPhotoDenied" hidden>
       <span class="cp-denied-ico" aria-hidden="true">🔒</span>
@@ -8628,17 +8626,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           <input type="text" id="custPhotoAddr" autocomplete="street-address" maxlength="120" placeholder="위치 권한을 끈 경우 이 주소가 사진에 찍힙니다">
         </label>
       </div>
-      <div class="lead-stamp-bar" id="custStampBar" data-on="1">
-        <label for="custAutoStamp">
-          <input type="checkbox" id="custAutoStamp" checked>
-          <span>자동 타임스탬프 찍기 (날짜·시간·주소)
-            <small>사진 오른쪽 아래에 날짜·시간·도로명주소를 새깁니다</small>
-          </span>
-        </label>
-        <span class="ls-state" id="custStampState" aria-live="polite">켜짐 · 날짜·시간·주소</span>
-      </div>
-      <p class="cp-slot-title">무엇을 보내시나요?
-        <small>칸을 누르면 그 종류로 카메라·앨범·파일이 열립니다 · 여러 장 담을 수 있어요</small>
+      <!-- 2026-12-17 · 고객 눈에 보이는 건 ①입력 → ②찍기 → ③보내기 뿐입니다.
+           타임스탬프는 체크박스 없이 항상 자동(날짜·시간 + 도로명주소 또는 입력한 설치주소)입니다 -->
+      <p class="cp-slot-title">② 보낼 사진을 눌러 찍어 주세요
+        <small>칸을 누르면 카메라·앨범이 열립니다 · 여러 장 담을 수 있어요</small>
       </p>
       <div class="doc-slots" id="custPhotoSlots" role="group" aria-label="현장사진·가입서류 종류">
         <button type="button" class="doc-slot" data-cp-slot="mailbox" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
@@ -21495,7 +21486,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
      2026-12-17 · 고객용 현장사진·서류 보내기 (본사 발급 링크 전용)
      · 공개 푸터 버튼·?photo=1 은 차단. 본사가 발급한 ?p=토큰 링크로만 열립니다
      · 사진에는 ②계약 접수와 같은 2줄 타임스탬프(drawLeadTimestamp)로
-       날짜·시간 + 도로명주소를 새깁니다 (기본 켜짐)
+       날짜·시간 + 도로명주소를 새깁니다 (고객 창에서는 체크박스 없이 항상 자동)
      · 전송: hs_cust_photo_start → hs_cust_photo_add (둘 다 서버가 토큰을 다시 검증)
        (본사 보드에 '고객상담 · 현장사진 제출' 접수 1건 + 가입서류 칸에 사진이 붙습니다)
      · 고객 화면에는 수수료·정산 등 내부 말을 한 줄도 쓰지 않습니다
@@ -21521,6 +21512,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   function cpStampOn() {
+    /* 2026-12-17 · 고객 창은 체크박스를 없애고 항상 자동으로 찍습니다 (서버·기존 흐름은 그대로) */
     var cb = $("custAutoStamp");
     return !(cb && cb.checked === false);
   }
@@ -22010,6 +22002,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
      · 발급된 링크를 문자·카톡으로 보낸 고객만 현장사진을 올릴 수 있습니다
      ============================================================ */
   var APL_URL = "";
+  var APL_TXT = "";
+  /* 2026-12-17 · 원클릭 발급 — 상태·주소·버튼만 남기고 단계 바꿈 */
+  function aplShow(id, on) { var b = $(id); if (b) b.hidden = !on; }
+  function aplStage(stage) {
+    var done = stage === "done" || stage === "fallback";
+    aplShow("adminPhotoUrl", done);
+    aplShow("adminPhotoCopyUrl", done);
+    aplShow("adminPhotoIssue", stage === "err" || done);
+    aplShow("adminPhotoCopyMsg", stage === "fallback");
+  }
   function aplMsg(text, tone) {
     var m = $("adminPhotoMsg");
     if (!m) return;
@@ -22060,31 +22062,42 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     ta.hidden = false;
     try { ta.focus(); ta.select(); } catch (e) {}
   }
-  function aplIssue() {
+  function aplIssue(opts) {
+    opts = (opts && typeof opts === "object") ? opts : {};
     var btn = $("adminPhotoIssue");
     if (!HSDB.token) {
-      aplMsg("본사 로그인이 필요합니다. 오른쪽 위 [관계자 로그인]에서 마스터 코드로 들어온 뒤 다시 눌러 주세요.", "err");
+      aplStage("err");
+      aplMsg("본사 로그인이 필요합니다. [관계자 로그인]으로 마스터 코드를 넣고 다시 눌러 주세요.", "err");
       return false;
     }
+    aplStage("busy");
+    aplMsg("새 링크를 만드는 중…", "");
     if (btn) { btn.disabled = true; btn.textContent = "발급 중…"; }
-    aplMsg("새 촬영 링크를 만드는 중입니다…", "");
     hsdbCall("hs_cust_photo_issue_token", { p_token: HSDB.token, p_label: "", p_hours: 48 }).then(function (r) {
-      if (btn) { btn.disabled = false; btn.textContent = "🔗 새 촬영 링크 발급하기"; }
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 새로 발급"; }
       if (!r || !r.ok || !r.token) {
         var e = String((r && r.error) || "");
+        aplStage(APL_URL ? "done" : "err");
         if (e === "rate_limited") aplMsg("잠시 뒤에 다시 발급해 주세요. (10분에 20개까지)", "err");
-        else if (e === "session_expired" || e === "unauthorized" || e === "forbidden") aplMsg("본사 로그인 상태를 확인해 주세요. 다시 로그인한 뒤 발급해 주세요.", "err");
-        else aplMsg("발급하지 못했습니다. 잠시 뒤에 다시 시도해 주세요." + (e ? " (" + e + ")" : ""), "err");
+        else if (e === "session_expired" || e === "unauthorized" || e === "forbidden") aplMsg("본사 로그인 상태를 확인한 뒤 다시 발급해 주세요.", "err");
+        else aplMsg("발급하지 못했습니다. 잠시 뒤 다시 눌러 주세요." + (e ? " (" + e + ")" : ""), "err");
         return false;
       }
       APL_URL = aplSiteUrl() + "/?p=" + encodeURIComponent(String(r.token || ""));
-      var out = $("adminPhotoOut"), u = $("adminPhotoUrl"), exp = $("adminPhotoExp");
-      if (u) u.textContent = APL_URL;
-      if (exp) exp.textContent = "사용 기한 " + (aplUntil(r.expires_at) || "48시간") + "까지 · 최대 3회 제출 · 이 링크를 받은 고객만 사진을 올릴 수 있습니다";
-      if (out) out.hidden = false;
+      APL_TXT = aplTextFor(APL_URL);
+      var u = $("adminPhotoUrl");
+      if (u) { u.textContent = APL_URL; u.setAttribute("title", APL_URL); }
       var ta = $("adminPhotoManual");
       if (ta) { ta.hidden = true; ta.value = ""; }
-      aplMsg("새 링크를 만들었습니다. 아래 버튼으로 복사해 고객에게 보내세요.", "ok");
+      aplStage("done");
+      aplMsg("✅ 새 링크 발급됨 · 48시간 · 최대 3회", "ok");
+      if (opts.autoCopy === false) return true;
+      aplCopy(APL_TXT).then(function (ok) {
+        if (ok) { aplMsg("✅ 안내문구+링크 복사됨 · 48시간 · 최대 3회", "ok"); return; }
+        aplStage("fallback");
+        aplManual(APL_TXT);
+        aplMsg("자동 복사가 막혔습니다. 아래 [💬 안내문구+링크 복사]를 한 번만 눌러 주세요.", "err");
+      });
       return true;
     });
     return true;
@@ -22096,13 +22109,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       tab.addEventListener("click", function () {
         var p = $("adminPhotoPanel");
         if (!p) return;
-        var open = !!p.hidden;
-        p.hidden = !open;
-        tab.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) {
-          aplMsg("", "");
-          try { p.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (eS) {}
+        /* 열려 있으면 접기만, 닫혀 있으면 곧바로 발급 + 안내문구 복사 */
+        if (!p.hidden) {
+          p.hidden = true;
+          tab.setAttribute("aria-expanded", "false");
+          return;
         }
+        p.hidden = false;
+        tab.setAttribute("aria-expanded", "true");
+        try { p.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (eS) {}
+        aplIssue({ autoCopy: true });
       });
     }
     var x = $("adminPhotoClose");
@@ -22118,16 +22134,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var mk = $("adminPhotoIssue");
     if (mk && mk.getAttribute("data-wired") !== "1") {
       mk.setAttribute("data-wired", "1");
-      mk.addEventListener("click", aplIssue);
+      mk.addEventListener("click", function () { aplIssue({ autoCopy: true }); });
     }
     var cu = $("adminPhotoCopyUrl");
     if (cu && cu.getAttribute("data-wired") !== "1") {
       cu.setAttribute("data-wired", "1");
       cu.addEventListener("click", function () {
-        if (!APL_URL) { aplMsg("먼저 [새 촬영 링크 발급하기]를 눌러 주세요.", "err"); return; }
+        if (!APL_URL) { aplMsg("먼저 [🔄 새로 발급]을 눌러 주세요.", "err"); return; }
         aplCopy(APL_URL).then(function (ok) {
           if (!ok) aplManual(APL_URL);
-          aplMsg(ok ? "링크만 복사했습니다. 문자·카톡에 붙여넣으세요." : "자동 복사가 막혔습니다. 아래 칸의 주소를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
+          aplMsg(ok ? "🔗 링크만 복사됨" : "자동 복사가 막혔습니다. 아래 칸의 주소를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
         });
       });
     }
@@ -22135,11 +22151,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (cm && cm.getAttribute("data-wired") !== "1") {
       cm.setAttribute("data-wired", "1");
       cm.addEventListener("click", function () {
-        if (!APL_URL) { aplMsg("먼저 [새 촬영 링크 발급하기]를 눌러 주세요.", "err"); return; }
+        if (!APL_URL) { aplMsg("먼저 [🔄 새로 발급]을 눌러 주세요.", "err"); return; }
         var txt = aplTextFor(APL_URL);
         aplCopy(txt).then(function (ok) {
           if (!ok) aplManual(txt);
-          aplMsg(ok ? "안내문구와 링크를 복사했습니다. 그대로 붙여넣어 보내세요." : "자동 복사가 막혔습니다. 아래 칸의 문구를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
+          aplMsg(ok ? "✅ 안내문구+링크 복사됨 · 48시간 · 최대 3회" : "자동 복사가 막혔습니다. 아래 칸의 문구를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
         });
       });
     }
@@ -32373,7 +32389,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T21:25:00+09:00";
+  var BUILD_VERSION = "2026-12-17T23:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
