@@ -14208,10 +14208,13 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (org && nm && org !== nm) who = "<b>" + esc(org) + "</b><em>" + esc(nm) + "</em>";
       else who = "<b>" + esc(nm || org || "이름 없음") + "</b>";
       var extra = (on && Number(it.live_n) > 1) ? " · " + Number(it.live_n) + "기기" : "";
+      /* 가입만 하고 아직 승인 전인 회원·정지·추방 계정은 구분 옆에 한마디로 알려 줍니다 */
+      var st = String(it.status || "");
+      var stTag = st === "pending" ? " · 승인대기" : st === "paused" ? " · 사용중지" : st === "banned" ? " · 추방" : "";
       return '<div class="mpl-item" data-online="' + (on ? "1" : "0") + '">' +
         '<span class="mpl-st">' + (on ? "🟢 온라인" : "⚫ 오프라인") + "</span>" +
         '<span class="mpl-who">' + who + "</span>" +
-        '<span class="mpl-kind">' + esc(it.kind_label || "") + extra + "</span>" +
+        '<span class="mpl-kind">' + esc(it.kind_label || "") + extra + stTag + "</span>" +
         '<span class="mpl-time">' + (on ? "방금 전" : presenceAgo(it.last_seen)) + "</span>" +
         "</div>";
     }).join("");
@@ -32787,7 +32790,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T02:35:00+09:00";
+  var BUILD_VERSION = "2026-12-18T02:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
