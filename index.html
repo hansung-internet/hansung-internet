@@ -2889,6 +2889,73 @@ body{font-variant-numeric:tabular-nums}
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
 
+/* ---------- 2026.12.17 · 고객용 현장사진 보내기 : 푸터 입구 + 전송 창 ---------- */
+.f-photo{display:flex}
+.f-photo-btn{
+  display:inline-flex;align-items:center;gap:11px;width:100%;max-width:560px;
+  padding:12px 15px;border-radius:14px;border:1px solid rgba(255,90,44,.5);
+  background:linear-gradient(135deg,#0B1220 0%,#16243C 54%,#0B1220 100%);
+  color:#fff;font:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 12px 26px -22px rgba(255,90,44,.95),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.f-photo-btn:hover{border-color:#FF5A2C;transform:translateY(-1px);box-shadow:0 16px 30px -20px rgba(255,90,44,.9)}
+.f-photo-btn:active{transform:translateY(0)}
+.f-photo-btn .fp-ico{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+  border-radius:11px;background:linear-gradient(150deg,#FF7A4D,#E5461A);font-size:17px;line-height:1;
+  box-shadow:0 8px 18px -12px rgba(255,90,44,1);
+}
+.f-photo-btn .fp-txt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.3}
+.f-photo-btn .fp-txt b{font-size:14px;font-weight:900;letter-spacing:-.02em}
+.f-photo-btn .fp-txt small{font-size:11px;font-weight:700;color:#B9C4D6;letter-spacing:-.01em}
+.f-photo-btn .fp-go{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:900;color:#FFB59B;white-space:nowrap}
+body.is-work-mode .f-photo{display:none!important}
+@media (max-width:420px){ .f-photo-btn .fp-go{display:none} }
+
+.cust-photo-card{max-width:540px;width:100%;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 16px}
+.cust-photo-card h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.02em;margin-top:3px}
+.cp-form{display:grid;gap:8px;margin-top:11px}
+.cp-form .cp-wide{grid-column:1/-1}
+@media (min-width:520px){ .cp-form{grid-template-columns:1fr 1fr} }
+.cp-form label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.cp-form input{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;letter-spacing:-.01em}
+.cp-form input::placeholder{color:var(--muted);font-size:12px;font-weight:600}
+.cp-form input:focus{outline:2px solid color-mix(in srgb,var(--brand) 32%,transparent);outline-offset:1px}
+.cp-star{color:var(--brand);font-style:normal;font-weight:900}
+.cp-slot-title{margin:12px 0 0;font-size:11.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.01em}
+.cp-slot-title small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--muted)}
+#custPhotoList{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+#custPhotoList:empty{display:none}
+.cp-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.cp-item img{width:46px;height:46px;flex:0 0 auto;border-radius:9px;border:1px solid var(--surface-line);background:#0f172a;object-fit:cover;cursor:zoom-in}
+.cp-item .cp-doc{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 auto;border-radius:9px;background:var(--surface);border:1px solid var(--surface-line);font-size:18px}
+.cp-item .cp-mid{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;line-height:1.3}
+.cp-item .cp-mid b{font-size:11.5px;font-weight:900;color:var(--ink)}
+.cp-item .cp-mid span{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-item a.cp-save{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;min-height:28px;padding:4px 9px;border-radius:8px;border:1px solid var(--surface-line);background:var(--surface);color:var(--ink-2);font-size:10.5px;font-weight:900;text-decoration:none;white-space:nowrap;cursor:pointer}
+.cp-item a.cp-save:hover{border-color:var(--brand);color:var(--brand)}
+.cp-item button.cp-x{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:900;line-height:1;cursor:pointer;padding:2px 4px}
+.cp-note{margin:10px 0 0;font-size:10.5px;line-height:1.65;font-weight:700;color:var(--muted)}
+.cp-send{width:100%;justify-content:center;gap:7px;margin-top:10px;padding:14px 14px;font-size:15px;border-radius:12px}
+.cp-msg{min-height:16px;margin:7px 0 0;font-size:11.5px;font-weight:800;color:#B42318;text-align:center;line-height:1.5}
+.cp-msg[data-tone="ok"]{color:#0B7A55}
+.cp-done{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 2px;text-align:center}
+.cp-done[hidden]{display:none}
+.cp-done .cp-check{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(18,128,92,.14);border:1.5px solid rgba(18,128,92,.42);color:#0B7A55;font-size:27px;font-weight:900}
+.cp-done h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:19px;letter-spacing:-.02em}
+.cp-done p{margin:0;font-size:12px;line-height:1.65;color:var(--muted);font-weight:700}
+.cp-done .cp-done-no{font-family:var(--font-num);font-size:11.5px;font-weight:900;color:var(--ink-2);background:var(--surface-soft);border:1px solid var(--surface-line);border-radius:9px;padding:6px 10px;letter-spacing:.02em}
+.cp-done .btn{margin-top:4px;min-width:150px}
+#custPhotoPreview{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,8,16,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#custPhotoPreview .lsp-box{display:flex;flex-direction:column;gap:10px;max-width:min(94vw,760px);max-height:92vh}
+#custPhotoPreview img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:12px;background:#0b1220}
+#custPhotoPreview .lsp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:800}
+#custPhotoPreview .lsp-bar>span{flex:1 1 140px;min-width:0}
+#custPhotoPreview .lsp-save,#custPhotoPreview .lsp-close{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 12px;border-radius:9px;font-size:12px;font-weight:900;text-decoration:none;cursor:pointer}
+#custPhotoPreview .lsp-save{background:#FF5A2C;border:1px solid #FF5A2C;color:#fff}
+#custPhotoPreview .lsp-close{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+
 /* ---------- 2026.12.15 · CCTV·보안 : [① 바로 전화걸기] / [② 상담 예약] 두 방법으로 분류 ---------- */
 .cctv-choice{display:grid;gap:10px;margin-top:14px}
 .cctv-choice-card{display:grid;gap:9px;padding:14px 15px 13px;border-radius:16px;border:1px solid var(--surface-line);background:var(--surface)}
@@ -8451,6 +8518,14 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <span>취급 통신사 <b>모든 통신사</b></span>
       <span>다회선·기업용 인터넷 가입 상담 및 설치</span>
     </p>
+    <!-- 2026.12.17 · 고객용 현장사진·서류 보내기 (로그인 없이 · 작업 모드에서는 숨김) -->
+    <div class="f-photo">
+      <button type="button" class="f-photo-btn" id="custPhotoOpen" aria-haspopup="dialog" aria-controls="custPhotoModal">
+        <span class="fp-ico" aria-hidden="true">📷</span>
+        <span class="fp-txt"><b>현장사진 보내기</b><small>설치 현장 사진·가입서류를 찍어 본사로 바로 전송</small></span>
+        <span class="fp-go" aria-hidden="true">3분이면 끝 ›</span>
+      </button>
+    </div>
     <nav class="f-seo" aria-label="키워드 안내 페이지" style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;font-weight:700;line-height:1.7">
       <a href="./wonroom-multiline.html" style="color:var(--muted);text-decoration:none">원룸·오피스텔 다회선 인터넷</a>
       <a href="./motel-gosiwon-multiline.html" style="color:var(--muted);text-decoration:none">모텔·호텔·고시원 다회선 인터넷</a>
@@ -8483,6 +8558,61 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     </div>
   </div>
 </footer>
+
+<!-- ===== 2026.12.17 · 고객용 현장사진·서류 보내기 (로그인 없이 · ?photo=1 로 바로 열림) ===== -->
+<div class="modal" id="custPhotoModal" hidden>
+  <div class="modal-back" data-cp-close="1"></div>
+  <div class="modal-card cust-photo-card" role="dialog" aria-modal="true" aria-labelledby="custPhotoTitle">
+    <button type="button" class="modal-x" data-cp-close="1" aria-label="닫기">×</button>
+    <p class="modal-kicker">견적왕 · 고객용</p>
+    <h2 id="custPhotoTitle">📷 현장사진·서류 보내기</h2>
+    <p class="modal-desc">설치 현장 사진과 가입서류를 찍어 본사로 바로 보내 주세요. <b>로그인 없이</b> 보낼 수 있고, 사진에는 <b>날짜·시간·도로명주소</b>가 자동으로 찍힙니다.</p>
+    <div id="custPhotoForm">
+      <div class="cp-form">
+        <label><span>고객명 / 건물명 <i class="cp-star">*</i></span>
+          <input type="text" id="custPhotoName" autocomplete="name" maxlength="40" placeholder="예) 홍길동 / 행복빌라">
+        </label>
+        <label><span>연락처 <i class="cp-star">*</i></span>
+          <input type="tel" id="custPhotoPhone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000">
+        </label>
+        <label class="cp-wide"><span>설치 주소 (선택)</span>
+          <input type="text" id="custPhotoAddr" autocomplete="street-address" maxlength="120" placeholder="위치 권한을 끈 경우 이 주소가 사진에 찍힙니다">
+        </label>
+      </div>
+      <div class="lead-stamp-bar" id="custStampBar" data-on="1">
+        <label for="custAutoStamp">
+          <input type="checkbox" id="custAutoStamp" checked>
+          <span>자동 타임스탬프 찍기 (날짜·시간·주소)
+            <small>사진 오른쪽 아래에 날짜·시간·도로명주소를 새깁니다</small>
+          </span>
+        </label>
+        <span class="ls-state" id="custStampState" aria-live="polite">켜짐 · 날짜·시간·주소</span>
+      </div>
+      <p class="cp-slot-title">무엇을 보내시나요?
+        <small>칸을 누르면 그 종류로 카메라·앨범·파일이 열립니다 · 여러 장 담을 수 있어요</small>
+      </p>
+      <div class="doc-slots" id="custPhotoSlots" role="group" aria-label="현장사진·가입서류 종류">
+        <button type="button" class="doc-slot" data-cp-slot="mailbox" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
+        <button type="button" class="doc-slot" data-cp-slot="terminal" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🔌</span><span class="ds-name">단자함 내·외</span><span class="ds-count">눌러서 찍기</span></button>
+        <button type="button" class="doc-slot" data-cp-slot="address" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🪧</span><span class="ds-name">도로명주소</span><span class="ds-count">눌러서 찍기</span></button>
+        <button type="button" class="doc-slot" data-cp-slot="front" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🏢</span><span class="ds-name">건물 전경</span><span class="ds-count">눌러서 찍기</span></button>
+        <button type="button" class="doc-slot" data-cp-slot="papers" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📁</span><span class="ds-name">가입서류(신분증·통장)</span><span class="ds-count">눌러서 찍기</span></button>
+      </div>
+      <input type="file" id="custPhotoFiles" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+      <div id="custPhotoList" aria-live="polite"></div>
+      <p class="cp-note">보내 주신 사진은 본사 확인용으로만 쓰고, 계약·개통 확인 뒤 보관 기간에 따라 파기합니다. 신분증·통장 사진은 뒷자리를 가리고 찍어 주세요.</p>
+      <button type="button" class="btn btn-primary cp-send" id="custPhotoSend">📤 본사로 현장사진 전송</button>
+      <p class="cp-msg" id="custPhotoMsg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="cp-done" id="custPhotoDone" hidden>
+      <span class="cp-check" aria-hidden="true">✓</span>
+      <h3>본사로 보냈습니다</h3>
+      <p id="custPhotoDoneText">현장사진이 본사에 접수되었습니다. 담당자가 확인한 뒤 연락드립니다.</p>
+      <p class="cp-done-no" id="custPhotoDoneNo"></p>
+      <button type="button" class="btn btn-outline" data-cp-close="1">닫기</button>
+    </div>
+  </div>
+</div>
 
 <!-- ===== mobile call bar ===== -->
 <div class="callbar" data-consult-actions data-primary-class="btn btn-primary" data-secondary-class="btn btn-outline">
@@ -21312,6 +21442,456 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     ov.onclick = function (e) { if (e.target === ov) closeLeadStampPreview(); };
   }
 
+  /* ============================================================
+     2026-12-17 · 고객용 현장사진·서류 보내기 (로그인 없이)
+     · 푸터 [📷 현장사진 보내기] · ?photo=1 로 바로 열립니다
+     · 사진에는 ②계약 접수와 같은 2줄 타임스탬프(drawLeadTimestamp)로
+       날짜·시간 + 도로명주소를 새깁니다 (기본 켜짐)
+     · 전송: hs_cust_photo_start → hs_cust_photo_add
+       (본사 보드에 '고객상담 · 현장사진 제출' 접수 1건 + 가입서류 칸에 사진이 붙습니다)
+     · 고객 화면에는 수수료·정산 등 내부 말을 한 줄도 쓰지 않습니다
+     ============================================================ */
+  var CP_SLOTS = [
+    { key: "mailbox", ico: "📮", name: "우편함 사진", kind: "우편함 사진" },
+    { key: "terminal", ico: "🔌", name: "단자함 내·외", kind: "단자함 내·외 사진" },
+    { key: "address", ico: "🪧", name: "도로명주소", kind: "건물 도로명주소 사진" },
+    { key: "front", ico: "🏢", name: "건물 전경", kind: "건물 전경 사진" },
+    { key: "papers", ico: "📁", name: "가입서류", kind: "가입서류(신분증·통장 등)" }
+  ];
+  var CP_PENDING = [];
+  var CP_SLOT = "";
+  var CP_LEAD = "";
+  var CP_BUSY = false;
+  var CP_MAX_PX = 1400;
+  var CP_MAX_DATA = 1000000;
+
+  function cpSlotOf(key) {
+    for (var i = 0; i < CP_SLOTS.length; i++) { if (CP_SLOTS[i].key === key) return CP_SLOTS[i]; }
+    return CP_SLOTS[0];
+  }
+
+  function cpStampOn() {
+    var cb = $("custAutoStamp");
+    return !(cb && cb.checked === false);
+  }
+
+  function cpStampSync() {
+    var cb = $("custAutoStamp");
+    var tag = $("custStampState");
+    var bar = $("custStampBar");
+    var on = !(cb && cb.checked === false);
+    if (bar) bar.setAttribute("data-on", on ? "1" : "0");
+    if (tag) tag.textContent = on ? "켜짐 · 날짜·시간·주소" : "꺼짐 · 원본 그대로 담김";
+  }
+
+  function cpSetMsg(text, tone) {
+    var m = $("custPhotoMsg");
+    if (!m) return;
+    m.textContent = String(text || "");
+    m.setAttribute("data-tone", tone || "");
+  }
+
+  function cpSetBusy(on) {
+    CP_BUSY = !!on;
+    var b = $("custPhotoSend");
+    if (b) { b.disabled = !!on; b.setAttribute("aria-busy", on ? "true" : "false"); }
+  }
+
+  function cpErrorText(code) {
+    var c = String(code || "");
+    if (c === "phone_invalid" || c === "name_required") return "이름과 연락처를 다시 확인해 주세요.";
+    if (c === "rate_limited") return "잠시 뒤에 다시 보내 주세요. (같은 번호로 짧은 시간에 여러 번 보낼 수 없습니다)";
+    if (c === "too_large") return "사진 한 장이 너무 큽니다. 조금 작게 찍거나 다른 사진으로 보내 주세요.";
+    if (c === "bad_type") return "사진(JPG·PNG) 또는 PDF만 보낼 수 있습니다.";
+    if (c === "limit") return "한 번에 12장까지 보낼 수 있습니다.";
+    if (c === "expired" || c === "closed") return "접수가 마감되어 다시 시작해야 합니다. 창을 닫고 새로 눌러 주세요.";
+    if (c === "offline" || c === "network") return "인터넷 연결을 확인하고 다시 시도해 주세요.";
+    return "전송이 잠시 멈췄습니다. 다시 눌러 주세요. (계속 안 되면 1833-8859로 전화 주세요)";
+  }
+
+  function cpRender() {
+    var box = $("custPhotoSlots");
+    if (box) {
+      CP_SLOTS.forEach(function (s) {
+        var btn = box.querySelector('[data-cp-slot="' + s.key + '"]');
+        if (!btn) return;
+        var n = 0;
+        CP_PENDING.forEach(function (d) { if (d.slotKey === s.key) n++; });
+        btn.setAttribute("data-done", n ? "1" : "0");
+        btn.setAttribute("aria-pressed", CP_SLOT === s.key ? "true" : "false");
+        var badge = btn.querySelector(".ds-badge");
+        if (badge) badge.textContent = n ? ("✓" + n) : "0";
+        var cnt = btn.querySelector(".ds-count");
+        if (cnt) cnt.textContent = n ? (n + "장 담김") : "눌러서 찍기";
+      });
+    }
+    var list = $("custPhotoList");
+    if (list) {
+      list.innerHTML = CP_PENDING.map(function (d, idx) {
+        var isImg = String(d.dataUrl || "").indexOf("data:image") === 0;
+        return '<div class="cp-item">' +
+          (isImg
+            ? '<img data-cp-view="' + idx + '" src="' + esc(d.thumb || d.dataUrl) + '" alt="' + esc(d.docKind) + ' 미리보기" title="눌러서 크게 보기">'
+            : '<span class="cp-doc" aria-hidden="true">📄</span>') +
+          '<span class="cp-mid"><b>' + esc(d.docKind) + '</b><span>' + esc(d.name || "사진") +
+            (isImg ? ' · ' + (d.stamped ? "⏱ 날짜·시간·주소 찍힘" : "스탬프 없음") : ' · PDF') + '</span></span>' +
+          (isImg ? '<a class="cp-save" href="' + esc(d.dataUrl) + '" download="' + esc(leadStampFileName(d, idx)) + '" aria-label="이 사진을 폰에 저장">📥 저장</a>' : '') +
+          '<button type="button" class="cp-x" data-cp-rm="' + idx + '" aria-label="이 사진 빼기">×</button>' +
+        '</div>';
+      }).join("");
+      Array.prototype.forEach.call(list.querySelectorAll("[data-cp-rm]"), function (b) {
+        b.addEventListener("click", function () {
+          CP_PENDING.splice(num(b.getAttribute("data-cp-rm")), 1);
+          cpRender();
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-cp-view]"), function (im) {
+        im.addEventListener("click", function () { cpPreview(num(im.getAttribute("data-cp-view"))); });
+      });
+    }
+    var send = $("custPhotoSend");
+    if (send) send.textContent = CP_PENDING.length ? ("📤 본사로 현장사진 전송 (" + CP_PENDING.length + "장)") : "📤 본사로 현장사진 전송";
+  }
+
+  function cpPreview(idx) {
+    var d = CP_PENDING[idx];
+    if (!d || String(d.dataUrl || "").indexOf("data:image") !== 0) return;
+    var ov = $("custPhotoPreview");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "custPhotoPreview";
+      document.body.appendChild(ov);
+    }
+    ov.innerHTML =
+      '<div class="lsp-box">' +
+        '<img src="' + esc(d.dataUrl) + '" alt="보낼 사진 미리보기">' +
+        '<div class="lsp-bar"><span>' + esc(d.docKind) + ' · ' + (d.stamped ? "날짜·시간·주소 찍힘" : "스탬프 없음") +
+          (d.stampAddr ? ' · ' + esc(d.stampAddr) : '') + '</span>' +
+        '<a class="lsp-save" href="' + esc(d.dataUrl) + '" download="' + esc(leadStampFileName(d, idx)) + '">📥 저장</a>' +
+        '<button type="button" class="lsp-close" data-cpv-close="1">닫기</button></div>' +
+      '</div>';
+    ov.style.display = "flex";
+    var btn = ov.querySelector("[data-cpv-close]");
+    if (btn) btn.addEventListener("click", cpPreviewClose);
+    ov.onclick = function (e) { if (e.target === ov) cpPreviewClose(); };
+  }
+
+  function cpPreviewClose() {
+    var ov = $("custPhotoPreview");
+    if (ov) ov.style.display = "none";
+  }
+
+  /* 사진을 1400px JPEG로 줄이고 날짜·시간·도로명주소 2줄을 새깁니다. PDF는 원본 그대로 담습니다. */
+  function cpReadFile(file, slot, cb) {
+    if (!file) { cb(null, "사진 파일을 선택해 주세요."); return; }
+    var mime = String(file.type || "");
+    var name = String(file.name || "현장사진");
+    var isImg = mime.indexOf("image/") === 0 && typeof Image === "function";
+
+    function readErr() { cb(null, name + ": 파일을 읽지 못했습니다. 다른 사진으로 다시 해 주세요."); }
+
+    if (!isImg) {
+      if (mime && mime !== "application/pdf") { cb(null, "사진(JPG·PNG) 또는 PDF만 보낼 수 있습니다."); return; }
+      if (file.size > 6 * 1024 * 1024) { cb(null, name + ": 6MB 이하 파일만 보낼 수 있습니다."); return; }
+      var fr0 = new FileReader();
+      fr0.onload = function () {
+        cb({ slotKey: slot.key, docKind: slot.kind, name: name, mime: "application/pdf",
+             dataUrl: String(fr0.result || ""), thumb: "", stamped: false, stampAddr: "", stampAt: "" }, null);
+      };
+      fr0.onerror = readErr;
+      fr0.readAsDataURL(file);
+      return;
+    }
+    if (file.size && file.size > 20 * 1024 * 1024) { cb(null, name + ": 20MB 이하 사진만 보낼 수 있습니다."); return; }
+
+    function encodeCapped(cv) {
+      var tries = [[1, 0.78], [0.82, 0.7], [0.66, 0.62]];
+      var best = "";
+      for (var i = 0; i < tries.length; i++) {
+        var scale = tries[i][0], q = tries[i][1], src = cv;
+        if (scale < 1) {
+          src = document.createElement("canvas");
+          src.width = Math.max(1, Math.round(cv.width * scale));
+          src.height = Math.max(1, Math.round(cv.height * scale));
+          src.getContext("2d").drawImage(cv, 0, 0, src.width, src.height);
+        }
+        best = src.toDataURL("image/jpeg", q);
+        if (best.length <= CP_MAX_DATA) break;
+      }
+      return best;
+    }
+
+    function withStamp(stamp) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var w = img.width || 1, h = img.height || 1, max = CP_MAX_PX;
+            if (w > max || h > max) {
+              if (w >= h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            var cv = document.createElement("canvas");
+            cv.width = w; cv.height = h;
+            var ctx = cv.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            var stamped = false;
+            if (stamp) {
+              try {
+                drawLeadTimestamp(ctx, w, h, { when: stamp.when, addr: stamp.addr });
+                stamped = true;
+              } catch (eW) {}
+            }
+            var thumb = "";
+            try {
+              var tw = 120, th = Math.max(1, Math.round(h * tw / Math.max(1, w)));
+              var tc = document.createElement("canvas");
+              tc.width = tw; tc.height = th;
+              tc.getContext("2d").drawImage(cv, 0, 0, tw, th);
+              thumb = tc.toDataURL("image/jpeg", 0.55);
+            } catch (eT) { thumb = ""; }
+            cb({
+              slotKey: slot.key, docKind: slot.kind, name: name, mime: "image/jpeg",
+              dataUrl: encodeCapped(cv), thumb: thumb, stamped: stamped,
+              stampAddr: stamp ? String(stamp.addr || "") : "",
+              stampAt: stamp ? new Date(stamp.when.getTime()).toISOString() : ""
+            }, null);
+          } catch (e) { cb(null, name + ": 사진을 처리하지 못했습니다."); }
+        };
+        img.onerror = function () { cb(null, name + ": 사진을 열지 못했습니다. 다른 사진으로 다시 해 주세요."); };
+        img.src = String(fr.result || "");
+      };
+      fr.onerror = readErr;
+      fr.readAsDataURL(file);
+    }
+
+    if (!cpStampOn()) { withStamp(null); return; }
+    var addrOverride = $("custPhotoAddr") ? $("custPhotoAddr").value.trim() : "";
+    leadStampAddress(function (res) {
+      withStamp({ when: new Date(), addr: (res && res.addr) || "현장 촬영" });
+    }, addrOverride);
+  }
+
+  function cpAddFiles(files) {
+    if (!files || !files.length) return;
+    var slot = cpSlotOf(CP_SLOT);
+    var queue = [];
+    for (var i = 0; i < files.length; i++) queue.push(files[i]);
+    var left = queue.length, failed = 0;
+    cpSetMsg(slot.name + " 담는 중… (" + queue.length + "장)", "");
+    queue.forEach(function (f) {
+      cpReadFile(f, slot, function (doc, err) {
+        if (err) { failed++; cpSetMsg(err, ""); }
+        else { CP_PENDING.push(doc); }
+        left--;
+        cpRender();
+        if (left <= 0 && !failed) cpSetMsg(slot.name + " " + queue.length + "장 담았습니다", "ok");
+      });
+    });
+  }
+
+  function cpPickSlot(key) {
+    CP_SLOT = key || "mailbox";
+    cpRender();
+    var inp = $("custPhotoFiles");
+    if (inp) { try { inp.value = ""; } catch (eC) {} try { inp.click(); } catch (eK) {} }
+    return true;
+  }
+
+  function cpOpen(opts) {
+    opts = opts || {};
+    if (MODE !== "customer") return false;
+    var modal = $("custPhotoModal");
+    if (!modal) return false;
+    modal.hidden = false;
+    try { document.body.classList.add("cp-open"); } catch (eB) {}
+    try {
+      var card = modal.querySelector(".cust-photo-card");
+      modal.scrollTop = 0;
+      if (card) card.scrollTop = 0;
+    } catch (eSC) {}
+    cpStampSync();
+    cpRender();
+    if (opts.focus !== false) { var n = $("custPhotoName"); if (n) { try { n.focus(); } catch (eF) {} } }
+    return true;
+  }
+
+  function cpReset() {
+    CP_PENDING = [];
+    CP_SLOT = "";
+    CP_LEAD = "";
+    ["custPhotoName", "custPhotoPhone", "custPhotoAddr"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+    var f = $("custPhotoForm"), d = $("custPhotoDone"), inp = $("custPhotoFiles");
+    if (f) f.hidden = false;
+    if (d) d.hidden = true;
+    if (inp) { try { inp.value = ""; } catch (eI) {} }
+    cpSetMsg("", "");
+    cpSetBusy(false);
+    cpRender();
+    var ov = $("custPhotoPreview");
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+  }
+
+  function cpClose() {
+    if (CP_BUSY) return false;
+    var modal = $("custPhotoModal");
+    if (!modal) return false;
+    modal.hidden = true;
+    try { document.body.classList.remove("cp-open"); } catch (eB) {}
+    cpReset();
+    return true;
+  }
+
+  function cpSend() {
+    if (CP_BUSY) return false;
+    var nameEl = $("custPhotoName"), phoneEl = $("custPhotoPhone");
+    var name = nameEl ? nameEl.value.trim() : "";
+    var phone = phoneEl ? phoneEl.value.trim() : "";
+    var addr = $("custPhotoAddr") ? $("custPhotoAddr").value.trim() : "";
+    if (!name) { cpSetMsg("고객명(건물명)을 입력해 주세요.", ""); try { nameEl.focus(); } catch (e1) {} return false; }
+    if (digits(phone).length < 9) { cpSetMsg("연락처를 정확히 입력해 주세요.", ""); try { phoneEl.focus(); } catch (e2) {} return false; }
+    if (!CP_PENDING.length) { cpSetMsg("사진을 1장 이상 담아 주세요. 위 칸을 누르면 바로 찍을 수 있습니다.", ""); return false; }
+    if (!hsdbOn()) { cpSetMsg(cpErrorText("network"), ""); return false; }
+
+    cpSetMsg("본사로 보내는 중입니다…", "");
+    cpSetBusy(true);
+
+    var startPromise = CP_LEAD
+      ? Promise.resolve({ ok: true, id: CP_LEAD })
+      : hsdbCall("hs_cust_photo_start", { p_row: { name: name, phone: phone, address: addr, note: "" } });
+
+    startPromise.then(function (res) {
+      if (!res || !res.ok) { cpFail(cpErrorText(res && res.error)); return; }
+      CP_LEAD = String(res.id || "");
+      var idx = 0;
+      function next() {
+        if (idx >= CP_PENDING.length) { cpDone(name, phone, addr); return; }
+        var d = CP_PENDING[idx];
+        cpSetMsg("전송 중… " + (idx + 1) + " / " + CP_PENDING.length, "");
+        hsdbCall("hs_cust_photo_add", {
+          p_lead: CP_LEAD,
+          p_slot: d.docKind,
+          p_file_name: d.name || "현장사진",
+          p_mime: d.mime || "",
+          p_data_url: d.dataUrl || ""
+        }).then(function (r2) {
+          if (!r2 || !r2.ok) { cpFail(cpErrorText(r2 && r2.error)); return; }
+          idx++;
+          next();
+        });
+      }
+      next();
+    });
+    return true;
+  }
+
+  function cpFail(msg) {
+    cpSetBusy(false);
+    var send = $("custPhotoSend");
+    if (send) send.textContent = CP_LEAD
+      ? ("📤 남은 사진 다시 보내기 (" + CP_PENDING.length + "장)")
+      : ("📤 본사로 현장사진 전송 (" + CP_PENDING.length + "장)");
+    cpSetMsg(msg, "");
+  }
+
+  function cpDone(name, phone, addr) {
+    cpSetBusy(false);
+    var n = CP_PENDING.length;
+    var modal = $("custPhotoModal");
+    if (modal) {
+      try {
+        var card = modal.querySelector(".cust-photo-card");
+        modal.scrollTop = 0;
+        if (card) card.scrollTop = 0;
+      } catch (eS) {}
+    }
+    /* 본사 알림(네이버 메일 · 접수 시트)도 같은 파이프라인으로 남깁니다 */
+    try {
+      hsIngest("lead", {
+        at: stampNow(), name: name, phone: phone, addr: addr,
+        product: "현장사진·서류 제출",
+        memo: "[고객 직접 현장사진 제출] " + n + "장",
+        agent: "고객 직접 현장사진 제출", fee: "", channel: ""
+      });
+    } catch (eIng) {}
+    var f = $("custPhotoForm"), d = $("custPhotoDone");
+    if (f) f.hidden = true;
+    if (d) d.hidden = false;
+    var txt = $("custPhotoDoneText");
+    if (txt) txt.textContent = "현장사진·서류 " + n + "장이 본사에 접수되었습니다. 담당자가 확인한 뒤 " + (phone || "연락처") + "로 연락드립니다.";
+    var no = $("custPhotoDoneNo");
+    if (no) no.textContent = "접수번호 " + String(CP_LEAD || "").replace(/-/g, "").slice(0, 8).toUpperCase();
+    cpRender();
+  }
+
+  function wireCustPhoto() {
+    var open = $("custPhotoOpen");
+    if (open && open.getAttribute("data-wired") !== "1") {
+      open.setAttribute("data-wired", "1");
+      open.addEventListener("click", function () { cpOpen(); });
+    }
+    var modal = $("custPhotoModal");
+    if (modal) {
+      Array.prototype.forEach.call(modal.querySelectorAll("[data-cp-close]"), function (b) {
+        b.addEventListener("click", cpClose);
+      });
+    }
+    var cb = $("custAutoStamp");
+    if (cb && cb.getAttribute("data-wired") !== "1") {
+      cb.setAttribute("data-wired", "1");
+      cb.addEventListener("change", cpStampSync);
+    }
+    cpStampSync();
+    var box = $("custPhotoSlots");
+    if (box) {
+      Array.prototype.forEach.call(box.querySelectorAll("[data-cp-slot]"), function (b) {
+        b.addEventListener("click", function () { cpPickSlot(b.getAttribute("data-cp-slot")); });
+      });
+    }
+    var inp = $("custPhotoFiles");
+    if (inp && inp.getAttribute("data-wired") !== "1") {
+      inp.setAttribute("data-wired", "1");
+      inp.addEventListener("change", function () {
+        var files = [];
+        for (var i = 0; i < (inp.files ? inp.files.length : 0); i++) files.push(inp.files[i]);
+        cpAddFiles(files);
+        try { inp.value = ""; } catch (eC) {}
+      });
+    }
+    var send = $("custPhotoSend");
+    if (send && send.getAttribute("data-wired") !== "1") {
+      send.setAttribute("data-wired", "1");
+      send.addEventListener("click", cpSend);
+    }
+    /* 필수값을 채우면 빨간 안내문을 지우고, 입력 중에도 오래된 오류가 남지 않게 합니다 */
+    ["custPhotoName", "custPhotoPhone", "custPhotoAddr"].forEach(function (id) {
+      var el = $(id);
+      if (!el || el.getAttribute("data-cp-clear") === "1") return;
+      el.setAttribute("data-cp-clear", "1");
+      el.addEventListener("input", function () { if (!CP_BUSY) cpSetMsg("", ""); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (String(e.key || "") !== "Escape") return;
+      var pv = $("custPhotoPreview");
+      if (pv && pv.style.display === "flex") { cpPreviewClose(); return; }
+      var md = $("custPhotoModal");
+      if (md && !md.hidden) cpClose();
+    });
+    cpRender();
+    return true;
+  }
+
+  /* ?photo=1 — 문자·카톡으로 받은 링크로 들어오면 촬영 창이 바로 열립니다 (고객 화면에서만) */
+  function initCustPhotoLink() {
+    var q = "";
+    try { q = String(window.location.search || ""); } catch (eQ) { q = ""; }
+    if (!/[?&]photo=1(&|$)/.test(q)) return false;
+    if (MODE !== "customer") return false;
+    setTimeout(function () { try { cpOpen({ focus: false }); } catch (eO) {} }, 320);
+    return true;
+  }
+
   function renderLeadPendingDocs() {
     var box = $("leadDocPendingList");
     if (!box) return;
@@ -22352,8 +22932,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return { addr: "현장 촬영", geo: null, source: "none" };
   }
 
-  function leadStampAddress(cb) {
-    var formAddr = ($("leadAddress") && $("leadAddress").value.trim()) ? $("leadAddress").value.trim() : "";
+  function leadStampAddress(cb, formAddrOverride) {
+    /* 2026-12-17 · 고객용 현장사진 창은 자기 주소 칸(custPhotoAddr)을 쓰므로 두 번째 인자로 넘길 수 있게 했습니다 */
+    var formAddr = String(formAddrOverride == null ? "" : formAddrOverride).replace(/\s+/g, " ").trim();
+    if (!formAddr) formAddr = ($("leadAddress") && $("leadAddress").value.trim()) ? $("leadAddress").value.trim() : "";
     if (LEAD_STAMP_CACHE.at && LEAD_STAMP_CACHE.addr && (Date.now() - LEAD_STAMP_CACHE.at) < 180000) {
       cb({ addr: LEAD_STAMP_CACHE.addr, geo: { lat: LEAD_STAMP_CACHE.lat, lng: LEAD_STAMP_CACHE.lng }, source: "cache" });
       return;
@@ -31537,7 +32119,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T20:50:00+09:00";
+  var BUILD_VERSION = "2026-12-17T21:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -33351,6 +33933,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   wireMultiCarrier();
   wireQuick();
   wireStaff();
+  wireCustPhoto();
+  try { initCustPhotoLink(); } catch (eCP) {}
   wireNotice();
   wireGate();
   batchRenderDocSlots();
@@ -41891,6 +42475,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       partnerSignatureHtml: partnerSignatureHtml,
       printPartnerContract: printPartnerContract,
       leadTermYears: leadTermYears,
+      openCustPhotoModal: cpOpen,
+      closeCustPhotoModal: cpClose,
+      custPhotoPending: function () { return CP_PENDING.slice(); },
+      custPhotoSetFiles: function (files) { cpAddFiles(files); },
       leadTermLabel: leadTermLabel,
       leadTermBadge: leadTermBadge,
       setLeadContractTerm: setLeadContractTerm,
