@@ -2986,6 +2986,59 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .callbar .btn .ic{width:15px;height:15px}
 }
 
+/* ============================================================
+   2026-12-17 · 모바일 하단 고정바 [📞 1833-8859 바로 전화걸기]
+   — 딥 골드 × 앰버 그라데이션 + 대각선 반짝임 + 은은한 광채
+   왼쪽 [원하는 시간 상담 예약] 주황(#FF5A2C)과 확실히 구분되고,
+   짙은 네이비(#0B1021) 글씨로 390px 폰에서도 또렷하게 읽힙니다.
+   상담시간 안/밖에 따라 클래스가 btn-primary ↔ btn-outline 으로 바뀌므로
+   (renderConsultCTA) 이 버튼만은 어느 상태에서도 골드로 보이게 잠급니다.
+   애니메이션은 transform·opacity·box-shadow만 써서 모바일 랙이 없습니다.
+   ============================================================ */
+.callbar a.cta-call,
+.callbar a.cta-call.btn-primary,
+.callbar a.cta-call.btn-outline,
+.callbar a.cta-call.btn-light,
+.callbar a.cta-call.btn-solid{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(135deg,#FBBF24 0%,#FDE047 42%,#F59E0B 74%,#B45309 100%);
+  border-color:rgba(180,83,9,.5);
+  color:#0B1021;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  box-shadow:0 10px 22px -14px rgba(245,158,11,.95),0 0 0 1px rgba(253,224,71,.42),inset 0 1px 0 rgba(255,255,255,.75);
+  animation:callbarGoldGlow 3.8s ease-in-out infinite;
+}
+.callbar a.cta-call .ic{stroke:#0B1021;stroke-width:2.2}
+.callbar a.cta-call::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;left:0;width:44%;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.42) 60%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-170%,0,0) skewX(-18deg);
+  will-change:transform;
+  animation:callbarGoldShine 4.4s ease-in-out infinite;
+}
+/* 빛줄기 아래로 글자·아이콘이 묻히지 않게 내용을 자기 층에 둡니다 */
+.callbar a.cta-call > span,.callbar a.cta-call > svg{position:relative;z-index:2}
+@keyframes callbarGoldShine{
+  0%{transform:translate3d(-170%,0,0) skewX(-18deg)}
+  58%,100%{transform:translate3d(320%,0,0) skewX(-18deg)}
+}
+@keyframes callbarGoldGlow{
+  0%,100%{box-shadow:0 10px 20px -16px rgba(245,158,11,.85),0 0 0 1px rgba(253,224,71,.36),inset 0 1px 0 rgba(255,255,255,.7)}
+  50%{box-shadow:0 12px 30px -12px rgba(245,158,11,1),0 0 0 3px rgba(253,224,71,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+}
+.callbar a.cta-call:active{background:linear-gradient(135deg,#E9AC12 0%,#F5D63E 44%,#E08C08 76%,#9A4708 100%)}
+/* 쉬운 화면(easy-mode)은 글씨를 크게 키우지만 하단 고정바는 두 칸뿐이라 body.easy-mode .btn
+   (18px) 규칙이 바를 덮어쓰면 라벨이 버튼 밖으로 넘칩니다. 바 안에서만 기본 크기를 지킵니다.
+   (2026-12-17 · 버튼에 overflow:hidden을 걸면서 넘치는 글자가 잘리지 않도록 함께 정리) */
+@media (max-width:560px){
+  body.easy-mode .callbar .btn{font-size:12.2px;min-height:45px;padding:11px 6px;gap:5px;letter-spacing:-.035em}
+  body.easy-mode .callbar .btn .ic{width:15px;height:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .callbar a.cta-call{animation:none !important}
+  .callbar a.cta-call::after{animation:none !important;opacity:0}
+}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));
@@ -32389,7 +32442,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T23:00:00+09:00";
+  var BUILD_VERSION = "2026-12-17T23:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
