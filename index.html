@@ -7431,10 +7431,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
               <label for="leadAutoStamp">
                 <input type="checkbox" id="leadAutoStamp" checked>
                 <span>자동 타임스탬프 찍기 (날짜·시간·주소)
-                  <small>사진 오른쪽 아래에 3줄로 새깁니다 · 이미 타임스탬프 앱으로 찍어 둔 사진만 끄세요</small>
+                  <small>사진 오른쪽 아래에 날짜·시간·주소를 새깁니다 · 이미 타임스탬프 앱으로 찍어 둔 사진만 끄세요</small>
                 </span>
               </label>
-              <span class="ls-state" id="leadStampState" aria-live="polite">켜짐 · 사진에 3줄 스탬프</span>
+              <span class="ls-state" id="leadStampState" aria-live="polite">켜짐 · 날짜·시간·주소</span>
             </div>
             <!-- 2026-12-17 · 원터치 슬롯 5종 — 누르면 종류가 자동 선택된 채로 사진·PDF 선택창이 열립니다 -->
             <div class="doc-slots" id="leadDocSlots" role="group" aria-label="현장사진·가입서류 원터치 슬롯">
@@ -21195,7 +21195,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var bar = $("leadStampBar");
     var on = !!(cb && cb.checked);
     if (bar) bar.setAttribute("data-on", on ? "1" : "0");
-    if (tag) tag.textContent = on ? "켜짐 · 사진에 3줄 스탬프" : "꺼짐 · 원본 그대로 담김";
+    if (tag) tag.textContent = on ? "켜짐 · 날짜·시간·주소" : "꺼짐 · 원본 그대로 담김";
   }
 
   function wireLeadAutoStamp() {
@@ -21209,7 +21209,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return true;
   }
 
-  /* 사진을 1280px JPEG로 줄이고, 자동 타임스탬프가 켜져 있으면 날짜·시간·주소 3줄을 새깁니다.
+  /* 사진을 1280px JPEG로 줄이고, 자동 타임스탬프가 켜져 있으면 날짜·시간·주소 2줄을 새깁니다.
      PDF는 스탬프 없이 기존 그대로 담습니다. */
   function readDocFileToCompressed(file, docKind, cb, opts) {
     if (!file) return;
@@ -22384,12 +22384,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     } catch (e) { done(leadStampFallbackAddr(formAddr, null)); }
   }
 
-  /* 사진 오른쪽 아래에 타임스탬프 카메라처럼 날짜·시간(요일) · 도로명주소 · [종류 · 견적왕] 3줄을 새깁니다. */
+  /* 사진 오른쪽 아래에 타임스탬프 카메라처럼 날짜·시간(요일) · 도로명주소 2줄을 새깁니다. */
   function drawLeadTimestamp(ctx, w, h, meta) {
     meta = meta || {};
     var when = (meta.when instanceof Date) ? meta.when : new Date();
     var addr = String(meta.addr || "현장 촬영").replace(/\s+/g, " ").trim();
-    var kind = String(meta.docKind || "현장사진").replace(/\s+/g, " ").trim();
     var fontStack = "system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     var base = Math.max(14, Math.round(w * 0.023));
     var pad = Math.round(base * 0.72);
@@ -22414,15 +22413,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     l1 = clip(f1, l1);
     var f2 = fit(base, addr, 10);
     var l2 = clip(f2, addr);
-    var kindRaw = "[" + kind + " · 견적왕]";
-    var f3 = fit(Math.round(base * 0.9), kindRaw, 9);
-    var l3 = clip(f3, kindRaw);
 
-    var bw = Math.max(measure(f1, l1), measure(f2, l2), measure(f3, l3));
+    var bw = Math.max(measure(f1, l1), measure(f2, l2));
     var accent = Math.max(3, Math.round(base * 0.18));
     var innerX = pad + accent + Math.round(pad * 0.55);
     var panelW = Math.round(bw + innerX + pad);
-    var panelH = Math.round(lineH * 3 + pad * 2 - Math.round(base * 0.34));
+    var panelH = Math.round(lineH * 2 + pad * 2 - Math.round(base * 0.34));
     var margin = Math.round(w * 0.025);
     var x = Math.max(margin, w - panelW - margin);
     var y = Math.max(Math.round(h * 0.025), h - panelH - margin);
@@ -22438,8 +22434,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     measure(f1, l1); ctx.fillText(l1, x + innerX, y + pad);
     ctx.fillStyle = "rgba(255,255,255,0.97)";
     measure(f2, l2); ctx.fillText(l2, x + innerX, y + pad + lineH);
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    measure(f3, l3); ctx.fillText(l3, x + innerX, y + pad + lineH * 2);
     ctx.restore();
   }
 
@@ -31543,7 +31537,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T20:40:00+09:00";
+  var BUILD_VERSION = "2026-12-17T20:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
