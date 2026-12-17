@@ -2889,29 +2889,15 @@ body{font-variant-numeric:tabular-nums}
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
 
-/* ---------- 2026.12.17 · 고객용 현장사진 보내기 : 푸터 입구 + 전송 창 ---------- */
-.f-photo{display:flex}
-.f-photo-btn{
-  display:inline-flex;align-items:center;gap:11px;width:100%;max-width:560px;
-  padding:12px 15px;border-radius:14px;border:1px solid rgba(255,90,44,.5);
-  background:linear-gradient(135deg,#0B1220 0%,#16243C 54%,#0B1220 100%);
-  color:#fff;font:inherit;text-align:left;cursor:pointer;
-  box-shadow:0 12px 26px -22px rgba(255,90,44,.95),inset 0 1px 0 rgba(255,255,255,.06);
-  transition:transform .15s,border-color .15s,box-shadow .15s;
-}
-.f-photo-btn:hover{border-color:#FF5A2C;transform:translateY(-1px);box-shadow:0 16px 30px -20px rgba(255,90,44,.9)}
-.f-photo-btn:active{transform:translateY(0)}
-.f-photo-btn .fp-ico{
-  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
-  border-radius:11px;background:linear-gradient(150deg,#FF7A4D,#E5461A);font-size:17px;line-height:1;
-  box-shadow:0 8px 18px -12px rgba(255,90,44,1);
-}
-.f-photo-btn .fp-txt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.3}
-.f-photo-btn .fp-txt b{font-size:14px;font-weight:900;letter-spacing:-.02em}
-.f-photo-btn .fp-txt small{font-size:11px;font-weight:700;color:#B9C4D6;letter-spacing:-.01em}
-.f-photo-btn .fp-go{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:900;color:#FFB59B;white-space:nowrap}
-body.is-work-mode .f-photo{display:none!important}
-@media (max-width:420px){ .f-photo-btn .fp-go{display:none} }
+/* ---------- 2026.12.17 · 고객용 현장사진 보내기 : 본사 발급 링크로만 열리는 전송 창 ----------
+   공개 푸터 버튼은 없앴습니다. 본사에서 발급한 ?p=토큰 링크로 들어온 고객에게만 폼이 열리고,
+   토큰이 없거나 만료·무효면 아래 .cp-denied 안내만 보입니다. */
+.cp-denied{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 2px 4px;text-align:center}
+.cp-denied[hidden]{display:none!important}
+.cp-denied-ico{font-size:34px;line-height:1}
+.cp-denied h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:-.02em}
+.cp-denied p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted);font-weight:700}
+.cp-denied .btn{min-width:180px;margin-top:2px;justify-content:center}
 
 .cust-photo-card{max-width:540px;width:100%;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 16px}
 .cust-photo-card h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.02em;margin-top:3px}
@@ -5969,6 +5955,44 @@ body.admin-quote .aq-float.is-on{display:inline-flex}
   .admin-tools-row .admin-cat{padding:10px 6px;font-size:11.4px}
   .admin-tools-row .ac-n{display:none}
 }
+
+/* ============================================================
+   2026-12-17 · 본사 전용 [📷 고객 사진링크] — 고객 현장사진 창구를 여는 열쇠
+   토큰은 본사 로그인으로만 발급되고, 링크를 받은 고객만 사진을 올릴 수 있습니다
+   ============================================================ */
+.admin-cat-photo{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:12px;cursor:pointer;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;color:#E8EFFF;background:linear-gradient(150deg,#16243C,#0C1424);border:1.5px solid rgba(255,90,44,.42);box-shadow:0 14px 28px -24px rgba(2,6,23,.95),inset 0 1px 0 rgba(255,255,255,.06)}
+.admin-cat-photo .ac-ico{font-size:14px}
+.admin-cat-photo .ac-n{color:#FF9B78;font-size:10px;font-family:var(--font-num)}
+.admin-cat-photo:hover{border-color:rgba(255,90,44,.8)}
+.admin-cat-photo:active{transform:scale(.995)}
+.admin-cat-photo[aria-expanded="true"]{border-color:#FF5A2C;background:linear-gradient(150deg,#1E2E49,#101A2C)}
+
+.apl{margin-top:8px;padding:12px;border-radius:16px;background:radial-gradient(520px 200px at 92% -40%,rgba(255,90,44,.2),transparent 62%),linear-gradient(150deg,#131D30,#0B1220);border:1px solid rgba(255,90,44,.35);box-shadow:0 20px 40px -32px rgba(2,6,23,.95)}
+.apl[hidden]{display:none!important}
+.apl-head{display:flex;align-items:flex-start;gap:8px}
+.apl-tx{flex:1 1 auto;min-width:0}
+.apl-tx b{display:block;font-size:13.4px;font-weight:900;letter-spacing:-.02em;color:#FFFFFF}
+.apl-tx span{display:block;margin-top:3px;font-size:11px;line-height:1.55;font-weight:700;color:#AEBBD0}
+.apl-x{flex:0 0 auto;padding:2px 4px;border:0;background:transparent;color:#9FB0C8;font-size:19px;line-height:1;cursor:pointer}
+.apl-make{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin-top:10px;border-radius:12px;border:1px solid #C68D2B;background:linear-gradient(135deg,#FFE7A8,#F3BE55 55%,#DFA53B);color:#241A06;font:inherit;font-size:13.6px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 14px 28px -20px rgba(180,120,20,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+.apl-make[disabled]{opacity:.58;cursor:default}
+.apl-out{margin-top:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.apl-out[hidden]{display:none!important}
+.apl-exp{margin:0 0 6px;font-size:10.8px;font-weight:800;color:#FFB59B}
+.apl-url{margin:0;padding:9px 10px;border-radius:9px;background:#070C15;border:1px solid rgba(255,255,255,.14);color:#DCE6F5;font-family:var(--font-num);font-size:11.4px;line-height:1.55;word-break:break-all;-webkit-user-select:all;user-select:all}
+.apl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.apl-btns button{flex:1 1 0;min-width:calc(50% - 3px);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#F3F7FD;font:inherit;font-size:12.2px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
+.apl-btns button.apl-copy-msg{background:linear-gradient(135deg,#FF7A4D,#E5461A);border-color:#E5461A;color:#FFFFFF}
+.apl-btns button:active{transform:scale(.99)}
+.apl-msg{margin:8px 0 0;min-height:14px;font-size:11px;line-height:1.5;font-weight:800;color:#B9C6DA;text-align:center}
+.apl-msg[data-tone="ok"]{color:#7BE0B6}
+.apl-msg[data-tone="err"]{color:#FFB4A5}
+.apl-ta{width:100%;min-height:86px;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:#070C15;color:#DCE6F5;font:inherit;font-size:11.6px;line-height:1.55;resize:vertical}
+.apl-ta[hidden]{display:none!important}
+@media (max-width:420px){
+  .apl{padding:11px 10px;border-radius:14px}
+  .apl-btns button{min-width:100%;font-size:12.4px}
+}
 .admin-notice-host[hidden]{display:none !important}
 body.admin-notice #adminPanel > :not(#adminNoticeHost):not(#adminNoticeFloat){display:none !important}
 body.admin-notice #adminNoticeFloat.is-on{display:inline-flex}
@@ -7875,8 +7899,31 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
              + 견적을 내다가 바로 세입자 개통안내문·계약까지 → 버튼 두 개를 하나로 합쳤습니다 -->
         <div class="admin-tools-row" role="group" aria-label="본사 직영 도구">
           <button type="button" class="admin-cat admin-cat-quote" id="adminWsTab" aria-label="본사 직영 견적·개통안내문·계약·서류를 한 세트로"><span class="ac-ico" aria-hidden="true">📋</span><span class="ac-tx">견적 · 안내문 · 계약</span><span class="ac-n">한 세트로 →</span></button>
+          <button type="button" class="admin-cat admin-cat-photo" id="adminPhotoTab" aria-expanded="false" aria-controls="adminPhotoPanel"><span class="ac-ico" aria-hidden="true">📷</span><span class="ac-tx">고객 사진링크</span><span class="ac-n">발급 →</span></button>
         </div>
       </div>
+
+      <!-- 2026-12-17 · 본사 전용 고객 사진링크 발급 — 이 링크를 받은 고객만 현장사진을 올릴 수 있습니다 -->
+      <section class="apl" id="adminPhotoPanel" hidden aria-label="고객 현장사진 링크 발급">
+        <div class="apl-head">
+          <div class="apl-tx">
+            <b>📷 고객 현장사진 링크 발급</b>
+            <span>전화로 통화한 고객에게만 이 링크를 보내세요. 링크를 받은 고객만 사진을 올릴 수 있고, 다른 사람은 열 수 없습니다. (48시간 · 최대 3회 제출)</span>
+          </div>
+          <button type="button" class="apl-x" id="adminPhotoClose" aria-label="사진링크 창 닫기" title="닫기">×</button>
+        </div>
+        <button type="button" class="apl-make" id="adminPhotoIssue">🔗 새 촬영 링크 발급하기</button>
+        <div class="apl-out" id="adminPhotoOut" hidden>
+          <p class="apl-exp" id="adminPhotoExp"></p>
+          <p class="apl-url" id="adminPhotoUrl"></p>
+          <div class="apl-btns">
+            <button type="button" class="apl-copy" id="adminPhotoCopyUrl">🔗 링크만 복사</button>
+            <button type="button" class="apl-copy apl-copy-msg" id="adminPhotoCopyMsg">💬 안내문구+링크 복사</button>
+          </div>
+          <textarea class="apl-ta" id="adminPhotoManual" hidden readonly aria-label="복사할 문구"></textarea>
+          <p class="apl-msg" id="adminPhotoMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
 
       <!-- 2026-12-14 · 본사 개통안내문 — 협력점 보드의 안내문 엔진(#staffNotice)을 이 자리로 옮겨와 보여 줍니다
            (닫으면 원래 자리로 돌려놓습니다 · 기능은 협력점과 100% 같습니다) -->
@@ -8519,14 +8566,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <span>취급 통신사 <b>모든 통신사</b></span>
       <span>다회선·기업용 인터넷 가입 상담 및 설치</span>
     </p>
-    <!-- 2026.12.17 · 고객용 현장사진·서류 보내기 (로그인 없이 · 작업 모드에서는 숨김) -->
-    <div class="f-photo">
-      <button type="button" class="f-photo-btn" id="custPhotoOpen" aria-haspopup="dialog" aria-controls="custPhotoModal">
-        <span class="fp-ico" aria-hidden="true">📷</span>
-        <span class="fp-txt"><b>현장사진 보내기</b><small>설치 현장 사진·가입서류를 찍어 본사로 바로 전송</small></span>
-        <span class="fp-go" aria-hidden="true">3분이면 끝 ›</span>
-      </button>
-    </div>
+    <!-- 2026.12.17 · 고객용 현장사진 창구는 본사가 발급한 링크(?p=토큰)로만 열립니다 — 공개 푸터 버튼은 없앴습니다 -->
     <nav class="f-seo" aria-label="키워드 안내 페이지" style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;font-weight:700;line-height:1.7">
       <a href="./wonroom-multiline.html" style="color:var(--muted);text-decoration:none">원룸·오피스텔 다회선 인터넷</a>
       <a href="./motel-gosiwon-multiline.html" style="color:var(--muted);text-decoration:none">모텔·호텔·고시원 다회선 인터넷</a>
@@ -8567,7 +8607,15 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <button type="button" class="modal-x" data-cp-close="1" aria-label="닫기">×</button>
     <p class="modal-kicker">견적왕 · 고객용</p>
     <h2 id="custPhotoTitle">📷 현장사진·서류 보내기</h2>
-    <p class="modal-desc">설치 현장 사진과 가입서류를 찍어 본사로 바로 보내 주세요. <b>로그인 없이</b> 보낼 수 있고, 사진에는 <b>날짜·시간·도로명주소</b>가 자동으로 찍힙니다.</p>
+    <p class="modal-desc" id="custPhotoDesc">설치 현장 사진과 가입서류를 찍어 본사로 바로 보내 주세요. <b>로그인 없이</b> 보낼 수 있고, 사진에는 <b>날짜·시간·도로명주소</b>가 자동으로 찍힙니다.</p>
+    <!-- 본사가 발급한 링크가 아니거나 만료·폐기된 경우 — 이 안내만 보입니다 -->
+    <div class="cp-denied" id="custPhotoDenied" hidden>
+      <span class="cp-denied-ico" aria-hidden="true">🔒</span>
+      <h3>촬영 링크를 확인해 주세요</h3>
+      <p id="custPhotoDeniedText">유효하지 않거나 만료된 촬영 링크입니다. 본사(1833-8859)로 새 링크를 요청해 주세요.</p>
+      <a class="btn btn-primary" href="tel:1833-8859">📞 1833-8859 전화하기</a>
+      <button type="button" class="btn btn-outline" data-cp-close="1">닫기</button>
+    </div>
     <div id="custPhotoForm">
       <div class="cp-form">
         <label><span>고객명 / 건물명 <i class="cp-star">*</i></span>
@@ -21444,11 +21492,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   /* ============================================================
-     2026-12-17 · 고객용 현장사진·서류 보내기 (로그인 없이)
-     · 푸터 [📷 현장사진 보내기] · ?photo=1 로 바로 열립니다
+     2026-12-17 · 고객용 현장사진·서류 보내기 (본사 발급 링크 전용)
+     · 공개 푸터 버튼·?photo=1 은 차단. 본사가 발급한 ?p=토큰 링크로만 열립니다
      · 사진에는 ②계약 접수와 같은 2줄 타임스탬프(drawLeadTimestamp)로
        날짜·시간 + 도로명주소를 새깁니다 (기본 켜짐)
-     · 전송: hs_cust_photo_start → hs_cust_photo_add
+     · 전송: hs_cust_photo_start → hs_cust_photo_add (둘 다 서버가 토큰을 다시 검증)
        (본사 보드에 '고객상담 · 현장사진 제출' 접수 1건 + 가입서류 칸에 사진이 붙습니다)
      · 고객 화면에는 수수료·정산 등 내부 말을 한 줄도 쓰지 않습니다
      ============================================================ */
@@ -21463,6 +21511,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var CP_SLOT = "";
   var CP_LEAD = "";
   var CP_BUSY = false;
+  var CP_TOKEN = "";
   var CP_MAX_PX = 1400;
   var CP_MAX_DATA = 1000000;
 
@@ -21500,6 +21549,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function cpErrorText(code) {
     var c = String(code || "");
+    if (c === "token_required" || c === "token_invalid" || c === "token_expired" || c === "token_revoked" || c === "token_used_up") {
+      return "촬영 링크가 만료되었거나 유효하지 않습니다. 본사(1833-8859)로 새 링크를 요청해 주세요.";
+    }
     if (c === "phone_invalid" || c === "name_required") return "이름과 연락처를 다시 확인해 주세요.";
     if (c === "rate_limited") return "잠시 뒤에 다시 보내 주세요. (같은 번호로 짧은 시간에 여러 번 보낼 수 없습니다)";
     if (c === "too_large") return "사진 한 장이 너무 큽니다. 조금 작게 찍거나 다른 사진으로 보내 주세요.";
@@ -21705,6 +21757,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (MODE !== "customer") return false;
     var modal = $("custPhotoModal");
     if (!modal) return false;
+    var den = $("custPhotoDenied"); if (den) den.hidden = true;
+    var desc = $("custPhotoDesc"); if (desc) desc.hidden = false;
+    var frm = $("custPhotoForm"); if (frm) frm.hidden = false;
     modal.hidden = false;
     try { document.body.classList.add("cp-open"); } catch (eB) {}
     try {
@@ -21726,6 +21781,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var f = $("custPhotoForm"), d = $("custPhotoDone"), inp = $("custPhotoFiles");
     if (f) f.hidden = false;
     if (d) d.hidden = true;
+    var den = $("custPhotoDenied"); if (den) den.hidden = true;
+    var desc = $("custPhotoDesc"); if (desc) desc.hidden = false;
     if (inp) { try { inp.value = ""; } catch (eI) {} }
     cpSetMsg("", "");
     cpSetBusy(false);
@@ -21760,7 +21817,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
     var startPromise = CP_LEAD
       ? Promise.resolve({ ok: true, id: CP_LEAD })
-      : hsdbCall("hs_cust_photo_start", { p_row: { name: name, phone: phone, address: addr, note: "" } });
+      : hsdbCall("hs_cust_photo_start", { p_row: { name: name, phone: phone, address: addr, note: "" }, p_token: CP_TOKEN });
 
     startPromise.then(function (res) {
       if (!res || !res.ok) { cpFail(cpErrorText(res && res.error)); return; }
@@ -21775,7 +21832,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           p_slot: d.docKind,
           p_file_name: d.name || "현장사진",
           p_mime: d.mime || "",
-          p_data_url: d.dataUrl || ""
+          p_data_url: d.dataUrl || "",
+          p_token: CP_TOKEN
         }).then(function (r2) {
           if (!r2 || !r2.ok) { cpFail(cpErrorText(r2 && r2.error)); return; }
           idx++;
@@ -21827,11 +21885,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   function wireCustPhoto() {
-    var open = $("custPhotoOpen");
-    if (open && open.getAttribute("data-wired") !== "1") {
-      open.setAttribute("data-wired", "1");
-      open.addEventListener("click", function () { cpOpen(); });
-    }
     var modal = $("custPhotoModal");
     if (modal) {
       Array.prototype.forEach.call(modal.querySelectorAll("[data-cp-close]"), function (b) {
@@ -21883,13 +21936,212 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return true;
   }
 
-  /* ?photo=1 — 문자·카톡으로 받은 링크로 들어오면 촬영 창이 바로 열립니다 (고객 화면에서만) */
+  /* ============================================================
+     2026-12-17 · 본사 발급 링크(?p=토큰)로만 열리는 고객 촬영 창
+     · 공개 주소(?photo=1)나 푸터 버튼으로는 열리지 않습니다
+     · 토큰이 없거나 만료·무효면 위 .cp-denied 안내만 보입니다
+     · 서버도 hs_cust_photo_start / hs_cust_photo_add 에서 같은 토큰을 다시 검증합니다
+     ============================================================ */
+  var CP_DENY_TEXT = {
+    invalid: "유효하지 않거나 만료된 촬영 링크입니다. 본사(1833-8859)로 새 링크를 요청해 주세요.",
+    expired: "촬영 링크 사용 기한이 지났습니다. 본사(1833-8859)로 새 링크를 요청해 주세요.",
+    used_up: "이 촬영 링크로 이미 사진을 보내셨습니다. 더 보내실 사진이 있으면 본사(1833-8859)로 새 링크를 요청해 주세요.",
+    revoked: "이 촬영 링크는 사용이 중지되었습니다. 본사(1833-8859)로 새 링크를 요청해 주세요."
+  };
+
+  function cpTokenFromUrl() {
+    var q = "";
+    try { q = String(window.location.search || ""); } catch (eQ) { q = ""; }
+    var m = /[?&](?:p|photo_token)=([^&#]*)/.exec(q);
+    if (!m) return "";
+    var v = "";
+    try { v = decodeURIComponent(m[1]); } catch (eV) { v = m[1]; }
+    return String(v || "").replace(/[^0-9A-Za-z_-]/g, "").slice(0, 80);
+  }
+
+  /* 링크가 없거나 만료·무효일 때 — 촬영 폼 대신 안내만 깔끔하게 보여 줍니다 */
+  function cpShowDenied(reason) {
+    var modal = $("custPhotoModal");
+    if (!modal) return false;
+    var f = $("custPhotoForm"), d = $("custPhotoDone"), den = $("custPhotoDenied"), desc = $("custPhotoDesc");
+    if (f) f.hidden = true;
+    if (d) d.hidden = true;
+    if (desc) desc.hidden = true;
+    if (den) {
+      var t = $("custPhotoDeniedText");
+      if (t) t.textContent = CP_DENY_TEXT[reason] || CP_DENY_TEXT.invalid;
+      den.hidden = false;
+    }
+    modal.hidden = false;
+    try { document.body.classList.add("cp-open"); } catch (eB) {}
+    try {
+      modal.scrollTop = 0;
+      var card = modal.querySelector(".cust-photo-card");
+      if (card) card.scrollTop = 0;
+    } catch (eS) {}
+    return true;
+  }
+
   function initCustPhotoLink() {
     var q = "";
     try { q = String(window.location.search || ""); } catch (eQ) { q = ""; }
-    if (!/[?&]photo=1(&|$)/.test(q)) return false;
+    var asked = !!(q && (/[?&]photo=1(&|$)/.test(q) || /[?&](?:p|photo_token)=/.test(q)));
+    if (!asked) return false;
     if (MODE !== "customer") return false;
-    setTimeout(function () { try { cpOpen({ focus: false }); } catch (eO) {} }, 320);
+    var tok = cpTokenFromUrl();
+    CP_TOKEN = tok;
+    if (!tok) { setTimeout(function () { try { cpShowDenied("invalid"); } catch (eN) {} }, 260); return true; }
+    setTimeout(function () {
+      /* 서버 확인이 안 되는 상황(오프라인)에는 폼을 열어 두고, 전송할 때 서버가 다시 검증합니다 */
+      if (!hsdbOn()) { try { cpOpen({ focus: false }); } catch (e0) {} return; }
+      hsdbCall("hs_cust_photo_token_check", { p_token: tok }).then(function (r) {
+        if (r && r.ok && r.valid) { try { cpOpen({ focus: false }); } catch (eO) {} return; }
+        var why = String((r && r.error) || "");
+        if (why === "offline" || why === "network" || !why) { try { cpOpen({ focus: false }); } catch (eF) {} return; }
+        try { cpShowDenied(why === "expired" || why === "revoked" || why === "used_up" ? why : "invalid"); } catch (eD) {}
+      });
+    }, 300);
+    return true;
+  }
+
+  /* ============================================================
+     2026-12-17 · 본사 전용 [📷 고객 사진링크] 발급
+     · 본사 로그인 세션이 있어야만 서버(hs_cust_photo_issue_token)가 토큰을 만들어 줍니다
+     · 발급된 링크를 문자·카톡으로 보낸 고객만 현장사진을 올릴 수 있습니다
+     ============================================================ */
+  var APL_URL = "";
+  function aplMsg(text, tone) {
+    var m = $("adminPhotoMsg");
+    if (!m) return;
+    m.textContent = String(text || "");
+    m.setAttribute("data-tone", tone || "");
+  }
+  function aplSiteUrl() {
+    var o = "";
+    try { o = String(window.location.origin || ""); } catch (e) {}
+    if (!/^https?:\/\//.test(o) || /(^|\/\/)(localhost|127\.0\.0\.1|0\.0\.0\.0)/.test(o)) o = "https://18338859.co.kr";
+    return o.replace(/\/+$/, "");
+  }
+  function aplTextFor(url) {
+    return "[견적왕·한성정보통신 1833-8859] 통화하신 현장사진 촬영 링크입니다.\n아래 링크를 눌러 사진을 찍어 보내주세요.\n" + url;
+  }
+  function aplUntil(iso) {
+    var d = null;
+    try { d = new Date(String(iso || "")); } catch (e) { d = null; }
+    if (!d || isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+  }
+  function aplCopy(text) {
+    var t = String(text || "");
+    if (!t) return Promise.resolve(false);
+    var ta = $("adminPhotoManual");
+    if (ta) { ta.value = t; ta.hidden = true; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }).catch(function () { return aplCopyOld(t); });
+    }
+    return Promise.resolve(aplCopyOld(t));
+  }
+  function aplCopyOld(t) {
+    var ta = $("adminPhotoManual");
+    try {
+      if (!ta) return false;
+      ta.value = t;
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand ? document.execCommand("copy") : false;
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function aplManual(t) {
+    var ta = $("adminPhotoManual");
+    if (!ta) return;
+    ta.value = String(t || "");
+    ta.hidden = false;
+  }
+  function aplIssue() {
+    var btn = $("adminPhotoIssue");
+    if (!HSDB.token) {
+      aplMsg("본사 로그인이 필요합니다. 오른쪽 위 [관계자 로그인]에서 마스터 코드로 들어온 뒤 다시 눌러 주세요.", "err");
+      return false;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = "발급 중…"; }
+    aplMsg("새 촬영 링크를 만드는 중입니다…", "");
+    hsdbCall("hs_cust_photo_issue_token", { p_token: HSDB.token, p_label: "", p_hours: 48 }).then(function (r) {
+      if (btn) { btn.disabled = false; btn.textContent = "🔗 새 촬영 링크 발급하기"; }
+      if (!r || !r.ok || !r.token) {
+        var e = String((r && r.error) || "");
+        if (e === "rate_limited") aplMsg("잠시 뒤에 다시 발급해 주세요. (10분에 20개까지)", "err");
+        else if (e === "session_expired" || e === "unauthorized" || e === "forbidden") aplMsg("본사 로그인 상태를 확인해 주세요. 다시 로그인한 뒤 발급해 주세요.", "err");
+        else aplMsg("발급하지 못했습니다. 잠시 뒤에 다시 시도해 주세요." + (e ? " (" + e + ")" : ""), "err");
+        return false;
+      }
+      APL_URL = aplSiteUrl() + "/?p=" + encodeURIComponent(String(r.token || ""));
+      var out = $("adminPhotoOut"), u = $("adminPhotoUrl"), exp = $("adminPhotoExp");
+      if (u) u.textContent = APL_URL;
+      if (exp) exp.textContent = "사용 기한 " + (aplUntil(r.expires_at) || "48시간") + "까지 · 최대 3회 제출 · 이 링크를 받은 고객만 사진을 올릴 수 있습니다";
+      if (out) out.hidden = false;
+      var ta = $("adminPhotoManual");
+      if (ta) { ta.hidden = true; ta.value = ""; }
+      aplMsg("새 링크를 만들었습니다. 아래 버튼으로 복사해 고객에게 보내세요.", "ok");
+      return true;
+    });
+    return true;
+  }
+  function wireAdminPhoto() {
+    var tab = $("adminPhotoTab");
+    if (tab && tab.getAttribute("data-wired") !== "1") {
+      tab.setAttribute("data-wired", "1");
+      tab.addEventListener("click", function () {
+        var p = $("adminPhotoPanel");
+        if (!p) return;
+        var open = !!p.hidden;
+        p.hidden = !open;
+        tab.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          aplMsg("", "");
+          try { p.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (eS) {}
+        }
+      });
+    }
+    var x = $("adminPhotoClose");
+    if (x && x.getAttribute("data-wired") !== "1") {
+      x.setAttribute("data-wired", "1");
+      x.addEventListener("click", function () {
+        var p = $("adminPhotoPanel");
+        if (p) p.hidden = true;
+        var t = $("adminPhotoTab");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+    }
+    var mk = $("adminPhotoIssue");
+    if (mk && mk.getAttribute("data-wired") !== "1") {
+      mk.setAttribute("data-wired", "1");
+      mk.addEventListener("click", aplIssue);
+    }
+    var cu = $("adminPhotoCopyUrl");
+    if (cu && cu.getAttribute("data-wired") !== "1") {
+      cu.setAttribute("data-wired", "1");
+      cu.addEventListener("click", function () {
+        if (!APL_URL) { aplMsg("먼저 [새 촬영 링크 발급하기]를 눌러 주세요.", "err"); return; }
+        aplCopy(APL_URL).then(function (ok) {
+          if (!ok) aplManual(APL_URL);
+          aplMsg(ok ? "링크만 복사했습니다. 문자·카톡에 붙여넣으세요." : "자동 복사가 막혔습니다. 아래 칸의 주소를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
+        });
+      });
+    }
+    var cm = $("adminPhotoCopyMsg");
+    if (cm && cm.getAttribute("data-wired") !== "1") {
+      cm.setAttribute("data-wired", "1");
+      cm.addEventListener("click", function () {
+        if (!APL_URL) { aplMsg("먼저 [새 촬영 링크 발급하기]를 눌러 주세요.", "err"); return; }
+        var txt = aplTextFor(APL_URL);
+        aplCopy(txt).then(function (ok) {
+          if (!ok) aplManual(txt);
+          aplMsg(ok ? "안내문구와 링크를 복사했습니다. 그대로 붙여넣어 보내세요." : "자동 복사가 막혔습니다. 아래 칸의 문구를 길게 눌러 복사해 주세요.", ok ? "ok" : "err");
+        });
+      });
+    }
     return true;
   }
 
@@ -32120,7 +32372,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T21:00:00+09:00";
+  var BUILD_VERSION = "2026-12-17T21:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -33935,6 +34187,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   wireQuick();
   wireStaff();
   wireCustPhoto();
+  try { wireAdminPhoto(); } catch (eAPL) {}
   try { initCustPhotoLink(); } catch (eCP) {}
   wireNotice();
   wireGate();
