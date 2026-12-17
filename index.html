@@ -4070,7 +4070,10 @@ body.mode-agency .topbar-call{display:none}
   .hsflow-step.now i{background:#FBBF24}
 }
 /* ② 계약 접수 원터치 서류 슬롯 */
-.doc-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.doc-group-head{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:11px;font-weight:900;letter-spacing:-.01em;color:var(--ink-2)}
+.doc-group-head::after{content:"";flex:1 1 auto;height:1px;background:var(--surface-line)}
+.doc-group-head small{order:2;font-size:9.6px;font-weight:800;color:var(--muted);white-space:nowrap}
+.doc-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 @media (min-width:560px){.doc-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:860px){.doc-slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .doc-slot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:9px 10px;border-radius:11px;border:1.5px dashed color-mix(in srgb,#FF5A2C 34%,var(--surface-line));background:color-mix(in srgb,#FF5A2C 4%,var(--surface));color:var(--ink-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
@@ -4083,8 +4086,8 @@ body.mode-agency .topbar-call{display:none}
 .doc-slot[data-done="1"] .ds-badge{display:inline-flex}
 .doc-slot[data-done="1"] .ds-count{color:#0B7A55;font-weight:900}
 /* 압은 화면 — 5번째(가입서류) 칸은 한 줄을 다 쓰고, 종류 선택은 폭을 줄입니다 */
-@media (max-width:559px){.doc-slot[data-doc-slot="papers"]{grid-column:1/-1;min-height:56px}}
-#leadDocKind{flex:1 1 200px;max-width:400px}
+@media (max-width:559px){.doc-slot[data-doc-slot="etc"],.doc-slot[data-doc-slot="joint"]{grid-column:1/-1;min-height:56px}}
+#leadDocKind{display:none}
 /* 2026-12-17 · 자동 타임스탬프 스위치 + 스탬프 사진 칩 */
 .lead-stamp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:8px;padding:8px 11px;border-radius:11px;border:1.5px solid color-mix(in srgb,#12805C 32%,var(--surface-line));background:color-mix(in srgb,#12805C 6%,var(--surface))}
 .lead-stamp-bar>label{display:inline-flex;align-items:flex-start;gap:8px;flex:1 1 240px;min-width:0;font-size:12px;font-weight:900;color:var(--ink-2);line-height:1.3;cursor:pointer}
@@ -7582,35 +7585,33 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
               <label for="leadAutoStamp">
                 <input type="checkbox" id="leadAutoStamp" checked>
                 <span>자동 타임스탬프 찍기 (날짜·시간·주소)
-                  <small>사진 오른쪽 아래에 날짜·시간·주소를 새깁니다 · 이미 타임스탬프 앱으로 찍어 둔 사진만 끄세요</small>
+                  <small>현장사진(위 5종)에만 날짜·시간·주소를 새깁니다 · 가입서류는 원본 그대로 담깁니다 · 이미 타임스탬프 앱으로 찍어 둔 사진만 끄세요</small>
                 </span>
               </label>
-              <span class="ls-state" id="leadStampState" aria-live="polite">켜짐 · 날짜·시간·주소</span>
+              <span class="ls-state" id="leadStampState" aria-live="polite">켜짐 · 현장사진에 날짜·시간·주소</span>
             </div>
-            <!-- 2026-12-17 · 원터치 슬롯 5종 — 누르면 종류가 자동 선택된 채로 사진·PDF 선택창이 열립니다 -->
-            <div class="doc-slots" id="leadDocSlots" role="group" aria-label="현장사진·가입서류 원터치 슬롯">
-              <button type="button" class="doc-slot" data-doc-slot="mailbox" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
-              <button type="button" class="doc-slot" data-doc-slot="terminal" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🔌</span><span class="ds-name">단자함 내·외</span><span class="ds-count">눌러서 찍기</span></button>
-              <button type="button" class="doc-slot" data-doc-slot="address" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🪧</span><span class="ds-name">도로명주소</span><span class="ds-count">눌러서 찍기</span></button>
-              <button type="button" class="doc-slot" data-doc-slot="front" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🏢</span><span class="ds-name">건물 전경</span><span class="ds-count">눌러서 찍기</span></button>
-              <button type="button" class="doc-slot" data-doc-slot="papers" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📁</span><span class="ds-name">가입서류(신청서·신분증·통장)</span><span class="ds-count">눌러서 찍기</span></button>
+            <!-- 2026-12-18 · 원터치 슬롯 10종 — 예전 종류 선택 목록(드롭다운)을 지우고 슬롯으로 통일했습니다.
+                 윗줄 5종 = 현장사진(자동 타임스탬프 찍힘) · 아랫줄 5종 = 가입서류(원본 그대로 담김) -->
+            <div id="leadDocSlots" role="group" aria-label="현장사진·가입서류 원터치 슬롯 10종">
+              <p class="doc-group-head"><span>현장사진</span><small>⏱ 자동 타임스탬프 찍힘</small></p>
+              <div class="doc-slots">
+                <button type="button" class="doc-slot" data-doc-slot="mailbox" data-doc-stamp="1" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="terminal" data-doc-stamp="1" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🔌</span><span class="ds-name">단자함 내·외</span><span class="ds-count">눌러서 찍기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="address" data-doc-stamp="1" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🪧</span><span class="ds-name">도로명주소</span><span class="ds-count">눌러서 찍기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="front" data-doc-stamp="1" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🏢</span><span class="ds-name">건물 전경</span><span class="ds-count">눌러서 찍기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="etc" data-doc-stamp="1" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📷</span><span class="ds-name">기타(호실·셋탑)</span><span class="ds-count">눌러서 찍기</span></button>
+              </div>
+              <p class="doc-group-head"><span>가입서류</span><small>원본 그대로 담김</small></p>
+              <div class="doc-slots">
+                <button type="button" class="doc-slot" data-doc-slot="appform" data-doc-stamp="0" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📝</span><span class="ds-name">가입신청서·계약서</span><span class="ds-count">눌러서 올리기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="idcard" data-doc-stamp="0" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🪪</span><span class="ds-name">신분증 사본</span><span class="ds-count">눌러서 올리기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="bizreg" data-doc-stamp="0" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🏢</span><span class="ds-name">사업자등록증</span><span class="ds-count">눌러서 올리기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="bankbook" data-doc-stamp="0" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">💳</span><span class="ds-name">통장·카드 사본</span><span class="ds-count">눌러서 올리기</span></button>
+                <button type="button" class="doc-slot" data-doc-slot="joint" data-doc-stamp="0" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📜</span><span class="ds-name">공동명의(위임장·인감)</span><span class="ds-count">눌러서 올리기</span></button>
+              </div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">
-              <select id="leadDocKind" aria-label="서류 및 사진 종류" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700">
-                <option value="가입신청서·계약서">가입신청서·계약서</option>
-                <option value="신분증 사본">신분증 사본</option>
-                <option value="사업자등록증">사업자등록증</option>
-                <option value="통장·카드 사본">통장·카드 사본</option>
-                <option value="공동명의 위임장·인감·본인서명사실확인서">공동명의 위임장·인감·본인서명사실확인서</option>
-                <option value="우편함 사진">우편함 사진</option>
-                <option value="단자함 내·외 사진">단자함 내·외 사진</option>
-                <option value="건물 도로명주소 사진">건물 도로명주소 사진</option>
-                <option value="건물 전경 사진">건물 전경 사진</option>
-                <option value="기타 (호실·셋탑방 등)">기타 (세대 호실 / 1호실 2대 셋탑 방 등)</option>
-              </select>
-              <label class="doc-btn" for="leadDocFiles" style="margin:0;cursor:pointer">📎 사진·PDF 선택</label>
-              <input type="file" id="leadDocFiles" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
-            </div>
+            <input type="hidden" id="leadDocKind" value="가입신청서·계약서">
+            <input type="file" id="leadDocFiles" multiple accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
             <div id="leadDocPendingList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
             <p class="lead-fee-note" style="margin-top:6px;line-height:1.55">
               <b>필수:</b> 가입서류 + 현장사진 4종(우편함 · 단자함 · 도로명주소 · 건물 전경)을 <b>타임스탬프</b>로
@@ -21417,6 +21418,27 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   var LEAD_PENDING_DOCS = [];
+  /* 마지막으로 누른 슬롯의 종류 (숨은 칸 leadDocKind와 같은 값을 들고 있는 보조 변수) */
+  var LEAD_DOC_SLOT_KIND = "가입신청서·계약서";
+
+  /* 현장사진 5종 — 자동 타임스탬프를 새기는 종류 (가입서류는 원본 그대로 담습니다) */
+  var LEAD_FIELD_PHOTO_KINDS = [
+    "우편함 사진",
+    "단자함 내·외 사진",
+    "건물 도로명주소 사진",
+    "건물 전경 사진",
+    "기타 (호실·셋탑방 등)",
+    "기타 (세대 호실 / 1호실 2대 셋탑 방 등)"
+  ];
+
+  function isLeadFieldPhotoKind(kind) {
+    var k = String(kind || "").replace(/\s+/g, " ").trim();
+    if (!k) return false;
+    if (LEAD_FIELD_PHOTO_KINDS.indexOf(k) >= 0) return true;
+    /* 예전 이름·표기 흔들림 보정 */
+    if (/우편함/.test(k) || /단자함/.test(k) || /도로명/.test(k) || /전경/.test(k) || /^기타/.test(k)) return true;
+    return false;
+  }
 
   function leadAutoStampSyncLabel() {
     var cb = $("leadAutoStamp");
@@ -21424,7 +21446,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var bar = $("leadStampBar");
     var on = !!(cb && cb.checked);
     if (bar) bar.setAttribute("data-on", on ? "1" : "0");
-    if (tag) tag.textContent = on ? "켜짐 · 날짜·시간·주소" : "꺼짐 · 원본 그대로 담김";
+    if (tag) tag.textContent = on ? "켜짐 · 현장사진에 날짜·시간·주소" : "꺼짐 · 원본 그대로 담김";
   }
 
   function wireLeadAutoStamp() {
@@ -21443,7 +21465,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function readDocFileToCompressed(file, docKind, cb, opts) {
     if (!file) return;
     opts = opts || {};
-    var wantStamp = (opts.autoStamp !== undefined) ? !!opts.autoStamp : leadAutoStampOn();
+    var wantStamp = (opts.autoStamp !== undefined) ? !!opts.autoStamp : (leadAutoStampOn() && isLeadFieldPhotoKind(docKind));
     var mime = String(file.type || "");
     var name = String(file.name || "서류");
     var imageLike = (mime.indexOf("image/") === 0 && typeof Image === "function");
@@ -22449,7 +22471,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     document.addEventListener("change", function (e) {
       if (e && e.target && e.target.id === "leadDocFiles") {
         var files = Array.prototype.slice.call(e.target.files || []);
-        var kind = $("leadDocKind") ? $("leadDocKind").value : "가입신청서";
+        var kind = (LEAD_DOC_SLOT_KIND || ($("leadDocKind") ? $("leadDocKind").value : "")) || "가입신청서·계약서";
         files.forEach(function (f) {
           readDocFileToCompressed(f, kind, function (item) {
             LEAD_PENDING_DOCS.push(item);
@@ -29454,13 +29476,19 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return true;
   }
 
-  /* ② 계약 접수 · 원터치 서류 슬롯 5종 */
+  /* ② 계약 접수 · 원터치 서류 슬롯 10종 (2026-12-18 · 종전 드롭다운 목록을 슬롯으로 통일)
+     앞 5종 = 현장사진(자동 타임스탬프 대상) · 뒤 5종 = 가입서류(원본 유지) */
   var LEAD_DOC_SLOTS = [
-    { key: "mailbox", kind: "우편함 사진", kinds: ["우편함 사진"] },
-    { key: "terminal", kind: "단자함 내·외 사진", kinds: ["단자함 내·외 사진"] },
-    { key: "address", kind: "건물 도로명주소 사진", kinds: ["건물 도로명주소 사진"] },
-    { key: "front", kind: "건물 전경 사진", kinds: ["건물 전경 사진"] },
-    { key: "papers", kind: "가입신청서·계약서", kinds: ["가입신청서·계약서", "신분증 사본", "사업자등록증", "통장·카드 사본", "공동명의 위임장·인감·본인서명사실확인서"] }
+    { key: "mailbox", kind: "우편함 사진", kinds: ["우편함 사진"], zero: "눌러서 찍기" },
+    { key: "terminal", kind: "단자함 내·외 사진", kinds: ["단자함 내·외 사진"], zero: "눌러서 찍기" },
+    { key: "address", kind: "건물 도로명주소 사진", kinds: ["건물 도로명주소 사진"], zero: "눌러서 찍기" },
+    { key: "front", kind: "건물 전경 사진", kinds: ["건물 전경 사진"], zero: "눌러서 찍기" },
+    { key: "etc", kind: "기타 (호실·셋탑방 등)", kinds: ["기타 (호실·셋탑방 등)", "기타 (세대 호실 / 1호실 2대 셋탑 방 등)"], zero: "눌러서 찍기" },
+    { key: "appform", kind: "가입신청서·계약서", kinds: ["가입신청서·계약서", "가입신청서"], zero: "눌러서 올리기" },
+    { key: "idcard", kind: "신분증 사본", kinds: ["신분증 사본"], zero: "눌러서 올리기" },
+    { key: "bizreg", kind: "사업자등록증", kinds: ["사업자등록증"], zero: "눌러서 올리기" },
+    { key: "bankbook", kind: "통장·카드 사본", kinds: ["통장·카드 사본"], zero: "눌러서 올리기" },
+    { key: "joint", kind: "공동명의 위임장·인감·본인서명사실확인서", kinds: ["공동명의 위임장·인감·본인서명사실확인서"], zero: "눌러서 올리기" }
   ];
 
   function renderLeadDocSlots() {
@@ -29475,7 +29503,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var badge = btn.querySelector(".ds-badge");
       if (badge) badge.textContent = n ? ("✓" + n) : "0";
       var cnt = btn.querySelector(".ds-count");
-      if (cnt) cnt.textContent = n ? (n + "장 담김") : "눌러서 찍기";
+      if (cnt) cnt.textContent = n ? (n + "장 담김") : (s.zero || "눌러서 찍기");
     });
     return 1;
   }
@@ -29484,13 +29512,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var s = null;
     LEAD_DOC_SLOTS.forEach(function (x) { if (x.key === key) s = x; });
     if (!s) return false;
+    /* 드롭다운은 없고 숨은 칸(hidden)에 종류명을 넣습니다 — 파일 선택창이 이 값을 읽어 담습니다 */
     var sel = $("leadDocKind");
-    if (sel) {
-      var has = false;
-      Array.prototype.forEach.call(sel.options, function (o) { if (o.value === s.kind) has = true; });
-      if (!has) { var op = document.createElement("option"); op.value = s.kind; op.textContent = s.kind; sel.appendChild(op); }
-      try { sel.value = s.kind; } catch (eV) {}
-    }
+    if (sel) { try { sel.value = s.kind; } catch (eV) {} }
+    LEAD_DOC_SLOT_KIND = s.kind;
     var inp = $("leadDocFiles");
     if (inp) { try { inp.value = ""; } catch (eC) {} try { inp.click(); } catch (eK) {} }
     return true;
@@ -32448,7 +32473,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T00:05:00+09:00";
+  var BUILD_VERSION = "2026-12-18T00:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
