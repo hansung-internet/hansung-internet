@@ -3005,8 +3005,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   border-color:rgba(180,83,9,.5);
   color:#0B1021;
   text-shadow:0 1px 0 rgba(255,255,255,.35);
-  box-shadow:0 10px 22px -14px rgba(245,158,11,.95),0 0 0 1px rgba(253,224,71,.42),inset 0 1px 0 rgba(255,255,255,.75);
-  animation:callbarGoldGlow 3.8s ease-in-out infinite;
+  box-shadow:0 10px 22px -14px rgba(245,158,11,.85),0 0 0 1px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.8);
+}
+/* 표면 광채(숨쉬는 빛) — opacity만 움직여 GPU로 합성 */
+.callbar a.cta-call::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(130% 150% at 50% -25%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 62%);
+  opacity:.5;will-change:opacity;
+  animation:callbarGoldGlowPulse 3.8s ease-in-out infinite;
 }
 .callbar a.cta-call .ic{stroke:#0B1021;stroke-width:2.2}
 .callbar a.cta-call::after{
@@ -3022,9 +3028,9 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   0%{transform:translate3d(-170%,0,0) skewX(-18deg)}
   58%,100%{transform:translate3d(320%,0,0) skewX(-18deg)}
 }
-@keyframes callbarGoldGlow{
-  0%,100%{box-shadow:0 10px 20px -16px rgba(245,158,11,.85),0 0 0 1px rgba(253,224,71,.36),inset 0 1px 0 rgba(255,255,255,.7)}
-  50%{box-shadow:0 12px 30px -12px rgba(245,158,11,1),0 0 0 3px rgba(253,224,71,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+@keyframes callbarGoldGlowPulse{
+  0%,100%{opacity:.34}
+  50%{opacity:.8}
 }
 .callbar a.cta-call:active{background:linear-gradient(135deg,#E9AC12 0%,#F5D63E 44%,#E08C08 76%,#9A4708 100%)}
 /* 쉬운 화면(easy-mode)은 글씨를 크게 키우지만 하단 고정바는 두 칸뿐이라 body.easy-mode .btn
@@ -3035,7 +3041,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   body.easy-mode .callbar .btn .ic{width:15px;height:15px}
 }
 @media (prefers-reduced-motion:reduce){
-  .callbar a.cta-call{animation:none !important}
+  .callbar a.cta-call::before{animation:none !important;opacity:.5}
   .callbar a.cta-call::after{animation:none !important;opacity:0}
 }
 
@@ -32442,7 +32448,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T23:55:00+09:00";
+  var BUILD_VERSION = "2026-12-18T00:05:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
