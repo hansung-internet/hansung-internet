@@ -4081,10 +4081,11 @@ body.mode-agency .topbar-call{display:none}
 .doc-slot .ds-ico{font-size:15px;line-height:1}
 .doc-slot .ds-name{font-size:11px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
 .doc-slot .ds-count{font-size:9.5px;font-weight:800;color:var(--muted)}
-.doc-slot .ds-badge{position:absolute;top:6px;right:6px;display:none;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#12805C;color:#fff;font-family:var(--font-num);font-size:10px;font-weight:900}
-.doc-slot[data-done="1"]{border-style:solid;border-color:#12805C;background:rgba(18,128,92,.09)}
-.doc-slot[data-done="1"] .ds-badge{display:inline-flex}
-.doc-slot[data-done="1"] .ds-count{color:#0B7A55;font-weight:900}
+.doc-slot .ds-badge{position:absolute;top:6px;right:6px;display:none;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#12805C;color:#fff;font-family:var(--font-num);font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 1px 5px rgba(18,128,92,.30)}
+.doc-slot[data-done="1"]{border-style:solid;border-width:2px;border-color:#12805C;background:color-mix(in srgb,#12805C 14%,var(--surface));box-shadow:0 2px 9px rgba(18,128,92,.20),inset 0 0 0 1px rgba(18,128,92,.10);padding-top:12px}
+.doc-slot[data-done="1"]:hover,.doc-slot[data-done="1"]:focus-visible{border-color:#0B7A55;background:color-mix(in srgb,#12805C 18%,var(--surface))}
+.doc-slot[data-done="1"] .ds-badge{display:inline-flex;min-width:0;height:auto;padding:3px 8px;font-size:10.5px;line-height:1.15;letter-spacing:-.02em}
+.doc-slot[data-done="1"] .ds-count{color:#0B7A55;font-weight:900;font-size:10px}
 /* 압은 화면 — 5번째(가입서류) 칸은 한 줄을 다 쓰고, 종류 선택은 폭을 줄입니다 */
 @media (max-width:559px){.doc-slot[data-doc-slot="etc"],.doc-slot[data-doc-slot="joint"]{grid-column:1/-1;min-height:56px}}
 #leadDocKind{display:none}
@@ -4116,7 +4117,9 @@ body.mode-agency .topbar-call{display:none}
   .lead-stamp-bar .ls-state{background:rgba(52,211,153,.2);color:#86EFAC}
 }
 @media (prefers-color-scheme:dark){
-  .doc-slot[data-done="1"]{background:rgba(18,128,92,.2);border-color:#34D399}
+  .doc-slot[data-done="1"]{background:color-mix(in srgb,#34D399 18%,var(--surface));border-color:#34D399;box-shadow:0 2px 10px rgba(52,211,153,.18),inset 0 0 0 1px rgba(52,211,153,.16)}
+  .doc-slot[data-done="1"]:hover,.doc-slot[data-done="1"]:focus-visible{background:color-mix(in srgb,#34D399 24%,var(--surface));border-color:#6EE7B7}
+  .doc-slot[data-done="1"] .ds-badge{background:#34D399;color:#062B1E;box-shadow:0 1px 6px rgba(52,211,153,.35)}
   .doc-slot[data-done="1"] .ds-count{color:#86EFAC}
 }
 /* 긴 안내 1줄 + ⓘ 접힘 */
@@ -21646,9 +21649,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         btn.setAttribute("data-done", n ? "1" : "0");
         btn.setAttribute("aria-pressed", CP_SLOT === s.key ? "true" : "false");
         var badge = btn.querySelector(".ds-badge");
-        if (badge) badge.textContent = n ? ("✓" + n) : "0";
+        if (badge) badge.textContent = n ? ("✓ 완료 · " + n + "장") : "0";
         var cnt = btn.querySelector(".ds-count");
-        if (cnt) cnt.textContent = n ? (n + "장 담김") : "눌러서 찍기";
+        if (cnt) cnt.textContent = n ? ("완료 · " + n + "장 (더 올리기)") : "눌러서 찍기";
       });
     }
     var list = $("custPhotoList");
@@ -29501,9 +29504,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       (LEAD_PENDING_DOCS || []).forEach(function (d) { if (s.kinds.indexOf(String(d.docKind || "")) >= 0) n++; });
       btn.setAttribute("data-done", n ? "1" : "0");
       var badge = btn.querySelector(".ds-badge");
-      if (badge) badge.textContent = n ? ("✓" + n) : "0";
+      if (badge) badge.textContent = n ? ("✓ 완료 · " + n + "장") : "0";
       var cnt = btn.querySelector(".ds-count");
-      if (cnt) cnt.textContent = n ? (n + "장 담김") : (s.zero || "눌러서 찍기");
+      if (cnt) cnt.textContent = n ? ("완료 · " + n + "장 (더 올리기)") : (s.zero || "눌러서 찍기");
     });
     return 1;
   }
@@ -32473,7 +32476,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T00:25:00+09:00";
+  var BUILD_VERSION = "2026-12-18T00:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
