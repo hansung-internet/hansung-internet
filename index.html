@@ -2461,7 +2461,7 @@ body.work-sales #leadList{
 .qd-call th,.qd-call td{border:1px solid #111827;padding:2px 6px;text-align:center;white-space:nowrap}
 .qd-call th{font-weight:700;background:#F3F4F6}
 .qd-export{margin:8px 0 0;font-size:9.4px;letter-spacing:-.03em;font-weight:600}
-.qd-legal{margin:5px 0 0;font-size:7.5px;line-height:1.42;color:#B4BCC8;letter-spacing:-.03em}
+.qd-legal{margin:5px 0 0;font-size:7.5px;line-height:1.42;color:#6B7280;letter-spacing:-.03em}
 .qd-corp{margin:9px 0 0;text-align:center;font-family:Batang,"바탕","Noto Serif KR","Nanum Myeongjo",serif;font-size:15.5px;font-weight:700;letter-spacing:.06em}
 .qp-preview-frame .qd-sheet{padding:13px;border-radius:4px;box-shadow:0 8px 22px -16px rgba(0,0,0,.5)}
 @media screen and (max-width:639px){ .qp-preview-frame .qd-sheet{padding:10px;width:600px;min-width:600px;zoom:.5} }
@@ -3906,6 +3906,86 @@ body.mode-agency .topbar-call{display:none}
 }
 .ag-thumb{max-width:120px;max-height:90px;border-radius:8px;border:1px solid var(--line);margin-top:6px}
 .ag-empty{padding:18px;border-radius:12px;background:var(--surface-soft);border:1px dashed var(--line);font-size:12px;color:var(--muted);text-align:center}
+
+/* ============================================================
+   2026-12-17 · 파트너 보드 3탭 · 개통일 미입력 알림 · 6단계 진행바
+   · 원터치 서류 슬롯 · 접히는 안내 문구
+   (고객 화면에는 이 클래스들이 그려지지 않습니다)
+   ============================================================ */
+/* 파트너 보드 탭 — ① 내 건물·7단계 / ② 정산·계산서·입금 / ③ 단가표·직원 */
+.pt-tabs{display:flex;gap:6px;align-items:stretch;margin:12px 0;padding:5px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.pt-tabs[hidden]{display:none!important}
+.pt-tab{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:7px 6px;border-radius:11px;border:1.5px solid transparent;background:transparent;color:var(--ink-2);font:inherit;font-size:12px;font-weight:900;letter-spacing:-.02em;line-height:1.2;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,border-color .15s,color .15s}
+.pt-tab em{font-style:normal;font-family:var(--font-num);font-size:11px;font-weight:900;opacity:.62}
+.pt-tab b{flex:none;font-family:var(--font-num);font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--surface-line);color:var(--muted)}
+.pt-tab b:empty{display:none}
+.pt-tab[aria-selected="true"]{background:linear-gradient(135deg,#FF5A2C,#D8390F);border-color:#C0330B;color:#fff;box-shadow:0 10px 22px -18px rgba(255,90,44,.95)}
+.pt-tab[aria-selected="true"] em{opacity:1}
+.pt-tab[aria-selected="true"] b{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.34);color:#fff}
+.pt-tab:hover{border-color:color-mix(in srgb,#FF5A2C 44%,var(--surface-line))}
+@media (max-width:600px){
+  /* 좁은 폰에서는 탭 이름이 잘리지 않게 두 줄로 접어 보여 줍니다 */
+  .pt-tabs{gap:4px;padding:4px}
+  .pt-tab{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.2;padding:6px 4px;gap:3px;text-align:center}
+  .pt-tab em{font-size:10px}
+  .pt-tab b{font-size:9.5px;padding:0 5px}
+}
+.pt-panel[hidden]{display:none!important}
+/* 개통 예정일 미입력 빨간 알림 */
+.pt-alert{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:11px 13px;border-radius:13px;border:1.5px solid #F04438;background:#FEF3F2;color:#912018;font-size:12px;font-weight:800;line-height:1.5}
+.pt-alert[hidden]{display:none!important}
+.pt-alert b{font-family:var(--font-num);font-size:13px;font-weight:900;color:#B42318}
+.pt-alert > span{flex:1 1 220px;min-width:0;font-weight:700;color:#B42318}
+.pt-alert .pt-alert-names{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px}
+.pt-alert .pt-alert-more{font-size:11px;font-weight:800;color:#912018;align-self:center}
+@media (prefers-color-scheme:dark){
+  .pt-alert{background:#3A1D1D;border-color:#F04438;color:#FFCFCA}
+  .pt-alert b,.pt-alert > span,.pt-alert .pt-alert-more{color:#FFB4AB}
+}
+/* 6단계 진행바 — 서류 → 품의 → 공사 → 개통 → 정산 → 입금 */
+.hsflow{display:flex;align-items:stretch;gap:3px;margin:8px 0 0;padding:5px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.hsflow-step{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-radius:7px;background:var(--surface);border:1px solid var(--surface-line);color:var(--muted);font-size:10.5px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden}
+.hsflow-step i{flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.42}
+.hsflow-step.done{background:rgba(18,128,92,.10);border-color:rgba(18,128,92,.34);color:#0B7A55}
+.hsflow-step.done i{background:#12805C;opacity:1}
+.hsflow-step.now{background:#FFF6E5;border-color:#F3D08A;color:#8A4B00;box-shadow:0 0 0 2px rgba(245,158,11,.16)}
+.hsflow-step.now i{background:#F59E0B;opacity:1}
+@media (max-width:430px){.hsflow{gap:2px;padding:4px}.hsflow-step{font-size:9.5px;padding:3px 1px;gap:2px}}
+@media (prefers-color-scheme:dark){
+  .hsflow-step.done{background:rgba(18,128,92,.22);border-color:rgba(52,211,153,.42);color:#86EFAC}
+  .hsflow-step.done i{background:#34D399}
+  .hsflow-step.now{background:rgba(180,83,9,.26);border-color:rgba(253,186,116,.5);color:#FCD34D;box-shadow:0 0 0 2px rgba(251,191,36,.18)}
+  .hsflow-step.now i{background:#FBBF24}
+}
+/* ② 계약 접수 원터치 서류 슬롯 */
+.doc-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+@media (min-width:560px){.doc-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px){.doc-slots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.doc-slot{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:9px 10px;border-radius:11px;border:1.5px dashed color-mix(in srgb,#FF5A2C 34%,var(--surface-line));background:color-mix(in srgb,#FF5A2C 4%,var(--surface));color:var(--ink-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.doc-slot:hover,.doc-slot:focus-visible{border-color:#FF5A2C;background:color-mix(in srgb,#FF5A2C 10%,var(--surface))}
+.doc-slot .ds-ico{font-size:15px;line-height:1}
+.doc-slot .ds-name{font-size:11px;font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.doc-slot .ds-count{font-size:9.5px;font-weight:800;color:var(--muted)}
+.doc-slot .ds-badge{position:absolute;top:6px;right:6px;display:none;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#12805C;color:#fff;font-family:var(--font-num);font-size:10px;font-weight:900}
+.doc-slot[data-done="1"]{border-style:solid;border-color:#12805C;background:rgba(18,128,92,.09)}
+.doc-slot[data-done="1"] .ds-badge{display:inline-flex}
+.doc-slot[data-done="1"] .ds-count{color:#0B7A55;font-weight:900}
+/* 압은 화면 — 5번째(가입서류) 칸은 한 줄을 다 쓰고, 종류 선택은 폭을 줄입니다 */
+@media (max-width:559px){.doc-slot[data-doc-slot="papers"]{grid-column:1/-1;min-height:56px}}
+#leadDocKind{flex:1 1 200px;max-width:400px}
+@media (prefers-color-scheme:dark){
+  .doc-slot[data-done="1"]{background:rgba(18,128,92,.2);border-color:#34D399}
+  .doc-slot[data-done="1"] .ds-count{color:#86EFAC}
+}
+/* 긴 안내 1줄 + ⓘ 접힘 */
+.hs-more{margin:6px 0 0}
+.hs-more > summary{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--surface-line);background:var(--surface-soft);color:var(--muted);font-size:10.5px;font-weight:900;line-height:1.4;cursor:pointer;list-style:none}
+.hs-more > summary::-webkit-details-marker{display:none}
+.hs-more > summary::before{content:"ⓘ";font-size:11px;font-weight:900}
+.hs-more[open] > summary{color:var(--ink-2);border-color:color-mix(in srgb,#FF5A2C 36%,var(--surface-line));background:var(--surface)}
+.hs-more > div{margin-top:6px;padding:9px 11px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:11px;line-height:1.65;font-weight:700;color:var(--muted)}
+.hs-more > div b{color:var(--ink-2)}
+.hs-more > div br + br{display:none}
 
 /* ============================================================
    AI 홍보 영상 (14초) — 히어로 아래 글래스 프레임
@@ -6287,7 +6367,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <div>
         <p class="ag-kicker">파트너 전용 보드</p>
         <h2 class="ag-title" id="partnerBoardName">파트너 보드</h2>
-        <p class="ag-desc" id="partnerBoardDesc">본사가 맡긴 건물의 <b>개통완료</b>를 누르고 <b>정산서</b>를 올리면, 본사가 계산서를 발행한 뒤 바로 입금 처리까지 할 수 있습니다.</p>
+        <p class="ag-desc" id="partnerBoardDesc">본사가 맡긴 건물의 <b>7단계 진행</b>을 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간으로 반영됩니다.</p>
       </div>
       <div class="ag-head-actions">
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
@@ -6330,35 +6410,54 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <p class="ag-note" id="partnerStaffNote" hidden></p>
-    <div class="staff-pills" style="margin:10px 0 12px" aria-label="파트너 빠른 이동">
-      <a class="btn btn-solid btn-sm" href="#partnerLeadList">📋 내 건물·7단계 체크</a>
-      <a class="btn btn-outline btn-sm" href="#partnerSettleCard">📄 정산서 올리기</a>
-      <a class="btn btn-outline btn-sm" href="#partnerFeePanel">📑 단가표(정책서) 올리기</a>
-      <a class="btn btn-outline btn-sm" href="#partnerAi">💬 파트너 AI 어드바이저</a>
+    <!-- 2026-12-17 · 파트너 보드를 3개 탭으로 나눴습니다(세로로 길게 쌓지 않음) -->
+    <nav class="pt-tabs" id="partnerTabs" role="tablist" aria-label="파트너 보드 세 가지">
+      <button type="button" role="tab" class="pt-tab" data-ptab="leads" aria-selected="true" aria-controls="partnerTabLeads"><em>①</em>내 건물·7단계<b id="ptNLeads"></b></button>
+      <button type="button" role="tab" class="pt-tab" data-ptab="settle" aria-selected="false" aria-controls="partnerTabSettle"><em>②</em>정산·계산서·입금<b id="ptNSettle"></b></button>
+      <button type="button" role="tab" class="pt-tab" data-ptab="fee" aria-selected="false" aria-controls="partnerTabFee"><em>③</em>단가표·직원<b id="ptNFee"></b></button>
+    </nav>
+    <div class="pt-panel" id="partnerTabLeads" data-ptab-panel="leads" role="tabpanel" aria-label="내 건물 7단계">
+      <div class="pt-alert" id="partnerDateAlert" hidden aria-live="polite"></div>
+      <div class="lead-stats" id="partnerKpi"></div>
+      <p class="ag-note" id="partnerBoardNote"></p>
+      <div class="ag-list" id="partnerLeadList"></div>
     </div>
-    <div class="lead-stats" id="partnerKpi"></div>
-    <p class="ag-note" id="partnerBoardNote"></p>
-    <div class="ag-list" id="partnerLeadList"></div>
+    <div class="pt-panel" id="partnerTabSettle" data-ptab-panel="settle" role="tabpanel" aria-label="정산·계산서·입금" hidden>
     <!-- ① 파트너 정산서 업로드 창 (정책서 창과 따로 분리) -->
     <section class="sdz-card" id="partnerSettleCard" aria-label="파트너 정산서 업로드">
       <div class="sdz-head">
         <div>
           <p class="sdz-kicker">① 정산서 제출</p>
           <h3 class="fee-title">정산서 업로드 창</h3>
-          <p class="fee-desc">정산서 파일을 올리고 <b>정산 금액(공급가)·세금 유형·이미 받은 금액(기지급액)</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산됩니다. 올리면 <b>본사로 제출 요약이 전송</b>되고, 거래명세표(PDF·엑셀 파일)도 이 자리에서 받을 수 있습니다.</p>
+          <p class="fee-desc">정산서를 올리고 <b>공급가·세금 유형·기지급액</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산되어 본사로 넘어갑니다.</p>
+          <details class="hs-more">
+            <summary>계산 방식과 거래명세표</summary>
+            <div>올리면 <b>본사로 제출 요약이 전송</b>되고, 거래명세표(PDF·엑셀 파일)도 이 자리에서 받을 수 있습니다. 부가세 10%는 세금계산서 발행을 고르면 함께 계산됩니다.</div>
+          </details>
         </div>
         <span class="fee-badge" id="partnerSettleBadge">보관 0건</span>
       </div>
       <div class="settle-dock" id="partnerSettleDock"></div>
     </section>
+    <p class="ag-note">정산서는 <b>건물별 카드 ②</b>에서도 올릴 수 있고, 올린 금액은 본사 [파트너 정산 관리]에 그대로 반영됩니다.</p>
+    <details class="hs-more">
+      <summary>세금계산서 자동 발행은 언제 되나요</summary>
+      <div>공급가·세금유형을 넣으면 부가세 10%와 <b>총 지급할 정산금·기지급액·잔여 미지급금</b>이 자동 계산됩니다. 실제 세금계산서 자동 발행은 <b>팝빌·바로빌·볼타 API 연동</b> 후 연결됩니다.</div>
+    </details>
+    </div>
 
+    <div class="pt-panel" id="partnerTabFee" data-ptab-panel="fee" role="tabpanel" aria-label="단가표·직원" hidden>
     <!-- ② 파트너 수수료 정책서 업로드 창 -->
     <section class="fee-panel" id="partnerFeePanel" aria-label="파트너 수수료 정책서 업로드">
       <div class="fee-head">
         <div>
           <p class="fee-kicker">② 단가표 제출</p>
           <h3 class="fee-title">수수료 단가표(정책서) 올리기</h3>
-          <p class="fee-desc">우리 회사에 지급하시는 <b>상품별 수수료 단가표(정책서)</b>를 올려 주세요. 엑셀(<b>.xlsx</b>)·엑셀 파일·JSON은 바로 읽어 표에 채우고, <b>.xls·PDF·이미지</b>는 보관함에 그대로 저장해 두고 내려받을 수 있습니다. 올리면 본사(관리자)로 제출 내역이 전송됩니다.</p>
+          <p class="fee-desc">우리 회사가 받는 <b>상품별 수수료 단가표(정책서)</b>를 올려 주세요. 엑셀·CSV·JSON은 표에 바로 채워집니다.</p>
+          <details class="hs-more">
+            <summary>어떤 파일이 되나요 · 어디에 반영되나요</summary>
+            <div><b>.xlsx·.csv·.json</b>은 그대로 올리면 단가표를 바로 읽습니다. 구형 <b>.xls</b>·PDF·이미지는 보관함에 파일로 저장되어 <b>내려받기·미리보기</b>가 됩니다. 이미지·PDF는 피클 채팅에 올리면 AI가 단가를 판독해 표에 채워 드립니다. 올리면 본사(관리자)로 제출 내역이 전송됩니다.</div>
+          </details>
         </div>
         <span class="fee-badge" id="partnerFeeBadge">미제출</span>
       </div>
@@ -6376,7 +6475,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <button type="button" class="btn btn-outline btn-sm" id="partnerFeeClear">이번 제출 비우기</button>
       </div>
       <p class="fee-note" id="partnerFeeNote"></p>
-      <p class="fee-note"><b>.xlsx · .csv · .json 은 그대로 올리면 단가표를 바로 읽습니다.</b> 구형 <b>.xls</b>·PDF·이미지도 올릴 수 있고, 이때는 보관함에 파일로 저장되어 <b>내려받기·미리보기</b>가 됩니다. 이미지·PDF는 피클 채팅에 올리면 AI가 단가를 판독해 표에 채워 드립니다.</p>
       <div class="fee-docs" id="partnerFeeDocs"></div>
     </section>
 
@@ -6386,7 +6484,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <div>
           <p class="sdz-kicker">직원 권한</p>
           <h3 class="fee-title">직원 권한 관리</h3>
-          <p class="fee-desc">정산만 보는 직원, 정책·단가만 올리는 직원처럼 <b>업무별로 코드를 나눠 줄 수 있습니다</b>. 직원은 자기 이름과 코드로 관계자 로그인하면 <b>허용한 칸만</b> 열립니다.</p>
+          <p class="fee-desc">정산만 보는 직원, 정책·단가만 올리는 직원처럼 <b>업무별로 코드를 나눠 줄 수 있습니다</b>.</p>
+          <details class="hs-more">
+            <summary>직원은 어떻게 들어오나요</summary>
+            <div>직원은 자기 이름과 코드로 관계자 로그인하면 <b>허용한 칸만</b> 열립니다. 이름과 코드는 직접 알려 주세요. 코드는 본사에도 보이지 않고 해시로만 저장됩니다.</div>
+          </details>
         </div>
         <span class="fee-badge" id="partnerStaffBadge">0명</span>
       </div>
@@ -6402,13 +6504,13 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <div class="admin-actions"><button type="button" class="btn btn-solid" id="pstaffAdd">직원 등록</button></div>
       <p class="admin-note" id="pstaffMsg"></p>
       <div class="staff-list" id="pstaffList"></div>
-      <p class="fee-note">직원에게는 <b>이름과 전용 코드</b>를 직접 알려 주세요. 코드는 본사에도 보이지 않고 해시로만 저장됩니다.</p>
     </section>
+    </div>
 
     <div class="role-ai" id="partnerAi">
       <div class="role-ai-head">
         <span class="role-ai-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
-        <div><b>파트너 AI 어드바이저</b><small>정산서 금액 검수 · 부가세 10%·기지급액·잔여 미지급금 계산 · 누락 증빙 체크 · 사람처럼 자유롭게 대화하세요</small></div>
+        <div><b>파트너 AI 어드바이저</b><small>정산 금액 검수 · 부가세 10%·미지급금 계산 · 누락 증빙 체크</small></div>
       </div>
       <div class="role-ai-log" id="partnerAiLog" role="log" aria-live="polite"></div>
       <div class="role-ai-chips" id="partnerAiChips"></div>
@@ -6417,10 +6519,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <button type="submit">보내기</button>
       </form>
     </div>
-    <p class="ag-note">
-      정산서(이미지·PDF)를 올리고 <b>공급가·세금유형</b>을 입력하면 부가세 10%와 <b>총 지급할 정산금·기지급액·잔여 미지급금</b>이 자동 계산되어
-      관리자 [파트너 정산 관리] 표에 그대로 반영됩니다. 실제 세금계산서 자동 발행은 팝빌·바로빌·볼타 API 연동 후 연결됩니다.
-    </p>
+    <p class="ag-note">정산·미수금·증빙이 궁금하면 위 <b>파트너 AI 어드바이저</b>에 바로 물어보세요.</p>
   </div>
 </section>
 
@@ -7206,11 +7305,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     </section>
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
-      <div class="staff-tabs" role="tablist" aria-label="영업 도구">
-        <button type="button" role="tab" data-staff-tab="lead" aria-selected="true">② 계약 접수</button>
-        <button type="button" role="tab" data-staff-tab="ledger" aria-selected="false">③ 진행·정산 확인</button>
-        <button type="button" role="tab" data-staff-tab="notice" aria-selected="false">④ 세입자 안내문</button>
-      </div>
+      <!-- 2026-12-17 · 예전 보조 탭 줄(②③④)은 화면에서 없앴습니다.
+           업무 전환은 맨 위 고정 탭 바(#staffTabbar ①~④) 하나로만 합니다.
+           (탭 상태 STAFF_TAB·renderStaff 로직은 그대로 살아 있습니다) -->
       <div class="rep-gate" id="repGate" hidden>
         <b id="repGateTitle">정지된 계정</b>
         <p id="repGateMsg"></p>
@@ -7218,7 +7315,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <div class="staff-panel" id="staffLead">
         <div class="staff-head stg-panel-head">
           <h3><span class="stg-chip">②</span>계약 접수</h3>
-          <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 이 화면에서 입력을 끝내면 저장할 수 있습니다 · 저장하면 <b>③ 진행·정산 확인</b>에 바로 뜹니다</span>
+          <span class="staff-note">계약 확정 후 <b>본사 제출용</b> · 저장하면 <b>③ 진행·정산</b>에 바로 뜨립니다</span>
         </div>
         <form class="lead-form" id="leadForm" name="sales-lead" method="POST" target="salesLeadSink" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="sales-lead">
@@ -7294,15 +7391,23 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           <p class="lead-fee-note wide" id="leadPayoutNote">3.3% 공제(-0원) → 실입금 0원</p>
           <p class="lead-fee-note wide" id="leadCustomerWarn" data-tone="warn" hidden>고객 지원금이 기준 수수료를 초과합니다 (본사 확인 필요)</p>
           <p class="lead-fee-note wide" id="leadFeeNotice">모든 정산 수수료는 부가세 별도입니다.</p>
-          <p class="lead-fee-note wide" id="leadTrustNote">※ LG U+ 보증보험 안내: <b>멀티라인(홈 다회선)</b>은 신탁사 건물일 경우 보증보험 가입 필수 · <b>기업 단체형 TV(숙박·병원 등)</b>는 보증보험 가입 필수입니다.</p>
+          <p class="lead-fee-note wide" id="leadTrustNote">※ LG U+ 보증보험: 신탁사 건물 멀티라인 · 기업 단체형 TV(숙박·병원)는 가입 필수</p>
           <p class="lead-fee-note wide" id="repClawbackNote" hidden></p>
           <div class="lead-step-head"><span>3단계 · 고객 안내 확인 및 서류·현장사진 첨부</span><small>타임스탬프 사진 필수</small></div>
           <label class="gate-agree" style="margin-top:8px"><input type="checkbox" id="leadGuideCheck">
             <span><b>고객에게 요금·약정기간(3년/5년)·사은품(통신사 직접 입금) 기준을 정확히 안내했습니다 (필수)</b>
             사은품은 해당 통신사가 고객 계좌로 직접 입금하며, 협력점은 약정 외 금액을 임의로 약속하지 않습니다. (민원 방지 증빙으로 접수 건에 저장됩니다)</span></label>
           <div class="lead-field wide" id="leadDocUploadWrap">
-            <span>고객 가입서류 · 현장 사진 업로드 <small style="color:var(--muted);font-weight:600">(여러 장 가능)</small></span>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px">
+            <span>고객 가입서류 · 현장 사진 <small style="color:var(--muted);font-weight:600">(칸을 누르면 그 종류로 바로 담깁니다)</small></span>
+            <!-- 2026-12-17 · 원터치 슬롯 5종 — 누르면 종류가 자동 선택된 채로 사진·PDF 선택창이 열립니다 -->
+            <div class="doc-slots" id="leadDocSlots" role="group" aria-label="현장사진·가입서류 원터치 슬롯">
+              <button type="button" class="doc-slot" data-doc-slot="mailbox" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📮</span><span class="ds-name">우편함 사진</span><span class="ds-count">눌러서 찍기</span></button>
+              <button type="button" class="doc-slot" data-doc-slot="terminal" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🔌</span><span class="ds-name">단자함 내·외</span><span class="ds-count">눌러서 찍기</span></button>
+              <button type="button" class="doc-slot" data-doc-slot="address" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🪧</span><span class="ds-name">도로명주소</span><span class="ds-count">눌러서 찍기</span></button>
+              <button type="button" class="doc-slot" data-doc-slot="front" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">🏢</span><span class="ds-name">건물 전경</span><span class="ds-count">눌러서 찍기</span></button>
+              <button type="button" class="doc-slot" data-doc-slot="papers" data-done="0"><span class="ds-badge" aria-hidden="true">0</span><span class="ds-ico" aria-hidden="true">📁</span><span class="ds-name">가입서류(신청서·신분증·통장)</span><span class="ds-count">눌러서 찍기</span></button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">
               <select id="leadDocKind" aria-label="서류 및 사진 종류" style="min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--surface-line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700">
                 <option value="가입신청서·계약서">가입신청서·계약서</option>
                 <option value="신분증 사본">신분증 사본</option>
@@ -7320,10 +7425,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             </div>
             <div id="leadDocPendingList" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
             <p class="lead-fee-note" style="margin-top:6px;line-height:1.55">
-              <b>필수:</b> 가입서류(신청서·신분증·사업자·통장/카드) + 현장사진 4종(우편함 · 단자함 내·외 · 도로명주소 · 건물 전경)을 <b>타임스탬프(날짜·시간·주소)</b>로 찍어 올려 주세요.<br>
-              <b>공동명의 건물:</b> 인감증명서(또는 본인서명사실확인서) + 위임장 필수 · <b>한 호실 2대 이상</b>이면 [기타]로 호실·셋탑 설치 사진을 더 올립니다.<br>
-              ※ 저장하면 본사 서버에 암호화 보관되고, <b>③ 진행·정산 확인</b>에서 언제든 추가 업로드할 수 있습니다.
+              <b>필수:</b> 가입서류 + 현장사진 4종(우편함 · 단자함 · 도로명주소 · 건물 전경)을 <b>타임스탬프</b>로
             </p>
+            <details class="hs-more">
+              <summary>사진·서류 준비 기준 자세히</summary>
+              <div>
+                <b>가입서류:</b> 신청서·신분증·사업자등록증·통장/카드 사본 · <b>현장사진 4종:</b> 우편함 · 단자함 내·외 · 도로명주소 · 건물 전경을 <b>타임스탬프(날짜·시간·주소)</b>로 찍어 올려 주세요.<br>
+                <b>공동명의 건물:</b> 인감증명서(또는 본인서명사실확인서) + 위임장 필수 · <b>한 호실 2대 이상</b>이면 [기타]로 호실·셋탑 설치 사진을 더 올립니다.<br>
+                ※ 저장하면 본사 서버에 암호화 보관되고, <b>③ 진행·정산</b>에서 언제든 추가 업로드할 수 있습니다.
+              </div>
+            </details>
           </div>
           <label class="lead-field wide"><span>특이사항 메모</span><textarea id="leadMemo" name="memo" placeholder="기존 약정·위약금, 설치 일정, 현장 조건 등"></textarea></label>
           <input type="hidden" id="leadCarrierField" name="carrier" value="lg">
@@ -7365,7 +7476,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           <div class="step7-pills">
             <span>① 서류접수</span><span>② 품의진행</span><span>③ 품의완료</span><span>④ 공사진행</span><span>⑤ 공사완료</span><span>⑥ 센터 일정 협의완료</span><span>⑦ 개통완료</span>
           </div>
-          <small>접수된 개소가 아래 목록에 뜨며, 각 개소 안에서 7단계 진행상황과 <b>계산서·3.3% 정산요청 / 본사 입금완료</b>까지 한눈에 확인할 수 있습니다.</small>
+          <details class="hs-more">
+            <summary>각 개소에서 확인할 수 있는 것</summary>
+            <div>접수된 개소가 아래 목록에 뜨며, 각 개소 안에서 7단계 진행상황과 <b>계산서·3.3% 정산요청 / 본사 입금완료</b>까지 한눈에 확인할 수 있습니다.</div>
+          </details>
         </div>
         <p class="staff-note" id="ledgerArchiveNote" hidden>개통·정산 완료 후 30일이 지난 건은 목록에서 자동 정리되며 본사에 보관됩니다.</p>
         <div class="lead-filter-row">
@@ -7383,7 +7497,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             <div>
               <p class="sdz-kicker">정산서 받기</p>
               <h3 class="fee-title">정산서 · 거래명세표 다운로드 창</h3>
-              <p class="fee-desc">본사에서 올려준 정산서를 <b>확인·미리보기·내려받기</b>하고, <b>거래명세표(인쇄·PDF)</b>와 <b>정산 내역 CSV</b>를 바로 저장합니다. 다른 기기에서 보시려면 내려받은 파일을 카톡으로 보내 두세요.</p>
+              <p class="fee-desc">본사에서 올려준 정산서를 <b>확인·미리보기·내려받기</b>하고, <b>거래명세표(인쇄·PDF)</b>·<b>정산 내역 CSV</b>를 바로 저장합니다.</p>
+              <details class="hs-more">
+                <summary>다른 기기에서 보려면</summary>
+                <div>내려받은 파일을 카톡으로 보내 두면 다른 기기에서도 바로 열 수 있습니다.</div>
+              </details>
             </div>
             <span class="fee-badge" id="salesSettleBadge">첨부 없음</span>
           </div>
@@ -13791,7 +13909,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (act === "admin-expiry") { selectAdminTab("expiry", { scroll: true }); return true; }
     if (act === "partner-list") { if (typeof partnerJump === "function") return partnerJump("all"); boardJump("partnerLeadList", { firstSelector: ".ag-card" }); return true; }
     if (act === "partner-done") { if (typeof partnerJump === "function") return partnerJump("done"); boardJump("partnerLeadList", { firstSelector: ".ag-card" }); return true; }
-    if (act === "partner-settle") { boardJump("partnerSettleCard"); return true; }
+    if (act === "partner-settle") { try { setPartnerTab("settle"); } catch (ePS) {} boardJump("partnerSettleCard"); return true; }
     return false;
   }
 
@@ -13918,9 +14036,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     if (act === "lead" || act === "ledger" || act === "rep" || act === "notice") {
       var tab = ({ lead: "lead", ledger: "ledger", rep: "rep", notice: "notice" })[act];
-      Array.prototype.forEach.call(document.querySelectorAll("[data-staff-tab]"), function (b) {
-        if (b.getAttribute("data-staff-tab") === tab) b.click();
-      });
+      staffTabGo(tab);
       if (STAFF_TAB_SCROLL) STAFF_TAB_SCROLL(tab);
       return;
     }
@@ -18479,7 +18595,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
       '<p class="qd-legal">' + (qpIssuerPartner(o)
-        ? "※ 본 견적서의 협력 파트너는 견적왕(한성정보통신) 소속 임직원이 아닌 독립된 별도 사업자이며, 본 견적서는 단순 요금 안내용입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 협력 파트너의 개인 선지급·대리 수령·임의 수기 수정 및 구두 약속에 대해서는 견적왕(한성정보통신)이 어떠한 책임도 부담하지 않습니다."
+        ? "※ 본 견적서의 협력 파트너는 견적왕(한성정보통신) 소속 임직원이 아닌 독립된 업무위탁(영업 위탁) 사업자이며, 본 견적서는 단순 참고용 안내입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 위탁 영업자의 요금·약정·지원금 오안내, 임의 수정·수기 작성, 개인 선지급·대리 수령 및 모든 구두 약속에 대해서는 견적왕(한성정보통신)이 어떠한 책임도 부담하지 않습니다."
         : "※ 본 견적서는 견적왕(한성정보통신)의 단순 요금 안내용이며, 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금됩니다.") + "</p>" +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
     "</div>";
@@ -20502,6 +20618,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
           '<span class="when">' + esc(l.at) + "</span></div>" +
+        hsStageFlowHtml(l) +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
           "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
           "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
@@ -21086,7 +21203,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function renderLeadPendingDocs() {
     var box = $("leadDocPendingList");
     if (!box) return;
-    if (!LEAD_PENDING_DOCS.length) { box.innerHTML = ""; return; }
+    if (!LEAD_PENDING_DOCS.length) { box.innerHTML = ""; try { renderLeadDocSlots(); } catch (e0) {} return; }
     box.innerHTML = LEAD_PENDING_DOCS.map(function (d, idx) {
       return '<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:12px;font-weight:700">' +
         '<span>[' + esc(d.docKind) + '] ' + esc(d.name) + '</span>' +
@@ -21100,6 +21217,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         renderLeadPendingDocs();
       });
     });
+    try { renderLeadDocSlots(); } catch (eS) {}
   }
   function hsdbPullDocCounts() {
     if (!hsdbHasSession()) return;
@@ -21438,6 +21556,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   function wireStaff() {
+    /* 2026-12-17 · ② 계약 접수 원터치 서류 슬롯 (한 번만 연결) */
+    try { wireLeadDocSlots(); } catch (eDS) {}
     Array.prototype.forEach.call(document.querySelectorAll("[data-staff-view]"), function (b) {
       b.addEventListener("click", function () { setStaffView(b.getAttribute("data-staff-view"), { scroll: true }); });
     });
@@ -27266,6 +27386,17 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (flow) flow.hidden = staff;
     var pills = document.querySelector("#partnerBoard .staff-pills");
     if (pills) pills.hidden = staff;
+    /* 2026-12-17 · 파트너 직원은 탭 없이 허용된 칸만 이어서 보고, 대표는 3탭으로 봅니다 */
+    var tabs = $("partnerTabs");
+    if (tabs) tabs.hidden = !!staff;
+    if (staff) {
+      Object.keys(PARTNER_TAB_PANEL).forEach(function (k) {
+        var p = $(PARTNER_TAB_PANEL[k]);
+        if (p) p.hidden = false;
+      });
+    } else {
+      try { setPartnerTab(PARTNER_TAB); } catch (ePT) {}
+    }
     if ($("partnerStaffNote")) {
       $("partnerStaffNote").hidden = !staff;
       if (staff) {
@@ -27452,8 +27583,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   /* 지금 어느 단계에 서 있는지 (①=0 … ⑦=6) */
   function partnerStageIndex(l) {
-    var pg = (l && l.progress && typeof l.progress === "object") ? l.progress : {};
-    for (var i = 1; i <= 7; i++) { if (!pg["s" + i]) return i - 1; }
+    /* 2026-12-17 · 단계는 lead.progressStages[s1..s7].done 에 저장됩니다(예전엔 lead.progress 를 읽어 전부 0으로 나왔음) */
+    for (var i = 1; i <= 7; i++) { if (!stageDone(l, "s" + i)) return i - 1; }
     return 6;
   }
 
@@ -27504,6 +27635,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   /* 배지·카드에서 부르면 그 조건만 보여 주고 목록으로 이동합니다 */
   function partnerJump(mode) {
     PARTNER_FILTER_MODE = mode || "all";
+    try { setPartnerTab("leads"); } catch (eT2) {}
     try { renderPartnerBoard(); } catch (eJ) {}
     /* 2026-12-14 · 카드 한 장이 아니라 '내 건물 목록의 시작점'을 머리말 바로 아래로 */
     try { hsScrollToStart($("partnerLeadList"), 8); }
@@ -27514,6 +27646,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function renderPartnerBoard() {
     var ag = currentAgency();
+    try { wirePartnerTabs(); } catch (eWT) {}
     renderPartnerSettleDock();
     try { wirePartnerStaff(); } catch (eWS) {}
     if (!ag && !HSDB.master) {
@@ -27569,27 +27702,49 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var nowMs = Date.now();
       var urgent = [], stale = [], noDate = [];
       list.forEach(function (l) {
-        var pg = (l && l.progress && typeof l.progress === "object") ? l.progress : {};
-        if (pg.s7 || l.status === "opened" || l.status === "cancelled") return;
-        var sDate = String(l.scheduledDate || "").trim();
-        if (!sDate && l.memo) {
-          var mD = String(l.memo).match(/\[개통예정:(\d{4}-\d{2}-\d{2})\]/);
-          if (mD) sDate = mD[1];
-        }
-        if (sDate && !pg.s6) {
+        if (stageDone(l, "s7") || l.status === "opened" || l.status === "settled" || l.status === "cancelled") return;
+        var s6 = stageDone(l, "s6");
+        var sDate = leadScheduledDateOf(l);
+        if (sDate && !s6) {
           var diffDays = Math.ceil((new Date(sDate + "T00:00:00").getTime() - nowMs) / 86400000);
           if (diffDays <= 3) urgent.push({ l: l, days: diffDays, date: sDate });
         }
-        if ((pg.s4 || pg.s5) && !sDate) noDate.push({ l: l });
+        if ((stageDone(l, "s4") || stageDone(l, "s5")) && !sDate) noDate.push({ l: l });
         var atStr = String(l.at || "").slice(0, 10);
         if (/^\d{4}-\d{2}-\d{2}$/.test(atStr)) {
           var ageDays = Math.floor((nowMs - new Date(atStr + "T00:00:00").getTime()) / 86400000);
-          if (ageDays >= 3 && !pg.s6) stale.push({ l: l, age: ageDays });
+          if (ageDays >= 3 && !s6) stale.push({ l: l, age: ageDays });
         }
       });
       return { urgent: urgent, stale: stale, noDate: noDate };
     })();
     PARTNER_LAST_BUCKETS = { urgent: PBUCKETS.urgent, stale: PBUCKETS.stale, noDate: PBUCKETS.noDate };
+    /* 2026-12-17 · ① 탭 맨 위 빨간 알림 — 공사 단계인데 개통 예정일이 빈 건 */
+    (function () {
+      var boxEl = $("partnerDateAlert");
+      var tabsEl = $("partnerTabs");
+      if (tabsEl) tabsEl.hidden = !!partnerStaffOn();
+      try { updatePartnerTabs(list, t); } catch (eUT) {}
+      if (!boxEl) return;
+      var nd = PBUCKETS.noDate;
+      if (!nd.length) { boxEl.hidden = true; boxEl.innerHTML = ""; return; }
+      boxEl.hidden = false;
+      boxEl.innerHTML = '<b>📅 개통 예정일 미입력 ' + nd.length + '건</b>' +
+        '<span>공사에 들어간 건인데 개통 예정일이 비어 있습니다. 개통 3~4일 전까지 넣어야 세입자 안내문을 미리 붙일 수 있습니다.</span>' +
+        '<button type="button" class="btn btn-sm" data-pbn="nodate" style="border:1.5px solid #F04438;background:#fff;color:#B42318;font-weight:900">일정 미입력만 보기</button>' +
+        '<div class="pt-alert-names">' + nd.slice(0, 6).map(function (x) {
+          return '<button type="button" class="btn btn-outline btn-sm" data-bn-jump="' + esc(x.l.id) + '" style="border-color:#FCA5A5;color:#B42318">📅 ' + esc(x.l.customerName || "미상") + " · 예정일 없음</button>";
+        }).join("") + (nd.length > 6 ? '<span class="pt-alert-more">외 ' + (nd.length - 6) + '건</span>' : "") + "</div>";
+      Array.prototype.forEach.call(boxEl.querySelectorAll("[data-pbn]"), function (b) {
+        b.addEventListener("click", function () { partnerJump(b.getAttribute("data-pbn")); });
+      });
+      Array.prototype.forEach.call(boxEl.querySelectorAll("[data-bn-jump]"), function (b) {
+        b.addEventListener("click", function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          partnerJumpToLead(b.getAttribute("data-bn-jump"));
+        });
+      });
+    })();
     var bottleneckHtml = (function () {
       var urgent = PBUCKETS.urgent, stale = PBUCKETS.stale, noDate = PBUCKETS.noDate;
       var totalAlert = urgent.length + stale.length + noDate.length;
@@ -27690,6 +27845,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         '<div class="ag-card-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + esc(statusLabel(l.status)) + '</span>' +
           '<span class="when">' + esc(l.at) + "</span></div>" +
+        hsStageFlowHtml(l) +
         '<p class="ag-meta">' + (l.carrier ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span> · " : "") +
           esc(l.detail || "") + " · 월 " + fmt(l.monthly) + "원<br>" + esc(l.customerPhone || "") +
           (l.installedAt ? " · 개통일 " + esc(l.installedAt) : "") + "</p>" +
@@ -27929,6 +28085,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     opts = opts || {};
     var el = (typeof target === "string") ? $(target) : target;
     if (!el) return false;
+    /* 2026-12-17 · 파트너 보드 3탭 — 숨어 있는 탭의 자리로 가면 그 탭을 먼저 엽니다 */
+    if (MODE === "agency") { try { partnerShowSection(el); } catch (ePT) {} }
     var focus = el;
     if (opts.firstSelector) {
       try { focus = el.querySelector(opts.firstSelector) || el; } catch (eS) { focus = el; }
@@ -27937,6 +28095,213 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     try { hsScrollToStart(focus, 14); } catch (e1) { return false; }
     if (opts.flash !== false) boardFlash(el);
+    return true;
+  }
+
+  /* ============================================================
+     2026-12-17 · 파트너(상부점) 보드 3탭 · 개통일 미입력 알림
+     · 협력점 업무 탭 단일화(staffTabGo) · 6단계 진행바 · 원터치 서류 슬롯
+     ============================================================ */
+  var PARTNER_TAB = "leads";
+  var PARTNER_TAB_PANEL = { leads: "partnerTabLeads", settle: "partnerTabSettle", fee: "partnerTabFee" };
+
+  function setPartnerTab(v, opts) {
+    opts = opts || {};
+    if (["leads", "settle", "fee"].indexOf(v) < 0) v = "leads";
+    PARTNER_TAB = v;
+    Object.keys(PARTNER_TAB_PANEL).forEach(function (k) {
+      var p = $(PARTNER_TAB_PANEL[k]);
+      if (p) p.hidden = (k !== v);
+    });
+    var bar = $("partnerTabs");
+    if (bar) {
+      Array.prototype.forEach.call(bar.querySelectorAll("[data-ptab]"), function (b) {
+        var on = b.getAttribute("data-ptab") === v;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        if (b.classList) b.classList.toggle("is-on", on);
+      });
+    }
+    if (opts.scroll) {
+      try { hsSyncHeadVar(); } catch (eS) {}
+      try { hsScrollToStart(bar || $(PARTNER_TAB_PANEL[v]), 8); } catch (e) {}
+    }
+    return true;
+  }
+
+  /* 보드 안의 요소가 숨어 있는 탭에 있으면 그 탭을 먼저 엽니다 */
+  function partnerShowSection(el) {
+    var n = el;
+    while (n && n !== document.body) {
+      if (n.getAttribute && n.getAttribute("data-ptab-panel")) {
+        setPartnerTab(n.getAttribute("data-ptab-panel"));
+        return true;
+      }
+      n = n.parentNode;
+    }
+    return false;
+  }
+
+  function partnerJumpToLead(id) {
+    if (!id) return false;
+    setPartnerTab("leads");
+    function pick() {
+      var found = null;
+      Array.prototype.forEach.call(document.querySelectorAll("#partnerLeadList [data-ag-card]"), function (c) {
+        if (!found && c.getAttribute("data-ag-card") === id) found = c;
+      });
+      return found;
+    }
+    var card = pick();
+    if (!card) {
+      try { PARTNER_FILTER_MODE = "all"; renderPartnerBoard(); } catch (eR) {}
+      card = pick();
+    }
+    if (!card) { toast("목록에서 해당 개소를 찾지 못했습니다"); return false; }
+    try { card.classList.add("is-open"); } catch (eO) {}
+    try { hsScrollToStart(card, 12); } catch (eS) { try { card.scrollIntoView(); } catch (eS2) {} }
+    try { boardFlash(card); } catch (eF) {}
+    return true;
+  }
+
+  var PARTNER_TABS_WIRED = false;
+  function wirePartnerTabs() {
+    if (PARTNER_TABS_WIRED) return false;
+    var bar = $("partnerTabs");
+    var board = $("partnerBoard");
+    if (!bar || !board) return false;
+    PARTNER_TABS_WIRED = true;
+    Array.prototype.forEach.call(bar.querySelectorAll("[data-ptab]"), function (b) {
+      b.addEventListener("click", function () { setPartnerTab(b.getAttribute("data-ptab"), { scroll: true }); });
+    });
+    /* 순서 가이드·배지의 #앵커 링크 — 숨은 탭이면 탭을 먼저 열고 그 자리로 내립니다 */
+    board.addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== board && !(t.tagName === "A" && t.getAttribute("href"))) t = t.parentNode;
+      if (!t || t === board) return;
+      var href = String(t.getAttribute("href") || "");
+      if (href.charAt(0) !== "#" || href.length < 2) return;
+      var target = $(href.slice(1));
+      if (!target) return;
+      if (ev.preventDefault) ev.preventDefault();
+      try { partnerShowSection(target); } catch (eP) {}
+      try { hsScrollToStart(target, 10); } catch (eS) { try { target.scrollIntoView(); } catch (eS2) {} }
+      try { boardFlash(target); } catch (eF) {}
+    });
+    /* 병목·예정일 버튼 — 그 개소 카드로 바로 */
+    board.addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== board && !(t.getAttribute && t.getAttribute("data-bn-jump"))) t = t.parentNode;
+      if (!t || t === board) return;
+      var id = t.getAttribute("data-bn-jump");
+      if (!id) return;
+      if (ev.preventDefault) ev.preventDefault();
+      partnerJumpToLead(id);
+    });
+    return true;
+  }
+
+  /* 탭 배지 — ① 맡은 건 · ② 정산·입금 대기 · ③ 단가표 줄 수 */
+  function updatePartnerTabs(list, t) {
+    var n1 = $("ptNLeads"), n2 = $("ptNSettle"), n3 = $("ptNFee");
+    var rows = (list || []).filter(function (l) { return l.status !== "cancelled"; });
+    if (n1) n1.textContent = rows.length ? (rows.length + "건") : "";
+    if (n2) {
+      var wait = 0;
+      rows.forEach(function (l) {
+        var opened = !!(l.status === "opened" || l.status === "settled" || stageDone(l, "s7"));
+        if (!opened) return;
+        var paid = false;
+        try { paid = !!(l.status === "settled" || upstreamPaidOf(l)); } catch (eP) { paid = (l.status === "settled"); }
+        if (!paid) wait++;
+      });
+      n2.textContent = wait ? (wait + "건") : "";
+    }
+    if (n3) n3.textContent = "";
+  }
+
+  /* 6단계 진행바 — 서류 → 품의 → 공사 → 개통 → 정산 → 입금 (파트너 카드·협력점 카드 공통) */
+  function hsStageFlowHtml(l) {
+    if (!l || l.status === "cancelled") return "";
+    var opened = !!(stageDone(l, "s7") || l.status === "opened" || l.status === "settled");
+    var docs = !!(stageDone(l, "s1") || stageDone(l, "s2") || stageDone(l, "s3") || stageDone(l, "s4") || stageDone(l, "s5") || stageDone(l, "s6") || opened || l.docCount || l.upstreamDocCount);
+    var voted = !!(stageDone(l, "s3") || stageDone(l, "s4") || stageDone(l, "s5") || stageDone(l, "s6") || opened);
+    var built = !!(stageDone(l, "s5") || stageDone(l, "s6") || opened);
+    var billed = false;
+    try { billed = !!(l.partnerBillReq || l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId))); } catch (eB) { billed = !!(l.partnerBillReq || l.upstreamBillIssued); }
+    var paid = false;
+    try { paid = !!(l.status === "settled" || upstreamPaidOf(l)); } catch (eP) { paid = (l.status === "settled"); }
+    var steps = [
+      ["서류", docs], ["품의", voted], ["공사", built],
+      ["개통", opened], ["정산", billed], ["입금", paid]
+    ];
+    var nowIdx = -1;
+    for (var i = 0; i < steps.length; i++) { if (!steps[i][1]) { nowIdx = i; break; } }
+    var labels = steps.map(function (s, i) { return s[0] + (s[1] ? "✓" : (i === nowIdx ? "•" : "")); }).join(" ");
+    return '<div class="hsflow" role="img" aria-label="진행: ' + esc(labels) + '" title="서류 → 품의 → 공사 → 개통 → 정산 → 입금">' +
+      steps.map(function (s, i) {
+        var cls = s[1] ? "done" : (i === nowIdx ? "now" : "wait");
+        return '<span class="hsflow-step ' + cls + '"><i aria-hidden="true"></i>' + esc(s[0]) + "</span>";
+      }).join("") + "</div>";
+  }
+
+  /* 협력점 업무 탭을 직접 바꿉니다(맨 위 고정 탭 바 하나로만 전환) */
+  function staffTabGo(tab) {
+    var t = (tab === "ledger" || tab === "rep" || tab === "notice") ? tab : "lead";
+    STAFF_TAB = t;
+    if (MODE === "sales") STAFF_VIEW = staffViewOfTab(t);
+    try { renderStaff(); } catch (e) {}
+    return true;
+  }
+
+  /* ② 계약 접수 · 원터치 서류 슬롯 5종 */
+  var LEAD_DOC_SLOTS = [
+    { key: "mailbox", kind: "우편함 사진", kinds: ["우편함 사진"] },
+    { key: "terminal", kind: "단자함 내·외 사진", kinds: ["단자함 내·외 사진"] },
+    { key: "address", kind: "건물 도로명주소 사진", kinds: ["건물 도로명주소 사진"] },
+    { key: "front", kind: "건물 전경 사진", kinds: ["건물 전경 사진"] },
+    { key: "papers", kind: "가입신청서·계약서", kinds: ["가입신청서·계약서", "신분증 사본", "사업자등록증", "통장·카드 사본", "공동명의 위임장·인감·본인서명사실확인서"] }
+  ];
+
+  function renderLeadDocSlots() {
+    var box = $("leadDocSlots");
+    if (!box) return 0;
+    LEAD_DOC_SLOTS.forEach(function (s) {
+      var btn = box.querySelector('[data-doc-slot="' + s.key + '"]');
+      if (!btn) return;
+      var n = 0;
+      (LEAD_PENDING_DOCS || []).forEach(function (d) { if (s.kinds.indexOf(String(d.docKind || "")) >= 0) n++; });
+      btn.setAttribute("data-done", n ? "1" : "0");
+      var badge = btn.querySelector(".ds-badge");
+      if (badge) badge.textContent = n ? ("✓" + n) : "0";
+      var cnt = btn.querySelector(".ds-count");
+      if (cnt) cnt.textContent = n ? (n + "장 담김") : "눌러서 찍기";
+    });
+    return 1;
+  }
+
+  function leadDocSlotPick(key) {
+    var s = null;
+    LEAD_DOC_SLOTS.forEach(function (x) { if (x.key === key) s = x; });
+    if (!s) return false;
+    var sel = $("leadDocKind");
+    if (sel) {
+      var has = false;
+      Array.prototype.forEach.call(sel.options, function (o) { if (o.value === s.kind) has = true; });
+      if (!has) { var op = document.createElement("option"); op.value = s.kind; op.textContent = s.kind; sel.appendChild(op); }
+      try { sel.value = s.kind; } catch (eV) {}
+    }
+    var inp = $("leadDocFiles");
+    if (inp) { try { inp.value = ""; } catch (eC) {} try { inp.click(); } catch (eK) {} }
+    return true;
+  }
+
+  function wireLeadDocSlots() {
+    var box = $("leadDocSlots");
+    if (!box) return false;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-doc-slot]"), function (b) {
+      b.addEventListener("click", function () { leadDocSlotPick(b.getAttribute("data-doc-slot")); });
+    });
+    try { renderLeadDocSlots(); } catch (e) {}
     return true;
   }
 
@@ -28167,8 +28532,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       b.addEventListener("click", function () {
         var tab = b.getAttribute("data-flow-staff");
         if (MODE === "sales") { setStaffView(staffViewOfTab(tab), { scroll: true }); return; }
-        var btn = document.querySelector('[data-staff-tab="' + tab + '"]');
-        if (btn) btn.click();
+        staffTabGo(tab);
+        if (STAFF_TAB_SCROLL) STAFF_TAB_SCROLL(tab);
       });
     });
 
@@ -30882,7 +31247,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T17:05:00+09:00";
+  var BUILD_VERSION = "2026-12-17T19:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
