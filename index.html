@@ -6020,6 +6020,96 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   .hero .hero-promo .promo-title{font-size:clamp(24px,2.1vw,29px);white-space:nowrap}
   .hero .hero-promo .promo-desc{font-size:13.5px}
 }
+
+/* ============================================================
+   2026-12-17 · 상단 메뉴 — PC에 '구내 랜공사 · 칼럼' 연결 / 모바일 햄버거 드로어
+   · PC(1120px~): 7개 메뉴가 한 줄에 들어가도록 라벨(통신사 · FAQ)·간격만 정리
+   · 모바일(~1119.98px): 헤더 왼쪽 [메뉴] 버튼 → 화면을 덮는 드로어(터치 56px 이상)
+   · 요금·계산기·차트·보드·색은 건드리지 않습니다.
+   ============================================================ */
+@media (min-width:1120px){
+  .topbar-in .nav{gap:2px;align-items:center}
+  .topbar-in .nav a{padding:8px 5px;font-size:13.5px;white-space:nowrap}
+}
+
+/* ---------- 모바일 메뉴 버튼 ---------- */
+.navtoggle{
+  display:none;align-items:center;justify-content:center;gap:6px;
+  height:44px;min-width:44px;padding:0 12px 0 10px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1;
+  cursor:pointer;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.navtoggle .nt-ico{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+.navtoggle:hover{background:var(--surface-soft)}
+.navtoggle:active{background:var(--surface-soft);border-color:var(--ink-2)}
+@media (max-width:1119.98px){ .navtoggle{display:inline-flex} }
+body.is-work-mode .navtoggle{display:none !important}
+
+/* ---------- 모바일 메뉴 드로어 ---------- */
+.mn-backdrop{
+  position:fixed;inset:0;z-index:110;background:rgba(7,11,20,.55);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .22s ease,visibility 0s linear .22s;
+}
+.mn-sheet{
+  position:fixed;top:0;left:0;bottom:0;z-index:111;
+  width:min(86vw,342px);max-width:100%;
+  display:flex;flex-direction:column;
+  background:var(--surface);color:var(--ink);
+  border-radius:0 22px 22px 0;
+  box-shadow:24px 0 70px -30px rgba(0,0,0,.65);
+  transform:translateX(-104%);visibility:hidden;
+  transition:transform .27s cubic-bezier(.2,.75,.25,1),visibility 0s linear .27s;
+  will-change:transform;overflow:hidden;
+}
+body.mn-open .mn-backdrop{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+body.mn-open .mn-sheet{transform:translateX(0);visibility:visible;transition-delay:0s}
+body.mn-open{overflow:hidden}
+@media (min-width:1120px){ .mn-backdrop,.mn-sheet{display:none !important} }
+body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !important}
+
+.mn-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex:0 0 auto;padding:16px 14px 16px 18px;
+  background:linear-gradient(135deg,#0B1220 0%,#13213B 62%,#1B2C4D 100%);
+  color:#F3F5F9;
+}
+.mn-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mn-brand .brand-mark{width:38px;height:38px;border-radius:11px;color:#F3F5F9}
+.mn-brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.mn-brand-txt strong{font-family:var(--font-display);font-size:21px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.mn-brand-txt small{font-size:11px;color:#A9B7D0;letter-spacing:.01em;white-space:nowrap;margin-top:2px}
+.mn-close{
+  flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.mn-close:hover{background:rgba(255,255,255,.16)}
+.mn-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+.mn-links{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.mn-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:56px;padding:9px 10px 9px 14px;border-radius:13px;
+  background:var(--surface-soft);text-decoration:none;color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .15s ease;
+}
+.mn-links a:hover,.mn-links a:active{background:var(--brand-soft)}
+.mn-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mn-t{font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
+.mn-d{font-size:12px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn-arrow{flex:0 0 auto;width:18px;height:18px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.mn-foot{flex:0 0 auto;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.mn-call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:-.02em;box-shadow:0 12px 24px -14px rgba(229,70,26,.9)}
+.mn-call .ic{width:18px;height:18px}
+.mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -6091,12 +6181,18 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
     <div class="tb-side tb-left">
+      <button type="button" class="navtoggle" id="navToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기">
+        <svg class="nt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+        <span>메뉴</span>
+      </button>
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#overview">서비스</a>
-        <a href="#carriers">취급 통신사</a>
+        <a href="#carriers">통신사</a>
         <a href="#quote">요금 계산</a>
+        <a href="./network-cabling.html">구내 랜공사</a>
+        <a href="./tips.html">칼럼</a>
         <a href="#process">진행 절차</a>
-        <a href="#faq">자주 묻는 질문</a>
+        <a href="#faq" aria-label="자주 묻는 질문">FAQ</a>
       </nav>
     </div>
     <a class="brand" href="#top" aria-label="견적왕, 맨 위로">
@@ -6136,6 +6232,33 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     </div>
   </div>
 </header>
+
+<!-- ===== 2026-12-17 · 모바일 메뉴 드로어 (고객 화면 전용 · 1119.98px 이하에서만 보임) ===== -->
+<div class="mn-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+<aside class="mn-sheet" id="mobileNav" role="dialog" aria-modal="true" aria-label="주요 메뉴" aria-hidden="true">
+  <div class="mn-head">
+    <span class="mn-brand">
+      <span class="brand-mark"><svg class="gw-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="gw-g" fill="#C99A3E" fill-rule="evenodd" d="M16.00 23.52 12.99 28.12 32.06 55.78 32.06 49.56 17.24 28.12 18.86 25.49ZM40.85 22.37 40.30 22.25 23.52 33.71 25.37 36.57 42.36 25.23 42.47 24.68ZM64.00 6.28 46.67 17.97 48.72 20.83 58.01 14.61 50.46 40.42 37.03 31.28 36.60 31.28 33.82 33.24 52.46 46.06ZM32.06 0.14 20.17 17.39 22.83 19.44 23.26 19.21 32.06 6.37Z"/><path class="gw-k" fill="currentColor" fill-rule="evenodd" d="M39.23 39.26 32.09 49.56 32.09 55.78 42.13 41.32ZM0.03 6.16 11.69 46.06 19.44 40.65 17.48 37.87 13.54 40.39 6.13 14.61 26.99 28.82 27.54 28.82 30.44 26.76ZM32.09 0.03 32.20 6.60 46.90 27.92 43.31 33.13 46.18 35.30 51.15 27.92Z"/></svg><svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-wifi"/></svg></span>
+      <span class="mn-brand-txt"><strong>견적왕</strong><small>다회선 · 기업용 인터넷</small></span>
+    </span>
+    <button type="button" class="mn-close" id="mobileNavClose" aria-label="메뉴 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mn-links" aria-label="모바일 주요 메뉴">
+    <a href="#overview"><span class="mn-tx"><span class="mn-t">서비스</span><span class="mn-d">다회선 · 소호 · 기업 인터넷</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="#carriers"><span class="mn-tx"><span class="mn-t">취급 통신사</span><span class="mn-d">LG U+ · KT · SKB · 스카이라이프 · 헬로비전</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="#quote"><span class="mn-tx"><span class="mn-t">요금 계산</span><span class="mn-d">모든 통신사 요금 한눈에 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="#faq"><span class="mn-tx"><span class="mn-t">자주 묻는 질문</span><span class="mn-d">설치 지역 · 통신사 · 비용 · 서류</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+  </nav>
+  <div class="mn-foot">
+    <a class="mn-call" href="tel:1833-8859"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>1833-8859 전화 상담</span></a>
+    <p>상담 가능 시간 10:00~21:00 · 전국 설치</p>
+  </div>
+</aside>
 
 <!-- ===== 실제 지급완료 12시간 롤링 티커 (실제 정산·지급완료 건만 · 0건이면 숨김) ===== -->
 <div class="live-ticker" id="settledTicker" hidden aria-label="실제 지급완료 최근 12시간">
@@ -30756,7 +30879,7 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-17T15:15:00+09:00";
+  var BUILD_VERSION = "2026-12-17T16:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -41136,6 +41259,56 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === "I" || k === "J" || k === "C")) { e.preventDefault(); }
     });
   })();
+</script>
+
+<script>
+/* 2026-12-17 · 모바일 메뉴 드로어 (고객 화면 전용 · 폭 1119.98px 이하) */
+(function () {
+  var toggle = document.getElementById("navToggle"),
+      sheet = document.getElementById("mobileNav"),
+      back = document.getElementById("mobileNavBackdrop"),
+      closeBtn = document.getElementById("mobileNavClose");
+  if (!toggle || !sheet || !back) return;
+  var lastFocus = null;
+  var mq = window.matchMedia ? window.matchMedia("(min-width:1120px)") : null;
+  function isOpen() { return document.body.classList.contains("mn-open"); }
+  function open() {
+    if (isOpen()) return;
+    lastFocus = document.activeElement;
+    document.body.classList.add("mn-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "메뉴 닫기");
+    sheet.setAttribute("aria-hidden", "false");
+    back.setAttribute("aria-hidden", "false");
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (_) {} } }
+  }
+  function close(refocus) {
+    if (!isOpen()) return;
+    document.body.classList.remove("mn-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "메뉴 열기");
+    sheet.setAttribute("aria-hidden", "true");
+    back.setAttribute("aria-hidden", "true");
+    if (refocus !== false) {
+      var t = (lastFocus && lastFocus.focus) ? lastFocus : toggle;
+      try { t.focus({ preventScroll: true }); } catch (e) { try { t.focus(); } catch (_) {} }
+    }
+  }
+  toggle.addEventListener("click", function () { if (isOpen()) close(); else open(); });
+  back.addEventListener("click", function () { close(); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { close(); });
+  sheet.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { close(false); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen()) close();
+  });
+  if (mq) {
+    var onChange = function () { if (mq.matches) close(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+})();
 </script>
 </body>
 </html>
