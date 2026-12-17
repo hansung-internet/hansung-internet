@@ -6532,7 +6532,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   <!-- 마스터 계정 전용 — 본사·협력점(하부)·파트너(상부) 화면을 오가며 확인합니다. 다른 계정에는 절대 보이지 않습니다. -->
   <div class="master-bar" id="masterBar" hidden aria-label="마스터 계정 화면 전환">
     <div class="wrap master-bar-in">
-      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">온라인 · 한성정보통신 이한성</span><span class="mb-sub">마스터</span></span>
+      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">온라인 · 한성정보통신 이한성 대표</span><span class="mb-sub">마스터</span></span>
       <div class="mb-group" role="group" aria-label="본사·협력점·파트너 화면 전환">
         <button type="button" class="mb-btn" data-master-mode="admin" aria-pressed="false">본사</button>
         <button type="button" class="mb-btn" data-master-mode="sales" aria-pressed="false">협력점</button>
@@ -14003,7 +14003,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (document.body && document.body.classList) document.body.classList.toggle("master-on", on);
     if (!on) return;
     /* 2026-12-18 · 상단 왼쪽 '온라인 · 업체명 이름' */
-    if ($("masterBarWho")) $("masterBarWho").textContent = "온라인 · 한성정보통신 이한성";
+    if ($("masterBarWho")) $("masterBarWho").textContent = "온라인 · 한성정보통신 이한성 대표";
     Array.prototype.forEach.call(bar.querySelectorAll("[data-master-mode]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-master-mode") === MODE ? "true" : "false");
     });
@@ -14273,7 +14273,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var out = { company: "", person: "", role: "" };
     try {
       if (HSDB.master) {
-        out.company = "한성정보통신"; out.person = "이한성"; out.role = "마스터";
+        out.company = "한성정보통신"; out.person = "이한성 대표"; out.role = "대표(마스터)";
         return out;
       }
       if (m === "admin") {
@@ -14321,7 +14321,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function modeBarRoleText(m) {
     var p = whoParts(m);
-    if (!p.role || p.role === "마스터") return "";
+    if (!p.role || p.role === "마스터" || p.role === "대표(마스터)") return "";
     return "(" + p.role + ")";
   }
 
@@ -32787,7 +32787,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T02:15:00+09:00";
+  var BUILD_VERSION = "2026-12-18T02:35:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
