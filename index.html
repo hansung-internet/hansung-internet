@@ -22058,6 +22058,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (!ta) return;
     ta.value = String(t || "");
     ta.hidden = false;
+    try { ta.focus(); ta.select(); } catch (e) {}
   }
   function aplIssue() {
     var btn = $("adminPhotoIssue");
