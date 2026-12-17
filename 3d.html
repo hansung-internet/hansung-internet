@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>3D 건물 미리보기 · 견적왕 | 원룸·호텔·사무실 인터넷·TV 설치 위치</title>
+<link rel="canonical" href="https://18338859.co.kr/3d.html">
+<link rel="icon" href="./favicon.png">
+<meta name="robots" content="index,follow">
+<meta name="description" content="원룸·고시원·호텔·모텔·사무실 건물을 3D로 돌려보고, 인터넷·TV·CCTV·와이파이가 어디에 들어가는지 한눈에 확인한 뒤 그대로 무료 실사 상담을 신청하는 견적왕 화면.">
+<meta property="og:title" content="3D 건물 미리보기 · 견적왕">
+<meta property="og:description" content="건물을 돌려보고 인터넷·TV·CCTV가 들어가는 자리를 눈으로 확인한 뒤, 담은 구성 그대로 무료 실사 상담을 신청하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://18338859.co.kr/3d.html">
+<style>
+  /* ============================================================
+     3D 건물 미리보기 — 견적왕 (독립 샘플)
+     ============================================================ */
+  :root{
+    --bg:#04070E;
+    --navy:#060B16;
+    --panel:rgba(11,18,32,.82);
+    --line:rgba(122,170,228,.13);
+    --line-2:rgba(122,170,228,.24);
+    --ink:#EAF2FF;
+    --ink-2:#A2B4CC;
+    --ink-3:#6E819C;
+    --cyan:#38BDF8;
+    --cyan-2:#8AD9FF;
+    --orange:#FF5A2C;
+    --orange-2:#FF8A3D;
+    --ok:#34D399;
+    --gold:#F4C57E;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --r-lg:22px;
+    --shadow:0 40px 90px -50px #000, 0 10px 30px -20px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 620px at 10% -12%, rgba(56,189,248,.14), transparent 60%),
+      radial-gradient(900px 520px at 94% 4%, rgba(255,90,44,.11), transparent 62%),
+      radial-gradient(800px 700px at 50% 118%, rgba(56,189,248,.08), transparent 60%),
+      linear-gradient(180deg,#050810,#04060C 60%,#03050A);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:14px;line-height:1.5;letter-spacing:-.01em;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(122,170,228,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122,170,228,.045) 1px, transparent 1px);
+    background-size:64px 64px, 64px 64px;
+    mask-image:radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image:radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 78%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1620px;margin:0 auto;padding:20px}
+
+  /* ---------- 프레임 ---------- */
+  .frame{
+    display:flex;flex-direction:column;
+    min-height:calc(100vh - 40px);
+    border:1px solid var(--line-2);border-radius:26px;
+    background:linear-gradient(180deg, rgba(12,20,35,.86), rgba(6,11,21,.94));
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+    overflow:hidden;position:relative;
+  }
+  .frame::before{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:26px;
+    background:radial-gradient(900px 300px at 20% 0%, rgba(56,189,248,.10), transparent 70%);
+  }
+
+  /* ---------- 상단 ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 20px 13px;position:relative;z-index:3;
+    border-bottom:1px solid rgba(122,170,228,.09);
+    background:linear-gradient(180deg, rgba(9,15,27,.75), rgba(9,15,27,0));
+  }
+  /* 메인으로 돌아가는 길 */
+  .back{
+    display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+    height:32px;padding:0 12px 0 8px;border-radius:9px;
+    border:1px solid rgba(122,170,228,.28);background:rgba(122,170,228,.08);
+    color:#CFE6FA;font-size:12px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;white-space:nowrap;transition:.16s ease;
+  }
+  .back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .back:hover{color:#fff;border-color:rgba(122,170,228,.5);background:rgba(122,170,228,.15)}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .mark{
+    width:40px;height:40px;border-radius:13px;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg, rgba(56,189,248,.22), rgba(255,90,44,.18));
+    border:1px solid rgba(122,170,228,.34);
+    box-shadow:0 0 26px -6px rgba(56,189,248,.55), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .mark svg{display:block}
+  .brand-txt{min-width:0}
+  .brand-title{
+    font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#F4F9FF;
+    white-space:nowrap;text-shadow:0 0 20px rgba(56,189,248,.28);
+  }
+  .brand-title b{color:var(--gold);font-weight:800}
+  .brand-sub{
+    display:flex;align-items:center;gap:7px;
+    font-size:11.5px;color:var(--ink-2);letter-spacing:.01em;margin-top:2px;white-space:nowrap;
+  }
+  .brand-sub i{width:3px;height:3px;border-radius:50%;background:var(--ink-3);display:inline-block}
+  .top-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    height:27px;padding:0 10px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;
+    border:1px solid rgba(56,189,248,.32);color:#8AD9FF;background:rgba(56,189,248,.09);
+    white-space:nowrap;
+  }
+  .chip.dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 2.4s infinite}
+  .chip.sample{border-color:rgba(255,90,44,.4);color:#FFB59C;background:rgba(255,90,44,.1)}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .tel{
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:#DDE9FA;
+    letter-spacing:.04em;text-decoration:none;padding:5px 11px;border-radius:9px;
+    border:1px solid rgba(122,170,228,.2);background:rgba(122,170,228,.06);
+    white-space:nowrap;
+  }
+  .tel:hover{border-color:rgba(122,170,228,.4);color:#fff}
+
+  /* ---------- 업종 탭 ---------- */
+  .tabsbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:13px 20px 11px;position:relative;z-index:3;
+  }
+  .tabs{display:flex;gap:7px;padding:5px;border-radius:16px;
+    background:rgba(6,12,22,.72);border:1px solid rgba(122,170,228,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+  .tab{
+    display:flex;align-items:center;gap:9px;
+    padding:9px 15px 9px 11px;border-radius:12px;border:1px solid transparent;
+    background:transparent;color:#A9BCD4;font-family:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;letter-spacing:-.01em;transition:.18s ease;white-space:nowrap;
+  }
+  .tab .no{
+    width:21px;height:21px;border-radius:7px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:10.5px;font-weight:800;
+    background:rgba(122,170,228,.1);border:1px solid rgba(122,170,228,.18);color:#9FC3E6;
+  }
+  .tab .tx{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+  .tab .tx small{font-size:10px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+  .tab:hover{color:#E4F0FF;background:rgba(122,170,228,.07)}
+  .tab[aria-selected="true"]{
+    color:#fff;border-color:rgba(255,138,61,.4);
+    background:linear-gradient(180deg, rgba(255,90,44,.18), rgba(255,90,44,.07));
+    box-shadow:0 8px 24px -14px rgba(255,90,44,.9), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .tab[aria-selected="true"] .no{background:linear-gradient(145deg,#FF8A3D,#F0431B);border-color:rgba(255,214,198,.6);color:#fff}
+  .tab[aria-selected="true"] .tx small{color:#FFC7B2}
+  .tab-hint{font-size:11.5px;color:var(--ink-3);letter-spacing:.01em;display:flex;align-items:center;gap:7px}
+  .tab-hint b{color:#BBD4EE;font-weight:700}
+  .tab-hint .k{
+    display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;
+    font-size:10px;font-family:var(--mono);color:#9CC4E8;border:1px solid rgba(122,170,228,.22);background:rgba(122,170,228,.07);
+  }
+
+  /* ---------- 무대 ---------- */
+  .stage{
+    display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;
+    padding:0 20px 16px;position:relative;z-index:2;flex:1;min-height:0;
+  }
+  .viewer{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .viewer-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:2px 2px 10px;
+  }
+  .vic{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .vic-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .vic-name{font-size:19px;font-weight:800;letter-spacing:-.025em;color:#F6FAFF;line-height:1.15}
+  .vic-name span{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+  .vic-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--ink-2)}
+  .vic-meta em{
+    font-style:normal;padding:2.5px 7px;border-radius:6px;
+    border:1px solid rgba(122,170,228,.2);background:rgba(122,170,228,.06);color:#BCD4EA;
+    font-family:var(--mono);font-size:10px;letter-spacing:.02em;
+  }
+  .viewer-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+  /* 3D 무대 */
+  .stage3d{
+    position:relative;flex:1;min-height:480px;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(122,170,228,.18);
+    background:
+      radial-gradient(100% 90% at 50% -10%, #10243c 0%, #081525 42%, #040912 74%, #03060c 100%);
+    box-shadow:inset 0 0 90px -30px rgba(56,189,248,.35), 0 24px 60px -40px #000;
+    isolation:isolate;
+  }
+  .stage3d::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:
+      radial-gradient(76% 66% at 50% 46%, transparent 58%, rgba(3,6,12,.42) 100%),
+      linear-gradient(180deg, rgba(56,189,248,.07), transparent 22%);
+  }
+  .stage3d .grid{
+    position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(122,170,228,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122,170,228,.06) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(75% 70% at 50% 55%, #000 20%, transparent 78%);
+    -webkit-mask-image:radial-gradient(75% 70% at 50% 55%, #000 20%, transparent 78%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+
+  /* 핀 */
+  .pins{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+  .pin{
+    position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;border:0;background:none;
+    font-family:inherit;cursor:pointer;pointer-events:auto;will-change:transform;
+    transition:opacity .25s ease;
+  }
+  .pin .dot{
+    position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    display:grid;place-items:center;
+    color:#BEEBFF;background:rgba(7,15,27,.9);
+    border:1px solid rgba(56,189,248,.5);
+    box-shadow:0 0 0 4px rgba(56,189,248,.06), 0 8px 20px -8px #000, inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .18s ease, box-shadow .25s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .pin .dot svg{width:15px;height:15px;display:block}
+  .pin .pulse{
+    position:absolute;left:50%;top:50%;width:30px;height:30px;border-radius:50%;
+    transform:translate(-50%,-50%);border:1px solid rgba(56,189,248,.55);
+    opacity:0;animation:pinPulse 2.8s ease-out infinite;
+  }
+  @keyframes pinPulse{
+    0%{transform:translate(-50%,-50%) scale(.7);opacity:.55}
+    70%,100%{transform:translate(-50%,-50%) scale(2.35);opacity:0}
+  }
+  .pin .lbl{
+    position:absolute;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:700;letter-spacing:-.01em;color:#D3E6FA;
+    padding:4px 9px;border-radius:8px;white-space:nowrap;
+    background:rgba(6,13,24,.84);border:1px solid rgba(122,170,228,.18);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    transition:.2s ease;
+  }
+  .pin[data-side="r"] .lbl{left:calc(50% + 17px)}
+  .pin[data-side="l"] .lbl{right:calc(50% + 17px)}
+  .pin.flipL .lbl{left:calc(50% + 17px);right:auto}
+  .pin.flipR .lbl{right:calc(50% + 17px);left:auto}
+  .pin:hover .dot{background:rgba(14,30,50,.97);border-color:rgba(120,222,255,.95);box-shadow:0 0 0 5px rgba(56,189,248,.11),0 0 24px -4px rgba(56,189,248,.75)}
+  .pin:hover .lbl{color:#fff;border-color:rgba(122,170,228,.38);background:rgba(10,20,36,.95)}
+  .pin.sel .dot{
+    color:#fff;background:linear-gradient(145deg,#FF8A3D,#EE3D14);
+    border-color:rgba(255,224,210,.9);
+    box-shadow:0 0 0 6px rgba(255,90,44,.14), 0 0 30px -2px rgba(255,90,44,.9);
+    transform:translate(-50%,-50%) scale(1.12);
+  }
+  .pin.sel .lbl{
+    color:#fff;border-color:rgba(255,150,110,.55);background:rgba(38,16,10,.92);
+    box-shadow:0 8px 22px -12px rgba(255,90,44,.9);
+  }
+  .pin.sel .pulse{border-color:rgba(255,138,61,.6);animation-duration:2s}
+  .pin.dim{opacity:0;pointer-events:none}
+  .pins.compact .pin:not(.sel) .lbl{opacity:0;transform:translateY(-50%) scale(.96)}
+
+  /* 무대 위 컨트롤 */
+  .layer{position:absolute;z-index:6;display:flex;gap:6px;flex-wrap:wrap}
+  .layer.tl{left:12px;top:12px}
+  .layer.tr{right:12px;top:12px;justify-content:flex-end}
+  .layer.bl{left:12px;bottom:12px;right:12px;justify-content:center;pointer-events:none}
+  .mini{
+    display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 11px;border-radius:9px;
+    font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#C6DCF2;
+    background:rgba(7,14,26,.78);border:1px solid rgba(122,170,228,.22);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    cursor:pointer;transition:.16s ease;box-shadow:0 8px 20px -14px #000;white-space:nowrap;
+  }
+  .mini:hover{color:#fff;border-color:rgba(122,170,228,.44);background:rgba(11,22,38,.9)}
+  .mini svg{width:13px;height:13px;flex:0 0 auto}
+  .mini.on{
+    color:#0A1622;background:linear-gradient(145deg,#8FE4FF,#3FBDF8);border-color:rgba(200,244,255,.8);
+    box-shadow:0 0 22px -6px rgba(56,189,248,.9);
+  }
+  .mini.accent{
+    color:#FFF0E9;background:rgba(255,90,44,.16);border-color:rgba(255,138,61,.4);
+  }
+  .mini.accent.on{color:#fff;background:linear-gradient(145deg,#FF8A3D,#F0431B);border-color:rgba(255,205,185,.7);box-shadow:0 0 22px -6px rgba(255,90,44,.95)}
+
+  .floorbar{
+    pointer-events:auto;
+    display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px;
+    background:rgba(6,12,22,.8);border:1px solid rgba(122,170,228,.2);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 30px -20px #000;
+  }
+  .fbtn{
+    height:28px;min-width:42px;padding:0 10px;border-radius:8px;border:1px solid transparent;
+    background:transparent;color:#A8BFD6;font-family:inherit;font-size:11.5px;font-weight:800;
+    cursor:pointer;transition:.15s ease;white-space:nowrap;
+  }
+  .fbtn:hover{color:#EAF4FF;background:rgba(122,170,228,.1)}
+  .fbtn[aria-pressed="true"]{
+    color:#08131F;background:linear-gradient(145deg,#EAF7FF,#B9E4FF);
+    border-color:rgba(255,255,255,.6);box-shadow:0 0 18px -8px rgba(180,236,255,.9);
+  }
+  .fbtn.sep{min-width:0;padding:0 8px;color:#9FD8F5}
+  .fbtn.sep[aria-pressed="true"]{color:#fff;background:linear-gradient(145deg,#FF8A3D,#F0431B);border-color:rgba(255,205,185,.6)}
+
+  .hintbar{
+    position:absolute;left:12px;top:12px;z-index:6;
+    display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;
+    font-size:11px;color:#B9CDE2;background:rgba(6,12,22,.66);border:1px solid rgba(122,170,228,.16);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;
+    transition:opacity .6s ease;
+  }
+  .hintbar b{color:#E6F3FF;font-weight:700}
+  .hintbar i{width:1px;height:11px;background:rgba(122,170,228,.3);display:inline-block}
+  .hintbar.fade{opacity:0}
+  .legend3d{
+    position:absolute;right:12px;bottom:42px;z-index:6;
+    display:flex;align-items:center;gap:9px;padding:5px 9px;border-radius:8px;
+    background:rgba(5,12,22,.72);border:1px solid rgba(122,170,228,.18);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:9.5px;color:#B9CFE4;letter-spacing:-.01em;pointer-events:none;
+  }
+  .legend3d span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .legend3d i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c)}
+  .glbadge{
+    position:absolute;right:12px;bottom:13px;z-index:6;
+    display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:7px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#7FE0B0;
+    background:rgba(6,16,14,.7);border:1px solid rgba(52,211,153,.28);
+    backdrop-filter:blur(8px);pointer-events:none;
+  }
+  .glbadge i{width:5px;height:5px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:blink 2s infinite}
+
+  .loading{
+    position:absolute;inset:0;z-index:7;display:grid;place-items:center;
+    background:radial-gradient(60% 60% at 50% 45%, rgba(9,20,36,.9), rgba(3,6,12,.96));
+    transition:opacity .5s ease;font-size:12.5px;color:#A9C6E2;
+  }
+  .loading.hide{opacity:0;pointer-events:none}
+  .loading .box{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .spinner{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid rgba(122,170,228,.18);border-top-color:#57CDFF;border-right-color:rgba(255,138,61,.8);
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- 오른쪽 카드 ---------- */
+  .side{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .card{
+    border-radius:18px;border:1px solid rgba(122,170,228,.16);
+    background:linear-gradient(180deg, rgba(13,22,38,.9), rgba(7,13,24,.94));
+    box-shadow:0 20px 50px -40px #000, inset 0 1px 0 rgba(255,255,255,.05);
+    padding:16px;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg, transparent, rgba(56,189,248,.5), rgba(255,138,61,.4), transparent);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+  .floor-tag{
+    display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;
+    font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.06em;
+    color:#FFCBAF;background:rgba(255,90,44,.13);border:1px solid rgba(255,138,61,.28);
+  }
+  .card-kicker{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);
+  }
+  .pin-title{display:flex;align-items:center;gap:9px;margin:0 0 4px}
+  .pin-ic{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+    color:#9FE6FF;background:linear-gradient(145deg, rgba(56,189,248,.18), rgba(56,189,248,.05));
+    border:1px solid rgba(56,189,248,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .pin-ic svg{width:18px;height:18px}
+  .pin-title h2{font-size:17.5px;font-weight:800;letter-spacing:-.03em;margin:0;color:#F5FAFF;line-height:1.2}
+  .pin-sub{font-size:11.5px;color:#93A9C1;margin:0 0 12px;line-height:1.5}
+  .pts{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px}
+  .pts li{
+    position:relative;padding-left:15px;font-size:12.5px;color:#C6D8EA;line-height:1.55;
+  }
+  .pts li::before{
+    content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;
+    background:#5AC8FF;box-shadow:0 0 8px rgba(90,200,255,.9);
+  }
+  .pts li b{color:#F0F7FF;font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+  .tags span{
+    font-size:10.5px;font-weight:700;color:#AFD8F2;padding:3px 8px;border-radius:6px;
+    background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18);
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;height:42px;border-radius:11px;border:1px solid transparent;
+    font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+    transition:.18s ease;
+  }
+  .btn-primary{
+    color:#fff;background:linear-gradient(145deg,#FF8A3D,#EE4118);
+    border-color:rgba(255,196,170,.4);
+    box-shadow:0 14px 30px -16px rgba(255,90,44,.95), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{
+    color:#BFE5FA;background:rgba(56,189,248,.09);border-color:rgba(56,189,248,.32);
+  }
+  .btn-ghost:hover{background:rgba(56,189,248,.15);color:#fff}
+  .fine{font-size:10.5px;color:#7287A0;margin:9px 0 0;text-align:center;line-height:1.5}
+  .fine b{color:#9FB6CE;font-weight:700}
+
+  .basket-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .basket-head h3{margin:0;font-size:13px;font-weight:800;color:#E7F1FC;display:flex;align-items:center;gap:7px}
+  .basket-head h3 svg{width:15px;height:15px;color:#8FD9FF}
+  .count{
+    display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:7px;
+    font-family:var(--mono);font-size:11px;font-weight:800;
+    color:#08131F;background:linear-gradient(145deg,#B9E8FF,#5CC7F8);
+  }
+  .chips{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+  .chips li{
+    display:flex;align-items:center;gap:8px;font-size:12px;color:#D3E4F4;
+    padding:7px 9px;border-radius:9px;background:rgba(122,170,228,.06);
+    border:1px solid rgba(122,170,228,.14);
+  }
+  .chips li .fl{
+    font-family:var(--mono);font-size:9px;font-weight:800;color:#FFB59C;
+    padding:1px 5px;border-radius:4px;background:rgba(255,90,44,.14);border:1px solid rgba(255,138,61,.24);
+  }
+  .chips li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chips li button{
+    width:20px;height:20px;border-radius:5px;border:1px solid rgba(122,170,228,.2);
+    background:rgba(122,170,228,.06);color:#93AAC2;font-size:12px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;
+  }
+  .chips li button:hover{color:#fff;border-color:rgba(255,120,90,.5);background:rgba(255,90,44,.16)}
+  .empty{
+    font-size:11.5px;color:#71869E;padding:14px 10px;text-align:center;border-radius:10px;
+    border:1px dashed rgba(122,170,228,.2);background:rgba(6,12,22,.4);margin-bottom:10px;line-height:1.55;
+  }
+  .sum{font-size:11px;color:#8CA2BA;display:flex;gap:8px;align-items:center;margin-bottom:11px}
+  .sum b{color:#DCEBF8;font-family:var(--mono);font-size:11.5px}
+
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:10px 22px 14px;font-size:10.5px;color:#63788F;letter-spacing:.01em;
+  }
+  .foot span{display:flex;align-items:center;gap:6px}
+  .foot b{color:#9CB2C8;font-weight:700}
+  .foot i{width:3px;height:3px;border-radius:50%;background:#3A4C60;display:inline-block}
+
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:50;
+    padding:11px 18px;border-radius:11px;font-size:12.5px;font-weight:700;color:#0A1520;
+    background:linear-gradient(145deg,#EAF7FF,#A9DDF7);
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.9);opacity:0;pointer-events:none;
+    transition:.3s ease;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1180px){
+    .stage{grid-template-columns:minmax(0,1fr) 320px}
+  }
+  @media (max-width:980px){
+    .wrap{padding:12px}
+    .frame{min-height:calc(100vh - 24px);border-radius:20px}
+    .topbar{padding:12px 14px}
+    .brand-title{font-size:14px}
+    .chip.dot,.tab-hint{display:none}
+    .top-right{gap:6px}
+    .tabsbar{padding:10px 14px 8px}
+    .stage{grid-template-columns:1fr;gap:10px;padding:0 14px 14px}
+    .stage3d{min-height:0;height:clamp(360px,54vh,520px);flex:none}
+    .viewer-head{padding:0 0 8px}
+    .vic-name{font-size:17px}
+    .side{display:grid;grid-template-columns:1fr;gap:10px}
+    .card{padding:14px}
+    .foot{padding:8px 16px 12px}
+  }
+  @media (max-width:560px){
+    .topbar{gap:8px}
+    .brand{flex:1 1 auto;overflow:hidden}
+    .chip.sample{display:none}
+    .back{height:29px;padding:0 10px 0 6px;font-size:11px;gap:4px}
+    .back svg{width:13px;height:13px}
+    .brand-sub{display:none}
+    .brand-sub i{display:none}
+    .top-right{gap:5px;flex:0 0 auto}
+    .legend3d{display:none}
+    .brand{gap:9px}
+    .mark{width:34px;height:34px;border-radius:10px}
+    .brand-title{font-size:13px}
+    .brand-sub{font-size:10.5px}
+    .tel{font-size:11px;padding:4px 8px}
+    .chip{padding:0 8px;font-size:9.5px}    .tabs{gap:4px;padding:4px;border-radius:13px;width:100%}
+    .tab{flex:1;justify-content:center;padding:7px 6px;font-size:11.5px;gap:6px;border-radius:10px}
+    .tab .no{width:18px;height:18px;border-radius:6px;font-size:9.5px}
+    .tab .tx small{font-size:9px}
+    .tabsbar{gap:8px}
+    .stage3d{height:63vh;min-height:380px;max-height:560px}
+    .layer.tl{left:8px;top:8px}
+    .hintbar{left:8px;top:44px;max-width:calc(100% - 16px);overflow:hidden}
+    .layer.tr{right:8px;top:8px;left:auto;bottom:auto;justify-content:flex-end}
+    .layer.tr .mini{height:28px;padding:0 9px;font-size:10.5px}
+    .layer.bl{left:8px;right:8px;bottom:8px}
+    .fbtn{min-width:0;padding:0 8px;font-size:11px;height:26px}
+    .floorbar{gap:2px;padding:3px;border-radius:10px}
+    .hintbar{font-size:10px;height:27px;padding:0 9px;gap:5px}
+    .glbadge{display:none}
+    .pin .dot{width:27px;height:27px}
+    .pin .dot svg{width:13px;height:13px}
+    .pin .lbl{font-size:10px;padding:3px 7px;border-radius:7px}
+    .pin[data-side="r"] .lbl{left:calc(50% + 15px)}
+    .pin[data-side="l"] .lbl{right:calc(50% + 15px)}
+    .pin-title h2{font-size:16px}
+    .pts li{font-size:12px}
+  }
+  @media (max-width:720px){
+    .topbar .tel{display:none}
+  }
+  @media (max-width:400px){
+    .back{font-size:10.5px;padding:0 8px 0 6px}
+    .brand-title{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001s!important;transition-duration:.001s!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="frame">
+
+    <!-- ===== 상단 ===== -->
+    <header class="topbar">
+      <a class="back" href="https://18338859.co.kr/" aria-label="견적왕 메인으로 돌아가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>견적왕 메인으로</span>
+      </a>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.7 20.6 7.3v9.4L12 21.3 3.4 16.7V7.3L12 2.7Z" stroke="#8AD9FF" stroke-width="1.1" stroke-linejoin="round" opacity=".9"/>
+            <path d="M3.6 7.4 12 11.9l8.4-4.5M12 11.9v9.2" stroke="#8AD9FF" stroke-width=".9" stroke-linejoin="round" opacity=".55"/>
+            <path d="M12 6.9 16.9 9.5v4.9L12 17.1 7.1 14.4V9.5L12 6.9Z" stroke="#FF9A70" stroke-width=".9" stroke-linejoin="round" opacity=".85"/>
+            <circle cx="12" cy="12" r="1.8" fill="#FF5A2C"/>
+            <circle cx="12" cy="12" r="4.3" stroke="#FF5A2C" stroke-width=".7" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="brand-txt">
+          <div class="brand-title">3D 건물 미리보기 <b>견적왕</b></div>
+          <div class="brand-sub">원룸 <i></i> 호텔 <i></i> 사무실 <i></i> 인터넷·TV가 어디로 들어가는지 눈으로</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="chip dot" id="chip3d">실시간 3D</span>
+        <span class="chip sample">미리보기</span>
+        <a class="tel" href="tel:18338859">1833-8859</a>
+      </div>
+    </header>
+
+    <!-- ===== 업종 탭 ===== -->
+    <div class="tabsbar">
+      <div class="tabs" role="tablist" aria-label="건물 종류 선택">
+        <button class="tab" role="tab" aria-selected="true" data-ind="oneroom">
+          <span class="no">01</span>
+          <span class="tx">원룸·고시원<small>4층 · 8호실</small></span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-ind="hotel">
+          <span class="no">02</span>
+          <span class="tx">호텔·모텔<small>4층 · 객실 12실</small></span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-ind="office">
+          <span class="no">03</span>
+          <span class="tx">사무실·기업<small>3층 · 오피스</small></span>
+        </button>
+      </div>
+      <div class="tab-hint">
+        <span class="k">드래그</span> 돌려보기 <span class="k">핀</span> 누르면 설명
+      </div>
+    </div>
+
+    <!-- ===== 무대 ===== -->
+    <main class="stage">
+      <section class="viewer" aria-label="3D 건물 미리보기">
+        <div class="viewer-head">
+          <div class="vic">
+            <div class="vic-top">
+              <h1 class="vic-name" id="bName">원룸·고시원 <span id="bNameSub">필로티 주차 + 호실 8개</span></h1>
+            </div>
+            <div class="vic-meta" id="bMeta">
+              <em>지상 4층</em><em>호실 8개</em><em>3사 회선</em>
+            </div>
+          </div>
+          <div class="viewer-tools">
+            <button class="mini" id="btnReset" title="처음 각도로">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 9a8 8 0 0 0-14-3M4 15a8 8 0 0 0 14 3"/></svg>
+              처음 각도
+            </button>
+          </div>
+        </div>
+
+        <div class="stage3d" id="stage3d">
+          <div class="grid"></div>
+          <canvas id="gl" aria-label="3D 건물 화면"></canvas>
+          <div class="pins" id="pins"></div>
+
+          <!-- 층 선택 -->
+          <div class="layer bl">
+            <div class="floorbar" id="floorbar" role="group" aria-label="층 선택">
+              <button class="fbtn" data-floor="0" aria-pressed="true">전체</button>
+              <button class="fbtn" data-floor="1" aria-pressed="false">1층</button>
+              <button class="fbtn" data-floor="2" aria-pressed="false">2층</button>
+              <button class="fbtn" data-floor="3" aria-pressed="false">3층</button>
+              <button class="fbtn" data-floor="4" aria-pressed="false">4층</button>
+              <button class="fbtn sep" id="btnExplode" aria-pressed="false" title="층을 위로 펼쳐 보기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:12px;height:12px;vertical-align:-2px"><path d="M12 3v18M7 7l5-4 5 4M7 17l5 4 5-4"/></svg>
+                펼치기
+              </button>
+            </div>
+          </div>
+
+          <!-- 시점 -->
+          <div class="layer tr">
+            <button class="mini accent" id="btnAuto" aria-pressed="true" title="자동으로 천천히 돌기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 4v5h-5"/></svg>
+              자동 회전
+            </button>
+            <button class="mini" id="btnFront" title="정면에서 보기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 21v-5h6v5M4 9h16"/></svg>
+              정면
+            </button>
+            <button class="mini" id="btnTop" title="위에서 보기">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17 12 21.5 21 17"/></svg>
+              위에서
+            </button>
+          </div>
+
+          <div class="hintbar" id="hintBar">
+            <b>끌어서 돌리기</b><i></i>두 손가락·휠로 <b>확대</b><i></i>핀을 눌러보세요
+          </div>
+          <div class="legend3d" aria-hidden="true">
+            <span><i style="--c:#FF9A5A"></i>광·인터넷</span>
+            <span><i style="--c:#63DFFF"></i>랜선</span>
+            <span><i style="--c:#F0C674"></i>TV</span>
+            <span><i style="--c:#63F2A8"></i>CCTV</span>
+          </div>
+          <span class="glbadge"><i></i>3D LIVE</span>
+
+          <div class="loading" id="loading">
+            <div class="box"><div class="spinner"></div><span>3D 건물을 짓는 중…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="card" id="infoCard">
+          <div class="card-top">
+            <span class="floor-tag" id="pinFloor">건물 안내</span>
+            <span class="card-kicker" id="pinKicker">눌러서 확인</span>
+          </div>
+          <div class="pin-title">
+            <span class="pin-ic" id="pinIc"></span>
+            <h2 id="pinTitle">건물을 돌려보세요</h2>
+          </div>
+          <p class="pin-sub" id="pinSub">핀을 누르면 그 자리로 카메라가 이동하고, 무엇을 설치하는지 쉬운 말로 알려드립니다.</p>
+          <ul class="pts" id="pinPts"></ul>
+          <div class="tags" id="pinTags"></div>
+          <button class="btn btn-primary" id="btnAdd"><span>+</span> 견적 상담에 담기</button>
+          <p class="fine">금액 대신 <b>현장 실사 · 최적 회선 설계</b> 기준으로 안내합니다</p>
+        </div>
+
+        <div class="card">
+          <div class="basket-head">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16l-1.4 11.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> 상담 구성</h3>
+            <span class="count" id="bCount">0</span>
+          </div>
+          <p class="empty" id="bEmpty">아직 담긴 게 없어요.<br>핀을 눌러 <b>+ 견적 상담에 담기</b>를 해보세요.</p>
+          <ul class="chips" id="bList"></ul>
+          <div class="sum" id="bSum" hidden><span>담은 항목 <b id="bSumN">0</b>개 · 상담 1회 무료</span></div>
+          <button class="btn btn-ghost" id="btnConsult">이 구성으로 무료 실사 상담</button>
+          <p class="fine">1833-8859 · 견적왕 공간 맞춤 설계</p>
+        </div>
+      </aside>
+    </main>
+
+    <div class="foot">
+      <span><b>예시 화면</b> <i></i> 실제 건물 구조·현장과 다를 수 있습니다</span>
+      <span>문의 <b>1833-8859</b> <i></i> 전국 설치 · 모든 통신사</span>
+      <a href="https://18338859.co.kr/" style="color:#9CB2C8;font-weight:700;text-decoration:none">견적왕 메인으로 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">핀을 눌러 항목을 담고, 아래 [이 구성으로 무료 실사 상담]을 누르면 상담 창에 그대로 채워집니다</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
+<script src="3d-app.js?v=202612180410"></script>
+</body>
+</html>

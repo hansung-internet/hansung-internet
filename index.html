@@ -4432,6 +4432,7 @@ body.is-work-mode .mode-bar{box-shadow:0 10px 24px -20px rgba(2,6,23,.9)}
 body.is-work-mode .footer{margin-top:0}
 body.is-work-mode .f-legal{max-width:760px}
 body.is-work-mode .nav,
+body.is-work-mode .topbar-3d,
 body.is-work-mode .visit-pill,
 body.is-work-mode .easy-toggle{display:none !important}
 body.is-work-mode #quote > .wrap{display:flex;flex-direction:column}
@@ -6341,6 +6342,23 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   .topbar-in .nav{gap:2px;align-items:center}
   .topbar-in .nav a{padding:8px 5px;font-size:13.5px;white-space:nowrap}
 }
+/* ---------- 2026-12-18 · 상단 [3D 미리보기] 버튼 (PC 한 줄 머리말 오른쪽) ----------
+   · 메뉴 8개를 한 줄에 밀어 넣으면 기존 7개 메뉴가 붙어 버려서,
+     같은 줄 오른쪽에 별도 버튼으로 두었습니다 (메뉴·로고·전화 버튼은 그대로).
+   · 폰(1119.98px 이하)에서는 [≡ 메뉴] 드로어 안 항목으로 들어갑니다. */
+.topbar-3d{display:none}
+@media (min-width:1120px){
+  .topbar-3d{
+    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+    height:38px;padding:0 14px 0 12px;border-radius:11px;
+    border:1px solid rgba(201,154,62,.5);
+    background:linear-gradient(150deg,rgba(201,154,62,.14),rgba(201,154,62,.05));
+    color:var(--ink);font-size:12.8px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;white-space:nowrap;transition:border-color .16s,box-shadow .16s,background-color .16s;
+  }
+  .topbar-3d svg{width:17px;height:17px;flex:0 0 auto;color:#B9852F}
+  .topbar-3d:hover{border-color:rgba(201,154,62,.85);box-shadow:0 10px 22px -18px rgba(21,24,31,.9)}
+}
 
 /* ---------- 모바일 메뉴 버튼 ---------- */
 .navtoggle{
@@ -6516,6 +6534,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <button type="button" class="top-admin-alert" id="topAdminAlertBtn" hidden aria-label="본사 새 상담신청 알림">
         <span aria-hidden="true">🔔</span><b id="topAdminAlertNum">0</b>
       </button>
+      <a class="topbar-3d" href="https://18338859.co.kr/3d.html" aria-label="3D 건물 미리보기 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4L12 2.8Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
+        <span>3D 미리보기</span>
+      </a>
       <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
         <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
         <span>1833-8859</span>
@@ -6559,6 +6581,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <a href="#overview"><span class="mn-tx"><span class="mn-t">서비스</span><span class="mn-d">다회선 · 소호 · 기업 인터넷</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#carriers"><span class="mn-tx"><span class="mn-t">취급 통신사</span><span class="mn-d">LG U+ · KT · SKB · 스카이라이프 · 헬로비전</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#quote"><span class="mn-tx"><span class="mn-t">요금 계산</span><span class="mn-d">모든 통신사 요금 한눈에 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="https://18338859.co.kr/3d.html"><span class="mn-tx"><span class="mn-t">3D 건물 미리보기</span><span class="mn-d">건물을 돌려보고 인터넷·TV 들어갈 자리 확인</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
@@ -8625,6 +8648,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
 <!-- ===== contact ===== -->
 <section class="contact" id="contact">
+  <span id="sec-consult" aria-hidden="true" style="display:block;height:1px"></span>
   <div class="wrap contact-in">
     <p class="eyebrow" style="border-color:rgba(255,255,255,.2)"><span class="dot" aria-hidden="true"></span>전화 한 통이면 충분합니다</p>
     <h2 class="sec-title" style="margin-top:16px">지금 조건으로<br>무료 견적 받아보세요</h2>
@@ -9083,6 +9107,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <form id="consultForm" novalidate>
       <label class="lead-field"><span>성함 / 업체명 *</span><input type="text" id="consultName" autocomplete="name" placeholder="김OO / 한빛모텔"></label>
       <label class="lead-field"><span>연락처 *</span><input type="tel" id="consultPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <!-- 2026-12-18 · 3D 건물 미리보기에서 넘어온 구성이 자동으로 채워지는 칸(값이 있을 때만 보입니다) -->
+      <label class="lead-field" id="consultNoteField" hidden><span>상담 내용</span><textarea id="consultNote" rows="3" maxlength="300" placeholder="담으신 구성·현장 상황을 적어 주세요"></textarea></label>
       <div class="consult-when">
         <p class="consult-when-label" id="consultWhenLabel">희망 상담 시간</p>
         <div class="when-chips" id="consultTimeChips" role="group" aria-labelledby="consultWhenLabel">
@@ -11661,6 +11687,33 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return $("consultMemo") ? String($("consultMemo").value || "").trim() : "";
   }
 
+  /* 상담 내용 칸 — 3D 미리보기에서 담은 구성이 자동으로 들어갑니다 (값이 없으면 칸 자체를 숨김) */
+  function consultNoteText() {
+    return $("consultNote") ? String($("consultNote").value || "").trim() : "";
+  }
+
+  function setConsultNote(text) {
+    var ta = $("consultNote"), box = $("consultNoteField");
+    if (!ta || !box) return "";
+    var v = String(text == null ? "" : text).trim();
+    ta.value = v;
+    box.hidden = !v;
+    return v;
+  }
+
+  /* 3D 미리보기에서 넘어온 상담인지 — 계산기 기본 견적 대신 담은 구성을 보여 줍니다 */
+  function isConsult3D() {
+    return /^3D 미리보기/.test(consultNoteText());
+  }
+
+  function consult3DHtml(text) {
+    var parts = String(text || "").split(" / ");
+    return '<p class="cq-cap">3D 건물 미리보기에서 담은 구성</p>' +
+      '<p class="cq-main">' + esc(parts[0] || "3D 미리보기") + '</p>' +
+      (parts[1] ? '<p class="cq-sub">' + esc(parts[1]) + '</p>' : "") +
+      '<p class="cq-sub">금액은 현장 실사 · 회선 설계와 함께 안내합니다.</p>';
+  }
+
   function consultSyncMemo() {
     var el = $("consultMemo");
     if (!el) return;
@@ -11724,7 +11777,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function openConsult(src) {
     setConsultTopic(autoConsultTopic(consultSourceKey(src)));
-    if ($("consultQuote")) $("consultQuote").innerHTML = consultSummaryHtml();
+    if ($("consultQuote")) $("consultQuote").innerHTML = isConsult3D() ? consult3DHtml(consultNoteText()) : consultSummaryHtml();
     if ($("consultForm")) $("consultForm").hidden = false;
     if ($("consultDone")) $("consultDone").hidden = true;
     if ($("consultErr")) $("consultErr").textContent = "";
@@ -11744,6 +11797,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var name = $("consultName") ? String($("consultName").value).trim() : "";
     var phone = normalizePhone($("consultPhone") ? $("consultPhone").value : "");
     var whenExtra = CONSULT_WHEN === "etc" ? "" : consultMemoText();
+    var noteExtra = consultNoteText();
     var err = $("consultErr");
     function fail(msg, id) {
       if (err) err.textContent = msg;
@@ -11756,12 +11810,15 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if ($("consultAgree") && !$("consultAgree").checked) return fail("개인정보 수집·이용에 동의해 주세요.", "consultAgree");
 
     var q = leadQuote();
+    /* 3D 미리보기 상담은 계산기 기본값을 싣지 않습니다 — 담은 구성만 그대로 전달 */
+    if (isConsult3D()) q = { name: "", detail: noteExtra, monthly: 0, install: null, rooms: 0, term: 3, kind: "" };
     var open = isConsultOpen();
     var summary = consultSummaryText(q);
     var topic = consultTopicInfo();
     var whenLabel = consultWhenLabel();
     var memoBits = ["희망 상담 시간 · " + whenLabel];
     if (whenExtra) memoBits.push(whenExtra);
+    if (noteExtra) memoBits.push(noteExtra);
     memoBits.push(open
       ? "상담 가능 시간 내 신청"
       : "상담 시간 외 신청 · " + consultStartLabel() + " 이후 연락 요청");
@@ -32790,7 +32847,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T02:50:00+09:00";
+  var BUILD_VERSION = "2026-12-18T05:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -42748,6 +42805,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       consultWindowLabel: consultWindowLabel,
       renderConsultCTA: renderConsultCTA,
       openConsult: openConsult,
+      setConsultNote: setConsultNote,
       closeConsult: closeConsult,
       submitConsult: submitConsult,
       saveLead: saveLead,
@@ -43232,6 +43290,53 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (mq.addEventListener) mq.addEventListener("change", onChange);
     else if (mq.addListener) mq.addListener(onChange);
   }
+})();
+</script>
+
+<script>
+/* ============================================================
+   2026-12-18 · 3D 건물 미리보기(3d.html) → 상담 접수 연결
+   · 3D 화면에서 [이 구성으로 무료 실사 상담]을 누르면
+     /?consult=1&building=...&items=...#sec-consult 로 들어옵니다.
+   · 건물 종류를 상담 주제로 잡고, 담은 핀 구성을 [상담 내용] 칸에
+     그대로 채운 뒤 상담 창을 열어 줍니다. (주소의 값은 읽고 바로 지움)
+   ============================================================ */
+(function () {
+  var params;
+  try { params = new URLSearchParams(window.location.search || ""); } catch (e) { return; }
+  if (params.get("consult") !== "1") return;
+  var MAP = {
+    oneroom: { label: "원룸·고시원", topic: "rent" },
+    hotel: { label: "호텔·모텔", topic: "stay" },
+    office: { label: "사무실·기업", topic: "soho" }
+  };
+  var b = MAP[String(params.get("building") || "").toLowerCase()] || null;
+  var items = String(params.get("items") || "").split("|").map(function (s) {
+    return String(s || "").replace(/\s+/g, " ").trim().slice(0, 24);
+  }).filter(function (s) { return !!s; }).slice(0, 12);
+  var bits = ["3D 미리보기" + (b ? " · " + b.label : "")];
+  if (items.length) bits.push("담은 항목 " + items.length + "개 · " + items.join(", "));
+  var text = bits.join(" / ").slice(0, 280);
+  var tries = 0;
+  function run() {
+    var api = window.__hansung;
+    if (!api || !api.openConsult) {
+      if (tries++ < 25) setTimeout(run, 120);
+      return;
+    }
+    try {
+      if (api.setConsultNote) api.setConsultNote(text);
+      api.openConsult();
+      /* openConsult가 계산기 기준으로 주제를 다시 잡으므로, 3D 건물 종류를 마지막에 넣습니다 */
+      if (b && api.setConsultTopic) api.setConsultTopic(b.topic);
+      var sec = document.getElementById("sec-consult");
+      if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ block: "start" }); } catch (e) {} }
+    } catch (e) {}
+    try {
+      if (window.history && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    } catch (e2) {}
+  }
+  setTimeout(run, 80);
 })();
 </script>
 </body>
