@@ -1351,6 +1351,8 @@ body.modal-open{overflow:hidden}
 /* 2026.12.13 · 접속 중임을 알리는 초록 온라인 점 */
 .mode-tag .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#22C55E;box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 0 4px rgba(34,197,94,.28)}
 .mode-tag #modeBarLabel{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2026-12-18 · 온라인 · 업체명 이름 (구분) — 구분표기는 좁은 화면에서 접습니다 */
+.mode-tag .who-role{font-weight:800;opacity:.76;flex:0 0 auto;white-space:nowrap}
 .mode-bar-note{font-size:11px;color:#A6ACB8;min-width:0;line-height:1.35}
 .mode-exit{
   margin-left:auto;flex:0 0 auto;cursor:pointer;white-space:nowrap;
@@ -1363,6 +1365,7 @@ body.modal-open{overflow:hidden}
   .mode-bar-in{padding:7px 0;gap:6px;flex-wrap:nowrap}
   .mode-bar-note{display:none}
   .mode-tag{font-size:10.4px;padding:4px 8px;max-width:calc(100% - 118px)}
+  .mode-tag .who-role{display:none}
   .mode-tag .dot{width:7px;height:7px}
   .mode-exit{font-size:10.6px;padding:6px 9px}
   .trend-tip{display:none !important}
@@ -4729,6 +4732,48 @@ body.is-work-mode #workHead{display:block}
 .admin-summary .stat-card.hot small{color:#B4431F}
 @media (prefers-color-scheme: dark){ .admin-summary .stat-card.hot small{color:#FFBFA6} }
 .admin-summary[hidden]{display:none}
+
+/* ============================================================
+   2026-12-18 · 실시간 접속 현황 (마스터 전용)
+   본사 보드 상단의 요약 바 [🟢 접속중 N명 / 전체 M명] → 누르면 목록이 펼쳐집니다.
+   마스터 계정으로 본사 화면에 들어왔을 때만 보이고, 목록도 서버가 마스터 세션을
+   확인해 준 경우에만 내려옵니다.
+   ============================================================ */
+.mpl{margin-top:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden}
+.mpl[hidden]{display:none !important}
+.mpl-bar{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:nowrap;padding:11px 13px;border:0;cursor:pointer;background:linear-gradient(90deg,rgba(34,197,94,.12),rgba(34,197,94,.015));text-align:left;font:inherit;color:var(--ink)}
+.mpl-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18);animation:mplPulse 1.9s ease-in-out infinite}
+@keyframes mplPulse{0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.18)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.05)}}
+@media (prefers-reduced-motion:reduce){.mpl-dot{animation:none}}
+.mpl-bar b{font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.mpl-sum{margin-left:auto;font-size:11.5px;font-weight:900;color:#15803D;white-space:nowrap;font-family:var(--font-num)}
+.mpl-tag{font-size:9.6px;font-weight:900;color:#166534;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.32);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.mpl-chev{font-size:11px;color:var(--muted);transition:transform .18s}
+.mpl-bar[aria-expanded="true"] .mpl-chev{transform:rotate(180deg)}
+.mpl-body{padding:0 13px 12px;border-top:1px solid var(--surface-line)}
+.mpl-body[hidden]{display:none}
+.mpl-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 0 7px}
+.mpl-f{font:inherit;font-size:10.8px;font-weight:800;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft);color:var(--muted);cursor:pointer}
+.mpl-f[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.mpl-refresh{margin-left:auto;font:inherit;font-size:10.8px;font-weight:800;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mpl-list{display:grid;gap:5px;max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mpl-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--surface-line)}
+.mpl-item[data-online="1"]{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.26)}
+.mpl-st{grid-column:1;grid-row:1 / span 2;font-size:9.8px;font-weight:900;white-space:nowrap;color:#6B7280}
+.mpl-item[data-online="1"] .mpl-st{color:#15803D}
+.mpl-who{grid-column:2;grid-row:1;min-width:0;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.mpl-who b{font-size:11.8px;font-weight:900;letter-spacing:-.02em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.mpl-who em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-2)}
+.mpl-kind{grid-column:2;grid-row:2;font-size:9.8px;font-weight:800;color:var(--muted)}
+.mpl-time{grid-column:3;grid-row:1 / span 2;font-size:9.8px;font-weight:800;color:var(--muted);white-space:nowrap;text-align:right}
+.mpl-empty{margin:0;padding:14px 4px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)}
+@media (max-width:520px){
+  .mpl-bar{padding:10px 11px;gap:6px;flex-wrap:wrap}
+  .mpl-bar b{font-size:11.6px}
+  .mpl-sum{font-size:10.8px}
+  .mpl-tag{display:none}
+  .mpl-item{padding:7px 8px}
+}
 .vol-scroll{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
 .vol-table{min-width:800px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .vol-row{display:grid;grid-template-columns:1.4fr repeat(5,1fr) .95fr;border-top:1px solid var(--surface-line)}
@@ -5660,6 +5705,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
 }
 .mb-crown{font-size:11px;line-height:1}
 .mb-tag .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#22C55E;box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 0 4px rgba(34,197,94,.28)}
+.mb-tag #masterBarWho{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mb-sub{font-weight:800;font-size:10px;color:rgba(255,255,255,.78);letter-spacing:0}
 .mb-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
 .mb-btn{
@@ -5683,7 +5729,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
 body.master-on #modeBar{display:none !important}
 @media (max-width:620px){
   .master-bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 8px;padding:8px 0}
-  .mb-tag{grid-column:1;grid-row:1;justify-self:start;font-size:10.5px;padding:4px 10px}
+  .mb-tag{grid-column:1;grid-row:1;justify-self:start;font-size:10.5px;padding:4px 10px;min-width:0;max-width:100%}
   .mb-tag .mb-sub{display:none}
   .mb-exit{grid-column:2;grid-row:1;margin-left:0;padding:6px 10px;font-size:10.5px}
   .mb-group{grid-column:1/-1;grid-row:2;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -6478,7 +6524,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   </div>
   <div class="mode-bar" id="modeBar" hidden>
     <div class="wrap mode-bar-in">
-      <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">협력점(영업·정산)</span></span>
+      <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">온라인</span><span class="who-role" id="modeBarRole"></span></span>
       <span class="mode-bar-note" id="modeBarNote">지원금·선납권 참고가 표시됩니다.</span>
       <button type="button" class="mode-exit" id="modeExit" data-mode-exit>고객 화면으로 돌아가기</button>
     </div>
@@ -6486,7 +6532,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   <!-- 마스터 계정 전용 — 본사·협력점(하부)·파트너(상부) 화면을 오가며 확인합니다. 다른 계정에는 절대 보이지 않습니다. -->
   <div class="master-bar" id="masterBar" hidden aria-label="마스터 계정 화면 전환">
     <div class="wrap master-bar-in">
-      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">마스터 계정</span><span class="mb-sub">한 번의 로그인으로 세 화면</span></span>
+      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">온라인 · 한성정보통신 이한성</span><span class="mb-sub">마스터</span></span>
       <div class="mb-group" role="group" aria-label="본사·협력점·파트너 화면 전환">
         <button type="button" class="mb-btn" data-master-mode="admin" aria-pressed="false">본사</button>
         <button type="button" class="mb-btn" data-master-mode="sales" aria-pressed="false">협력점</button>
@@ -7896,6 +7942,31 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <div class="stat-card" role="button" tabindex="0" data-sum-tab="leads" data-sum-filter="rep:고객상담" title="눌러서 고객 상담 접수 목록 보기"><span>등록 고객</span><b id="adminSumCustomers">0명</b><small id="adminSumCustomersSub">접수 기준</small></div>
         <div class="stat-card" role="button" tabindex="0" data-sum-tab="upstream" title="눌러서 파트너 정산 목록 보기"><span>상부점</span><b id="adminSumUpstreams">0곳</b><small id="adminSumUpstreamsSub">수수료 제출 0곳</small></div>
       </div>
+
+      <!-- 2026-12-18 · 실시간 접속 현황 — 마스터(대표) 계정으로 본사 화면에 들어왔을 때만 보입니다.
+           인원·목록은 서버(hs_master_presence_list)가 마스터 세션을 확인한 뒤에만 내려주므로,
+           협력점·파트너·본사 직원·본사 정산·고객 화면에서는 이 영역이 그려지지 않습니다. -->
+      <section class="mpl" id="masterPresence" hidden aria-label="실시간 접속 현황 (마스터 전용)">
+        <button type="button" class="mpl-bar" id="mplToggle" aria-expanded="false" aria-controls="mplBody">
+          <span class="mpl-dot" aria-hidden="true"></span>
+          <b>🟢 실시간 접속 현황</b>
+          <span class="mpl-sum" id="mplSum">접속중 0명 / 전체 0명</span>
+          <span class="mpl-tag">마스터 전용</span>
+          <span class="mpl-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="mpl-body" id="mplBody" hidden>
+          <div class="mpl-tools" role="group" aria-label="접속 현황 필터">
+            <button type="button" class="mpl-f" data-mpl-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="mpl-f" data-mpl-filter="online" aria-pressed="false">온라인만</button>
+            <button type="button" class="mpl-f" data-mpl-filter="admin" aria-pressed="false">본사</button>
+            <button type="button" class="mpl-f" data-mpl-filter="agency" aria-pressed="false">파트너</button>
+            <button type="button" class="mpl-f" data-mpl-filter="partner" aria-pressed="false">협력점</button>
+            <button type="button" class="mpl-refresh" id="mplRefresh">↻ 새로고침</button>
+          </div>
+          <div class="mpl-list" id="mplList" aria-live="polite"></div>
+          <p class="mpl-empty" id="mplNote" hidden></p>
+        </div>
+      </section>
 
       <!-- 🧭 가이드·설명서는 접어 둡니다 — 내용·기능은 100% 그대로 -->
       <details class="admin-group admin-help" id="adminHelpWrap">
@@ -9309,7 +9380,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var HSDB = {
     url: "https://zgbbatltjekyzrghsbwi.supabase.co",
     key: "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i",
-    token: "", role: "", name: "", refId: "", master: false, scope: "", phone: "", commission: {},
+    token: "", role: "", name: "", org: "", refId: "", master: false, scope: "", phone: "", commission: {},
     tokenKey: "hansung.db.session.v1",
     lastError: "",
     checked: false
@@ -9335,7 +9406,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (!raw) return HSDB;
       var o = JSON.parse(raw) || {};
       HSDB.token = String(o.t || ""); HSDB.role = String(o.r || "");
-      HSDB.name = String(o.n || ""); HSDB.refId = String(o.i || ""); HSDB.master = !!o.m;
+      HSDB.name = String(o.n || ""); HSDB.org = String(o.og || ""); HSDB.refId = String(o.i || ""); HSDB.master = !!o.m;
       HSDB.scope = String(o.s || "");
       HSDB.pstaff = !!o.pa;
       HSDB.agencyRef = String(o.pa || "");
@@ -9350,7 +9421,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function hsdbStoreSession(res) {
     if (!res || !res.ok) return HSDB;
     HSDB.token = String(res.token || ""); HSDB.role = String(res.role || "");
-    HSDB.name = String(res.name || ""); HSDB.refId = String(res.ref_id || ""); HSDB.master = !!res.master;
+    HSDB.name = String(res.name || ""); HSDB.org = String(res.org || ""); HSDB.refId = String(res.ref_id || ""); HSDB.master = !!res.master;
     HSDB.scope = String(res.scope || (res.role === "admin_settle" ? "settle" : ""));
     HSDB.pstaff = !!(res.partner_staff || res.role === "pstaff");
     HSDB.agencyRef = String(res.agency_ref || "");
@@ -9363,7 +9434,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     try { if (HSDB.master || HSDB.role === "admin" || HSDB.role === "admin_settle") localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdmDev) {}
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
-        t: HSDB.token, r: HSDB.role, n: HSDB.name, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
+        t: HSDB.token, r: HSDB.role, n: HSDB.name, og: HSDB.org, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
         pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone,
         cm: HSDB.commission
       }));
@@ -9372,12 +9443,15 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     try { if (HSDB.role === "partner") refreshRepFeeViews(); } catch (eRC) {}
     /* 세션이 늦게 도착해도(마스터 로그인) 상단 역할 바 이름이 바로 맞춰지게 */
     try { if (typeof renderModeBarWho === "function") renderModeBarWho(); } catch (eW) {}
+    /* 2026-12-18 · 로그인 직후부터 45초마다 접속 신호를 보냅니다 */
+    try { if (typeof presenceStart === "function") presenceStart(); } catch (eP) {}
     return HSDB;
   }
 
   function hsdbClearSession() {
-    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = ""; HSDB.commission = {};
+    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.org = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = ""; HSDB.commission = {};
     try { window.sessionStorage.removeItem(HSDB.tokenKey); } catch (e) {}
+    try { if (typeof presenceStop === "function") presenceStop(false); } catch (ePS) {}
     return HSDB;
   }
 
@@ -13928,6 +14002,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     bar.hidden = !on;
     if (document.body && document.body.classList) document.body.classList.toggle("master-on", on);
     if (!on) return;
+    /* 2026-12-18 · 상단 왼쪽 '온라인 · 업체명 이름' */
+    if ($("masterBarWho")) $("masterBarWho").textContent = "온라인 · 한성정보통신 이한성";
     Array.prototype.forEach.call(bar.querySelectorAll("[data-master-mode]"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-master-mode") === MODE ? "true" : "false");
     });
@@ -13973,6 +14049,207 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   /* ============================================================
+     2026.12.18 · 실시간 접속(온라인) 현황
+     · 로그인 중에는 45초마다 서버(hs_presence_ping)에 살아 있음을 알립니다.
+     · 로그아웃·페이지 이탈(pagehide/beforeunload)에는 hs_presence_off 로 바로 오프라인.
+     · 본사 화면의 [🟢 실시간 접속 현황] 목록은 마스터 계정에서만 보이고,
+       목록 자체도 서버(hs_master_presence_list)가 마스터 세션을 직접 확인해 준 경우에만 내려옵니다.
+     ============================================================ */
+  var PRESENCE_PING_MS = 45000;
+  var PRESENCE_TICK = null;
+  var PRESENCE_TIMER = null;
+  var PRESENCE_OPEN = false;
+  var PRESENCE_FILTER = "all";
+  var PRESENCE_DATA = null;
+  var PRESENCE_ERR = "";
+
+  function presenceReady() { return !!(HSDB && HSDB.token && hsdbOn()); }
+
+  function presencePing() {
+    if (!presenceReady()) return;
+    hsdbCall("hs_presence_ping", { p_token: HSDB.token });
+  }
+
+  function presenceStart() {
+    if (!presenceReady()) return;
+    presencePing();
+    if (PRESENCE_TICK) return;
+    PRESENCE_TICK = window.setInterval(function () { presencePing(); }, PRESENCE_PING_MS);
+  }
+
+  function presenceStop() {
+    if (PRESENCE_TICK) { try { window.clearInterval(PRESENCE_TICK); } catch (e) {} PRESENCE_TICK = null; }
+  }
+
+  /* 탭을 닫거나 다른 곳으로 가는 순간 — keepalive 요청으로 오프라인을 알립니다 */
+  function presenceByeLeave() {
+    if (!presenceReady()) return;
+    presenceStop();
+    try {
+      fetch(HSDB.url + "/rest/v1/rpc/hs_presence_off", {
+        method: "POST", keepalive: true,
+        headers: { "apikey": HSDB.key, "Authorization": "Bearer " + HSDB.key, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_token: HSDB.token })
+      });
+    } catch (e) {}
+  }
+
+  function presenceBoot() {
+    if (typeof window === "undefined" || !window.addEventListener) return;
+    window.addEventListener("pagehide", presenceByeLeave);
+    window.addEventListener("beforeunload", presenceByeLeave);
+    window.addEventListener("pageshow", function () { presenceStart(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") presenceStart();
+    });
+    presenceStart();
+  }
+
+  /* 로그인 상태가 '본사 마스터'일 때만 이 영역을 그립니다 */
+  function presenceIsMasterView() {
+    try { return !!(HSDB && HSDB.token && HSDB.role === "admin" && HSDB.master); } catch (e) { return false; }
+  }
+
+  function presenceClearList() {
+    var list = $("mplList");
+    if (list) list.innerHTML = "";
+    if ($("mplNote")) { $("mplNote").hidden = true; $("mplNote").textContent = ""; }
+  }
+
+  function presenceHideArea() {
+    PRESENCE_OPEN = false;
+    PRESENCE_DATA = null;
+    PRESENCE_ERR = "";
+    if (PRESENCE_TIMER) { try { window.clearInterval(PRESENCE_TIMER); } catch (e) {} PRESENCE_TIMER = null; }
+    if ($("mplBody")) $("mplBody").hidden = true;
+    if ($("mplToggle")) $("mplToggle").setAttribute("aria-expanded", "false");
+    presenceClearList();
+  }
+
+  function presenceSyncArea() {
+    var host = $("masterPresence");
+    if (!host) return false;
+    var on = presenceIsMasterView() && MODE === "admin";
+    host.hidden = !on;
+    if (!on) { presenceHideArea(); return false; }
+    if (!PRESENCE_DATA && !PRESENCE_ERR) presenceLoad();
+    return true;
+  }
+
+  function presenceLoad() {
+    if (!presenceIsMasterView()) return;
+    var list = $("mplList");
+    if (list && !PRESENCE_DATA) list.innerHTML = '<p class="mpl-empty">불러오는 중…</p>';
+    hsdbCall("hs_master_presence_list", { p_token: HSDB.token }).then(function (res) {
+      if (!res) { PRESENCE_ERR = "서버에 연결하지 못했습니다"; presenceRender(); return; }
+      if (!res.ok) {
+        PRESENCE_ERR = res.error === "forbidden" ? "마스터 계정만 볼 수 있습니다"
+          : res.error === "session_expired" ? "로그인이 만료되었습니다. 다시 로그인해 주세요"
+          : "접속 현황을 불러오지 못했습니다";
+        presenceRender();
+        return;
+      }
+      PRESENCE_ERR = "";
+      PRESENCE_DATA = res;
+      presenceRender();
+    });
+  }
+
+  function presenceAgo(iso) {
+    if (!iso) return "기록 없음";
+    var t = Date.parse(iso);
+    if (!t) return "기록 없음";
+    var d = Math.floor((Date.now() - t) / 1000);
+    if (d < 0) d = 0;
+    if (d < 60) return "방금 전";
+    if (d < 3600) return Math.floor(d / 60) + "분 전";
+    if (d < 86400) return Math.floor(d / 3600) + "시간 전";
+    if (d < 172800) return "어제";
+    var dt = new Date(t);
+    return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+  }
+
+  function presenceMatch(it) {
+    if (PRESENCE_FILTER === "online") return !!it.online;
+    if (PRESENCE_FILTER === "admin") return it.kind === "master" || it.kind === "settle" || it.kind === "staff";
+    if (PRESENCE_FILTER === "agency") return it.kind === "agency" || it.kind === "pstaff";
+    if (PRESENCE_FILTER === "partner") return it.kind === "partner";
+    return true;
+  }
+
+  function presenceRender() {
+    if (!presenceIsMasterView()) { presenceSyncArea(); return; }
+    var host = $("masterPresence");
+    if (!host || host.hidden) return;
+    var sum = $("mplSum");
+    var list = $("mplList");
+    var note = $("mplNote");
+    var items = (PRESENCE_DATA && PRESENCE_DATA.items instanceof Array) ? PRESENCE_DATA.items : [];
+    var onN = PRESENCE_DATA ? (Number(PRESENCE_DATA.online_n) || 0) : 0;
+    var allN = PRESENCE_DATA ? (Number(PRESENCE_DATA.total_n) || 0) : 0;
+    if (sum) sum.textContent = "접속중 " + onN + "명 / 전체 " + allN + "명";
+    if (!list) return;
+    if (PRESENCE_ERR) {
+      list.innerHTML = "";
+      if (note) { note.hidden = false; note.textContent = PRESENCE_ERR; }
+      return;
+    }
+    if (note) { note.hidden = true; note.textContent = ""; }
+    var shown = items.filter(presenceMatch);
+    if (!shown.length) {
+      list.innerHTML = '<p class="mpl-empty">' + (items.length ? "해당하는 계정이 없습니다" : "등록된 계정이 없습니다") + "</p>";
+      return;
+    }
+    list.innerHTML = shown.map(function (it) {
+      var on = !!it.online;
+      var org = String(it.org || "").trim();
+      var nm = String(it.name || "").trim();
+      var who = "";
+      if (org && nm && org !== nm) who = "<b>" + esc(org) + "</b><em>" + esc(nm) + "</em>";
+      else who = "<b>" + esc(nm || org || "이름 없음") + "</b>";
+      var extra = (on && Number(it.live_n) > 1) ? " · " + Number(it.live_n) + "기기" : "";
+      return '<div class="mpl-item" data-online="' + (on ? "1" : "0") + '">' +
+        '<span class="mpl-st">' + (on ? "🟢 온라인" : "⚫ 오프라인") + "</span>" +
+        '<span class="mpl-who">' + who + "</span>" +
+        '<span class="mpl-kind">' + esc(it.kind_label || "") + extra + "</span>" +
+        '<span class="mpl-time">' + (on ? "방금 전" : presenceAgo(it.last_seen)) + "</span>" +
+        "</div>";
+    }).join("");
+  }
+
+  function presenceOpenToggle(open) {
+    var body = $("mplBody");
+    var btn = $("mplToggle");
+    PRESENCE_OPEN = (open === undefined) ? !PRESENCE_OPEN : !!open;
+    if (body) body.hidden = !PRESENCE_OPEN;
+    if (btn) btn.setAttribute("aria-expanded", PRESENCE_OPEN ? "true" : "false");
+    if (PRESENCE_OPEN) {
+      PRESENCE_DATA = null;
+      presenceLoad();
+      if (!PRESENCE_TIMER) PRESENCE_TIMER = window.setInterval(function () { if (PRESENCE_OPEN) presenceLoad(); }, 20000);
+    } else if (PRESENCE_TIMER) {
+      try { window.clearInterval(PRESENCE_TIMER); } catch (e) {}
+      PRESENCE_TIMER = null;
+    }
+  }
+
+  function wireMasterPresence() {
+    var btn = $("mplToggle");
+    if (btn) btn.addEventListener("click", function () { presenceOpenToggle(); });
+    if ($("mplRefresh")) $("mplRefresh").addEventListener("click", function () { PRESENCE_DATA = null; presenceLoad(); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-mpl-filter]"), function (b) {
+      b.addEventListener("click", function () {
+        PRESENCE_FILTER = b.getAttribute("data-mpl-filter") || "all";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-mpl-filter]"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        presenceRender();
+      });
+    });
+    presenceSyncArea();
+  }
+
+  /* ============================================================
      2026.12.13 · 상단 역할 바에 '누가 접속했는지' — 초록 온라인 점 + 이름(상호)
      · 본사 정산 계정은 서버가 '본사(정산)'만 돌려주므로, 입장할 때 입력한
        성함을 이 탭(sessionStorage)에 기억해 두었다가 보여 줍니다. (공개 소스에 이름 평문 없음)
@@ -13989,37 +14266,68 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return LOGIN_WHO;
   }
 
-  function modeWhoText(m) {
+  /* 2026-12-18 · 상단 왼쪽 '온라인 · 업체명 이름 (구분)'
+     업체명(상호)과 사람 이름을 함께 보여 주고, 둘이 같으면 한 번만 씁니다.
+     구분(본사·파트너·협력점·마스터)은 좁은 화면에서 CSS로 접힙니다. */
+  function whoParts(m) {
+    var out = { company: "", person: "", role: "" };
     try {
-      if (HSDB.master) return "마스터(대표)";
+      if (HSDB.master) {
+        out.company = "한성정보통신"; out.person = "이한성"; out.role = "마스터";
+        return out;
+      }
       if (m === "admin") {
-        if (isSettleScope()) return LOGIN_WHO || "본사 정산";
+        out.company = "한성정보통신";
+        if (isSettleScope()) { out.person = LOGIN_WHO || "정산 담당"; out.role = "본사 정산"; return out; }
         var st = currentStaff();
-        return (st && st.name) || HSDB.name || LOGIN_WHO || "";
+        out.person = (st && st.name) || HSDB.name || LOGIN_WHO || "";
+        out.role = "본사";
+        return out;
       }
       if (m === "agency") {
-        if (partnerStaffOn()) return ((HSDB.agencyName ? HSDB.agencyName + " " : "") + (HSDB.name || LOGIN_WHO || "직원")).trim();
+        if (partnerStaffOn()) {
+          out.company = HSDB.agencyName || "";
+          out.person = HSDB.name || LOGIN_WHO || "직원";
+          out.role = "파트너 직원";
+          return out;
+        }
         var ag = currentAgency();
-        return (ag && ag.name) || HSDB.agencyName || LOGIN_WHO || "";
+        out.company = HSDB.org || (ag && (ag.org || ag.name)) || HSDB.agencyName || "";
+        out.person = HSDB.name || (ag && ag.contact) || LOGIN_WHO || "";
+        out.role = "파트너";
+        return out;
       }
       if (m === "sales") {
         var rep = ACTIVE_REP;
-        return (rep && rep.name) || HSDB.name || LOGIN_WHO || "";
+        out.company = HSDB.org || (rep && (rep.org || rep.name)) || "";
+        out.person = HSDB.name || (rep && rep.name) || LOGIN_WHO || "";
+        out.role = "협력점";
+        return out;
       }
     } catch (e) {}
-    return "";
+    return out;
+  }
+
+  function modeWhoText(m) {
+    var p = whoParts(m);
+    if (p.company && p.person && p.company !== p.person) return p.company + " " + p.person;
+    return p.person || p.company || "";
   }
 
   function modeBarWhoLabel(m) {
     var who = modeWhoText(m);
-    var role = (m === "admin")
-      ? (isSettleScope() ? "본사(정산)" : "본사")
-      : (m === "agency" ? (partnerStaffOn() ? "파트너 직원" : "파트너(정산·정책)") : "협력점(영업·정산)");
-    return (who ? who + " · " : "") + role;
+    return who ? "온라인 · " + who : "온라인";
+  }
+
+  function modeBarRoleText(m) {
+    var p = whoParts(m);
+    if (!p.role || p.role === "마스터") return "";
+    return "(" + p.role + ")";
   }
 
   function renderModeBarWho() {
     if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(MODE);
+    if ($("modeBarRole")) $("modeBarRole").textContent = modeBarRoleText(MODE);
   }
 
   function setMode(m) {
@@ -14064,6 +14372,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var adminStaff = (m === "admin") ? currentStaff() : null;
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
     if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(m);
+    if ($("modeBarRole")) $("modeBarRole").textContent = modeBarRoleText(m);
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (isSettleScope()
         ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
@@ -14095,6 +14404,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
+    /* 2026-12-18 · 실시간 접속 현황은 '본사 마스터' + 본사 화면에서만 (다른 화면·계정은 완전히 숨김) */
+    try { if (typeof presenceSyncArea === "function") presenceSyncArea(); } catch (ePres) {}
     /* 2026.12.13 · 고객용 만기 알림 카드는 고객 화면에서만 — 협력점·파트너·본사에서는 숨김 */
     if ($("expiryAlertCard")) $("expiryAlertCard").hidden = (m !== "customer");
     if (m === "admin") {
@@ -32476,7 +32787,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T00:55:00+09:00";
+  var BUILD_VERSION = "2026-12-18T02:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -38502,6 +38813,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   try { if (restorePartnerStaff()) { initialMode = "agency"; ACTIVE_AGENCY = ""; } } catch (ePS0) {}
   setMode(initialMode);
   wireMasterBar();
+  wireMasterPresence();
+  presenceBoot();
   try { syncStaffTabbar(); } catch (eST) {}
   if (typeof window.addEventListener === "function") {
     window.addEventListener("resize", function () {
