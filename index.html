@@ -2,6 +2,8 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<!-- 2026-12-18 2차 보안: 콘텐츠 보안 정책(CSP). 인라인 스크립트·스타일과 쓰는 외부 서비스(수파베이스·CDN·주소/지역 조회·QR·앱스스크립트)만 허용하고, 모르는 곳으로 자료를 내보내는 것을 막습니다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://18338859.co.kr https://api.qrserver.com https://zgbbatltjekyzrghsbwi.supabase.co; font-src 'self' data:; connect-src 'self' https://zgbbatltjekyzrghsbwi.supabase.co https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org https://ipwho.is https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; media-src 'self' blob: data: https://18338859.co.kr; frame-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>견적왕 | 인터넷 견적왕 · 원룸·모텔·기업 다회선 인터넷 비교</title>
 <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=202612122215">
@@ -14152,6 +14154,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     });
     if ($("masterExit")) {
       $("masterExit").addEventListener("click", function () {
+        /* 2026-12-18 2차 보안: 마스터 종료 = 로그아웃 — 서버(hs_sessions) 세션도 즉시 폐기합니다. */
+        try { hsdbLogout(); } catch (eML) {}
         clearMasterSession();
         setMode("customer");
         toast("마스터 계정에서 나왔습니다 · 고객 화면");
@@ -33069,7 +33073,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T15:48:00+09:00";
+  var BUILD_VERSION = "2026-12-18T16:12:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
