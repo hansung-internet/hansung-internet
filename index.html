@@ -2465,6 +2465,7 @@ body.work-sales #leadList{
 .qd-call th{font-weight:700;background:#F3F4F6}
 .qd-export{margin:8px 0 0;font-size:9.4px;letter-spacing:-.03em;font-weight:600}
 .qd-legal{margin:5px 0 0;font-size:7.5px;line-height:1.42;color:#6B7280;letter-spacing:-.03em}
+.qd-legal.qd-legal-partner{margin-top:4px;font-size:6.2px;line-height:1.34;color:#9CA3AF;letter-spacing:-.3px;white-space:nowrap}
 .qd-corp{margin:9px 0 0;text-align:center;font-family:Batang,"바탕","Noto Serif KR","Nanum Myeongjo",serif;font-size:15.5px;font-weight:700;letter-spacing:.06em}
 .qp-preview-frame .qd-sheet{padding:13px;border-radius:4px;box-shadow:0 8px 22px -16px rgba(0,0,0,.5)}
 @media screen and (max-width:639px){ .qp-preview-frame .qd-sheet{padding:10px;width:600px;min-width:600px;zoom:.5} }
@@ -2601,6 +2602,10 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-warn{margin-top:7px;font-size:9.6px;line-height:1.4}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-export{margin-top:10px;font-size:9.8px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-legal{margin-top:7px;font-size:8px;line-height:1.45}
+  /* 2026-12-18 · 협력점(하부) 견적서 하단 면책 — 초압축 1줄·연한 회색 (본사 견적서 문구는 기존 그대로) */
+  #quotePrintSheet .qd-legal.qd-legal-partner{margin-top:8px;font-size:7.2px;line-height:1.4;color:#9CA3AF;letter-spacing:-.3px;white-space:nowrap}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="sk"] .qd-legal.qd-legal-partner,
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-legal.qd-legal-partner{margin-top:6px;font-size:7.2px;line-height:1.4;color:#9CA3AF;letter-spacing:-.3px;white-space:nowrap}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-corp{font-size:16.5px;padding-top:4px}
 
 
@@ -19273,8 +19278,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     else if (doc && kind === "soho") body += qpSohoFooter(brandKey, model);
     else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
-      '<p class="qd-legal">' + (qpIssuerPartner(o)
-        ? "※ 본 견적서의 협력 파트너는 견적왕(한성정보통신) 소속 임직원이 아닌 독립된 업무위탁(영업 위탁) 사업자이며, 본 견적서는 단순 참고용 안내입니다. 고객 지원금(사은품)은 각 해당 통신사 기준에 따라 고객 명의 계좌로 직접 입금되며, 위탁 영업자의 요금·약정·지원금 오안내, 임의 수정·수기 작성, 개인 선지급·대리 수령 및 모든 구두 약속에 대해서는 견적왕(한성정보통신)이 어떠한 책임도 부담하지 않습니다."
+      '<p class="qd-legal' + (qpIssuerPartner(o) ? ' qd-legal-partner' : '') + '">' + (qpIssuerPartner(o)
+        ? "※ 협력 파트너는 독립 위탁사업자(대리권 없음)이며 본 견적서는 참고용입니다. 지원금은 통신사 직접 지급 원칙이며, 영업자의 오안내·임의 수정·구두 약속·금전 거래에 대해 본사는 책임지지 않습니다."
         : "※ 본 견적서는 견적왕(한성정보통신)의 단순 요금 안내용이며, 실제 청약·설치 시 통신사 정책 및 현장 여건에 따라 변동될 수 있습니다.") + "</p>" +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
     "</div>";
