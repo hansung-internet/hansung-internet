@@ -9635,39 +9635,26 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }).catch(function () { return { ok: false, error: "network" }; });
   }
 
-  /* 2026.12.13 보안 조치 — 대표 마스터 코드·본사 정산 코드는 공개 소스에 값도 해시도 두지 않습니다.
-     (7자리·4자리 숫자의 SHA-256 해시는 몇 초면 원래 숫자가 나옵니다. 화면에 두면 코드가 그대로 새어 나갑니다.)
-     코드가 맞는지는 서버(public.hs_login)만 확인합니다. 서버가 확인해 준 뒤에는 그 사실을 '이 기기'에만
-     남겨 두어(폰 저장소), 서버가 잠시 안 될 때도 그 기기에서는 같은 코드로 들어갈 수 있게 합니다. */
-  function hsCodeSha256(code) {
-    var c = digits(String(code == null ? "" : code));
-    if (!c) return "";
-    return typeof sha256Hex === "function" ? sha256Hex(c) : "";
+  /* 2026.12.18 보안 조치 — 마스터·본사 정산 코드의 SHA-256 지문을 localStorage(hansung.trust.*)에
+     남겨 두고, 서버가 안 될 때 그 지문만으로 '오프라인 입장'까지 허용하던 기능을 완전히 제거했습니다.
+     (지문이 기기에 남으면 4~8자리 숫자 코드를 몇 초 만에 되찾을 수 있습니다.)
+     이제 마스터·본사 정산 코드는 서버(public.hs_login)가 확인해 줄 때만 입장합니다.
+     예전 버전이 이미 저장해 둔 지문 키가 있으면 페이지를 열 때와 로그인할 때 자동으로 지웁니다. */
+  var LEGACY_TRUST_KEYS = ["hansung.trust.master.v1", "hansung.trust.settle.v1", "hansung.trust.settlecode.v1"];
+  function purgeLegacyTrustKeys() {
+    try {
+      var ls = window.localStorage;
+      for (var i = 0; i < LEGACY_TRUST_KEYS.length; i++) ls.removeItem(LEGACY_TRUST_KEYS[i]);
+      var extra = [];
+      for (var j = 0; j < ls.length; j++) {
+        var k = ls.key(j);
+        if (k && k.indexOf("hansung.trust.") === 0 && LEGACY_TRUST_KEYS.indexOf(k) < 0) extra.push(k);
+      }
+      for (var h = 0; h < extra.length; h++) ls.removeItem(extra[h]);
+      return true;
+    } catch (e) { return false; }
   }
-  var DEVICE_TRUST_KEY = { master: "hansung.trust.master.v1", settle: "hansung.trust.settle.v1", settleCode: "hansung.trust.settlecode.v1" };
-  function hsNameNorm(name) {
-    var v = String(name == null ? "" : name);
-    try { if (v.normalize) v = v.normalize("NFC"); } catch (e) {}
-    return v.replace(/\s+/g, "").toLowerCase();
-  }
-  /* 정산 계정은 코드 + 담당자 성명이 모두 맞아야 하므로 두 값을 함께 지문으로 남깁니다 */
-  function settleTrustHash(code, name) {
-    var c = digits(String(code == null ? "" : code));
-    var n = hsNameNorm(name);
-    if (!c || !n) return "";
-    return typeof sha256Hex === "function" ? sha256Hex(c + "|" + n) : "";
-  }
-  function deviceTrustGet(kind) {
-    try { return String(window.localStorage.getItem(DEVICE_TRUST_KEY[kind] || "") || ""); } catch (e) { return ""; }
-  }
-  function deviceTrustOk(kind, fingerprint) {
-    var stored = deviceTrustGet(kind);
-    return !!(stored && fingerprint && stored === fingerprint);
-  }
-  function deviceTrustSave(kind, fingerprint) {
-    if (!DEVICE_TRUST_KEY[kind] || !fingerprint) return false;
-    try { window.localStorage.setItem(DEVICE_TRUST_KEY[kind], fingerprint); return true; } catch (e) { return false; }
-  }
+  try { purgeLegacyTrustKeys(); } catch (ePurgeInit) {}
 
   function hsdbLogin(role, name, code) {
     var r = (role === "admin" || role === "agency") ? role : "partner";
@@ -13755,8 +13742,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var c = digits(String(code == null ? "" : code));
     skip = skip || {};
     if (!c) return "";
-    if (deviceTrustOk("master", hsCodeSha256(c))) return "대표 마스터 코드";
-    if (deviceTrustOk("settleCode", hsCodeSha256(c))) return "본사 정산 코드";
     if (pinMatches("sales", c)) return "협력점 공용 코드";
     if (agencyPinMatches(c)) return "파트너 공용 코드";
     var p = partnerByCode(c);
@@ -13783,50 +13768,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return "";
   }
 
-  /* 마스터·본사 정산 코드의 판정은 위 주석대로 서버(hs_login)가 합니다. */
-
-  function enterAsMaster(role, code) {
-    saveMasterSession(code);
-    setAdminScope("master");
-    if (role === "admin") {
-      closePin();
-      clearStaffSession();
-      setMode("admin");
-      try { hsdbMasterLogin("admin", code); } catch (eM) {}
-      toast("총괄 관리자(마스터) 모드로 입장했습니다");
-      resumeGatePending();
-      return true;
-    }
-    if (role === "agency") {
-      /* 마스터: 등록된 파트너가 없어도 파트너 화면으로 바로 입장 */
-      if (!UPSTREAMS.length) { setActiveAgency(null); }
-      else if (UPSTREAMS.length > 1) return promptAgencyPick("master");
-      else setActiveAgency(UPSTREAMS[0].id);
-      var okA = enterAgencyMode();
-      if (okA !== false) { try { hsdbMasterLogin("agency", code); } catch (eM) {} resumeGatePending(); }
-      return okA;
-    }
-    closePin();
-    setActiveRep(null);
-    clearStaffSession();
-    setMode("sales");
-    try { hsdbMasterLogin("sales", code); } catch (eM) {}
-    toast("마스터 확인 모드(협력점 화면)로 입장했습니다");
-    resumeGatePending();
-    return true;
-  }
-
-  /* 본사 정산 코드 — 본사 입장 창 전용. 입장해도 정산 범위 탭만 열립니다. */
-  function enterAsAdminSettle(code, name) {
-    closePin();
-    clearStaffSession();
-    setAdminScope("settle");
-    setMode("admin");
-    try { hsdbMasterLogin("admin", code, name); } catch (eM) {}
-    toast("본사 정산 계정으로 입장했습니다 · 접수·정산 업무만 열립니다");
-    resumeGatePending();
-    return true;
-  }
+  /* 마스터·본사 정산 코드의 판정은 서버(hs_login)가 합니다.
+     2026.12.18 — 기기에 남은 지문으로 서버 없이 마스터·정산 화면을 열어 주던
+     오프라인 입장 함수(enterAsMaster·enterAsAdminSettle)는 서버 로그인 성공(applyHsdbLogin)으로
+     일원화하면서 제거했습니다. */
 
   function enterSalesByNameCode(v, typedName) {
     if (staffByCode(v)) { pinError("직원(관리자) 고유코드는 관리자 입장 창에서만 쓸 수 있습니다."); return false; }
@@ -13917,15 +13862,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     /* 상단 역할 바에 보여 줄 이름 — 이 탭에서만 기억합니다 */
     setLoginWho(typedName);
     var unified = ( role === "sales" || role === "auto" );
-    /* 대표 마스터 코드 — 공개 소스에는 값도 해시도 없습니다. 이 기기에서 서버로 한 번 확인받았으면
-       (device trust) 서버가 잠시 안 될 때도 그 기기에서만 그대로 들어갈 수 있습니다. */
-    if (deviceTrustOk("master", hsCodeSha256(v))) return enterAsMaster(unified ? "admin" : role, v);
-    /* 그 밖의 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
+    /* 2026.12.18 — 기기에 남은 지문으로 서버 없이 입장하던 오프라인 경로를 제거했습니다.
+       마스터·본사 정산 코드는 서버(hs_login)가 확인한 뒤 applyHsdbLogin 으로만 입장합니다. */
+    try { purgeLegacyTrustKeys(); } catch (ePT0) {}
+    /* 다른 코드로 들어오면 마스터 화면 전환 권한은 즉시 끝냅니다
        (협력점·파트너·직원·본사 정산 화면에는 전환 바가 절대 뜨지 않게) */
     clearMasterSession();
-    /* 본사 정산 계정 — 코드 + 담당자 성명이 모두 맞아야 합니다(서버가 확인).
-       이 기기에서 한 번 확인받은 뒤에는 같은 두 값으로 다시 들어갈 수 있습니다. */
-    if (deviceTrustOk("settle", settleTrustHash(v, typedName))) return enterAsAdminSettle(v, typedName);
     if (unified) {
       if (staffByCode(v)) return enterAdminByNameCode(v, typedName);
       if (upstreamByCode(v) || (agencyPinMatches(v) && !partnerByCode(v))) return enterAgencyByNameCode(v, typedName);
@@ -13977,19 +13919,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     hsdbStoreSession(res);
     /* 서버가 master로 확인해 준 경우에만 이 탭에 화면 전환(마스터) 권한을 엽니다.
        코드를 소스에서 알아보지 않으므로, 여기서 받은 확인이 유일한 근거입니다.
-       같은 사실을 이 기기(폰 저장소)에도 남겨, 서버가 잠시 안 될 때를 대비합니다. */
+       (기기 localStorage에는 아무 지문도 남기지 않습니다 — 2026.12.18 오프라인 입장 제거) */
+    try { purgeLegacyTrustKeys(); } catch (ePT1) {}
     if (res.master) {
       try { saveMasterSession(code); } catch (eMS) {}
-      try { deviceTrustSave("master", hsCodeSha256(code)); } catch (eMT) {}
     } else {
       try { clearMasterSession(); } catch (eMC) {}
-      try {
-        if (res.role === "admin_settle") {
-          deviceTrustSave("settle", settleTrustHash(code, typedName));
-          /* 코드만 따로도 이 기기에 남겨, 코드 중복검사에서 '본사 정산 코드'로 안내합니다 (기기 안에서만) */
-          deviceTrustSave("settleCode", hsCodeSha256(code));
-        }
-      } catch (eST) {}
     }
     closePin();
     var r = res.role || "partner";
@@ -33134,7 +33069,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T14:00:00+09:00";
+  var BUILD_VERSION = "2026-12-18T15:48:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43422,12 +43357,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       canPrintQuote: canPrintQuote,
       hsdbLeadPayload: hsdbLeadPayload,
       hsdbLeadIntoLocal: hsdbLeadIntoLocal,
-      hsCodeSha256: hsCodeSha256,
-      deviceTrustGet: deviceTrustGet,
-      deviceTrustSave: deviceTrustSave,
-      deviceTrustOk: deviceTrustOk,
-      settleTrustHash: settleTrustHash,
-      hsNameNorm: hsNameNorm,
+      purgeLegacyTrustKeys: purgeLegacyTrustKeys,
+      legacyTrustKeys: function () { return LEGACY_TRUST_KEYS.slice(); },
       adminScope: adminScope,
       isSettleScope: isSettleScope,
       isMasterAccount: isMasterAccount,
