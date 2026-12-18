@@ -299,14 +299,16 @@ body[data-mode="agency"] #adminPanel,
 body[data-mode="agency"] .admin-pane,
 body[data-mode="agency"] #adminSummaryBar,
 body[data-mode="agency"] #staffTabbar,
-body[data-mode="agency"] #staffGuide,
+body[data-mode="agency"] #staffGuideVideo,
+body[data-mode="customer"] #partnerGuideVideo,
+body[data-mode="admin"] #partnerGuideVideo,
 body[data-mode="agency"] #staffFlowNote,
 body[data-mode="agency"] .staff-tabbar,
 body[data-mode="customer"] #adminPanel,
 body[data-mode="customer"] .admin-pane,
 body[data-mode="customer"] #adminSummaryBar,
 body[data-mode="customer"] #partnerBoard,
-body[data-mode="customer"] #staffGuide{display:none !important}
+body[data-mode="customer"] #staffGuideVideo{display:none !important}
 /* 마스터(대표 코드)로 입장해 켜진 경우에만 전환 바가 보입니다 */
 body:not(.master-on) .master-bar{display:none !important}
 
@@ -2145,9 +2147,29 @@ body.work-sales.staff-view-quote .staff-flow-note{
   overflow-wrap:anywhere;
 }
 .staff-flow-note b{color:#0B7A55}
-/* 📖 협력점 사용 설명서 — 협력점 화면(work-sales)에서만 보입니다 (고객·파트너·본사 비노출) */
-#staffGuide{display:none}
-body.work-sales #staffGuide{display:block;margin:0 0 12px}
+/* 🎬 협력점·파트너 사용법 영상 — 글 설명서 대신 한 줄 버튼 + 플레이어 (해당 모드 안에서만 보임) */
+.guide-video{display:none}
+body.work-sales #staffGuideVideo{display:block;margin:0 0 12px}
+body.work-agency #partnerGuideVideo{display:block;margin:0 0 12px}
+.gv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gv-toggle{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:12px;border:1.5px solid #FF5A2C;background:linear-gradient(135deg,#FFF4EF,#FFE9E0);color:#B23A12;font:inherit;font-size:13.6px;font-weight:900;letter-spacing:-.02em;cursor:pointer;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.gv-toggle small{font-size:11px;font-weight:700;color:#8A4B34}
+.gv-toggle:hover{border-color:#E2441C;box-shadow:0 10px 22px -18px rgba(226,68,28,.8)}
+.gv-toggle:active{transform:translateY(1px)}
+.gv-toggle[aria-expanded="true"]{background:linear-gradient(135deg,#FF5A2C,#E2441C);color:#fff;border-color:#E2441C}
+.gv-toggle[aria-expanded="true"] small{color:#FFE3D6}
+.gv-hint{font-size:11.4px;font-weight:700;color:var(--muted)}
+.gv-player{margin-top:10px;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:0 16px 34px -26px rgba(15,23,42,.55)}
+.gv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0b1020}
+.gv-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.gv-sound{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:11px;border:0;background:linear-gradient(135deg,#FF5A2C,#E2441C);color:#fff;font:inherit;font-size:12.8px;font-weight:900;cursor:pointer}
+.gv-dl{display:inline-flex;align-items:center;min-height:42px;padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:800;text-decoration:none}
+.gv-note{font-size:11px;font-weight:700;color:var(--muted);margin-left:auto}
+@media (prefers-color-scheme: dark){
+  .gv-toggle{background:linear-gradient(135deg,#3A1D14,#2A1712);color:#FFB59B;border-color:#FF5A2C}
+  .gv-toggle small{color:#E7A48C}
+  .gv-toggle[aria-expanded="true"]{background:linear-gradient(135deg,#FF5A2C,#E2441C);color:#fff}
+}
 /* ① 견적서 화면 — 계산기·견적서만 보이고 접수·정산·서식함은 숨김 (도움 카드는 계산기 아래) */
 body.work-sales.staff-view-quote #staffArea{order:5;margin-top:16px}
 body.work-sales.staff-view-quote #staffLead,
@@ -6627,7 +6649,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <div>
         <p class="ag-kicker">파트너 전용 보드</p>
         <h2 class="ag-title" id="partnerBoardName">파트너 보드</h2>
-        <p class="ag-desc" id="partnerBoardDesc">본사가 맡긴 건물의 <b>7단계 진행</b>을 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간으로 반영됩니다.</p>
+        <p class="ag-desc" id="partnerBoardDesc">본사가 넘긴 접수건의 <b>7단계 진행</b>을 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간으로 반영됩니다.</p>
       </div>
       <div class="ag-head-actions">
         <button type="button" class="btn btn-outline" id="partnerBoardExit">고객 화면으로</button>
@@ -6639,34 +6661,32 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <small>누르면 해당 자리로 바로 이동합니다</small>
       </div>
       <div class="role-flow-steps">
-        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 1</em><strong>내가 맡은 건물 확인</strong><span>본사가 맡긴 건물·건수 확인</span></a>
+        <a class="role-flow-step" href="#partnerLeadList"><em>STEP 1</em><strong>내 접수건 확인</strong><span>본사가 넘긴 접수건·건수 확인</span></a>
         <a class="role-flow-step" href="#partnerLeadList"><em>STEP 2</em><strong>건물마다 7단계 체크</strong><span>개통 3~4일 전에 개통일 등록</span></a>
         <a class="role-flow-step" href="#partnerSettleCard"><em>STEP 3</em><strong>정산서 · 단가표 올리기</strong><span>금액 넣으면 저절로 계산</span></a>
         <a class="role-flow-step" href="#partnerLeadList"><em>STEP 4</em><strong>계산서 확인 · 입금</strong><span>본사 계산서 확인 후 입금완료</span></a>
       </div>
     </div>
-    <!-- 📖 파트너 사용 설명서 — 파트너 보드 안에서만 보입니다 (고객·협력점 화면 비노출) -->
-    <details class="admin-group admin-guide" id="partnerGuide">
-      <summary>📖 파트너 사용 설명서 (자세히 보기)</summary>
-      <div class="admin-guide-body">
-        <p class="admin-guide-lead">파트너가 하는 일은 네 가지예요. 위에서부터 순서대로만 하시면 됩니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
-        <ol class="admin-guide-list">
-          <li><b>① 파트너로 들어와서 내가 맡은 건물 확인</b>
-            <p>상단 <b>[파트너]</b>를 누르고 이름과 고유코드를 넣으면 들어갑니다. 본사가 맡긴 건물만 보이고, 화면 위 숫자 카드에서 <b>받은 접수·개통 끝난 건·받을 정산 금액·아직 못 받은 금액</b>을 바로 볼 수 있습니다.</p>
-          </li>
-          <li><b>② 건물마다 7단계 체크 · 개통일은 3~4일 전에 등록</b>
-            <p>건물마다 ① 서류접수 → ⑦ 개통완료까지 단계를 누르면 체크됩니다. ⑥ 센터 일정이 정해지면 <b>개통하기 3~4일 전까지 개통 예정일을 달력에 꼭 넣어</b> 주세요. 협력점이 세입자에게 개통안내문을 미리 붙일 수 있게 함께 보입니다.</p>
-          </li>
-          <li><b>③ 정산서 올리기 · 수수료 단가표(정책서) 올리기</b>
-            <p>① 정산서 올리기에서 정산서 파일과 <b>정산 금액(공급가)·세금 유형·이미 받은 금액(기지급액)</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 저절로 계산되어 본사로 넘어갑니다.</p>
-            <p>② 단가표(정책서) 올리기에서 <b>우리 회사 수수료 단가표</b>(.xlsx·.csv·.json·PDF·사진)를 올리면 표에 자동으로 채워집니다.</p>
-          </li>
-          <li><b>④ 본사 계산서 확인 후 '입금완료' 누르기 · 파트너 AI</b>
-            <p>정산서를 올리면 본사가 확인하고 <b>계산서 발행완료</b>를 눌러 줍니다. 파트너 화면에 발행완료가 뜨면 돈을 받은 뒤 <b>[💳 입금완료 찍기]</b>를 눌러 주세요. 모르는 것은 아래 <b>[파트너 AI 어드바이저]</b>에 편하게 물어보세요.</p>
-          </li>
-        </ol>
+
+    <!-- 🎬 파트너 사용법 영상 — 파트너 보드 안에서만 보입니다 (고객·협력점·본사 화면 비노출)
+         2026-12-18 · 글 사용 설명서를 없애고 [🎬 사용법 영상 보기] 한 줄 버튼으로 열며, 소리는 사용자가 눌러야 나옵니다 -->
+    <section class="guide-video" id="partnerGuideVideo" aria-label="파트너 사용법 영상">
+      <div class="gv-bar">
+        <button type="button" class="gv-toggle" id="partnerGuideToggle" aria-expanded="false" aria-controls="partnerGuidePlayer">🎬 사용법 영상 보기 <small>1분이면 끝 · 핵심 순서만 따라 하세요</small></button>
+        <span class="gv-hint">영상을 열어 <b>🔊 소리 켜고 재생</b>을 누르면 음성이 나옵니다</span>
       </div>
-    </details>
+      <div class="gv-player" id="partnerGuidePlayer" hidden>
+        <video id="partnerGuideMp4" class="gv-video" controls playsinline preload="metadata" muted poster="assets/guide-partner-poster.jpg" width="1280" height="720">
+          <source src="assets/guide-partner.mp4" type="video/mp4">
+          브라우저가 영상을 지원하지 않으면 <a href="assets/guide-partner.mp4" download>여기서 내려받아</a> 보세요.
+        </video>
+        <div class="gv-ctrls">
+          <button type="button" class="gv-sound" id="partnerGuideSound" aria-pressed="false">🔊 소리 켜고 재생</button>
+          <a class="gv-dl" href="assets/guide-partner.mp4" download>영상 저장</a>
+          <span class="gv-note">소리를 켜면 처음부터 재생됩니다</span>
+        </div>
+      </div>
+    </section>
 
     <div class="progress-alert" id="progressAlert" hidden aria-live="polite"></div>
     <p class="ag-note" id="partnerStaffNote" hidden></p>
@@ -6943,27 +6963,26 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <button type="button" role="tab" class="stb-btn" data-staff-view="docs" aria-selected="false" aria-controls="staffNotice"><em>④</em>서식·안내문</button>
     </div>
     <p class="staff-flow-note" id="staffFlowNote">견적서를 작성한 뒤 <b>② 계약 접수</b>를 진행하세요.</p>
-    <!-- 📖 협력점 사용 설명서 — 협력점(work-sales) 화면에서만 보입니다 (고객·파트너·본사 화면 비노출) -->
-    <details class="admin-group admin-guide" id="staffGuide">
-      <summary>📖 협력점 사용 설명서 (자세히 보기)</summary>
-      <div class="admin-guide-body">
-        <p class="admin-guide-lead">처음 쓰시는 협력점도 아래 네 단계만 따라 하면 됩니다. 궁금한 항목을 눌러 펼쳐 보세요.</p>
-        <ol class="admin-guide-list">
-          <li><b>① 견적서 만들기</b>
-            <p>맨 위 <b>① 견적서 만들기</b>에서 세대 수·속도·TV 조건만 고르면 통신사별 월 요금이 바로 나옵니다. 마음에 드는 조건은 견적서로 저장해 고객에게 그대로 보낼 수 있습니다.</p>
-          </li>
-          <li><b>② 계약 접수</b>
-            <p>계약이 성사되면 <b>② 계약 접수</b>에서 고객 정보·건물명·입주자 메모를 넣어 접수합니다. 내 협력점 이름과 연락처는 자동으로 들어갑니다. 잘못 올린 건은 목록에서 사유를 남기고 취소할 수 있습니다.</p>
-          </li>
-          <li><b>③ 진행·정산 확인</b>
-            <p><b>③ 진행·정산</b>에서 본사와 파트너가 올리는 ① 서류접수 → ⑦ 개통완료 단계와 <b>개통 예정일</b>, 내 예상 마진·정산 상태를 실시간으로 확인합니다. 궁금한 점은 <b>협력점 AI 어드바이저</b>에게 바로 물어보세요.</p>
-          </li>
-          <li><b>④ 서식·안내문 출력</b>
-            <p><b>④ 서식·안내문</b>에서 계약서·구비서류를 내려받고, 세입자 개통안내문은 PNG로 저장하거나 인쇄해 바로 돌릴 수 있습니다. 안내문에는 내 협력점 연락처가 자동으로 들어갑니다.</p>
-          </li>
-        </ol>
+
+    <!-- 🎬 협력점 사용법 영상 — 협력점(work-sales) 화면에서만 보입니다 (고객·파트너·본사 화면 비노출)
+         2026-12-18 · 글 사용 설명서를 없애고 [🎬 사용법 영상 보기] 한 줄 버튼으로 열며, 소리는 사용자가 눌러야 나옵니다 -->
+    <section class="guide-video" id="staffGuideVideo" aria-label="협력점 사용법 영상">
+      <div class="gv-bar">
+        <button type="button" class="gv-toggle" id="staffGuideToggle" aria-expanded="false" aria-controls="staffGuidePlayer">🎬 사용법 영상 보기 <small>1분이면 끝 · 순서대로 따라 하세요</small></button>
+        <span class="gv-hint">영상을 열어 <b>🔊 소리 켜고 재생</b>을 누르면 음성이 나옵니다</span>
       </div>
-    </details>
+      <div class="gv-player" id="staffGuidePlayer" hidden>
+        <video id="staffGuideMp4" class="gv-video" controls playsinline preload="metadata" muted poster="assets/guide-sales-poster.jpg" width="1280" height="720">
+          <source src="assets/guide-sales.mp4" type="video/mp4">
+          브라우저가 영상을 지원하지 않으면 <a href="assets/guide-sales.mp4" download>여기서 내려받아</a> 보세요.
+        </video>
+        <div class="gv-ctrls">
+          <button type="button" class="gv-sound" id="staffGuideSound" aria-pressed="false">🔊 소리 켜고 재생</button>
+          <a class="gv-dl" href="assets/guide-sales.mp4" download>영상 저장</a>
+          <span class="gv-note">소리를 켜면 처음부터 재생됩니다</span>
+        </div>
+      </div>
+    </section>
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
@@ -14525,6 +14544,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     if (m === "customer" && typeof setActiveRep === "function") setActiveRep(null);
     if (m === "customer" && typeof clearMasterSession === "function") clearMasterSession();
+    /* 2026-12-18 · 화면을 옮기면 사용법 영상은 멈추고 음소거합니다 (다른 모드에서 소리·재생이 남지 않게) */
+    try { if (typeof guideVideoPauseAll === "function") guideVideoPauseAll(); } catch (eGV) {}
 
     var staff = isStaff();
     var agency = (m === "agency");
@@ -14584,7 +14605,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if ($("sohoSales")) $("sohoSales").hidden = !staff;
     if ($("staffArea")) $("staffArea").hidden = !staff;
     /* 협력점 사용 설명서는 협력점 화면에서만 (본사·파트너·고객 화면 비노출) */
-    if ($("staffGuide")) $("staffGuide").hidden = !(staff && m === "sales");
+    if ($("staffGuideVideo")) $("staffGuideVideo").hidden = !(staff && m === "sales");
     if ($("partnerBoard")) $("partnerBoard").hidden = !agency;
     if (agency) {
       try { if (hsdbHasSession()) hsdbPullLeads(true); else hsdbRenderState(); } catch (eA) {}
@@ -14683,7 +14704,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         if (kpis) {
           kpis.hidden = !(canL || canS);
           kpis.innerHTML = workKpiHtml([
-            ["배정 접수", canL ? list.length + "건" : "−", canL ? "partner-list" : "", "맡은 건물·단계 목록 보기"],
+            ["배정 접수", canL ? list.length + "건" : "−", canL ? "partner-list" : "", "접수건·단계 목록 보기"],
             ["개통완료", canL ? t.done + "건" : "−", canL ? "partner-done" : "", "개통완료 건만 보기"],
             ["지급할 정산금", canS ? won(t.due) : "−", canS ? "partner-settle" : "", "정산서·자금 칸 보기"],
             ["잔여 미지급금", canS ? won(t.left) : "−", canS ? "partner-settle" : "", "정산서·자금 칸 보기"]
@@ -14694,7 +14715,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (title) title.textContent = (ag ? ag.name + " " : "") + "파트너(정산·정책) 대시보드";
       if (desc) desc.textContent = "배정된 접수 건의 개통완료 처리와 정산서 업로드·금액 검증만 모았습니다. 고객용 홍보 화면은 숨겨져 있습니다.";
       if (kpis) { kpis.hidden = false; kpis.innerHTML = workKpiHtml([
-        ["배정 접수", list.length + "건", "partner-list", "맡은 건물·단계 목록 보기"],
+        ["배정 접수", list.length + "건", "partner-list", "접수건·단계 목록 보기"],
         ["개통완료", t.done + "건", "partner-done", "개통완료 건만 보기"],
         ["지급할 정산금", won(t.due), "partner-settle", "정산서·자금 칸 보기"],
         ["잔여 미지급금", won(t.left), "partner-settle", "정산서·자금 칸 보기"]
@@ -23121,7 +23142,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var staffNow = isStaff();
     area.hidden = !staffNow;
     /* 협력점 사용 설명서는 협력점 화면에서만 — 본사·파트너·고객 화면에는 보이지 않습니다 */
-    if ($("staffGuide")) $("staffGuide").hidden = !(staffNow && MODE === "sales");
+    if ($("staffGuideVideo")) $("staffGuideVideo").hidden = !(staffNow && MODE === "sales");
     if (!staffNow) return;
     syncLeadAgentIdentity();
     syncLeadQuote();
@@ -28618,10 +28639,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             ups.map(function (u) {
               return '<option value="' + esc(u.id) + '"' + (String(u.id) === String(owner.id) ? " selected" : "") + '>' + esc(u.name || "(파트너)") + '</option>';
             }).join("") + '</select></label></div>'
-        : '<p class="sd-note">올릴 파트너: <b>' + esc(owner.name) + '</b> · 등록된 파트너가 없어도 맡은 건과 상관없이 바로 올릴 수 있습니다.</p>';
+        : '<p class="sd-note">올릴 파트너: <b>' + esc(owner.name) + '</b> · 등록된 파트너가 없어도 접수건과 상관없이 바로 올릴 수 있습니다.</p>';
     }
     var list = ag ? agencyLeads() : LEADS.filter(function (l) { return String(l.upstreamId || "") === String(owner.id); });
-    var opts = '<option value="">일반 정산서 (맡은 건 없음)</option>' + list.map(function (l) {
+    var opts = '<option value="">일반 정산서 (접수건 없음)</option>' + list.map(function (l) {
       return '<option value="' + esc(l.id) + '">' + esc((l.customerName || "고객") + " · " + (l.detail || "")) + '</option>';
     }).join("");
     var docs = settleDocsOf("upstream", owner.id);
@@ -28632,7 +28653,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     box.innerHTML =
       '<div class="sd-top"><b>정산서 올리기</b>' +
-        '<span>' + esc(owner.name) + ' · 맡은 건이 없어도 올리고 받을 수 있습니다 · 보관 ' + docs.length + '건</span></div>' +
+        '<span>' + esc(owner.name) + ' · 접수건이 없어도 올리고 받을 수 있습니다 · 보관 ' + docs.length + '건</span></div>' +
       ownerPick +
       '<div class="sd-grid">' +
         '<label><span>① 연결할 접수 건</span><select id="psdLead">' + opts + '</select></label>' +
@@ -29104,7 +29125,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var PSTAFF_TARGET = "";
   var PSTAFF_LOAD_AT = 0, PSTAFF_LOAD_KEY = "";
   var PSTAFF_PERMS = [
-    { key: "leads", label: "접수·개통 현황", desc: "맡은 건물·7단계 진행" },
+    { key: "leads", label: "접수·개통 현황", desc: "접수건·7단계 진행" },
     { key: "settle", label: "정산·계산서·입금", desc: "정산서·금액·입금완료" },
     { key: "policy", label: "정책·단가", desc: "정책서 등록·수정" },
     { key: "ai", label: "AI 어드바이저", desc: "정산 금액 검수" }
@@ -29160,7 +29181,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     set("partnerSettleCard", !staff || canSettle);
     set("partnerFeePanel", !staff || canPolicy);
     set("partnerAi", !staff || canAI);
-    set("partnerGuide", !staff);
+    set("partnerGuideVideo", !staff);
     var flow = document.querySelector("#partnerBoard .role-flow");
     if (flow) flow.hidden = staff;
     var pills = document.querySelector("#partnerBoard .staff-pills");
@@ -29440,7 +29461,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var agName = ag ? ag.name : "전체 개소";
     if ($("partnerBoardName")) $("partnerBoardName").textContent = agName + " · 파트너 보드";
     if ($("partnerBoardDesc")) {
-      $("partnerBoardDesc").innerHTML = "본사가 맡긴 건물마다 <b>7단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간 반영됩니다.";
+      $("partnerBoardDesc").innerHTML = "본사가 넘긴 접수건마다 <b>7단계 진행상태</b>를 체크하고 <b>정산서</b>를 올리면 본사·협력점에 실시간 반영됩니다.";
     }
     var agAll = agencyLeads();
     var agCancelHidden = agAll.filter(function (l) { return l.status === "cancelled"; }).length;
@@ -29451,7 +29472,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if ($("partnerKpi")) {
       /* 2026-12-13 · 숫자 카드를 누르면 그 목록/정산 칸으로 바로 이동합니다 */
       var cards = [
-        ["맡은 건", list.length + "건", false, "partner-list", "맡은 건물·단계 목록 보기"],
+        ["접수건", list.length + "건", false, "partner-list", "접수건·단계 목록 보기"],
         ["개통완료", t.done + "건", false, "partner-done", "개통완료 건만 보기"],
         ["받을 정산 금액", won(t.due), true, "partner-settle", "정산서·자금 칸 보기"],
         ["이미 받은 금액", won(t.paid), false, "partner-settle", "정산서·자금 칸 보기"],
@@ -29468,7 +29489,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       });
     }
     if ($("partnerBoardNote")) {
-      $("partnerBoardNote").textContent = "파트너 " + agName + " · 맡은 건 " + list.length + "건 · 지급 " + won(t.paid) + " / 총 정산 " + won(t.due) + " · 잔여 미지급 " + won(t.left) + (agCancelHidden ? " · 취소 " + agCancelHidden + "건 숨김" : "");
+      $("partnerBoardNote").textContent = "파트너 " + agName + " · 접수건 " + list.length + "건 · 지급 " + won(t.paid) + " / 총 정산 " + won(t.due) + " · 잔여 미지급 " + won(t.left) + (agCancelHidden ? " · 취소 " + agCancelHidden + "건 숨김" : "");
     }
     var box = $("partnerLeadList");
     if (!box) return;
@@ -29979,7 +30000,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return true;
   }
 
-  /* 탭 배지 — ① 맡은 건 · ② 정산·입금 대기 · ③ 단가표 줄 수 */
+  /* 탭 배지 — ① 접수건 · ② 정산·입금 대기 · ③ 단가표 줄 수 */
   function updatePartnerTabs(list, t) {
     var n1 = $("ptNLeads"), n2 = $("ptNSettle"), n3 = $("ptNFee");
     var rows = (list || []).filter(function (l) { return l.status !== "cancelled"; });
@@ -30467,6 +30488,89 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if ((elapsed >= 260 && still >= 4) || elapsed >= 1500) { openNow(); return; }
       window.requestAnimationFrame(waitScroll);
     })();
+  }
+
+  /* ============================================================
+     2026-12-18 · 협력점·파트너 사용법 영상
+     · 글 사용 설명서를 없애고 [🎬 사용법 영상 보기] 버튼으로 열고 닫습니다.
+     · 소리는 사용자가 [🔊 소리 켜고 재생]을 눌러야 나옵니다 (자동 재생·자동 소리 없음).
+     · 각 영상은 해당 모드(협력점=work-sales / 파트너=work-agency) 안에서만 보입니다.
+     ============================================================ */
+  var GUIDE_VIDEOS = {
+    sales: { box: "staffGuideVideo", toggle: "staffGuideToggle", player: "staffGuidePlayer", video: "staffGuideMp4", sound: "staffGuideSound" },
+    partner: { box: "partnerGuideVideo", toggle: "partnerGuideToggle", player: "partnerGuidePlayer", video: "partnerGuideMp4", sound: "partnerGuideSound" }
+  };
+
+  function guideVideoEl(kind) {
+    var c = GUIDE_VIDEOS[kind];
+    if (!c) return null;
+    return { box: $(c.box), toggle: $(c.toggle), player: $(c.player), video: $(c.video), sound: $(c.sound) };
+  }
+
+  function guideVideoSoundSync(kind) {
+    var g = guideVideoEl(kind);
+    if (!g || !g.video || !g.sound) return;
+    var on = !g.video.muted && g.video.volume > 0;
+    g.sound.textContent = on ? "🔇 소리 끄기" : (g.video.paused ? "🔊 소리 켜고 재생" : "🔊 소리 켜기");
+    g.sound.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function guideVideoClose(kind) {
+    var g = guideVideoEl(kind);
+    if (!g) return;
+    if (g.video) { try { g.video.pause(); g.video.muted = true; g.video.currentTime = 0; } catch (e) {} }
+    if (g.player) g.player.hidden = true;
+    if (g.toggle) g.toggle.setAttribute("aria-expanded", "false");
+    guideVideoSoundSync(kind);
+  }
+
+  function guideVideoPauseAll() {
+    ["sales", "partner"].forEach(function (k) {
+      var g = guideVideoEl(k);
+      if (g && g.video) { try { g.video.pause(); g.video.muted = true; } catch (e) {} }
+      guideVideoSoundSync(k);
+    });
+  }
+
+  function wireGuideVideos() {
+    Object.keys(GUIDE_VIDEOS).forEach(function (kind) {
+      var g = guideVideoEl(kind);
+      if (!g || !g.toggle) return;
+      if (g.toggle.getAttribute("data-wired") === "1") return;
+      g.toggle.setAttribute("data-wired", "1");
+      g.toggle.addEventListener("click", function () {
+        var open = g.toggle.getAttribute("aria-expanded") === "true";
+        if (open) { guideVideoClose(kind); return; }
+        if (g.player) g.player.hidden = false;
+        g.toggle.setAttribute("aria-expanded", "true");
+        if (g.video) {
+          try { g.video.muted = true; g.video.pause(); } catch (e) {}
+          try { g.video.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e2) {}
+        }
+        guideVideoSoundSync(kind);
+      });
+      if (g.sound && g.video) {
+        g.sound.addEventListener("click", function () {
+          if (g.video.muted || g.video.volume === 0) {
+            g.video.muted = false;
+            g.video.volume = 1;
+            var p = g.video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else if (!g.video.paused) {
+            g.video.muted = true;
+          } else {
+            g.video.muted = false;
+            var p2 = g.video.play();
+            if (p2 && p2.catch) p2.catch(function () {});
+          }
+          guideVideoSoundSync(kind);
+        });
+        g.video.addEventListener("volumechange", function () { guideVideoSoundSync(kind); });
+        g.video.addEventListener("play", function () { guideVideoSoundSync(kind); });
+        g.video.addEventListener("pause", function () { guideVideoSoundSync(kind); });
+        g.video.addEventListener("ended", function () { guideVideoSoundSync(kind); });
+      }
+    });
   }
 
   function wireMode() {
@@ -33029,7 +33133,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T05:10:00+09:00";
+  var BUILD_VERSION = "2026-12-18T14:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -34840,6 +34944,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   buildAdminForm();
   wireAdmin();
   wireMode();
+  try { wireGuideVideos(); } catch (eGV0) {}
   wireMultiCarrier();
   wireQuick();
   wireStaff();
