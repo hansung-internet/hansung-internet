@@ -4719,7 +4719,7 @@ body.is-work-mode #workHead{display:block}
 .fee-row{display:grid;grid-template-columns:112px 96px 1.1fr 116px 1fr 32px;gap:6px;align-items:center;padding:7px 9px;border-top:1px solid var(--surface-line);font-size:11px}
 .fee-row.head{background:var(--surface-soft);border-top:0;font-weight:900;color:var(--muted);font-size:10px;letter-spacing:.02em}
 .fee-row select,.fee-row input{width:100%;padding:6px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:11px;min-width:0}
-.fee-row input[type="number"]{text-align:right;font-family:var(--font-num)}
+.fee-row input[data-money]{text-align:right;font-family:var(--font-num)}
 .fee-del{border:0;background:transparent;color:#C43C3C;font-size:15px;line-height:1;cursor:pointer}
 .fee-note{font-size:11px;line-height:1.62;color:var(--muted);margin-top:8px}
 .fee-note b{color:var(--ink-2)}
@@ -7627,12 +7627,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
                 <button type="button" class="chip" data-lead-const-pay="agent" aria-pressed="true">영업자 수수료에서 차감</button>
                 <button type="button" class="chip" data-lead-const-pay="customer" aria-pressed="false">고객 지원금에서 차감</button>
               </div>
-              <p class="lead-fee-note" id="leadConstructionNote">본사 실사 후 확정된 공사비를 <b>영업자 수수료에서 차감</b>합니다. 실사비용은 영업자 부담입니다 (수도권 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만).</p>
+              <p class="lead-fee-note" id="leadConstructionNote">본사 실사 후 확정된 공사비를 <b>영업자 수수료에서 차감</b>합니다. 실사비용은 영업자 부담입니다 (수도권 200,000원 · 충청 100,000원 · 강원 200,000원 · 전라·경상 300,000원).</p>
             </div>
           </div>
-          <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="number" id="leadConstructionFee" name="construction_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
-          <label class="lead-field"><span>기준 수수료 (원 · 부가세 별도)</span><input type="number" id="leadFee" inputmode="numeric" min="0" step="10000" placeholder="자동 계산"></label>
-          <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="number" id="leadCustomerFee" name="customer_fee" inputmode="numeric" min="0" step="10000" value="0" placeholder="0"></label>
+          <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="text" id="leadConstructionFee" name="construction_fee" inputmode="numeric" autocomplete="off" data-money value="0원" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
+          <label class="lead-field"><span>기준 수수료 (원 · 부가세 별도)</span><input type="text" id="leadFee" inputmode="numeric" autocomplete="off" data-money placeholder="자동 계산"></label>
+          <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="text" id="leadCustomerFee" name="customer_fee" inputmode="numeric" autocomplete="off" data-money value="0원" placeholder="0"></label>
           <div class="lead-field wide"><span>정산 방식</span>
             <div class="chips tax-chips" id="leadTaxChips" role="group" aria-label="정산 방식">
               <button type="button" class="chip" data-lead-tax="withholding_33" aria-pressed="true">3.3% 공제</button>
@@ -7642,7 +7642,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           </div>
           <div class="lead-fee-split wide" id="leadFeeSplit">
             <div><span>기준 수수료 (부가세 별도)</span><b id="leadBaseOut">0원</b></div>
-            <div id="leadHqRow"><span id="leadHqLabel">본사 대면 차감 (-2만/실)</span><b id="leadHqOut">0원</b></div>
+            <div id="leadHqRow"><span id="leadHqLabel">본사 대면 차감 (-20,000원/실)</span><b id="leadHqOut">0원</b></div>
             <div id="leadConstructionRow"><span id="leadConstructionLabel">구내공사비 차감</span><b id="leadConstructionOut">0원</b></div>
             <div><span>고객 지원금(고객 수수료)</span><b id="leadCustomerOut">0원</b></div>
             <div class="net"><span>실제 협력점 지급액</span><b id="leadNetOut">0원</b></div>
@@ -8433,7 +8433,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
             <b>시장 동향 · 단가 리포트</b>
             <span>백원(AI) 일일 브리핑을 붙여넣어 저장하거나, 검색 API 연동 시 자동 수신</span>
           </div>
-          <textarea id="marketReportText" spellcheck="false" placeholder="예: 오늘 통신사 지원금 동향 — LG U+ 500M 지원금 17~23만 유지, SKB 소매 코드 조기 마감 주의 …"></textarea>
+          <textarea id="marketReportText" spellcheck="false" placeholder="예: 오늘 통신사 지원금 동향 — LG U+ 500M 지원금 170,000~230,000원 유지, SKB 소매 코드 조기 마감 주의 …"></textarea>
           <div class="market-actions">
             <button type="button" class="btn btn-solid btn-sm" id="marketReportSave">리포트 저장</button>
             <button type="button" class="btn btn-outline btn-sm" id="marketReportClear">비우기</button>
@@ -9263,8 +9263,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 견적왕 전담 상담팀"></label>
       <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
-      <label class="lead-field" id="qpSupportPerField" hidden><span>호실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" value="0"></label>
-      <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" value="0"></label>
+      <label class="lead-field" id="qpSupportPerField" hidden><span>호실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
+      <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
       <p class="qp-support-calc wide" id="qpSupportCalc" hidden></p>
     </div>
     <div class="qp-preview-frame"><div id="quotePreview"></div></div>
@@ -9306,12 +9306,21 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     });
   }
   function num(v, d) {
-    var n = Number(v);
+    /* 2026-12-18 · "2,500,000원" · "2500000" · "2,500,000" 모두 순수 숫자로 읽습니다 */
+    var n;
+    if (typeof v === "string") {
+      var s = v.trim();
+      var cleaned = s.replace(/[,\s원₩]/g, "");
+      n = (cleaned !== "" && /^[+-]?\d+(?:\.\d+)?$/.test(cleaned)) ? Number(cleaned) : Number(s);
+    } else {
+      n = Number(v);
+    }
     return isFinite(n) ? n : (d == null ? 0 : d);
   }
-  /* 금액 입력칸 — 세 자리 콤마(,)
-     · 입력칸에는 3,360,000 처럼 콤마를 넣어 보여 주고,
-       읽을 때는 숫자만 남겨 계산합니다. (콤마 때문에 NaN 이 뜨지 않게) */
+  /* 금액 입력칸 — 1,000,000원 형식
+     · 입력칸에는 1,000,000원 처럼 콤마와 원을 붙여 보여 주고,
+       읽을 때는 숫자만 남겨 계산합니다. (콤마·원 때문에 NaN 이 뜨지 않게)
+     · 입력 중(focus)에는 숫자만, 칸을 벗어나면(blur) 1,000,000원으로 정리합니다. */
   function digitsOf(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
   function moneyNum(v) {
     var d = digitsOf(v);
@@ -9321,20 +9330,22 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
   function moneyText(n) {
     var v = Math.max(0, Math.round(num(n)));
-    return v > 0 ? fmt(v) : "0";
+    return fmt(v) + "원";
   }
-  /* 입력칸 값을 콤마 형식으로 다시 쓰고, 커서 위치는 숫자 개수 기준으로 지켜 줍니다 */
+  /* 입력칸 값을 1,000,000원(입력 중에는 콤마만) 형식으로 다시 쓰고, 커서 위치는 숫자 개수 기준으로 지켜 줍니다 */
   function formatMoneyInput(el) {
     if (!el) return;
     var raw = String(el.value == null ? "" : el.value);
+    var focused = false;
+    try { focused = (document.activeElement === el); } catch (eF) { focused = false; }
+    var digits = digitsOf(raw);
+    var out = digits ? fmt(Number(digits)) + (focused ? "" : "원") : "";
+    if (out === raw) return;
     var caret = null;
     try { caret = el.selectionStart; } catch (e) { caret = null; }
-    var digits = digitsOf(raw);
-    var out = digits ? fmt(Number(digits)) : "";
-    if (out === raw) return;
     var keep = digitsOf(caret == null ? raw : raw.slice(0, caret)).length;
     el.value = out;
-    if (caret != null) {
+    if (caret != null && focused) {
       var pos = 0, seen = 0;
       while (pos < out.length && seen < keep) {
         if (/[0-9]/.test(out.charAt(pos))) seen++;
@@ -9347,6 +9358,75 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (!el) return;
     el.value = moneyText(n);
   }
+  /* 2026-12-18 · 사이트 모든 금액 입력칸( input[data-money] ) 공통 규칙
+     · 누르면 숫자만 남기고(0원이면 비우고) 전체 선택 → 바로 새 금액 입력
+     · 벗어나면 1,000,000원 형식으로 정리 (0이었다가 비운 칸은 0원으로 복원, 원래 빈칸은 빈칸 유지) */
+  function moneyInputOf(ev) {
+    var t = ev && ev.target;
+    if (!t || t.nodeType !== 1 || !t.matches) return null;
+    return t.matches("input[data-money]") ? t : null;
+  }
+  function prepMoneyInput(el) {
+    if (!el) return;
+    var raw = String(el.value == null ? "" : el.value);
+    var d = digitsOf(raw);
+    var wasZero = (d !== "" && Number(d) === 0);
+    try { el.__moneyWasZero = wasZero; } catch (e) {}
+    if (wasZero) el.value = "";
+    else if (d !== "") el.value = d;
+  }
+  function finalizeMoneyInput(el) {
+    if (!el) return;
+    var d = digitsOf(el.value);
+    if (!d && el.__moneyWasZero) d = "0";
+    if (!d) { el.value = ""; return; }
+    el.value = fmt(Number(d)) + "원";
+    try { el.__moneyWasZero = (Number(d) === 0); } catch (e) {}
+  }
+  function formatMoneyInputs(root) {
+    if (!root || !root.querySelectorAll) return 0;
+    var list = root.querySelectorAll("input[data-money]");
+    var changed = 0;
+    Array.prototype.forEach.call(list, function (el) {
+      if (document.activeElement === el) return;
+      var before = el.value;
+      formatMoneyInput(el);
+      if (el.value !== before) changed++;
+    });
+    return changed;
+  }
+  document.addEventListener("focusin", function (ev) {
+    var el = moneyInputOf(ev);
+    if (!el) return;
+    try { prepMoneyInput(el); } catch (eP) {}
+    setTimeout(function () { try { if (document.activeElement === el) el.select(); } catch (eS) {} }, 0);
+  }, true);
+  document.addEventListener("focusout", function (ev) {
+    var el = moneyInputOf(ev);
+    if (!el) return;
+    try { finalizeMoneyInput(el); } catch (eF) {}
+  }, true);
+  (function wireMoneyInputs() {
+    try { formatMoneyInputs(document); } catch (eW) {}
+    if (typeof MutationObserver === "undefined" || !document.body) return;
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes || [];
+        for (var j = 0; j < added.length; j++) {
+          var node = added[j];
+          if (!node || node.nodeType !== 1) continue;
+          if (node.matches && node.matches("input[data-money]")) {
+            if (document.activeElement !== node) formatMoneyInput(node);
+          } else if (node.querySelectorAll) {
+            Array.prototype.forEach.call(node.querySelectorAll("input[data-money]"), function (el) {
+              if (document.activeElement !== el) formatMoneyInput(el);
+            });
+          }
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  })();
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function isObj(v) { return !!v && typeof v === "object" && !(v instanceof Array); }
 
@@ -10675,7 +10755,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 15,
+    version: 16,
     access: {
       salesPinHash: "111021112",
       /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
@@ -10918,8 +10998,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       /* 기본은 안심보상인터넷(스미싱·피싱 차단 + 피해 보상), 결제안심(LTE 무선 라우터)은 추가 옵션 */
       inet: [
         { name: "안심보상인터넷 100M", note: "SOHO 100M · 스미싱·피싱 자동 차단 · PC 10대 동시접속", price: 23000 },
-        { name: "안심보상인터넷 500M", note: "SOHO 500M · 스미싱 차단 · 금융피해 연 300만 보상 · PC 10대", price: 33000 },
-        { name: "안심보상인터넷 1G", note: "SOHO 1G · 금융피해 연 300만 + 기기수리 연 50만 · PC 10대", price: 39000 },
+        { name: "안심보상인터넷 500M", note: "SOHO 500M · 스미싱 차단 · 금융피해 연 3,000,000원 보상 · PC 10대", price: 33000 },
+        { name: "안심보상인터넷 1G", note: "SOHO 1G · 금융피해 연 3,000,000원 + 기기수리 연 500,000원 · PC 10대", price: 39000 },
         /* 2026-12-15 사용자 확정 · 계산기 목록에는 일반(와이파이기본) 행을 두지 않습니다 — 안심보상 3종만 */
         { name: "오피스넷 100M (유동IP)", note: "기업전용 · 3년 약정", price: 28000 },
         { name: "오피스넷 500M (유동IP)", note: "기업전용 · 3년 약정", price: 40000 },
@@ -10981,7 +11061,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       },
       lg: {
         cash: 2500000, cash5yr: 3000000, voucher: 0, base: 15, commission: 270000, commission5yrAdd: 40000, commissionBasicAdd: 20000,
-        commissionNote: "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (부가세 별도) · 본사 지원금 3년 250만 / 5년 300만 (15실 기준)",
+        commissionNote: "3년 500M 실속형 270,000원/실 · 기본형 +20,000원/실 · 5년 +40,000원/실 (부가세 별도) · 본사 지원금 3년 2,500,000원 / 5년 3,000,000원 (15실 기준)",
         bizCommission: 250000,
         bizNote: "LG 기업 다회선: 3년 약정 · 보증보험 발행 필수(전액 지원) · 수수료 250,000원/건 (보증보험료 포함 · 부가세 별도) · 인터넷 38,500원/회선 · IPTV 7,700원/실 · 4K STB 1,650원/실 (고객 청구액 부가세 포함 · 본사 기업견적서 기준) · 지원금은 기업견적서 예시 3,360,000원(1회성)으로 실수·조건에 따라 본사 확인",
         payout: "1회성 / 일시불 / 미공제 · LGU+ 전산 개통 완료 기준 익주 금요일 입금",
@@ -11303,6 +11383,17 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         "표시 요금은 LG U+ SOHO 3년 약정 공급가 기준입니다. 지원금은 조건에 따라 별도 상담으로 안내해 드립니다.",
         DEFAULTS.company.sohoNotice);
       s.version = 15;
+    }
+    /* v16 (2026-12-18 이한성 "LG는 상품권이 없으니 항목은 삭제해")
+       · LG 상품권 항목 삭제 — 저장값이 남아 있어도 0으로 정리 (SK·KT 상품권은 유지) */
+    if (num(s.version) < 16) {
+      if (!s.sales) s.sales = {};
+      if (!s.sales.lg) s.sales.lg = {};
+      s.sales.lg.voucher = 0;
+      if (s.sales.lg && s.sales.lg.commissionNote === "3년 500M 실속형 27만/실 · 기본형 +2만/실 · 5년 +4만/실 (부가세 별도) · 본사 지원금 3년 250만 / 5년 300만 (15실 기준)") {
+        s.sales.lg.commissionNote = "3년 500M 실속형 270,000원/실 · 기본형 +20,000원/실 · 5년 +40,000원/실 (부가세 별도) · 본사 지원금 3년 2,500,000원 / 5년 3,000,000원 (15실 기준)";
+      }
+      s.version = 16;
     }
     return s;
   }
@@ -16366,8 +16457,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function salesInfo(key, r) {
     var s = CONFIG.sales[key] || {};
     var st = SALES[key] || { support: null, touched: false, prepay: 0, includeSupport: true };
+    var lmVoucher = (key === "lg") ? 0 : num(s.voucher);   /* 2026-12-18 · LG는 상품권 없음(항목 삭제) */
     var total = (key === "lg" && Number(MULTI.term) === 5 && num(s.cash5yr) > 0)
-      ? num(s.cash5yr) : num(s.cash) + num(s.voucher);
+      ? num(s.cash5yr) : num(s.cash) + lmVoucher;
     var perUnit = num(s.base) > 0 ? Math.round(total / num(s.base)) : 0;
     /* 호실당 1,000원 단위 × 실수 — 호실당 입력칸과 총액이 1원까지 맞습니다 */
     var auto = Math.round(perUnit / 1000) * 1000 * Math.max(1, Math.round(num(MULTI.n)));
@@ -16454,7 +16546,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       '<dl class="sp-rows">' +
         "<div><dt>" + (isLgBiz ? "기업다회선 지원금" : "엑셀 지원금") + "</dt><dd>" +
           (isLgBiz ? "3,360,000원 · 1회성 · 일시불 (기업견적서 기준)" : won(total) + " · " + esc(s.base) + "실 기준") + "</dd></div>" +
-        (num(s.voucher) > 0 ? "<div><dt>구성</dt><dd>현금 " + won(s.cash) + " + 상품권 " + won(s.voucher) + "</dd></div>" : "") +
+        ((key !== "lg" && num(s.voucher) > 0) ? "<div><dt>구성</dt><dd>현금 " + won(s.cash) + " + 상품권 " + won(s.voucher) + "</dd></div>" : "") +
         "<div><dt>지급 조건</dt><dd>" + esc(s.payout) + "</dd></div>" +
         "<div><dt>다회선 수수료</dt><dd><b>" + esc(multiCommissionLabel(key)) + "</b></dd></div>" +
         "<div><dt>설치비</dt><dd>" + esc(s.install) + "</dd></div>" +
@@ -16462,8 +16554,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       (s.commissionNote && !isLgBiz ? '<p class="sp-commission">' + esc(s.commissionNote) + "</p>" : "") +
       '<p class="sp-note">' + esc(isLgBiz ? (s.bizNote || lgBizNote()) : s.note) + "</p>" +
       '<div class="sp-box">' +
-        '<div class="sp-line"><span>호실당 고객 지원금</span><span class="sp-input"><input type="text" inputmode="numeric" autocomplete="off" value="' +
-          moneyText(spPerRoom(info)) + '" data-sp-support aria-label="' + esc(r.name) + ' 호실당 고객 지원금"><span>원/실</span></span></div>' +
+        '<div class="sp-line"><span>호실당 고객 지원금</span><span class="sp-input"><input type="text" inputmode="numeric" autocomplete="off" data-money value="' +
+          moneyText(spPerRoom(info)) + '" data-sp-support aria-label="' + esc(r.name) + ' 호실당 고객 지원금"><span>/실</span></span></div>' +
         '<p class="sp-out" data-sp-total>' + spTotalHtml(info) + "</p>" +
         '<p class="sp-out" data-sp-out>' + spOutHtml(info, r) + "</p>" +
         chipHtml +
@@ -16498,13 +16590,14 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var key = panel.getAttribute("data-sales");
       var input = panel.querySelector("[data-sp-support]");
       if (input) {
-        /* 2026-12-15 · 기본 0원 — 칸을 누르면 0을 지워 바로 새 금액을 치게 하고, 비운 채 나가면 0으로 되돌립니다 */
+        /* 2026-12-15 · 기본 0원 — 칸을 누르면 0을 지워 바로 새 금액을 치게 하고, 비운 채 나가면 0으로 되돌립니다
+           2026-12-18 · 금액은 1,000,000원 형식 */
         input.addEventListener("focus", function () {
-          if (String(this.value).trim() === "0") this.value = "";
+          if (moneyNum(this.value) === 0 || digitsOf(this.value) === "") this.value = "";
         });
         input.addEventListener("blur", function () {
           if (!String(this.value).trim()) {
-            this.value = "0";
+            setMoneyInput(this, 0);
             SALES[key].touched = true;
             SALES[key].support = 0;
           }
@@ -18219,7 +18312,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var meta = r.meta + " · " + r.qty + " × " + fmt(r.unit) + "원 (VAT 별도)";
       return '<div class="r-item">' +
         '<div class="r-item-top"><b>' + esc(r.name) + "</b>" +
-          '<span class="r-amt">' + fmt(r.qty * r.unit) + "</span></div>" +
+          '<span class="r-amt">' + fmt(r.qty * r.unit) + "원</span></div>" +
         '<p class="r-meta">' + esc(meta) + "</p>" +
       "</div>";
     }).join("");
@@ -18333,8 +18426,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       "</dl>" +
       '<p class="sp-commission" data-soho-notice>' + esc(sohoNote) + "</p>" +
       '<div class="sp-box">' +
-        '<div class="sp-line"><span>실제 고객 제안 지원금</span><span class="sp-input"><input type="number" min="0" step="10000" value="' +
-          support + '" data-soho-support aria-label="소호 제안 지원금"><span>원</span></span></div>' +
+        '<div class="sp-line"><span>실제 고객 제안 지원금</span><span class="sp-input"><input type="text" inputmode="numeric" autocomplete="off" data-money value="' +
+          moneyText(support) + '" data-soho-support aria-label="소호 제안 지원금"></span></div>' +
         '<p class="sp-out" data-soho-out>' + sohoSalesOut(d, support, net) + "</p>" +
         '<div class="sp-actions">' +
           '<label class="sp-toggle"><input type="checkbox" data-soho-toggle' + (SOHO_SALES.includeSupport ? " checked" : "") + "> 지원금 포함</label>" +
@@ -18757,12 +18850,14 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var sp = MULTI.speed;
     var rows = [];
     var title = "1. 멀티라인 상품 (3년 약정)";
-    var biz = !!(r && r.lgBiz);
+    /* 2026-12-18 · 숙박·법인 등 기업/숙박 건물은 "기업 다회선"으로 표기 (홈 다회선은 멀티라인 유지) */
+    var biz = !!(r && r.lgBiz) || !!(MULTI.type && MULTI.type !== "rent");
+    if (biz) title = "1. 기업 다회선 상품 (3년 약정)";
     function price(v) { return consult ? "" : num(v); }
 
     if (key === "lg") {
       var B = C.lgBiz || {};
-      title = biz ? "1. 멀티라인 기업 상품 (3년 약정)" : "1. 멀티라인 홈 상품 (3년 약정)";
+      title = biz ? "1. 기업 다회선 상품 (3년 약정)" : "1. 멀티라인 홈 상품 (3년 약정)";
       if (biz) {
         rows.push(qpDocRow("인터넷", "회선", price(B.inet500), lgBizLineQty(n), "속도: 500M"));
         rows.push(qpDocRow("기업 단체형 TV", "CH", price(B.iptv), n, "219ch"));
@@ -19257,7 +19352,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (key === "sk") return name + " 기업(비즈) 견적서";
       return name + " 기업 오피스넷 견적서";
     }
-    if (kind === "multi" && qpMultiIsBiz(model && model.doc, model)) return name + " 기업 멀티라인 통신 견적서";
+    if (kind === "multi" && qpMultiIsBiz(model && model.doc, model)) return name + " 기업 다회선 통신 견적서";
     return name + " 멀티라인 통신 견적서";
   }
 
@@ -19471,7 +19566,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var rows = [];
     rows.push(["지금 조건", MULTI.n + "실 · " + (key === "lg" ? lgPlanLabel() + " · " + MULTI.term + "년 약정" : "3년 약정")]);
     rows.push(["예상 지원금 (1회성)", won(info.support > 0 ? info.support : info.auto)]);
-    if (num(s.voucher) > 0) rows.push(["상품권 별도", won(num(s.voucher))]);
+    if (key !== "lg" && num(s.voucher) > 0) rows.push(["상품권 별도", won(num(s.voucher))]);
     if (info.perUnit > 0) rows.push(["실당 환산", won(info.perUnit) + " × " + MULTI.n + "실"]);
     rows.push(["36개월 반영 시 월 실부담", won(info.netMonthly) + " (VAT 포함)"]);
     rows.push(["지급 조건", String(s.payout || "개통 확인 후 지급")]);
@@ -19902,16 +19997,17 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       $(id).addEventListener("blur", function () { formatMoneyInput($(id)); });
       $(id).addEventListener("change", function () { formatMoneyInput($(id)); });
     });
-    /* 2026-12-15 · 기본 0원 — 0 때문에 0100000 처럼 되지 않게 포커스 시 비우고, 비운 채 나가면 0으로 되돌립니다 */
+    /* 2026-12-15 · 기본 0원 — 0 때문에 0100000 처럼 되지 않게 포커스 시 비우고, 비운 채 나가면 0으로 되돌립니다
+       2026-12-18 · 금액은 1,000,000원 형식 (공통 data-money 규칙 + 아래 blur 보정) */
     ["qpSupport", "qpSupportPerUnit"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       el.addEventListener("focus", function () {
-        if (String(el.value).trim() === "0") el.value = "";
+        if (digitsOf(el.value) === "" || moneyNum(el.value) === 0) el.value = "";
       });
       el.addEventListener("blur", function () {
-        if (!String(el.value).trim()) el.value = "0";
-        formatMoneyInput(el);
+        if (!String(el.value).trim()) el.value = "0원";
+        else formatMoneyInput(el);
         qpSupportSync();
         renderQuotePreview();
       });
@@ -20448,14 +20544,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     for (var i = 0; i < PARTNER_FEE_KEYS.length; i++) if (c[PARTNER_FEE_KEYS[i]] != null) return true;
     return false;
   }
-  /* 화면 표시용 짧은 금액 — 250,000 → 25만 */
+  /* 금액 표시 — 2026-12-18부터 모든 금액을 1,000,000원 형식으로 통일 (예전 250,000 → 25만 축약 제거) */
   function feeShort(n) {
-    var v = Math.round(num(n));
-    if (!(v > 0)) return "0원";
-    if (v >= 10000) {
-      var man = Math.round(v / 1000) / 10;
-      return (man % 1 === 0 ? String(man) : man.toFixed(1)) + "만";
-    }
+    var v = Math.max(0, Math.round(num(n)));
     return fmt(v) + "원";
   }
   /* 본사 공통 단가 (실당 · 소호는 건당) */
@@ -20661,7 +20752,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     if ($("leadTaxField")) $("leadTaxField").value = taxType;
     if ($("leadPayoutField")) $("leadPayoutField").value = String(payout);
-    if ($("leadHqLabel")) $("leadHqLabel").textContent = "본사 대면 차감 (-" + fmt(hqVisitRate()) + "/실)";
+    if ($("leadHqLabel")) $("leadHqLabel").textContent = "본사 대면 차감 (-" + fmt(hqVisitRate()) + "원/실)";
     if ($("leadHqRow")) $("leadHqRow").hidden = (LEAD_HANDLING !== "hq_visit");
     if ($("leadConstructionRow")) $("leadConstructionRow").hidden = (LEAD_CONSTRUCTION !== "requested");
     if ($("leadNetFeeField")) $("leadNetFeeField").value = String(s.net);
@@ -20711,7 +20802,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       $("leadConstructionNote").innerHTML = (LEAD_CONST_PAY === "customer"
         ? "구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 고객 지원금에서 차감</b>합니다."
         : "구내공사는 본사에서 업체를 통해 현장 실사 진행 후 금액을 산출하며, <b>실사 후 확정된 공사비를 영업자 수수료에서 차감</b>합니다.") +
-        "<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 20만 · 충청 10만 · 강원 20만 · 전라·경상 30만</b>";
+        "<br>※ <b>실사비용은 영업자 부담</b>이며 지역에 따라 차등 적용됩니다: <b>수도권 200,000원 · 충청 100,000원 · 강원 200,000원 · 전라·경상 300,000원</b>";
     }
     if ($("leadConstructionField")) $("leadConstructionField").value = LEAD_CONSTRUCTION;
   }
@@ -20773,8 +20864,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if ($("leadQuoteField")) $("leadQuoteField").value = "LG U+ 다회선 재약정 · 별도 문의";
       if ($("leadMonthlyField")) $("leadMonthlyField").value = "0";
       if ($("leadInstallField")) $("leadInstallField").value = "";
-      if ($("leadFee")) { $("leadFee").value = "0"; $("leadFee").placeholder = "재약정 · 별도 문의"; }
-      if ($("leadCustomerFee")) $("leadCustomerFee").value = "0";
+      if ($("leadFee")) { setMoneyInput($("leadFee"), 0); $("leadFee").placeholder = "재약정 · 별도 문의"; }
+      if ($("leadCustomerFee")) setMoneyInput($("leadCustomerFee"), 0);
       if ($("leadFeeField")) $("leadFeeField").value = "0";
       renderLeadFeeSplit({ base: 0, hq: 0, construction: 0, customerFee: 0, net: 0, over: false, diff: 0 });
       $("leadQuote").innerHTML = "<b>" + esc(rq.name) + "</b> · " + esc(rq.detail) +
@@ -20795,7 +20886,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if ($("leadQuoteField")) $("leadQuoteField").value = q.name + " · " + q.detail;
     if ($("leadMonthlyField")) $("leadMonthlyField").value = String(q.monthly);
     if ($("leadInstallField")) $("leadInstallField").value = (q.install === null ? "" : String(q.install));
-    if ($("leadFee") && !LEAD_FEE_TOUCHED) $("leadFee").value = num(fee) > 0 ? String(fee) : "";
+    if ($("leadFee") && !LEAD_FEE_TOUCHED) { if (num(fee) > 0) setMoneyInput($("leadFee"), fee); else $("leadFee").value = ""; }
     if ($("leadFee")) $("leadFee").placeholder = num(fee) > 0
       ? "자동 계산"
       : (q.kind === "soho" ? "추후 입력 (본사 확인)" : "추후 확인 (본사 문의)");
@@ -21135,7 +21226,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function leadHandlingText(l) {
     if (!l || l.handling !== "hq_visit") return "직접계약";
-    return leadHqDeductOf(l) > 0 ? "본사대면(-2만/실)" : "본사대면";
+    return leadHqDeductOf(l) > 0 ? "본사대면(-" + fmt(hqVisitRate()) + "원/실)" : "본사대면";
   }
 
   function leadHandlingBadge(l) {
@@ -21311,7 +21402,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           '<button type="button" class="lb-status" data-lead-status="pending" aria-pressed="' + (l.status === "pending" ? "true" : "false") + '">접수대기</button>' +
           '<button type="button" class="lb-status" data-lead-status="opened" aria-pressed="' + (l.status === "opened" ? "true" : "false") + '">개통완료</button>' +
           '<button type="button" class="lb-status" data-lead-status="settled" aria-pressed="' + (l.status === "settled" ? "true" : "false") + '">정산완료</button>' +
-          '<input type="number" min="0" step="10000" data-lead-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="정산금 수정">' +
+          '<input type="text" inputmode="numeric" autocomplete="off" data-money data-lead-fee="' + esc(l.id) + '" value="' + moneyText(num(l.fee)) + '" aria-label="정산금 수정">' +
           '<button type="button" class="lb-apply" data-lead-apply="' + esc(l.id) + '">정산금 적용</button>' +
         "</div>";
       }
@@ -21812,7 +21903,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var phone = $("leadCustomerPhone") ? $("leadCustomerPhone").value.trim() : "";
     var addr = $("leadAddress") ? $("leadAddress").value.trim() : "";
     var memo = $("leadMemo") ? $("leadMemo").value.trim() : "";
-    if ($("leadFee") && String($("leadFee").value).trim() === "") $("leadFee").value = String(commissionFor(q));
+    if ($("leadFee") && !digitsOf($("leadFee").value)) setMoneyInput($("leadFee"), commissionFor(q));
     var split = leadFeeSplit();
     var lines = ["[" + CONFIG.company.name + " 협력점 접수]"];
     lines.push("· 협력점: " + (name || "이름 미입력") + (org ? " (" + org + ")" : ""));
@@ -21834,8 +21925,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     ["leadCustomerName", "leadCustomerPhone", "leadAddress", "leadMemo"].forEach(function (id) {
       if ($(id)) $(id).value = "";
     });
-    if ($("leadCustomerFee")) $("leadCustomerFee").value = "0";
-    if ($("leadConstructionFee")) $("leadConstructionFee").value = "0";
+    if ($("leadCustomerFee")) setMoneyInput($("leadCustomerFee"), 0);
+    if ($("leadConstructionFee")) setMoneyInput($("leadConstructionFee"), 0);
     if (typeof LEAD_PENDING_DOCS !== "undefined") { LEAD_PENDING_DOCS = []; if (typeof renderLeadPendingDocs === "function") renderLeadPendingDocs(); }
     if ($("leadDocFiles")) $("leadDocFiles").value = "";
     LEAD_FEE_TOUCHED = false;
@@ -22950,7 +23041,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (!phone) { toast("고객 연락처를 입력하세요"); if ($("leadCustomerPhone")) $("leadCustomerPhone").focus(); return; }
 
     var q = leadQuote();
-    if ($("leadFee") && String($("leadFee").value).trim() === "") $("leadFee").value = String(commissionFor(q));
+    if ($("leadFee") && !digitsOf($("leadFee").value)) setMoneyInput($("leadFee"), commissionFor(q));
     if ($("leadGuideCheck") && !$("leadGuideCheck").checked) {
       toast("고객에게 요금·약정·사은품(통신사 직접 입금) 기준을 안내했는지 확인해 주세요");
       try { $("leadGuideCheck").focus(); } catch (e) {}
@@ -24939,12 +25030,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           btns +
           '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
           '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
-          '<label class="lb-num"><span>구내공사비</span><input type="number" min="0" step="10000" data-al-construction-fee="' + esc(l.id) + '" value="' + leadConstructionOf(l) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
-          '<label class="lb-num"><span>고객 지원금</span><input type="number" min="0" step="10000" data-al-customer-fee="' + esc(l.id) + '" value="' + leadCustomerFee(l) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
-          '<label class="lb-num"><span>실지급 정산금</span><input type="number" min="0" step="10000" data-al-fee="' + esc(l.id) + '" value="' + num(l.fee) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<label class="lb-num"><span>구내공사비</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-construction-fee="' + esc(l.id) + '" value="' + moneyText(leadConstructionOf(l)) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
+          '<label class="lb-num"><span>고객 지원금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-customer-fee="' + esc(l.id) + '" value="' + moneyText(leadCustomerFee(l)) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
+          '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(num(l.fee)) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
           '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
-          '<label class="lb-num"><span>본사 기준 금액</span><input type="number" min="0" step="10000" data-al-expected="' + esc(l.id) + '" value="' + expectedPartnerFeeOf(l) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
-          '<label class="lb-num"><span>파트너 정산금</span><input type="number" min="0" step="10000" data-al-upstream-fee="' + esc(l.id) + '" value="' + upstreamFeeOf(l) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
+          '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
           '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
             (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
           '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
@@ -25408,7 +25499,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     {
       pane: "multi", title: "지원금 · 실당 수수료 (부가세 별도)",
       fields: [
-        ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"], ["sales.lg.voucher", "LG 상품권"], ["sales.lg.base", "LG 기준 실수"],
+        ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"], ["sales.lg.base", "LG 기준 실수"],
         ["sales.lg.commission", "LG 실당 수수료"], ["sales.lg.commissionBasicAdd", "LG 기본형·프리미엄 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
         ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"], ["sales.sk.base", "SK 기준 실수"],
         ["sales.sk.commission", "SK 실당 수수료 (확정 시 입력)"],
@@ -25533,6 +25624,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
   ];
 
+  /* 2026-12-18 · 단가·설정 칸 중 금액이 아닌 숫자(기준 실수·회선당 실수·차트 비중·상담 시각)는 콤마/원을 붙이지 않습니다 */
+  function adminCfgIsMoney(path, label) {
+    var p = String(path || ""), l = String(label || "");
+    if (/^sales\.(lg|sk|kt)\.base$/.test(p)) return false;
+    if (p.indexOf("carrierUi.share") === 0) return false;
+    if (p.indexOf("roomsPerLine") >= 0) return false;
+    if (/consultStartHour|consultEndHour/.test(p)) return false;
+    if (/기준 실수|회선당 실수|비중|시각/.test(l)) return false;
+    return true;
+  }
   function adminFieldHtml(path, label, type) {
     var v = getPath(CONFIG, path);
     if (type === "line") {
@@ -25542,6 +25643,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (type === "text") {
       return '<label class="admin-field wide"><span>' + esc(label) + '</span><textarea data-cfg="' + path + '" data-cfg-kind="text" spellcheck="false">' +
         esc(v == null ? "" : v) + "</textarea></label>";
+    }
+    if (adminCfgIsMoney(path, label)) {
+      return '<label class="admin-field"><span>' + esc(label) + '</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + path + '" value="' +
+        esc(moneyText(v == null ? 0 : v)) + '"></label>';
     }
     return '<label class="admin-field"><span>' + esc(label) + '</span><input type="number" inputmode="numeric" min="0" step="' +
       (path.indexOf("base") >= 0 || path.indexOf("share") >= 0 ? "1" : "100") + '" data-cfg="' + path + '" value="' + (v == null ? 0 : v) + '"></label>';
@@ -26212,6 +26317,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg]"), function (el) {
       var v = getPath(CONFIG, el.getAttribute("data-cfg"));
       if (el.tagName === "TEXTAREA") el.value = (v == null ? "" : String(v));
+      else if (el.hasAttribute("data-money")) el.value = moneyText(v == null ? 0 : v);
       else el.value = String(v == null ? 0 : v);
     });
     Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg-toggle]"), function (el) {
@@ -26494,9 +26600,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var ph = (num(base) > 0) ? "기본 " + fmt(num(base)) + "원" : "미정";
       var unit = PARTNER_FEE_UNIT[k] === "실" ? "실당" : "건당";
       return '<label class="pfc-row"><span>' + PARTNER_FEE_LABEL[k] + ' <i>' + unit + '</i></span>' +
-        '<input type="number" inputmode="numeric" min="0" step="10000" data-p-fee-key="' + k + '" data-p-id="' + id + '"' +
-        ' value="' + (c[k] != null ? String(c[k]) : "") + '" placeholder="' + esc(ph) + '"' + (can ? "" : " disabled") + '>' +
-        '<span class="pfc-unit">원</span></label>';
+        '<input type="text" inputmode="numeric" autocomplete="off" data-money data-p-fee-key="' + k + '" data-p-id="' + id + '"' +
+        ' value="' + (c[k] != null ? moneyText(c[k]) : "") + '" placeholder="' + esc(ph) + '"' + (can ? "" : " disabled") + '>' +
+        '</label>';
     }).join("");
     return '<div class="pfc" data-on="' + (on ? "1" : "0") + '">' + head +
       '<div class="pfc-body">' + rows +
@@ -27781,9 +27887,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           "<span>" + esc(upstreamProductLabel(r.product)) + "</span>" +
           "<span><b>" + r.total + "</b></span>" +
           "<span><b>" + r.done + "</b></span>" +
-          "<span><b>" + fmt(r.due) + "</b></span>" +
-          '<span class="up-done">' + fmt(r.paid) + "</span>" +
-          '<span class="up-left">' + fmt(r.left) + "</span>" +
+          "<span><b>" + fmt(r.due) + "원</b></span>" +
+          '<span class="up-done">' + fmt(r.paid) + "원</span>" +
+          '<span class="up-left">' + fmt(r.left) + "원</span>" +
           '<span><button type="button" class="up-btn pay" data-up-pay="' + esc(r.key) + '">' + (r.left > 0 ? "입금처리" : "입금완료") + "</button></span>" +
         "</div>";
       }).join("") : '<div class="up-empty">파트너가 지정된 접수 건이 없습니다. 접수 건에서 파트너를 고르거나 아래에서 파트너를 등록하세요.</div>');
@@ -28130,11 +28236,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   function settleCalcHtml(c) {
     c = c || settleCalcOf(0, "vat", 0);
-    return '<span><i>공급가</i><b>' + fmt(c.supply) + '</b></span>' +
-      '<span><i>부가세' + (c.tax === "exempt" ? ' (면제·별도)' : ' (10%)') + '</i><b>' + fmt(c.vat) + '</b></span>' +
-      '<span class="total"><i>총 정산금</i><b>' + fmt(c.total) + '</b></span>' +
-      '<span><i>이미 받은 금액</i><b>' + fmt(c.paid) + '</b></span>' +
-      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>남은 금액</i><b>' + fmt(c.left) + '</b></span>';
+    return '<span><i>공급가</i><b>' + fmt(c.supply) + '원</b></span>' +
+      '<span><i>부가세' + (c.tax === "exempt" ? ' (면제·별도)' : ' (10%)') + '</i><b>' + fmt(c.vat) + '원</b></span>' +
+      '<span class="total"><i>총 정산금</i><b>' + fmt(c.total) + '원</b></span>' +
+      '<span><i>이미 받은 금액</i><b>' + fmt(c.paid) + '원</b></span>' +
+      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>남은 금액</i><b>' + fmt(c.left) + '원</b></span>';
   }
 
   function settleDocById(id) {
@@ -28531,9 +28637,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       '<div class="sd-grid">' +
         '<label><span>① 연결할 접수 건</span><select id="psdLead">' + opts + '</select></label>' +
         '<label><span>② 정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="psdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
-        '<label><span>③ 정산 금액 (공급가, 원)</span><input type="number" id="psdSupply" min="0" step="1000" inputmode="numeric" placeholder="예: 1200000"></label>' +
+        '<label><span>③ 정산 금액 (공급가, 원)</span><input type="text" id="psdSupply" inputmode="numeric" autocomplete="off" data-money placeholder="예: 1,200,000원"></label>' +
         '<label><span>④ 세금유형</span><select id="psdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>⑤ 이미 받은 금액 (기지급액, 원)</span><input type="number" id="psdPaid" min="0" step="1000" inputmode="numeric" placeholder="예: 500000"></label>' +
+        '<label><span>⑤ 이미 받은 금액 (기지급액, 원)</span><input type="text" id="psdPaid" inputmode="numeric" autocomplete="off" data-money placeholder="예: 500,000원"></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 올리고 본사 전달</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
@@ -28605,9 +28711,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       '<div class="sd-grid">' +
         '<label><span>대상</span><select id="asdOwner">' + opted + '</select></label>' +
         '<label><span>정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="asdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
-        '<label><span>공급가 (원)</span><input type="number" id="asdSupply" min="0" step="1000" inputmode="numeric"></label>' +
+        '<label><span>공급가 (원)</span><input type="text" id="asdSupply" inputmode="numeric" autocomplete="off" data-money></label>' +
         '<label><span>세금유형</span><select id="asdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>기입금액 (원)</span><input type="number" id="asdPaid" min="0" step="1000" inputmode="numeric"></label>' +
+        '<label><span>기입금액 (원)</span><input type="text" id="asdPaid" inputmode="numeric" autocomplete="off" data-money></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="asdSave">대리 첨부 저장</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="asdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
@@ -29499,19 +29605,19 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         '<div class="ag-settle">' +
           '<div class="ag-settle-fields">' +
             '<label><span>정산서 (이미지·PDF)</span><input type="file" data-ag-file="' + esc(l.id) + '" accept="image/*,application/pdf"></label>' +
-            '<label><span>공급가·정산단가 (원)</span><input type="number" min="0" step="1000" inputmode="numeric" data-ag-supply="' + esc(l.id) + '" value="' + (s.supply || "") + '"></label>' +
+            '<label><span>공급가·정산단가 (원)</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-ag-supply="' + esc(l.id) + '" value="' + (s.supply ? moneyText(s.supply) : "") + '"></label>' +
             '<label><span>세금유형</span><select data-ag-tax="' + esc(l.id) + '">' +
               '<option value="vat"' + (s.tax === "vat" ? " selected" : "") + '>세금계산서 +10%</option>' +
               '<option value="exempt"' + (s.tax === "exempt" ? " selected" : "") + '>면세·별도</option>' +
             "</select></label>" +
-            '<label><span>기입금액 (원)</span><input type="number" min="0" step="1000" inputmode="numeric" data-ag-paid="' + esc(l.id) + '" value="' + (s.paid || "") + '"></label>' +
+            '<label><span>기입금액 (원)</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-ag-paid="' + esc(l.id) + '" value="' + (s.paid ? moneyText(s.paid) : "") + '"></label>' +
             '<div class="up-btns"><button type="button" class="up-btn pay" data-ag-settle="' + esc(l.id) + '">정산 반영</button></div>' +
           "</div>" +
           '<p class="ag-guide">' + partnerExpectedGuideHtml(l) + "</p>" +
           '<p class="ag-err" data-ag-err="' + esc(l.id) + '"' + (s.mismatch ? "" : " hidden") + ">" +
             (s.mismatch ? esc(partnerFeeErrorMsg(check)) + " " + settleContactLinkHtml("ag-call") : "") + "</p>" +
-          '<p class="ag-calc" data-ag-calc="' + esc(l.id) + '">공급가 <b>' + fmt(s.supply) + '</b> · 부가세 <b>' + fmt(s.vat) + '</b> · 총 지급할 금액 <b>' + fmt(s.total) +
-            '</b> · 기지급액 <b>' + fmt(s.paid) + '</b> · <span class="left">잔여 미지급금 <b>' + fmt(s.left) + "</b></span>" +
+          '<p class="ag-calc" data-ag-calc="' + esc(l.id) + '">공급가 <b>' + fmt(s.supply) + '원</b> · 부가세 <b>' + fmt(s.vat) + '원</b> · 총 지급할 금액 <b>' + fmt(s.total) +
+            '원</b> · 기지급액 <b>' + fmt(s.paid) + '원</b> · <span class="left">잔여 미지급금 <b>' + fmt(s.left) + "원</b></span>" +
             (s.fileName ? " · 첨부 " + esc(s.fileName) : "") + "</p>" +
         "</div>");
       return '<article class="ag-card' + (s.mismatch ? " ag-error" : "") + '" data-ag-card="' + esc(l.id) + '">' +
@@ -29616,8 +29722,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       var paid = Math.max(0, Math.round(num(pd ? pd.value : 0)));
       var out = box.querySelector('[data-ag-calc="' + id + '"]');
       if (out) {
-        out.innerHTML = "공급가 <b>" + fmt(supply) + "</b> · 부가세 <b>" + fmt(vat) + "</b> · 총 받을 금액 <b>" + fmt(supply + vat) +
-          "</b> · 기입금 <b>" + fmt(paid) + "</b> · <span class=\"left\">잔여 미수금 <b>" + fmt(Math.max(0, supply + vat - paid)) + "</b></span>";
+        out.innerHTML = "공급가 <b>" + fmt(supply) + "원</b> · 부가세 <b>" + fmt(vat) + "원</b> · 총 받을 금액 <b>" + fmt(supply + vat) +
+          "원</b> · 기입금 <b>" + fmt(paid) + "원</b> · <span class=\"left\">잔여 미수금 <b>" + fmt(Math.max(0, supply + vat - paid)) + "원</b></span>";
       }
     }
     Array.prototype.forEach.call(box.querySelectorAll("[data-ag-supply],[data-ag-paid]"), function (inp) {
@@ -31130,7 +31236,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       '<select data-fee-field="cat" aria-label="상품군">' + catOptions + "</select>" +
       '<input type="text" data-fee-field="carrier" value="' + esc(row.carrier || "") + '" placeholder="LG U+ / KT / SK" aria-label="통신사">' +
       '<input type="text" data-fee-field="product" value="' + esc(row.product || "") + '" placeholder="예: 500M 실속 3년" aria-label="상품명">' +
-      '<input type="number" min="0" step="1000" data-fee-field="fee" value="' + (row.fee ? String(row.fee) : "") + '" placeholder="270000" aria-label="수수료(원)">' +
+      '<input type="text" inputmode="numeric" autocomplete="off" data-money data-fee-field="fee" value="' + (row.fee ? moneyText(row.fee) : "") + '" placeholder="270,000원" aria-label="수수료(원)">' +
       '<input type="text" data-fee-field="note" value="' + esc(row.note || "") + '" placeholder="조건·비고" aria-label="조건 비고">' +
       '<button type="button" class="fee-del" data-fee-del="' + i + '" aria-label="줄 삭제">×</button>' +
     "</div>";
@@ -33534,7 +33640,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       price: sohoSinglePrice(viewMode, speed),
       note: viewMode === "general" ? "일반 단품 · VAT 포함" :
         (viewMode === "pay" ? "유선 + LTE 무선 라우터 · 끊김 시 1초 자동 전환 · 카드결제 무제한 · VAT 포함" :
-          "스미싱·피싱 차단 · 500M↑ 금융피해 300만 · 1G 수리비 50만 · PC 10대 · VAT 포함")
+          "스미싱·피싱 차단 · 500M↑ 금융피해 3,000,000원 · 1G 수리비 500,000원 · PC 10대 · VAT 포함")
     });
     out.push({
       key: "kt", name: "KT",
@@ -33669,11 +33775,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var f = sohoFeeCfg(), c = sohoCfg(), o = officeCfg();
     function inp(path, label, val) {
       return '<label class="admin-field"><span>' + esc(label) + "</span>" +
-        '<input type="number" inputmode="numeric" min="0" step="1000" data-cfg="' + esc(path) + '" value="' + esc(val == null ? 0 : val) + '"></label>';
+        '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
     }
     function inpText(path, label, val, step) {
       return '<label class="admin-field"><span>' + esc(label) + "</span>" +
-        '<input type="number" inputmode="numeric" min="0" step="' + (step || 100) + '" data-cfg="' + esc(path) + '" value="' + esc(val == null ? 0 : val) + '"></label>';
+        '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
     }
     var gen = f.gen || {}, safeAdd = f.safeAdd || {}, feePhone = f.phone || {}, feeTv = f.tv || {};
     var g = c.general || {}, sa = c.safe || {}, ph = c.phone || {}, tv = c.tv || {};
@@ -33775,7 +33881,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         '· 장려금: 단독·전화 500M 90,000 / 1G 140,000 · TV번들 500M 90,000 / 1G 140,000<br>' +
         '· 차감: WIFI 미포함 -10,000 · 이코노미 유치 -110,000(개통 당월 하향 시 380,000) · 지로 변경 -60,000<br>' +
         '· 추가셋탑: 이코노미 20,000 · 스탠다드 100,000 · ALL 140,000 · 애플STB 150,000 · AI5 30,000 · OSS 30,000<br>' +
-        '· <b>경품 가이드</b>(위반 시 1,000,000원 + 수수료 전액 차감): 100M 단독·전화 <b>9~10만</b> / 100M TV·TPS <b>29~39만</b> / 500M·1G 단독·전화 <b>13~17만</b> / 500M·1G TV·TPS <b>37~49만</b><br>' +
+        '· <b>경품 가이드</b>(위반 시 1,000,000원 + 수수료 전액 차감): 100M 단독·전화 <b>90,000~100,000원</b> / 100M TV·TPS <b>290,000~390,000원</b> / 500M·1G 단독·전화 <b>130,000~170,000원</b> / 500M·1G TV·TPS <b>370,000~490,000원</b><br>' +
         '· 환수(실사용일수): 90일↓ 100% · 91~120일 80% · 121~150일 60% · 151~180일 40% · 181~270일 30% · 271~360일 20%</p>' +
       '<p class="admin-note"><b>KT (인터넷·TV·결합)</b><br>' +
         '· 인터넷(단독·전화번들): 1G 에센스 <b>430,000</b> · 500M 베이직 <b>410,000</b> · 100M 슬림 <b>310,000</b> (부가세 포함)<br>' +
@@ -34820,38 +34926,38 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var HOME_RATES = {
     lg: {
       name: "LG U+", inet: {
-        "100M": { m: 22000, inst: 36300, gift: "15~20만" },
-        "500M": { m: 33000, inst: 36300, gift: "17~23만" },
-        "1G": { m: 38500, inst: 36300, gift: "17~23만" }
+        "100M": { m: 22000, inst: 36300, gift: "150,000~200,000원" },
+        "500M": { m: 33000, inst: 36300, gift: "170,000~230,000원" },
+        "1G": { m: 38500, inst: 36300, gift: "170,000~230,000원" }
       },
       tv: {
-        "100M": { m: 39600, inst: 56100, gift: "25~33만", plan: "실속형" },
-        "500M": { m: 45100, inst: 56100, gift: "35~47만", plan: "실속형" },
-        "1G": { m: 50600, inst: 56100, gift: "35~47만", plan: "실속형" }
+        "100M": { m: 39600, inst: 56100, gift: "250,000~330,000원", plan: "실속형" },
+        "500M": { m: 45100, inst: 56100, gift: "350,000~470,000원", plan: "실속형" },
+        "1G": { m: 50600, inst: 56100, gift: "350,000~470,000원", plan: "실속형" }
       }
     },
     sk: {
       name: "SK브로드밴드", inet: {
-        "100M": { m: 23100, inst: 36300, gift: "9만" },
-        "500M": { m: 34100, inst: 36300, gift: "13~17만" },
-        "1G": { m: 39600, inst: 36300, gift: "13~17만" }
+        "100M": { m: 23100, inst: 36300, gift: "90,000원" },
+        "500M": { m: 34100, inst: 36300, gift: "130,000~170,000원" },
+        "1G": { m: 39600, inst: 36300, gift: "130,000~170,000원" }
       },
       tv: {
-        "100M": { m: 36300, inst: 56100, gift: "29만", plan: "이코노미" },
-        "500M": { m: 42900, inst: 56100, gift: "39만", plan: "이코노미" },
-        "1G": { m: 48400, inst: 56100, gift: "39만", plan: "이코노미" }
+        "100M": { m: 36300, inst: 56100, gift: "290,000원", plan: "이코노미" },
+        "500M": { m: 42900, inst: 56100, gift: "390,000원", plan: "이코노미" },
+        "1G": { m: 48400, inst: 56100, gift: "390,000원", plan: "이코노미" }
       }
     },
     kt: {
       name: "KT", inet: {
-        "100M": { m: 23100, inst: 36000, gift: "7~9만" },
-        "500M": { m: 34100, inst: 36000, gift: "11~14만" },
-        "1G": { m: 38500, inst: 36000, gift: "11~14만" }
+        "100M": { m: 23100, inst: 36000, gift: "70,000~90,000원" },
+        "500M": { m: 34100, inst: 36000, gift: "110,000~140,000원" },
+        "1G": { m: 38500, inst: 36000, gift: "110,000~140,000원" }
       },
       tv: {
-        "100M": { m: 40700, inst: 56200, gift: "28~37만", plan: "베이직" },
-        "500M": { m: 46200, inst: 56200, gift: "35~47만", plan: "베이직" },
-        "1G": { m: 50600, inst: 56200, gift: "35~47만", plan: "베이직" }
+        "100M": { m: 40700, inst: 56200, gift: "280,000~370,000원", plan: "베이직" },
+        "500M": { m: 46200, inst: 56200, gift: "350,000~470,000원", plan: "베이직" },
+        "1G": { m: 50600, inst: 56200, gift: "350,000~470,000원", plan: "베이직" }
       }
     }
   };
@@ -38460,7 +38566,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       "설치·철거는 하루에 끝내고, 세입자 안내문도 본사에서 준비해 드립니다.\"\n\n" +
       "· 포인트: ① 월 절감액을 숫자로 ② 위약금은 만기 맞춰 정리 ③ 하루 설치·철거 ④ 세입자 안내문 제공\n" +
       "상담에서 지원금까지 확정해 드리면 설득이 훨씬 쉬워집니다.";
-    if (detail) text += "\n\n· 지금 호실당 요금을 알려 주시면(\"지금 3만원이야\") 절감액까지 계산해 드립니다.\n· 모텔·호텔은 LG U+ 기업 다회선으로만 진행되고 보증보험이 필요합니다.";
+    if (detail) text += "\n\n· 지금 호실당 요금을 알려 주시면(\"지금 30,000원이야\") 절감액까지 계산해 드립니다.\n· 모텔·호텔은 LG U+ 기업 다회선으로만 진행되고 보증보험이 필요합니다.";
     return text;
   }
 
@@ -40011,8 +40117,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         '<label><span>개통일</span><input type="date" data-lc-field="openDate" data-lc-id="' + esc(c.id) + '" value="' + esc(c.openDate) + '"></label>' +
         '<label><span>해지/적발일</span><input type="date" data-lc-field="endDate" data-lc-id="' + esc(c.id) + '" value="' + esc(c.endDate) + '"></label>' +
         '<label><span>실사용일수</span><input type="number" min="0" step="1" data-lc-field="usedDays" data-lc-id="' + esc(c.id) + '" value="' + esc(c.usedDays) + '"></label>' +
-        '<label><span>기지급 수수료</span><input type="number" min="0" step="10000" data-lc-field="paidFee" data-lc-id="' + esc(c.id) + '" value="' + num(c.paidFee) + '"></label>' +
-        '<label><span>실손해·패널티</span><input type="number" min="0" step="10000" data-lc-field="loss" data-lc-id="' + esc(c.id) + '" value="' + num(c.loss) + '"></label>' +
+        '<label><span>기지급 수수료</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-lc-field="paidFee" data-lc-id="' + esc(c.id) + '" value="' + moneyText(num(c.paidFee)) + '"></label>' +
+        '<label><span>실손해·패널티</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-lc-field="loss" data-lc-id="' + esc(c.id) + '" value="' + moneyText(num(c.loss)) + '"></label>' +
         '<label><span>환수율 %</span><input type="number" min="0" max="100" step="1" data-lc-field="rate" data-lc-id="' + esc(c.id) + '" value="' + num(c.rate) + '"></label>' +
         '<label><span>위반 유형</span><select data-lc-field="reasonKey" data-lc-id="' + esc(c.id) + '">' + reasonOpts + "</select></label>" +
       "</div></div>";
@@ -40142,8 +40248,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           '<label><span>개통일</span><input type="date" id="lcOpen"></label>' +
           '<label><span>해지/적발일</span><input type="date" id="lcEnd"></label>' +
           '<label><span>실사용일수 (비우면 자동)</span><input type="number" id="lcDays" min="0" step="1"></label>' +
-          '<label><span>기지급 수수료 (원)</span><input type="number" id="lcFee" min="0" step="10000"></label>' +
-          '<label><span>본사 패널티·실손해 (원)</span><input type="number" id="lcLoss" min="0" step="10000"></label>' +
+          '<label><span>기지급 수수료 (원)</span><input type="text" id="lcFee" inputmode="numeric" autocomplete="off" data-money></label>' +
+          '<label><span>본사 패널티·실손해 (원)</span><input type="text" id="lcLoss" inputmode="numeric" autocomplete="off" data-money></label>' +
           '<label><span>환수율 % (비우면 자동)</span><input type="number" id="lcRate" min="0" max="100" step="1"></label>' +
         "</div>" +
         '<div class="admin-actions"><button type="button" class="btn btn-solid btn-sm" id="legalCaseAdd">위반 건 추가</button></div>' +
