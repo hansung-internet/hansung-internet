@@ -28,17 +28,36 @@
   var camera = new T.PerspectiveCamera(38, 1, 0.1, 400);
   camera.position.set(19, 15, 22);
 
+  /* 모바일(좁은 화면·터치 기기)은 해상도·안티앨리어싱을 낮춰 GPU 부하를 줄인다 */
+  function isMobileViewport() {
+    if (window.innerWidth <= 820) return true;
+    try { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) { return false; }
+  }
+  function targetPixelRatio() {
+    var dpr = window.devicePixelRatio || 1;
+    return isMobileViewport() ? Math.min(dpr, 1.25) : Math.min(dpr, 2);
+  }
+  var MOBILE_VIEW = isMobileViewport();
+
   var renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer = new T.WebGLRenderer({
+      canvas: canvasEl,
+      antialias: !MOBILE_VIEW,          // 모바일은 MSAA 끔 (픽셀 비율 상한과 함께 GPU 부하 절감)
+      alpha: true,
+      stencil: false,
+      powerPreference: "high-performance"
+    });
   } catch (e) {
     loadingEl.innerHTML = '<div class="box"><span>이 브라우저에서는 3D 화면을 열 수 없어요.</span></div>';
     return;
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(targetPixelRatio());
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.NoToneMapping;
   renderer.setClearColor(0x000000, 0);
+  // 그림자 맵은 쓰지 않는다(접지 그림자는 정적 텍스처 평면) — 매 프레임 그림자 패스 방지
+  if (renderer.shadowMap) { renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false; }
 
   var controls = new T.OrbitControls(camera, canvasEl);
   controls.enableDamping = true;
@@ -476,7 +495,11 @@
       buckets.get(mat).push(geo);
       victims.push(o);
     });
-    victims.forEach(function (o) { if (o.parent) o.parent.remove(o); });
+    victims.forEach(function (o) {
+      if (o.parent) o.parent.remove(o);
+      // 병합 후 원본 메시의 지오메트리는 장면에서 빠지므로 여기서 정리(전환 시 누수 방지)
+      if (o.geometry) o.geometry.dispose();
+    });
     buckets.forEach(function (geos, mat) {
       var merged = geos.length === 1 ? geos[0] : T.BufferGeometryUtils.mergeBufferGeometries(geos, false);
       if (!merged) return;
@@ -1943,6 +1966,7 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
 
     // 조명 · 카메라
     applyBuildingLight(key);
+    pinsDirty = true;
     applyDefaultView(!!opts.instant);
     setTimeout(function () {
       loadingEl.classList.add("hide");
@@ -2091,6 +2115,7 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
     if (state.autoRotate) setAutoRotate(false);
     document.getElementById("hintBar").classList.add("fade");
 
+    pinsDirty = true;
     var p = pinWorld(pin);
     frameView({ floor: pin.floor, focusX: pin.at[0] * 0.45, focusZ: pin.at[2] * 0.25 });
     spawnPulse(p, pin.icon === "wifi" ? 0x6FE6FF : 0xFF9A62, pin.icon === "server" || pin.icon === "plug");
@@ -2202,7 +2227,7 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
   }
 
   function viewAspect() {
-    var w = stageEl.clientWidth || 1200, h = stageEl.clientHeight || 700;
+    var w = viewW || stageEl.clientWidth || 1200, h = viewH || stageEl.clientHeight || 700;
     return w / h;
   }
 
@@ -2282,55 +2307,132 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
   var clock = new T.Clock();
   var tmpV = new T.Vector3();
   var firstFrame = true;
+  var viewW = 0, viewH = 0;
+  var pinsDirty = true;
+  var lastCam = { x: NaN, y: NaN, z: NaN, qx: NaN, qy: NaN, qz: NaN, qw: NaN };
+  var lastRenderAt = 0;
+  var lastInteract = -1e9;
+  var IDLE_FRAME_MS = 42;             // 카메라 정지(자동회전 꺼짐) 시 약 24fps로만 렌더
+  var AUTO_MOBILE_FRAME_MS = 33;      // 모바일 자동회전 시 약 30fps로만 렌더
+  var rafId = 0, loopRunning = false;
+
+  function nowMs() {
+    return (window.performance && performance.now) ? performance.now() : Date.now();
+  }
+  function markInteract() { lastInteract = nowMs(); }
+  canvasEl.addEventListener("pointerdown", markInteract, { passive: true });
+  canvasEl.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") lastInteract = nowMs(); }, { passive: true });
+  canvasEl.addEventListener("wheel", markInteract, { passive: true });
+
+  function scheduleFrame() {
+    if (loopRunning) return;
+    loopRunning = true;
+    rafId = requestAnimationFrame(animate);
+  }
+  function stopFrame() {
+    loopRunning = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+  function onVisibility() {
+    if (document.hidden) {
+      stopFrame();
+    } else {
+      if (clock.running) clock.getDelta(); // 숨겨진 동안의 시간 점프 제거
+      pinsDirty = true;
+      scheduleFrame();
+    }
+  }
+  document.addEventListener("visibilitychange", onVisibility);
+
+  /* 카메라 행렬·층 이동이 바뀐 프레임에만 핀 DOM 좌표를 갱신한다 */
+  function updatePinDom() {
+    if (!state.building) return;
+    var W = viewW, H = viewH;
+    for (var i = 0; i < pinEls.length; i++) {
+      var pe = pinEls[i];
+      var pin = pe.pin;
+      var fl = state.building.floors[pin.floor - 1];
+      tmpV.set(pin.at[0], fl.ctx.g.position.y + pin.at[1], pin.at[2]).project(camera);
+      var behind = tmpV.z > 1 || tmpV.z < -1;
+      if (behind) {
+        if (pe._shown !== 0) { pe.el.style.display = "none"; pe._shown = 0; }
+        continue;
+      }
+      var x = (tmpV.x * 0.5 + 0.5) * W;
+      var y = (-tmpV.y * 0.5 + 0.5) * H;
+      if (pe._shown !== 1) { pe.el.style.display = ""; pe._shown = 1; }
+      if (pe._x == null || Math.abs(pe._x - x) > 0.05 || Math.abs(pe._y - y) > 0.05) {
+        pe._x = x; pe._y = y;
+        pe.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      }
+      var flips = (x < 78 ? 1 : 0) | (x > W - 78 ? 2 : 0);
+      if (pe._flip !== flips) {
+        pe._flip = flips;
+        pe.el.classList.toggle("flipL", (flips & 1) !== 0);
+        pe.el.classList.toggle("flipR", (flips & 2) !== 0);
+      }
+      var fade = fl.fade == null ? 1 : fl.fade;
+      var dim = (state.floorSel > 0 && pin.floor !== state.floorSel) || fade < 0.55;
+      if (pe._dim !== dim) { pe._dim = dim; pe.el.classList.toggle("dim", dim); }
+    }
+  }
 
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = 0; loopRunning = false;
+    var now = nowMs();
     var dt = Math.min(0.05, clock.getDelta());
     var t = clock.elapsedTime;
+    var floorAnim = false;
 
     if (state.building) {
-      state.building.floors.forEach(function (fl, i) {
-        var tg = floorTarget(i);
+      var floors = state.building.floors;
+      for (var i = 0; i < floors.length; i++) {
+        var fl = floors[i];
+        var tgY, tgFade;
+        if (state.explode) { tgY = i * 1.45; tgFade = 1; }
+        else if (state.floorSel > 0) {
+          var n = i + 1;
+          if (n === state.floorSel) { tgY = 0; tgFade = 1; }
+          else if (n > state.floorSel) { tgY = (n - state.floorSel) * 1.75; tgFade = 0.14; }
+          else { tgY = 0; tgFade = 0.34; }
+        } else { tgY = 0; tgFade = 1; }
         var baseY = i * state.B.fh;
         var cur = fl.ctx.g.position.y - baseY;
-        cur += (tg.y - cur) * Math.min(1, dt * 7.5);
-        fl.ctx.g.position.y = baseY + cur;
-
+        if (Math.abs(tgY - cur) > 0.0008) {
+          cur += (tgY - cur) * Math.min(1, dt * 7.5);
+          fl.ctx.g.position.y = baseY + cur;
+          floorAnim = true; pinsDirty = true;
+        }
         var f = fl.fade == null ? 1 : fl.fade;
-        f += (tg.fade - f) * Math.min(1, dt * 7.5);
-        fl.fade = f;
+        if (Math.abs(tgFade - f) > 0.0008) {
+          f += (tgFade - f) * Math.min(1, dt * 7.5);
+          fl.fade = f;
+          floorAnim = true; pinsDirty = true;
+        }
         if (Math.abs(f - (fl._lastFade == null ? -1 : fl._lastFade)) > 0.004) {
           applyFade(fl, f);
           fl._lastFade = f;
         }
         if (fl.label) {
           var showLab = state.explode || state.floorSel > 0;
-          fl.label.material.opacity = showLab ? Math.min(1, f * 1.15) : 0;
+          var labOp = showLab ? Math.min(1, f * 1.15) : 0;
+          if (fl._lastLab !== labOp) { fl.label.material.opacity = labOp; fl._lastLab = labOp; }
         }
-      });
+      }
     }
 
     if (!camAnim) controls.update();
     stepCamAnim();
 
-    // 핀 위치
-    pinEls.forEach(function (pe) {
-      var p = pinWorld(pe.pin);
-      tmpV.copy(p).project(camera);
-      var x = (tmpV.x * 0.5 + 0.5) * stageEl.clientWidth;
-      var y = (-tmpV.y * 0.5 + 0.5) * stageEl.clientHeight;
-      var behind = tmpV.z > 1 || tmpV.z < -1;
-      if (behind) { pe.el.style.display = "none"; return; }
-      pe.el.style.display = "";
-      pe.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-      var W2 = stageEl.clientWidth;
-      pe.el.classList.toggle("flipL", x < 78);
-      pe.el.classList.toggle("flipR", x > W2 - 78);
-      var fl = state.building.floors[pe.pin.floor - 1];
-      var fade = fl.fade == null ? 1 : fl.fade;
-      var dim = (state.floorSel > 0 && pe.pin.floor !== state.floorSel) || fade < 0.55;
-      pe.el.classList.toggle("dim", dim);
-    });
+    // 카메라가 실제로 움직인 프레임만 핀 좌표를 다시 계산(dirty-check)
+    var cp = camera.position, cq = camera.quaternion;
+    var camMoved = cp.x !== lastCam.x || cp.y !== lastCam.y || cp.z !== lastCam.z ||
+      cq.x !== lastCam.qx || cq.y !== lastCam.qy || cq.z !== lastCam.qz || cq.w !== lastCam.qw;
+    if (camMoved) {
+      lastCam.x = cp.x; lastCam.y = cp.y; lastCam.z = cp.z;
+      lastCam.qx = cq.x; lastCam.qy = cq.y; lastCam.qz = cq.z; lastCam.qw = cq.w;
+      pinsDirty = true;
+    }
 
     // 마커 회전 + 신호
     if (marker && marker.g.visible) {
@@ -2338,10 +2440,10 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
       marker.ring2.rotation.z = -t * 0.55;
       marker.ring.scale.setScalar(1 + Math.sin(t * 3) * 0.06);
       if (state.selected) {
-        var fl = state.building.floors[state.selected.floor - 1];
-        marker.g.position.y = fl.ctx.g.position.y + state.selected.at[1];
-        var baseY = fl.ctx.g.position.y + 0.32;
-        var h = Math.max(0.35, marker.g.position.y - baseY);
+        var sfl = state.building.floors[state.selected.floor - 1];
+        marker.g.position.y = sfl.ctx.g.position.y + state.selected.at[1];
+        var baseY2 = sfl.ctx.g.position.y + 0.32;
+        var h = Math.max(0.35, marker.g.position.y - baseY2);
         marker.stand.position.y = -h / 2;
         marker.stand.scale.y = h;
       }
@@ -2349,15 +2451,17 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
 
     // AP 신호 깜빡임
     if (state.building) {
-      state.building.floors.forEach(function (fl) {
-        var sigs = fl.ctx._signals;
-        if (!sigs) return;
-        sigs.forEach(function (s) {
+      var f2 = state.building.floors;
+      for (var si = 0; si < f2.length; si++) {
+        var sigs = f2[si].ctx._signals;
+        if (!sigs) continue;
+        for (var sj = 0; sj < sigs.length; sj++) {
+          var s = sigs[sj];
           var k = 0.6 + Math.sin(t * 2.4 + s.phase) * 0.4;
           s.mesh.scale.setScalar(0.8 + k * 0.5);
           s.mesh.material.opacity = 0.4 + k * 0.55;
-        });
-      });
+        }
+      }
     }
 
     updatePulses(dt);
@@ -2365,12 +2469,21 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
       var fd = flowDots[fi];
       fd.t += dt * fd.speed;
       if (fd.t > 1) fd.t -= 1;
-      var fp = fd.curve.getPoint(fd.t);
-      fd.mesh.position.copy(fp);
+      fd.curve.getPoint(fd.t, tmpV);
+      fd.mesh.position.copy(tmpV);
       var sc = 0.85 + Math.sin(t * 6 + fi) * 0.25;
       fd.mesh.scale.setScalar(sc);
     }
-    renderer.render(scene, camera);
+
+    // 렌더 빈도: 상호작용·카메라 이동·층 애니메이션·펄스 중엔 매 프레임,
+    // 자동회전만 남으면 모바일 30fps, 완전 정지 상태면 약 24fps로 낮춰 GPU 부하를 줄인다
+    var fullRate = floorAnim || !!camAnim || pulses.length > 0 || (now - lastInteract) < 600 || (!state.autoRotate && camMoved);
+    var interval = fullRate ? 0 : (state.autoRotate ? (MOBILE_VIEW ? AUTO_MOBILE_FRAME_MS : 0) : IDLE_FRAME_MS);
+    if (firstFrame || (now - lastRenderAt) >= interval) {
+      lastRenderAt = now;
+      if (pinsDirty && state.building) { updatePinDom(); pinsDirty = false; }
+      renderer.render(scene, camera);
+    }
 
     if (firstFrame) {
       firstFrame = false;
@@ -2379,6 +2492,7 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
         setTimeout(function () { loadingEl.style.display = "none"; }, 700);
       }, 180);
     }
+    scheduleFrame();
   }
 
   /* ---------------------------------------------------------
@@ -2387,11 +2501,15 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
   function resize() {
     var w = stageEl.clientWidth, h = stageEl.clientHeight;
     if (!w || !h) return;
-    pinsEl.classList.toggle("compact", window.innerWidth < 620);
+    viewW = w; viewH = h;
+    var compact = window.innerWidth < 620;
+    if (pinsEl.classList.contains("compact") !== compact) pinsEl.classList.toggle("compact", compact);
+    var pr = targetPixelRatio();
+    if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    pinsEl.classList.toggle("compact", window.innerWidth < 620);
+    pinsDirty = true;
   }
 
   if (window.ResizeObserver) {
@@ -2537,7 +2655,7 @@ cable(f1, [[-3.9, 1.16, -0.2], [-2.4, 1.16, -0.2], [-2.4, 1.3, 0.1]], WIRE.lan, 
     setIndustry("oneroom", { instant: true });
     renderBasket();
     clock.start();
-    requestAnimationFrame(animate);
+    if (!document.hidden) scheduleFrame();
   }
 
   if (document.fonts && document.fonts.ready) {
