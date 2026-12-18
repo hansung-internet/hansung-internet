@@ -2386,6 +2386,7 @@ body.work-sales #leadList{
 .qd-grid .lbl-l{width:40%}
 .qd-grid tr.amt th,.qd-grid tr.amt td{border-top:1.4px solid #111827;font-weight:700}
 .qd-grid tr.hl th,.qd-grid tr.hl td{background:#FEF08A;font-weight:800}
+.qd-grid .qd-perroom{margin-top:1px;font-size:8.4px;line-height:1.32;font-weight:800;color:#1E3A8A;letter-spacing:-.03em;word-break:keep-all}
 .qd-grid-l th{width:40%}
 /* 우측 공급자 블록 — 위: 공급자(왼쪽 심볼·견적왕 ↔ 오른쪽 회사명·사업자번호·대표이·대표번호 4줄) / 아래: 협력 파트너(영업자, 크게) */
 .qd-prov{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 9px;border-bottom:1px dotted #4B5563;line-height:1.5}
@@ -2494,6 +2495,7 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-title b{font-size:26px;line-height:1.22}
   #quotePrintSheet .qd-info{margin-top:11px}
   #quotePrintSheet .qd-grid th,#quotePrintSheet .qd-grid td{padding:7px 9px;font-size:12.8px}
+  #quotePrintSheet .qd-grid .qd-perroom{font-size:10.8px;line-height:1.3}
   #quotePrintSheet .qd-prov{padding:5px 10px 6px}
   #quotePrintSheet .qd-prov-sup{gap:10px}
   #quotePrintSheet .qd-prov-mark,#quotePrintSheet .qd-prov-mark .gw-mark{width:44px;height:44px}
@@ -18486,6 +18488,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       brand: key,
       doc: qpMultiDoc(key, r, false),
       theme: key,
+      /* LG 기업 다회선(lgBiz) + SK·KT 등 숙박·기업형 건물(MULTI.type !== rent)도 기업 견적서로 구분 */
+      biz: !!(r && r.lgBiz) || !!(MULTI.type && MULTI.type !== "rent"),
       carrier: r.name,
       plan: "신규 가입",
       rows: rows,
@@ -18935,7 +18939,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   /* 견적서 상단 공급자 마크 — 2안 블랙×골드 다이아몬드 왕관 (인쇄·PDF 고정색) */
   var QP_BRAND_MARK = '<svg class="gw-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill="#C99A3E" fill-rule="evenodd" d="M16.00 23.52 12.99 28.12 32.06 55.78 32.06 49.56 17.24 28.12 18.86 25.49ZM40.85 22.37 40.30 22.25 23.52 33.71 25.37 36.57 42.36 25.23 42.47 24.68ZM64.00 6.28 46.67 17.97 48.72 20.83 58.01 14.61 50.46 40.42 37.03 31.28 36.60 31.28 33.82 33.24 52.46 46.06ZM32.06 0.14 20.17 17.39 22.83 19.44 23.26 19.21 32.06 6.37Z"/><path fill="#16171A" fill-rule="evenodd" d="M39.23 39.26 32.09 49.56 32.09 55.78 42.13 41.32ZM0.03 6.16 11.69 46.06 19.44 40.65 17.48 37.87 13.54 40.39 6.13 14.61 26.99 28.82 27.54 28.82 30.44 26.76ZM32.09 0.03 32.20 6.60 46.90 27.92 43.31 33.13 46.18 35.30 51.15 27.92Z"/></svg>';
 
-  function qpDocInfoTable(refText, supply, vatInc, consult, o) {
+  function qpDocInfoTable(refText, supply, vatInc, consult, o, perRoomText) {
     var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
     var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
     var amtVat = consult ? "별도 문의" : ((supply == null || vatInc == null) ? "-" : fmt(Math.max(0, Math.round(vatInc) - Math.round(supply))));
@@ -18956,7 +18960,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         '<tr><th>빌 링</th><td>사용 익월 요금청구서 발행</td></tr>' +
         '<tr class="amt"><th>공급가액/월 (VAT 별도)</th><td class="r">' + esc(amtS) + "</td></tr>" +
         '<tr><th>부가세 (10%)</th><td class="r">' + esc(amtVat) + "</td></tr>" +
-        '<tr class="hl"><th>최종 합계/월 (VAT 포함)</th><td class="r">' + esc(amtV) + "</td></tr>" +
+        '<tr class="hl"><th>최종 합계/월 (VAT 포함)</th><td class="r">' + esc(amtV) +
+          (perRoomText ? '<div class="qd-perroom">' + esc(perRoomText) + "</div>" : "") + "</td></tr>" +
       "</table>" +
       '<div class="qd-side">' +
         '<div class="qd-prov">' +
@@ -19038,6 +19043,9 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       "<tbody>" + rows + "</tbody></table>";
   }
 
+  /* 2026-12-18 · 소호·기업(오피스넷) 견적서 가입 필요 서류 안내 1줄 */
+  var QP_REQUIRED_DOCS = "** 가입 필요 서류: 개인사업자(사업자등록증·대표자 신분증) / 법인(사업자등록증·법인인감증명서·대표자·대리인 신분증 · 위임 시 위임장)";
+
   /* SK브로드밴드 유선서비스 계약 표준 안내서 핵심 주의사항 (2026-12 원본 반영) */
   var QP_SK_NOTES = [
     "약정 기간 내 해지 시 공사비, 정상 설치비, 할인 반환금, 정상 종료일까지의 요금, 사은품(지원금) 전액이 위약금으로 일괄 청구됩니다.",
@@ -19045,10 +19053,17 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     "유료부가서비스(AP임대, 추가 유동IP, 유해사이트 차단 등) 가입 시 추가요금이 발생하며, 이동전화와 결합하거나 결합을 해지하는 경우 서비스 요금이 변동됩니다. (단체 회선 이동전화 결합 불가)",
     "신규 가입 시 개통 기사 출동·작업에 따라 설치비가 부과되며, 이사 등 설치 장소 이전 및 서비스 종류 변경으로 인한 기사 출동 시에도 이전·변경 설치비가 부과될 수 있습니다. (단체 회선 이전 설치 불가)"
   ];
-  function qpSkNotesHtml() {
+  function qpSkNotesHtml(extraNote) {
     return '<div class="qd-notes qd-sknotes">' + QP_SK_NOTES.map(function (t) {
       return "<p>★ " + esc(t) + "</p>";
-    }).join("") + "</div>";
+    }).join("") + (extraNote ? '<p class="qd-docs">' + esc(extraNote) + "</p>" : "") + "</div>";
+  }
+
+  /* 다회선 견적서가 기업(모텔·호텔·고시원·기숙사 등)인지 — LG는 lgBiz, SK·KT 등은 건물 유형(MULTI.type) 기준 */
+  function qpMultiIsBiz(doc, model) {
+    if (doc && doc.biz) return true;
+    if (model && model.biz) return true;
+    return false;
   }
 
   function qpMultiFooter(key, doc, model, o) {
@@ -19084,7 +19099,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       "</div>" +
       '<p class="qd-line">' + esc(termLine) + "</p>" +
       (key === "sk" ? qpSkNotesHtml() : "") +
-      '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 계정은 별도 가입 또는 사용자(세입자) 본인 계정으로 로그인 후 시청 가능합니다.</p>' +
+      '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 계정은 별도 가입 또는 ' + (qpMultiIsBiz(doc, model) ? "투숙객(이용자)" : "사용자(세입자)") + ' 본인 계정으로 로그인 후 시청 가능합니다.</p>' +
       '<p class="qd-warn">** 3년 약정 이내 해지 시 공사비, 설치비, 할인 반환금 등 위약금 발생 (정상 사용일 수 또는 정상 요금 납부 기준)<br>' +
         "** 약정 기간중 해지 시 상기 위약금+ 사은품, 요금 차액분 등 서비스 항목 전액 위약금과 함께 환수, 일괄 청구됩니다. (정상 사용일 수 또는 정상 요금 납부 기준)</p>";
   }
@@ -19129,7 +19144,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     }
     return '<div class="qd-install">' + esc(installTxt) + "</div>" +
       phoneHtml +
-      (key === "sk" ? qpSkNotesHtml() : '<div class="qd-notes">' + notes.join("") + "</div>") +
+      (key === "sk" ? qpSkNotesHtml(QP_REQUIRED_DOCS) : '<div class="qd-notes">' + notes.join("") + '<p class="qd-docs">' + esc(QP_REQUIRED_DOCS) + "</p></div>") +
       '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 OTT 계정은 별도 가입 또는 사용자 본인 계정으로 로그인 후 시청 가능합니다.</p>';
   }
 
@@ -19165,6 +19180,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       phoneHtml +
       '<div class="qd-notes">' + notes.join("") +
         "<p>** 약정 기간 내 해지 시 사은품, 할인 반환금, 정상 종료일까지의 요금, 공사 대금 등 위약금에 포함 일괄 청구됩니다.</p>" +
+        '<p class="qd-docs">' + esc(QP_REQUIRED_DOCS) + "</p>" +
       "</div>" +
       (key === "sk" ? qpSkNotesHtml() : "") +
       '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 OTT 계정은 별도 가입 또는 사용자 본인 계정으로 로그인 후 시청 가능합니다.</p>';
@@ -19233,7 +19249,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   }
 
   /* 통신사 + 상품유형별 견적서 제목 */
-  function qpDocTitleOf(key, kind) {
+  function qpDocTitleOf(key, kind, model) {
     var name = qpDocBrand(key).title || "통신";
     if (kind === "soho") return name + " SOHO 견적서";
     if (kind === "corp") {
@@ -19241,6 +19257,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (key === "sk") return name + " 기업(비즈) 견적서";
       return name + " 기업 오피스넷 견적서";
     }
+    if (kind === "multi" && qpMultiIsBiz(model && model.doc, model)) return name + " 기업 멀티라인 통신 견적서";
     return name + " 멀티라인 통신 견적서";
   }
 
@@ -19253,7 +19270,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var doc = model.doc || null;
     var supply = consult ? null : (model.supply != null ? Math.round(model.supply) : (doc ? doc.sum : null));
     var vatInc = consult ? null : (model.monthly != null ? Math.round(model.monthly) : null);
-    var titleText = model.titleOverride || qpDocTitleOf(brandKey, kind);
+    var titleText = model.titleOverride || qpDocTitleOf(brandKey, kind, model);
+    /* 2026-12-18 · 다회선 견적서에 객실당 월 요금(VAT 포함) 표시 — 정보표 최종 합계 아래 보조 줄 */
+    var roomsN = Math.round(num(model.rooms != null ? model.rooms : ((typeof MULTI !== "undefined" && MULTI) ? MULTI.n : 0)));
+    var perRoomText = (model.kind === "multi" && kind === "multi" && !consult && vatInc > 0 && roomsN >= 1)
+      ? ("객실당 월 약 " + fmt(Math.round(vatInc / roomsN)) + "원 (VAT 포함 · " + roomsN + "실 기준)")
+      : "";
     var refText = model.refNote || (kind === "soho"
       ? ("소호·기업 인터넷 · " + (model.plan || "신규 가입"))
       : (kind === "corp"
@@ -19262,7 +19284,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     var tnote = brandKey === "sk" ? "(금액 VAT 별도 / 36개월 약정 기준)" : "(금액 VAT 별도 / 3년 약정 기준)";
     var body = '<div class="qd-sheet" data-theme="' + esc(model.theme) + '" data-kind="' + esc(model.kind) + '">' +
       qpDocHead(model, titleText) +
-      qpDocInfoTable(refText, supply, vatInc, consult, o) +
+      qpDocInfoTable(refText, supply, vatInc, consult, o, perRoomText) +
       '<div class="qd-greet"><p>다음과 같이 견적서를 제출합니다.</p>' +
         '<p class="en">We have the pleasure to offer you the under-mentioned services.</p></div>' +
       '<p class="qd-vatnote">※ 이 견적서의 모든 단가·항목 금액은 <b>VAT 별도(공급가액)</b> 기준입니다. 최종 합계는 공급가액(VAT 별도) · 부가세(10%) · 최종 합계(VAT 포함)로 표기합니다.</p>';
