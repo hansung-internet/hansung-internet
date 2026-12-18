@@ -18398,6 +18398,43 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return "";
   }
 
+  /* 2026-12-18 · 전화번호 표기 통일 — 01077730200 처럼 붙여서 넣어도 견적서에는 010-7773-0200 으로 나오게 */
+  function qpFormatPhone(v) {
+    var raw = String(v == null ? "" : v).trim();
+    if (!raw) return "";
+    var d = raw.replace(/[^0-9]/g, "");
+    if (!d) return "";
+    if (/^\+/.test(raw) && d.indexOf("82") === 0) d = "0" + d.slice(2);   /* +82 10-7773-0200 → 010-7773-0200 */
+    if (d.indexOf("02") === 0) {                                          /* 서울 02-XXX-XXXX / 02-XXXX-XXXX */
+      if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      if (d.length === 10) return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6);
+      if (d.length > 10) return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+      return d;
+    }
+    if (/^01/.test(d)) {                                                   /* 휴대폰 01X-XXXX-XXXX */
+      if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+      if (d.length > 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+      return d;
+    }
+    if (/^050[0-9]/.test(d)) {                                             /* 평생번호 050X-XXXX-XXXX */
+      if (d.length === 12) return d.slice(0, 4) + "-" + d.slice(4, 8) + "-" + d.slice(8);
+      if (d.length === 11) return d.slice(0, 4) + "-" + d.slice(4, 7) + "-" + d.slice(7);
+      if (d.length > 12) return d.slice(0, 4) + "-" + d.slice(4, 8) + "-" + d.slice(8, 12);
+      return d;
+    }
+    if (d.indexOf("0") === 0) {                                           /* 지역번호·070 : 0XX-XXX-XXXX / 0XX-XXXX-XXXX */
+      if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+      if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      if (d.length > 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7, 11);
+      return d;
+    }
+    if (d.length === 8) return d.slice(0, 4) + "-" + d.slice(4);          /* 대표번호 1833-8859 · 1588-1234 */
+    if (d.length === 7) return d.slice(0, 4) + "-" + d.slice(4);          /* 1544-000 */
+    if (d.length === 9) return d.slice(0, 4) + "-" + d.slice(4, 8) + "-" + d.slice(8);
+    return d;
+  }
+
   function qpCustomerName() {
     if ($("leadCustomerName") && $("leadCustomerName").value.trim()) return $("leadCustomerName").value.trim();
     return "고객 귀하";
@@ -18900,11 +18937,11 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     /* 2026.12.12 — 발행 주체 구분 : 협력점 발행은 [협력 파트너], 본사(마스터)·비로그인 기본은 [담당자](범용) */
     var isPartner = qpIssuerPartner(o);
     var repName = String(o.repName || "").trim();
-    var repPhone = String(o.repPhone || "").trim();
+    var repPhone = qpFormatPhone(o.repPhone);
     var who = isPartner
       ? (/\s*파트너$/.test(repName) ? repName : (repName || "협력 파트너") + " 파트너")
       : ((repName && repName !== "협력 파트너") ? repName : "견적왕 전담 상담팀");
-    var telText = isPartner ? repPhone : (repPhone || co.phone);
+    var telText = isPartner ? repPhone : (repPhone || qpFormatPhone(co.phone));
     var lineText = isPartner ? "전국 설치 · 전 통신사 맞춤 상담" : "전국 다회선 · 소호 · 기업 전문 상담";
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
@@ -19248,7 +19285,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return {
       issuer: (MODE === "sales" && ACTIVE_REP) ? "partner" : "hq",
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
-      repPhone: ($("qpRepPhone") && $("qpRepPhone").value.trim()) || "",
+      repPhone: ($("qpRepPhone") && qpFormatPhone($("qpRepPhone").value)) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
       support: Math.max(0, Math.round(moneyNum($("qpSupport") ? $("qpSupport").value : 0))),
       supportPerUnit: (rooms > 1 && $("qpSupportPerUnit"))
@@ -19459,7 +19496,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     else if ($("leadCustomerFee")) support = moneyNum($("leadCustomerFee").value);
     if ($("qpTitle")) $("qpTitle").textContent = model.carrier + " 견적서 미리보기";
     if ($("qpRepName")) $("qpRepName").value = qpRepName();
-    if ($("qpRepPhone")) $("qpRepPhone").value = qpRepPhone();
+    if ($("qpRepPhone")) $("qpRepPhone").value = qpFormatPhone(qpRepPhone());
     if ($("qpCustomer")) $("qpCustomer").value = qpCustomerName();
     if ($("qpSupport")) setMoneyInput($("qpSupport"), Math.max(0, support));
     QP.rooms = qpRoomsOf(model);
@@ -19813,6 +19850,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     ["qpRepName", "qpRepPhone", "qpCustomer"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("input", renderQuotePreview);
     });
+    /* 2026-12-18 · 입력창을 벗어나면 하이픈을 넣어 정리합니다 (01077730200 → 010-7773-0200) */
+    if ($("qpRepPhone")) {
+      ["blur", "change"].forEach(function (ev) {
+        $("qpRepPhone").addEventListener(ev, function () {
+          var el = $("qpRepPhone");
+          var f = qpFormatPhone(el.value);
+          if (f !== el.value) { el.value = f; renderQuotePreview(); }
+        });
+      });
+    }
     if ($("qpSupport")) $("qpSupport").addEventListener("input", function () {
       qpSupportSync("total");
       renderQuotePreview();
