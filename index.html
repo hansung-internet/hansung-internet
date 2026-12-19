@@ -6460,211 +6460,263 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
 
 /* ============================================================
-   2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #quote 바로 위)
-   · 숙박업소 / 매장·카페 / 사무실·기업 3종 아이소메트릭 배치도
-   · 번호 핀 클릭 → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 → 상품 담기
-   · 작업 모드(협력점·파트너·본사)에서는 main > section 규칙으로 숨겨집니다
+   2026-12-19 · 3D 상품 담기 전용 모달 — 고급 네이비 × 주황(#FF5A2C)·골드(#F5C56B) 리디자인
+   · 상단 메뉴(PC) · 모바일 ☰ 메뉴의 [3D 상품 담기]로 열고 ✕·바깥·Esc로 닫습니다 (고객 화면 전용)
+   · 도면 위에는 작은 위치 점만(코랄=미담김 · 골드=담김, 선택된 점만 펄스 링 + 다크 라벨 1개)
+   · 도면 아래(PC는 오른쪽)에 업종의 모든 상품을 한눈에 보는 선택 카드 리스트(+ 담기 / ✓ 담김)
+   · 하단 고정 바: 선택한 상품 N개 · 요금 계산하기 → · 바로 상담 예약
    ============================================================ */
-.iso-sec{padding:56px 0 8px}
 .iso-card{
-  --iso-ink:#0F172A;--iso-ink2:#334155;--iso-muted:#64748B;--iso-line:#E2E8F0;--iso-soft:#F1F5F9;
-  --iso-navy:#0B1220;--iso-orange:#FF5A2C;--iso-orange-d:#E5461A;--iso-orange-soft:#FFF1EA;
+  --iso-ink:#F3F6FC;--iso-ink2:#C7D3E6;--iso-muted:#8E9DB8;
+  --iso-line:rgba(255,255,255,.10);--iso-glass:rgba(255,255,255,.05);
+  --iso-navy:#0B1120;--iso-orange:#FF5A2C;--iso-orange-d:#E5461A;
+  --iso-gold:#F5C56B;--iso-gold-d:#E2AC4A;
   position:relative;overflow:hidden;
-  background:#fff;color:var(--iso-ink);
-  border:1px solid var(--iso-line);border-radius:24px;
-  padding:clamp(16px,3.4vw,34px);
-  box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 56px -34px rgba(15,23,42,.32);
+  display:flex;flex-direction:column;
+  max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);
+  background:
+    radial-gradient(120% 72% at 100% 0%,rgba(255,90,44,.18),transparent 56%),
+    radial-gradient(90% 62% at 0% 100%,rgba(245,197,107,.11),transparent 62%),
+    linear-gradient(158deg,#16213C 0%,#101829 46%,#0B1120 100%);
+  color:var(--iso-ink);
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;
+  padding:clamp(16px,3.2vw,30px);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
 }
-.iso-card::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(560px 240px at 100% 0%,rgba(255,90,44,.07),transparent 70%)}
+.iso-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(460px 200px at 90% -8%,rgba(255,90,44,.20),transparent 70%)}
 .iso-card > *{position:relative}
-.iso-card .sec-head{margin-bottom:16px;max-width:44em}
-.iso-card .sec-kicker{color:#C2410C}
-.iso-card .sec-title{color:var(--iso-ink)}
-.iso-card .sec-desc{color:#475569}
-.iso-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.iso-card .sec-head{margin-bottom:14px;max-width:44em}
+.iso-card .sec-kicker{color:var(--iso-gold);font-size:11px;letter-spacing:.12em}
+.iso-card .sec-title{color:#fff;font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.035em;line-height:1.28;margin-top:8px}
+.iso-card .sec-desc{color:#A9B7D2;font-size:13px;line-height:1.6;margin-top:6px}
+
+/* 업종 탭 — 반투명 글래스 알약, 선택된 탭만 주황 그라데이션 */
+.iso-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .iso-tab{
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  min-height:48px;padding:8px 6px;border-radius:12px;
-  border:1px solid var(--iso-line);background:var(--iso-soft);color:#3B4A61;
-  font-size:clamp(12px,3.3vw,15px);font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:8px 6px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);color:#C6D2E6;
+  font-family:inherit;font-size:clamp(12px,3.2vw,14px);font-weight:800;letter-spacing:-.02em;line-height:1.2;
   cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
   transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
-.iso-tab:hover{border-color:#CBD5E1;background:#E9EEF5}
-.iso-tab[aria-selected="true"]{background:var(--iso-navy);border-color:var(--iso-navy);color:#fff;
-  box-shadow:0 10px 22px -14px rgba(11,18,32,.8)}
-.iso-tab .iso-tab-em{font-size:1.08em;line-height:1}
-.iso-stage{position:relative;border-radius:18px;overflow:hidden;background:#EEF1F6;border:1px solid var(--iso-line)}
+.iso-tab:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.2);color:#fff}
+.iso-tab:focus-visible{outline:2px solid var(--iso-gold);outline-offset:2px}
+.iso-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,#FF7A4D 0%,#F0521F 55%,#E5461A 100%);
+  border-color:rgba(255,150,112,.65);color:#fff;
+  box-shadow:0 12px 24px -12px rgba(229,70,26,.8),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.iso-tab .iso-tab-em{display:inline-flex;flex:0 0 auto;width:16px;height:16px}
+.iso-tab .iso-tab-em svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 가운데 패널: 도면 + 상품 리스트 (폰에서는 세로 스크롤, PC는 좌우 2단) */
+.iso-panel{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1px}
+
+/* 도면 스테이지 — 깔끔한 라이트박스 프레임 */
+.iso-stagewrap{display:flex;flex-direction:column;gap:9px;min-width:0}
+.iso-legend{display:none;align-items:center;gap:14px;margin:0;padding:0 3px;font-size:11.5px;font-weight:700;color:#9DACC6;letter-spacing:-.01em}
+.iso-legend span{display:inline-flex;align-items:center;gap:6px}
+.iso-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #fff}
+.iso-dot-off{background:#FF5A2C}
+.iso-dot-on{background:#F5C56B}
+.iso-legend-tip{margin-left:auto;color:#7F8FAC;font-weight:600}
+.iso-stage{position:relative;flex:0 0 auto;border-radius:18px;overflow:hidden;background:#0E1629;
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 22px 46px -28px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04)}
 .iso-canvas{position:relative;width:100%;aspect-ratio:1154/669}
 .iso-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+
+/* 도면 위 작은 위치 점 — 숫자 동그라미 없이 16px 코랄/골드 도트 + 얇은 흰 테두리 */
 .iso-pins{position:absolute;inset:0}
 .iso-pin{
-  position:absolute;z-index:4;width:36px;height:36px;padding:0;
+  position:absolute;z-index:4;width:16px;height:16px;padding:0;
   transform:translate(-50%,-50%);
   display:grid;place-items:center;border-radius:50%;
-  background:#fff;border:3px solid #FF5A2C;color:#FF5A2C;
-  font-family:var(--font-num);font-size:15px;font-weight:800;line-height:1;
-  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px -4px rgba(15,23,42,.4);
+  background:#FF5A2C;border:2px solid #fff;color:#fff;
+  font-family:var(--font-num);font-size:8.5px;font-weight:900;line-height:1;
+  box-shadow:0 2px 8px rgba(2,6,23,.55),0 0 0 3px rgba(255,90,44,.22);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:transform .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease;
+  transition:transform .16s ease,background-color .16s ease,box-shadow .16s ease;
 }
-.iso-pin::before{content:"";position:absolute;inset:-8px;border-radius:50%}
-.iso-pin:hover{z-index:4;transform:translate(-50%,-50%) scale(1.1)}
-.iso-pin.is-picked{background:#FFE1D4;border-color:#FFA98D;color:#C2410C}
-.iso-pin.is-sel{
-  z-index:5;background:#FF5A2C;border-color:#fff;color:#fff;
-  transform:translate(-50%,-50%) scale(1.24);
-  box-shadow:0 0 0 3px rgba(255,90,44,.35),0 10px 22px -6px rgba(229,70,26,.7);
-}
+.iso-pin::before{content:"";position:absolute;inset:-11px;border-radius:50%}
+.iso-pin:hover{z-index:5;transform:translate(-50%,-50%) scale(1.28);
+  box-shadow:0 3px 10px rgba(2,6,23,.6),0 0 0 5px rgba(255,90,44,.3)}
+.iso-pin.is-hot{z-index:5;transform:translate(-50%,-50%) scale(1.36);
+  box-shadow:0 4px 12px rgba(2,6,23,.6),0 0 0 6px rgba(255,90,44,.34)}
+.iso-pin.is-picked{background:var(--iso-gold);border-color:#fff;color:#231804;
+  box-shadow:0 2px 8px rgba(2,6,23,.55),0 0 0 3px rgba(245,197,107,.32)}
+.iso-pin.is-picked:hover,
+.iso-pin.is-picked.is-hot{box-shadow:0 4px 12px rgba(2,6,23,.6),0 0 0 6px rgba(245,197,107,.42)}
+.iso-pin-tick{display:none;pointer-events:none}
+.iso-pin.is-picked .iso-pin-tick{display:block}
+.iso-pin.is-sel{z-index:6;transform:translate(-50%,-50%) scale(1.25)}
+.iso-pin.is-picked.is-sel{transform:translate(-50%,-50%) scale(1.25)}
 .iso-pin.is-sel::after{
-  content:"";position:absolute;inset:-8px;border-radius:50%;
-  border:2px solid rgba(255,90,44,.5);animation:isoPinPulse 2s ease-out infinite;pointer-events:none;
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid rgba(255,90,44,.7);animation:isoPinPulse 1.9s ease-out infinite;pointer-events:none;
 }
-@keyframes isoPinPulse{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.45);opacity:0}}
-.iso-pin-tick{display:none}
+.iso-pin.is-picked.is-sel::after{border-color:rgba(245,197,107,.85)}
+@keyframes isoPinPulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+
+/* 선택된 점 위 — 깔끔한 다크 플로팅 라벨 1개 */
 .iso-float{
-  position:absolute;z-index:3;left:50%;top:50%;
-  transform:translate(-50%,calc(-100% - 24px));
-  padding:6px 12px;border-radius:999px;background:#0B1220;color:#fff;
+  position:absolute;z-index:7;left:50%;top:50%;
+  transform:translate(-50%,calc(-100% - 15px));
+  padding:5px 11px;border-radius:999px;
+  background:rgba(9,14,27,.92);border:1px solid rgba(255,255,255,.16);color:#fff;
   font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;
   max-width:78%;overflow:hidden;text-overflow:ellipsis;pointer-events:none;
-  box-shadow:0 10px 22px -12px rgba(2,6,23,.75);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 10px 24px -10px rgba(2,6,23,.8),inset 0 1px 0 rgba(255,255,255,.08);
 }
-.iso-float.is-below{transform:translate(-50%,24px)}
-.iso-float.is-right{transform:translate(24px,-50%)}
-.iso-float.is-left{transform:translate(calc(-100% - 24px),-50%)}
-.iso-detail{
-  margin-top:12px;padding:14px 16px;border-radius:16px;
-  background:#F8FAFC;border:1px solid var(--iso-line);
-}
-.iso-detail-idx{
-  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
-  background:var(--iso-orange-soft);color:#C2410C;font-size:11px;font-weight:900;letter-spacing:.01em;
-  font-variant-numeric:tabular-nums;
-}
-.iso-detail-name{margin:8px 0 0;font-size:clamp(17px,4.4vw,20px);font-weight:800;letter-spacing:-.03em;color:var(--iso-ink);line-height:1.3}
-.iso-detail-desc{margin:5px 0 0;font-size:13px;font-weight:600;color:#475569;line-height:1.6;word-break:keep-all}
-.iso-detail-note{margin:5px 0 0;font-size:11.5px;font-weight:600;color:#64748B;line-height:1.5}
-.iso-detail-act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
-.iso-add{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 100%;
-  min-height:50px;padding:12px 16px;border-radius:13px;border:2px solid transparent;
-  background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;
-  font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;cursor:pointer;
-  box-shadow:0 12px 24px -14px rgba(229,70,26,.85);
+.iso-float.is-below{transform:translate(-50%,16px)}
+.iso-float.is-right{transform:translate(16px,-50%)}
+.iso-float.is-left{transform:translate(calc(-100% - 16px),-50%)}
+
+/* 상품 선택 카드(행) 리스트 — 아이콘 + 쉬운 이름 + 1줄 설명 + + 담기/✓ 담김 */
+.iso-list{display:flex;flex-direction:column;gap:7px;min-width:0}
+.iso-row{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:8px 9px 8px 10px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);
+  color:var(--iso-ink);text-align:left;cursor:pointer;font-family:inherit;
   -webkit-tap-highlight-color:transparent;
-  transition:transform .14s ease,background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
-.iso-add:active{transform:translateY(1px)}
-.iso-add[aria-pressed="true"]{background:#fff;border-color:#FFB69C;color:#C2410C;box-shadow:none}
-@media (min-width:640px){ .iso-add{flex:0 0 auto;min-width:230px} }
-.iso-basket{
-  display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;
-  margin-top:10px;padding:11px 14px;border-radius:14px;
-  background:#FFF6F2;border:1px solid #FFD5C4;
+.iso-row:hover,.iso-row.is-hot{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.19)}
+.iso-row:focus-visible{outline:2px solid var(--iso-gold);outline-offset:2px}
+.iso-row[aria-pressed="true"]{
+  background:linear-gradient(135deg,rgba(255,90,44,.17),rgba(245,197,107,.06));
+  border-color:rgba(255,125,86,.45);
+  box-shadow:inset 3px 0 0 #FF5A2C,0 10px 22px -18px rgba(255,90,44,.65);
 }
-.iso-basket-title{font-size:13px;font-weight:900;color:#C2410C;white-space:nowrap}
-.iso-basket-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.iso-basket-empty{font-size:12.5px;font-weight:700;color:#9A6B58}
-.iso-chip{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:4px 4px 4px 11px;border-radius:999px;background:#fff;border:1px solid #FFCDB8;
-  font-size:12.5px;font-weight:800;color:#1E293B;line-height:1.3;max-width:100%;
+.iso-row-ic{
+  flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:var(--iso-gold);
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
 }
-.iso-chip button{
-  flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;
-  background:#FFE4D8;color:#C2410C;font-size:15px;font-weight:900;line-height:1;
-  display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+.iso-row:hover .iso-row-ic,.iso-row.is-hot .iso-row-ic{color:#FFD79A}
+.iso-row[aria-pressed="true"] .iso-row-ic{background:rgba(255,90,44,.2);border-color:rgba(255,125,86,.38);color:#FFC2AC}
+.iso-row-ic svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.iso-row-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.iso-row-name{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.025em;color:#F4F7FC;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iso-row-desc{display:block;font-size:11.8px;font-weight:600;color:#94A3BD;line-height:1.4;letter-spacing:-.01em;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iso-row[aria-pressed="true"] .iso-row-desc{color:#C3B7A4}
+.iso-row-toggle{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:66px;height:34px;padding:0 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#EAF0FA;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
 }
-.iso-chip button:hover{background:#FFCDB8}
-.iso-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-@media (min-width:640px){ .iso-actions{grid-template-columns:1fr 1fr} }
-.iso-actions .btn{width:100%;min-height:52px;border-radius:14px;font-size:15.5px;white-space:normal;text-align:center;line-height:1.25;padding:12px 14px}
-.iso-btn-calc{background:var(--iso-navy);color:#fff;box-shadow:0 12px 26px -16px rgba(11,18,32,.8)}
-.iso-btn-calc:hover{background:#182444}
-.iso-btn-consult{background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;box-shadow:0 12px 26px -14px rgba(229,70,26,.85)}
-.iso-btn-consult:hover{background:linear-gradient(135deg,#FF6A3A,#D9410F)}
-/* 2026-12-19 · 3D 도면을 최대한 크게 — 좁은 화면에서는 카드 좌우 여백을 줄여 스테이지가 화면을 가득 채웁니다 */
-@media (max-width:639px){
-  .iso-sec{padding:34px 0 6px}
-  .iso-sec > .wrap{padding:0 6px}
-  .iso-card{padding:14px 8px 12px;border-radius:20px}
-  .iso-card .sec-head{padding:0 6px;margin-bottom:12px}
-  .iso-tabs{gap:6px;margin:0 4px 10px}
-  .iso-detail,.iso-basket{margin-left:2px;margin-right:2px}
-  .iso-actions{margin-left:2px;margin-right:2px}
+.iso-row:hover .iso-row-toggle,.iso-row.is-hot .iso-row-toggle{border-color:rgba(255,90,44,.6);color:#fff}
+.iso-row[aria-pressed="true"] .iso-row-toggle{
+  background:linear-gradient(135deg,#FF7A4D,#E5461A);border-color:transparent;color:#fff;
+  box-shadow:0 8px 16px -10px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.22);
 }
-/* 4개 업종 탭 한 줄 — 좁은 화면에서는 아이콘 위·이름 아래로 접어 이름이 잘리지 않게 */
-@media (max-width:560px){
-  .iso-tab{flex-direction:column;gap:2px;min-height:56px;padding:6px 3px;font-size:clamp(9.5px,2.85vw,12px);letter-spacing:-.04em}
-  .iso-tab .iso-tab-em{font-size:14px}
+
+/* 하단 고정 액션 바 — 선택한 상품 N개 + 요금 계산하기 → + 바로 상담 예약 */
+.iso-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
+.iso-bar-sum{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.iso-count{margin:0;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#E3EAF6;white-space:nowrap}
+.iso-count b{font-family:var(--font-num);font-size:16px;font-weight:800;color:var(--iso-gold);margin:0 2px}
+.iso-note{margin:0;font-size:11px;font-weight:600;color:#8391AE;letter-spacing:-.01em;line-height:1.4}
+.iso-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iso-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:48px;padding:10px 12px;border:0;border-radius:14px;
+  font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.2;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;
+  transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;
 }
-@media (max-width:520px){
-  .iso-pin{width:32px;height:32px;font-size:13px;border-width:2.5px}
-  .iso-pin.is-sel{transform:translate(-50%,-50%) scale(1.18)}
-  .iso-pin-tick{width:12px;height:12px;font-size:7.5px;top:-5px;right:-5px}
-  .iso-float{font-size:11px;padding:5px 10px;transform:translate(-50%,calc(-100% - 20px))}
-  .iso-float.is-below{transform:translate(-50%,20px)}
-  .iso-float.is-right{transform:translate(22px,-50%)}
-  .iso-float.is-left{transform:translate(calc(-100% - 22px),-50%)}
+.iso-btn:active{transform:translateY(1px)}
+.iso-btn-arrow{font-family:var(--font-num);font-weight:800}
+.iso-btn-calc{
+  background:linear-gradient(135deg,#FCE3AE 0%,#F5C56B 46%,#E2AC4A 100%);color:#1C1406;
+  box-shadow:0 12px 24px -14px rgba(245,197,107,.65),inset 0 1px 0 rgba(255,255,255,.55);
 }
-@media (max-width:360px){
-  .iso-pin{width:30px;height:30px;font-size:12px}
+.iso-btn-calc:hover{filter:brightness(1.05)}
+.iso-btn-consult{
+  background:linear-gradient(135deg,#FF7A4D 0%,#F0521F 55%,#E5461A 100%);color:#fff;
+  box-shadow:0 12px 24px -14px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.22);
 }
-@media (prefers-reduced-motion:reduce){
-  .iso-pin.is-sel::after{animation:none}
-  .iso-pin,.iso-tab,.iso-add,.iso-chip button{transition:none}
-}
-/* ============================================================
-   2026-12-19 · 3D 상품 담기 전용 모달 (메뉴에서 열림 · 고객 화면 전용)
-   · 메인 스크롤을 짧게 유지하려고 #isoShop을 메인 밖 모달로 옮겼습니다
-   · 상단 메뉴(PC) · 모바일 ☰ 메뉴의 [3D 상품 담기]로 열고 ×·바깥·Esc로 닫습니다
-   ============================================================ */
+.iso-btn-consult:hover{filter:brightness(1.06)}
+
+/* 닫기 — 반투명 원형 버튼 */
 .modal.iso-modal{padding:10px;z-index:118}
 .iso-modal .iso-card{max-width:620px;padding:clamp(16px,3.2vw,30px);margin:auto}
-.iso-modal .iso-card .iso-head{padding-right:44px}
+.iso-modal .iso-card .iso-head{padding-right:46px}
 .iso-close{
-  position:absolute;right:10px;top:10px;z-index:6;width:40px;height:40px;
-  display:grid;place-items:center;border-radius:12px;border:1px solid var(--iso-line);
-  background:#fff;color:#334155;font-size:22px;line-height:1;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
+  position:absolute;right:14px;top:14px;z-index:8;width:38px;height:38px;padding:0;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#E9EFFA;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background-color .16s ease,border-color .16s ease,transform .14s ease;
 }
-.iso-close:hover{background:var(--iso-soft);color:var(--iso-ink)}
+.iso-close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.iso-close:active{transform:scale(.95)}
+.iso-close:focus-visible{outline:2px solid var(--iso-gold);outline-offset:2px}
+.iso-close svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
 body.is-work-mode #isoShop{display:none !important}
 body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !important}
 /* 상단 메뉴 · 모바일 메뉴 [3D 상품 담기] — 고객 화면에서 눈에 띄게 */
 .nav a.nav-iso{color:var(--brand-strong);font-weight:800}
 .nav a.nav-iso:hover{color:var(--brand-strong);background:var(--brand-soft)}
 .mn-links a.mn-iso .mn-t{color:var(--brand-strong)}
+
 @media (max-width:639px){
   .modal.iso-modal{padding:8px}
-  .iso-modal .iso-card{padding:12px 8px 10px;border-radius:20px}
-  .iso-modal .iso-card .iso-head{padding:0 40px 0 6px;margin-bottom:10px}
-  .iso-modal .iso-tab{min-height:48px}
-  /* 폰에서는 머리말을 짧게 — 도면·담은 상품·두 버튼이 한 화면에 들어오도록 설명 한 줄은 감춥니다 */
+  .iso-modal .iso-card{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:14px 10px 12px;border-radius:20px}
+  .iso-modal .iso-card .iso-head{padding:0 46px 0 2px;margin-bottom:10px}
+  /* 폰에서는 머리말을 짧게 — 도면·상품 리스트·하단 바가 한 화면에 들어오도록 설명 한 줄은 감춥니다 */
   .iso-modal .iso-card .iso-head .sec-desc{display:none}
-  .iso-modal .iso-card .sec-title{font-size:20px;line-height:1.25;margin-top:8px}
-  .iso-modal .iso-detail{padding:12px 14px}
-  .iso-modal .iso-detail-name{margin-top:6px}
-  .iso-modal .iso-detail-desc{line-height:1.5}
-  .iso-modal .iso-detail-act{margin-top:10px}
-  .iso-modal .iso-add{min-height:46px;padding:10px 14px}
-  /* 담은 상품은 제목·칩을 위아래로 두어 칩이 한 줄에 놓이게 (상품 2개도 한 화면에) */
-  .iso-modal .iso-basket{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px}
-  .iso-modal .iso-actions{margin-top:10px;gap:6px}
-  .iso-modal .iso-actions .btn{min-height:47px}
-  .iso-close{right:6px;top:6px;width:38px;height:38px}
+  .iso-modal .iso-card .sec-kicker{font-size:10.5px}
+  .iso-modal .iso-card .sec-title{font-size:20px;line-height:1.25;margin-top:6px}
+  .iso-tabs{gap:6px;margin:0 0 10px}
+  .iso-tab{flex-direction:column;gap:3px;min-height:52px;padding:6px 3px;font-size:clamp(10px,2.9vw,12px);letter-spacing:-.04em}
+  .iso-tab .iso-tab-em{width:17px;height:17px}
+  .iso-modal .iso-panel{gap:8px}
+  .iso-stage{border-radius:15px}
+  .iso-list{gap:6px}
+  .iso-row{gap:9px;padding:6px 8px 6px 9px;border-radius:13px}
+  .iso-row-ic{width:34px;height:34px;border-radius:10px}
+  .iso-row-ic svg{width:18px;height:18px}
+  .iso-row-name{font-size:14px}
+  .iso-row-desc{font-size:11.3px}
+  .iso-row-toggle{min-width:62px;height:32px;padding:0 8px;font-size:12px}
+  .iso-bar{margin-top:9px;padding-top:9px;gap:6px}
+  .iso-count{font-size:12px}
+  .iso-count b{font-size:15px}
+  .iso-note{font-size:10.5px}
+  .iso-actions{gap:6px}
+  .iso-btn{min-height:46px;font-size:14.5px;border-radius:13px;padding:8px 8px}
+  .iso-close{right:6px;top:6px;width:36px;height:36px}
 }
-/* PC·태블릿 넓은 화면: 도면(왼쪽) + 상세·담은 상품·버튼(오른쪽) 2단으로 펼쳐 한 화면에 들어오게 */
+@media (max-width:360px){
+  .iso-row-desc{font-size:10.8px}
+  .iso-row-toggle{min-width:58px;font-size:11.5px;padding:0 6px}
+  .iso-btn{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .iso-pin.is-sel::after{animation:none}
+  .iso-pin,.iso-tab,.iso-btn,.iso-close,.iso-row,.iso-row-ic,.iso-row-toggle{transition:none}
+}
+/* PC·태블릿 넓은 화면: 도면(왼쪽) + 상품 선택 리스트(오른쪽) 2단 + 하단 액션 바 1줄 */
 @media (min-width:820px){
-  .iso-modal .iso-card{max-width:860px}
-  .iso-modal #isoPanel{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:12px 14px;align-items:start}
-  .iso-modal #isoPanel .iso-stage{grid-column:1;grid-row:1 / span 3}
-  .iso-modal #isoPanel .iso-detail{grid-column:2;grid-row:1;margin-top:0}
-  .iso-modal #isoPanel .iso-basket{grid-column:2;grid-row:2;margin-top:0}
-  .iso-modal #isoPanel .iso-actions{grid-column:2;grid-row:3;margin-top:0;grid-template-columns:1fr}
+  .iso-modal .iso-card{max-width:980px}
+  .iso-modal .iso-panel{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:14px 20px;align-items:start}
+  .iso-legend{display:flex}
+  .iso-card .sec-title{font-size:26px}
+  .iso-row{padding:9px 10px 9px 11px}
+  .iso-bar{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;padding-top:14px}
+  .iso-bar-sum{flex-direction:column;align-items:flex-start;gap:3px}
+  .iso-actions{flex:0 0 auto;grid-template-columns:auto auto}
+  .iso-btn{min-width:172px;min-height:50px}
 }
+
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -9326,52 +9378,51 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
 <!-- ===== 2026-12-19 · 3D 상품 담기 전용 화면 (상단·모바일 메뉴에서 열림 · 고객 화면 전용) =====
      · 사용자 지시 "메인화면에 두지 말고 메뉴에 하나 만들어서 넣자 넘 사이트가 길어보인다"
        → 메인 스크롤(#quote 바로 위)에 펼쳐져 있던 3D 섹션을 메인 밖 모달로 옮겨 메인 길이를 되돌렸습니다
+     · 2026-12-19 고급 리디자인 — 딥 네이비 × 주황(#FF5A2C)·골드(#F5C56B), 도면 위 작은 위치 점,
+       상품 선택 카드 리스트(+ 담기 / ✓ 담김), 하단 고정 액션 바(선택 N개 · 요금 계산하기 → · 바로 상담 예약)
      · 상단 메뉴(PC) · 모바일 ☰ 메뉴 드로어의 [3D 상품 담기]로만 열립니다 (협력점·파트너·본사 모드에서는 메뉴·창 모두 숨김)
-     · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀을 눌러 상품을 담음
-       (사무실 6번 = 사무실 팩스 (복합기) · 복합기 · 공용 공간)
-     · [담은 상품으로 요금 계산하기 →] → 창을 닫고 #quote 계산기로 / [담은 상품으로 바로 상담 예약] → 창을 닫고 상담 예약 창으로
+     · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) — 사무실 6번 = 사무실 팩스 (복합기)
+     · 도면의 점을 눌러도, 아래(PC는 오른쪽) 리스트의 상품 행을 눌러도 선택·담기 토글이 되고 서로 연동됩니다
+     · [요금 계산하기 →] → 창을 닫고 #quote 계산기로 / [바로 상담 예약] → 창을 닫고 상담 예약 창으로
      · 기본 탭은 원룸·고시원(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다 -->
 <div class="modal iso-modal" id="isoShop" hidden aria-labelledby="isoShopTitle">
   <div class="modal-back" data-iso-close></div>
   <div class="modal-card iso-card" id="isoCard" role="dialog" aria-modal="true" aria-labelledby="isoShopTitle">
-    <button type="button" class="iso-close" id="isoCloseBtn" data-iso-close aria-label="닫기">×</button>
-        <div class="sec-head iso-head">
-          <p class="sec-kicker">3D 업종별 상품 담기</p>
-          <h2 class="sec-title" id="isoShopTitle">점을 눌러 보고, 필요한 상품만 담으세요</h2>
-          <p class="sec-desc">고른 상품이 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
-        </div>
-        <div class="iso-tabs" role="tablist" aria-label="업종 선택">
-          <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏠</span>원룸 · 고시원</button>
-          <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
-          <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏪</span>매장 · 카페</button>
-          <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏢</span>사무실 · 기업</button>
-        </div>
-        <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
-          <div class="iso-stage">
-            <div class="iso-canvas">
-              <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
-              <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치 번호"></div>
-              <div class="iso-float" id="isoFloat" hidden></div>
-            </div>
-          </div>
-          <div class="iso-detail" id="isoDetail" aria-live="polite">
-            <p class="iso-detail-idx" id="isoDetailIdx">04 / 06 · 원룸 방</p>
-            <h3 class="iso-detail-name" id="isoDetailName">원룸 방별 TV</h3>
-            <p class="iso-detail-desc" id="isoDetailDesc">방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다.</p>
-            <p class="iso-detail-note">금액은 아래 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
-            <div class="iso-detail-act">
-              <button type="button" class="iso-add" id="isoAddBtn" aria-pressed="true">✓ 담김 (제거)</button>
-            </div>
-          </div>
-          <div class="iso-basket" id="isoBasket">
-            <span class="iso-basket-title" id="isoBasketTitle">담은 상품 (1개)</span>
-            <div class="iso-basket-chips" id="isoBasketChips"></div>
-          </div>
-          <div class="iso-actions">
-            <button type="button" class="btn iso-btn-calc" id="isoCalcBtn">담은 상품으로 요금 계산하기 →</button>
-            <button type="button" class="btn iso-btn-consult" id="isoConsultBtn">담은 상품으로 바로 상담 예약</button>
+    <button type="button" class="iso-close" id="isoCloseBtn" data-iso-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+    <div class="sec-head iso-head">
+      <p class="sec-kicker">3D 업종별 상품 담기</p>
+      <h2 class="sec-title" id="isoShopTitle">필요한 상품만 골라 담으세요</h2>
+      <p class="sec-desc">고른 상품이 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
+    </div>
+    <div class="iso-tabs" role="tablist" aria-label="업종 선택">
+      <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M5.8 9.8V19.4h12.4V9.8"/><path d="M9.8 19.4v-4.9h4.4v4.9"/></svg></span>원룸 · 고시원</button>
+      <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 18.6V8.6"/><path d="M3.2 15h17.6v3.6"/><path d="M20.8 15v-3.1a2.5 2.5 0 0 0-2.5-2.5H9.4V15"/><circle cx="6.6" cy="11.7" r="1.15"/></svg></span>숙박업소</button>
+      <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.4 5.5 4.4h13L20 9.4"/><path d="M5 9.4V19.6h14V9.4"/><path d="M9.4 19.6v-5.4h5.2v5.4"/></svg></span>매장 · 카페</button>
+      <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19.8V4.6h9v15.2"/><path d="M14 9.6h5v10.2"/><path d="M8 8.2h3M8 11.6h3M8 15h3"/><path d="M3.6 19.8h16.8"/></svg></span>사무실 · 기업</button>
+    </div>
+    <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
+      <div class="iso-stagewrap">
+        <div class="iso-stage">
+          <div class="iso-canvas">
+            <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
+            <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치"></div>
+            <div class="iso-float" id="isoFloat" hidden></div>
           </div>
         </div>
+        <p class="iso-legend" aria-hidden="true"><span><i class="iso-dot iso-dot-off"></i>고르기 전</span><span><i class="iso-dot iso-dot-on"></i>담긴 상품</span><span class="iso-legend-tip">점을 눌러도 담기·해제돼요</span></p>
+      </div>
+      <div class="iso-list" id="isoList" role="group" aria-label="상품 목록"></div>
+    </div>
+    <div class="iso-bar" id="isoBar">
+      <div class="iso-bar-sum">
+        <p class="iso-count" id="isoCount" aria-live="polite">선택한 상품 <b>1</b>개</p>
+        <p class="iso-note">금액은 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
+      </div>
+      <div class="iso-actions">
+        <button type="button" class="iso-btn iso-btn-calc" id="isoCalcBtn">요금 계산하기 <span class="iso-btn-arrow" aria-hidden="true">→</span></button>
+        <button type="button" class="iso-btn iso-btn-consult" id="isoConsultBtn">바로 상담 예약</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -33340,7 +33391,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T11:54:00+09:00";
+  var BUILD_VERSION = "2026-12-19T12:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43831,18 +43882,29 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
 </script>
 <script>
 /* ============================================================
-   2026-12-19 · 3D 업종별 상품 담기 (고객 화면 섹션 동작)
-   · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀 클릭
-     → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 갱신 (기본 탭은 원룸·고시원)
-   · 도면 이미지는 바깥 여백을 잘라 쓰고, 업종마다 실제 이미지 비율(ar)로 .iso-canvas 비율을 맞춥니다
-     (핀 좌표는 잘라 낸 이미지 기준 %)
-   · [+ {상품명} 담기] / [✓ 담김 (제거)] 토글 → 담은 상품 (N개) 칩 표시(개별 × 삭제)
-   · [담은 상품으로 요금 계산하기 →] : 업종에 맞는 계산기 탭·건물 유형으로 바꾸고 #quote로 스크롤
-   · [담은 상품으로 바로 상담 예약] : 기존 상담 예약 모달을 열며 업종·담은 상품을 [상담 내용] 칸에 채움
+   2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #isoShop 모달 · 고급 리디자인)
+   · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도 + 상품 선택 카드 리스트
+   · 도면 위 작은 위치 점(코랄 = 미담김 · 골드 = 담김) 클릭 = 그 상품을 선택하고 담기/해제 토글
+   · 상품 카드 행 클릭 = 같은 동작, 행에 호버/포커스하면 도면 위 해당 점이 밝게 반응
+   · 선택된 점 1개만 은은한 펄스 링 + 도면 위 다크 플로팅 라벨로 위치를 보여 줍니다
+   · [요금 계산하기 →] : 업종에 맞는 계산기 탭·건물 유형으로 바꾸고 #quote로 스크롤
+   · [바로 상담 예약] : 기존 상담 예약 모달을 열며 업종·담은 상품을 [상담 내용] 칸에 채움
    ============================================================ */
 (function () {
   var root = document.getElementById("isoShop");
   if (!root) return;
+
+  /* 상품 아이콘 — 24×24 라인 아이콘 (stroke = currentColor) */
+  var ICON = {
+    cctv: '<path d="M3.4 8.6 15.6 5.2l1.7 5.6L5.1 14.2Z"/><path d="m17.3 10.8 2.7-.8"/><path d="M7.2 13.7 8.9 18h4.4"/>',
+    wifi: '<path d="M3.4 9.5a12.2 12.2 0 0 1 17.2 0"/><path d="M6.5 12.9a7.8 7.8 0 0 1 11 0"/><path d="M9.5 16.2a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/>',
+    tv: '<rect x="3.4" y="4.8" width="17.2" height="11.4" rx="2.1"/><path d="M8.4 19.5h7.2"/><path d="M12 16.2v3.3"/>',
+    phone: '<path d="M6.3 3.6h2.5l1.5 4-2.1 1.6a14.6 14.6 0 0 0 6.6 6.6l1.6-2.1 4 1.5v2.5a1.9 1.9 0 0 1-2.1 1.9A18.3 18.3 0 0 1 4.4 5.7a1.9 1.9 0 0 1 1.9-2.1Z"/>',
+    globe: '<circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4"/><path d="M12 3.8c2.5 2.5 2.5 13.9 0 16.4M12 3.8c-2.5 2.5-2.5 13.9 0 16.4"/>',
+    router: '<rect x="3.4" y="13.2" width="17.2" height="6.4" rx="1.7"/><path d="M7 16.4h.01M10.2 16.4h.01"/><path d="M7.6 13.2V9.6M16.4 13.2V9.6"/><path d="M5.4 7.2a6.6 6.6 0 0 1 13.2 0" opacity=".55"/>',
+    cable: '<path d="M9.2 3.4v4.2M14.8 3.4v4.2"/><path d="M7.2 7.6h9.6v2.4a4.8 4.8 0 0 1-9.6 0Z"/><path d="M12 14.8v1.9a3.2 3.2 0 0 0 3.2 3.2h1.6"/>',
+    printer: '<path d="M7.2 8V4.5h9.6V8"/><rect x="3.8" y="8" width="16.4" height="7.8" rx="1.7"/><path d="M7.2 15.8h9.6v3.8H7.2Z"/><path d="M16.8 11.4h.01"/>'
+  };
 
   var IND = {
     oneroom: {
@@ -43851,12 +43913,12 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       ar: "1154 / 669",
       alt: "원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸",
       pins: [
-        { n: 1, x: 7.5, y: 54, zone: "현관", label: "복도·현관 CCTV", product: "복도·현관 CCTV", desc: "현관과 복도를 비추는 CCTV로 입출입과 외부인을 확인합니다." },
-        { n: 2, x: 19.5, y: 49, zone: "관리실", label: "관리실 인터넷·전화", product: "관리실 인터넷·전화", desc: "관리실 컴퓨터와 대표 전화를 함께 설치해 입주 문의와 관리를 받습니다." },
-        { n: 3, x: 49.5, y: 53, zone: "복도", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", desc: "건물 전체 인터넷 회선을 한곳에서 나눠 주는 메인 장비함입니다." },
-        { n: 4, x: 35, y: 17.5, zone: "원룸 방", label: "원룸 방별 TV", product: "원룸 방별 TV", desc: "방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다." },
-        { n: 5, x: 58, y: 32, zone: "원룸 방", label: "원룸 방별 와이파이", product: "원룸 방별 와이파이", desc: "방마다 와이파이 공유기를 설치해 입주민이 방에서 바로 접속합니다." },
-        { n: 6, x: 86, y: 55, zone: "원룸 방", label: "원룸 방별 인터넷", product: "원룸 방별 인터넷", desc: "방마다 인터넷 선을 따로 연결해 방별로 따로 씁니다." }
+        { n: 1, x: 7.5, y: 54, zone: "현관", label: "복도·현관 CCTV", product: "복도·현관 CCTV", ic: "cctv", desc: "현관과 복도를 비추는 방범 카메라" },
+        { n: 2, x: 19.5, y: 49, zone: "관리실", label: "관리실 인터넷·전화", product: "관리실 인터넷·전화", ic: "phone", desc: "관리실 컴퓨터와 대표 전화 함께 설치" },
+        { n: 3, x: 49.5, y: 53, zone: "복도", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", ic: "globe", desc: "건물 전체 회선을 한곳에서 나누는 장비" },
+        { n: 4, x: 35, y: 17.5, zone: "원룸 방", label: "원룸 방별 TV", product: "원룸 방별 TV", ic: "tv", desc: "방마다 TV를 1회선당 8대까지 연결" },
+        { n: 5, x: 58, y: 32, zone: "원룸 방", label: "원룸 방별 와이파이", product: "원룸 방별 와이파이", ic: "wifi", desc: "방마다 공유기를 달아 바로 접속" },
+        { n: 6, x: 86, y: 55, zone: "원룸 방", label: "원룸 방별 인터넷", product: "원룸 방별 인터넷", ic: "cable", desc: "방마다 인터넷 선을 따로 연결해 사용" }
       ]
     },
     lodging: {
@@ -43865,12 +43927,12 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       ar: "1081 / 695",
       alt: "숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구",
       pins: [
-        { n: 1, x: 28, y: 52, zone: "카운터", label: "카운터 인터넷·전화", product: "카운터 인터넷·전화", desc: "프런트 카운터의 업무용 인터넷과 대표 전화를 함께 설치합니다." },
-        { n: 2, x: 41, y: 56, zone: "통신실", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", desc: "객실 인터넷 회선을 한곳에서 나눠 주는 메인 장비함입니다." },
-        { n: 3, x: 46, y: 37, zone: "객실", label: "객실 TV", product: "객실 TV", desc: "객실 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결하고 유튜브·넷플릭스도 시청합니다." },
-        { n: 4, x: 82, y: 15, zone: "객실", label: "객실 와이파이", product: "객실 와이파이", desc: "객실마다 와이파이 공유기를 설치해 투숙객이 방에서 바로 접속합니다." },
-        { n: 5, x: 78.6, y: 34.1, zone: "복도·입구", label: "복도·입구 CCTV", product: "복도·입구 CCTV", desc: "복도와 출입구를 비추는 CCTV로 야간 출입과 외부인을 확인합니다." },
-        { n: 6, x: 68, y: 38, zone: "객실", label: "객실 전화", product: "객실 유선전화", desc: "객실에서 프런트로 바로 연결되는 유선전화입니다." }
+        { n: 1, x: 28, y: 52, zone: "카운터", label: "카운터 인터넷·전화", product: "카운터 인터넷·전화", ic: "phone", desc: "프런트 업무용 인터넷과 대표 전화 설치" },
+        { n: 2, x: 41, y: 56, zone: "통신실", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", ic: "globe", desc: "객실 전체 회선을 한곳에서 나누는 장비" },
+        { n: 3, x: 46, y: 37, zone: "객실", label: "객실 TV", product: "객실 TV", ic: "tv", desc: "객실 TV를 1회선당 8대까지 연결" },
+        { n: 4, x: 82, y: 15, zone: "객실", label: "객실 와이파이", product: "객실 와이파이", ic: "wifi", desc: "객실마다 공유기를 달아 바로 접속" },
+        { n: 5, x: 78.6, y: 34.1, zone: "복도·입구", label: "복도·입구 CCTV", product: "복도·입구 CCTV", ic: "cctv", desc: "복도와 출입구를 비추는 방범 카메라" },
+        { n: 6, x: 68, y: 38, zone: "객실", label: "객실 전화", product: "객실 유선전화", ic: "phone", desc: "객실에서 프런트로 연결되는 유선전화" }
       ]
     },
     store: {
@@ -43879,11 +43941,11 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       ar: "886 / 662",
       alt: "매장·카페 3D 설비 배치도 — 입구·카운터·홀",
       pins: [
-        { n: 1, x: 17.9, y: 53, zone: "입구", label: "입구·매장 CCTV", product: "매장 방범 CCTV", desc: "입구와 매장 안을 비추는 방범 CCTV입니다. 비는 시간 침입·분실을 확인합니다." },
-        { n: 2, x: 32, y: 47, zone: "카운터", label: "포스·결제용 인터넷", product: "포스·결제용 인터넷", desc: "포스기·카드단말기·배달앱을 한 회선으로 쓰는 매장용 인터넷입니다." },
-        { n: 3, x: 43, y: 54, zone: "카운터", label: "매장 전화 (유선·070)", product: "매장 전화 (유선·070)", desc: "대표 유선번호나 070 인터넷 전화로 예약·주문 전화를 받습니다." },
-        { n: 4, x: 55.8, y: 30.1, zone: "매장 홀", label: "매장 TV", product: "매장 TV", desc: "홀 TV를 메뉴 안내와 매장 방송으로 활용합니다." },
-        { n: 5, x: 52.8, y: 9.6, zone: "홀·좌석", label: "손님용 와이파이", product: "손님용 와이파이", desc: "손님용 와이파이를 카운터 결제용 인터넷과 따로 나눠 안전하게 제공합니다." }
+        { n: 1, x: 17.9, y: 53, zone: "입구", label: "입구·매장 CCTV", product: "매장 방범 CCTV", ic: "cctv", desc: "입구와 매장 안을 비추는 방범 카메라" },
+        { n: 2, x: 32, y: 47, zone: "카운터", label: "포스·결제용 인터넷", product: "포스·결제용 인터넷", ic: "router", desc: "포스기·카드단말기·배달앱을 한 회선에" },
+        { n: 3, x: 43, y: 54, zone: "카운터", label: "매장 전화 (유선·070)", product: "매장 전화 (유선·070)", ic: "phone", desc: "예약·주문 전화를 받는 대표번호·070" },
+        { n: 4, x: 55.8, y: 30.1, zone: "매장 홀", label: "매장 TV", product: "매장 TV", ic: "tv", desc: "홀 TV를 메뉴 안내와 방송으로 활용" },
+        { n: 5, x: 52.8, y: 9.6, zone: "홀·좌석", label: "손님용 와이파이", product: "손님용 와이파이", ic: "wifi", desc: "손님용 와이파이를 결제용과 분리" }
       ]
     },
     office: {
@@ -43892,34 +43954,31 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       ar: "1092 / 697",
       alt: "사무실·기업 3D 설비 배치도 — 서버실·사무실·회의실",
       pins: [
-        { n: 1, x: 31.6, y: 29.7, zone: "서버실", label: "사무실 메인 인터넷", product: "사무실 메인 인터넷", desc: "서버와 직원 컴퓨터를 한 번에 연결하는 사무실 전용 인터넷입니다." },
+        { n: 1, x: 31.6, y: 29.7, zone: "서버실", label: "사무실 메인 인터넷", product: "사무실 메인 인터넷", ic: "globe", desc: "서버와 직원 컴퓨터를 한 번에 연결" },
         /* 2026-12-19 · 6번 사무실 팩스(복합기)를 도면 위 복합기 자리에 새로 넣고, 2번은 6번과 겹치지 않게 책상 쪽으로 살짝 내렸습니다(모바일 390px 기준 핀 간격 39px 이상) */
-        { n: 2, x: 46.5, y: 65, zone: "사무실", label: "직원 자리 랜선 공사", product: "직원 자리 랜선 공사", desc: "책상마다 인터넷 선을 뽑아 직원 컴퓨터와 프린터를 연결합니다." },
-        { n: 3, x: 59, y: 60.5, zone: "사무실", label: "사무실 전화·통화녹취", product: "사무실 전화·통화녹취", desc: "대표번호 전화기와 통화 녹취를 설치해 업무 전화를 받습니다." },
-        { n: 4, x: 56.5, y: 35.3, zone: "회의실·사무실", label: "회의실·사무실 와이파이", product: "회의실·사무실 와이파이", desc: "회의실과 사무실 천장에 와이파이 장비를 달아 끊김 없이 씁니다." },
-        { n: 5, x: 85.8, y: 30.8, zone: "회의실", label: "회의실 TV", product: "회의실 TV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." },
-        { n: 6, x: 46, y: 46, zone: "복합기 · 공용 공간", label: "사무실 팩스", product: "사무실 팩스 (복합기)", desc: "기존에 쓰던 팩스 번호를 그대로 옮기거나, 복합기에 연결할 새 팩스 회선을 함께 개통합니다." }
+        { n: 2, x: 46.5, y: 65, zone: "사무실", label: "직원 자리 랜선 공사", product: "직원 자리 랜선 공사", ic: "cable", desc: "책상마다 랜선을 뽑아 연결하는 공사" },
+        { n: 3, x: 59, y: 60.5, zone: "사무실", label: "사무실 전화·통화녹취", product: "사무실 전화·통화녹취", ic: "phone", desc: "대표번호 전화기와 통화 녹취 함께 설치" },
+        { n: 4, x: 56.5, y: 35.3, zone: "회의실·사무실", label: "회의실·사무실 와이파이", product: "회의실·사무실 와이파이", ic: "wifi", desc: "천장에 무선 장비를 달아 끊김 없이 사용" },
+        { n: 5, x: 85.8, y: 30.8, zone: "회의실", label: "회의실 TV", product: "회의실 TV", ic: "tv", desc: "화상회의와 화면 공유용 회의실 TV" },
+        { n: 6, x: 46, y: 46, zone: "복합기 · 공용 공간", label: "사무실 팩스", product: "사무실 팩스 (복합기)", ic: "printer", desc: "기존 팩스 번호 이동 또는 새 회선 개통" }
       ]
     }
   };
 
-  /* 기본 선택(핀)과 기본 담김 상품: 원룸=원룸 방별 TV(4), 숙박=객실 TV(3), 매장=포스·결제용 인터넷(2), 사무실=사무실 메인 인터넷(1) */
+  /* 기본 선택(점 강조)과 기본 담김 상품: 원룸=원룸 방별 TV(4), 숙박=객실 TV(3), 매장=포스·결제용 인터넷(2), 사무실=사무실 메인 인터넷(1) */
   var state = {
     ind: "oneroom",
     sel: { oneroom: 4, lodging: 3, store: 2, office: 1 },
-    picked: { oneroom: [4], lodging: [3], store: [2], office: [1] }
+    picked: { oneroom: [4], lodging: [3], store: [2], office: [1] },
+    hot: null
   };
 
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-iso-ind]"));
   var img = document.getElementById("isoImg");
   var pinsBox = document.getElementById("isoPins");
   var floatEl = document.getElementById("isoFloat");
-  var detailIdx = document.getElementById("isoDetailIdx");
-  var detailName = document.getElementById("isoDetailName");
-  var detailDesc = document.getElementById("isoDetailDesc");
-  var addBtn = document.getElementById("isoAddBtn");
-  var basketTitle = document.getElementById("isoBasketTitle");
-  var basketChips = document.getElementById("isoBasketChips");
+  var listBox = document.getElementById("isoList");
+  var countEl = document.getElementById("isoCount");
   var calcBtn = document.getElementById("isoCalcBtn");
   var consultBtn = document.getElementById("isoConsultBtn");
   var panel = document.getElementById("isoPanel");
@@ -43952,7 +44011,6 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   function isoIsOpen() { return !!(root && root.hidden === false); }
 
   function cur() { return IND[state.ind]; }
-  function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function escHtml(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -43969,14 +44027,16 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     return arr;
   }
 
+  /* 도면 위 위치 점 — 작은 원형 도트 하나 (담긴 상품은 골드 + ✓, 아니면 코랄) */
   function buildPins() {
     var pins = cur().pins, sel = state.sel[state.ind], html = "";
     pins.forEach(function (p) {
-      var on = p.n === sel;
-      html += '<button type="button" class="iso-pin' + (on ? " is-sel" : "") + (isPicked(p.n) ? " is-picked" : "") + '"' +
+      var on = p.n === sel, pk = isPicked(p.n);
+      html += '<button type="button" class="iso-pin' + (pk ? " is-picked" : "") + (on ? " is-sel" : "") + '"' +
         ' data-iso-pin="' + p.n + '" style="left:' + p.x + '%;top:' + p.y + '%"' +
-        ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + p.n + '번 ' + escHtml(p.label) + '">' +
-        '<span aria-hidden="true">' + p.n + '</span></button>';
+        ' aria-pressed="' + (pk ? "true" : "false") + '"' +
+        ' aria-label="' + escHtml(p.product) + ' 위치 · ' + (pk ? "담김" : "담기") + '">' +
+        '<span class="iso-pin-tick" aria-hidden="true">✓</span></button>';
     });
     pinsBox.innerHTML = html;
   }
@@ -43985,15 +44045,50 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     var sel = state.sel[state.ind];
     Array.prototype.forEach.call(pinsBox.querySelectorAll("[data-iso-pin]"), function (b) {
       var n = Number(b.getAttribute("data-iso-pin"));
-      var on = n === sel;
-      b.classList.toggle("is-sel", on);
-      b.classList.toggle("is-picked", isPicked(n));
-      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var p = pinByN(n);
+      if (!p) return;
+      var pk = isPicked(n);
+      b.classList.toggle("is-sel", n === sel);
+      b.classList.toggle("is-picked", pk);
+      b.classList.toggle("is-hot", state.hot === n);
+      b.setAttribute("aria-pressed", pk ? "true" : "false");
+      b.setAttribute("aria-label", p.product + " 위치 · " + (pk ? "담김" : "담기"));
     });
   }
 
-  /* 도면 위 작은 라벨 — 핀을 가리지 않고 도면 안에 들어가는 자리를 자동으로 고릅니다
-     (위·아래·오른쪽·왼쪽 + 대각선 8곳까지 확인해서 겹침이 가장 적은 자리를 택함) */
+  /* 상품 선택 카드 리스트 — 업종의 모든 상품을 한눈에: 아이콘 + 쉬운 이름 + 1줄 설명 + + 담기/✓ 담김 */
+  function buildList() {
+    var pins = cur().pins, sel = state.sel[state.ind], html = "";
+    pins.forEach(function (p) {
+      var pk = isPicked(p.n);
+      html += '<button type="button" class="iso-row' + (pk ? " is-picked" : "") + (p.n === sel ? " is-sel" : "") + '"' +
+        ' data-iso-row="' + p.n + '" aria-pressed="' + (pk ? "true" : "false") + '">' +
+        '<span class="iso-row-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[p.ic] || ICON.globe) + '</svg></span>' +
+        '<span class="iso-row-tx">' +
+          '<span class="iso-row-name">' + escHtml(p.product) + '</span>' +
+          '<span class="iso-row-desc">' + escHtml(p.desc) + '</span>' +
+        '</span>' +
+        '<span class="iso-row-toggle" aria-hidden="true">' + (pk ? "✓ 담김" : "+ 담기") + '</span>' +
+      '</button>';
+    });
+    listBox.innerHTML = html;
+  }
+
+  function syncList() {
+    var sel = state.sel[state.ind];
+    Array.prototype.forEach.call(listBox.querySelectorAll("[data-iso-row]"), function (b) {
+      var n = Number(b.getAttribute("data-iso-row"));
+      var pk = isPicked(n);
+      b.classList.toggle("is-picked", pk);
+      b.classList.toggle("is-sel", n === sel);
+      b.classList.toggle("is-hot", state.hot === n);
+      b.setAttribute("aria-pressed", pk ? "true" : "false");
+      var tg = b.querySelector(".iso-row-toggle");
+      if (tg) tg.textContent = pk ? "✓ 담김" : "+ 담기";
+    });
+  }
+
+  /* 도면 위 다크 플로팅 라벨 — 선택된 점 1개만 보여 줍니다 (점을 가리지 않는 자리를 자동으로 고름) */
   function syncFloat() {
     var p = pinByN(state.sel[state.ind]);
     if (!p) { floatEl.hidden = true; return; }
@@ -44024,18 +44119,18 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     var lw = floatEl.offsetWidth, lh = floatEl.offsetHeight;
     var px = p.x / 100 * bb.width, py = p.y / 100 * bb.height;
     var W = bb.width, H = bb.height;
-    var R = W <= 420 ? 18 : 21, g = 4, edge = 2;   /* R: 핀 반지름+여유, g: 핀과 라벨 사이 간격 */
+    var R = W <= 420 ? 13 : 14, g = 4, edge = 2;   /* R: 작은 점 반지름+여유, g: 점과 라벨 사이 간격 */
     var pl = px - R, pr = px + R, pt = py - R, pb = py + R;
     var xs = [px - lw / 2, pl, pr - lw, edge, W - lw - edge];
     var ys = [py - lh / 2, pt, pb - lh, edge, H - lh - edge];
     var cands = [];
     for (var a = 0; a < xs.length; a++) {
-      cands.push([xs[a], pt - g - lh]);   /* 핀 위 */
-      cands.push([xs[a], pb + g]);        /* 핀 아래 */
+      cands.push([xs[a], pt - g - lh]);   /* 점 위 */
+      cands.push([xs[a], pb + g]);        /* 점 아래 */
     }
     for (var b2 = 0; b2 < ys.length; b2++) {
-      cands.push([pr + g, ys[b2]]);       /* 핀 오른쪽 */
-      cands.push([pl - g - lw, ys[b2]]);  /* 핀 왼쪽 */
+      cands.push([pr + g, ys[b2]]);       /* 점 오른쪽 */
+      cands.push([pl - g - lw, ys[b2]]);  /* 점 왼쪽 */
     }
     var best = null, bestScore = Infinity;
     for (var i = 0; i < cands.length; i++) {
@@ -44044,8 +44139,8 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       var hitArea = 0;
       for (var j = 0; j < others.length; j++) {
         var o = others[j];
-        var ox = Math.min(x + lw, o.r + 4) - Math.max(x, o.l - 4);
-        var oy = Math.min(y + lh, o.b + 4) - Math.max(y, o.t - 4);
+        var ox = Math.min(x + lw, o.r + 2) - Math.max(x, o.l - 2);
+        var oy = Math.min(y + lh, o.b + 2) - Math.max(y, o.t - 2);
         if (ox > 0 && oy > 0) hitArea += ox * oy;
       }
       var dist = Math.abs((x + lw / 2) - px) + Math.abs((y + lh / 2) - py);
@@ -44058,39 +44153,18 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     }
   }
 
-  function syncDetail() {
-    var pins = cur().pins;
-    var p = pinByN(state.sel[state.ind]);
-    if (!p) return;
-    detailIdx.textContent = pad2(p.n) + " / " + pad2(pins.length) + " · " + p.zone;
-    detailName.textContent = p.product;
-    detailDesc.textContent = p.desc;
-    var on = isPicked(p.n);
-    addBtn.textContent = on ? "✓ 담김 (제거)" : "+ " + p.product + " 담기";
-    addBtn.setAttribute("aria-pressed", on ? "true" : "false");
-  }
-
-  function syncBasket() {
-    var arr = pickedPins();
-    basketTitle.textContent = "담은 상품 (" + arr.length + "개)";
-    if (!arr.length) {
-      basketChips.innerHTML = '<span class="iso-basket-empty">아직 담은 상품이 없습니다 · 배치도의 번호 점을 눌러 상품을 담아 보세요.</span>';
-      return;
-    }
-    var html = "";
-    arr.forEach(function (p) {
-      html += '<span class="iso-chip" data-iso-chip="' + p.n + '">' + escHtml(p.product) +
-        '<button type="button" data-iso-remove="' + p.n + '" aria-label="' + escHtml(p.product) + ' 빼기">×</button></span>';
-    });
-    basketChips.innerHTML = html;
+  /* 하단 고정 바 — 선택한 상품 N개 요약 */
+  function syncBar() {
+    var n = pickedPins().length;
+    countEl.innerHTML = "선택한 상품 <b>" + n + "</b>개";
   }
 
   function selectPin(n) {
     if (!pinByN(n)) return;
     state.sel[state.ind] = n;
     syncPins();
+    syncList();
     syncFloat();
-    syncDetail();
   }
 
   function setPicked(n, on) {
@@ -44101,8 +44175,28 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     if (!on && i >= 0) list.splice(i, 1);
     list.sort(function (a, b) { return a - b; });
     syncPins();
-    syncDetail();
-    syncBasket();
+    syncList();
+    syncBar();
+  }
+
+  /* 점·상품 행 어느 쪽을 눌러도 같은 동작: 그 상품을 선택하고 담기 ↔ 해제 토글 */
+  function toggleItem(n, fromPin) {
+    if (!pinByN(n)) return;
+    state.sel[state.ind] = n;
+    setPicked(n, !isPicked(n));
+    syncFloat();
+    if (fromPin) {
+      var row = listBox.querySelector('[data-iso-row="' + n + '"]');
+      if (row && row.scrollIntoView) { try { row.scrollIntoView({ block: "nearest" }); } catch (eR) {} }
+    }
+  }
+
+  /* 행에 호버/포커스하거나 점에 호버하면 반대쪽(도면 점 ↔ 리스트 행)이 밝게 반응 */
+  function setHot(n) {
+    if (state.hot === n) return;
+    state.hot = n;
+    syncPins();
+    syncList();
   }
 
   function renderIndustry() {
@@ -44119,10 +44213,12 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     img.src = d.img;
     img.alt = d.alt;
     if (canvas && d.ar) canvas.style.aspectRatio = d.ar;
+    state.hot = null;
     buildPins();
+    buildList();
     syncFloat();
-    syncDetail();
-    syncBasket();
+    syncBar();
+    if (panel && panel.scrollTop) panel.scrollTop = 0;
   }
 
   function setIndustry(key) {
@@ -44133,7 +44229,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
 
   function clickEl(el) { if (el && typeof el.click === "function") { try { el.click(); } catch (e) {} } }
 
-  /* [담은 상품으로 요금 계산하기 →] — 업종에 맞는 계산기 탭/건물 유형으로 바꾸고 #quote로 부드럽게 스크롤 */
+  /* [요금 계산하기 →] — 업종에 맞는 계산기 탭/건물 유형으로 바꾸고 #quote로 부드럽게 스크롤 */
   function goCalc() {
     /* 계산기로 넘길 때는 3D 창을 먼저 닫습니다 (창을 닫고 #quote 계산기가 바로 보임) */
     isoClose(false);
@@ -44157,7 +44253,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     }
   }
 
-  /* [담은 상품으로 바로 상담 예약] — 기존 상담 예약 모달에 업종과 담은 상품 목록을 [상담 내용] 칸에 채워 엽니다 */
+  /* [바로 상담 예약] — 기존 상담 예약 모달에 업종과 담은 상품 목록을 [상담 내용] 칸에 채워 엽니다 */
   function goConsult() {
     var api = window.__hansung;
     if (!api || typeof api.openConsult !== "function") return;
@@ -44187,27 +44283,39 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     });
   });
 
+  /* 도면 위 점 클릭 → 선택·담기 토글 */
   pinsBox.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("[data-iso-pin]") : null;
     if (!b) return;
-    selectPin(Number(b.getAttribute("data-iso-pin")));
+    toggleItem(Number(b.getAttribute("data-iso-pin")), true);
   });
+  pinsBox.addEventListener("mouseover", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-iso-pin]") : null;
+    setHot(b ? Number(b.getAttribute("data-iso-pin")) : null);
+  });
+  pinsBox.addEventListener("mouseleave", function (e) { if (e && e.relatedTarget && listBox.contains(e.relatedTarget)) return; setHot(null); });
 
-  addBtn.addEventListener("click", function () {
-    var n = state.sel[state.ind];
-    setPicked(n, !isPicked(n));
+  /* 상품 선택 카드 행 클릭 → 선택·담기 토글 / 호버·포커스 → 도면 점 밝게 반응 */
+  listBox.addEventListener("click", function (e) {
+    var r = e.target && e.target.closest ? e.target.closest("[data-iso-row]") : null;
+    if (!r) return;
+    toggleItem(Number(r.getAttribute("data-iso-row")));
   });
-
-  basketChips.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest ? e.target.closest("[data-iso-remove]") : null;
-    if (!b) return;
-    setPicked(Number(b.getAttribute("data-iso-remove")), false);
+  listBox.addEventListener("mouseover", function (e) {
+    var r = e.target && e.target.closest ? e.target.closest("[data-iso-row]") : null;
+    setHot(r ? Number(r.getAttribute("data-iso-row")) : null);
   });
+  listBox.addEventListener("mouseleave", function (e) { if (e && e.relatedTarget && pinsBox.contains(e.relatedTarget)) return; setHot(null); });
+  listBox.addEventListener("focusin", function (e) {
+    var r = e.target && e.target.closest ? e.target.closest("[data-iso-row]") : null;
+    setHot(r ? Number(r.getAttribute("data-iso-row")) : null);
+  });
+  listBox.addEventListener("focusout", function () { setHot(null); });
 
   calcBtn.addEventListener("click", goCalc);
   consultBtn.addEventListener("click", goConsult);
 
-  /* 메뉴 [3D 상품 담기] (PC 상단 · 모바일 ☰ 메뉴) → 전용 창 열기 · ×·바깥·Esc → 닫기 */
+  /* 메뉴 [3D 상품 담기] (PC 상단 · 모바일 ☰ 메뉴) → 전용 창 열기 · ✕·바깥·Esc → 닫기 */
   ["navIsoLink", "mnIsoLink"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); isoOpen(); });
