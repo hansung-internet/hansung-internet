@@ -1552,6 +1552,26 @@ body.modal-open{overflow:hidden}
 .afs-total{margin-left:auto;font-family:var(--font-num);font-size:15px;font-weight:900;color:#FFD79A;letter-spacing:-.02em;white-space:nowrap}
 .afs-sub{margin-top:4px;font-size:10.2px;line-height:1.55;color:rgba(232,239,255,.76);word-break:keep-all}
 .afs-empty{margin:2px 0 0;font-size:10.4px;line-height:1.55;color:rgba(232,239,255,.7)}
+/* 2026-12-19 · 자동 합계 통신사별 구분(절취선·헤더) + 3년/5년 합계 강조 */
+.afs-cut{height:0;margin:10px 0 8px;border-top:2px dashed rgba(255,140,90,.55)}
+.afs-carrier{padding:0 0 2px;min-width:0}
+.afs-carrier-head{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin:0 0 3px}
+.afs-carrier-head b{font-size:12.4px;font-weight:900;color:#9FC3FF;letter-spacing:-.01em}
+.afs-carrier-head small{font-size:9.6px;font-weight:800;color:rgba(232,239,255,.55)}
+.afs-yr{display:flex;align-items:baseline;gap:5px 7px;flex-wrap:wrap;padding:5px 0;font-size:11.4px;line-height:1.45;min-width:0}
+.afs-yr.is-y5{padding-top:2px}
+.afs-yr-tag{flex:none;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:-.01em;color:#1A1408;background:linear-gradient(135deg,#FFE4A6,#FF9A4D);white-space:nowrap}
+.afs-yr-tag.y5{background:linear-gradient(135deg,#BFE0FF,#7FB2FF)}
+.afs-addon{font-style:normal;font-size:9.8px;font-weight:800;color:rgba(232,239,255,.62)}
+/* 2026-12-19 · 본사 기본 수수료 입력 — 통신사별 헤더 + 점선 절취선 */
+.admin-carrier-block{min-width:0}
+.admin-carrier-block .admin-grid{padding-top:0}
+.acb-head{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:0 12px 7px;padding:6px 10px;border-radius:10px;
+  background:linear-gradient(120deg,rgba(255,90,44,.15),rgba(255,180,60,.06));border:1px solid rgba(255,140,70,.38)}
+.acb-head b{font-size:12.4px;font-weight:900;color:#B93E12;letter-spacing:-.01em}
+.acb-head small{font-size:10px;font-weight:800;color:var(--muted)}
+.admin-cut{position:relative;height:0;margin:14px 8px 12px;border-top:2px dashed rgba(255,90,44,.6)}
+.admin-cut span{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:0 8px;background:var(--surface-soft);color:#E4572E;font-size:11px;line-height:16px}
 @media (max-width:420px){ .afs-total{font-size:13.6px} .admin-grp{padding:8px 8px 10px} .admin-fee-sum{margin:2px 4px 8px} }
 .admin-guide{margin-top:12px;border-color:rgba(230,0,126,.28);background:linear-gradient(180deg,rgba(230,0,126,.06),rgba(255,255,255,.5))}
 .admin-guide summary{font-size:14px;font-weight:800;color:#8a0050}
@@ -4729,6 +4749,33 @@ body[data-mode="sales"].work-sales #workHead #salesTierCard{display:block;margin
   .sales-tier-lv b{font-size:14.5px}
   .sales-tier-next{font-size:12px}
 }
+/* ---------- 2026-12-19 · 협력점 '내 적용 수수료 단가' 카드 — 협력점 화면(work-sales) 전용 ---------- */
+#salesMyFeeCard{display:none}
+body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margin-top:10px}
+#salesMyFeeCard[hidden]{display:none !important}
+.smf{position:relative;overflow:hidden;border-radius:16px;padding:13px 15px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.02))}
+.smf::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 140px at 94% 0%,rgba(255,138,61,.16),transparent 72%)}
+.smf>*{position:relative}
+.smf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.smf-ico{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;
+  background:linear-gradient(135deg,rgba(255,90,44,.35),rgba(255,180,60,.25));border:1px solid rgba(255,180,90,.45)}
+.smf-head b{display:block;font-family:var(--font-display);font-size:14.5px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.smf-head small{display:block;margin-top:2px;font-size:10.6px;font-weight:800;color:#A9B8CF}
+.smf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.smf-row{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);min-width:0}
+.smf-row[data-smf-custom="1"]{background:linear-gradient(135deg,rgba(255,90,44,.16),rgba(255,180,60,.07));border-color:rgba(255,160,80,.42)}
+.smf-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.smf-name{font-size:11.2px;font-weight:900;color:#DCE6F5;letter-spacing:-.01em}
+.smf-val{font-family:var(--font-num);font-size:15px;font-weight:900;color:#fff;white-space:nowrap}
+.smf-val i{font-style:normal;font-family:var(--font-body);font-size:10.4px;font-weight:800;color:#93A3BC;margin-left:1px}
+.smf-val.is-off{font-family:var(--font-body);font-size:11.2px;font-weight:800;color:#93A3BC}
+.smf-sub{margin:4px 0 0;font-size:10.4px;line-height:1.5;font-weight:700;color:#93A3BC}
+.smf-tag{display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:999px;font-style:normal;font-size:9.4px;font-weight:900;color:#1A1408;
+  background:linear-gradient(135deg,#FFE4A6,#FF8A3D);white-space:nowrap;vertical-align:1px}
+.smf-note{margin:9px 0 0;font-size:10.4px;line-height:1.55;font-weight:700;color:#93A3BC}
+@media (max-width:560px){.smf-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.smf{padding:12px 12px}}
 
 
 /* 관리자 탭바 — 모바일에서 두 줄로 접혀 잘리지 않게 */
@@ -7861,6 +7908,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="work-kpis" id="workKpis"></div>
       <!-- 2026-12-19 · 협력점 계급(등급) 배지 카드 — 협력점 화면(sales) 전용, renderSalesTierCard()가 채움 -->
       <div id="salesTierCard" hidden></div>
+      <!-- 2026-12-19 · 협력점 '내 적용 수수료 단가' 카드 — 협력점 화면(sales) 전용, renderSalesMyFeeCard()가 채움 -->
+      <div id="salesMyFeeCard" hidden></div>
       <div class="work-quick" id="workQuick"></div>
     </div>
 <!-- ===== 파트너 전용 보드 ===== -->
@@ -9703,7 +9752,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         </div>
         <div class="partner-list" id="partnerList"></div>
         <p class="admin-note" id="partnerListNote">승인대기 → 활동중 순서로 보입니다. 카드에서 승인·정지·개별 단가·서류를 그 자리에서 처리하세요.</p>
-        <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 본사 공통 단가가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 계산기·접수 예상 수수료가 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
+        <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 <b>기본 수수료</b>가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 ① 내 적용 수수료 단가 카드 ② 지원금 참고(다회선 수수료 줄·안내 문구) ③ ② 계약 접수 ④ ③ 진행·정산이 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
 
         <!-- ↓ 명단 아래 보조 도구 — 필요할 때만 펼쳐 씁니다 -->
         <div class="partner-tools-fold">
@@ -9826,7 +9875,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         </div>
       </details>
       <p class="admin-hint" id="adminHint">
-        저장 위치: 서버(수파베이스) 안전 저장 · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기준값</b>이며 모두 <b>부가세 별도</b>입니다. 기업·소호는 건당 수수료(보증보험료 포함·부가세 별도)입니다.
+        저장 위치: 서버(수파베이스) 안전 저장 · 고객용 화면에서는 지원금·관리자 패널이 모두 숨겨집니다.<br>정산 수수료는 통신사별 <b>실당 기본 수수료</b>이며 모두 <b>부가세 별도</b>입니다. 기업·소호는 건당 기본 수수료(보증보험료 포함·부가세 별도)입니다. 협력점별 [🎯 개별 단가 설정]이 있으면 그 업체는 개별 단가가 적용됩니다.
       </p>
       <div id="adminSeoDock" hidden style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);font-size:12px;line-height:1.55">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
@@ -11010,6 +11059,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { if (typeof renderModeBarWho === "function") renderModeBarWho(); } catch (eW) {}
     /* 2026-12-18 · 로그인 직후부터 45초마다 접속 신호를 보냅니다 */
     try { if (typeof presenceStart === "function") presenceStart(); } catch (eP) {}
+    /* 2026-12-19 · 로그인 성공하면 서버의 본사 공통 수수료·요금표를 바로 당겨옵니다 */
+    try { setTimeout(function () { try { if (typeof hsSyncConfigFromServer === "function") hsSyncConfigFromServer(true); } catch (eCfg) {} }, 0); } catch (eCfg0) {}
     return HSDB;
   }
 
@@ -12194,7 +12245,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   var MODE_KEY = "hansung.quote.mode.v1";
 
   var DEFAULTS = {
-    version: 17,
+    version: 18,
     access: {
       salesPinHash: "111021112",
       /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
@@ -12219,7 +12270,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       consultStartHour: 10,
       consultEndHour: 21,
       vatNote: "모든 정산 수수료는 부가세 별도입니다",
-      sohoInsuranceNote: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료 포함 250,000원 (부가세 별도)",
+      sohoInsuranceNote: "기업 다회선은 무조건 보증보험료 발급 필수 · 보증보험료는 기업 다회선 기본 수수료에 포함 (부가세 별도)",
       payoutNote: "정산은 개통 확인 후 익주 금요일 입금 · 3.3% 공제 또는 계산서 발행 (부가세 별도)",
       clawbackNote: "오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 (부가세 별도 기준)",
       settleContactPhone: "01063244229",
@@ -12499,7 +12550,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       },
       lg: {
         cash: 2500000, cash5yr: 3000000, voucher: 0, base: 15, commission: 270000, commission5yrAdd: 40000, commissionBasicAdd: 20000,
-        commissionNote: "3년 500M 실속형 270,000원/실 · 기본형 +20,000원/실 · 5년 +40,000원/실 (부가세 별도) · 본사 지원금 3년 2,500,000원 / 5년 3,000,000원 (15실 기준)",
+        /* 2026-12-19 · 수수료 문구의 고정 숫자를 뺐습니다 — 화면에서 live 값(실당 수수료·추가 단가·지원금)으로 계산해 표시합니다 */
+        commissionNote: "",
         bizCommission: 250000,
         bizNote: "LG 기업 다회선: 3년 약정 · 보증보험 발행 필수(전액 지원) · 수수료 250,000원/건 (보증보험료 포함 · 부가세 별도) · 인터넷 38,500원/회선 · IPTV 7,700원/실 · 4K STB 1,650원/실 (고객 청구액 부가세 포함 · 본사 기업견적서 기준) · 지원금은 기업견적서 예시 3,360,000원(1회성)으로 실수·조건에 따라 본사 확인",
         payout: "1회성 / 일시불 / 미공제 · LGU+ 전산 개통 완료 기준 익주 금요일 입금",
@@ -12512,7 +12564,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       },
       sk: {
         cash: 480000, voucher: 0, base: 12, commission: 0,
-        commissionNote: "수수료 추후 확인 (본사 문의) · 부가세 별도",
+        commissionNote: "",
         payout: "1회성 / 일시불 / 3.3% 공제 후 익월 말일 입금",
         install: "1회성 설치비 17,600원/실 (12실 211,200원) 고객부담",
         note: "2026-12 검증 · 36개월 약정 · 인터넷 500M 30,000원/회선 + TV 7,000원/실 + 최초 TV 추가금 5,000원(사업장 월 1회) · 공유기 포함 · 설치비 TV 1대당 16,000원. 원룸은 18실까지(19실 접수 확인, 20실 이상 가입 불가) · 숙박·고시원은 제한 없음.",
@@ -12523,7 +12575,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       },
       kt: {
         cash: 1570000, voucher: 140000, base: 15, commission: 250000,
-        commissionNote: "250,000원/실 (부가세 별도)",
+        commissionNote: "",
         payout: "3.3% 공제 또는 계산서 발행 후 개통 익월 20일 입금 · 상품권 140,000원 별도",
         install: "1회성 설치비 213,400원 고객부담 (15실 기준)",
         note: "500M·라이트·HD 셋탑 3년 약정. 20실 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
@@ -12537,7 +12589,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
            본사가 ‘소호·설치비·기업 수수료’ 칸에서 직접 입력하면 그 값이 쓰입니다. */
         commission: 0,
         note: "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도",
-        commissionNote: "소호·기업 오피스넷 기본 수수료 미정 · 추후 본사 입력 (부가세 별도)"
+        commissionNote: ""
       },
       /* 본사 대면 계약(조인) 요청 시 다회선 호실당 차감액 — 관리자모드 → 다회선 요금표에서 조정 */
       hqVisitDeductPerRoom: 20000
@@ -12843,6 +12895,21 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (s.multi && s.multi.hello) delete s.multi.hello.inet160;
       s.version = 17;
     }
+    /* v18 (2026-12-19 이한성 "핑크 박스 고정 글자 270,000원/실이 위 줄 260,000원/실과 충돌")
+       · 수수료 문구의 옛 고정 기본 문구(숫자 박힘)를 비웁니다 — 화면은 실당 수수료·추가 단가·지원금을
+         CONFIG 에서 실시간으로 읽어 계산해 표시하므로 단가와 1원까지 항상 일치합니다 */
+    if (num(s.version) < 18) {
+      var oldNotes18 = {
+        "sales.lg.commissionNote": "3년 500M 실속형 270,000원/실 · 기본형 +20,000원/실 · 5년 +40,000원/실 (부가세 별도) · 본사 지원금 3년 2,500,000원 / 5년 3,000,000원 (15실 기준)",
+        "sales.sk.commissionNote": "수수료 추후 확인 (본사 문의) · 부가세 별도",
+        "sales.kt.commissionNote": "250,000원/실 (부가세 별도)",
+        "sales.soho.commissionNote": "소호·기업 오피스넷 기본 수수료 미정 · 추후 본사 입력 (부가세 별도)"
+      };
+      Object.keys(oldNotes18).forEach(function (p) {
+        if (String(getPath(s, p) || "") === oldNotes18[p]) setPath(s, p, "");
+      });
+      s.version = 18;
+    }
     return s;
   }
 
@@ -12863,6 +12930,81 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       window.localStorage.setItem(CFG_KEY, JSON.stringify(CONFIG));
       return true;
     } catch (e) { return false; }
+  }
+
+  /* ============================================================
+     2026-12-19 · 본사 공통 수수료·요금표 서버 동기화 (Supabase staff_sales_config)
+     · 저장: 본사 마스터(role='admin')만 hs_config_save — 서버가 권한·화이트리스트·감사로그를 강제합니다
+     · 조회(내부): hs_staff_config_get — 본사·협력점 세션에만 sales 포함 (익명·고객·파트너 차단)
+     · 조회(공개): hs_public_rates_get — sales 없이 순수 고객 요금표만
+     ============================================================ */
+  var CFG_RATE_KEYS = ["multi", "soho", "sohoCompare", "officeRates", "home"];
+  var HS_CFG_PULL_AT = 0, HS_CFG_PULL_TOK = "";
+
+  function cfgRatesSnapshot() {
+    var out = {};
+    CFG_RATE_KEYS.forEach(function (k) { if (CONFIG && CONFIG[k] != null) out[k] = clone(CONFIG[k]); });
+    return out;
+  }
+  function cfgSalesSnapshot() {
+    return (CONFIG && CONFIG.sales && typeof CONFIG.sales === "object") ? clone(CONFIG.sales) : {};
+  }
+  function hsConfigRoleCanSeeSales() {
+    try {
+      return !!(typeof HSDB !== "undefined" && HSDB && HSDB.token &&
+        (HSDB.role === "admin" || HSDB.role === "admin_settle" || HSDB.role === "staff" || HSDB.role === "partner"));
+    } catch (e) { return false; }
+  }
+  /* 서버에서 받은 sales·요금표를 CONFIG 에 병합 — sales 는 본사·협력점 세션일 때만 적용합니다 */
+  function applyServerConfig(res) {
+    if (!res || !res.ok || res.empty) return false;
+    var changed = false;
+    if (res.sales && typeof res.sales === "object" && !(res.sales instanceof Array) && hsConfigRoleCanSeeSales()) {
+      CONFIG.sales = merge(DEFAULTS.sales, res.sales);
+      changed = true;
+    }
+    if (res.rates && typeof res.rates === "object" && !(res.rates instanceof Array)) {
+      CFG_RATE_KEYS.forEach(function (k) {
+        if (res.rates[k] != null && typeof res.rates[k] === "object" && !(res.rates[k] instanceof Array)) {
+          CONFIG[k] = merge(DEFAULTS[k] || {}, res.rates[k]);
+          changed = true;
+        }
+      });
+    }
+    if (!changed) return false;
+    try { window.localStorage.setItem(CFG_KEY, JSON.stringify(CONFIG)); } catch (e1) {}
+    try { refreshAll(); fillAdminForm(); } catch (e2) {}
+    try { renderWorkHead(); } catch (e3) {}
+    return true;
+  }
+  /* 세션 토큰이 있으면 서버 설정을 당겨옵니다 (없으면 공개 요금표만). 4초 안에 같은 세션으로 다시 부르면 생략 */
+  function hsSyncConfigFromServer(force) {
+    if (typeof hsdbOn !== "function" || !hsdbOn()) return Promise.resolve(false);
+    var now = Date.now(), tok = (typeof HSDB !== "undefined" && HSDB && HSDB.token) ? String(HSDB.token) : "";
+    if (!force && tok === HS_CFG_PULL_TOK && (now - HS_CFG_PULL_AT) < 4000) return Promise.resolve(false);
+    HS_CFG_PULL_AT = now; HS_CFG_PULL_TOK = tok;
+    var pub = function () {
+      return hsdbCall("hs_public_rates_get", {}).then(function (r2) { return applyServerConfig(r2); });
+    };
+    if (tok && HSDB.role && HSDB.role !== "agency" && HSDB.role !== "pstaff") {
+      return hsdbCall("hs_staff_config_get", { p_token: tok }).then(function (res) {
+        if (res && res.ok) return applyServerConfig(res);
+        return pub();
+      }).catch(function () { return pub(); });
+    }
+    return pub().catch(function () { return false; });
+  }
+  /* 본사 [저장하고 적용] → 서버 저장. 본사 마스터 세션이 아니면 이 기기에만 저장됩니다 */
+  function hsSaveConfigToServer(onDone) {
+    var done = function (r) { if (typeof onDone === "function") { try { onDone(r || { ok: false }); } catch (e) {} } };
+    if (typeof hsdbOn !== "function" || !hsdbOn()) { done({ ok: false, error: "offline" }); return; }
+    if (typeof HSDB === "undefined" || !HSDB || !HSDB.token) { done({ ok: false, error: "nosession" }); return; }
+    if (HSDB.role !== "admin") { done({ ok: false, error: "notmaster" }); return; }
+    hsdbCall("hs_config_save", { p_token: HSDB.token, p_sales: cfgSalesSnapshot(), p_rates: cfgRatesSnapshot() })
+      .then(function (res) {
+        if (res && res.ok) { HS_CFG_PULL_AT = Date.now(); HS_CFG_PULL_TOK = String(HSDB.token); }
+        done(res || { ok: false, error: "empty" });
+      }).catch(function () { done({ ok: false, error: "network" }); });
   }
 
   function getPath(o, path) {
@@ -16326,6 +16468,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     /* 2026-12-14 · 화면이 바뀌면 머리말 높이(마스터 바 추가 등)도 달라지므로 다시 재어 둡니다 */
     try { hsSyncHeadVar(); } catch (eHH) {}
     try { setTimeout(hsSyncHeadVar, 60); } catch (eHH2) {}
+    /* 2026-12-19 · 화면에 들어올 때 서버의 본사 공통 수수료·요금표를 다시 확인합니다 (4초 안 중복 호출은 생략) */
+    try { hsSyncConfigFromServer(); } catch (eCfgMode) {}
   }
 
   /* ---------- 역할별 업무 대시보드 머리말 ---------- */
@@ -16497,6 +16641,66 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     card.hidden = false;
     return true;
   }
+  /* ---------- 2026-12-19 · 협력점 '내 적용 수수료 단가' 카드 (협력점 화면 전용) ----------
+     · 개별 단가(effFeeOf: 협력점 개별 단가 우선, 없으면 본사 공통 단가)를 한눈에
+     · 고객·파트너·본사 화면 무출력 (CSS + JS 이중 격리) */
+  function myFeeRowHtml(opt) {
+    var tag = opt.custom ? ' <em class="smf-tag">🎯 개별 우대</em>' : "";
+    var val = (opt.val == null)
+      ? '<span class="smf-val is-off">' + esc(opt.offText || "추후 확인") + "</span>"
+      : '<span class="smf-val">' + esc(opt.val) + "<i>" + esc(opt.unit || "") + "</i></span>";
+    return '<div class="smf-row" data-smf="' + esc(opt.key) + '" data-smf-custom="' + (opt.custom ? "1" : "0") + '">' +
+      '<div class="smf-top"><span class="smf-name">' + esc(opt.name) + tag + '</span>' + val + '</div>' +
+      (opt.sub ? '<p class="smf-sub">' + esc(opt.sub) + '</p>' : "") +
+    '</div>';
+  }
+  function renderSalesMyFeeCard() {
+    var card = $("salesMyFeeCard");
+    if (!card) return false;
+    /* 협력점 화면이 아니면 내용까지 비웁니다 (고객·파트너·본사 화면 노출 0건) */
+    if (typeof MODE !== "string" || MODE !== "sales") { card.hidden = true; card.innerHTML = ""; return false; }
+    var lg = (CONFIG.sales && CONFIG.sales.lg) || {};
+    var eLg = effFeeOf("lg"), eKt = effFeeOf("kt"), eSk = effFeeOf("sk"), eSo = effFeeOf("soho");
+    var lgPer = num(eLg.per), ktPer = num(eKt.per), skPer = num(eSk.per), soPer = num(eSo.per);
+    var bAdd = num(lg.commissionBasicAdd), fAdd = num(lg.commission5yrAdd), biz = num(lg.bizCommission);
+    var rows = [];
+    rows.push(myFeeRowHtml({
+      key: "lg", name: "LG U+ 다회선", custom: !!eLg.custom,
+      val: lgPer > 0 ? won(lgPer) : null, unit: "/실", offText: "추후 확인 (본사 문의)",
+      sub: lgPer > 0 ? ("3년 실속형 기준 · 기본형·프리미엄 " + won(lgPer + bAdd) + "/실" +
+        (fAdd > 0 ? " · 5년 실속형 " + won(lgPer + fAdd) + "/실 · 5년 기본형·프리미엄 " + won(lgPer + bAdd + fAdd) + "/실" : "")) : ""
+    }));
+    rows.push(myFeeRowHtml({
+      key: "lgbiz", name: "LG U+ 기업 다회선", custom: false,
+      val: biz > 0 ? won(biz) : null, unit: "/건", offText: "추후 확인 (본사 문의)",
+      sub: biz > 0 ? "보증보험료 포함 · 기본 수수료" : ""
+    }));
+    rows.push(myFeeRowHtml({
+      key: "kt", name: "KT 다회선", custom: !!eKt.custom,
+      val: ktPer > 0 ? won(ktPer) : null, unit: "/실", offText: "추후 확인 (본사 문의)",
+      sub: ktPer > 0 ? "3년 약정 · 부가세 별도" : ""
+    }));
+    rows.push(myFeeRowHtml({
+      key: "sk", name: "SK브로드밴드 다회선", custom: !!eSk.custom,
+      val: skPer > 0 ? won(skPer) : null, unit: "/실", offText: "추후 확인 (본사 문의)",
+      sub: skPer > 0 ? "3년 약정 · 부가세 별도" : ""
+    }));
+    rows.push(myFeeRowHtml({
+      key: "soho", name: "소호·기업 오피스넷", custom: !!eSo.custom,
+      val: soPer > 0 ? won(soPer) : null, unit: "/건", offText: "미정 (추후 본사 입력)",
+      sub: soPer > 0 ? "건당 수수료 · 부가세 별도" : ""
+    }));
+    card.innerHTML = '<div class="smf" role="group" aria-label="내 적용 수수료 단가">' +
+      '<div class="smf-head"><span class="smf-ico" aria-hidden="true">💰</span><div>' +
+        '<b>내 적용 수수료 단가</b><small>지금 내 계정에 적용 중 · 모두 부가세 별도 (VAT 별도)</small>' +
+      '</div></div>' +
+      '<div class="smf-grid">' + rows.join("") + '</div>' +
+      '<p class="smf-note">🎯 개별 우대 = 본사가 우리 업체에 따로 정한 단가 · 표시가 없으면 본사 기본 수수료가 적용됩니다.</p>' +
+    '</div>';
+    card.hidden = false;
+    return true;
+  }
+
   /* ---------- 협력점 등급 — 본사 [협력점·파트너] 카드 ---------- */
   function partnerTierCanEdit() {
     try {
@@ -16538,6 +16742,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { persistPartners(); } catch (e) {}
     try { renderPartners(); } catch (e2) {}
     try { renderSalesTierCard(); } catch (e3) {}
+    try { renderSalesMyFeeCard(); } catch (e3m) {}
     var server = "local";
     try { server = pushPartnerTier(p); } catch (e4) { server = "local"; }
     var showKey = (next === "auto") ? tierFromCount(partnerOpenedCount(p)) : next;
@@ -16650,6 +16855,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     renderSettleDocks();
     renderWorkQuick();
     try { renderSalesTierCard(); } catch (eTier) {}
+    try { renderSalesMyFeeCard(); } catch (eMy) {}
   }
 
   function workQuickItems() {
@@ -18443,12 +18649,67 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       "36개월 차감 <b>" + won(info.prepayTotal) + "</b> · 약정 종료 후 정상 요금";
   }
 
+  /* 2026-12-19 · 수수료 문구를 CONFIG 실시간 값으로 계산합니다 — 위 [다회선 수수료] 줄과 1원까지 일치.
+     (옛 고정 문구에는 270,000원/실 처럼 숫자가 박혀 있어 실당 수수료를 바꾸면 서로 충돌했습니다) */
+  function commissionNoteLive(key) {
+    var s = (CONFIG.sales && CONFIG.sales[key]) || {};
+    var ef = effFeeOf(key);
+    var per = num(ef.per);
+    var tag = ef.custom ? "🎯 개별 단가 · " : "기본 수수료 · ";
+    if (key === "lg") {
+      if (!(per > 0)) return "";
+      var b = num(s.commissionBasicAdd), f = num(s.commission5yrAdd);
+      var t = tag + "3년 실속형 " + won(per) + "/실";
+      if (b > 0) t += " · 기본형·프리미엄 " + won(per + b) + "/실";
+      if (f > 0) t += " · 5년 실속형 " + won(per + f) + "/실";
+      if (b > 0 && f > 0) t += " · 5년 기본형·프리미엄 " + won(per + b + f) + "/실";
+      t += " (부가세 별도)";
+      var c3 = num(s.cash), c5 = num(s.cash5yr);
+      if (c3 > 0) {
+        t += " · 본사 지원금 3년 " + won(c3) + (c5 > 0 ? " / 5년 " + won(c5) : "") +
+          (num(s.base) > 0 ? " (" + fmt(num(s.base)) + "실 기준)" : "");
+      }
+      return t;
+    }
+    if (key === "sk" || key === "kt" || key === "sky" || key === "hello") {
+      if (!(per > 0)) return "";
+      return tag + (PARTNER_FEE_LABEL[key] || key) + " " + won(per) + "/실 (부가세 별도)";
+    }
+    if (key === "soho") {
+      if (!(per > 0)) return "소호·기업 오피스넷 기본 수수료 미정 · 추후 본사 입력 (부가세 별도)";
+      return tag + "소호·기업 오피스넷 " + won(per) + "/건 (부가세 별도)";
+    }
+    return "";
+  }
+  /* 실시간 문구 + 본사가 직접 쓴 글(숫자 없는 경우만) */
+  function commissionNoteHtml(key) {
+    var s = (CONFIG.sales && CONFIG.sales[key]) || {};
+    var live = commissionNoteLive(key);
+    var stored = String(s.commissionNote || "").trim();
+    var def = String(((DEFAULTS.sales || {})[key] || {}).commissionNote || "").trim();
+    /* 저장된 문구에 금액 숫자가 들어 있으면 단가와 어긋날 수 있으므로 쓰지 않습니다 */
+    var custom = (stored && stored !== def && !/\d[\d,]*\s*원/.test(stored)) ? stored : "";
+    return [live, custom].filter(Boolean).join(" · ");
+  }
+  /* LG 기업 다회선 참고 문구 — 실당 수수료·고객 청구액(부가세 포함)을 CONFIG 에서 실시간 계산 */
+  function lgBizLiveNote() {
+    var B = (CONFIG.multi && CONFIG.multi.lgBiz) || {};
+    var s = CONFIG.sales.lg || {};
+    function incl(v) { return Math.round(num(v) * 1.1); }
+    var inet = num(B.inet500 != null ? B.inet500 : 35000);
+    var iptv = num(B.iptv != null ? B.iptv : 7000);
+    var stb = num(B.stb4k != null ? B.stb4k : 2000);
+    return "LG 기업 다회선: 3년 약정 · 보증보험 발행 필수(전액 지원) · 수수료 " + won(num(s.bizCommission)) + "/건 (보증보험료 포함 · 부가세 별도) · 인터넷 " +
+      fmt(incl(inet)) + "원/회선 · IPTV " + fmt(incl(iptv)) + "원/실 · 4K STB " + fmt(incl(stb)) +
+      "원/실 (고객 청구액 부가세 포함 · 본사 기업견적서 기준) · 지원금은 기업견적서 예시 3,360,000원(1회성)으로 실수·조건에 따라 본사 확인";
+  }
+
   function multiCommissionLabel(key) {
     var s = CONFIG.sales[key] || {};
     var ef = effFeeOf(key);
     var per = num(ef.per);
-    var tag = ef.custom ? "개별 단가 · " : "";
-    if (key === "lg" && lgBizNow()) return won(num(s.bizCommission)) + "/건 (부가세 별도 · 보증보험료 포함) · 본사 공통";
+    var tag = ef.custom ? "🎯 개별 단가 · " : "기본 수수료 · ";
+    if (key === "lg" && lgBizNow()) return "기본 수수료 " + won(num(s.bizCommission)) + "/건 (부가세 별도 · 보증보험료 포함)";
     if (!(per > 0)) return "추후 확인 (본사 문의)";
     if (key === "lg") {
       var basic = num(s.commissionBasicAdd);
@@ -18489,8 +18750,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         "<div><dt>다회선 수수료</dt><dd><b>" + esc(multiCommissionLabel(key)) + "</b></dd></div>" +
         "<div><dt>설치비</dt><dd>" + esc(s.install) + "</dd></div>" +
       "</dl>" +
-      (s.commissionNote && !isLgBiz ? '<p class="sp-commission">' + esc(s.commissionNote) + "</p>" : "") +
-      '<p class="sp-note">' + esc(isLgBiz ? (s.bizNote || lgBizNote()) : s.note) + "</p>" +
+      (commissionNoteHtml(key) && !isLgBiz ? '<p class="sp-commission" data-sp-note>' + esc(commissionNoteHtml(key)) + "</p>" : "") +
+      '<p class="sp-note">' + esc(isLgBiz ? lgBizLiveNote() : s.note) + "</p>" +
       '<div class="sp-box">' +
         '<div class="sp-line"><span>호실당 고객 지원금</span><span class="sp-input"><input type="text" inputmode="numeric" autocomplete="off" data-money value="' +
           moneyText(spPerRoom(info)) + '" data-sp-support aria-label="' + esc(r.name) + ' 호실당 고객 지원금"><span>/실</span></span></div>' +
@@ -18693,14 +18954,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
   function multiResSummaryHtml(r) {
     if (r.blocked) return "";
-    /* 2026-12-19 · 고객 화면에서는 지원금 금액을 열지 않습니다 — 버튼 대신 '상담 시 개별 안내'
-       (협력점·본사·파트너는 기존처럼 상세 보기 버튼) */
-    var canSupport = isStaff() || MODE === "agency";
+    /* 2026-12-19 · 사은품·지원금 상세 버튼
+       · 고객: 버튼 없이 '상담 시 개별 안내'
+       · 협력점(sales): 바로 아래 [🔒 협력점용 지원금 참고] 패널로 일원화 — 버튼·줄 자체를 뺍니다 (중복·혼동 제거)
+       · 본사(admin)·파트너(agency): 기존처럼 상세 보기 버튼 */
+    var supportBtn = (MODE === "agency" || MODE === "admin");
     return '<p class="res-sum">' +
       '<span class="rs-item"><em>설치비</em><b>' + esc(multiInstallSummary(r)) + "</b></span>" +
-      (canSupport
+      (supportBtn
         ? '<span class="rs-item"><em>사은품·지원금</em><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + "</button></span>"
-        : '<span class="rs-item rs-soft"><em>사은품·지원금</em><b class="rs-consult">상담 시 개별 안내</b></span>') +
+        : (MODE === "customer"
+          ? '<span class="rs-item rs-soft"><em>사은품·지원금</em><b class="rs-consult">상담 시 개별 안내</b></span>'
+          : "")) +
     "</p>";
   }
   function resDetailToggleHtml(key, panelId, open) {
@@ -18970,7 +19235,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
     /* 2026-12-19 · 사용자 지시 — 가장 싼 통신사를 강조하는 배지·강조 클래스를 뺐습니다 (주력 추천 배지만 유지) */
     var staff = isStaff();
-    var canSupport = staff || MODE === "agency";   /* 2026-12-19 · 고객 화면에서는 지원금 상세 버튼 비노출 */
+    var canSupport = (staff && MODE !== "sales") || MODE === "agency";   /* 2026-12-19 · 고객·협력점은 지원금 상세 버튼 비노출 (협력점은 아래 참고 패널로 일원화) */
     /* 표시 순서만 LG U+ → KT → SK (요금 계산·금액은 그대로) */
     var resShown = res.slice().sort(function (a, b) {
       var ra = (CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9;
@@ -19013,7 +19278,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd><b>일시불 ' + fmt(dcsInfo().supply) + '원</b> (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원 · 월 요금 별도</dd></div>' : "") +
             (canSupport
               ? '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>'
-              : '<div><dt>지원금</dt><dd class="rs-consult-dd">상담 시 별도 안내</dd></div>') +
+              : '<div><dt>지원금</dt><dd class="rs-consult-dd">' + (MODE === "sales" ? "아래 협력점용 지원금 참고에 표시" : "상담 시 별도 안내") + '</dd></div>') +
           "</dl>" +
           '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
           (staff ? salesPanelHtml(r.key, r) : "") +
@@ -20649,7 +20914,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         "<div><dt>엑셀 지원금</dt><dd>" + esc(s.sohoSupport || "명시 없음") + "</dd></div>" +
         "<div><dt>설치비 기준</dt><dd>" + esc(s.sohoInstall || "") + "</dd></div>" +
         "<div><dt>전화·팩스</dt><dd>3년 약정 시 설치비 면제 · 해지 시 대당 22,000원</dd></div>" +
-        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (num(sfSoho.per) > 0 ? won(num(sfSoho.per)) : "추후 입력 (본사 확인)") + (sfSoho.custom ? " · 개별 단가" : "") + " (부가세 별도)</b></dd></div>" +
+        "<div><dt>소호·기업 오피스넷 수수료</dt><dd><b>" + (num(sfSoho.per) > 0 ? won(num(sfSoho.per)) : "추후 입력 (본사 확인)") + (sfSoho.custom ? " · 개별 단가" : (num(sfSoho.per) > 0 ? " · 기본 수수료" : "")) + " (부가세 별도)</b></dd></div>" +
       "</dl>" +
       '<p class="sp-commission" data-soho-notice>' + esc(sohoNote) + "</p>" +
       '<div class="sp-box">' +
@@ -21781,6 +22046,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* ---------- 정확한 지원금·사은품 상세 ---------- */
   function openSupportDetail(key) {
+    /* 2026-12-19 · 협력점(sales) 화면에서는 지원금 상세 창을 열지 않습니다 — 아래 [🔒 협력점용 지원금 참고] 패널로 일원화 */
+    if (MODE === "sales") return false;
     /* 2026-12-19 · 고객 모드에서는 지원금 상세(금액) 창을 절대 열지 않습니다.
        연락처(gateInfo)를 남겼든 안 남겼든 고객이 누르면 상담 예약 창으로 바로 연결합니다. */
     if (!isStaff() && MODE !== "agency") {
@@ -21796,15 +22063,32 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     SUPPORT_KEY = key;
     var s = CONFIG.sales[key] || {};
     var info = salesInfo(key, r);
+    /* 2026-12-19 · 화면에 보여 주는 지원금 숫자(shownSupport) 하나로 월 요금 환산까지 1원까지 맞춥니다.
+       · 협력점이 입력한 지원금(info.support)이 있으면 그 값 기준
+       · 입력값이 0이면 본사 엑셀 지원금 환산(info.auto = 실당 1,000원 단위 × 실수) 기준
+       (예전에는 예상 지원금은 info.auto, 월 환산은 info.support 기준이라 서로 다른 숫자가 나왔습니다) */
+    var rooms = Math.max(1, Math.round(num(MULTI.n)));
+    var shownSupport = (info.support > 0) ? Math.round(num(info.support)) : Math.round(num(info.auto));
+    var supportSrc = (info.support > 0) ? "협력점 입력 지원금 기준" : "본사 엑셀 지원금 기준 환산";
+    var perRoomShown = rooms > 0 ? Math.round(shownSupport / rooms) : 0;
+    var perRoomExact = (perRoomShown * rooms === shownSupport);
+    var netMonthlyShown = shownSupport > 0 ? Math.max(0, Math.round((r.monthly * 36 - shownSupport) / 36)) : r.monthly;
     var rows = [];
-    rows.push(["지금 조건", MULTI.n + "실 · " + (key === "lg" ? lgPlanLabel() + " · " + MULTI.term + "년 약정" : "3년 약정")]);
-    rows.push(["예상 지원금 (1회성)", won(info.support > 0 ? info.support : info.auto)]);
-    if (key !== "lg" && num(s.voucher) > 0) rows.push(["상품권 별도", won(num(s.voucher))]);
-    if (info.perUnit > 0) rows.push(["실당 환산", won(info.perUnit) + " × " + MULTI.n + "실"]);
-    rows.push(["36개월 반영 시 월 실부담", won(info.netMonthly) + " (VAT 포함)"]);
+    rows.push(["지금 조건", rooms + "실 · " + (key === "lg" ? lgPlanLabel() + " · " + MULTI.term + "년 약정" : "3년 약정")]);
+    rows.push(["월 납부 요금 (VAT 포함)", won(r.monthly) + (r.supply != null ? " (VAT 별도 " + won(r.supply) + ")" : "")]);
+    rows.push(["예상 지원금 (1회성 · 별도 입금)", won(shownSupport)]);
+    rows.push(["지원금 기준", supportSrc]);
+    if (rooms > 1 && shownSupport > 0) {
+      rows.push(["실당 환산 (" + (info.support > 0 ? "협력점 입력" : "본사 엑셀") + ")",
+        won(perRoomShown) + " × " + rooms + "실 = " + won(perRoomShown * rooms) + (perRoomExact ? "" : " (원 단위 반올림)")]);
+    }
+    if (key !== "lg" && num(s.voucher) > 0) rows.push(["상품권 별도", won(num(s.voucher)) + " (지원금과 별도)"]);
+    if (shownSupport > 0) {
+      rows.push(["지원금 반영 시 월 환산 부담 (참고)", won(netMonthlyShown) + " (VAT 포함 · " + won(r.monthly) + " − 지원금 ÷ 36)"]);
+    }
     rows.push(["지급 조건", String(s.payout || "개통 확인 후 지급")]);
     if ($("supportTitle")) $("supportTitle").textContent = r.name + " 지원금 상세";
-    if ($("supportDesc")) $("supportDesc").textContent = "지금 계산하신 조건 기준 예상 금액입니다. 월 요금은 VAT 별도·포함을 함께 표시하며, 지원금은 1회성 현금·상품권입니다.";
+    if ($("supportDesc")) $("supportDesc").textContent = "지금 계산하신 조건 기준 예상 금액입니다. 월 납부 요금은 매달 통신사에 내는 요금(VAT 포함)이고, 지원금은 개통 후 1회성으로 별도 입금되는 현금·상품권입니다. 지원금 반영 시 월 환산 부담은 지원금을 36개월로 나눠 참고로 보여 주는 금액입니다(원 단위 반올림).";
     if ($("supportRows")) $("supportRows").innerHTML = rows.map(function (x) {
       return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>";
     }).join("");
@@ -22864,7 +23148,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (q && q.kind === "soho") {
       var so = effFeeOf("soho");
       if (so.custom) return tag + won(so.per) + "/건 (부가세 별도)";
-      return (CONFIG.sales.soho || {}).commissionNote || "보증보험료 포함 · 부가세 별도";
+      return commissionNoteLive("soho") || "보증보험료 포함 · 부가세 별도";
     }
     if (q && q.lgBiz) {
       return "LG 기업 다회선 · 보증보험료 포함 " + won(num((CONFIG.sales.lg || {}).bizCommission)) + "/건 (부가세 별도)";
@@ -22878,7 +23162,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var tierName = q.grade === "basic" ? "기본형" : (q.grade === "premium" ? "프리미엄" : "실속형");
       return (ef.custom ? tag : "") + "LG U+ " + tierName + " " + q.term + "년 " + won(per) + "/실 (부가세 별도)";
     }
-    return (ef.custom ? tag : "") + (s.commissionNote || "부가세 별도");
+    /* 2026-12-19 · 저장된 고정 문구 대신 실시간 단가 문구 */
+    return (ef.custom ? tag : "") + (commissionNoteLive(q.key) || "부가세 별도");
   }
 
   var LEAD_HANDLING_LABEL = { direct: "직접계약", hq_visit: "본사대면" };
@@ -23176,11 +23461,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var warn = (q.kind === "soho" && !(efSoho && efSoho.custom)) || num(fee) <= 0;
       $("leadFeeNotice").textContent = q.kind === "soho"
         ? ((efSoho && efSoho.custom)
-          ? ("협력점 개별 단가 · " + won(num(efSoho.per)) + "/건 (부가세 별도)")
+          ? ("🎯 협력점 개별 단가 · " + won(num(efSoho.per)) + "/건 (부가세 별도)")
           : ((CONFIG.sales.soho || {}).note || "소호 · 기업 오피스넷 기본 수수료는 미정(추후 본사 입력) · 부가세 별도"))
         : (num(fee) <= 0
           ? "SK 수수료는 추후 확인입니다. 본사 문의 후 확정하세요. (부가세 별도)"
-          : ((CONFIG.policy || {}).vatNote || "모든 정산 수수료는 부가세 별도입니다").replace(/\s*·\s*기업 다회선은 보증보험료 발급 필수/, ""));
+          : (function () {
+              var efq = effFeeOf(q.key);
+              if (q.lgBiz) return "기본 수수료 " + won(num((CONFIG.sales.lg || {}).bizCommission)) + "/건 (보증보험료 포함 · 부가세 별도)";
+              if (efq.custom) return "🎯 협력점 개별 단가 적용 중 · " + won(num(efq.per)) + "/" + (PARTNER_FEE_UNIT[q.key] || "실") + " (부가세 별도)";
+              return ((CONFIG.policy || {}).vatNote || "모든 정산 수수료는 부가세 별도입니다").replace(/\s*·\s*기업 다회선은 보증보험료 발급 필수/, "");
+            })());
       $("leadFeeNotice").setAttribute("data-tone", warn ? "warn" : "");
     }
     Array.prototype.forEach.call(document.querySelectorAll("[data-lead-carrier]"), function (b) {
@@ -26089,6 +26379,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         : "지원금·선납권 참고가 표시됩니다.";
     }
     try { renderSalesTierCard(); } catch (eTier) {}
+    try { renderSalesMyFeeCard(); } catch (eMy2) {}
   }
 
   function restoreActiveRep() {
@@ -28253,20 +28544,42 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "multi", cls: "fee", autoSum: true, title: "지원금 · 실당 수수료 (부가세 별도)",
-      fields: [
-        ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"], ["sales.lg.base", "LG 기준 실수"],
-        ["sales.lg.commission", "LG 실당 수수료"], ["sales.lg.commissionBasicAdd", "LG 기본형·프리미엄 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
-        ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"], ["sales.sk.base", "SK 기준 실수"],
-        ["sales.sk.commission", "SK 실당 수수료 (확정 시 입력)"],
-        ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"], ["sales.kt.base", "KT 기준 실수"],
-        ["sales.kt.commission", "KT 실당 수수료"]
-      ]
+      pane: "multi", cls: "fee", autoSum: true, title: "지원금 · 기본 수수료 (부가세 별도)",
+      /* 2026-12-19 · 통신사별 절취선·헤더 블록으로 분리 — ① 세대수 → ② 실당 수수료 → (LG만) 5년 추가 → 기본형·프리미엄 추가 → 지원금 */
+      carrierBlocks: [
+        {
+          key: "lg", name: "LG U+", sub: "3년 · 5년 약정",
+          fields: [
+            ["sales.lg.base", "① LG 세대수 (기준 실수)"],
+            ["sales.lg.commission", "② LG 기본 수수료 (실당)"],
+            ["sales.lg.commission5yrAdd", "③ LG 5년 추가 (실당 · 기본 40,000원)"],
+            ["sales.lg.commissionBasicAdd", "④ LG 기본형·프리미엄 추가 (실당)"],
+            ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"]
+          ]
+        },
+        {
+          key: "sk", name: "SK브로드밴드", sub: "3년 약정만",
+          fields: [
+            ["sales.sk.base", "① SK 세대수 (기준 실수)"],
+            ["sales.sk.commission", "② SK 기본 수수료 (실당 · 확정 시 입력)"],
+            ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"]
+          ]
+        },
+        {
+          key: "kt", name: "KT", sub: "3년 약정만",
+          fields: [
+            ["sales.kt.base", "① KT 세대수 (기준 실수)"],
+            ["sales.kt.commission", "② KT 기본 수수료 (실당)"],
+            ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"]
+          ]
+        }
+      ],
+      fields: []
     },
     {
-      pane: "multi", cls: "fee", title: "LG U+ 기업 다회선 수수료 (건당 · 보증보험료 포함)",
+      pane: "multi", cls: "fee", title: "LG U+ 기업 다회선 기본 수수료 (건당 · 보증보험료 포함)",
       fields: [
-        ["sales.lg.bizCommission", "기업 다회선 수수료 (건당 · 보증보험료 포함)"]
+        ["sales.lg.bizCommission", "기업 다회선 기본 수수료 (건당 · 보증보험료 포함)"]
       ]
     },
     {
@@ -28276,12 +28589,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "multi", cls: "fee", title: "지급 조건 · 수수료 문구",
+      pane: "multi", cls: "fee", title: "지급 조건 · 기본 수수료 문구",
       fields: [
-        ["sales.lg.commissionNote", "LG 수수료 문구", "", "text"],
-        ["sales.sk.commissionNote", "SK 수수료 문구", "", "text"],
-        ["sales.kt.commissionNote", "KT 수수료 문구", "", "text"],
-        ["sales.soho.commissionNote", "기업 수수료 문구", "", "text"],
+        ["sales.lg.commissionNote", "LG 기본 수수료 문구 (금액 숫자 없이)", "", "text"],
+        ["sales.sk.commissionNote", "SK 기본 수수료 문구 (금액 숫자 없이)", "", "text"],
+        ["sales.kt.commissionNote", "KT 기본 수수료 문구 (금액 숫자 없이)", "", "text"],
+        ["sales.soho.commissionNote", "소호·기업 기본 수수료 문구 (금액 숫자 없이)", "", "text"],
         ["sales.lg.payout", "LG 지급 조건", "", "text"], ["sales.lg.install", "LG 설치비", "", "text"],
         ["sales.lg.note", "LG 참고", "", "text"],
         ["sales.sk.payout", "SK 지급 조건", "", "text"], ["sales.sk.install", "SK 설치비", "", "text"],
@@ -28343,9 +28656,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "soho", cls: "fee", title: "소호·기업 오피스넷 수수료 (건당 · 부가세 별도)",
+      pane: "soho", cls: "fee", title: "소호·기업 오피스넷 기본 수수료 (건당 · 부가세 별도)",
       fields: [
-        ["sales.soho.commission", "소호·기업 오피스넷 수수료 (건당 · 0이면 미정)"]
+        ["sales.soho.commission", "소호·기업 오피스넷 기본 수수료 (건당 · 0이면 미정)"]
       ]
     },
     {
@@ -29063,9 +29376,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   /* ============================================================
-     2026-12-19 · 지원금 · 실당(객실당) 수수료 자동 합계
-     · 기준 실수 × 실당 수수료를 바꾸는 즉시 요약 줄에 계산합니다.
-     · LG는 기본형·프리미엄 추가 · 5년 추가까지 함께 보여 줍니다.
+     2026-12-19 · 지원금 · 기본 수수료 자동 합계
+     · 세대수 × 실당 수수료를 바꾸는 즉시 요약 줄에 계산합니다.
+     · LG U+ 만 3년 합계 / 5년 합계(실당 수수료 + 5년 추가)를 각각 표시 — SK·KT는 3년 약정만
      · 실제 저장값(CONFIG)·숫자는 바꾸지 않고 표시만 합니다.
      ============================================================ */
   var ADMIN_FEE_SUM_CARRIERS = [
@@ -29087,20 +29400,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var base = adminCfgFieldNum("sales." + key + ".base");
       var per = adminCfgFieldNum("sales." + key + ".commission");
       var total = Math.round(base * per);
-      var row = { key: key, name: name, base: base, per: per, total: total, extra: [] };
+      var row = { key: key, name: name, base: base, per: per, total: total, y5: null, basicAdd: 0, fiveAdd: 0 };
       if (extra) {
-        var basicAdd = adminCfgFieldNum("sales." + key + ".commissionBasicAdd");
-        var fiveAdd = adminCfgFieldNum("sales." + key + ".commission5yrAdd");
-        row.extra.push("기본 " + fmt(total) + "원");
-        if (fiveAdd > 0) row.extra.push("5년 추가 적용 시 " + fmt(Math.round(base * (per + fiveAdd))) + "원");
-        if (basicAdd > 0) row.extra.push("기본형·프리미엄 추가 적용 시 " + fmt(Math.round(base * (per + basicAdd))) + "원");
-        if (fiveAdd > 0 && basicAdd > 0) row.extra.push("5년+기본형·프리미엄 " + fmt(Math.round(base * (per + fiveAdd + basicAdd))) + "원");
+        row.basicAdd = adminCfgFieldNum("sales." + key + ".commissionBasicAdd");
+        row.fiveAdd = adminCfgFieldNum("sales." + key + ".commission5yrAdd");
+        /* LG U+ 만 5년 약정이 있습니다 (SK·KT는 3년만) */
+        row.y5 = { per: per + row.fiveAdd, add: row.fiveAdd, total: Math.round(base * (per + row.fiveAdd)) };
       }
       seen[key] = true;
       rows.push(row);
     }
     ADMIN_FEE_SUM_CARRIERS.forEach(function (c) { add(c.key, c.name, c.extra); });
-    /* 기준 실수·실당 수수료 칸이 더 있는 통신사(스카이라이프·헬로비전 등)도 자동으로 합산 */
+    /* 세대수·실당 수수료 칸이 더 있는 통신사(스카이라이프·헬로비전 등)도 자동으로 합산 */
     if ($("adminForm")) {
       Array.prototype.forEach.call($("adminForm").querySelectorAll('[data-cfg^="sales."][data-cfg$=".base"]'), function (el) {
         var p = el.getAttribute("data-cfg") || "";
@@ -29114,15 +29425,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
   function adminFeeAutoSumHtml() {
     var rows = adminFeeAutoSumModel();
-    var h = '<div class="afs-head"><b>🧮 자동 합계</b><span>기준 실수 × 실당 수수료 (부가세 별도)</span></div>';
-    if (!rows.length) return h + '<p class="afs-empty">기준 실수 · 실당 수수료를 입력하면 합계가 자동으로 계산됩니다.</p>';
-    rows.forEach(function (r) {
-      h += '<div class="afs-row" data-fee-sum="' + esc(r.key) + '"><div class="afs-line">' +
-        '<b class="afs-name">' + esc(r.name) + '</b>' +
+    var h = '<div class="afs-head"><b>🧮 자동 합계</b><span>세대수 × 실당 수수료 (부가세 별도)</span></div>';
+    if (!rows.length) return h + '<p class="afs-empty">세대수 · 실당 수수료를 입력하면 합계가 자동으로 계산됩니다.</p>';
+    rows.forEach(function (r, i) {
+      if (i > 0) h += '<div class="afs-cut" role="separator" aria-hidden="true"></div>';
+      h += '<div class="afs-carrier" data-fee-carrier="' + esc(r.key) + '">';
+      h += '<div class="afs-carrier-head"><b>' + esc(r.name) + '</b><small>' + (r.y5 ? "3년 · 5년 약정" : "3년 약정만") + '</small></div>';
+      h += '<div class="afs-yr" data-fee-sum="' + esc(r.key) + '" data-fee-year="3">' +
+        '<span class="afs-yr-tag">3년 합계</span>' +
         '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.per) + '원</b></span>' +
         '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.total) + '원</b></div>';
-      if (r.extra && r.extra.length > 1) {
-        h += '<div class="afs-sub">' + r.extra.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" · ") + '</div>';
+      if (r.y5) {
+        h += '<div class="afs-yr is-y5" data-fee-sum-y5="' + esc(r.key) + '" data-fee-year="5">' +
+          '<span class="afs-yr-tag y5">5년 합계</span>' +
+          '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.y5.per) + '원</b></span>' +
+          '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.y5.total) + '원</b></div>';
+        var xs5 = ["5년 = 기본 수수료 " + fmt(r.per) + "원 + 5년 추가 " + fmt(r.y5.add) + "원"];
+        if (r.basicAdd > 0) xs5.push("기본형·프리미엄 3년 " + fmt(Math.round(r.base * (r.per + r.basicAdd))) + "원");
+        if (r.basicAdd > 0) xs5.push("기본형·프리미엄 5년 " + fmt(Math.round(r.base * (r.per + r.fiveAdd + r.basicAdd))) + "원");
+        h += '<p class="afs-sub">' + xs5.join(" · ") + '</p>';
       }
       h += '</div>';
     });
@@ -29138,10 +29459,23 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var cls = g.cls === "fee" ? "fee" : "rate";
     var html = '<details class="admin-group"' + (g.carrier ? ' data-carrier="' + g.carrier + '"' : "") +
       ' data-admin-group="' + cls + '"' + (open ? " open" : "") + '><summary>' + esc(g.title) + '</summary>';
-    if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 자동 합계</b><span>기준 실수 × 실당 수수료 (부가세 별도)</span></div></div>';
-    html += '<div class="admin-grid">';
-    g.fields.forEach(function (f) { html += adminFieldHtml(f[0], f[1], f[3] || "number"); });
-    html += "</div></details>";
+    if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 자동 합계</b><span>세대수 × 실당 수수료 (부가세 별도)</span></div></div>';
+    if (g.carrierBlocks && g.carrierBlocks.length) {
+      g.carrierBlocks.forEach(function (blk, i) {
+        if (i > 0) html += '<div class="admin-cut" role="separator" aria-hidden="true"><span>✂</span></div>';
+        html += '<section class="admin-carrier-block" data-fee-block="' + esc(blk.key) + '">' +
+          '<div class="acb-head"><b>' + esc(blk.name) + '</b>' + (blk.sub ? '<small>' + esc(blk.sub) + '</small>' : '') + '</div>' +
+          '<div class="admin-grid">';
+        blk.fields.forEach(function (f) { html += adminFieldHtml(f[0], f[1], f[3] || "number"); });
+        html += '</div></section>';
+      });
+    }
+    if (g.fields && g.fields.length) {
+      html += '<div class="admin-grid">';
+      g.fields.forEach(function (f) { html += adminFieldHtml(f[0], f[1], f[3] || "number"); });
+      html += '</div>';
+    }
+    html += "</details>";
     return html;
   }
 
@@ -29162,15 +29496,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       else if (cls === "fee") fee[pane] += html;
       else rate[pane] += html;
     });
-    var feeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>지원금 · 실당(객실당) 수수료 입력 (자동 합계)</b><small>본사·협력점 내부용 · 부가세 별도 · 실수 × 실당 수수료 자동 계산</small></div></div>';
+    var feeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>지원금 · 기본 수수료 입력 (자동 합계)</b><small>본사 기본 수수료 · 부가세 별도 · 세대수 × 실당 수수료 자동 계산</small></div></div>';
     var rateBanner = '<div class="admin-grp-banner rate"><span class="agb-ico" aria-hidden="true">📋</span><div class="agb-tx"><b>고객 요금표 (통신사별 월 요금 · 설치비)</b><small>고객에게 안내하는 월 요금 · 설치비</small></div></div>';
-    var partnerHint = '<p class="admin-grp-hint">협력점별 개별 단가는 [🤝 협력점·파트너] 탭 → 협력점 카드의 [🎯 개별 단가 설정]에서 바꿉니다.</p>';
+    var partnerHint = '<p class="admin-grp-hint">협력점별 개별 단가는 [🤝 협력점·파트너] 탭 → 협력점 카드의 [🎯 개별 단가 설정]에서 바꿉니다. 개별 단가가 있는 협력점은 여기 기본 수수료 대신 그 업체 단가가 카드·지원금 참고·계약 접수·정산에 적용됩니다.</p>';
     if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML =
       '<section class="admin-grp admin-grp-fee" id="adminFeeGroupMulti" data-admin-group="fee">' + feeBanner +
         fee.multi + salesLgTierCardHtml() + partnerHint + '</section>' +
       '<section class="admin-grp admin-grp-rate" id="adminRateGroupMulti" data-admin-group="rate">' + rateBanner +
         rate.multi + '</section>';
-    var sohoFeeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>소호·오피스넷 수수료 단가 (본사·협력점 내부용)</b><small>부가세 별도 · 건당 수수료 · 여기서 바꾸면 바로 반영</small></div></div>';
+    var sohoFeeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>소호·오피스넷 기본 수수료 (건당)</b><small>본사 기본 수수료 · 부가세 별도 · 건당 수수료 · 여기서 바꾸면 바로 반영</small></div></div>';
     if ($("adminPaneSoho")) $("adminPaneSoho").innerHTML =
       '<section class="admin-grp admin-grp-fee" id="adminFeeGroupSoho" data-admin-group="fee">' + sohoFeeBanner +
         sohoFeeCardHtml() + fee.soho + partnerHint + '</section>' +
@@ -29459,7 +29793,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var can = partnerFeeCanEdit();
     var head = '<div class="pfc-head">' +
       '<span class="pfc-badge" data-tone="' + (on ? "custom" : "base") + '">' +
-        (on ? "🎯 개별 단가 적용 중" : "기본 단가 사용 중") + '</span>' +
+        (on ? "🎯 개별 단가 적용 중" : "기본 수수료 사용 중") + '</span>' +
       (on ? '<span class="pfc-sum">' + esc(partnerFeeSummaryText(p)) + '</span>' : "") +
       '<button type="button" class="pfc-toggle" data-p-act="feepanel" data-p-id="' + id + '" aria-expanded="' + (open ? "true" : "false") + '">' +
         (open ? "단가 접기" : "🎯 개별 단가 설정") + '</button>' +
@@ -29476,12 +29810,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }).join("");
     return '<div class="pfc" data-on="' + (on ? "1" : "0") + '">' + head +
       '<div class="pfc-body">' + rows +
-        '<p class="pfc-note">빈칸은 <b>본사 공통 단가</b>를 그대로 씁니다 (칸 안 회색 글씨가 지금 본사 단가). 다회선은 <b>실당</b>, 소호·기업은 <b>건당</b>이고 모두 <b>부가세 별도</b>입니다. ' +
-          'LG는 여기에 기본형·프리미엄 추가금과 5년 추가금이 본사 설정대로 더해집니다. 저장하면 그 협력점이 자기 코드로 들어왔을 때 계산기·접수 예상 수수료·AI 안내가 이 단가로 바뀝니다.</p>' +
+        '<p class="pfc-note">빈칸은 <b>기본 수수료</b>를 그대로 씁니다 (칸 안 회색 글씨가 지금 기본 수수료). 다회선은 <b>실당</b>, 소호·기업은 <b>건당</b>이고 모두 <b>부가세 별도</b>입니다. ' +
+          'LG는 여기에 기본형·프리미엄 추가금과 5년 추가금이 기본 수수료 설정대로 더해집니다. 저장하면 그 협력점이 자기 코드로 들어왔을 때 ① 내 적용 수수료 단가 카드 ② 지원금 참고(다회선 수수료 줄·안내 문구) ③ ② 계약 접수 ④ ③ 진행·정산 ⑤ AI 안내가 이 단가로 바뀝니다.</p>' +
         (can
           ? '<div class="pfc-btns">' +
               '<button type="button" class="main" data-p-act="savepartnerfee" data-p-id="' + id + '">개별 단가 저장</button>' +
-              '<button type="button" data-p-act="resetpartnerfee" data-p-id="' + id + '">기본 단가로 초기화</button>' +
+              '<button type="button" data-p-act="resetpartnerfee" data-p-id="' + id + '">기본 수수료로 초기화</button>' +
             '</div>'
           : '<p class="pfc-note">본사(마스터) 계정에서만 단가를 바꿀 수 있습니다. 지금은 보기만 됩니다.</p>') +
       '</div></div>';
@@ -29503,7 +29837,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { server = pushPartnerCommission(p); } catch (e4) { server = "local"; }
     var msg = commissionHasAny(next)
       ? p.name + " 개별 단가를 저장했습니다 · " + partnerFeeSummaryText(p)
-      : p.name + " 협력점을 본사 기본 단가로 되돌렸습니다";
+      : p.name + " 협력점을 본사 기본 수수료로 되돌렸습니다";
     if (server === "queued") msg += " (서버 반영 중)";
     else if (server === "nosession") msg += " · 이 기기에만 저장했습니다. 본사 로그인 후 [서버에 저장]을 누르면 서버에도 반영됩니다";
     return { ok: true, msg: msg, commission: next, before: before, server: server };
@@ -33215,7 +33549,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var ok = saveConfig();
         refreshAll();
         fillAdminForm();
-        toast(ok ? "설정을 저장하고 적용했습니다" : "저장에 실패했습니다 (브라우저 저장소 차단)");
+        if (!ok) { toast("저장에 실패했습니다 (브라우저 저장소 차단)"); return; }
+        /* 2026-12-19 · 본사 공통 수수료·요금표를 서버에 저장 → 모든 협력점·본사 기기에 반영 */
+        if (typeof HSDB === "undefined" || !HSDB || !HSDB.token) {
+          toast("이 기기에만 저장했습니다 · 본사 마스터 로그인 후 저장하면 모든 협력점 기기에 반영됩니다");
+          return;
+        }
+        if (HSDB.role !== "admin") {
+          toast("이 기기에만 저장했습니다 · 본사 마스터 계정만 모든 협력점 기기에 반영할 수 있습니다");
+          return;
+        }
+        toast("서버에 저장하는 중…");
+        hsSaveConfigToServer(function (res) {
+          if (res && res.ok) {
+            toast("✅ 저장 완료 · 모든 협력점 기기에 반영됩니다");
+          } else {
+            var why = (res && (res.error || res.message)) || "오류";
+            toast("이 기기에는 저장됐지만 서버 반영 실패 · " + why);
+          }
+        });
       });
     }
     if ($("adminReset")) {
@@ -33255,7 +33607,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var ok = saveConfig();
         refreshAll();
         fillAdminForm();
-        toast(ok ? "불러온 설정을 적용했습니다" : "적용했지만 저장하지 못했습니다");
+        if (!ok) { toast("적용했지만 저장하지 못했습니다"); return; }
+        /* 2026-12-19 · JSON 적용도 본사 마스터 세션이면 서버에 함께 저장 */
+        if (typeof HSDB !== "undefined" && HSDB && HSDB.token && HSDB.role === "admin") {
+          hsSaveConfigToServer(function (res) {
+            toast((res && res.ok) ? "✅ 저장 완료 · 모든 협력점 기기에 반영됩니다" : "불러온 설정을 이 기기에 적용했습니다 · 서버 반영 실패");
+          });
+        } else {
+          toast("불러온 설정을 적용했습니다");
+        }
       });
     }
 
@@ -34086,7 +34446,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     FEE_CATS.forEach(function (c) {
       rows.push([c.label, "", "", "", c.hint + " · 단가 " + c.unit + " · 부가세 별도"]);
     });
-    rows.push(["예시) 홈다회선", "LG U+", "500M 실속 3년", "270000", "실당 · 부가세 별도"]);
+    var lgBase = num((CONFIG.sales.lg || {}).commission);
+    rows.push(["예시) 홈다회선", "LG U+", "500M 실속 3년", lgBase > 0 ? String(lgBase) : "", "실당 · 부가세 별도 · 지금 LG 기본 수수료 기준"]);
     return "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
 
@@ -34231,7 +34592,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       '<select data-fee-field="cat" aria-label="상품군">' + catOptions + "</select>" +
       '<input type="text" data-fee-field="carrier" value="' + esc(row.carrier || "") + '" placeholder="LG U+ / KT / SK" aria-label="통신사">' +
       '<input type="text" data-fee-field="product" value="' + esc(row.product || "") + '" placeholder="예: 500M 실속 3년" aria-label="상품명">' +
-      '<input type="text" inputmode="numeric" autocomplete="off" data-money data-fee-field="fee" value="' + (row.fee ? moneyText(row.fee) : "") + '" placeholder="270,000원" aria-label="수수료(원)">' +
+      '<input type="text" inputmode="numeric" autocomplete="off" data-money data-fee-field="fee" value="' + (row.fee ? moneyText(row.fee) : "") + '" placeholder="금액 입력" aria-label="수수료(원)">' +
       '<input type="text" data-fee-field="note" value="' + esc(row.note || "") + '" placeholder="조건·비고" aria-label="조건 비고">' +
       '<button type="button" class="fee-del" data-fee-del="' + i + '" aria-label="줄 삭제">×</button>' +
     "</div>";
@@ -36024,7 +36385,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T20:36:07+09:00";
+  var BUILD_VERSION = "2026-12-19T21:10:52+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -36419,7 +36780,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     "</dl>";
   }
 
-  /* 관리자 [단가표] — LG U+ 하부(협력점) 수수료 등급표 · 현재 저장값 그대로 */
+  /* 관리자 [단가표] — LG U+ 하부(협력점) 기본 수수료 표 · 현재 저장값 그대로 */
   function salesLgTierCardHtml() {
     var s = (CONFIG.sales && CONFIG.sales.lg) || {};
     var base = num(s.commission);
@@ -36434,16 +36795,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var kt = num((CONFIG.sales.kt || {}).commission);
     var sk = num((CONFIG.sales.sk || {}).commission);
     var hq = num((CONFIG.sales || {}).hqVisitDeductPerRoom);
-    return '<details class="admin-group" id="salesTierCard" open><summary>LG U+ 하부(협력점) 수수료 등급표 — 보는 즉시 확인</summary>' +
+    return '<details class="admin-group" id="salesTierCard" open><summary>LG U+ 하부(협력점) 기본 수수료 표 — 보는 즉시 확인</summary>' +
       '<div style="padding:0 12px 12px">' +
-        '<div class="tier-table" role="table" aria-label="LG U+ 다회선 수수료 등급표">' +
+        '<div class="tier-table" role="table" aria-label="LG U+ 다회선 기본 수수료 표">' +
           '<div class="tier-row head" role="row"><span>약정</span><span>실속형</span><span>기본형</span><span>프리미엄</span></div>' +
           '<div class="tier-row" role="row"><span><b>3년</b></span>' + cell(3, "value") + cell(3, "basic") + cell(3, "premium") + "</div>" +
           '<div class="tier-row" role="row"><span><b>5년</b></span>' + cell(5, "value") + cell(5, "basic") + cell(5, "premium") + "</div>" +
         "</div>" +
-        '<p class="admin-note">기준값: 실속형 <b>' + fmt(base) + "원</b>/실 · 기본형·프리미엄 <b>+" + fmt(add) + "원</b> · 5년 <b>+" + fmt(five) + "원</b> (부가세 별도 · 호실당). " +
-          '아래 [지원금 · 실당 수수료] 칸에서 숫자를 바꾸고 <b>[저장하고 적용]</b>을 누르면 협력점 정산 계산기·파트너 금액 검증·정책서·AI 안내에 바로 반영됩니다.</p>' +
-        '<p class="admin-note">기업 다회선 <b>' + fmt(biz) + "원</b>/건 · 소호 <b>" + (soho > 0 ? fmt(soho) + "원" : "미정(추후 입력)") + "</b>/건 · KT 다회선 <b>" + fmt(kt) + "원</b>/실 · SK <b>" +
+        '<p class="admin-note">기본 수수료 기준: 실속형 <b>' + fmt(base) + "원</b>/실 · 기본형·프리미엄 <b>+" + fmt(add) + "원</b> · 5년 <b>+" + fmt(five) + "원</b> (부가세 별도 · 호실당). " +
+          '아래 [지원금 · 기본 수수료] 칸에서 숫자를 바꾸고 <b>[저장하고 적용]</b>을 누르면 모든 협력점 기기·정산 계산기·계약 접수·AI 안내에 바로 반영됩니다. (업체별 [🎯 개별 단가 설정]이 있는 협력점은 그 단가 우선)</p>' +
+        '<p class="admin-note">기본 수수료 — LG 기업 다회선 <b>' + fmt(biz) + "원</b>/건 · 소호·기업 <b>" + (soho > 0 ? fmt(soho) + "원" : "미정(추후 입력)") + "</b>/건 · KT 다회선 <b>" + fmt(kt) + "원</b>/실 · SK <b>" +
           (sk > 0 ? fmt(sk) + "원/실" : "추후 확인") + "</b> · 본사 대면 계약 차감 <b>" + fmt(hq) + "원</b>/실</p>" +
       "</div></details>";
   }
@@ -36771,9 +37132,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
     }
     var gen = f.gen || {}, safeAdd = f.safeAdd || {};
-    var html = '<details class="admin-group" id="sohoFeeCard" open><summary>소호 · 오피스넷 수수료 단가 (부가세 별도)</summary>' +
+    var html = '<details class="admin-group" id="sohoFeeCard" open><summary>소호 · 오피스넷 기본 수수료 (부가세 별도)</summary>' +
       '<div style="padding:0 12px 12px">' +
-        '<p class="admin-note"><b>소호 일반 단품 수수료</b> — 사장님 정책에서 직접 수정하세요 (부가세 별도)</p>' +
+        '<p class="admin-note"><b>소호 일반 단품 기본 수수료</b> — 사장님 정책에서 직접 수정하세요 (부가세 별도)</p>' +
         '<div class="admin-grid">' +
           inp("sales.sohoFees.gen.100M", "일반 단품 100M 수수료", gen["100M"]) +
           inp("sales.sohoFees.gen.500M", "일반 단품 500M 수수료", gen["500M"]) +
@@ -41552,7 +41913,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function staffQuoteText(carrier, rooms, term, detail) {
     var aiFee = effFeeOf(carrier);
-    var per = num(aiFee.per) || 270000;
+    var per = num(aiFee.per);
+    if (!(per > 0)) {
+      return "수수료 시뮬레이션 · " + aiCarrierLabel(carrier) + " " + rooms + "실 · " + term + "년 — 수수료가 아직 미정(추후 확인)이라 실제 금액은 본사 확인이 필요합니다. (기본 수수료 입력 전)";
+    }
     var gross = per * rooms;
     var net = gross;
     var p33 = payoutFor(net, "withholding_33");
@@ -41564,7 +41928,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       "· 세금계산서 발행(+10% 부가세) → " + won(net) + " + 부가세 " + won(pVat - net) + " = " + won(pVat)];
     lines.push("· 회선 구성: 인터넷 1회선당 TV 8대(1:8)라 " + rooms + "실이면 인터넷 " + Math.ceil(rooms / 8) + "회선 + TV " + rooms + "대입니다.");
     if (detail) {
-      lines.push("· 계산 근거: " + (aiFee.custom ? "이 협력점 개별 단가 " : "[단가표]의 ") + aiCarrierLabel(carrier) + " 협력점 수수료 " + won(per) + "/실을 실수만큼 곱했습니다.");
+      lines.push("· 계산 근거: " + (aiFee.custom ? "이 협력점 개별 단가 " : "기본 수수료 ") + aiCarrierLabel(carrier) + " " + won(per) + "/실을 실수만큼 곱했습니다.");
       lines.push("· 본사 대면계약이면 실당 " + won(num(CONFIG.sales.hqVisitDeductPerRoom)) + "원이 차감되고, 구내공사비를 협력점이 부담하면 그만큼 더 빠집니다.");
       lines.push("· 사업자 정산이면 사업자등록증과 홈택스 이메일을 [내 계정·사업자 정보]에 먼저 저장해 두세요.");
     }
@@ -42093,6 +42457,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   loadMasterSession();
   try { if (restorePartnerStaff()) { initialMode = "agency"; ACTIVE_AGENCY = ""; } } catch (ePS0) {}
   setMode(initialMode);
+  /* 2026-12-19 · 탭으로 돌아오면 서버의 최신 본사 공통 수수료·요금표를 다시 확인 */
+  try {
+    if (typeof document !== "undefined" && document.addEventListener) {
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") { try { hsSyncConfigFromServer(); } catch (eVisCfg) {} }
+      });
+    }
+  } catch (eVis0) {}
   wireMasterBar();
   wireMasterPresence();
   presenceBoot();
@@ -45892,6 +46264,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       partnerOpenedCount: partnerOpenedCount,
       savePartnerTier: savePartnerTier,
       renderSalesTierCard: renderSalesTierCard,
+      renderSalesMyFeeCard: renderSalesMyFeeCard,
+      hsSyncConfigFromServer: hsSyncConfigFromServer,
+      hsSaveConfigToServer: hsSaveConfigToServer,
+      applyServerConfig: applyServerConfig,
+      commissionNoteLive: commissionNoteLive,
+      commissionNoteHtml: commissionNoteHtml,
       partnerFeePanelHtml: partnerFeePanelHtml,
       partnerFeeSummaryText: partnerFeeSummaryText,
       normalizeCommission: normalizeCommission,
