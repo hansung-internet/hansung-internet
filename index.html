@@ -1851,21 +1851,34 @@ body.modal-open{overflow:hidden}
 .partner-empty{padding:18px;text-align:center;font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .partner-add{margin-top:9px}
 
-/* ---------- 2026-12-19 · 협력점 계급(등급) — 본사 [협력점·파트너] 카드 ---------- */
-.ptier{margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line);display:grid;gap:7px}
+/* ---------- 2026-12-19 · 협력점 계급(등급) — 본사 [협력점·파트너] 카드 (2026-12-20 · 등급 배지·실적 진행도 한눈에) ---------- */
+.ptier{margin-top:8px;padding:10px 11px;border-radius:12px;background:var(--surface-soft);border:1px dashed var(--line);display:grid;gap:7px}
 .ptier-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.ptier-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.ptier-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.4px;font-weight:900;letter-spacing:-.01em;padding:4px 12px 4px 6px;border-radius:999px;border:1px solid transparent;white-space:nowrap;line-height:1.2}
 .ptier-badge svg{width:15px;height:15px;flex:none}
-.ptier-badge .tm-mini-img{width:16px;height:16px;border-radius:50%;flex:none;display:block;object-fit:cover}
+.ptier-badge .tm-mini-img{width:24px;height:24px;border-radius:50%;flex:none;display:block;object-fit:cover}
 .ptier-badge[data-tier="bronze"]{background:#FDF1E3;color:#8A4B1A;border-color:#F2D2AE}
 .ptier-badge[data-tier="silver"]{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
 .ptier-badge[data-tier="gold"]{background:#FFF6DE;color:#8A5A00;border-color:#F0D79A}
-.ptier-badge[data-tier="vip"]{background:linear-gradient(135deg,#FFE7A8,#FF9A4D 60%,#FF5A2C);color:#2A1400;border-color:#E0451A}
 .ptier-badge[data-tier="platinum"]{background:#E6F9FF;color:#075985;border-color:#7DD3FC}
 .ptier-badge[data-tier="diamond"]{background:linear-gradient(135deg,#FFE7A8,#DDD6FE 55%,#C084FC);color:#3B0764;border-color:#A78BFA}
-.ptier-stat{font-size:10px;font-weight:700;line-height:1.5;color:var(--ink-2)}
-.ptier-stat b{font-weight:900;color:var(--ink)}
-.ptier-stat .emit{font-weight:700;opacity:.72;font-size:9.4px}
+.ptier-mode{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:9.8px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1.2;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.ptier-mode[data-mode="manual"]{background:#FFF3E0;color:#A15C00;border-color:#FFE0B2}
+.ptier-score{font-size:11px;font-weight:800;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+.ptier-score b{font-family:var(--font-num);font-weight:900;color:var(--ink)}
+@media (min-width:420px){ .ptier-score{margin-left:auto} }
+.ptier-prog{display:grid;gap:4px}
+.ptier-bar{position:relative;height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.ptier-bar i{display:block;height:100%;min-width:4px;border-radius:999px;background:linear-gradient(90deg,#64748B,#CBD5E1)}
+.ptier-bar[data-tier="bronze"] i{background:linear-gradient(90deg,#B0602A,#E9A35B)}
+.ptier-bar[data-tier="silver"] i{background:linear-gradient(90deg,#6E8BB0,#C3D4EA)}
+.ptier-bar[data-tier="gold"] i{background:linear-gradient(90deg,#D99A00,#FFD34D)}
+.ptier-bar[data-tier="platinum"] i{background:linear-gradient(90deg,#0EA5E9,#67E8F9)}
+.ptier-bar[data-tier="diamond"] i{background:linear-gradient(90deg,#7C3AED,#C084FC)}
+.ptier-next{margin:0;font-size:10.6px;font-weight:800;line-height:1.45;color:var(--ink-2);letter-spacing:-.01em}
+.ptier-next b{font-weight:900;color:var(--ink)}
+.ptier-detail{margin:0;font-size:9.8px;font-weight:700;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+.ptier-detail b{font-weight:900;color:var(--ink-2)}
 .ptier-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ptier-edit label{display:flex;align-items:center;gap:6px;flex:1 1 190px;min-width:0}
 .ptier-edit label span{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
@@ -1879,6 +1892,7 @@ body.modal-open{overflow:hidden}
   .ptier-badge[data-tier="gold"]{background:#3A2F12;color:#FFD77A;border-color:#5C4A1C}
   .ptier-badge[data-tier="platinum"]{background:#0B3247;color:#9BE7FF;border-color:#1E6A8F}
   .ptier-badge[data-tier="diamond"]{background:linear-gradient(135deg,#3B1D6E,#6D28D9);color:#F3E8FF;border-color:#A78BFA}
+  .ptier-mode[data-mode="manual"]{background:#3A2A14;color:#FFC786;border-color:#5A3F1F}
 }
 /* ---------- 협력점 개별 단가 (본사 > 협력점 관리) ---------- */
 .pfc{display:grid;gap:7px;margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line)}
@@ -4858,21 +4872,6 @@ body[data-mode="sales"].work-sales #workHead #salesTierCard{display:block;margin
 .sales-tier-prog em{font-style:normal;font-weight:900;color:var(--tier-a)}
 .sales-tier-pct{font-family:var(--font-num);font-size:13px;font-weight:900;color:var(--tier-a);white-space:nowrap;letter-spacing:-.01em}
 .sales-tier-note{margin:7px 0 0;font-size:10.6px;line-height:1.55;color:#93A3BC}
-/* 2026-12-19 · 마스터 전용 등급 미리보기 — 카드 안 5등급 전환 칩 + 미리보기 표시 */
-.tier-pv-tag{display:inline-flex;align-items:center;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:9.6px;font-weight:900;letter-spacing:.01em;color:#141008;background:var(--tier-a);vertical-align:1px;line-height:1.5}
-.tier-pv-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tier-pv-chip{display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;cursor:pointer;font:inherit;font-size:10px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;color:#DCE6F5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);touch-action:manipulation}
-.tier-pv-chip:hover{border-color:var(--tier-a);color:#fff}
-.tier-pv-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--tier-a),var(--tier-b) 55%,var(--tier-c));border-color:transparent;color:#141008}
-.tier-pv-em{font-size:11px;line-height:1}
-.mode-tier[data-preview="1"]{box-shadow:0 0 0 2px rgba(255,255,255,.2),0 0 14px rgba(255,255,255,.28)}
-.mb-tier-pv{font-size:10.5px;padding:2px 9px 2px 3px;gap:4px}
-.mb-tier-pv .mode-tier-ic,.mb-tier-pv .mode-tier-ic .tm-mini-img{width:18px;height:18px}
-.mb-tier-pv[hidden]{display:none!important}
-@media (max-width:640px){
-  .mode-tier[data-preview="1"] .mt-pt{display:none}
-  .mb-tier-pv{font-size:9.6px;padding:2px 7px 2px 2px}
-}
 @keyframes tmMedalSpin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
 @keyframes tmAura{0%{transform:scale(.86);opacity:.55}100%{transform:scale(1.12);opacity:1}}
 @keyframes tmSweep{0%{transform:translateX(-180%) skewX(-16deg)}55%,100%{transform:translateX(360%) skewX(-16deg)}}
@@ -8006,7 +8005,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   <!-- 마스터 계정 전용 — 본사·협력점(하부)·파트너(상부) 화면을 오가며 확인합니다. 다른 계정에는 절대 보이지 않습니다. -->
   <div class="master-bar" id="masterBar" hidden aria-label="마스터 계정 화면 전환">
     <div class="wrap master-bar-in">
-      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">온라인 · 한성정보통신 이한성 대표</span><span class="mb-sub">마스터</span><span class="mode-tier mb-tier-pv" id="masterTierPreview" hidden aria-label="등급 미리보기"></span></span>
+      <span class="mb-tag"><span class="dot" aria-hidden="true"></span><span class="mb-crown" aria-hidden="true">♛</span><span id="masterBarWho">온라인 · 한성정보통신 이한성 대표</span><span class="mb-sub">마스터</span></span>
       <div class="mb-group" role="group" aria-label="본사·협력점·파트너 화면 전환">
         <button type="button" class="mb-btn" data-master-mode="admin" aria-pressed="false">본사</button>
         <button type="button" class="mb-btn" data-master-mode="sales" aria-pressed="false">협력점</button>
@@ -11232,7 +11231,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     HSDB.tabs = (res.tabs instanceof Array) ? res.tabs : [];
     /* 협력점이면 서버가 그 업체 개별 단가를 함께 돌려줍니다 (hs_login → commission) */
     HSDB.commission = (res.commission && typeof res.commission === "object" && !(res.commission instanceof Array)) ? res.commission : {};
-    /* 2026-12-19 · 협력점 등급 — 서버(hs_login)가 내려준 본사 지정 등급(auto|bronze|silver|gold|vip) */
+    /* 2026-12-19 · 협력점 등급 — 서버(hs_login)가 내려준 본사 지정 등급(auto|bronze|silver|gold|platinum|diamond) */
     HSDB.tier = normalizeTier(res.tier);
     /* 2026-12-15 : 본사·마스터(대표님) 기기로 들어온 브라우저는 그 기기의 방문을 로그에 남기지 않습니다 */
     try { if (HSDB.master || HSDB.role === "admin" || HSDB.role === "admin_settle") localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdmDev) {}
@@ -16746,29 +16745,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     diamond:  { key: "diamond",  label: "다이아",   min: 300, next: "",         emoji: "💎" }
   };
   var TIER_ORDER = ["bronze", "silver", "gold", "platinum", "diamond"];
-  /* 2026-12-19 · 마스터 전용 등급 미리보기 — 본사 마스터가 협력점 탭을 볼 때만 동작합니다.
-     · 일반 협력점 계정은 본인 실제 등급만 (이 상태·칩·경로를 타지 않음)
-     · 고객·파트너·본사 화면에서는 renderSalesTierCard/renderModeTierBadge 를 아예 채우지 않음 */
-  var TIER_PREVIEW_KEY = "hansung.tier.preview.v1";
-  var TIER_PREVIEW = "gold";
-  try {
-    var tpSaved = window.sessionStorage.getItem(TIER_PREVIEW_KEY);
-    if (tpSaved && TIER_META[tpSaved]) TIER_PREVIEW = tpSaved;
-  } catch (eTp0) {}
-  function tierPreviewActive() {
-    try {
-      if (MODE !== "sales") return false;
-      if (typeof salesTierHasRep === "function" && salesTierHasRep()) return false;
-      return !!(typeof isMasterAccount === "function" && isMasterAccount());
-    } catch (eTp1) { return false; }
-  }
-  function setTierPreview(key) {
-    var k = TIER_META[key] ? key : "gold";
-    TIER_PREVIEW = k;
-    try { window.sessionStorage.setItem(TIER_PREVIEW_KEY, k); } catch (eTp2) {}
-    try { renderSalesTierCard(); } catch (eTp3) {}
-    return k;
-  }
+  /* 고객·파트너·본사 화면에서는 renderSalesTierCard/renderModeTierBadge 를 아예 채우지 않음 */
   function normalizeTier(v) {
     var t = String(v == null ? "" : v).trim().toLowerCase();
     if (t === "auto") return "auto";
@@ -16890,37 +16867,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     return out;
   }
-  /* 상단 '온라인 · 상호' 옆 전용 등급 배지 — 협력점 화면(sales) + 실제 협력점 세션일 때만.
-     2026-12-19 · 마스터가 협력점 탭을 볼 때는 '미리보기' 배지(상호 옆 #masterTierPreview, #modeBarTier)를 표시합니다. */
-  function fillTierBadgeEl(el, key, preview) {
+  /* 상단 '온라인 · 상호' 옆 전용 등급 배지 — 협력점 화면(sales) + 실제 협력점 세션일 때만. 마스터·고객·파트너·본사 0건 */
+  function fillTierBadgeEl(el, key) {
     if (!el || !TIER_META[key]) return;
     var meta = TIER_META[key];
     el.setAttribute("data-tier", key);
-    el.setAttribute("data-preview", preview ? "1" : "0");
-    el.setAttribute("aria-label", (preview ? "등급 미리보기 " : "협력점 등급 ") + meta.label);
+    el.setAttribute("aria-label", "협력점 등급 " + meta.label);
     el.innerHTML = '<span class="mode-tier-ic" aria-hidden="true">' + tierMedalImg(key, "tm-mini-img") + '</span>' +
-      '<span class="mode-tier-tx">' + (preview ? '미리보기<span class="mt-pt"> ' + esc(meta.label) + '</span>' : esc(meta.label)) + '</span>';
+      '<span class="mode-tier-tx">' + esc(meta.label) + '</span>';
     el.hidden = false;
   }
   function renderModeTierBadge() {
     var el = $("modeBarTier");
-    var pvEl = $("masterTierPreview");
-    var preview = false, pvKey = "";
-    try {
-      preview = tierPreviewActive();
-      if (preview) pvKey = TIER_META[TIER_PREVIEW] ? TIER_PREVIEW : "gold";
-    } catch (ePv0) { preview = false; }
-    /* 마스터 상단 바 상호 옆 미리보기 배지 (#masterTierPreview) */
-    if (pvEl) {
-      if (preview) fillTierBadgeEl(pvEl, pvKey, true);
-      else { pvEl.hidden = true; pvEl.innerHTML = ""; pvEl.removeAttribute("data-tier"); pvEl.removeAttribute("data-preview"); pvEl.removeAttribute("aria-label"); }
-    }
     if (!el) return false;
     var show = false, info = null;
     try {
-      if (preview) {
-        show = true; info = { tier: pvKey, label: TIER_META[pvKey].label, preview: true };
-      } else if ((MODE === "sales") && !(typeof HSDB !== "undefined" && HSDB && HSDB.master) && (typeof salesTierHasRep === "function") && salesTierHasRep()) {
+      if ((MODE === "sales") && !(typeof HSDB !== "undefined" && HSDB && HSDB.master) && (typeof salesTierHasRep === "function") && salesTierHasRep()) {
         show = true; info = salesTierInfo();
       }
     } catch (e) { show = false; }
@@ -16928,69 +16890,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       el.hidden = true;
       el.innerHTML = "";
       el.removeAttribute("data-tier");
-      el.removeAttribute("data-preview");
       el.removeAttribute("aria-label");
       return false;
     }
-    fillTierBadgeEl(el, info.tier, !!info.preview);
-    return true;
-  }
-  /* 2026-12-19 · 마스터 전용 5등급 미리보기 카드 — 3D 회전 메달 + 빛나는 에너지바 + 5개 등급 전환 칩 */
-  var TIER_PREVIEW_PCT = { bronze: 38, silver: 58, gold: 74, platinum: 88, diamond: 100 };
-  function renderSalesTierPreviewCard(card) {
-    var key = TIER_META[TIER_PREVIEW] ? TIER_PREVIEW : "gold";
-    var meta = TIER_META[key];
-    var nextKey = meta.next || "";
-    var nextMeta = nextKey ? TIER_META[nextKey] : null;
-    var pct = TIER_PREVIEW_PCT[key] || 50;
-    var badge = '<span class="sales-tier-badge">' +
-      '<span class="sales-tier-medal" aria-hidden="true">' + tierMedalCardHtml(key) + '</span>' +
-      '<span class="sales-tier-lv"><small>미리보기</small><b>' + esc(meta.label) + '</b></span></span>';
-    var top, ends;
-    if (nextMeta) {
-      top = '<div class="sales-tier-top"><p class="sales-tier-next"><span class="tier-pv-tag">미리보기</span><b>' + esc(meta.label) + '</b><i class="sales-tier-arrow" aria-hidden="true">→</i><b>' + esc(nextMeta.label) + '</b></p></div>';
-      ends = '<div class="sales-tier-ends"><span>현재 등급 <b>' + esc(meta.label) + '</b></span><span class="r">다음 등급 <b>' + esc(nextMeta.label) + '</b></span></div>';
-    } else {
-      top = '<div class="sales-tier-top"><p class="sales-tier-next"><span class="tier-pv-tag">미리보기</span><b>다이아</b> · 최고 등급 달성</p></div>';
-      ends = '<div class="sales-tier-ends"><span>최고 등급</span><span class="r">다이아</span></div>';
-    }
-    var bar = '<div class="sales-tier-energy">' +
-        '<div class="sales-tier-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="등급 에너지바 미리보기">' +
-          '<i style="width:' + pct + '%"></i>' +
-          '<span class="sales-tier-ticks" aria-hidden="true"><b class="sales-tier-tick0" style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></span>' +
-        '</div>' + ends +
-      '</div>';
-    var chips = '<div class="tier-pv-chips" role="group" aria-label="마스터 전용 등급 미리보기 선택">' +
-      TIER_ORDER.map(function (k) {
-        var m = TIER_META[k];
-        return '<button type="button" class="tier-pv-chip" data-tier-pv="' + k + '" data-tier="' + k + '" aria-pressed="' + (k === key ? "true" : "false") + '">' +
-          '<span class="tier-pv-em" aria-hidden="true">' + m.emoji + '</span>' + esc(m.label) + '</button>';
-      }).join("") +
-      '</div>';
-    var note = '<p class="sales-tier-note">마스터 전용 미리보기입니다 · 실제 협력점에게는 본인 등급만 보입니다.</p>';
-    card.innerHTML = '<div class="sales-tier is-preview" data-tier="' + key + '" data-preview="1" role="group" aria-label="등급 미리보기 ' + esc(meta.label) + '">' +
-      badge + '<div class="sales-tier-body">' + top + bar + chips + note + '</div></div>';
-    card.hidden = false;
-    Array.prototype.forEach.call(card.querySelectorAll("[data-tier-pv]"), function (b) {
-      b.addEventListener("click", function () { setTierPreview(b.getAttribute("data-tier-pv")); });
-    });
-    try { renderModeTierBadge(); } catch (eB1) {}
+    fillTierBadgeEl(el, info.tier);
     return true;
   }
   function renderSalesTierCard() {
     var card = $("salesTierCard");
     if (!card) return false;
-    var preview = false;
-    try { preview = tierPreviewActive(); } catch (ePv1) { preview = false; }
-    /* 협력점 화면이 아니면 내용까지 비웁니다 (고객·파트너·본사 화면 노출 0건).
-       마스터가 협력점 탭을 볼 때만(preview) 5등급 미리보기 카드를 대신 그립니다. */
-    if (typeof MODE !== "string" || MODE !== "sales" || !(salesTierHasRep() || preview)) {
+    /* 협력점 화면이 아니면 내용까지 비웁니다 (고객·파트너·본사 화면 노출 0건) */
+    if (typeof MODE !== "string" || MODE !== "sales" || !salesTierHasRep()) {
       card.hidden = true;
       card.innerHTML = "";
       try { renderModeTierBadge(); } catch (eB0) {}
       return false;
     }
-    if (preview) return renderSalesTierPreviewCard(card);
     var info = salesTierInfo();
     var meta = TIER_META[info.tier];
     var badge = '<span class="sales-tier-badge">' +
@@ -17115,15 +17030,40 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var cnt = pst.count;
     var autoKey = tierFromCount(pst.score);
     var cur = normalizeTier(p.tier);
-    var showKey = (cur === "auto") ? autoKey : cur;
+    var isManual = cur !== "auto";
+    var showKey = isManual ? cur : autoKey;
     var meta = TIER_META[showKey];
+    var autoMeta = TIER_META[autoKey];
+    var autoNext = autoMeta.next ? TIER_META[autoMeta.next] : null;
     var can = partnerTierCanEdit();
     var opts = [["auto", "자동(개통 건수)"], ["bronze", "브론즈"], ["silver", "실버"], ["gold", "골드"], ["platinum", "플래티넘"], ["diamond", "다이아"]];
-    return '<div class="ptier" data-ptier="' + id + '">' +
+    /* 실적 진행도 — 개통완료 점수(다회선×3 + 소호×1) 기준 자동 등급 구간 안에서의 위치 */
+    var pct = 100;
+    if (autoNext) {
+      var span = Math.max(1, autoNext.min - autoMeta.min);
+      pct = Math.max(0, Math.min(100, Math.round(((pst.score - autoMeta.min) / span) * 100)));
+    }
+    var nextTxt;
+    if (autoNext) {
+      var remain = Math.max(0, autoNext.min - pst.score);
+      nextTxt = (isManual ? '실적 자동 등급 <b>' + esc(autoMeta.label) + '</b> · ' : '') +
+        '다음 등급 <b>' + esc(autoNext.label) + '</b>까지 <b>' + fmt(remain) + '점</b> 남음';
+    } else {
+      nextTxt = (isManual ? '실적 자동 등급 <b>' + esc(autoMeta.label) + '</b> · ' : '') + '<b>다이아</b> · 최고 등급 달성';
+    }
+    var detail = '다회선 <b>' + fmt(pst.multi) + '</b>건×3 + 소호 <b>' + fmt(pst.soho) + '</b>건×1 = <b>' + fmt(pst.score) + '점</b>' +
+      ' · 자동 산정 <b>' + esc(autoMeta.label) + '</b>';
+    return '<div class="ptier" data-ptier="' + id + '" data-tier="' + showKey + '" data-mode="' + (isManual ? "manual" : "auto") + '">' +
       '<div class="ptier-head">' +
-        '<span class="ptier-badge" data-tier="' + showKey + '">' + tierMedalImg(showKey, "tm-mini-img") + '<span>' + esc(meta.label) + (cur !== "auto" ? " · 본사 지정" : "") + '</span></span>' +
-        '<span class="ptier-stat">개통완료 <b>' + fmt(cnt) + '건</b> · <b>' + fmt(pst.score) + '점</b> <span class="emit">(다회선 ' + fmt(pst.multi) + '×3+소호 ' + fmt(pst.soho) + '×1)</span> · 자동 산정 <b>' + esc(TIER_META[autoKey].label) + '</b></span>' +
+        '<span class="ptier-badge" data-tier="' + showKey + '">' + tierMedalImg(showKey, "tm-mini-img") + '<span>' + esc(meta.label) + '</span></span>' +
+        '<span class="ptier-mode" data-mode="' + (isManual ? "manual" : "auto") + '">' + (isManual ? "본사 지정" : "자동 등급") + '</span>' +
+        '<span class="ptier-score">개통완료 <b>' + fmt(cnt) + '건</b> · <b>' + fmt(pst.score) + '점</b></span>' +
       '</div>' +
+      '<div class="ptier-prog">' +
+        '<div class="ptier-bar" data-tier="' + autoKey + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="등급 진행도"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="ptier-next">' + nextTxt + '</p>' +
+      '</div>' +
+      '<p class="ptier-detail">' + detail + '</p>' +
       '<div class="ptier-edit">' +
         '<label><span>등급 설정</span><select data-p-tier-select data-p-id="' + id + '"' + (can ? "" : " disabled") + '>' +
           opts.map(function (o) { return '<option value="' + o[0] + '"' + (cur === o[0] ? " selected" : "") + '>' + esc(o[1]) + '</option>'; }).join("") +
@@ -36825,7 +36765,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T05:56:22+09:00";
+  var BUILD_VERSION = "2026-12-20T06:07:38+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46701,9 +46641,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       normalizeTier: normalizeTier,
       tierFromCount: tierFromCount,
       salesTierInfo: salesTierInfo,
-      tierPreviewActive: tierPreviewActive,
-      setTierPreview: setTierPreview,
-      getTierPreview: function () { return TIER_PREVIEW; },
       salesTierManual: salesTierManual,
       partnerOpenedCount: partnerOpenedCount,
       partnerOpenedStats: partnerOpenedStats,
