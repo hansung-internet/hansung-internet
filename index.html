@@ -7332,7 +7332,7 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 
 /* ============================================================
    2026-12-19 · 다회선 비교 카드 CTA 위계
-   · '이 견적으로 상담 예약' = 선명한 오렌지 버튼(흰 글씨 굵게)
+   · '이 견적으로 상담 예약' = 고급스러운 에메랄드 그린 버튼(흰 글씨 굵게)
    · '상세 요금 내역 보기 ▾' = 차분한 회색 보조 버튼
    · 고객 모드 지원금 안내 텍스트(.rs-consult)
    ============================================================ */
@@ -7341,13 +7341,15 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 .res-rows dd.rs-consult-dd{margin:0;font-weight:800;color:var(--ink-2)}
 .res-actions .res-quote-btn.res-quote-consult,
 .res-card.best .res-quote-btn.res-quote-consult{
-  border:1px solid #D9410F;
-  background:linear-gradient(135deg,#FF7A3D 0%,#FF5A2C 48%,#E0451A 100%);
+  border:1px solid #047857;
+  background:linear-gradient(135deg,#10B981 0%,#059669 52%,#047857 100%);
   color:#FFFFFF;font-weight:900;font-size:12px;letter-spacing:-.01em;min-height:40px;padding:9px 10px;
-  box-shadow:0 12px 24px -14px rgba(224,69,26,.95),inset 0 1px 0 rgba(255,255,255,.30);
+  box-shadow:0 12px 24px -14px rgba(5,150,105,.95),inset 0 1px 0 rgba(255,255,255,.28);
 }
 .res-actions .res-quote-btn.res-quote-consult:hover,
-.res-card.best .res-quote-btn.res-quote-consult:hover{filter:brightness(1.05);color:#FFFFFF;border-color:#C93A0C}
+.res-card.best .res-quote-btn.res-quote-consult:hover{filter:brightness(1.06);color:#FFFFFF;border-color:#065F46}
+.res-actions .res-quote-btn.res-quote-consult:active,
+.res-card.best .res-quote-btn.res-quote-consult:active{filter:brightness(.94);color:#FFFFFF;border-color:#064E3B;box-shadow:0 6px 14px -10px rgba(4,120,87,.85),inset 0 2px 4px rgba(2,44,34,.22)}
 .res-actions .res-quote-btn.res-quote-consult .ic{color:#FFFFFF}
 .res-actions .res-detail-btn{
   background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:700;box-shadow:none;
@@ -35064,7 +35066,7 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T18:44:42+09:00";
+  var BUILD_VERSION = "2026-12-19T18:51:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
