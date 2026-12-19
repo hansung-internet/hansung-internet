@@ -7135,7 +7135,7 @@ body > footer{contain-intrinsic-size:auto 610px}
 .anim-off::before,.anim-off::after,
 .anim-off .hero-sparks i,.anim-off .h1-stars i,.anim-off .h1-flow,.anim-off h1 em,
 .anim-off .eyebrow.rank::after,.anim-off .topbar-call::after,.anim-off .aiw-btn::after,
-.anim-off .visit-pill::after,.anim-off .hero-cta .btn-light::after,.anim-off .hero-cta .btn-ghost::after,.anim-off .res-card.best .res-badge::after,
+.anim-off .visit-pill::after,.anim-off .hero-cta .btn-light::after,.anim-off .hero-cta .btn-ghost::after,.anim-off .res-card.best .res-badge::after,.anim-off .res-quote-btn.res-quote-consult::after,
 .anim-off .lt-track,.anim-off .lt-dot,
 .anim-off .pref-line,.anim-off .pref-area,.anim-off .pref-line-glow,.anim-off .pref-dot,
 .anim-off .pref-halo,.anim-off .pref-spark,.anim-off .pref-shimmer,.anim-off .pref-glow,.anim-off .pref-live i,
@@ -7332,7 +7332,7 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 
 /* ============================================================
    2026-12-19 · 다회선 비교 카드 CTA 위계
-   · '이 견적으로 상담 예약' = 고급스러운 에메랄드 그린 버튼(흰 글씨 굵게)
+   · '이 견적으로 상담 예약' = 보석 에메랄드 버튼 + 은은한 반짝임(::after 광택 스윕)
    · '상세 요금 내역 보기 ▾' = 차분한 회색 보조 버튼
    · 고객 모드 지원금 안내 텍스트(.rs-consult)
    ============================================================ */
@@ -7341,10 +7341,46 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 .res-rows dd.rs-consult-dd{margin:0;font-weight:800;color:var(--ink-2)}
 .res-actions .res-quote-btn.res-quote-consult,
 .res-card.best .res-quote-btn.res-quote-consult{
+  position:relative;overflow:hidden;isolation:isolate;
   border:1px solid #047857;
-  background:linear-gradient(135deg,#10B981 0%,#059669 52%,#047857 100%);
+  background:
+    radial-gradient(130% 125% at 14% -20%,rgba(167,243,208,.62) 0%,rgba(94,234,212,.20) 34%,rgba(16,185,129,0) 60%),
+    linear-gradient(135deg,#34D399 0%,#10B981 26%,#059669 56%,#047857 82%,#065F46 100%);
   color:#FFFFFF;font-weight:900;font-size:12px;letter-spacing:-.01em;min-height:40px;padding:9px 10px;
-  box-shadow:0 12px 24px -14px rgba(5,150,105,.95),inset 0 1px 0 rgba(255,255,255,.28);
+  text-shadow:0 1px 1px rgba(2,44,34,.38);
+  box-shadow:0 12px 26px -12px rgba(5,150,105,.95),0 2px 7px -3px rgba(4,120,87,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(2,44,34,.34),inset 0 0 0 1px rgba(167,243,208,.16);
+}
+/* 상단 유리/보석 하이라이트 (글자 아래층) */
+.res-actions .res-quote-btn.res-quote-consult::before,
+.res-card.best .res-quote-btn.res-quote-consult::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,0) 64%);
+}
+/* 대각선 광택 스윕 — transform만 사용(레이아웃·스타일 재계산 없음). 스크롤 중·화면 밖에서는 정지 */
+.res-actions .res-quote-btn.res-quote-consult::after,
+.res-card.best .res-quote-btn.res-quote-consult::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:38%;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(214,255,240,.34) 36%,rgba(255,255,255,.88) 50%,rgba(214,255,240,.34) 64%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-170%,0,0) skewX(-18deg);
+  animation:consultEmeraldShine 5.6s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes consultEmeraldShine{
+  0%{transform:translate3d(-170%,0,0) skewX(-18deg)}
+  56%,100%{transform:translate3d(320%,0,0) skewX(-18deg)}
+}
+html.is-scrolling .res-actions .res-quote-btn.res-quote-consult::after,
+html.is-scrolling .res-card.best .res-quote-btn.res-quote-consult::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  /* 모바일: 계산 결과 목록이 화면에 보일 때만(html.cs-consult-live) 반짝임 재생 — 아래 스크립트가 토글 */
+  .res-actions .res-quote-btn.res-quote-consult::after,
+  .res-card.best .res-quote-btn.res-quote-consult::after{animation-play-state:paused}
+  html.cs-consult-live .res-actions .res-quote-btn.res-quote-consult::after,
+  html.cs-consult-live .res-card.best .res-quote-btn.res-quote-consult::after{animation-play-state:running}
+}
+@media (prefers-reduced-motion:reduce){
+  .res-actions .res-quote-btn.res-quote-consult::after,
+  .res-card.best .res-quote-btn.res-quote-consult::after{animation:none!important}
 }
 .res-actions .res-quote-btn.res-quote-consult:hover,
 .res-card.best .res-quote-btn.res-quote-consult:hover{filter:brightness(1.06);color:#FFFFFF;border-color:#065F46}
@@ -35066,7 +35102,7 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T18:51:00+09:00";
+  var BUILD_VERSION = "2026-12-19T18:56:04+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46106,6 +46142,39 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
       s.classList.add("anim-off");
       io.observe(s);
     });
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ============================================================
+   2026-12-19 · 상담 예약 버튼 에메랄드 반짝임 — 모바일 재생 제어
+   · 모바일(≤900px)은 계산 결과 목록(#resList·#resListExtra)이 화면에 들어왔을 때만
+     반짝임을 재생합니다(html.cs-consult-live). 스크롤 중에는 CSS(html.is-scrolling)가,
+     데스크톱 화면 밖 섹션은 기존 .anim-off가 정지시킵니다.
+   · 관찰 대상이 화면에 드나들 때만 클래스가 바뀌므로 스크롤 중 스타일 재계산이 없습니다.
+   ============================================================ */
+(function () {
+  try {
+    if (typeof window.IntersectionObserver !== "function") return;
+    if (!(window.matchMedia && window.matchMedia("(max-width:900px)").matches)) return;
+    var els = [document.getElementById("resList"), document.getElementById("resListExtra")].filter(function (el) { return !!el; });
+    if (!els.length) return;
+    var vis = {};
+    function sync() {
+      var on = false;
+      for (var k in vis) { if (vis[k]) { on = true; break; } }
+      if (document.documentElement.classList) document.documentElement.classList.toggle("cs-consult-live", on);
+    }
+    var io = new window.IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en || !en.target) continue;
+        vis[en.target.id] = !!en.isIntersecting;
+      }
+      sync();
+    }, { rootMargin: "0px", threshold: 0 });
+    els.forEach(function (el) { vis[el.id] = false; io.observe(el); });
   } catch (e) {}
 })();
 </script>
