@@ -1646,21 +1646,37 @@ body.modal-open{overflow:hidden}
 .hsdb-kpi div{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .hsdb-kpi b{display:block;font-family:var(--font-num);font-size:15px;font-weight:900;color:var(--ink)}
 .hsdb-kpi span{display:block;margin-top:1px;font-size:9.6px;font-weight:800;color:var(--muted)}
-/* 세무사 전달용 월별 입출금 엑셀 카드 */
-.taxxl-card{margin-top:12px;padding:14px 15px;border-radius:14px;border:1px solid color-mix(in srgb,var(--brand) 34%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--brand) 7%,var(--surface)),var(--surface))}
-.taxxl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
-.taxxl-head b{font-size:12.4px;font-weight:900;letter-spacing:-.02em}
-.taxxl-head span{font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:color-mix(in srgb,var(--brand) 9%,var(--surface));color:var(--brand-strong)}
-.taxxl-desc{margin:7px 0 0;font-size:10.6px;line-height:1.65;color:var(--muted)}
-.taxxl-row{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;margin-top:10px}
-.taxxl-row select{flex:1 1 150px;min-width:132px;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:12px;font-weight:800}
-.taxxl-btn{flex:1 1 260px;min-height:42px;padding:10px 14px;border-radius:10px;border:1px solid var(--brand-strong);background:var(--brand);color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 22px -16px rgba(229,70,26,.9)}
+/* 세무사 월별 정산 엑셀 카드 (2026-12-19 슬림화 — 제목 1줄 + 선택/받기 1줄 + 요약 1줄) */
+.taxxl-card{margin-top:10px;padding:9px 13px;border-radius:13px;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--brand) 6%,var(--surface)),var(--surface))}
+.taxxl-title{margin:0;font-size:12.4px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.35;display:inline}
+.taxxl-sub{margin:0 0 0 8px;font-size:10.4px;line-height:1.5;color:var(--muted);display:inline}
+.taxxl-row{display:flex;flex-wrap:nowrap;gap:7px;align-items:stretch;margin-top:7px}
+.taxxl-row select{flex:0 1 150px;min-width:0;min-height:36px;box-sizing:border-box;padding:6px 24px 6px 10px;border-radius:10px;border:1px solid var(--line);background-color:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:9px 6px;color:var(--ink);font:inherit;font-size:12px;line-height:1.25;font-weight:800;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none}
+.taxxl-row select:focus-visible{outline:2px solid color-mix(in srgb,var(--brand) 30%,transparent);outline-offset:1px;border-color:var(--brand)}
+.taxxl-btn{flex:0 1 210px;min-width:0;min-height:36px;box-sizing:border-box;padding:7px 12px;border-radius:10px;border:1px solid var(--brand-strong);background:var(--brand);color:#fff;font:inherit;font-size:12px;line-height:1.25;font-weight:900;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 18px -14px rgba(229,70,26,.9)}
 .taxxl-btn:hover{background:var(--brand-strong)}
-.taxxl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px;margin-top:10px}
-.taxxl-kpi div{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
-.taxxl-kpi b{display:block;font-family:var(--font-num);font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.taxxl-kpi span{display:block;margin-top:1px;font-size:9.6px;font-weight:800;color:var(--muted)}
-.taxxl-note{margin-top:8px;font-size:10.2px;line-height:1.6;color:var(--muted)}
+.taxxl-kpi{display:flex;align-items:center;flex-wrap:wrap;margin-top:7px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);min-width:0;line-height:1.2}
+.taxxl-kpi>div{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap;line-height:1.2}
+.taxxl-kpi>div+div::before{content:"·";margin:0 7px;color:var(--muted);font-weight:900}
+.taxxl-kpi span{font-size:10px;line-height:1.2;font-weight:800;color:var(--muted)}
+.taxxl-kpi em{font-style:normal;font-size:9.4px;line-height:1.2;font-weight:800;color:var(--muted)}
+.taxxl-kpi b{font-family:var(--font-num);font-size:12.6px;line-height:1.2;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.taxxl-kpi .tk-mar b{color:var(--brand-strong)}
+.taxxl-note{margin:3px 0 0;font-size:9.6px;line-height:1.4;color:var(--muted)}
+@media (max-width:560px){
+  .taxxl-card{padding:9px 11px}
+  .taxxl-title{display:block}
+  .taxxl-sub{display:block;margin:2px 0 0}
+  .taxxl-row select{flex:4 1 0;padding:6px 22px 6px 9px;font-size:11.8px}
+  .taxxl-btn{flex:6 1 0;padding:7px 6px;font-size:11.4px}
+  .taxxl-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;overflow:hidden}
+  .taxxl-kpi>div{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:3px;row-gap:1px;padding:4px 7px;white-space:normal;min-width:0}
+  .taxxl-kpi>div+div{border-left:1px solid var(--line)}
+  .taxxl-kpi>div+div::before{content:none}
+  .taxxl-kpi span{grid-column:1;grid-row:1;display:block;font-size:9px;line-height:1.25;white-space:nowrap}
+  .taxxl-kpi em{grid-column:2;grid-row:1;display:block;font-size:8.4px;line-height:1.25;white-space:nowrap}
+  .taxxl-kpi b{grid-column:1 / -1;grid-row:2;display:block;font-size:11.8px;line-height:1.25;white-space:nowrap}
+}
 .admin-lead-tools{display:grid;gap:6px}
 .partner-list{display:grid;gap:7px;margin-top:10px}
 .partner-card{padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
@@ -8522,16 +8538,11 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         <p class="admin-note" id="adminClawbackNote"></p>
         <!-- 📊 세무사 전달용 월별 입출금 정산 엑셀 (본사 전용 · 고객·협력점·파트너 화면 비노출) -->
         <div class="taxxl-card" id="taxSettleCard">
-          <div class="taxxl-head">
-            <b>📊 세무사 전달용 월별 입출금 정산 엑셀</b>
-            <span>본사 전용 · 시트 3개</span>
-          </div>
-          <p class="taxxl-desc">월을 고르고 버튼 한 번이면 세무사에게 <b>그대로 전달할 수 있는 엑셀(.xls)</b>이 내려받아집니다.
-            <b>① 월별 손익요약 ② 입금내역(상부점 매출) ③ 출금내역(하부점 지급)</b> 세 시트에 천 단위 쉼표·합계 행이 들어가고,
-            3.3% 원천징수는 <b>소득세 3% / 지방소득세 0.3%</b>로 나눠 적습니다.</p>
+          <p class="taxxl-title">📊 세무사 월별 정산 엑셀</p>
+          <p class="taxxl-sub">선택한 월의 입금·출금·3.3% 내역을 .xls로 내려받습니다.</p>
           <div class="taxxl-row">
             <select id="taxMonthSelect" aria-label="세무사 엑셀 기준 월 선택"></select>
-            <button type="button" class="taxxl-btn" id="taxSettleXls">📊 세무사 전달용 월별 입출금 엑셀(.xls) 받기</button>
+            <button type="button" class="taxxl-btn" id="taxSettleXls">📊 엑셀(.xls) 받기</button>
           </div>
           <div class="taxxl-kpi" id="taxSettleKpi"></div>
           <p class="taxxl-note" id="taxSettleMsg">정산 기록이 쌓이면 월별로 자동 집계됩니다.</p>
@@ -28018,15 +28029,16 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     d.exp.forEach(function (r) { expPay += r.payout; expWht += r.withheld; expGross += r.gross; if (!r.settled) expOpen++; });
     var margin = incSupply - expGross;
     if (kpi) {
+      kpi.title = "입금 = 상부점 매출 공급가 · 출금 = 하부점 실지급 · 마진 = 공급가 − 정산총액";
       kpi.innerHTML =
-        '<div><b>' + fmt(incSupply) + '원</b><span>입금 · 상부점 매출 공급가 ' + d.inc.length + '건</span></div>' +
-        '<div><b>' + fmt(expPay) + '원</b><span>출금 · 하부점 실지급 ' + d.exp.length + '건</span></div>' +
-        '<div><b>' + fmt(margin) + '원</b><span>예상 마진 (공급가 − 정산총액)</span></div>';
+        '<div><span>입금</span><b>' + fmt(incSupply) + '원</b><em>(' + d.inc.length + '건)</em></div>' +
+        '<div><span>출금</span><b>' + fmt(expPay) + '원</b><em>(' + d.exp.length + '건)</em></div>' +
+        '<div class="tk-mar"><span>마진</span><b>' + fmt(margin) + '원</b></div>';
     }
     if (msg) {
       msg.textContent = (d.inc.length || d.exp.length)
-        ? ((month === "all" ? "전체 월 합산" : month) + " 기준 · 입금 " + d.inc.length + "건(미입금 " + incOpen + "건) · 출금 " + d.exp.length + "건(미지급 " + expOpen + "건) · 원천징수 " + fmt(expWht) + "원(소득세 3% + 지방소득세 0.3% 분리). 아래 버튼을 누르면 시트 3개짜리 엑셀이 바로 내려받아집니다. 엑셀이 '형식이 다르다'고 물으면 [예]를 누르면 열립니다.")
-        : "이 달에는 정산 기록이 없습니다. 그래도 빈 양식(0건)으로 내려받아 세무사에게 보낼 수 있습니다.";
+        ? ((month === "all" ? "전체 월 합산" : month) + " 기준 · 원천징수 " + fmt(expWht) + "원(소득세 3% + 지방소득세 0.3% 분리) · 미입금 " + incOpen + "건 · 미지급 " + expOpen + "건")
+        : "이 달에는 정산 기록이 없습니다. 빈 양식(0건)으로도 내려받을 수 있습니다.";
     }
     if (!btn.getAttribute("data-wired")) {
       btn.setAttribute("data-wired", "1");
@@ -28060,7 +28072,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     var ok = downloadTextFile(fname, xml, "application/vnd.ms-excel");
     var msg = $("taxSettleMsg");
     if (ok) {
-      if (msg) msg.textContent = fname + " 파일을 내려받았습니다 · 입금 " + d.inc.length + "건 · 출금 " + d.exp.length + "건 · 시트 3개(손익요약·입금내역·출금내역).";
+      if (msg) msg.textContent = fname + " 내려받음 · 입금 " + d.inc.length + "건 · 출금 " + d.exp.length + "건 · 시트 3개(손익요약·입금내역·출금내역)";
       toast("세무사 전달용 엑셀을 내려받았습니다 (" + (month === "all" ? "전체 월" : month) + ")");
     } else {
       if (msg) msg.textContent = "이 브라우저에서는 파일 내려받기를 지원하지 않습니다. PC 크롬이나 삼성 인터넷에서 다시 시도해 주세요.";
@@ -33602,7 +33614,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T13:40:00+09:00";
+  var BUILD_VERSION = "2026-12-19T14:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
