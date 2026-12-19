@@ -6311,8 +6311,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   .topbar-in .brand-mark{width:60px;height:60px;border-radius:16px}
   .topbar-in .brand-txt strong{font-size:34px}
   .topbar-in .brand-txt small{font-size:13px}
-  .topbar-in .nav{gap:2px}
-  .topbar-in .nav a{font-size:13.5px;padding:8px 8px;white-space:nowrap}
+  /* 2026-12-19 · [3D 상품 담기] 메뉴가 한 줄에 더 들어가도록 8개 메뉴 간격을 살짝 줄였습니다 */
+  .topbar-in .nav{gap:0}
+  .topbar-in .nav a{font-size:12.4px;padding:8px 3px;letter-spacing:-.02em;white-space:nowrap}
 }
 @media (max-width:640px){
   .topbar-in .brand{gap:9px}
@@ -6375,8 +6376,9 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
    · 요금·계산기·차트·보드·색은 건드리지 않습니다.
    ============================================================ */
 @media (min-width:1120px){
-  .topbar-in .nav{gap:2px;align-items:center}
-  .topbar-in .nav a{padding:8px 5px;font-size:13.5px;white-space:nowrap}
+  /* 2026-12-19 · 8개 메뉴(3D 상품 담기 추가)가 가운데 브랜드를 밀지 않고 한 줄에 들어가는 폭 */
+  .topbar-in .nav{gap:0;align-items:center}
+  .topbar-in .nav a{padding:8px 3px;font-size:12.4px;letter-spacing:-.02em;white-space:nowrap}
 }
 /* ---------- 모바일 메뉴 버튼 ---------- */
 .navtoggle{
@@ -6614,6 +6616,55 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   .iso-pin.is-sel::after{animation:none}
   .iso-pin,.iso-tab,.iso-add,.iso-chip button{transition:none}
 }
+/* ============================================================
+   2026-12-19 · 3D 상품 담기 전용 모달 (메뉴에서 열림 · 고객 화면 전용)
+   · 메인 스크롤을 짧게 유지하려고 #isoShop을 메인 밖 모달로 옮겼습니다
+   · 상단 메뉴(PC) · 모바일 ☰ 메뉴의 [3D 상품 담기]로 열고 ×·바깥·Esc로 닫습니다
+   ============================================================ */
+.modal.iso-modal{padding:10px;z-index:118}
+.iso-modal .iso-card{max-width:620px;padding:clamp(16px,3.2vw,30px);margin:auto}
+.iso-modal .iso-card .iso-head{padding-right:44px}
+.iso-close{
+  position:absolute;right:10px;top:10px;z-index:6;width:40px;height:40px;
+  display:grid;place-items:center;border-radius:12px;border:1px solid var(--iso-line);
+  background:#fff;color:#334155;font-size:22px;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.iso-close:hover{background:var(--iso-soft);color:var(--iso-ink)}
+body.is-work-mode #isoShop{display:none !important}
+body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !important}
+/* 상단 메뉴 · 모바일 메뉴 [3D 상품 담기] — 고객 화면에서 눈에 띄게 */
+.nav a.nav-iso{color:var(--brand-strong);font-weight:800}
+.nav a.nav-iso:hover{color:var(--brand-strong);background:var(--brand-soft)}
+.mn-links a.mn-iso .mn-t{color:var(--brand-strong)}
+@media (max-width:639px){
+  .modal.iso-modal{padding:8px}
+  .iso-modal .iso-card{padding:12px 8px 10px;border-radius:20px}
+  .iso-modal .iso-card .iso-head{padding:0 40px 0 6px;margin-bottom:10px}
+  .iso-modal .iso-tab{min-height:48px}
+  /* 폰에서는 머리말을 짧게 — 도면·담은 상품·두 버튼이 한 화면에 들어오도록 설명 한 줄은 감춥니다 */
+  .iso-modal .iso-card .iso-head .sec-desc{display:none}
+  .iso-modal .iso-card .sec-title{font-size:20px;line-height:1.25;margin-top:8px}
+  .iso-modal .iso-detail{padding:12px 14px}
+  .iso-modal .iso-detail-name{margin-top:6px}
+  .iso-modal .iso-detail-desc{line-height:1.5}
+  .iso-modal .iso-detail-act{margin-top:10px}
+  .iso-modal .iso-add{min-height:46px;padding:10px 14px}
+  /* 담은 상품은 제목·칩을 위아래로 두어 칩이 한 줄에 놓이게 (상품 2개도 한 화면에) */
+  .iso-modal .iso-basket{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px}
+  .iso-modal .iso-actions{margin-top:10px;gap:6px}
+  .iso-modal .iso-actions .btn{min-height:47px}
+  .iso-close{right:6px;top:6px;width:38px;height:38px}
+}
+/* PC·태블릿 넓은 화면: 도면(왼쪽) + 상세·담은 상품·버튼(오른쪽) 2단으로 펼쳐 한 화면에 들어오게 */
+@media (min-width:820px){
+  .iso-modal .iso-card{max-width:860px}
+  .iso-modal #isoPanel{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:12px 14px;align-items:start}
+  .iso-modal #isoPanel .iso-stage{grid-column:1;grid-row:1 / span 3}
+  .iso-modal #isoPanel .iso-detail{grid-column:2;grid-row:1;margin-top:0}
+  .iso-modal #isoPanel .iso-basket{grid-column:2;grid-row:2;margin-top:0}
+  .iso-modal #isoPanel .iso-actions{grid-column:2;grid-row:3;margin-top:0;grid-template-columns:1fr}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -6693,6 +6744,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <a href="#overview">서비스</a>
         <a href="#carriers">통신사</a>
         <a href="#quote">요금 계산</a>
+        <!-- 2026-12-19 · 3D 상품 담기 전용 화면 열기 (고객 화면 전용 — 작업 모드에서는 .nav 전체가 숨겨집니다) -->
+        <a href="#isoShop" id="navIsoLink" class="nav-iso" role="button" aria-haspopup="dialog" aria-controls="isoShop">3D 상품 담기</a>
         <a href="./network-cabling.html">구내 랜공사</a>
         <a href="./tips.html">칼럼</a>
         <a href="#process">진행 절차</a>
@@ -6753,6 +6806,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <a href="#overview"><span class="mn-tx"><span class="mn-t">서비스</span><span class="mn-d">다회선 · 소호 · 기업 인터넷</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#carriers"><span class="mn-tx"><span class="mn-t">취급 통신사</span><span class="mn-d">LG U+ · KT · SKB · 스카이라이프 · 헬로비전</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#quote"><span class="mn-tx"><span class="mn-t">요금 계산</span><span class="mn-d">모든 통신사 요금 한눈에 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <!-- 2026-12-19 · 3D 상품 담기 전용 화면 열기 (고객 화면 전용) -->
+    <a href="#isoShop" id="mnIsoLink" class="mn-iso" role="button" aria-controls="isoShop"><span class="mn-tx"><span class="mn-t">3D 상품 담기</span><span class="mn-d">배치도 점을 눌러 필요한 상품만 담기</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
@@ -7070,55 +7125,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 </section>
 
 
-<!-- ===== 2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #quote 바로 위) =====
-     · 원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업 4종 실사 아이소메트릭 배치도의 번호 핀을 눌러 상품을 담음
-     · 기본 탭은 원룸·고시원(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다
-     · 담은 상품은 [담은 상품으로 요금 계산하기 →]로 계산기 탭·건물 유형을 맞춰 이동하고,
-       [담은 상품으로 바로 상담 예약]으로 상담 신청서 [상담 내용] 칸에 그대로 채워집니다
-     · 작업 모드(협력점·파트너·본사)에서는 main > section 규칙으로 자동 숨김 -->
-<section class="section iso-sec" id="isoShop" aria-labelledby="isoShopTitle">
-  <div class="wrap">
-    <div class="iso-card reveal" id="isoCard">
-      <div class="sec-head iso-head">
-        <p class="sec-kicker">3D 업종별 상품 담기</p>
-        <h2 class="sec-title" id="isoShopTitle">점을 눌러 보고, 필요한 상품만 담으세요</h2>
-        <p class="sec-desc">고른 상품이 아래 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
-      </div>
-      <div class="iso-tabs" role="tablist" aria-label="업종 선택">
-        <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏠</span>원룸 · 고시원</button>
-        <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
-        <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏪</span>매장 · 카페</button>
-        <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏢</span>사무실 · 기업</button>
-      </div>
-      <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
-        <div class="iso-stage">
-          <div class="iso-canvas">
-            <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
-            <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치 번호"></div>
-            <div class="iso-float" id="isoFloat" hidden></div>
-          </div>
-        </div>
-        <div class="iso-detail" id="isoDetail" aria-live="polite">
-          <p class="iso-detail-idx" id="isoDetailIdx">04 / 06 · 원룸 방</p>
-          <h3 class="iso-detail-name" id="isoDetailName">원룸 방별 TV</h3>
-          <p class="iso-detail-desc" id="isoDetailDesc">방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다.</p>
-          <p class="iso-detail-note">금액은 아래 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
-          <div class="iso-detail-act">
-            <button type="button" class="iso-add" id="isoAddBtn" aria-pressed="true">✓ 담김 (제거)</button>
-          </div>
-        </div>
-        <div class="iso-basket" id="isoBasket">
-          <span class="iso-basket-title" id="isoBasketTitle">담은 상품 (1개)</span>
-          <div class="iso-basket-chips" id="isoBasketChips"></div>
-        </div>
-        <div class="iso-actions">
-          <button type="button" class="btn iso-btn-calc" id="isoCalcBtn">담은 상품으로 요금 계산하기 →</button>
-          <button type="button" class="btn iso-btn-consult" id="isoConsultBtn">담은 상품으로 바로 상담 예약</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
@@ -9314,6 +9320,58 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     </form>
     <p class="admin-note" id="refAccountNote">정산 계좌는 개통 확정 후 안내받습니다. 지금 입력하지 않아도 됩니다.</p>
     <p class="modal-foot" id="refDone" hidden>고객 소개가 접수되었습니다. 본사 상담·개통 완료 후 소개 수수료 정산 안내를 드립니다.</p>
+  </div>
+</div>
+
+<!-- ===== 2026-12-19 · 3D 상품 담기 전용 화면 (상단·모바일 메뉴에서 열림 · 고객 화면 전용) =====
+     · 사용자 지시 "메인화면에 두지 말고 메뉴에 하나 만들어서 넣자 넘 사이트가 길어보인다"
+       → 메인 스크롤(#quote 바로 위)에 펼쳐져 있던 3D 섹션을 메인 밖 모달로 옮겨 메인 길이를 되돌렸습니다
+     · 상단 메뉴(PC) · 모바일 ☰ 메뉴 드로어의 [3D 상품 담기]로만 열립니다 (협력점·파트너·본사 모드에서는 메뉴·창 모두 숨김)
+     · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀을 눌러 상품을 담음
+       (사무실 6번 = 사무실 팩스 (복합기) · 복합기 · 공용 공간)
+     · [담은 상품으로 요금 계산하기 →] → 창을 닫고 #quote 계산기로 / [담은 상품으로 바로 상담 예약] → 창을 닫고 상담 예약 창으로
+     · 기본 탭은 원룸·고시원(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다 -->
+<div class="modal iso-modal" id="isoShop" hidden aria-labelledby="isoShopTitle">
+  <div class="modal-back" data-iso-close></div>
+  <div class="modal-card iso-card" id="isoCard" role="dialog" aria-modal="true" aria-labelledby="isoShopTitle">
+    <button type="button" class="iso-close" id="isoCloseBtn" data-iso-close aria-label="닫기">×</button>
+        <div class="sec-head iso-head">
+          <p class="sec-kicker">3D 업종별 상품 담기</p>
+          <h2 class="sec-title" id="isoShopTitle">점을 눌러 보고, 필요한 상품만 담으세요</h2>
+          <p class="sec-desc">고른 상품이 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
+        </div>
+        <div class="iso-tabs" role="tablist" aria-label="업종 선택">
+          <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏠</span>원룸 · 고시원</button>
+          <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
+          <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏪</span>매장 · 카페</button>
+          <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏢</span>사무실 · 기업</button>
+        </div>
+        <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
+          <div class="iso-stage">
+            <div class="iso-canvas">
+              <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
+              <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치 번호"></div>
+              <div class="iso-float" id="isoFloat" hidden></div>
+            </div>
+          </div>
+          <div class="iso-detail" id="isoDetail" aria-live="polite">
+            <p class="iso-detail-idx" id="isoDetailIdx">04 / 06 · 원룸 방</p>
+            <h3 class="iso-detail-name" id="isoDetailName">원룸 방별 TV</h3>
+            <p class="iso-detail-desc" id="isoDetailDesc">방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다.</p>
+            <p class="iso-detail-note">금액은 아래 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
+            <div class="iso-detail-act">
+              <button type="button" class="iso-add" id="isoAddBtn" aria-pressed="true">✓ 담김 (제거)</button>
+            </div>
+          </div>
+          <div class="iso-basket" id="isoBasket">
+            <span class="iso-basket-title" id="isoBasketTitle">담은 상품 (1개)</span>
+            <div class="iso-basket-chips" id="isoBasketChips"></div>
+          </div>
+          <div class="iso-actions">
+            <button type="button" class="btn iso-btn-calc" id="isoCalcBtn">담은 상품으로 요금 계산하기 →</button>
+            <button type="button" class="btn iso-btn-consult" id="isoConsultBtn">담은 상품으로 바로 상담 예약</button>
+          </div>
+        </div>
   </div>
 </div>
 
@@ -14677,6 +14735,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     if (m === "customer" && typeof clearMasterSession === "function") clearMasterSession();
     /* 2026-12-18 · 화면을 옮기면 사용법 영상은 멈추고 음소거합니다 (다른 모드에서 소리·재생이 남지 않게) */
     try { if (typeof guideVideoPauseAll === "function") guideVideoPauseAll(); } catch (eGV) {}
+    /* 2026-12-19 · 3D 상품 담기 창은 고객 화면 전용 — 다른 화면으로 옮기면 닫습니다 */
+    if (m !== "customer" && window.__isoShop && typeof window.__isoShop.close === "function") { try { window.__isoShop.close(); } catch (eIso) {} }
 
     var staff = isStaff();
     var agency = (m === "agency");
@@ -33280,7 +33340,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T09:50:00+09:00";
+  var BUILD_VERSION = "2026-12-19T11:54:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43833,10 +43893,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       alt: "사무실·기업 3D 설비 배치도 — 서버실·사무실·회의실",
       pins: [
         { n: 1, x: 31.6, y: 29.7, zone: "서버실", label: "사무실 메인 인터넷", product: "사무실 메인 인터넷", desc: "서버와 직원 컴퓨터를 한 번에 연결하는 사무실 전용 인터넷입니다." },
-        { n: 2, x: 48, y: 56, zone: "사무실", label: "직원 자리 랜선 공사", product: "직원 자리 랜선 공사", desc: "책상마다 인터넷 선을 뽑아 직원 컴퓨터와 프린터를 연결합니다." },
+        /* 2026-12-19 · 6번 사무실 팩스(복합기)를 도면 위 복합기 자리에 새로 넣고, 2번은 6번과 겹치지 않게 책상 쪽으로 살짝 내렸습니다(모바일 390px 기준 핀 간격 39px 이상) */
+        { n: 2, x: 46.5, y: 65, zone: "사무실", label: "직원 자리 랜선 공사", product: "직원 자리 랜선 공사", desc: "책상마다 인터넷 선을 뽑아 직원 컴퓨터와 프린터를 연결합니다." },
         { n: 3, x: 59, y: 60.5, zone: "사무실", label: "사무실 전화·통화녹취", product: "사무실 전화·통화녹취", desc: "대표번호 전화기와 통화 녹취를 설치해 업무 전화를 받습니다." },
         { n: 4, x: 56.5, y: 35.3, zone: "회의실·사무실", label: "회의실·사무실 와이파이", product: "회의실·사무실 와이파이", desc: "회의실과 사무실 천장에 와이파이 장비를 달아 끊김 없이 씁니다." },
-        { n: 5, x: 85.8, y: 30.8, zone: "회의실", label: "회의실 TV", product: "회의실 TV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." }
+        { n: 5, x: 85.8, y: 30.8, zone: "회의실", label: "회의실 TV", product: "회의실 TV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." },
+        { n: 6, x: 46, y: 46, zone: "복합기 · 공용 공간", label: "사무실 팩스", product: "사무실 팩스 (복합기)", desc: "기존에 쓰던 팩스 번호를 그대로 옮기거나, 복합기에 연결할 새 팩스 회선을 함께 개통합니다." }
       ]
     }
   };
@@ -43862,6 +43924,32 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var consultBtn = document.getElementById("isoConsultBtn");
   var panel = document.getElementById("isoPanel");
   var canvas = root.querySelector(".iso-canvas");
+
+  /* ============================================================
+     2026-12-19 · 메뉴 [3D 상품 담기]로 여는 전용 모달 (메인 스크롤에서는 빠짐)
+     · 고객 화면 전용 — 작업 모드(협력점·파트너·본사)에서는 열지 않습니다
+     ============================================================ */
+  var isoLastFocus = null;
+  function isoOpen() {
+    if (!root || !root.hidden) return;
+    if (document.body.classList.contains("is-work-mode")) return;
+    isoLastFocus = document.activeElement;
+    root.hidden = false;
+    document.body.classList.add("modal-open");
+    /* 숨겨진 동안(크기 0)에는 라벨 자리를 못 잡으므로 보이는 크기로 다시 잡습니다 */
+    syncFloat();
+    if (!floatEl.hidden) placeFloat();
+    var cb = document.getElementById("isoCloseBtn");
+    if (cb) { try { cb.focus({ preventScroll: true }); } catch (eF) {} }
+  }
+  function isoClose(refocus) {
+    if (!root || root.hidden) return;
+    root.hidden = true;
+    var cm = document.getElementById("consultModal"), pm = document.getElementById("pinModal");
+    if ((!cm || cm.hidden !== false) && (!pm || pm.hidden !== false)) document.body.classList.remove("modal-open");
+    if (refocus !== false && isoLastFocus && isoLastFocus.focus) { try { isoLastFocus.focus({ preventScroll: true }); } catch (eF) {} }
+  }
+  function isoIsOpen() { return !!(root && root.hidden === false); }
 
   function cur() { return IND[state.ind]; }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -44047,6 +44135,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
   /* [담은 상품으로 요금 계산하기 →] — 업종에 맞는 계산기 탭/건물 유형으로 바꾸고 #quote로 부드럽게 스크롤 */
   function goCalc() {
+    /* 계산기로 넘길 때는 3D 창을 먼저 닫습니다 (창을 닫고 #quote 계산기가 바로 보임) */
+    isoClose(false);
     var ind = state.ind;
     if (ind === "lodging" || ind === "oneroom") {
       clickEl(document.getElementById("tabMulti"));
@@ -44071,6 +44161,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   function goConsult() {
     var api = window.__hansung;
     if (!api || typeof api.openConsult !== "function") return;
+    /* 상담 예약 창을 열기 전에 3D 창을 닫습니다 (상담 내용에 담은 상품이 그대로 들어감) */
+    isoClose(false);
     var d = cur();
     var names = pickedPins().map(function (p) { return p.product; });
     var text = "3D 미리보기 · " + d.tab + " / 담은 상품 " + names.length + "개" + (names.length ? " · " + names.join(", ") : "");
@@ -44115,6 +44207,18 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   calcBtn.addEventListener("click", goCalc);
   consultBtn.addEventListener("click", goConsult);
 
+  /* 메뉴 [3D 상품 담기] (PC 상단 · 모바일 ☰ 메뉴) → 전용 창 열기 · ×·바깥·Esc → 닫기 */
+  ["navIsoLink", "mnIsoLink"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); isoOpen(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-iso-close]"), function (b) {
+    b.addEventListener("click", function () { isoClose(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e && e.key === "Escape" && isoIsOpen()) isoClose();
+  });
+
   renderIndustry();
 
   /* 화면 폭이 바뀌면(폰 회전·창 크기) 도면 위 라벨 자리를 다시 잡습니다 */
@@ -44141,7 +44245,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       return { ind: state.ind, sel: state.sel[state.ind], picked: state.picked[state.ind].slice() };
     },
     goCalc: goCalc,
-    goConsult: goConsult
+    goConsult: goConsult,
+    open: isoOpen,
+    close: function () { isoClose(false); },
+    isOpen: isoIsOpen
   };
 })();
 </script>
