@@ -1360,6 +1360,20 @@ body.modal-open{overflow:hidden}
 .mode-tag #modeBarLabel{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 2026-12-18 · 온라인 · 업체명 이름 (구분) — 구분표기는 좁은 화면에서 접습니다 */
 .mode-tag .who-role{font-weight:800;opacity:.76;flex:0 0 auto;white-space:nowrap}
+/* 2026-12-19 · 협력점 전용 등급 배지 (온라인 · 상호 옆) — 5등급 고대비 색 + 미니 메달 SVG */
+.mode-tier{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid transparent;
+  font-size:11.5px;font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap;color:#fff}
+.mode-tier[hidden]{display:none!important}
+.mode-tier-ic{position:relative;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;flex:none;perspective:700px}
+.mode-tier-ic::before{content:"";position:absolute;inset:-3px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.48) 0%,rgba(255,255,255,0) 68%);animation:tmAura 2.8s ease-in-out infinite alternate;will-change:transform,opacity}
+.mode-tier-ic .tm-mini-img{position:relative;z-index:1;width:22px;height:22px;display:block;border-radius:50%;object-fit:cover;
+  transform-style:preserve-3d;backface-visibility:visible;animation:tmMedalSpin 7s linear infinite;will-change:transform;user-select:none;-webkit-user-drag:none}
+.mode-tier[data-tier="bronze"]{background:linear-gradient(135deg,#4A2A12,#B0602A);color:#FFF1E0;border-color:#F0A05A}
+.mode-tier[data-tier="silver"]{background:linear-gradient(135deg,#33465E,#849BBA);color:#FFFFFF;border-color:#DCE8F8}
+.mode-tier[data-tier="gold"]{background:linear-gradient(135deg,#7A5200,#E8AB00);color:#FFFBE6;border-color:#FFD75E}
+.mode-tier[data-tier="platinum"]{background:linear-gradient(135deg,#0B4A6F,#06B6D4);color:#F0FCFF;border-color:#8CEBFF}
+.mode-tier[data-tier="diamond"]{background:linear-gradient(135deg,#4C1D95,#9333EA 52%,#C2740A);color:#FFF8E7;border-color:#F5D0FE}
 .mode-bar-note{font-size:11px;color:#A6ACB8;min-width:0;line-height:1.35}
 .mode-exit{
   margin-left:auto;flex:0 0 auto;cursor:pointer;white-space:nowrap;
@@ -1369,12 +1383,14 @@ body.modal-open{overflow:hidden}
 }
 .mode-exit:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
 @media (max-width:640px){
-  .mode-bar-in{padding:7px 0;gap:6px;flex-wrap:nowrap}
+  .mode-bar-in{padding:7px 0;gap:5px;flex-wrap:nowrap}
   .mode-bar-note{display:none}
-  .mode-tag{font-size:10.4px;padding:4px 8px;max-width:calc(100% - 118px)}
+  .mode-tag{font-size:10.4px;padding:4px 8px;max-width:none;flex:1 1 auto;min-width:0;overflow:hidden}
   .mode-tag .who-role{display:none}
   .mode-tag .dot{width:7px;height:7px}
-  .mode-exit{font-size:10.6px;padding:6px 9px}
+  .mode-tier{font-size:10px;padding:2px 8px 2px 3px;gap:4px}
+  .mode-tier-ic,.mode-tier-ic .tm-mini-img{width:18px;height:18px}
+  .mode-exit{font-size:10.6px;padding:6px 8px;margin-left:0}
   .trend-tip{display:none !important}
 }
 
@@ -1839,13 +1855,17 @@ body.modal-open{overflow:hidden}
 .ptier{margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line);display:grid;gap:7px}
 .ptier-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ptier-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
-.ptier-badge svg{width:12px;height:12px;flex:none}
+.ptier-badge svg{width:15px;height:15px;flex:none}
+.ptier-badge .tm-mini-img{width:16px;height:16px;border-radius:50%;flex:none;display:block;object-fit:cover}
 .ptier-badge[data-tier="bronze"]{background:#FDF1E3;color:#8A4B1A;border-color:#F2D2AE}
 .ptier-badge[data-tier="silver"]{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
 .ptier-badge[data-tier="gold"]{background:#FFF6DE;color:#8A5A00;border-color:#F0D79A}
 .ptier-badge[data-tier="vip"]{background:linear-gradient(135deg,#FFE7A8,#FF9A4D 60%,#FF5A2C);color:#2A1400;border-color:#E0451A}
+.ptier-badge[data-tier="platinum"]{background:#E6F9FF;color:#075985;border-color:#7DD3FC}
+.ptier-badge[data-tier="diamond"]{background:linear-gradient(135deg,#FFE7A8,#DDD6FE 55%,#C084FC);color:#3B0764;border-color:#A78BFA}
 .ptier-stat{font-size:10px;font-weight:700;line-height:1.5;color:var(--ink-2)}
 .ptier-stat b{font-weight:900;color:var(--ink)}
+.ptier-stat .emit{font-weight:700;opacity:.72;font-size:9.4px}
 .ptier-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ptier-edit label{display:flex;align-items:center;gap:6px;flex:1 1 190px;min-width:0}
 .ptier-edit label span{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
@@ -1857,6 +1877,8 @@ body.modal-open{overflow:hidden}
   .ptier-badge[data-tier="bronze"]{background:#3A2A16;color:#F0C48E;border-color:#5A3F1F}
   .ptier-badge[data-tier="silver"]{background:#26303F;color:#D7E0EC;border-color:#3B4A5E}
   .ptier-badge[data-tier="gold"]{background:#3A2F12;color:#FFD77A;border-color:#5C4A1C}
+  .ptier-badge[data-tier="platinum"]{background:#0B3247;color:#9BE7FF;border-color:#1E6A8F}
+  .ptier-badge[data-tier="diamond"]{background:linear-gradient(135deg,#3B1D6E,#6D28D9);color:#F3E8FF;border-color:#A78BFA}
 }
 /* ---------- 협력점 개별 단가 (본사 > 협력점 관리) ---------- */
 .pfc{display:grid;gap:7px;margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--surface-soft);border:1px dashed var(--line)}
@@ -4711,71 +4733,140 @@ body.is-work-mode #workHead{display:block}
 .work-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
 .work-quick button{cursor:pointer;padding:8px 11px;border-radius:999px;font-size:11.4px;font-weight:800;color:#DCE6F5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
 .work-quick button:hover{background:rgba(255,255,255,.14);color:#fff}
-/* ---------- 2026-12-19 · 협력점 계급(등급) 배지 카드 — 협력점 화면(work-sales) 전용 ---------- */
+/* ---------- 2026-12-19 · 협력점 계급(등급) 배지 카드 — 협력점 화면(work-sales) 전용 (5단계 · 메달 회전 · 에너지바) ---------- */
 #salesTierCard{display:none}
 body[data-mode="sales"].work-sales #workHead #salesTierCard{display:block;margin-top:12px}
 #salesTierCard[hidden]{display:none !important}
-.sales-tier{position:relative;overflow:hidden;border-radius:16px;padding:13px 15px;border:1px solid rgba(255,255,255,.14);
+.sales-tier{position:relative;overflow:hidden;border-radius:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);
   background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
-  display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap}
-.sales-tier::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px 130px at 6% 0%,var(--tier-glow,rgba(255,255,255,.16)),transparent 72%)}
+  display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.sales-tier::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 150px at 6% 0%,var(--tier-glow,rgba(255,255,255,.16)),transparent 72%)}
 .sales-tier>*{position:relative}
-.sales-tier[data-tier="bronze"]{--tier-a:#F6CBA0;--tier-b:#CD7F32;--tier-c:#8A4E22;--tier-glow:rgba(205,127,50,.42)}
-.sales-tier[data-tier="silver"]{--tier-a:#F7FAFD;--tier-b:#C3CEDB;--tier-c:#8D9AAE;--tier-glow:rgba(203,213,225,.36)}
-.sales-tier[data-tier="gold"]{--tier-a:#FFF1C6;--tier-b:#F3BE55;--tier-c:#C68D24;--tier-glow:rgba(243,190,85,.46)}
-.sales-tier[data-tier="vip"]{--tier-a:#FFE4A6;--tier-b:#FF8A3D;--tier-c:#FF5A2C;--tier-glow:rgba(255,90,44,.52)}
-.sales-tier-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:999px;flex:none;
+.sales-tier[data-tier="bronze"]{--tier-a:#FFD6A8;--tier-b:#E08A3C;--tier-c:#8A4E22;--tier-glow:rgba(224,138,60,.50);--tier-line:rgba(240,160,90,.55)}
+.sales-tier[data-tier="silver"]{--tier-a:#FFFFFF;--tier-b:#C3D4EA;--tier-c:#3F74C9;--tier-glow:rgba(120,170,255,.50);--tier-line:rgba(210,228,250,.58)}
+.sales-tier[data-tier="gold"]{--tier-a:#FFF4B8;--tier-b:#FFC53D;--tier-c:#D97706;--tier-glow:rgba(255,197,61,.52);--tier-line:rgba(255,215,94,.6)}
+.sales-tier[data-tier="platinum"]{--tier-a:#E6FBFF;--tier-b:#5CE1FF;--tier-c:#0EA5E9;--tier-glow:rgba(92,225,255,.50);--tier-line:rgba(140,235,255,.62)}
+.sales-tier[data-tier="diamond"]{--tier-a:#FFE9A8;--tier-b:#C084FC;--tier-c:#6D5DF6;--tier-glow:rgba(192,132,252,.56);--tier-line:rgba(226,196,255,.66)}
+.sales-tier-badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border-radius:999px;flex:none;
   background:linear-gradient(135deg,var(--tier-a),var(--tier-b) 55%,var(--tier-c));color:#1A1408;
   box-shadow:0 12px 26px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.6)}
-.sales-tier-ic{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;
-  background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 -2px 6px rgba(120,70,10,.22)}
-.sales-tier-ic svg{width:19px;height:19px;display:block}
+/* 대형 3D 메달 이미지 — 360도 Y축 자동 회전 + 등급별 방사형 아우라 + 대각선 빛 스윕 (transform·opacity만 · 스크롤 중 정지) */
+.sales-tier-medal{position:relative;width:64px;height:64px;flex:none;display:inline-flex;align-items:center;justify-content:center;perspective:700px;isolation:isolate}
+.sales-tier-medal::before{content:"";position:absolute;inset:-10px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,var(--tier-glow,rgba(255,255,255,.4)) 0%,rgba(255,255,255,0) 68%);
+  animation:tmAura 2.8s ease-in-out infinite alternate;will-change:transform,opacity}
+.sales-tier-medal .tm-medal-img{position:relative;z-index:1;width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;
+  transform-style:preserve-3d;backface-visibility:visible;animation:tmMedalSpin 7s linear infinite;will-change:transform;user-select:none;-webkit-user-drag:none}
+.sales-tier-medal .tm-clip{position:absolute;inset:0;z-index:2;border-radius:50%;overflow:hidden;pointer-events:none}
+.sales-tier-medal .tm-sweep{position:absolute;top:-30%;bottom:-30%;left:0;width:44%;border-radius:999px;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.10) 30%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.10) 70%,rgba(255,255,255,0) 100%);
+  transform:translateX(-180%) skewX(-16deg);animation:tmSweep 3.4s ease-in-out infinite;will-change:transform}
+.tm-spark{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#FFFFFF 0%,#FFF3B0 38%,rgba(255,243,176,0) 72%);
+  animation:tmSpark 2.4s ease-in-out infinite;will-change:transform,opacity}
+.tm-s1{top:-4px;right:0;animation-delay:0s}
+.tm-s2{bottom:-3px;left:-3px;animation-delay:.8s}
+.tm-s3{top:6px;left:-8px;width:7px;height:7px;animation-delay:1.5s}
 .sales-tier-lv{display:flex;flex-direction:column;line-height:1.12}
-.sales-tier-lv small{font-size:9px;font-weight:900;letter-spacing:.06em;opacity:.7}
-.sales-tier-lv b{font-family:var(--font-display);font-size:15.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
-.sales-tier-body{flex:1 1 230px;min-width:0}
+.sales-tier-lv small{font-size:9px;font-weight:900;letter-spacing:.06em;opacity:.72}
+.sales-tier-lv b{font-family:var(--font-display);font-size:16px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.sales-tier-body{flex:1 1 240px;min-width:0}
 .sales-tier-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
-.sales-tier-next{margin:0;font-size:12.6px;font-weight:800;color:#EAF0FA;line-height:1.45;letter-spacing:-.01em}
+.sales-tier-next{margin:0;font-size:12.8px;font-weight:800;color:#EAF0FA;line-height:1.45;letter-spacing:-.01em}
 .sales-tier-next b{color:var(--tier-a);font-weight:900}
+.sales-tier-next .sales-tier-arrow{font-style:normal;font-weight:900;color:var(--tier-a);margin:0 7px;display:inline-block;font-family:var(--font-num)}
+.sales-tier-ends{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.4px;font-weight:800;color:#93A3BC;letter-spacing:-.01em}
+.sales-tier-ends b{color:#DCE6F5;font-weight:900}
+.sales-tier-ends .r,.sales-tier-ends .r b{color:var(--tier-a)}
 .sales-tier[data-manual="1"] .sales-tier-next b{color:#FFE7A8}
 .sales-tier-count{font-size:10.8px;font-weight:800;color:#93A3BC;white-space:nowrap}
 .sales-tier-count b{color:#DCE6F5;font-weight:900}
-.sales-tier-bar{margin-top:7px;height:9px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);overflow:hidden}
-.sales-tier-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tier-c),var(--tier-b) 45%,var(--tier-a));box-shadow:0 0 10px var(--tier-glow)}
+/* VIP 경험치 에너지바 — 16px 트랙 · 등급 그라데이션 · 유리 광택 · 흐르는 빛줄기 · 25/50/75% 눈금 */
+.sales-tier-energy{margin-top:9px;padding:9px 11px 8px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(8,12,24,.78),rgba(16,22,40,.62));border:1px solid rgba(255,255,255,.10)}
+.sales-tier-bar{position:relative;height:16px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,#070B16,#151F36);
+  border:1px solid var(--tier-line,rgba(255,255,255,.16));
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.06)}
+.sales-tier-bar::after{content:"";position:absolute;left:3px;right:3px;top:2px;height:5px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0))}
+.sales-tier-bar i{position:relative;display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--tier-c) 0%,var(--tier-b) 52%,var(--tier-a) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 12px var(--tier-glow);will-change:transform}
+.sales-tier-bar i::before{content:"";position:absolute;top:-3px;bottom:-3px;left:0;width:42%;border-radius:999px;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.52) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-170%) skewX(-14deg);animation:tmBarShine 2.6s linear infinite;will-change:transform}
+.sales-tier-bar i::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;border-radius:50%;pointer-events:none;
+  transform:translate(40%,-50%);background:radial-gradient(circle,#FFFFFF 0%,var(--tier-a) 42%,rgba(255,255,255,0) 72%);
+  box-shadow:0 0 10px var(--tier-glow);animation:tmCapPulse 1.7s ease-in-out infinite alternate;will-change:transform,opacity}
+.sales-tier-ticks{position:absolute;inset:0;pointer-events:none}
+.sales-tier-ticks b{position:absolute;top:3px;bottom:3px;width:1px;background:rgba(255,255,255,.20)}
+.sales-tier-tick0{left:0}
+.sales-tier-meter{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-top:7px}
+.sales-tier-prog{font-size:10.8px;font-weight:800;color:#9FB0CB;white-space:nowrap}
+.sales-tier-prog b{color:#EAF0FA;font-weight:900}
+.sales-tier-prog em{font-style:normal;font-weight:900;color:var(--tier-a)}
+.sales-tier-pct{font-family:var(--font-num);font-size:13px;font-weight:900;color:var(--tier-a);white-space:nowrap;letter-spacing:-.01em}
 .sales-tier-note{margin:7px 0 0;font-size:10.6px;line-height:1.55;color:#93A3BC}
+@keyframes tmMedalSpin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+@keyframes tmAura{0%{transform:scale(.86);opacity:.55}100%{transform:scale(1.12);opacity:1}}
+@keyframes tmSweep{0%{transform:translateX(-180%) skewX(-16deg)}55%,100%{transform:translateX(360%) skewX(-16deg)}}
+@keyframes tmSpark{0%,100%{opacity:0;transform:scale(.45)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes tmBarShine{0%{transform:translateX(-170%) skewX(-14deg)}100%{transform:translateX(320%) skewX(-14deg)}}
+@keyframes tmCapPulse{0%{transform:translate(40%,-50%) scale(.8);opacity:.65}100%{transform:translate(40%,-50%) scale(1.12);opacity:1}}
+/* 스크롤 중에는 모든 메달·광택 움직임을 멈춥니다 (스크롤 렉 0) */
+html.is-scrolling .sales-tier-medal .tm-medal-img,
+html.is-scrolling .sales-tier-medal::before,
+html.is-scrolling .sales-tier-medal .tm-sweep,
+html.is-scrolling .tm-spark,
+html.is-scrolling .mode-tier-ic .tm-mini-img,
+html.is-scrolling .mode-tier-ic::before,
+html.is-scrolling .sales-tier-bar i::before,
+html.is-scrolling .sales-tier-bar i::after{animation-play-state:paused!important}
 @media (max-width:420px){
   .sales-tier{padding:12px 12px;gap:10px}
   .sales-tier-badge{padding:6px 12px 6px 7px}
+  .sales-tier-medal{width:56px;height:56px}
   .sales-tier-lv b{font-size:14.5px}
   .sales-tier-next{font-size:12px}
+  .sales-tier-energy{padding:8px 9px 7px}
+  .sales-tier-prog{font-size:10px}
 }
-/* ---------- 2026-12-19 · 협력점 '내 적용 수수료 단가' 카드 — 협력점 화면(work-sales) 전용 ---------- */
+/* ---------- 2026-12-19 · 협력점 '내 적용 수수료 단가' — 1줄 아코디언(기본 접힘) · 협력점 화면(work-sales) 전용 ---------- */
 #salesMyFeeCard{display:none}
-body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margin-top:10px}
+body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margin-top:8px}
 #salesMyFeeCard[hidden]{display:none !important}
-.smf{position:relative;overflow:hidden;border-radius:16px;padding:13px 15px;border:1px solid rgba(255,255,255,.14);
+.smf-details{position:relative;border-radius:14px;border:1px solid rgba(255,255,255,.14);overflow:hidden;
   background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.02))}
-.smf::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 140px at 94% 0%,rgba(255,138,61,.16),transparent 72%)}
-.smf>*{position:relative}
-.smf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.smf-ico{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;
+.smf-details::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 140px at 94% 0%,rgba(255,138,61,.14),transparent 72%)}
+.smf-details>*{position:relative}
+.smf-sum{display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 13px;cursor:pointer;list-style:none;
+  font-size:12.6px;font-weight:900;color:#EAF0FA;letter-spacing:-.01em;user-select:none;-webkit-tap-highlight-color:transparent}
+.smf-sum::-webkit-details-marker{display:none}
+.smf-sum::marker{content:""}
+.smf-sum-ico{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none;
   background:linear-gradient(135deg,rgba(255,90,44,.35),rgba(255,180,60,.25));border:1px solid rgba(255,180,90,.45)}
-.smf-head b{display:block;font-family:var(--font-display);font-size:14.5px;font-weight:900;color:#fff;letter-spacing:-.02em}
-.smf-head small{display:block;margin-top:2px;font-size:10.6px;font-weight:800;color:#A9B8CF}
-.smf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
-.smf-row{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);min-width:0}
-.smf-row[data-smf-custom="1"]{background:linear-gradient(135deg,rgba(255,90,44,.16),rgba(255,180,60,.07));border-color:rgba(255,160,80,.42)}
-.smf-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
-.smf-name{font-size:11.2px;font-weight:900;color:#DCE6F5;letter-spacing:-.01em}
-.smf-val{font-family:var(--font-num);font-size:15px;font-weight:900;color:#fff;white-space:nowrap}
-.smf-val i{font-style:normal;font-family:var(--font-body);font-size:10.4px;font-weight:800;color:#93A3BC;margin-left:1px}
-.smf-val.is-off{font-family:var(--font-body);font-size:11.2px;font-weight:800;color:#93A3BC}
-.smf-sub{margin:4px 0 0;font-size:10.4px;line-height:1.5;font-weight:700;color:#93A3BC}
-.smf-tag{display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:999px;font-style:normal;font-size:9.4px;font-weight:900;color:#1A1408;
-  background:linear-gradient(135deg,#FFE4A6,#FF8A3D);white-space:nowrap;vertical-align:1px}
-.smf-note{margin:9px 0 0;font-size:10.4px;line-height:1.55;font-weight:700;color:#93A3BC}
+.smf-sum b{font-family:var(--font-display);font-size:13px;font-weight:900;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.smf-sum small{font-size:10.2px;font-weight:800;color:#93A3BC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.smf-sum-hint{margin-left:auto;flex:none;font-size:10.6px;font-weight:900;color:#FFB080}
+.smf-open-tx{display:none}
+.smf-details[open] .smf-open-tx{display:inline}
+.smf-details[open] .smf-closed-tx{display:none}
+.smf-chev{width:16px;height:16px;flex:none;transition:transform .18s}
+.smf-chev path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.smf-details[open] .smf-chev{transform:rotate(180deg)}
+.smf-details[open] .smf-sum{border-bottom:1px solid rgba(255,255,255,.09)}
+.smf-body{padding:8px 11px 10px}
+.smf-body>small{display:block;font-size:10.2px;font-weight:800;color:#A9B8CF;margin:0 2px 6px}
+.smf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.smf-row{padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);min-width:0}
+.smf-top{display:flex;align-items:baseline;justify-content:space-between;gap:2px 8px;flex-wrap:wrap}
+.smf-name{font-size:10.8px;font-weight:900;color:#DCE6F5;letter-spacing:-.01em}
+.smf-val{font-family:var(--font-num);font-size:13.6px;font-weight:900;color:#fff;white-space:nowrap}
+.smf-val i{font-style:normal;font-family:var(--font-body);font-size:9.8px;font-weight:800;color:#93A3BC;margin-left:1px}
+.smf-val.is-off{font-family:var(--font-body);font-size:10.4px;font-weight:800;color:#93A3BC}
+.smf-sub{margin:3px 0 0;font-size:9.8px;line-height:1.45;font-weight:700;color:#93A3BC}
 @media (max-width:560px){.smf-grid{grid-template-columns:1fr}}
-@media (max-width:420px){.smf{padding:12px 12px}}
 
 
 /* 관리자 탭바 — 모바일에서 두 줄로 접혀 잘리지 않게 */
@@ -7841,6 +7932,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   <div class="mode-bar" id="modeBar" hidden>
     <div class="wrap mode-bar-in">
       <span class="mode-tag"><span class="dot" aria-hidden="true"></span><span id="modeBarLabel">온라인</span><span class="who-role" id="modeBarRole"></span></span>
+      <!-- 2026-12-19 · 협력점 전용 등급 배지 (상호 옆) — renderModeTierBadge()가 채움. 마스터 계정에서는 숨김 -->
+      <span class="mode-tier" id="modeBarTier" hidden></span>
       <span class="mode-bar-note" id="modeBarNote">지원금·선납권 참고가 표시됩니다.</span>
       <button type="button" class="mode-exit" id="modeExit" data-mode-exit>고객 화면으로 돌아가기</button>
     </div>
@@ -8489,8 +8582,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <div class="q-block" id="skStbBlock">
               <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
-                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD3 · OTT 불가 · 기본 포함</button>
-                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">UHD4 · OTT 가능 · +1,100원/실</button>
+                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD · OTT 불가 · 기본 포함</button>
+                <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">Smart 3 · OTT 가능 · +1,100원/실</button>
               </div>
             </div>
 
@@ -8621,7 +8714,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             </div>
 
             <div class="q-block">
-              <div class="q-label">기업전화 <span class="hint">3년 약정 · 520S 단말 무상</span><span class="vat-chip">금액 VAT 별도</span></div>
+              <div class="q-label">기업전화 <span class="hint">3년 약정 · IP-520S 단말 무상</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="pick-list" role="group" aria-label="기업전화 상품과 수량" id="phoneList"></div>
               <div class="pick-foot">
                 <span class="pick-sum" id="phoneSum">전화 선택 없음</span>
@@ -12347,7 +12440,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           { name: "B tv 스탠다드 (234ch)", note: "드라마·예능·스포츠 · 2대째부터 50%", main: 12000, sub: 6000 },
           { name: "B tv All (254ch)", note: "전 채널 · 2대째부터 50%", main: 15000, sub: 7500 }
         ],
-        stb: 4000, stbName: "Smart 3 셋탑",
+        stb: 4000, stbName: "Smart 3 셋톱박스",
         phone: [
           { name: "인터넷전화 기본형", note: "인터넷 결합 시 월 1,100원 (단독 2,200)", price: 1000 },
           { name: "(신) 기본형", note: "기업 070 착신전환·CID 포함", price: 3000 },
@@ -12369,7 +12462,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         /* 2026-12-15 · KT 소상공인 TV·전화·옵션·설치비 (공식 요금표 · 계산기 저장값은 부가세 별도)
            · TV  : 지니TV Biz 인터넷 결합 3년 (베이직 12,100 · 라이트 13,200 · 에센스 16,500 / 부가세 포함)
                    2대째부터 복수단말 50% (7,370 · 7,920 · 10,120)
-           · 셋탑: 지니TV 셋톱 UHD 3,300 (일반형 2,200) · 전화: 매장전화 기본형 2,200 · 센트릭스 3,300
+           · 셋탑: 지니TV 셋톱박스 UHD 3,300 (일반형 2,200) · 전화: 매장전화 기본형 2,200 · 센트릭스 3,300
            · CCTV: GiGAeyes i-view 13,200(1대) · 2대째부터 +11,000 (2대 24,200 · 3대 35,200 · 4대 46,200)
            · 설치: 인터넷 36,000 / 인터넷+TV 56,200(인터넷 32,000 + 기본 셋톱 24,200) / 추가 회선 20,000(2번째 -16,000) / 추가 TV(2번째 셋톱부터) 15,400 / 전화 11,000 */
         tv: [
@@ -12377,7 +12470,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           { name: "지니TV Biz 라이트 (240ch)", note: "인터넷 결합 3년 · 2대째 7,920원", main: 12000, sub: 7200 },
           { name: "지니TV Biz 에센스 (266ch)", note: "인터넷 결합 3년 · 2대째 10,120원", main: 15000, sub: 9200 }
         ],
-        stb: 3000, stbName: "지니TV 셋톱 UHD",
+        stb: 3000, stbName: "지니TV 셋톱박스 UHD",
         phone: [
           { name: "매장전화 기본형", note: "인터넷 결합 · 3년 약정", price: 2000 },
           { name: "센트릭스 (구내교환)", note: "02·070 구내 교환 · 설치 11,000원", price: 3000 }
@@ -12507,9 +12600,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
          부 추가대 = 부 채널요금 + UHD4 셋탑 4,000 → 실속 11,000 · 기본 11,500 · 프리미엄 12,500 (VAT 별도) */
       tv: [
         { name: "사용 안 함", note: "TV 없이 인터넷만 사용", main: 0, sub: 0, off: true },
-        { name: "기업 IPTV 실속형 (217ch)", note: "217ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 12000, sub: 7000 },
-        { name: "기업 IPTV 기본형 (211ch)", note: "211ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 13000, sub: 7500 },
-        { name: "기업 IPTV 프리미엄 (254ch)", note: "넷플릭스 가능 · UHD4 셋탑 대당 4,400원 별도", main: 15000, sub: 8500 },
+        { name: "기업 IPTV 실속형 (210ch)", note: "210ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 12000, sub: 7000 },
+        { name: "기업 IPTV 기본형 (220ch)", note: "220ch 채널료 · UHD4 셋탑 대당 4,400원 별도", main: 13000, sub: 7500 },
+        { name: "기업 IPTV 프리미엄 (250ch)", note: "넷플릭스 가능 · UHD4 셋탑 대당 4,400원 별도", main: 15000, sub: 8500 },
         { name: "기업 IPTV 단체형 (8회선↑)", note: "최소 8회선 · 인터넷 1:8 · 공유기 별도", main: 7000, sub: 7000 }
       ],
       phone: [
@@ -12518,10 +12611,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
            2026-12-15 사용자 요청 "자유통화들을 ai부터 아래로 나열해줘" → 이어서
            "자유를 6543으로하자" — AI전화 바로 아래에 자유통화6 → 4 → 3 내림차순으로
            이어지게 정렬했습니다 (일반형·센트릭스·IPPBX는 그 아래). */
-        { name: "AI전화 (520s)", note: "무료통화 50분 · 단말 무상", price: 7000 },
-        { name: "자유통화6 (520s)", note: "무료통화 100분 · 단말 무상", price: 8000 },
-        { name: "자유통화4 (520s)", note: "무료통화 50분 · 단말 무상", price: 6000 },
-        { name: "자유통화3 (520s)", note: "무료통화 25분 · 단말 무상", price: 5000 },
+        { name: "U+AI전화 (IP-520S)", note: "무료통화 50분 · 단말 무상", price: 7000 },
+        { name: "자유통화 6 (IP-520S)", note: "무료통화 100분 · 단말 무상", price: 8000 },
+        { name: "자유통화 4 (IP-520S)", note: "무료통화 50분 · 단말 무상", price: 6000 },
+        { name: "자유통화 3 (IP-520S)", note: "무료통화 25분 · 단말 무상", price: 5000 },
         /* 2026-12-15 · 070 일반형 2,000원(VAT 별도) → 2,200원 포함 (공식 소상공인 요금표 · VAT 포함 2,200) */
         { name: "일반형 (070)", note: "신규 070 인터넷전화 1회선 · 3년 약정", price: 2000 },
         { name: "고급형 센트릭스", note: "02·070 구내 교환 기능", price: 3000 },
@@ -12580,6 +12673,29 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         install: "1회성 설치비 213,400원 고객부담 (15실 기준)",
         note: "500M·라이트·HD 셋탑 3년 약정. 20실 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
         prepay: [1100, 2200, 3300, 4400],
+        prepayNote: "",
+        sohoInstall: "",
+        sohoSupport: ""
+      },
+      /* 2026-12-19 · KT스카이라이프 · LG헬로비전 기본 수수료(실당) — 3년 약정만 · 세대수 칸 없음(기본 기준 15실 참고) */
+      sky: {
+        cash: 0, voucher: 0, base: 15, commission: 0,
+        commissionNote: "",
+        payout: "추후 확인 (본사 문의)",
+        install: "인터넷 20,000원/회선 + TV 10,000원/대 (부가세 포함)",
+        note: "KT 회선 기반 · sky 베이직(196채널) · 3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
+        prepay: [],
+        prepayNote: "",
+        sohoInstall: "",
+        sohoSupport: ""
+      },
+      hello: {
+        cash: 0, voucher: 0, base: 15, commission: 0,
+        commissionNote: "",
+        payout: "추후 확인 (본사 문의)",
+        install: "무료 (설치비 없음)",
+        note: "케이블 방식 · 헬로tv UHD 뉴베이직(247~248채널) · 3년·4년 동일 단가 · 6실당 1회선 · 설치 가능 권역 확인 필요",
+        prepay: [],
         prepayNote: "",
         sohoInstall: "",
         sohoSupport: ""
@@ -16341,6 +16457,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function renderModeBarWho() {
     if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(MODE);
     if ($("modeBarRole")) $("modeBarRole").textContent = modeBarRoleText(MODE);
+    try { renderModeTierBadge(); } catch (eMT0) {}
   }
 
   function setMode(m) {
@@ -16390,6 +16507,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("modeBar")) $("modeBar").hidden = !(staff || agency);
     if ($("modeBarLabel")) $("modeBarLabel").textContent = modeBarWhoLabel(m);
     if ($("modeBarRole")) $("modeBarRole").textContent = modeBarRoleText(m);
+    try { renderModeTierBadge(); } catch (eMT1) {}
     if ($("modeBarNote")) $("modeBarNote").textContent = (m === "admin"
       ? (isSettleScope()
         ? "본사 정산 계정입니다. 접수·정산·파트너 정산·협력점 관리·약정만료·요금표·자료실까지 본사 실무가 열려 있습니다. 직원 권한 관리·화면 전환·운영 설정은 마스터 코드 전용입니다."
@@ -16515,60 +16633,97 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   /* ============================================================
-     2026-12-19 · 협력점 계급(등급) 제도 — 개통 건수 자동 등급 + 본사 수동 지정
-     · 자동 등급: 일반(브론즈) 0~4건 / 실버 5~14건 / 골드 15~29건 / VIP 30건 이상
+     2026-12-19 · 협력점 계급(등급) 제도 — 개통 건수 자동 등급 + 본사 수동 지정 (5단계)
+     · 자동 등급: 브론즈 0~9건 / 실버 10~19건 / 골드 20~49건 / 플래티넘 50~99건 / 다이아 100건 이상
+       (사용자 확정 목표: 브론즈→실버 10건 · 실버→골드 20건 · 골드→플래티넘 50건 · 플래티넘→다이아 100건)
      · 개통 건수는 협력점 대시보드 KPI '개통완료'와 같은 로직(status === "opened")으로 셉니다
-     · 본사가 수동으로 지정한 등급(sales_partners.tier: auto|bronze|silver|gold|vip)이 있으면 우선 적용
+     · 본사가 수동으로 지정한 등급(sales_partners.tier: auto|bronze|silver|gold|platinum|diamond)이 있으면 우선 적용
+     · 옛 4단계 DB 값 tier='vip' 는 다이아(diamond)로 호환 매핑합니다
      ============================================================ */
   var TIER_META = {
-    bronze: { key: "bronze", label: "일반(브론즈)", min: 0, next: "silver" },
-    silver: { key: "silver", label: "실버", min: 5, next: "gold" },
-    gold:   { key: "gold", label: "골드", min: 15, next: "vip" },
-    vip:    { key: "vip", label: "VIP", min: 30, next: "" }
+    bronze:   { key: "bronze",   label: "브론즈",   min: 0,   next: "silver",   emoji: "🥉" },
+    silver:   { key: "silver",   label: "실버",     min: 10,  next: "gold",     emoji: "🥈" },
+    gold:     { key: "gold",     label: "골드",     min: 20,  next: "platinum", emoji: "🥇" },
+    platinum: { key: "platinum", label: "플래티넘", min: 50,  next: "diamond",  emoji: "💠" },
+    diamond:  { key: "diamond",  label: "다이아",   min: 100, next: "",         emoji: "💎" }
   };
+  var TIER_ORDER = ["bronze", "silver", "gold", "platinum", "diamond"];
   function normalizeTier(v) {
     var t = String(v == null ? "" : v).trim().toLowerCase();
     if (t === "auto") return "auto";
-    return (t === "bronze" || t === "silver" || t === "gold" || t === "vip") ? t : "auto";
+    if (t === "vip") return "diamond"; /* 옛 4단계 VIP → 다이아 호환 매핑 */
+    return TIER_META[t] ? t : "auto";
   }
   function tierFromCount(n) {
     n = Math.max(0, Math.floor(num(n) || 0));
-    if (n >= 30) return "vip";
-    if (n >= 15) return "gold";
-    if (n >= 5) return "silver";
+    if (n >= 100) return "diamond";
+    if (n >= 50) return "platinum";
+    if (n >= 20) return "gold";
+    if (n >= 10) return "silver";
     return "bronze";
   }
-  function tierIconSvg(key) {
-    if (key === "vip") {
-      return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.2 7.4 11.6 12 4l4.6 7.6L21 8.2 19.2 18H4.8z" fill="currentColor"/><rect x="4.8" y="19" width="14.4" height="1.9" rx=".95" fill="currentColor"/></svg>';
-    }
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2 19.6 5v6c0 4.9-3.3 8.2-7.6 10.8C7.7 19.2 4.4 15.9 4.4 11V5z" fill="rgba(255,255,255,.30)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m12 6.8 1.5 3.1 3.4.5-2.5 2.4.6 3.4L12 14.6l-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="currentColor"/></svg>';
+  /* 5단계 3D 메탈·보석 메달 이미지 — assets/medal-{bronze,silver,gold,platinum,diamond}.webp (280×280 경량 WebP)
+     · 승인 시안(downloads/medal-1-bronze.png ~ medal-5-diamond.png)을 280px WebP(quality 84)로 변환
+     · #salesTierCard 대형 메달: 3D 회전 + 뒤 아우라 + 대각선 빛 스윕(+플래티넘·다이아 스파클) */
+  function tierMedalImg(key, cls) {
+    var k = TIER_META[key] ? key : "bronze";
+    return '<img class="' + (cls || "tm-medal-img") + '" src="assets/medal-' + k + '.webp" alt="" width="280" height="280" decoding="async" draggable="false">';
+  }
+  function tierMedalCardHtml(key) {
+    var k = TIER_META[key] ? key : "bronze";
+    var sparks = (k === "platinum" || k === "diamond")
+      ? '<span class="tm-spark tm-s1"></span><span class="tm-spark tm-s2"></span><span class="tm-spark tm-s3"></span>' : "";
+    return tierMedalImg(k, "tm-medal-img") +
+      '<span class="tm-clip" aria-hidden="true"><span class="tm-sweep"></span></span>' + sparks;
   }
   /* 협력점 대시보드의 '개통완료' KPI 와 같은 모집단(mySalesLeads) · 같은 조건(status === "opened") */
-  function salesOpenedCount() {
-    var mine = (typeof mySalesLeads === "function") ? mySalesLeads() : [];
-    return mine.filter(function (l) { return l && l.status === "opened"; }).length;
+  /* 2026-12-19 · 사용자 확정 1:3 비율 — 등급 점수는 개통완료 건으로 계산합니다
+     · 다회선(일반·기업 다회선 · 재약정 포함 다회선) 1건 = 3점
+     · 소호(소호·오피스넷 등 단품/소호) 1건 = 1점
+     · 총점 = 다회선 개통수 × 3 + 소호 개통수 × 1   (점수 구간: 0/10/20/50/100) */
+  function salesLeadIsSoho(l) {
+    if (!l) return false;
+    var pg = String(l.productGroup || "").toLowerCase();
+    if (pg === "soho" || pg === "biz" || pg === "office") return true;
+    if (pg === "multi" || pg === "renew") return false;
+    var k = String(l.kind || l.type || "").toLowerCase();
+    if (k === "soho" || k === "biz" || k === "office") return true;
+    if (k === "multi" || k === "renew") return false;
+    var d = String(l.detail || "") + " " + String(l.quoteSummary || "");
+    if (/다회선/.test(d)) return false;
+    return /오피스넷|소호|기업 ?단품|사무실|공장|매장|상가/.test(d);
   }
-  /* 협력점 한 곳의 개통완료 건수 — 본사 [협력점·파트너] 카드용 (이름·코드·서버 ref 로 대조) */
-  function partnerOpenedCount(p) {
-    if (!p) return 0;
+  function tierScoreOf(leads) {
+    var multi = 0, soho = 0;
+    (leads || []).forEach(function (l) {
+      if (!l || l.status !== "opened") return;
+      if (salesLeadIsSoho(l)) soho++; else multi++;
+    });
+    return { multi: multi, soho: soho, count: multi + soho, score: multi * 3 + soho };
+  }
+  function salesOpenedStats() {
+    return tierScoreOf((typeof mySalesLeads === "function") ? mySalesLeads() : []);
+  }
+  function salesOpenedCount() { return salesOpenedStats().count; }
+  /* 협력점 한 곳의 개통완료 집계 — 본사 [협력점·파트너] 카드용 (이름·코드·서버 ref 로 대조) */
+  function partnerOpenedList(p) {
+    if (!p) return [];
     var code = String(p.code || "").trim();
     var name = String(p.name || "").trim();
     var dbId = String(p.dbId || "").trim();
     var pid = String(p.id || "").trim();
-    var n = 0;
     var list = (typeof LEADS !== "undefined" && LEADS) ? LEADS : [];
-    list.forEach(function (l) {
-      if (!l || l.status !== "opened") return;
-      var hit = false;
-      if (code && String(l.agentCode || "").trim() === code) hit = true;
-      else if (name && String(l.agentName || "").trim() === name) hit = true;
-      else if (dbId && String(l.partnerRef || "") === dbId) hit = true;
-      else if (pid && String(l.agentId || "") === pid) hit = true;
-      if (hit) n++;
+    return list.filter(function (l) {
+      if (!l || l.status !== "opened") return false;
+      if (code && String(l.agentCode || "").trim() === code) return true;
+      if (name && String(l.agentName || "").trim() === name) return true;
+      if (dbId && String(l.partnerRef || "") === dbId) return true;
+      if (pid && String(l.agentId || "") === pid) return true;
+      return false;
     });
-    return n;
   }
+  function partnerOpenedStats(p) { return tierScoreOf(partnerOpenedList(p)); }
+  function partnerOpenedCount(p) { return partnerOpenedStats(p).count; }
   /* 지금 협력점 화면에 '협력점 한 곳'이 있는지 — 마스터 전체 보기에서는 등급 카드를 숨깁니다 */
   function salesTierHasRep() {
     if (ACTIVE_REP) return true;
@@ -16590,25 +16745,52 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return "auto";
   }
   function salesTierInfo() {
-    var count = salesOpenedCount();
-    var autoKey = tierFromCount(count);
+    var stats = salesOpenedStats();
+    var score = stats.score;                    /* 다회선×3 + 소호×1 */
+    var autoKey = tierFromCount(score);
     var manual = salesTierManual();
     var key = (manual !== "auto") ? manual : autoKey;
     var meta = TIER_META[key] || TIER_META.bronze;
     var nextKey = meta.next || "";
     var nextMeta = nextKey ? TIER_META[nextKey] : null;
     var out = {
-      count: count, auto: autoKey, autoLabel: TIER_META[autoKey].label,
+      count: stats.count, multi: stats.multi, soho: stats.soho, score: score,
+      auto: autoKey, autoLabel: TIER_META[autoKey].label,
       manual: manual, tier: key, label: meta.label, isManual: manual !== "auto",
       next: nextKey, nextLabel: nextMeta ? nextMeta.label : "",
+      target: nextMeta ? nextMeta.min : meta.min,
       remaining: 0, pct: 100
     };
     if (nextMeta) {
-      out.remaining = Math.max(0, nextMeta.min - count);
+      out.remaining = Math.max(0, nextMeta.min - score);
       var span = Math.max(1, nextMeta.min - meta.min);
-      out.pct = Math.max(0, Math.min(100, Math.round(((count - meta.min) / span) * 100)));
+      out.pct = Math.max(0, Math.min(100, Math.round(((score - meta.min) / span) * 100)));
     }
     return out;
+  }
+  /* 상단 '온라인 · 상호' 옆 전용 등급 배지 — 협력점 화면(sales) + 실제 협력점 세션일 때만. 마스터·고객·파트너·본사 0건 */
+  function renderModeTierBadge() {
+    var el = $("modeBarTier");
+    if (!el) return false;
+    var show = false, info = null;
+    try {
+      show = (MODE === "sales") && !(typeof HSDB !== "undefined" && HSDB && HSDB.master) && (typeof salesTierHasRep === "function") && salesTierHasRep();
+      if (show) info = salesTierInfo();
+    } catch (e) { show = false; }
+    if (!show || !info || !TIER_META[info.tier]) {
+      el.hidden = true;
+      el.innerHTML = "";
+      el.removeAttribute("data-tier");
+      el.removeAttribute("aria-label");
+      return false;
+    }
+    var meta = TIER_META[info.tier];
+    el.setAttribute("data-tier", info.tier);
+    el.setAttribute("aria-label", "협력점 등급 " + meta.label);
+    el.innerHTML = '<span class="mode-tier-ic" aria-hidden="true">' + tierMedalImg(info.tier, "tm-mini-img") + '</span>' +
+      '<span class="mode-tier-tx">' + esc(meta.label) + '</span>';
+    el.hidden = false;
+    return true;
   }
   function renderSalesTierCard() {
     var card = $("salesTierCard");
@@ -16617,40 +16799,49 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (typeof MODE !== "string" || MODE !== "sales" || !salesTierHasRep()) {
       card.hidden = true;
       card.innerHTML = "";
+      try { renderModeTierBadge(); } catch (eB0) {}
       return false;
     }
     var info = salesTierInfo();
     var meta = TIER_META[info.tier];
     var badge = '<span class="sales-tier-badge">' +
-      '<span class="sales-tier-ic">' + tierIconSvg(info.tier) + '</span>' +
+      '<span class="sales-tier-medal" aria-hidden="true">' + tierMedalCardHtml(info.tier) + '</span>' +
       '<span class="sales-tier-lv"><small>현재 등급</small><b>' + esc(meta.label) + '</b></span></span>';
-    var countTag = '<span class="sales-tier-count">개통완료 <b>' + fmt(info.count) + '건</b></span>';
-    var top, bar = "";
+    /* 2026-12-19 사용자 지시 — 카드에는 숫자(점수·건수·%)를 표시하지 않고, 등급 이름과 에너지바만 보여 줍니다 */
+    var top, ends;
     if (info.isManual) {
-      top = '<div class="sales-tier-top"><p class="sales-tier-next"><b>본사 특별 지정 등급</b> · 우수 협력점 우대 적용</p>' + countTag + '</div>';
-    } else if (info.tier === "vip") {
-      top = '<div class="sales-tier-top"><p class="sales-tier-next"><b>최고 등급 VIP 달성</b> · 우선 단가·시책 적용 대상</p>' + countTag + '</div>';
-      bar = '<div class="sales-tier-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div>';
+      top = '<div class="sales-tier-top"><p class="sales-tier-next">본사 <b>특별 지정 등급</b></p></div>';
+      ends = '<div class="sales-tier-ends"><span>지정 등급</span><span class="r">우수 협력점 우대</span></div>';
+    } else if (info.tier === "diamond") {
+      top = '<div class="sales-tier-top"><p class="sales-tier-next"><b>다이아</b> · 최고 등급 달성</p></div>';
+      ends = '<div class="sales-tier-ends"><span>최고 등급</span><span class="r">다이아</span></div>';
     } else {
-      top = '<div class="sales-tier-top"><p class="sales-tier-next">다음 등급 <b>' + esc(info.nextLabel) + '</b>까지 앞으로 <b>' + fmt(info.remaining) + '건</b>!</p>' + countTag + '</div>';
-      bar = '<div class="sales-tier-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + info.pct + '"><i style="width:' + info.pct + '%"></i></div>';
+      top = '<div class="sales-tier-top"><p class="sales-tier-next"><b>' + esc(info.label) + '</b><i class="sales-tier-arrow" aria-hidden="true">→</i><b>' + esc(info.nextLabel) + '</b></p></div>';
+      ends = '<div class="sales-tier-ends"><span>현재 등급 <b>' + esc(info.label) + '</b></span><span class="r">다음 등급 <b>' + esc(info.nextLabel) + '</b></span></div>';
     }
-    var note = '<p class="sales-tier-note">거래량이 늘어 등급이 오르면 본사 개별 단가·특별 시책 우대 대상이 됩니다.</p>';
+    var pct = Math.max(0, Math.min(100, num(info.pct)));
+    var bar = '<div class="sales-tier-energy">' +
+        '<div class="sales-tier-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="등급 에너지바">' +
+          '<i style="width:' + pct + '%"></i>' +
+          '<span class="sales-tier-ticks" aria-hidden="true"><b class="sales-tier-tick0" style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></span>' +
+        '</div>' + ends +
+      '</div>';
+    var note = '<p class="sales-tier-note">등급이 오를수록 본사 특별 시책·프로모션 우선 대상이 됩니다.</p>';
     card.innerHTML = '<div class="sales-tier" data-tier="' + info.tier + '" data-manual="' + (info.isManual ? "1" : "0") + '" role="group" aria-label="현재 협력점 등급 ' + esc(meta.label) + '">' +
       badge + '<div class="sales-tier-body">' + top + bar + note + '</div></div>';
     card.hidden = false;
+    try { renderModeTierBadge(); } catch (eB1) {}
     return true;
   }
   /* ---------- 2026-12-19 · 협력점 '내 적용 수수료 단가' 카드 (협력점 화면 전용) ----------
      · 개별 단가(effFeeOf: 협력점 개별 단가 우선, 없으면 본사 공통 단가)를 한눈에
      · 고객·파트너·본사 화면 무출력 (CSS + JS 이중 격리) */
   function myFeeRowHtml(opt) {
-    var tag = opt.custom ? ' <em class="smf-tag">🎯 개별 우대</em>' : "";
     var val = (opt.val == null)
       ? '<span class="smf-val is-off">' + esc(opt.offText || "추후 확인") + "</span>"
       : '<span class="smf-val">' + esc(opt.val) + "<i>" + esc(opt.unit || "") + "</i></span>";
     return '<div class="smf-row" data-smf="' + esc(opt.key) + '" data-smf-custom="' + (opt.custom ? "1" : "0") + '">' +
-      '<div class="smf-top"><span class="smf-name">' + esc(opt.name) + tag + '</span>' + val + '</div>' +
+      '<div class="smf-top"><span class="smf-name">' + esc(opt.name) + '</span>' + val + '</div>' +
       (opt.sub ? '<p class="smf-sub">' + esc(opt.sub) + '</p>' : "") +
     '</div>';
   }
@@ -16661,7 +16852,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (typeof MODE !== "string" || MODE !== "sales") { card.hidden = true; card.innerHTML = ""; return false; }
     var lg = (CONFIG.sales && CONFIG.sales.lg) || {};
     var eLg = effFeeOf("lg"), eKt = effFeeOf("kt"), eSk = effFeeOf("sk"), eSo = effFeeOf("soho");
+    var eSky = effFeeOf("sky"), eHello = effFeeOf("hello");
     var lgPer = num(eLg.per), ktPer = num(eKt.per), skPer = num(eSk.per), soPer = num(eSo.per);
+    var skyPer = num(eSky.per), helloPer = num(eHello.per);
     var bAdd = num(lg.commissionBasicAdd), fAdd = num(lg.commission5yrAdd), biz = num(lg.bizCommission);
     var rows = [];
     rows.push(myFeeRowHtml({
@@ -16686,17 +16879,35 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       sub: skPer > 0 ? "3년 약정 · 부가세 별도" : ""
     }));
     rows.push(myFeeRowHtml({
+      key: "sky", name: "KT스카이라이프 다회선", custom: !!eSky.custom,
+      val: skyPer > 0 ? won(skyPer) : null, unit: "/실", offText: "추후 확인 (본사 문의)",
+      sub: skyPer > 0 ? "3년 약정 · 부가세 별도" : ""
+    }));
+    rows.push(myFeeRowHtml({
+      key: "hello", name: "LG헬로비전 다회선", custom: !!eHello.custom,
+      val: helloPer > 0 ? won(helloPer) : null, unit: "/실", offText: "추후 확인 (본사 문의)",
+      sub: helloPer > 0 ? "3년 약정 · 부가세 별도" : ""
+    }));
+    rows.push(myFeeRowHtml({
       key: "soho", name: "소호·기업 오피스넷", custom: !!eSo.custom,
       val: soPer > 0 ? won(soPer) : null, unit: "/건", offText: "미정 (추후 본사 입력)",
       sub: soPer > 0 ? "건당 수수료 · 부가세 별도" : ""
     }));
-    card.innerHTML = '<div class="smf" role="group" aria-label="내 적용 수수료 단가">' +
-      '<div class="smf-head"><span class="smf-ico" aria-hidden="true">💰</span><div>' +
-        '<b>내 적용 수수료 단가</b><small>지금 내 계정에 적용 중 · 모두 부가세 별도 (VAT 별도)</small>' +
-      '</div></div>' +
-      '<div class="smf-grid">' + rows.join("") + '</div>' +
-      '<p class="smf-note">🎯 개별 우대 = 본사가 우리 업체에 따로 정한 단가 · 표시가 없으면 본사 기본 수수료가 적용됩니다.</p>' +
-    '</div>';
+    /* 2026-12-19 사용자 지시 — 평소엔 1줄(약 46px)로 접혀 있는 아코디언, 눌러야 펼쳐지는 콤팩트 목록 */
+    var wasOpen = !!card.querySelector("details.smf-details[open]");
+    card.innerHTML = '<details class="smf-details"' + (wasOpen ? " open" : "") + '>' +
+      '<summary class="smf-sum" aria-label="내 적용 수수료 단가 펼쳐 보기">' +
+        '<span class="smf-sum-ico" aria-hidden="true">💰</span>' +
+        '<b>내 적용 수수료 단가</b>' +
+        '<small>부가세 별도 (VAT 별도)</small>' +
+        '<span class="smf-sum-hint"><span class="smf-closed-tx">보기</span><span class="smf-open-tx">접기</span></span>' +
+        '<svg class="smf-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</summary>' +
+      '<div class="smf-body" role="group" aria-label="내 적용 수수료 단가">' +
+        '<small>지금 내 계정에 적용 중 · 모두 부가세 별도 (VAT 별도)</small>' +
+        '<div class="smf-grid">' + rows.join("") + '</div>' +
+      '</div>' +
+    '</details>';
     card.hidden = false;
     return true;
   }
@@ -16711,17 +16922,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function partnerTierRowHtml(p) {
     if (!p) return "";
     var id = esc(p.id);
-    var cnt = partnerOpenedCount(p);
-    var autoKey = tierFromCount(cnt);
+    var pst = partnerOpenedStats(p);
+    var cnt = pst.count;
+    var autoKey = tierFromCount(pst.score);
     var cur = normalizeTier(p.tier);
     var showKey = (cur === "auto") ? autoKey : cur;
     var meta = TIER_META[showKey];
     var can = partnerTierCanEdit();
-    var opts = [["auto", "자동(개통 건수)"], ["bronze", "브론즈"], ["silver", "실버"], ["gold", "골드"], ["vip", "VIP"]];
+    var opts = [["auto", "자동(개통 건수)"], ["bronze", "브론즈"], ["silver", "실버"], ["gold", "골드"], ["platinum", "플래티넘"], ["diamond", "다이아"]];
     return '<div class="ptier" data-ptier="' + id + '">' +
       '<div class="ptier-head">' +
-        '<span class="ptier-badge" data-tier="' + showKey + '">' + tierIconSvg(showKey) + '<span>' + esc(meta.label) + (cur !== "auto" ? " · 본사 지정" : "") + '</span></span>' +
-        '<span class="ptier-stat">개통완료 <b>' + fmt(cnt) + '건</b> · 자동 산정 <b>' + esc(TIER_META[autoKey].label) + '</b></span>' +
+        '<span class="ptier-badge" data-tier="' + showKey + '">' + tierMedalImg(showKey, "tm-mini-img") + '<span>' + esc(meta.label) + (cur !== "auto" ? " · 본사 지정" : "") + '</span></span>' +
+        '<span class="ptier-stat">개통완료 <b>' + fmt(cnt) + '건</b> · <b>' + fmt(pst.score) + '점</b> <span class="emit">(다회선 ' + fmt(pst.multi) + '×3+소호 ' + fmt(pst.soho) + '×1)</span> · 자동 산정 <b>' + esc(TIER_META[autoKey].label) + '</b></span>' +
       '</div>' +
       '<div class="ptier-edit">' +
         '<label><span>등급 설정</span><select data-p-tier-select data-p-id="' + id + '"' + (can ? "" : " disabled") + '>' +
@@ -16745,9 +16957,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { renderSalesMyFeeCard(); } catch (e3m) {}
     var server = "local";
     try { server = pushPartnerTier(p); } catch (e4) { server = "local"; }
-    var showKey = (next === "auto") ? tierFromCount(partnerOpenedCount(p)) : next;
+    var showKey = (next === "auto") ? tierFromCount(partnerOpenedStats(p).score) : next;
     var msg = (next === "auto")
-      ? p.name + " 등급을 자동(개통 건수 기준)으로 되돌렸습니다 · 지금 " + TIER_META[showKey].label
+      ? p.name + " 등급을 자동(다회선×3+소호×1 점수 기준)으로 되돌렸습니다 · 지금 " + TIER_META[showKey].label
       : p.name + " 협력점을 " + TIER_META[next].label + " 등급으로 지정했습니다";
     if (server === "queued") msg += " · 서버 반영 중";
     else if (server === "nosession") msg += " · 이 기기에만 저장했습니다. 본사 로그인 후 [등급 저장]을 누르면 서버에도 반영됩니다";
@@ -18122,7 +18334,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     premium: "프리미엄"
   };
   var LG_GRADE_LABEL = { value: "실속형", basic: "기본형", premium: "프리미엄" };
-  var SK_GRADE_LABEL = { value: "스탠다드", basic: "", premium: "All" };
+  var SK_GRADE_LABEL = { value: "스탠다드", basic: "스탠다드", premium: "All" };
   var CARRIER_NAME = { lg: "LG U+", sk: "SK브로드밴드", kt: "KT" };
 
   /* LG U+ 다회선 상품 구분
@@ -18432,7 +18644,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (MULTI.speed !== "500M") skNotes.push("SK 다회선은 500M 단일 단가로 산정");
     skNotes.push("TV " + fmt(num(skPair[0])) + "원/실 (VAT 별도) · 최초 TV 추가금 " + fmt(num(C.sk.tvAddFlat)) + "원 사업장 월 1회 (VAT 별도)");
     skNotes.push("설치비 17,600원/실 (1회성 · VAT 포함)");
-    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 UHD4 · OTT 가능 (조건 상담)" : "셋탑 UHD3 · OTT 불가 · 공유기 기본 포함");
+    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 Smart 3 · OTT 가능 · 실당 +1,100원 (VAT 포함)" : "셋탑 UHD · OTT 불가 · 기본 포함");
     if (skBlocked) skNotes.push("원룸은 20실 이상 가입 불가 (18실까지 · 19실 접수 여부 확인)");
     else if (skCheck) skNotes.push("원룸 19실 — 접수 가능 여부 확인 필요");
     res.push({
@@ -18443,7 +18655,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       install: n * num(C.sk.install.perLine) + num(C.sk.install.base),
       blocked: skBlocked,
       check: skCheck,
-      parts: "인터넷 " + L + "회선 · TV " + (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "UHD4" : "UHD3") + " " + n + "대 · 공유기 포함",
+      parts: "인터넷 " + L + "회선 · TV " + (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "Smart 3" : "UHD") + " " + n + "대 · 공유기 포함",
       notes: skNotes
     });
 
@@ -18454,7 +18666,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       num(kt.tvMain) * L + (bulk ? num(kt.tvAddBulk) : num(kt.tvAdd)) * (n - L) +
       num(kt.stbMain) * L + (bulk ? num(kt.stbAddBulk) : num(kt.stbAdd)) * (n - L) +
       num(kt.wifi) * n;
-    var ktNotes = ["500M·라이트·셋탑(HD) 기준 · 3년 약정",
+    var ktNotes = ["500M·지니TV Biz 라이트·지니TV 셋톱박스 UHD 기준 · 3년 약정",
       bulk ? "20실 이상 공동청약 10% 할인 반영" : "20실 이상이면 추가 TV·셋탑 10% 할인"];
     if (MULTI.speed !== "500M") ktNotes.push("선택 속도와 무관하게 500M 기준");
     ktNotes.push("Wi-Fi 실당 " + fmt(num(kt.wifi)) + "원 (VAT 별도)");
@@ -18466,7 +18678,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       monthly: Math.round(ktSupply * 1.1),
       install: Math.round((num(kt.install.inet) + Math.max(0, L - 1) * num(kt.install.inetAdd) +
         L * num(kt.install.tvMain) + (n - L) * num(kt.install.tvAdd)) * 1.1),
-      parts: "인터넷 " + L + "회선 · TV 라이트 " + n + "대 · 셋탑 HD " + n + "대 · Wi-Fi " + n + "대",
+      parts: "인터넷 " + L + "회선 · 지니TV Biz 라이트 " + n + "대 · 지니TV 셋톱박스 UHD " + n + "대 · Wi-Fi " + n + "대",
       notes: ktNotes
     });
 
@@ -18480,11 +18692,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       supply: skySupply,
       monthly: Math.round(skySupply * 1.1),
       install: L * num(skyInstall.inet) + n * num(skyInstall.tv),
-      parts: "인터넷 " + L + "회선 · 스카이TV " + n + "대 · 공유기 포함",
+      parts: "인터넷 " + L + "회선 · sky 베이직 " + n + "대 · 공유기 포함",
       notes: [
         "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +" + fmt(num(skyCfg.giWifi != null ? skyCfg.giWifi : 2000)) + "원/대 · VAT 별도)",
         "설치비 인터넷 " + fmt(num(skyInstall.inet)) + "원/회선 + TV " + fmt(num(skyInstall.tv)) + "원/대 (1회성 · VAT 포함)",
-        "KT 회선 기반 · SKY 베이직 채널 기준"
+        "KT 회선 기반 · sky 베이직(196채널) 기준"
       ]
     });
 
@@ -18744,7 +18956,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       '<p class="sp-head"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>' + (hasPrepay ? "협력점용 지원금·선납권 참고" : "협력점용 지원금 참고") + '</p>' +
       '<dl class="sp-rows">' +
         "<div><dt>" + (isLgBiz ? "기업다회선 지원금" : "엑셀 지원금") + "</dt><dd>" +
-          (isLgBiz ? "3,360,000원 · 1회성 · 일시불 (기업견적서 기준)" : won(total) + " · " + esc(s.base) + "실 기준") + "</dd></div>" +
+          (isLgBiz ? "3,360,000원 · 1회성 · 일시불 (기업견적서 기준)" : (total > 0 ? won(total) + " · " + esc(s.base) + "실 기준" : "추후 확인 (본사 문의)")) + "</dd></div>" +
         ((key !== "lg" && num(s.voucher) > 0) ? "<div><dt>구성</dt><dd>현금 " + won(s.cash) + " + 상품권 " + won(s.voucher) + "</dd></div>" : "") +
         "<div><dt>지급 조건</dt><dd>" + esc(s.payout) + "</dd></div>" +
         "<div><dt>다회선 수수료</dt><dd><b>" + esc(multiCommissionLabel(key)) + "</b></dd></div>" +
@@ -18831,7 +19043,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function tvTierLabel(key) {
     if (key === "lg") return lgBizNow() ? "LG 기업 단체형 TV (IPTV 219ch · 등급 무관)" : "LG 홈 다회선 TV · " + LG_GRADE_LABEL[MULTI.grade];
     if (key === "sk") return (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " (SK)";
-    if (key === "sky") return "스카이TV (KT스카이라이프)";
+    if (key === "sky") return "sky 베이직 (KT스카이라이프)";
     if (key === "hello") return "케이블TV (LG헬로비전)";
     return "라이트 (KT)";
   }
@@ -18842,8 +19054,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return "4K4 셋탑 " + MULTI.n + "대 · +" + fmt(num(CONFIG.multi.lg.stb)) + "원/실 (VAT 별도)";
     }
     if (key === "sk") return MULTI.skStb === "uhd4"
-      ? "UHD4 셋탑 " + MULTI.n + "대 · OTT 가능 · 조건 상담 (임대료 포함)"
-      : "UHD3 셋탑 " + MULTI.n + "대 · OTT 불가 · 임대료 0원";
+      ? "Smart 3 셋탑 " + MULTI.n + "대 · OTT 가능 · 실당 +" + fmt(Math.round(num(CONFIG.multi.sk.stb4) * 1.1)) + "원 (VAT 포함)"
+      : "UHD 셋탑 " + MULTI.n + "대 · OTT 불가 · 기본 포함 (0원)";
     return "HD 셋탑 " + MULTI.n + "대";
   }
 
@@ -20099,7 +20311,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         { name: "KT 결제안심 슬림 100M", note: "결제안심 포함 · VAT 별도", vatFixed: num(ks["100M"]) },
         { name: "KT 결제안심 베이직 500M", note: "결제안심 포함 · VAT 별도", vatFixed: num(ks["500M"]) },
         { name: "KT 결제안심 에센스 1G", note: "결제안심 포함 · VAT 별도", vatFixed: num(ks["1G"]) },
-        /* 2026-12-15 · KT 기업 오피스넷(오피스IP넷) — 소호와 같은 견적서에 함께 담습니다 */
+        /* 2026-12-15 · KT 기업 오피스넷 — 소호와 같은 견적서에 함께 담습니다 */
         { name: "KT 오피스넷 슬림 100M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().kt || {})["100M"] ? officeCfg().kt["100M"].flow : 0) },
         { name: "KT 오피스넷 베이직 500M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().kt || {})["500M"] ? officeCfg().kt["500M"].flow : 0) },
         { name: "KT 오피스넷 에센스 1G (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().kt || {})["1G"] ? officeCfg().kt["1G"].flow : 0) },
@@ -20118,12 +20330,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         { name: "SKB 든든 기가라이트 500M + 사장님안심", note: "사장님안심 포함 · VAT 별도", vatFixed: num(ss["500M"]) },
         { name: "SKB 든든 기가 1G + 사장님안심", note: "사장님안심 포함 · VAT 별도", vatFixed: num(ss["1G"]) },
         /* 2026-12-15 · SK브로드밴드 기업(기가비즈) — 소호와 같은 견적서에 함께 담습니다 */
-        { name: "SKB 기가비즈 100M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["100M"] ? officeCfg().sk["100M"].flow : 0) },
-        { name: "SKB 기가비즈 라이트 500M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["500M"] ? officeCfg().sk["500M"].flow : 0) },
-        { name: "SKB 기가비즈 1G (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["1G"] ? officeCfg().sk["1G"].flow : 0) },
-        { name: "SKB 기가비즈 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["100M"] ? officeCfg().sk["100M"].fixed : 0) },
-        { name: "SKB 기가비즈 라이트 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["500M"] ? officeCfg().sk["500M"].fixed : 0) },
-        { name: "SKB 기가비즈 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["1G"] ? officeCfg().sk["1G"].fixed : 0) }
+        { name: "Biz인터넷 100M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["100M"] ? officeCfg().sk["100M"].flow : 0) },
+        { name: "GigaBiz 라이트 500M (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["500M"] ? officeCfg().sk["500M"].flow : 0) },
+        { name: "GigaBiz 1G (유동IP)", note: "기업전용 · 유동IP · VAT 별도", vatFixed: num((officeCfg().sk || {})["1G"] ? officeCfg().sk["1G"].flow : 0) },
+        { name: "Biz인터넷 100M (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["100M"] ? officeCfg().sk["100M"].fixed : 0) },
+        { name: "GigaBiz 라이트 500M (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["500M"] ? officeCfg().sk["500M"].fixed : 0) },
+        { name: "GigaBiz 1G (고정IP)", note: "동일 속도 유동IP 1회선 의무", vatFixed: num((officeCfg().sk || {})["1G"] ? officeCfg().sk["1G"].fixed : 0) }
       ].map(function (x) { x.price = Math.round(x.vatFixed / 1.1); return x; });
     }
     return CONFIG.soho.inet;
@@ -21044,7 +21256,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (lgBizNow()) return "4K (실당 월 " + fmt(num((CONFIG.multi.lgBiz || {}).stb4k != null ? (CONFIG.multi.lgBiz || {}).stb4k : 2000)) + "원 · VAT 별도)";
       return "4K4 (실당 월 " + fmt(num(CONFIG.multi.lg.stb)) + "원 · VAT 별도)";
     }
-    if (key === "sk") return MULTI.skStb === "uhd4" ? "UHD4 (OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원 VAT 별도)" : "UHD3 (OTT 불가 · 임대료 0원)";
+    if (key === "sk") return MULTI.skStb === "uhd4" ? "Smart 3 (OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원 VAT 별도)" : "UHD (OTT 불가 · 기본 포함)";
     return "HD";
   }
 
@@ -21373,8 +21585,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       rows.push(qpDocRow(skTv + " 메인", "CH", price(skPair[0]), L, skCh));
       if (n - L > 0) rows.push(qpDocRow(skTv + " 추가", "CH", price(skPair[1]), n - L, skCh));
       rows.push(qpDocRow("TV 추가금", "사업장", price(C.sk.tvAddFlat), 1, "최초 TV 추가금 · 월 1회"));
-      if (MULTI.skStb === "uhd4") rows.push(qpDocRow("UHD4", "STB", price(C.sk.stb4), n, "OTT 가능 · 조건 상담"));
-      else rows.push(qpDocRow("UHD3", "STB", "", n, "OTT 불가"));
+      if (MULTI.skStb === "uhd4") rows.push(qpDocRow("Smart 3", "STB", price(C.sk.stb4), n, "OTT 가능"));
+      else rows.push(qpDocRow("UHD", "STB", "", n, "OTT 불가 · 기본 포함"));
       rows.push(qpDocRow("GIGA WIFI", "EA", num(C.sk.wifi[sp]) > 0 ? price(C.sk.wifi[sp]) : "", n, "공유기 기본 포함"));
     } else if (key === "kt") {
       var kt = C.kt;
@@ -21385,17 +21597,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       rows.push(qpDocRow(ktTv + " 메인", "CH", price(kt.tvMain), L, ktCh));
       if (n - L > 0) rows.push(qpDocRow(ktTv + " 추가", "CH", price(bulk ? kt.tvAddBulk : kt.tvAdd), n - L, ktCh));
       if (bulk && n - L > 0) {
-        rows.push(qpDocRow("셋탑 HD 메인", "STB", price(kt.stbMain), L, "기본 셋탑"));
-        rows.push(qpDocRow("셋탑 HD 추가", "STB", price(kt.stbAddBulk), n - L, "기본 셋탑"));
+        rows.push(qpDocRow("지니TV 셋톱박스 UHD 메인", "STB", price(kt.stbMain), L, "기본 셋탑"));
+        rows.push(qpDocRow("지니TV 셋톱박스 UHD 추가", "STB", price(kt.stbAddBulk), n - L, "기본 셋탑"));
       } else {
-        rows.push(qpDocRow("셋탑 HD", "STB", price(kt.stbMain), n, "기본 셋탑"));
+        rows.push(qpDocRow("지니TV 셋톱박스 UHD", "STB", price(kt.stbMain), n, "기본 셋탑"));
       }
       rows.push(qpDocRow("Wi-Fi", "EA", price(kt.wifi), n, "객실 Wi-Fi"));
     } else if (key === "sky") {
       var sky = C.sky || DEFAULTS.multi.sky;
       rows.push(qpDocRow("인터넷", "회선", price(sky.inet), L, "속도: " + sp));
-      rows.push(qpDocRow("스카이TV", "CH", price(sky.tv), n, productTvCh("sky", MULTI.grade) || "SKY 베이직"));
-      rows.push(qpDocRow("UHD 셋탑", "STB", "", n, "기본 포함"));
+      rows.push(qpDocRow("sky 베이직", "CH", price(sky.tv), n, productTvCh("sky", MULTI.grade) || "196채널"));
+      rows.push(qpDocRow("UHD 셋톱박스", "STB", "", n, "기본 포함"));
       rows.push(qpDocRow("공유기", "EA", "", n, "기가WiFi 선택 시 +2,000원"));
     } else if (key === "hello") {
       var hl = C.hello || DEFAULTS.multi.hello;
@@ -21403,8 +21615,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var hL = Math.ceil(n / per);
       var hInet = num(hl.inet);
       rows.push(qpDocRow("인터넷", "회선", price(hInet), hL, "속도: 1G · 6실당 1회선"));
-      rows.push(qpDocRow(productTvName("hello", MULTI.grade), "CH", price(hl.tv), n, "UHD"));
-      rows.push(qpDocRow("UHD 셋탑", "STB", "", n, "기본 포함"));
+      rows.push(qpDocRow(productTvName("hello", MULTI.grade), "CH", price(hl.tv), n, productTvCh("hello", MULTI.grade)));
+      rows.push(qpDocRow("UHD 셋톱박스", "STB", "", n, "기본 포함"));
       rows.push(qpDocRow("무상 AP", "EA", "", n, "유료 기가AP 선택 시 +2,000원"));
     }
     return { title: title, rows: rows, sum: qpDocRowsSum(rows), biz: biz };
@@ -26380,6 +26592,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     try { renderSalesTierCard(); } catch (eTier) {}
     try { renderSalesMyFeeCard(); } catch (eMy2) {}
+    try { renderModeBarWho(); } catch (eMT2) {}
   }
 
   function restoreActiveRep() {
@@ -28509,7 +28722,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         ["multi.sk.tv.premium.0", "TV 프리미엄 · 주회선"], ["multi.sk.tv.premium.1", "TV 프리미엄 · 부회선"],
         ["multi.sk.tvAddFlat", "최초 TV 추가금 (사업장 월 1회)"],
         ["multi.sk.wifi.500M", "Wi-Fi (공유기 포함 · 0원)"],
-        ["multi.sk.stb4", "UHD4 셋탑 (실당)"],
+        ["multi.sk.stb4", "Smart 3 셋탑 (실당)"],
         ["multi.sk.install.perLine", "설치비 · 실당"], ["multi.sk.install.base", "설치비 · 기본"]
       ]
     },
@@ -28517,7 +28730,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       pane: "multi", title: "다회선 · KT스카이라이프 (3년 · 1:8 · 부가세 별도)", carrier: "sky",
       fields: [
         ["multi.sky.inet", "인터넷 500M (회선당)"],
-        ["multi.sky.tv", "스카이TV (실당)"],
+        ["multi.sky.tv", "sky 베이직 (실당)"],
         ["multi.sky.giWifi", "기가WiFi 선택 (대당)"],
         ["multi.sky.install.inet", "설치비 · 인터넷 (회선당 · 부가세 포함)"],
         ["multi.sky.install.tv", "설치비 · TV (대당 · 부가세 포함)"]
@@ -28537,40 +28750,47 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       pane: "multi", title: "다회선 · KT", carrier: "kt",
       fields: [
         ["multi.kt.inet", "인터넷 500M"], ["multi.kt.tvMain", "TV 라이트 주회선"], ["multi.kt.tvAdd", "TV 추가단말"],
-        ["multi.kt.tvAddBulk", "TV 추가단말 (20실↑)"], ["multi.kt.stbMain", "셋탑 주회선"], ["multi.kt.stbAdd", "셋탑 추가"],
-        ["multi.kt.stbAddBulk", "셋탑 추가 (20실↑)"], ["multi.kt.wifi", "Wi-Fi (실당)"],
+        ["multi.kt.tvAddBulk", "TV 추가단말 (20실↑)"], ["multi.kt.stbMain", "지니TV 셋톱박스 UHD 주회선"], ["multi.kt.stbAdd", "지니TV 셋톱박스 UHD 추가"],
+        ["multi.kt.stbAddBulk", "지니TV 셋톱박스 UHD 추가 (20실↑)"], ["multi.kt.wifi", "Wi-Fi (실당)"],
         ["multi.kt.install.inet", "설치비 · 인터넷"], ["multi.kt.install.inetAdd", "설치비 · 인터넷 추가"],
         ["multi.kt.install.tvMain", "설치비 · TV 주"], ["multi.kt.install.tvAdd", "설치비 · TV 추가"]
       ]
     },
     {
       pane: "multi", cls: "fee", autoSum: true, title: "지원금 · 기본 수수료 (부가세 별도)",
-      /* 2026-12-19 · 통신사별 절취선·헤더 블록으로 분리 — ① 세대수 → ② 실당 수수료 → (LG만) 5년 추가 → 기본형·프리미엄 추가 → 지원금 */
+      /* 2026-12-19 · 사용자 지시 — 세대수(기준 실수)·지원금 입력칸 제거. 내부 기본값(base 15/12/15 · cash · voucher)은 그대로 유지
+         (지원금 환산·참고 합계 계산이 기존 CONFIG 값으로 계속 동작합니다) → 순수하게 실당 기본 수수료만 입력 */
       carrierBlocks: [
         {
           key: "lg", name: "LG U+", sub: "3년 · 5년 약정",
           fields: [
-            ["sales.lg.base", "① LG 세대수 (기준 실수)"],
-            ["sales.lg.commission", "② LG 기본 수수료 (실당)"],
-            ["sales.lg.commission5yrAdd", "③ LG 5년 추가 (실당 · 기본 40,000원)"],
-            ["sales.lg.commissionBasicAdd", "④ LG 기본형·프리미엄 추가 (실당)"],
-            ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"]
+            ["sales.lg.commission", "LG 기본 수수료 (실당)"],
+            ["sales.lg.commission5yrAdd", "LG 5년 추가 (실당 · 기본 40,000원)"],
+            ["sales.lg.commissionBasicAdd", "LG 기본형·프리미엄 추가 (실당)"]
           ]
         },
         {
           key: "sk", name: "SK브로드밴드", sub: "3년 약정만",
           fields: [
-            ["sales.sk.base", "① SK 세대수 (기준 실수)"],
-            ["sales.sk.commission", "② SK 기본 수수료 (실당 · 확정 시 입력)"],
-            ["sales.sk.cash", "SK 지원금(현금)"], ["sales.sk.voucher", "SK 상품권"]
+            ["sales.sk.commission", "SK 기본 수수료 (실당 · 확정 시 입력)"]
           ]
         },
         {
           key: "kt", name: "KT", sub: "3년 약정만",
           fields: [
-            ["sales.kt.base", "① KT 세대수 (기준 실수)"],
-            ["sales.kt.commission", "② KT 기본 수수료 (실당)"],
-            ["sales.kt.cash", "KT 지원금(현금)"], ["sales.kt.voucher", "KT 상품권"]
+            ["sales.kt.commission", "KT 기본 수수료 (실당)"]
+          ]
+        },
+        {
+          key: "sky", name: "KT 스카이라이프", sub: "3년 약정만",
+          fields: [
+            ["sales.sky.commission", "스카이라이프 기본 수수료 (실당)"]
+          ]
+        },
+        {
+          key: "hello", name: "LG 헬로비전", sub: "3년 약정만",
+          fields: [
+            ["sales.hello.commission", "헬로비전 기본 수수료 (실당)"]
           ]
         }
       ],
@@ -28627,8 +28847,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     {
       pane: "soho", title: "소호·기업 · IP-TV · 셋탑 · 공유기",
       fields: [
-        ["soho.tv.1.main", "기본형 211ch 주회선"], ["soho.tv.1.sub", "기본형 211ch 부회선"],
-        ["soho.tv.2.main", "프리미엄 254ch 주회선"], ["soho.tv.2.sub", "프리미엄 254ch 부회선"],
+        ["soho.tv.1.main", "기본형 220ch 주회선"], ["soho.tv.1.sub", "기본형 220ch 부회선"],
+        ["soho.tv.2.main", "프리미엄 250ch 주회선"], ["soho.tv.2.sub", "프리미엄 250ch 부회선"],
         ["soho.tv.3.main", "단체형 8회선↑ 주회선"], ["soho.tv.3.sub", "단체형 8회선↑ 부회선"],
         ["soho.stb", "UHD4 셋탑 임대 (대당)"], ["soho.wifi", "WIFI 공유기 (대당)"]
       ]
@@ -28636,8 +28856,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     {
       pane: "soho", title: "소호·기업 · 기업전화",
       fields: [
-        ["soho.phone.1.price", "AI전화"], ["soho.phone.2.price", "자유통화6"],
-        ["soho.phone.3.price", "자유통화4"], ["soho.phone.4.price", "자유통화3"],
+        ["soho.phone.1.price", "U+AI전화"], ["soho.phone.2.price", "자유통화 6"],
+        ["soho.phone.3.price", "자유통화 4"], ["soho.phone.4.price", "자유통화 3"],
         ["soho.phone.5.price", "일반형 (070)"], ["soho.phone.6.price", "고급형 센트릭스"],
         ["soho.phone.7.price", "IPPBX 내선형"]
       ]
@@ -29384,7 +29604,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   var ADMIN_FEE_SUM_CARRIERS = [
     { key: "lg", name: "LG U+", extra: true },
     { key: "sk", name: "SK브로드밴드" },
-    { key: "kt", name: "KT" }
+    { key: "kt", name: "KT" },
+    { key: "sky", name: "KT스카이라이프" },
+    { key: "hello", name: "LG헬로비전" }
   ];
   var ADMIN_FEE_SUM_MORE = { sky: "KT스카이라이프", hello: "LG헬로비전" };
 
@@ -29423,27 +29645,38 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     return rows;
   }
+  /* 2026-12-19 · 세대수 입력칸이 빠져 — 1실당 적용 단가 요약 + 기본 기준 실수 참고 합계 (LG 3·5년 / SK·KT 3년만) */
   function adminFeeAutoSumHtml() {
     var rows = adminFeeAutoSumModel();
-    var h = '<div class="afs-head"><b>🧮 자동 합계</b><span>세대수 × 실당 수수료 (부가세 별도)</span></div>';
-    if (!rows.length) return h + '<p class="afs-empty">세대수 · 실당 수수료를 입력하면 합계가 자동으로 계산됩니다.</p>';
+    var h = '<div class="afs-head"><b>🧮 1실당 적용 단가</b><span>기본 기준 실수 참고 합계 · 부가세 별도</span></div>';
+    if (!rows.length) return h + '<p class="afs-empty">기본 수수료(실당)를 입력하면 1실당 단가와 참고 합계가 자동으로 표시됩니다.</p>';
     rows.forEach(function (r, i) {
       if (i > 0) h += '<div class="afs-cut" role="separator" aria-hidden="true"></div>';
       h += '<div class="afs-carrier" data-fee-carrier="' + esc(r.key) + '">';
-      h += '<div class="afs-carrier-head"><b>' + esc(r.name) + '</b><small>' + (r.y5 ? "3년 · 5년 약정" : "3년 약정만") + '</small></div>';
-      h += '<div class="afs-yr" data-fee-sum="' + esc(r.key) + '" data-fee-year="3">' +
-        '<span class="afs-yr-tag">3년 합계</span>' +
-        '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.per) + '원</b></span>' +
-        '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.total) + '원</b></div>';
-      if (r.y5) {
-        h += '<div class="afs-yr is-y5" data-fee-sum-y5="' + esc(r.key) + '" data-fee-year="5">' +
-          '<span class="afs-yr-tag y5">5년 합계</span>' +
-          '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.y5.per) + '원</b></span>' +
-          '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.y5.total) + '원</b></div>';
-        var xs5 = ["5년 = 기본 수수료 " + fmt(r.per) + "원 + 5년 추가 " + fmt(r.y5.add) + "원"];
-        if (r.basicAdd > 0) xs5.push("기본형·프리미엄 3년 " + fmt(Math.round(r.base * (r.per + r.basicAdd))) + "원");
-        if (r.basicAdd > 0) xs5.push("기본형·프리미엄 5년 " + fmt(Math.round(r.base * (r.per + r.fiveAdd + r.basicAdd))) + "원");
-        h += '<p class="afs-sub">' + xs5.join(" · ") + '</p>';
+      h += '<div class="afs-carrier-head"><b>' + esc(r.name) + '</b><small>' + (r.y5 ? "3년 · 5년 약정" : "3년 약정만") + ' · 기본 기준 ' + fmt(r.base) + '실</small></div>';
+      if (!(r.per > 0)) {
+        h += '<div class="afs-yr" data-fee-per-row="' + esc(r.key) + '">' +
+          '<span class="afs-yr-tag">1실당</span>' +
+          '<span class="afs-formula">추후 확인 (본사 문의)</span>' +
+        '</div>';
+      } else {
+        h += '<div class="afs-yr" data-fee-per-row="' + esc(r.key) + '">' +
+          '<span class="afs-yr-tag">1실당</span>' +
+          '<span class="afs-formula">3년 <b data-fee-per>' + fmt(r.per) + '원</b></span>' +
+          (r.basicAdd > 0 ? '<span class="afs-addon">기본형·프리미엄 +' + fmt(r.basicAdd) + '원</span>' : '') +
+          (r.y5 ? '<span class="afs-eq">·</span><span class="afs-formula">5년 <b data-fee-per-y5>' + fmt(r.y5.per) + '원</b></span>' +
+            (r.basicAdd > 0 ? '<span class="afs-addon">기본형·프리미엄 +' + fmt(r.basicAdd) + '원</span>' : '') : '') +
+        '</div>';
+        h += '<div class="afs-yr is-y5" data-fee-sum="' + esc(r.key) + '" data-fee-year="3">' +
+          '<span class="afs-yr-tag y5">' + fmt(r.base) + '실 참고 합계</span>' +
+          '<span class="afs-formula">3년 <b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.per) + '원</b></span>' +
+          '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.total) + '원</b></div>';
+        if (r.y5) {
+          h += '<div class="afs-yr" data-fee-sum-y5="' + esc(r.key) + '" data-fee-year="5">' +
+            '<span class="afs-yr-tag y5">5년 참고</span>' +
+            '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.y5.per) + '원</b></span>' +
+            '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.y5.total) + '원</b></div>';
+        }
       }
       h += '</div>';
     });
@@ -29459,7 +29692,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var cls = g.cls === "fee" ? "fee" : "rate";
     var html = '<details class="admin-group"' + (g.carrier ? ' data-carrier="' + g.carrier + '"' : "") +
       ' data-admin-group="' + cls + '"' + (open ? " open" : "") + '><summary>' + esc(g.title) + '</summary>';
-    if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 자동 합계</b><span>세대수 × 실당 수수료 (부가세 별도)</span></div></div>';
+    if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 1실당 적용 단가</b><span>기본 기준 실수 참고 합계 · 부가세 별도</span></div></div>';
     if (g.carrierBlocks && g.carrierBlocks.length) {
       g.carrierBlocks.forEach(function (blk, i) {
         if (i > 0) html += '<div class="admin-cut" role="separator" aria-hidden="true"><span>✂</span></div>';
@@ -29496,7 +29729,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       else if (cls === "fee") fee[pane] += html;
       else rate[pane] += html;
     });
-    var feeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>지원금 · 기본 수수료 입력 (자동 합계)</b><small>본사 기본 수수료 · 부가세 별도 · 세대수 × 실당 수수료 자동 계산</small></div></div>';
+    var feeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>기본 수수료 입력 (실당 · 자동 합계)</b><small>본사 기본 수수료 · 부가세 별도 · 1실당 단가와 기본 기준(15실) 참고 합계 자동 표시</small></div></div>';
     var rateBanner = '<div class="admin-grp-banner rate"><span class="agb-ico" aria-hidden="true">📋</span><div class="agb-tx"><b>고객 요금표 (통신사별 월 요금 · 설치비)</b><small>고객에게 안내하는 월 요금 · 설치비</small></div></div>';
     var partnerHint = '<p class="admin-grp-hint">협력점별 개별 단가는 [🤝 협력점·파트너] 탭 → 협력점 카드의 [🎯 개별 단가 설정]에서 바꿉니다. 개별 단가가 있는 협력점은 여기 기본 수수료 대신 그 업체 단가가 카드·지원금 참고·계약 접수·정산에 적용됩니다.</p>';
     if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML =
@@ -36385,7 +36618,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T21:10:52+09:00";
+  var BUILD_VERSION = "2026-12-19T21:37:16+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -36572,17 +36805,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       },
       inetShort: { "100M": "광랜안심 100M", "500M": "기가슬림안심 500M", "1G": "기가안심 1G" },
       /* 다회선 전용 상품명 — 가정용 1가구 상품명(와이파이기본_…)과 섞지 않습니다 */
-      multiInet: { "500M": "멀티라인(홈 다회선) 인터넷 500M", "1G": "멀티라인(홈 다회선) 인터넷 1G" },
+      multiInet: { "500M": "멀티라인 기가슬림 (500M)", "1G": "멀티라인 기가 (1G)" },
       multiInetBiz: { "500M": "기업 다회선 인터넷 500M", "1G": "기업 다회선 인터넷 1G" },
       multiInetShort: { "500M": "홈 다회선 500M", "1G": "홈 다회선 1G" },
       tvBrand: "U+tv",
       tv: { value: "U+tv 실속형", basic: "U+tv 기본형", premium: "U+tv 프리미엄" },
-      tvCh: { value: "216채널", basic: "222채널", premium: "251채널" },
+      tvCh: { value: "215채널", basic: "221채널", premium: "250채널" },
       soho: "U+ 소호 인터넷",
       office: { label: "U+ 오피스넷", tiers: { "100M": "U+ 오피스넷 100M", "500M": "U+ 오피스넷 500M", "1G": "U+ 오피스넷 1G", "2.5G": "U+ 오피스넷 2.5G", "5G": "U+ 오피스넷 5G", "10G": "U+ 오피스넷 10G" } },
       multi: "U+ 다회선 오피스넷",
       multiTv: "U+tv 단체형",
-      addon: "프리미엄 안심 보상"
+      addon: "프리미엄 안심보상"
     },
     kt: {
       label: "KT",
@@ -36597,10 +36830,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       tvBrand: "지니 TV",
       tv: { value: "지니 TV 베이직", basic: "지니 TV 라이트", premium: "지니 TV 에센스" },
       tvCh: { value: "239채널", basic: "243채널", premium: "269채널" },
-      soho: "KT 소호성공팩",
-      office: { label: "KT 오피스넷 (오피스IP넷)", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G", "5G": "오피스넷 프리미엄플러스 5G", "10G": "오피스넷 슈퍼프리미엄 10G" } },
+      soho: "KT 사장님 성공팩",
+      office: { label: "KT 오피스넷", tiers: { "100M": "오피스넷 슬림 100M", "500M": "오피스넷 베이직 500M", "1G": "오피스넷 에센스 1G", "2.5G": "오피스넷 프리미엄 2.5G", "5G": "오피스넷 프리미엄플러스 5G", "10G": "오피스넷 슈퍼프리미엄 10G" } },
       multi: "KT 다회선(비즈형)",
-      multiTv: "지니TV 단체형"
+      multiTv: "지니TV Biz"
     },
     sk: {
       label: "SK브로드밴드",
@@ -36613,27 +36846,27 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       multiInet: { "500M": "SK 다회선(단체형) 인터넷 500M", "1G": "SK 다회선(단체형) 인터넷 1G" },
       multiInetShort: { "500M": "단체형 500M", "1G": "단체형 1G" },
       tvBrand: "B tv",
-      tv: { value: "B tv 스탠다드", basic: "", premium: "B tv All" },
-      tvCh: { value: "235채널", basic: "235채널", premium: "255채널" },
+      tv: { value: "B tv 스탠다드", basic: "B tv 스탠다드", premium: "B tv All" },
+      tvCh: { value: "234채널", basic: "234채널", premium: "254채널" },
       soho: "SKB 소호 인터넷",
-      office: { label: "SKB 기가비즈 (Biz인터넷)", tiers: { "100M": "Biz인터넷 100M", "500M": "기가비즈 라이트 500M", "1G": "기가비즈 1G", "2.5G": "기가비즈 프리미엄 2.5G" } },
-      multi: "SKB 다회선(기가비즈형)",
-      multiTv: "B tv 단체형",
+      office: { label: "SK GigaBiz (Biz인터넷)", tiers: { "100M": "Biz인터넷 (최대 100M)", "500M": "GigaBiz 라이트 (최대 500M)", "1G": "GigaBiz (최대 1G)", "2.5G": "GigaBiz 프리미엄 (최대 2.5G)" } },
+      multi: "SK 다회선(GigaBiz형)",
+      multiTv: "기업 B tv",
       addon: "ADT캡스"
     },
     sky: {
       label: "KT스카이라이프",
       inet: {
-        "100M": "스카이라이프 인터넷 100M",
-        "500M": "스카이라이프 인터넷 500M",
-        "1G": "스카이라이프 인터넷 1G"
+        "100M": "스카이라이프 100M",
+        "500M": "스카이라이프 기가 500M",
+        "1G": "스카이라이프 기가 1G"
       },
       inetShort: { "100M": "인터넷 100M", "500M": "인터넷 500M", "1G": "인터넷 1G" },
       multiInet: { "500M": "스카이라이프 다회선 인터넷 500M", "1G": "스카이라이프 다회선 인터넷 1G" },
       multiInetShort: { "500M": "다회선 500M", "1G": "다회선 1G" },
-      tvBrand: "스카이TV",
-      tv: { value: "스카이TV 베이직", basic: "스카이TV 베이직", premium: "스카이TV 베이직" },
-      tvCh: { value: "SKY 베이직", basic: "SKY 베이직", premium: "SKY 베이직" },
+      tvBrand: "sky",
+      tv: { value: "sky 베이직", basic: "sky 베이직", premium: "sky 베이직" },
+      tvCh: { value: "196채널", basic: "196채널", premium: "196채널" },
       soho: "스카이라이프 인터넷",
       office: { label: "스카이라이프 기업 인터넷", tiers: {} },
       multi: "스카이라이프 다회선",
@@ -36643,16 +36876,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     hello: {
       label: "LG헬로비전",
       inet: {
-        "100M": "헬로비전 160M",
-        "500M": "헬로비전 1G",
-        "1G": "헬로비전 1G"
+        "100M": "헬로인터넷 광랜(최대 160Mbps)",
+        "500M": "헬로인터넷 플래티넘기가(최대 1Gbps)",
+        "1G": "헬로인터넷 플래티넘기가(최대 1Gbps)"
       },
       inetShort: { "100M": "160M", "500M": "1G", "1G": "1G" },
       multiInet: { "500M": "헬로비전 다회선 인터넷 1G", "1G": "헬로비전 다회선 인터넷 1G" },
       multiInetShort: { "500M": "다회선 1G", "1G": "다회선 1G" },
-      tvBrand: "헬로TV",
-      tv: { value: "헬로TV 뉴베이직", basic: "헬로TV 뉴베이직", premium: "헬로TV 뉴베이직" },
-      tvCh: { value: "UHD", basic: "UHD", premium: "UHD" },
+      tvBrand: "헬로tv",
+      tv: { value: "헬로tv UHD 뉴베이직", basic: "헬로tv UHD 뉴베이직", premium: "헬로tv UHD 뉴베이직" },
+      tvCh: { value: "247~248채널", basic: "247~248채널", premium: "247~248채널" },
       soho: "헬로비전 인터넷",
       office: { label: "헬로비전 기업 인터넷", tiers: {} },
       multi: "헬로비전 다회선(케이블)",
@@ -36683,30 +36916,30 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       wifi: "객실 Wi-Fi 실당 월 1,000원 (VAT 별도)",
       wifiFee: "다회선 전용 · 인터넷 1회선당 TV 8대(1:8)",
       stb: "기본 셋탑 포함 · 4K 추가 실당 1,000원(20실↑ 500원) (VAT 별도)",
-      stbNote: "지니 TV 베이직·라이트·에센스 (단체형)",
+      stbNote: "지니 TV 베이직·라이트·에센스 · 지니TV Biz(단체형)",
       install: "설치비 회선·현장 조건 별도",
-      feat: "숙박·고시원·오피스텔·병원 등 전 업종 기업 다회선 · 단체형 TV"
+      feat: "숙박·고시원·오피스텔·병원 등 전 업종 기업 다회선 · 지니TV Biz"
     },
     sk: {
       wifi: "공유기 기본 포함 (별도 Wi-Fi 추가금 없음)",
       wifiFee: "3년 약정 · TV 1대당 설치비 17,600원 (VAT 포함)",
-      stb: "UHD3 셋탑 기본 포함 (UHD4는 조건 상담)",
-      stbNote: "B tv 단체형 · TV 7,000원/실 (VAT 별도) + 최초 TV 추가금 5,000원 사업장 월 1회 (VAT 별도)",
+      stb: "UHD 셋탑 기본 포함 (Smart 3는 조건 상담)",
+      stbNote: "기업 B tv · TV 7,000원/실 (VAT 별도) + 최초 TV 추가금 5,000원 사업장 월 1회 (VAT 별도)",
       install: "TV 1대당 17,600원 (VAT 포함)",
       feat: "원룸은 18실까지 · 19실 접수 확인 · 20실 이상 가입 불가 (숙박·고시원·병원 등 전 업종 가능)"
     },
     sky: {
       wifi: "공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)",
       wifiFee: "3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
-      stb: "스카이라이프 UHD 셋탑 기본 포함",
-      stbNote: "SKY 베이직 채널 기준 · 설치비 TV 10,000원/대 (VAT 포함)",
+      stb: "스카이라이프 UHD 셋톱박스 기본 포함",
+      stbNote: "sky 베이직(196채널) 기준 · 설치비 TV 10,000원/대 (VAT 포함)",
       install: "인터넷 20,000원/회선 + TV 10,000원/대 (VAT 포함)",
       feat: "KT 회선 기반 · 채널 단가가 낮아 TV 대수가 많은 건물에 유리"
     },
     hello: {
       wifi: "무상 AP 기본 (유료 기가AP 선택 시 대당 +2,000원 · VAT 별도)",
       wifiFee: "3년·4년 동일 단가 · 6실당 1회선",
-      stb: "헬로TV UHD 셋탑 기본 포함",
+      stb: "헬로tv UHD 셋톱박스 기본 포함",
       stbNote: "케이블 방식 · 설치비 무료",
       install: "무료 (설치비 없음)",
       feat: "설치 가능 권역 확인 필요 — 전국 설치 불가 · 권역이면 요금 상담"
@@ -36719,15 +36952,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     lg: {
       wifi: "기가 WiFi6 공유기 포함",
       wifiFee: "500M·1G + U+tv 동시 가입 시 공유기 3년 무료 (별도 임대 시 월 3,000원 VAT 별도)",
-      stb: "UHD4 셋탑 월 4,000원 · 사운드바 블랙 월 6,000원 (VAT 별도)",
-      stbNote: "가정용 월 청구액은 UHD4 + 와이파이 포함 기준으로 안내합니다",
+      stb: "UHD4 셋톱박스 월 4,000원 · U+tv 사운드바 블랙 월 6,000원 (VAT 별도)",
+      stbNote: "가정용 월 청구액은 UHD4 셋톱박스 + 와이파이 포함 기준으로 안내합니다",
       install: "인터넷 단독 36,300원 · 인터넷+TV 56,100원 (VAT 포함)",
-      feat: "프리미엄 안심 보상 · U+tv 실속형·기본형·프리미엄 (216 / 222 / 251채널)"
+      feat: "프리미엄 안심 보상 · U+tv 실속형·기본형·프리미엄 (215 / 221 / 250채널)"
     },
     kt: {
       wifi: "인터넷 와이파이 선택 시 KT WiFi 7D 포함",
       wifiFee: "단품 대비 월 +1,000~2,000원 수준 (VAT 별도) · 3년 약정 모뎀 임대료 면제",
-      stb: "기본 셋톱박스 A 월 3,000원 · 지니 TV 셋톱3(UHD) 월 4,000원 · 올인원 사운드바 월 8,000원 (VAT 별도)",
+      stb: "지니 TV 셋톱박스 A 월 3,000원 · 지니 TV 셋톱박스 3 월 4,000원 · 지니 TV 올인원 사운드바 월 8,000원 (VAT 별도)",
       stbNote: "지니 TV 베이직·라이트·에센스 (239 / 243 / 269채널)",
       install: "인터넷 단독 36,000원 · 인터넷+TV 60,200원 (VAT 포함 · 동시 설치 기준 · 주말·야간 별도)",
       feat: "지니 TV · 인터넷전화 결합"
@@ -36735,7 +36968,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     sk: {
       wifi: "공유기(WiFi) 포함",
       wifiFee: "3년 약정 · 별도 공유기 임대료 없음",
-      stb: "스마트3 셋탑 기본 포함 (UHD4는 조건 상담)",
+      stb: "Smart 3 셋탑 기본 포함 (UHD는 조건 상담)",
       stbNote: "가정용 1가구 기준 · B tv 일반형",
       install: "인터넷·TV 동시 설치 시 조건 상담",
       feat: "가정용 1가구 · 인터넷+TV 결합"
@@ -36764,7 +36997,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function homeSpecLine(key) {
     var s = homeSpecOf(key);
     var wifi = { lg: "기가 WiFi6 포함", sk: "공유기(WiFi) 포함", kt: "WiFi 포함(1G 무료)" }[key] || s.wifi;
-    var stb = { lg: "UHD4", sk: "스마트3", kt: "지니 TV 셋톱박스 4" }[key] || s.stb.split(" · ")[0];
+    var stb = { lg: "UHD4", sk: "Smart 3", kt: "지니 TV 셋톱박스 4" }[key] || s.stb.split(" · ")[0];
     if (QUICK.product === "inet") return wifi + " · 셋탑 미포함 · 3년 약정 · 항목 VAT 별도";
     return wifi + " · 셋탑 " + stb + " · 3년 약정 · 항목 VAT 별도";
   }
@@ -36828,7 +37061,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     general: { "100M": "인터넷 100M", "500M": "인터넷 500M", "1G": "인터넷 1G" },
     pay: { "100M": "결제안심인터넷 100M", "500M": "결제안심인터넷 500M", "1G": "결제안심인터넷 1G" },
     safe: { "100M": "안심보상인터넷 100M", "500M": "안심보상인터넷 500M", "1G": "안심보상인터넷 1G" },
-    tv: "TV UHD 실속형",
+    tv: "U+tv 실속형 기업용",
     cctv: "CCTV 에스원 안심",
     install: "인터넷만 36,300원 · 인터넷+TV 동시 56,100원(인터넷 34,100 + TV 22,000 · TV 동시 가입 시 인터넷 설치비 2,200원 할인) · 오피스넷 3년 약정 시 설치비 면제(정상 110,000원) · 기기L2 5,000원(VAT 별도) · 주말·공휴일 25% 할증 45,000 / 70,300원"
   };
@@ -36969,7 +37202,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var sb = (sohoCfg().bundle || {}).sk || {};
       var spd = SOHO_VIEW.speed;
       out.push({
-        key: "kt", name: "KT", product: "KT 소호성공팩 (TV·전화 결합)",
+        key: "kt", name: "KT", product: "KT 사장님 성공팩 (TV·전화 결합)",
         price: 0,
         note: "결합 시 인터넷 TV -" + fmt(vatExclOf(num(kb.tv))) + " · CCTV(GiGAeyes) -" + fmt(vatExclOf(num(kb.eyes))) + " · 전화 -" + fmt(vatExclOf(num(kb.phone))) + "원/월(VAT 별도, 100M 제외) · 상담 확정"
       });
@@ -38750,7 +38983,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return {
         ok: true, kind: "info",
         text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(num(CONFIG.soho.stb)) + "원(VAT 별도 · VAT 포함 " + won(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원)이에요. OTT 앱도 사용할 수 있습니다.\n" +
-          "다회선 쪽은 SK도 셋탑과 공유기가 기본 포함이고, UHD4(OTT 가능)는 조건 상담으로 안내합니다.",
+          "다회선 쪽은 SK도 셋탑과 공유기가 기본 포함이고, UHD(OTT 불가) 기본에 Smart 3(OTT 가능 · 실당 +1,100원)는 조건 상담으로 안내합니다.",
         actions: aiActions("soho", { type: "soho", lines: c.lines }, "soho")
       };
     }
@@ -38759,9 +38992,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "sk") sk = q.res[i];
     return {
       ok: true, kind: "info",
-      text: "SK 셋탑·공유기는 기본 포함입니다.\n· UHD3: 기본 · OTT 앱 불가\n· UHD4: OTT(넷플릭스·웨이브) 사용 가능 — 조건 상담\n" +
-        aiCondLabel(q) + " 기준으로 UHD4 조건은 상담에서 확인해 드립니다." +
-        (sk ? "\n현재 UHD3 기준 SK 월 합계는 VAT 별도 " + won(sk.supply) + " · VAT 포함 " + won(sk.monthly) + "입니다." : ""),
+      text: "SK 셋탑·공유기는 기본 포함입니다.\n· UHD: 기본 포함 · OTT 앱 불가\n· Smart 3: OTT(넷플릭스·유튜브) 사용 가능 — 실당 +1,100원 (VAT 포함)\n" +
+        aiCondLabel(q) + " 기준으로 Smart 3 선택 요금은 상담에서 확인해 드립니다." +
+        (sk ? "\n현재 UHD 기준 SK 월 합계는 VAT 별도 " + won(sk.supply) + " · VAT 포함 " + won(sk.monthly) + "입니다." : ""),
       condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
       actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
     };
@@ -41586,7 +41819,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var sk = m.sk || {};
     add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)));
     var sky = m.sky || {};
-    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "/회선 · 스카이TV " + won(num(sky.tv)) + "/실 (VAT 별도) · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "/회선 + TV " + won(num(sky.install && sky.install.tv)) + "/대 (VAT 포함)");
+    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "/회선 · sky 베이직 " + won(num(sky.tv)) + "/실 (VAT 별도) · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "/회선 + TV " + won(num(sky.install && sky.install.tv)) + "/대 (VAT 포함)");
     var hello = m.hello || {};
     add("hello", "· LG헬로비전 — 인터넷 1G " + won(num(hello.inet)) + "/회선 · TV " + won(num(hello.tv)) + "/실 · 6실당 1회선 · 설치비 무료 (권역 확인 필수)");
     var s = (CONFIG && CONFIG.sales) || {};
@@ -46262,6 +46495,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       salesTierInfo: salesTierInfo,
       salesTierManual: salesTierManual,
       partnerOpenedCount: partnerOpenedCount,
+      partnerOpenedStats: partnerOpenedStats,
+      tierScoreOf: tierScoreOf,
+      salesLeadIsSoho: salesLeadIsSoho,
       savePartnerTier: savePartnerTier,
       renderSalesTierCard: renderSalesTierCard,
       renderSalesMyFeeCard: renderSalesMyFeeCard,
