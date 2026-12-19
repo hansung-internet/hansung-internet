@@ -2942,7 +2942,7 @@ body{font-variant-numeric:tabular-nums}
 .qd-vatnote{margin:5px 0 0;padding:4px 8px;border:1px dashed #94A3B8;background:#F8FAFC;font-size:10px;font-weight:700;line-height:1.45;color:#334155;letter-spacing:-.01em}
 @media print{ #quotePrintSheet .qd-vatnote{font-size:11.5px;padding:5px 9px} }
 
-/* 최저가 — crisp white card with a refined coral frame */
+/* 구 버전 best 카드 스타일(2026-12-19 미사용) — crisp white card with a refined coral frame */
 .res-card.best{color:var(--ink);
   border:2px solid rgba(255,90,44,.40);border-top:3px solid var(--c,var(--brand));
   background:linear-gradient(180deg,rgba(255,90,44,.045) 0%,#FFFFFF 36%);
@@ -7409,24 +7409,32 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
    ============================================================ */
 .res-main{min-width:0}
 .res-main > .res-info{min-width:0}
-.res-scratch{position:relative;margin-top:8px;padding:6px 8px 7px;border-radius:14px;border:1px solid rgba(226,180,92,.62);
-  background:radial-gradient(120% 130% at 100% 0%,rgba(226,180,92,.16) 0%,rgba(226,180,92,0) 48%),linear-gradient(155deg,#141F36 0%,#0B1220 58%,#0A101B 100%);
-  box-shadow:0 10px 22px -14px rgba(2,6,23,.8),inset 0 1px 0 rgba(255,255,255,.07);color:#E2E8F0}
+.res-scratch{position:relative;margin-top:8px;padding:8px 11px 10px;border-radius:16px;border:2px solid rgba(226,180,92,.9);--rs-notch:#FFFFFF;
+  background:radial-gradient(120% 130% at 100% 0%,rgba(226,180,92,.2) 0%,rgba(226,180,92,0) 48%),linear-gradient(155deg,#16233D 0%,#0B1220 58%,#0A101B 100%);
+  box-shadow:0 12px 26px -14px rgba(2,6,23,.85),0 0 0 2px rgba(226,180,92,.18),inset 0 1px 0 rgba(255,255,255,.08);color:#E2E8F0}
+/* 즉석복권 티켓 — 좌우 펀칭 노치 + 안쪽 점선 프레임 */
+.res-scratch::before,.res-scratch::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--rs-notch);z-index:4;transform:translateY(-50%);pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(226,180,92,.55)}
+.res-scratch::before{left:-9px}
+.res-scratch::after{right:-9px}
+.res-scratch.is-open::before,.res-scratch.is-open::after{box-shadow:inset 0 0 0 1.5px rgba(52,211,153,.55)}
+.rs-perf{position:absolute;inset:4px;border:1px dashed rgba(226,180,92,.52);border-radius:12px;pointer-events:none;z-index:1}
+.res-scratch.is-open .rs-perf{border-color:rgba(52,211,153,.45)}
+@media (prefers-color-scheme:dark){ .res-scratch{--rs-notch:#121C2E} }
 .rs-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.rs-tag{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:rgba(226,180,92,.14);border:1px solid rgba(226,180,92,.44);font-size:8.8px;font-weight:900;letter-spacing:-.01em;color:#FDE68A;white-space:nowrap;line-height:1.55}
+.rs-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:rgba(226,180,92,.14);border:1px solid rgba(226,180,92,.44);font-size:10px;font-weight:900;letter-spacing:-.01em;color:#FDE68A;white-space:nowrap;line-height:1.55}
 .rs-tag .rs-on,.rs-flag .rs-on{display:none}
-.rs-flag{font-size:8.4px;font-weight:800;color:rgba(203,213,225,.74);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rs-flag{font-size:9.2px;font-weight:800;color:rgba(203,213,225,.74);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .res-scratch.is-open .rs-tag{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.5);color:#A7F3D0}
 .res-scratch.is-open .rs-flag{color:#6EE7B7}
 .res-scratch.is-open .rs-tag .rs-off,.res-scratch.is-open .rs-flag .rs-off{display:none}
 .res-scratch.is-open .rs-tag .rs-on,.res-scratch.is-open .rs-flag .rs-on{display:inline}
-.rs-stage{position:relative;margin-top:4px;height:76px;border-radius:10px;overflow:hidden;background:#062C25}
-.rs-win{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 5px 3px;text-align:center;
+.rs-stage{position:relative;margin-top:5px;height:112px;border-radius:11px;overflow:hidden;background:#062C25}
+.rs-win{position:absolute;inset:0;z-index:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px 5px;text-align:center;
   background:radial-gradient(120% 130% at 50% 0%,rgba(52,211,153,.32) 0%,rgba(16,185,129,.10) 42%,rgba(4,47,38,0) 74%),linear-gradient(160deg,#0B4034 0%,#05302A 55%,#04241F 100%)}
-.rs-amount{font-family:var(--font-num);font-size:21px;font-weight:900;letter-spacing:-.04em;line-height:1.15;color:#FFE08A;text-shadow:0 1px 0 rgba(2,44,34,.55),0 0 14px rgba(253,230,138,.28);white-space:nowrap}
-.rs-sub{font-size:8.4px;font-weight:800;color:#A7F3D0;line-height:1.35;white-space:nowrap}
-.rs-cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:2px;width:100%;max-width:198px;min-height:28px;padding:3px 8px;border-radius:9px;border:1px solid #047857;cursor:pointer;
-  font-family:inherit;font-size:10.6px;font-weight:900;letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 1px 1px rgba(2,44,34,.38);
+.rs-amount{font-family:var(--font-num);font-size:27px;font-weight:900;letter-spacing:-.04em;line-height:1.15;color:#FFE08A;text-shadow:0 1px 0 rgba(2,44,34,.55),0 0 16px rgba(253,230,138,.32);white-space:nowrap}
+.rs-sub{font-size:9.6px;font-weight:800;color:#A7F3D0;line-height:1.35;white-space:nowrap}
+.rs-cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;width:100%;max-width:236px;min-height:34px;padding:4px 10px;border-radius:10px;border:1px solid #047857;cursor:pointer;
+  font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 1px 1px rgba(2,44,34,.38);
   background:radial-gradient(130% 125% at 14% -20%,rgba(167,243,208,.62) 0%,rgba(94,234,212,.20) 34%,rgba(16,185,129,0) 60%),linear-gradient(135deg,#34D399 0%,#10B981 26%,#059669 56%,#047857 82%,#065F46 100%);
   box-shadow:0 8px 18px -10px rgba(5,150,105,.95),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 5px rgba(2,44,34,.32)}
 .rs-cta .ic{color:#FFFFFF;flex:0 0 auto}
@@ -7434,11 +7442,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 .rs-cta:active{filter:brightness(.94);border-color:#064E3B;box-shadow:0 5px 12px -9px rgba(4,120,87,.85),inset 0 2px 4px rgba(2,44,34,.22)}
 .rs-foil{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;border-radius:10px;touch-action:none;cursor:crosshair;opacity:1;transition:opacity .3s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rs-stage.is-revealed .rs-foil{opacity:0;pointer-events:none}
-.rs-hint{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0 6px;text-align:center;pointer-events:none;transition:opacity .18s ease}
-.rs-hint b{font-size:11.4px;font-weight:900;letter-spacing:-.01em;color:#0F172A;line-height:1.3;text-shadow:0 1px 0 rgba(255,255,255,.8)}
-.rs-hint span{font-size:9.2px;font-weight:800;color:#334155;line-height:1.35;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.rs-hint{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 6px;text-align:center;pointer-events:none;transition:opacity .18s ease}
+.rs-hint b{font-size:13.6px;font-weight:900;letter-spacing:-.01em;color:#0F172A;line-height:1.3;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.rs-hint span{font-size:10.6px;font-weight:800;color:#334155;line-height:1.35;text-shadow:0 1px 0 rgba(255,255,255,.65)}
 .rs-stage.is-scratching .rs-hint,.rs-stage.is-revealed .rs-hint{opacity:0}
-.res-scratch.is-open{border-color:rgba(52,211,153,.72);
+.res-scratch.is-open{border-color:rgba(52,211,153,.78);
   background:radial-gradient(120% 130% at 100% 0%,rgba(52,211,153,.18) 0%,rgba(52,211,153,0) 52%),linear-gradient(155deg,#103340 0%,#07221F 60%,#041B18 100%);
   box-shadow:0 12px 26px -14px rgba(4,120,87,.85),inset 0 1px 0 rgba(255,255,255,.08)}
 @keyframes rsPop{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -7447,30 +7455,31 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 .res-scratch.is-open .rs-win{pointer-events:auto;animation:rsPop .36s cubic-bezier(.2,.8,.3,1) .14s both}
 @media (min-width:768px){
   /* PC·태블릿 가로: 카드 왼쪽(통신사·요금·상품명) / 오른쪽 빈 공간에 스크래치 복권 */
-  .res-card.has-scratch .res-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(178px,44%,236px);gap:8px 12px;align-items:start}
+  .res-card.has-scratch .res-main{display:grid;grid-template-columns:minmax(0,1fr) clamp(216px,46%,292px);gap:10px 14px;align-items:start}
   .res-card.has-scratch .res-scratch{margin-top:0}
-  .res-extra .xcard.has-scratch .res-main{display:grid;grid-template-columns:minmax(0,1fr) 188px;gap:8px 12px;align-items:start}
+  .res-extra .xcard.has-scratch .res-main{display:grid;grid-template-columns:minmax(0,1fr) 232px;gap:10px 14px;align-items:start}
   .res-extra .xcard.has-scratch .res-scratch{margin-top:0}
 }
 /* 900~999px: 계산기 2단 전환 직후라 카드가 좁음 — 복권 카드를 살짝 줄여 왼쪽 요금 줄을 지킵니다 */
 @media (min-width:900px) and (max-width:999px){
-  .res-card.has-scratch .res-main,.res-extra .xcard.has-scratch .res-main{grid-template-columns:minmax(0,1fr) 148px}
-  .res-card.has-scratch .rs-amount,.res-extra .xcard.has-scratch .rs-amount{font-size:18px}
-  .res-card.has-scratch .rs-cta,.res-extra .xcard.has-scratch .rs-cta{font-size:9.2px;padding:3px 5px;gap:3px}
-  .res-card.has-scratch .rs-sub,.res-extra .xcard.has-scratch .rs-sub{font-size:7.4px}
-  .res-card.has-scratch .rs-tag,.res-extra .xcard.has-scratch .rs-tag{font-size:7.8px;padding:1px 5px}
+  .res-card.has-scratch .res-main,.res-extra .xcard.has-scratch .res-main{grid-template-columns:minmax(0,1fr) 172px}
+  .res-card.has-scratch .rs-stage,.res-extra .xcard.has-scratch .rs-stage{height:96px}
+  .res-card.has-scratch .rs-amount,.res-extra .xcard.has-scratch .rs-amount{font-size:21px}
+  .res-card.has-scratch .rs-cta,.res-extra .xcard.has-scratch .rs-cta{font-size:10.2px;padding:4px 6px;gap:3px;min-height:30px}
+  .res-card.has-scratch .rs-sub,.res-extra .xcard.has-scratch .rs-sub{font-size:8.4px}
+  .res-card.has-scratch .rs-tag,.res-extra .xcard.has-scratch .rs-tag{font-size:8.6px;padding:1px 5px}
   .res-card.has-scratch .rs-flag,.res-extra .xcard.has-scratch .rs-flag{display:none}
-  .res-card.has-scratch .rs-hint b,.res-extra .xcard.has-scratch .rs-hint b{font-size:10.2px}
-  .res-card.has-scratch .rs-hint span,.res-extra .xcard.has-scratch .rs-hint span{font-size:8.6px}
+  .res-card.has-scratch .rs-hint b,.res-extra .xcard.has-scratch .rs-hint b{font-size:11.6px}
+  .res-card.has-scratch .rs-hint span,.res-extra .xcard.has-scratch .rs-hint span{font-size:9.4px}
 }
 @media (max-width:767px){
-  .res-scratch{padding:6px 8px 7px}
-  .rs-stage{height:88px}
-  .rs-amount{font-size:23px}
-  .rs-sub{font-size:9px}
-  .rs-cta{min-height:32px;font-size:11.6px;max-width:240px}
-  .rs-hint b{font-size:12.4px}
-  .rs-hint span{font-size:10px}
+  .res-scratch{padding:8px 11px 10px}
+  .rs-stage{height:124px}
+  .rs-amount{font-size:31px}
+  .rs-sub{font-size:10.4px}
+  .rs-cta{min-height:40px;font-size:13px;max-width:270px}
+  .rs-hint b{font-size:15px}
+  .rs-hint span{font-size:11.6px}
 }
 @media (prefers-reduced-motion:reduce){
   .res-scratch.is-open .rs-win{animation:none}
@@ -18308,7 +18317,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      · 긁는 동안에만 캔버스를 만지며 상시 루프·backdrop-filter 없음. 반짝임(::after)은
        html.is-scrolling · .anim-off · 모바일(cs-consult-live) 규칙으로 스크롤 중 정지.
      ============================================================ */
-  var SCRATCH_THRESHOLD = 0.26;
+  /* 2026-12-19 · 50% 이상 문질러야 열림 (가볍게 톡 탭하면 절대 열리지 않음) */
+  var SCRATCH_THRESHOLD = 0.50;
 
   /* 숫자 N → 맨 앞자리 1자리 + 콤마/자릿수만 남기고 나머지는 ? (1,400,000 → 1,???,???원) */
   function scratchMaskWon(n) {
@@ -18339,8 +18349,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var masked = scratchMaskWon(customerSupportAmount(key, r));
     var rooms = Math.max(1, Math.round(num(MULTI.n)));
     return '<div class="res-scratch" data-rs-card="' + esc(key) + '">' +
+      '<span class="rs-perf" aria-hidden="true"></span>' +
       '<div class="rs-top"><span class="rs-tag"><span class="rs-off">🪙 ' + rooms + '실 스크래치 혜택</span><span class="rs-on">🎉 확인 완료</span></span>' +
-        '<span class="rs-flag"><span class="rs-off">금액 비공개</span><span class="rs-on">' + esc(scratchCondText()) + '</span></span></div>' +
+        '<span class="rs-flag"><span class="rs-on">' + esc(scratchCondText()) + '</span></span></div>' +
       '<div class="rs-stage">' +
         '<div class="rs-win" aria-hidden="true">' +
           '<strong class="rs-amount">' + esc(masked) + '</strong>' +
@@ -18348,8 +18359,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           '<button type="button" class="rs-cta" tabindex="-1" data-rs-consult="' + esc(key) + '">' +
             '<svg class="ic" aria-hidden="true" style="width:12px;height:12px;flex:0 0 auto"><use href="#i-calendar"/></svg>이 견적으로 상담 예약</button>' +
         '</div>' +
-        '<canvas class="rs-foil" aria-label="여기를 쓱 긁어 지원금 앞자리 확인"></canvas>' +
-        '<div class="rs-hint" aria-hidden="true"><b>👆 여기를 쓱 긁어보세요!</b><span>이 조건의 지원금 앞자리 확인</span></div>' +
+        '<canvas class="rs-foil" aria-label="여기를 쓱 긁어 지원금 확인"></canvas>' +
+        '<div class="rs-hint" aria-hidden="true"><b>👆 여기를 쓱 긁어보세요!</b><span>이 조건의 지원금을 확인하세요</span></div>' +
       '</div>' +
     '</div>';
   }
@@ -18375,6 +18386,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     for (var x = -span; x < span; x += 16) {
       ctx.fillStyle = "rgba(255,255,255,.52)"; ctx.fillRect(x, -span, 5, span * 2);
       ctx.fillStyle = "rgba(148,163,184,.20)"; ctx.fillRect(x + 9, -span, 2, span * 2);
+    }
+    ctx.restore();
+    /* 진짜 즉석복권 느낌 — 대각선 메탈릭 워터마크 문양 (★ LUCKY SCRATCH ★ / SCRATCH HERE) */
+    ctx.save();
+    ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 6);
+    var diag = Math.sqrt(w * w + h * h);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var fs = Math.max(7.6, Math.min(10.5, w / 27));
+    ctx.font = "900 " + fs.toFixed(1) + "px system-ui, -apple-system, 'Segoe UI', sans-serif";
+    var rowGap = Math.round(fs * 2.15), colGap = Math.round(fs * 16.5);
+    var rowIdx = 0;
+    for (var ry = -diag; ry <= diag; ry += rowGap, rowIdx++) {
+      var shift = (rowIdx % 2) ? colGap / 2 : 0;
+      var colIdx = 0;
+      for (var rx = -diag + shift; rx <= diag; rx += colGap, colIdx++) {
+        var wtxt = ((rowIdx + colIdx) % 2 === 0) ? "★ LUCKY SCRATCH ★" : "SCRATCH HERE";
+        ctx.fillStyle = "rgba(255,255,255,.62)"; ctx.fillText(wtxt, rx + 0.8, ry + 0.8);
+        ctx.fillStyle = "rgba(71,85,105,.40)"; ctx.fillText(wtxt, rx, ry);
+      }
     }
     ctx.restore();
     var gl = ctx.createLinearGradient(0, 0, 0, h);
@@ -18409,11 +18439,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var ctx = cv.getContext("2d"); if (!ctx) return;
     ctx.save();
     ctx.globalCompositeOperation = "destination-out";
-    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 32; ctx.strokeStyle = "rgba(0,0,0,1)";
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 36; ctx.strokeStyle = "rgba(0,0,0,1)";
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     ctx.restore();
     var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy), steps = Math.max(1, Math.ceil(len / 5));
-    for (var i = 0; i <= steps; i++) scratchMark(cv, x0 + dx * i / steps, y0 + dy * i / steps, 15);
+    for (var i = 0; i <= steps; i++) scratchMark(cv, x0 + dx * i / steps, y0 + dy * i / steps, 17);
   }
   function revealScratch(card) {
     if (!card || card.classList.contains("is-open")) return;
@@ -18451,16 +18481,21 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
       if (!cv._rsReady && !drawScratchFoil(cv)) return;
       var p = pt(ev);
-      drag = { id: ev.pointerId, lx: p.x, ly: p.y, moved: 0 };
+      drag = { id: ev.pointerId, lx: p.x, ly: p.y, moved: 0, rubbing: false };
       try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
-      var st = card.querySelector(".rs-stage"); if (st) st.classList.add("is-scratching");
-      scratchErase(cv, p.x, p.y, p.x + .01, p.y + .01);
+      /* 톡 탭/클릭만으로는 아무것도 지워지지 않고 열리지도 않습니다 — 실제 문지르기(pointermove)로만 긁힙니다 */
       if (ev.cancelable) ev.preventDefault();
     }
     function move(ev) {
       if (!drag || ev.pointerId !== drag.id) return;
       var p = pt(ev);
-      drag.moved += Math.abs(p.x - drag.lx) + Math.abs(p.y - drag.ly);
+      var ddx = p.x - drag.lx, ddy = p.y - drag.ly;
+      drag.moved += Math.abs(ddx) + Math.abs(ddy);
+      if (drag.moved < 4) { if (ev.cancelable) ev.preventDefault(); return; }
+      if (!drag.rubbing) {
+        drag.rubbing = true;
+        var st = card.querySelector(".rs-stage"); if (st) st.classList.add("is-scratching");
+      }
       scratchErase(cv, drag.lx, drag.ly, p.x, p.y);
       drag.lx = p.x; drag.ly = p.y;
       if (cv._rsHit / (cv._rsCols * cv._rsRows) >= SCRATCH_THRESHOLD) { drag = null; try { cv.releasePointerCapture(ev.pointerId); } catch (e) {} revealScratch(card); }
@@ -18468,11 +18503,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     function up(ev) {
       if (!drag || ev.pointerId !== drag.id) return;
-      var d = drag; drag = null;
+      drag = null;
       try { cv.releasePointerCapture(ev.pointerId); } catch (e) {}
-      /* 가볍게 톡 탭해도 부드럽게 벗겨져 열림 */
-      if (d.moved < 8 || cv._rsHit / (cv._rsCols * cv._rsRows) >= SCRATCH_THRESHOLD) { revealScratch(card); return; }
-      /* 덜 긁힌 채 손을 떼면 그대로 이어서 긁을 수 있게 둡니다(안내 문구는 다시 띄우지 않음) */
+      /* 열림 판정은 move에서만 합니다(50% 이상). 덜 문지른 채 손을 떼면 그대로 이어서 문지를 수 있습니다. */
       if (ev.cancelable) ev.preventDefault();
     }
     cv.addEventListener("pointerdown", down);
@@ -18515,7 +18548,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     syncDcs();
     var resAll = calcMultiFull();
     var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
-    var min = Math.min.apply(null, res.filter(function (r) { return !r.blocked; }).map(function (r) { return r.monthly; }));
+    /* 2026-12-19 · 사용자 지시 — 가장 싼 통신사를 강조하는 배지·강조 클래스를 뺐습니다 (주력 추천 배지만 유지) */
     var staff = isStaff();
     var canSupport = staff || MODE === "agency";   /* 2026-12-19 · 고객 화면에서는 지원금 상세 버튼 비노출 */
     /* 표시 순서만 LG U+ → KT → SK (요금 계산·금액은 그대로) */
@@ -18531,7 +18564,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
     $("resList").innerHTML = resShown.map(function (r) {
       if (MULTI.contract === "renew") return renewCardHtml(r);
-      var best = (!r.blocked && r.monthly === min);
       var bKey = brandKeyOfName(r.name);
       var dOpen = !!MULTI_DETAIL[r.key];
       /* 2026-12-19 · 고객 모드: 지원금 스크래치 복권을 카드 오른쪽(모바일은 요금·상품명 아래)에 두고,
@@ -18541,13 +18573,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           (bKey ? brandSvg(bKey, { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
           (r.key === "lg" ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
           (r.key === "lg" ? '<span class="res-tier wide">' + esc(lgPlanLabel()) + '</span>' : "") +
-          (best ? '<span class="res-badge">최저가</span>' : "") +
           (r.blocked ? '<span class="res-badge off">원룸 20실↑ 가입 불가</span>' : (r.check ? '<span class="res-badge off">19실 접수 확인</span>' : "")) +
         "</div>" +
         '<p class="res-price"><b>' + (r.blocked ? "가입 불가" : fmt(r.monthly)) + '</b><span>' + (r.blocked ? "숙박·고시원은 가능" : "원 / 월 · VAT 포함") + '</span></p>' +
         (r.blocked ? "" : '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>") +
         '<p class="res-prod">' + multiProductLineHtml(r) + "</p>";
-      return '<article class="res-card' + (best ? " best" : "") + (r.blocked ? " blocked" : "") + (scratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-carrier="' + r.key + '">' +
+      return '<article class="res-card' + (r.blocked ? " blocked" : "") + (scratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-carrier="' + r.key + '">' +
         (scratch ? '<div class="res-main"><div class="res-info">' + infoHtml + '</div>' + scratch + '</div>' : infoHtml) +
         multiResSummaryHtml(r) +
         '<div class="res-actions">' + (scratch ? "" : quoteCtaHtml("card", r.key)) + resDetailToggleHtml(r.key, "resDetail-" + r.key, dOpen) + "</div>" +
@@ -21969,9 +22000,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var all = quickResults();
     var pool = all.filter(function (r) { return r.complete; });
     if (!pool.length) pool = all;
-    var best = pool[0];
-    pool.forEach(function (r) { if (r.monthly < best.monthly) best = r; });
-    var rec = QUICK.carrier === "auto" ? best : (quickByKey(QUICK.carrier) || best);
+    /* 2026-12-19 · 자동 선택은 가장 싼 상품이 아니라 주력 통신사 기준으로 안내 */
+    var primaryKey = "lg";
+    try { primaryKey = primaryCarrierKey() || "lg"; } catch (eP) {}
+    var defPick = null;
+    pool.forEach(function (r) { if (r.key === primaryKey) defPick = r; });
+    if (!defPick) defPick = pool[0];
+    var rec = QUICK.carrier === "auto" ? defPick : (quickByKey(QUICK.carrier) || defPick);
     QUICK_PICK = rec;
     var auto = QUICK.carrier === "auto";
 
@@ -21983,7 +22018,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
     var lines = [];
     lines.push(auto
-      ? "3사 중 월 요금이 가장 낮은 구성을 골랐습니다."
+      ? "3사 조건을 비교해 주력 추천 상품(" + rec.name + ") 기준으로 정리했습니다."
       : CARRIER_NAME[QUICK.carrier] + " 기준으로 조건을 정리했습니다.");
     lines.push("월 합계는 1회선 기준 VAT 별도 " + won(rec.supply) + " · VAT 포함 " + won(rec.monthly) + "입니다.");
     lines.push(installText(rec) + " · 지원금·사은품은 상담으로 확정됩니다.");
@@ -30332,7 +30367,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      ============================================================ */
   var CARRIER_LABEL = { lg: "LG U+", kt: "KT", sk: "SK브로드밴드" };
   var CARRIER_COLOR = { lg: "#E6007E", kt: "#0EA5E9", sk: "#FF5A2C" };
-  var CARRIER_BASE_TAG = { lg: "다회선·원룸 강세", kt: "기업·안정성", sk: "가성비 최저가" };
+  var CARRIER_BASE_TAG = { lg: "다회선·원룸 강세", kt: "기업·안정성", sk: "가성비" };
 
   /* ------------------------------------------------------------
      통신사 공식 로고 (인라인 SVG) — 각 사 CI 도형을 그대로 옮겨 브랜드 색으로 채웠습니다.
@@ -35406,7 +35441,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T19:25:14+09:00";
+  var BUILD_VERSION = "2026-12-19T19:38:50+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -35730,7 +35765,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       stb: "헬로TV UHD 셋탑 기본 포함",
       stbNote: "케이블 방식 · 설치비 무료",
       install: "무료 (설치비 없음)",
-      feat: "설치 가능 권역 확인 필요 — 전국 설치 불가 · 권역이면 가장 낮은 단가"
+      feat: "설치 가능 권역 확인 필요 — 전국 설치 불가 · 권역이면 요금 상담"
     }
 
   };
@@ -36115,13 +36150,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var list = $("sohoCompareList");
     if (list) {
       var rows = sohoCompareRows();
-      var best = 0;
-      rows.forEach(function (r) { if (r.price > 0 && (!best || r.price < best)) best = r.price; });
+      /* 2026-12-19 · 소호·오피스넷 비교에서도 가장 싼 상품 배지·강조를 뺍니다 (상담 확인 배지만 유지) */
       list.innerHTML = rows.map(function (r) {
         var known = r.price > 0;
-        return '<article class="sc-card' + (known && r.price === best ? " best" : "") + '" data-carrier="' + r.key + '">' +
+        return '<article class="sc-card" data-carrier="' + r.key + '">' +
           '<div class="sc-top"><b>' + esc(r.name) + "</b>" +
-            (known && r.price === best ? '<span class="sc-badge">최저가</span>' : "") +
             (known ? "" : '<span class="sc-badge mute">상담 확인</span>') + "</div>" +
           '<p class="sc-prod">' + esc(r.product) + "</p>" +
           '<p class="sc-price">' + (known ? "<b>" + fmt(r.price) + "</b><span>원 / 월 · VAT 포함</span>" + vatDualHtml(vatExclOf(r.price), r.price) : "<b>별도 상담</b>") + "</p>" +
@@ -36492,7 +36525,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     reader.readAsDataURL(file);
   }
 
-  /* 3사(LG U+·KT·SK) 기준 가장 낮은 월 요금 */
+  /* 견적서 스캔 비교용 — 3사(LG U+·KT·SK) 안내 월 요금 */
   function scanBestOf(rooms) {
     var n = Math.round(num(rooms));
     if (!(n >= 2 && n <= 200)) return null;
@@ -36598,12 +36631,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           saveTxt = "지금 견적 " + won(Math.round(monthly)) + " → 견적왕 3사 기준 <b>" + won(best.monthly) + "</b><br>" +
             "월 <b>" + won(diff) + "</b> · 3년 <b>" + won(diff * 36) + "</b> 아낄 수 있습니다. (같은 " + rooms + "실·500M·3년 기준)";
         } else if (diff < 0) {
-          saveTxt = "지금 견적이 3사 기준 최저가보다 <b>" + won(-diff) + "</b> 낮습니다. 조건(약정·설치비·사은품)을 다시 확인해 보시는 게 좋습니다.";
+          saveTxt = "지금 견적이 견적왕 3사 기준보다 <b>" + won(-diff) + "</b> 낮습니다. 조건(약정·설치비·사은품)을 다시 확인해 보시는 게 좋습니다.";
         } else {
-          saveTxt = "지금 견적이 3사 기준 최저가와 같습니다. 사은품·설치 조건을 비교해 보세요.";
+          saveTxt = "지금 견적이 견적왕 3사 기준과 같습니다. 사은품·설치 조건을 비교해 보세요.";
         }
       } else {
-        saveTxt = "월 요금이 견적서에서 확인되지 않았습니다. " + rooms + "실 기준 견적왕 3사 최저는 <b>" + won(best.monthly) + "</b> (" + best.name + ")입니다.";
+        saveTxt = "월 요금이 견적서에서 확인되지 않았습니다. " + rooms + "실 기준 견적왕 3사 안내 요금은 <b>" + won(best.monthly) + "</b> (" + best.name + ")입니다.";
       }
       html += '<div class="scan-save"><b>' + esc(best.name) + " 기준 월 " + won(best.monthly) + "</b>" +
         "<span>실당 " + won(best.perRoom) + " · " + esc(best.parts) + "</span>" +
@@ -37064,8 +37097,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var list = [];
     try { list = calcMultiFor({ type: MULTI.type, n: rooms, speed: MULTI.speed, grade: MULTI.grade, term: MULTI.term, skStb: MULTI.skStb }); } catch (e) { list = []; }
     var picked = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0 && !r.blocked; });
+    /* 2026-12-19 · 리포트 추천은 가장 싼 통신사가 아니라 주력(LG U+) 기준 */
     var chosen = null;
-    picked.forEach(function (r) { if (!chosen || r.monthly < chosen.monthly) chosen = r; });
+    picked.forEach(function (r) { if (r.key === "lg") chosen = r; });
+    if (!chosen) picked.forEach(function (r) { if (!chosen || r.monthly < chosen.monthly) chosen = r; });
     var who = reportCurrentPartner();
     var bName = $("reportBuilding") ? String($("reportBuilding").value || "").trim().slice(0, 40) : "";
     return {
@@ -37134,8 +37169,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!chosen) chosen = best;
     var html = rows.map(function (r) {
       var on = r.key === chosen.key;
-      var tag = (best && r.key === best.key) ? '<em class="is-low">최저가</em>' : "";
-      if (on) tag = '<em>추천</em>' + (best && best.key !== chosen.key ? tag : "");
+      /* 2026-12-19 · 리포트에서도 가장 싼 상품 강조 배지 제거 — 선택한 추천 통신사만 표시 */
+      var tag = on ? '<em>추천</em>' : "";
       return '<li class="rp-row' + (on ? " is-pick" : "") + '" data-rp="' + r.key + '">' +
         '<span class="rp-name">' + esc(REPORT_LABEL[r.key] || r.name) + tag + "</span>" +
         '<span class="rp-price"><b>VAT 포함 ' + won(r.monthly) + "</b><small>VAT 별도 " + won(r.supply) + " · 실당 " + won(r.perRoomExcl) + " (VAT 별도) / " + won(r.perRoom) + " (VAT 포함)</small></span>" +
@@ -37166,21 +37201,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '<h1 class="rp-title">🏢 ' + esc(building) + " 전용<br>인터넷·TV 절감 리포트</h1>" +
         '<p class="rp-sub">' + info.rooms + "실 · " + esc(data.s || "500M") + " · " + (Number(data.t) === 5 ? "5" : "3") + "년 약정 기준 · 항목 VAT 별도 · 합계 VAT 별도/포함</p>" +
         (function () {
-          var cheap = info.best, pick = info.chosen;
-          if (!cheap || !pick) return '<div class="rp-save"><b>3사 요금을 같은 조건으로 비교했습니다</b><span>사은품·설치 조건으로 함께 비교해 보세요.</span></div>';
-          if (cheap.key === pick.key) {
-            var gap = info.worst ? Math.max(0, info.worst.monthly - pick.monthly) : 0;
-            return '<div class="rp-save"><b>3사 중 가장 낮은 요금입니다</b><span>' +
-              (gap > 0 ? "가장 비싼 " + esc(REPORT_LABEL[info.worst.key] || "") + "보다 월 <b>" + won(gap) + "</b> · 3년 <b>" + won(gap * 36) + "</b> 적습니다." : "같은 조건에서 3사 요금이 비슷합니다.") +
-              "</span></div>";
-          }
-          var lowDiff = Math.max(0, pick.monthly - cheap.monthly);
-          return '<div class="rp-save"><b>3사 최저가는 ' + esc(REPORT_LABEL[cheap.key] || cheap.name) + " 월 " + won(cheap.monthly) + " (VAT 포함 · VAT 별도 " + won(cheap.supply) + ")</b><span>추천 " +
-            esc(REPORT_LABEL[pick.key] || pick.name) + "와 월 <b>" + won(lowDiff) + "</b> 차이입니다. (같은 조건 기준)</span></div>";
+          var pick = info.chosen;
+          if (!pick) return '<div class="rp-save"><b>3사 요금을 같은 조건으로 비교했습니다</b><span>사은품·설치 조건으로 함께 비교해 보세요.</span></div>';
+          var gap = info.worst ? Math.max(0, info.worst.monthly - pick.monthly) : 0;
+          return '<div class="rp-save"><b>이 건물 기준 추천 · ' + esc(REPORT_LABEL[pick.key] || pick.name) + " 월 " + won(pick.monthly) + " (VAT 포함 · VAT 별도 " + won(pick.supply) + ")</b><span>" +
+            (gap > 0 ? "다른 통신사 대비 월 최대 <b>" + won(gap) + "</b> · 3년 <b>" + won(gap * 36) + "</b> 절감입니다. (같은 조건 기준)" : "같은 조건에서 3사 요금이 비슷합니다.") +
+            "</span></div>";
         })() +
         '<ul class="rp-list" aria-label="통신 3사 월 요금 비교">' + info.html + "</ul>" +
-        '<p class="rp-pick">이 건물 기준 추천: <b>' + esc(REPORT_LABEL[data.c] || "LG U+") + "</b> · 월 합계 (VAT 별도) " + won(info.chosen ? info.chosen.supply : 0) + " · (VAT 포함) " + won(info.chosen ? info.chosen.monthly : 0) +
-          (info.best && info.chosen && info.best.key !== info.chosen.key ? " · 3사 최저 " + esc(REPORT_LABEL[info.best.key]) + " " + won(info.best.monthly) : "") + "</p>" +
+        '<p class="rp-pick">이 건물 기준 추천: <b>' + esc(REPORT_LABEL[data.c] || "LG U+") + "</b> · 월 합계 (VAT 별도) " + won(info.chosen ? info.chosen.supply : 0) + " · (VAT 포함) " + won(info.chosen ? info.chosen.monthly : 0) + "</p>" +
         (data.dcs ? '<p class="rp-dcs">☎ 통화 녹취 교환기(DCS) 별도 — <b>일시불 ' + won(dcsPriceOf(info.rooms)) + '</b> (VAT 별도 · VAT 포함 ' + won(Math.round(dcsPriceOf(info.rooms) * 1.1)) + ') · 위 월 요금에 미포함</p>' : "") +
         '<div class="rp-cta">' +
           '<a class="rp-btn main" href="' + esc(tel) + '">📞 담당 ' + esc(partnerName) + " " + esc(partnerPhone) + "</a>" +
@@ -37394,16 +37423,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var tv = !!wantTv;
     var lines = [];
     lines.push("가정용 인터넷 1가구 · " + speed + (tv ? " + TV(실속/기본)" : " 단독") + " 기준이에요. (월 합계 VAT 별도·포함 함께 안내 · 3년 약정)");
-    var best = null;
     var keys = ["lg", "sk", "kt"];
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], t = HOME_RATES[k];
       var row = tv ? t.tv[speed] : t.inet[speed];
       if (!row) continue;
       lines.push("· " + t.name + " " + (tv ? productTvLine(k, "value") : productMultiInetName(k, speed, false)) + " 월 합계 (VAT 별도) " + won(vatExclOf(row.m)) + " · 월 합계 (VAT 포함) " + won(row.m) + (tv ? " (" + row.plan + ")" : "") + " · 설치비 " + won(row.inst) + " (VAT 포함) · 사은품 " + row.gift);
-      if (!best || row.m < best.m) best = { name: t.name, m: row.m, inst: row.inst };
     }
-    if (best) lines.push("월 요금이 가장 낮은 곳은 " + best.name + " VAT 포함 " + won(best.m) + " (VAT 별도 " + won(vatExclOf(best.m)) + ")이에요.");
     if (asksInstallFee) lines.push("설치비는 1회성이고, 인터넷 단독은 LG U+·SK 36,300원 / KT 36,000원, 인터넷+TV는 약 56,000원 선입니다.");
     else lines.push("인터넷+TV로 묶으면 사은품이 커져서 대부분 유리해요. TV를 보신다면 실속형 조합으로 다시 계산해 드릴게요.");
     lines.push("가정용은 1가구 단독 가입이고, 원룸·빌라처럼 여러 호실이면 홈 다회선(호실별 요금)으로 안내드립니다.");
@@ -37680,10 +37706,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var pLabel = (q.type === "rent") ? "홈 다회선(원룸·빌라)" : "기업 다회선(모텔·호텔·펜션·고시원 · 보증보험 필수)";
     lines.push("상품은 " + pLabel + "이에요.");
     lines.push("네, " + aiCondLabel(q) + " 기준으로 바로 계산해 봤어요. (항목 금액 VAT 별도 · 월 합계 VAT 별도/포함)");
-    var cheapest = q.res[0];
-    for (var i = 0; i < q.res.length; i++) {
-      if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
-    }
     /* 표시 순서는 LG U+ → KT → SK (금액은 실제 단가표 그대로) */
     var ordered = q.res.slice().sort(function (a, b) {
       var ra = (CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9;
@@ -37696,7 +37718,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         if (q.res[j].key === focusCarrier) lines.push("문의하신 " + q.res[j].name + "는 월 합계 (VAT 별도) " + won(q.res[j].supply) + " · 월 합계 (VAT 포함) " + won(q.res[j].monthly) + "입니다.");
       }
     }
-    lines.push("가장 저렴한 곳은 " + cheapest.name + " 월 합계 (VAT 별도) " + won(cheapest.supply) + " · 월 합계 (VAT 포함) " + won(cheapest.monthly) + "이에요.");
     lines.push("추천은 설치비 무상인 LG U+예요.");
     var inst = [];
     for (var k = 0; k < q.res.length; k++) {
@@ -37845,13 +37866,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       };
     }
     var q = aiMultiQuote(c);
-    var cheapest = q.res[0];
-    for (var i = 0; i < q.res.length; i++) if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
+    /* 2026-12-19 · 가장 싼 통신사 대신 주력(LG U+) 요금 기준으로 안내 */
+    var baseRow = q.res[0];
+    for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "lg") baseRow = q.res[i];
     return {
       ok: true, kind: "info",
       text: empathy + "지원금·사은품은 LG U+ 다회선 조건이 가장 유리한 편이라 먼저 추천드립니다. " + LG_PICK_LINE + "\n" +
         "고객 지원금(현금·상품권)은 통신사·약정·실수에 따라 달라져서 화면에 고정 금액으로 적어 두지 않았어요.\n" +
-        aiCondLabel(q) + " 기준 월 요금은 " + cheapest.name + " VAT 포함 " + won(cheapest.monthly) + " (VAT 별도 " + won(cheapest.supply) + ")부터이고, 여기에 지원금까지 얹으면 실제 부담은 더 내려갑니다.\n" +
+        aiCondLabel(q) + " 기준 월 요금은 " + baseRow.name + " VAT 포함 " + won(baseRow.monthly) + " (VAT 별도 " + won(baseRow.supply) + ")부터이고, 여기에 지원금까지 얹으면 실제 부담은 더 내려갑니다.\n" +
         "정확한 지원금은 상담에서 조건 확인 후 확정해 드릴게요.",
       condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
       actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
@@ -38150,7 +38172,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       points: [
         "1:8 구성이면 회선 하나로 방마다 TV를 붙일 수 있어요",
         "공용 와이파이와 방별 속도 편차를 줄이는 게 핵심이에요",
-        "시설 규모에 맞춘 최저 구성부터 안내해 드려요"
+        "시설 규모에 맞춘 알맞은 구성을 안내해 드려요"
       ],
       ask: "방이 몇 개 정도 있으세요?",
       unit: "실",
@@ -38333,7 +38355,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         text: "CCTV와 손님용 와이파이를 같이 쓰시면 업로드 대역과 공유기 위치가 핵심이에요.\n" +
           "· CCTV 녹화는 업로드를 계속 쓰기 때문에 인터넷과 같은 회선이면 끊김이 생길 수 있어요.\n" +
           "· 매장이 넓으면 공유기를 여러 대 두거나 매장용 AP로 나누는 게 안정적입니다.\n" +
-          "· 단자함·배선 상태까지 같이 보고 최소 구성으로 잡아 드릴게요."
+          "· 단자함·배선 상태까지 같이 보고 필요한 구성으로 잡아 드릴게요."
       }
     }
   };
@@ -39471,7 +39493,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   var SHARE_BASE = [
     { key: "lg", label: "LG U+", tag: "주력 추천 · 다회선·원룸 강세", color: "#E6007E", pct: 58 },
     { key: "kt", label: "KT", tag: "기업·안정성", color: "#0EA5E9", pct: 26 },
-    { key: "sk", label: "SK브로드밴드", tag: "가성비 최저가", color: "#FF5A2C", pct: 16 }
+    { key: "sk", label: "SK브로드밴드", tag: "가성비", color: "#FF5A2C", pct: 16 }
   ];
 
   var SHARE_REAL_MIN = 10; /* 실제 접수 10건 이상일 때만 실제 분포, 그 전에는 참고 지표 */
@@ -40970,10 +40992,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function staffPitchText(rooms, detail) {
     var q = aiMultiQuote({ type: "rent", rooms: rooms, speed: "500M", term: 3 });
-    var cheapest = q.res[0];
-    for (var i = 1; i < q.res.length; i++) if (q.res[i].monthly < cheapest.monthly) cheapest = q.res[i];
+    /* 2026-12-19 · 설득 멘트도 가장 싼 통신사가 아니라 주력(LG U+) 기준 */
+    var pickRow = q.res[0];
+    for (var i = 1; i < q.res.length; i++) if (q.res[i].key === "lg") pickRow = q.res[i];
     var text = "건물주 설득 멘트 예시입니다.\n\n" +
-      "\"" + rooms + "실을 한 번에 정리하면 호실당 " + won(cheapest.perRoom) + "(" + cheapest.name + " · 500M)로 맞출 수 있습니다. " +
+      "\"" + rooms + "실을 한 번에 정리하면 호실당 " + won(pickRow.perRoom) + "(" + pickRow.name + " · 500M)로 맞출 수 있습니다. " +
       "위약금은 남은 약정 기간만큼만 발생하니, 만기 시점에 맞춰 교체하면 부담이 거의 없습니다. " +
       "설치·철거는 하루에 끝내고, 세입자 안내문도 본사에서 준비해 드립니다.\"\n\n" +
       "· 포인트: ① 월 절감액을 숫자로 ② 위약금은 만기 맞춰 정리 ③ 하루 설치·철거 ④ 세입자 안내문 제공\n" +
