@@ -1523,6 +1523,36 @@ body.modal-open{overflow:hidden}
 .admin-group summary::-webkit-details-marker{display:none}
 .admin-group summary::after{content:"+";color:var(--muted);font-weight:700}
 .admin-group[open] summary::after{content:"−"}
+/* ---------- 2026-12-19 · 본사 요금표·수수료 2분류 배너 + 실당 수수료 자동 합계 ---------- */
+.admin-grp{margin-top:14px;padding:10px 10px 12px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(180deg,rgba(248,250,255,.92),rgba(255,255,255,.6));min-width:0}
+.admin-grp:first-child{margin-top:2px}
+.admin-grp-fee{border-color:rgba(255,90,44,.4);background:linear-gradient(180deg,rgba(255,90,44,.075),rgba(255,255,255,.72))}
+.admin-grp-rate{border-color:rgba(17,44,102,.18);background:linear-gradient(180deg,rgba(17,44,102,.05),rgba(255,255,255,.72))}
+.admin-grp-banner{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:12px;color:#fff;min-width:0}
+.admin-grp-banner.fee{background:linear-gradient(125deg,#0B1220 0%,#16243C 55%,#3A1B0A 100%);border:1.5px solid rgba(255,90,44,.7);box-shadow:0 14px 28px -20px rgba(2,6,23,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.admin-grp-banner.rate{background:linear-gradient(125deg,#132449 0%,#1B3A6B 60%,#0F2A52 100%);border:1.5px solid rgba(120,170,255,.5);box-shadow:0 14px 28px -20px rgba(2,6,23,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.admin-grp-banner .agb-ico{flex:0 0 auto;font-size:22px;line-height:1}
+.admin-grp-banner .agb-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.admin-grp-banner .agb-tx b{font-size:13px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:#fff;word-break:keep-all}
+.admin-grp-banner .agb-tx small{font-size:10.3px;font-weight:700;line-height:1.4;color:rgba(232,239,255,.78);word-break:keep-all}
+.admin-grp-banner.fee .agb-tx b{color:#FFE2B8}
+.admin-grp-banner.fee .agb-tx small{color:rgba(255,226,184,.78)}
+.admin-grp-hint{margin:9px 4px 0;font-size:10.2px;line-height:1.55;color:var(--muted)}
+.admin-fee-sum{margin:2px 12px 10px;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(255,90,44,.38);background:linear-gradient(160deg,#111C31,#0B1220);color:#E8EFFF;min-width:0}
+.afs-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;margin-bottom:6px}
+.afs-head b{font-size:12.3px;font-weight:900;color:#FFD79A;letter-spacing:-.01em}
+.afs-head span{font-size:9.8px;font-weight:700;color:rgba(232,239,255,.62)}
+.afs-row{padding:8px 0;border-top:1px solid rgba(255,255,255,.09)}
+.afs-row:first-of-type{border-top:0;padding-top:2px}
+.afs-line{display:flex;align-items:baseline;gap:5px 7px;flex-wrap:wrap;font-size:11.4px;line-height:1.45;min-width:0}
+.afs-name{color:#9FC3FF;font-weight:900;font-size:11.6px;letter-spacing:-.01em}
+.afs-formula{color:#DCE7FF;font-weight:700}
+.afs-formula b{font-family:var(--font-num);font-weight:900;color:#FFFFFF}
+.afs-eq{color:#FF9B78;font-weight:900}
+.afs-total{margin-left:auto;font-family:var(--font-num);font-size:15px;font-weight:900;color:#FFD79A;letter-spacing:-.02em;white-space:nowrap}
+.afs-sub{margin-top:4px;font-size:10.2px;line-height:1.55;color:rgba(232,239,255,.76);word-break:keep-all}
+.afs-empty{margin:2px 0 0;font-size:10.4px;line-height:1.55;color:rgba(232,239,255,.7)}
+@media (max-width:420px){ .afs-total{font-size:13.6px} .admin-grp{padding:8px 8px 10px} .admin-fee-sum{margin:2px 4px 8px} }
 .admin-guide{margin-top:12px;border-color:rgba(230,0,126,.28);background:linear-gradient(180deg,rgba(230,0,126,.06),rgba(255,255,255,.5))}
 .admin-guide summary{font-size:14px;font-weight:800;color:#8a0050}
 .admin-guide-body{padding:4px 14px 14px}
@@ -8891,6 +8921,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           </div>
           <label class="lead-field" id="leadConstructionFeeField" hidden><span>예상 구내공사비 (선택 · 실사 후 확정)</span><input type="text" id="leadConstructionFee" name="construction_fee" inputmode="numeric" autocomplete="off" data-money value="0원" placeholder="실사 전이면 0원 (실사 후 본사 확정)"></label>
           <label class="lead-field"><span>기준 수수료 (원 · 부가세 별도)</span><input type="text" id="leadFee" inputmode="numeric" autocomplete="off" data-money placeholder="자동 계산"></label>
+          <p class="lead-fee-note wide" id="leadFeeCalcNote" hidden>실당 수수료 × 실수 = 자동 합계</p>
           <label class="lead-field"><span>고객 지원금(고객 수수료) (원)</span><input type="text" id="leadCustomerFee" name="customer_fee" inputmode="numeric" autocomplete="off" data-money value="0원" placeholder="0"></label>
           <div class="lead-field wide"><span>정산 방식</span>
             <div class="chips tax-chips" id="leadTaxChips" role="group" aria-label="정산 방식">
@@ -9393,7 +9424,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="admin-catbar" id="adminCatBar" role="tablist" aria-label="본사 업무 4대 영역">
         <button type="button" class="admin-cat" role="tab" data-admin-cat="work" aria-selected="true"><span class="ac-ico" aria-hidden="true">📊</span><span class="ac-tx">접수·정산</span><span class="ac-n" id="adminCatN_work"></span></button>
         <button type="button" class="admin-cat" role="tab" data-admin-cat="biz" aria-selected="false"><span class="ac-ico" aria-hidden="true">🤝</span><span class="ac-tx">협력점·파트너</span><span class="ac-n" id="adminCatN_biz"></span></button>
-        <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">단가·설정</span><span class="ac-n" id="adminCatN_set"></span></button>
+        <button type="button" class="admin-cat" role="tab" data-admin-cat="set" aria-selected="false"><span class="ac-ico" aria-hidden="true">⚙️</span><span class="ac-tx">요금표·수수료</span><span class="ac-n" id="adminCatN_set"></span></button>
         <!-- 2026-12-14 · 본사 보드에서 협력점 모드로 안 바꾸고 바로 견적서를 쓰는 길
              + 견적을 내다가 바로 세입자 개통안내문·계약까지 → 버튼 두 개를 하나로 합쳤습니다 -->
         <div class="admin-tools-row" role="group" aria-label="본사 직영 도구">
@@ -9460,7 +9491,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="button" role="tab" data-admin-tab="partners" aria-selected="false">협력점·파트너 관리 <span class="admin-tab-count" id="adminPartnerCount"></span></button>
         <button type="button" role="tab" data-admin-tab="upstream" aria-selected="false">파트너(상부점) 정산 <span class="admin-tab-count" id="adminUpstreamCount"></span></button>
       </div>
-      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="단가·설정" id="adminTabBarSet" data-admin-cat-group="set" hidden>
+      <div class="admin-tabs admin-subtabs" role="tablist" aria-label="요금표·수수료" id="adminTabBarSet" data-admin-cat-group="set" hidden>
         <button type="button" role="tab" data-admin-tab="multi" aria-selected="false">다회선 요금표</button>
         <button type="button" role="tab" data-admin-tab="soho" aria-selected="false">소호·기업 요금표</button>
         <button type="button" role="tab" data-admin-tab="legal" aria-selected="false">⚖️ 민사·법적조치</button>
@@ -16636,7 +16667,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         ["ws", "📋 견적·안내문·계약"],
         ["leads", "📊 접수·정산"],
         ["partners", "🤝 협력점·파트너"],
-        ["multi", "⚙️ 단가·설정"]
+        ["multi", "⚙️ 요금표·수수료"]
       ];
     }
     return [];
@@ -22803,7 +22834,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       .map(function (k) { return PARTNER_FEE_LABEL[k] + " " + feeShort(c[k]) + "/" + PARTNER_FEE_UNIT[k]; }).join(" · ");
   }
 
-  function commissionFor(q) {
+  /* 2026-12-19 · 실당 수수료 (LG는 기본형·프리미엄 추가 · 5년 추가 포함) — 실수와 곱하기 전 단가 */
+  function commissionPerRoom(q) {
     if (q && q.kind === "renew") return 0;
     /* 협력점 개별 단가가 있으면 그 값, 없으면 본사 공통 단가 (effFeeOf) */
     if (q && q.kind === "soho") return Math.round(num(effFeeOf("soho").per));
@@ -22815,7 +22847,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (q.grade === "basic" || q.grade === "premium") per += num(s.commissionBasicAdd);
       if (Number(q.term) === 5) per += num(s.commission5yrAdd);
     }
-    return Math.round(per * Math.max(1, q.rooms || 1));
+    return Math.round(per);
+  }
+  function commissionFor(q) {
+    if (q && q.kind === "renew") return 0;
+    /* 협력점 개별 단가가 있으면 그 값, 없으면 본사 공통 단가 (effFeeOf) */
+    if (q && q.kind === "soho") return Math.round(num(effFeeOf("soho").per));
+    /* LG 기업 다회선은 원룸 홈 다회선(27만/실)이 아니라 건당 수수료(보증보험료 포함) — 본사 공통값 그대로 */
+    if (q && q.lgBiz) return Math.round(num((CONFIG.sales.lg || {}).bizCommission));
+    return Math.round(commissionPerRoom(q) * Math.max(1, q.rooms || 1));
   }
 
   function commissionNoteFor(q) {
@@ -23094,6 +23134,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var q = leadQuote();
     var fee = commissionFor(q);
     var note = commissionNoteFor(q);
+    /* 2026-12-19 · 실당 수수료 × 실수 자동 합계를 입력 칸 바로 아래에 실시간 표시 */
+    if ($("leadFeeCalcNote")) {
+      var feePerRoom = commissionPerRoom(q);
+      var calcRooms = Math.max(1, Math.round(num(q.rooms) || 1));
+      var showCalc = feePerRoom > 0 && !(q.kind === "renew" || q.kind === "soho" || q.lgBiz);
+      $("leadFeeCalcNote").hidden = !showCalc;
+      if (showCalc) $("leadFeeCalcNote").textContent = "실당 수수료 " + won(feePerRoom) + " × " + calcRooms + "실 = 자동 합계 " + won(Math.round(feePerRoom * calcRooms)) + " (기준 수수료)";
+    }
     if ($("leadCarrierField")) $("leadCarrierField").value = q.key;
     if ($("leadQuoteField")) $("leadQuoteField").value = q.name + " · " + q.detail;
     if ($("leadMonthlyField")) $("leadMonthlyField").value = String(q.monthly);
@@ -23422,6 +23470,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function leadBase(l) {
     return Math.max(0, Math.round(l && l.baseFee != null ? num(l.baseFee) : (num(l && l.fee) + num(l && l.customerFee))));
+  }
+  /* 2026-12-19 · 접수 카드 금액 내역 — 실당 수수료 × 실수 = 기준 수수료 자동 합계 줄 */
+  function leadFeePerRoomHtml(l) {
+    if (!l) return "";
+    if (l.productGroup === "biz" || l.lgBiz || String(l.detail || "").indexOf("재약정") >= 0) return "";
+    var rooms = Math.max(1, Math.round(num(l.feeRooms) || num(l.rooms) || 1));
+    var per = Math.round(num(l.feePerRoom));
+    if (!(per > 0)) {
+      var base = leadBase(l);
+      if (base > 0 && rooms > 1 && base % rooms === 0) per = base / rooms;
+    }
+    if (!(per > 0)) return "";
+    return '<div class="adm-d-lines">실당 수수료 자동 합계: <b>' + fmt(per) + "원</b> × " + rooms + "실 = <b>" + fmt(per * rooms) + "원</b></div>";
   }
 
   function leadCustomerFee(l) {
@@ -25649,6 +25710,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       rooms: q.rooms,
       fee: split.net,
       baseFee: split.base,
+      feePerRoom: commissionPerRoom(q),
+      feeRooms: Math.max(1, Math.round(num(q.rooms) || 1)),
       hqDeduct: split.hq,
       hqRate: hqVisitRate(),
       handling: LEAD_HANDLING,
@@ -27639,7 +27702,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
       var detailHtml =
         '<div class="adm-d-sec"><span class="adm-d-title">정산 현황</span>' + settleFlow + "</div>" +
-        '<div class="adm-d-sec"><span class="adm-d-title">금액 내역</span>' + feeGrid +
+        '<div class="adm-d-sec"><span class="adm-d-title">금액 내역</span>' + feeGrid + leadFeePerRoomHtml(l) +
           (upstreamLabelOf(l)
             ? '<div class="adm-d-lines">파트너: <b>' + esc(upstreamLabelOf(l)) + "</b> · 받을 " + won(upstreamFeeOf(l)) + " · " +
               (upstreamPaidOf(l) ? "입금완료 " + esc(upstreamPaidAtOf(l)) : "미입금") + " " + partnerFeeWarnHtml(l) + "</div>"
@@ -28143,8 +28206,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         ["multi.lgBiz.inet500", "인터넷 500M (회선당)"],
         ["multi.lgBiz.iptv", "기업 단체형 TV 219ch (실당)"],
         ["multi.lgBiz.l2", "L2 층장비 임대 (대당 · 인터넷 회선 2개당 1대)"],
-        ["multi.lgBiz.stb4k", "4K STB (실당)"],
-        ["sales.lg.bizCommission", "기업 다회선 수수료 (건당 · 보증보험료 포함)"]
+        ["multi.lgBiz.stb4k", "4K STB (실당)"]
       ]
     },
     {
@@ -28191,7 +28253,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "multi", title: "지원금 · 실당 수수료 (부가세 별도)",
+      pane: "multi", cls: "fee", autoSum: true, title: "지원금 · 실당 수수료 (부가세 별도)",
       fields: [
         ["sales.lg.cash", "LG 지원금(현금 · 3년)"], ["sales.lg.cash5yr", "LG 지원금(현금 · 5년)"], ["sales.lg.base", "LG 기준 실수"],
         ["sales.lg.commission", "LG 실당 수수료"], ["sales.lg.commissionBasicAdd", "LG 기본형·프리미엄 추가(실당)"], ["sales.lg.commission5yrAdd", "LG 5년 추가(실당)"],
@@ -28202,13 +28264,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "multi", title: "본사 대면 계약 차감 (다회선 실당)",
+      pane: "multi", cls: "fee", title: "LG U+ 기업 다회선 수수료 (건당 · 보증보험료 포함)",
+      fields: [
+        ["sales.lg.bizCommission", "기업 다회선 수수료 (건당 · 보증보험료 포함)"]
+      ]
+    },
+    {
+      pane: "multi", cls: "fee", title: "본사 대면 계약 차감 (다회선 실당)",
       fields: [
         ["sales.hqVisitDeductPerRoom", "본사 대면 계약 요청 시 실당 차감 (원)"]
       ]
     },
     {
-      pane: "multi", title: "지급 조건 · 수수료 문구",
+      pane: "multi", cls: "fee", title: "지급 조건 · 수수료 문구",
       fields: [
         ["sales.lg.commissionNote", "LG 수수료 문구", "", "text"],
         ["sales.sk.commissionNote", "SK 수수료 문구", "", "text"],
@@ -28223,7 +28291,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "multi", title: "선납권 · 할인 메모",
+      pane: "multi", cls: "fee", title: "선납권 · 할인 메모",
       fields: [
         ["sales.lg.prepayNote", "LG 선납 메모", "", "text"],
         ["sales.sk.prepayNote", "SK 선납 메모", "", "text"],
@@ -28268,15 +28336,20 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ]
     },
     {
-      pane: "soho", title: "소호 · 설치비 · 기업 수수료",
+      pane: "soho", title: "소호 · 설치비",
       fields: [
         ["soho.install.inet", "설치비 · 인터넷만 (회선)"], ["soho.install.inetTv", "설치비 · 인터넷(TV 동시 · 회선)"], ["soho.install.tv", "설치비 · TV 대"],
-        ["soho.gigaL2", "기기L2 임대료 · LG 오피스넷 회선당 (VAT 별도)"],
+        ["soho.gigaL2", "기기L2 임대료 · LG 오피스넷 회선당 (VAT 별도)"]
+      ]
+    },
+    {
+      pane: "soho", cls: "fee", title: "소호·기업 오피스넷 수수료 (건당 · 부가세 별도)",
+      fields: [
         ["sales.soho.commission", "소호·기업 오피스넷 수수료 (건당 · 0이면 미정)"]
       ]
     },
     {
-      pane: "soho", title: "소호 · 지원금 안내",
+      pane: "soho", cls: "fee", title: "소호 · 지원금 안내",
       fields: [
         ["sales.lg.sohoInstall", "소호 설치비 안내", "", "text"],
         ["sales.lg.sohoSupport", "소호 지원금 안내", "", "text"]
@@ -28989,20 +29062,122 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return dups;
   }
 
-  function buildAdminForm() {
-    var panes = { multi: "", soho: "", policy: "" };
-    var opened = { multi: false, soho: false, policy: false };
-    ADMIN_SCHEMA.forEach(function (g) {
-      var pane = panes[g.pane] == null ? "multi" : g.pane;
-      var html = '<details class="admin-group"' + (g.carrier ? ' data-carrier="' + g.carrier + '"' : "") + (opened[pane] ? "" : " open") + "><summary>" + esc(g.title) + '</summary><div class="admin-grid">';
-      g.fields.forEach(function (f) { html += adminFieldHtml(f[0], f[1], f[3] || "number"); });
-      html += "</div></details>";
-      panes[pane] += html;
-      opened[pane] = true;
+  /* ============================================================
+     2026-12-19 · 지원금 · 실당(객실당) 수수료 자동 합계
+     · 기준 실수 × 실당 수수료를 바꾸는 즉시 요약 줄에 계산합니다.
+     · LG는 기본형·프리미엄 추가 · 5년 추가까지 함께 보여 줍니다.
+     · 실제 저장값(CONFIG)·숫자는 바꾸지 않고 표시만 합니다.
+     ============================================================ */
+  var ADMIN_FEE_SUM_CARRIERS = [
+    { key: "lg", name: "LG U+", extra: true },
+    { key: "sk", name: "SK브로드밴드" },
+    { key: "kt", name: "KT" }
+  ];
+  var ADMIN_FEE_SUM_MORE = { sky: "KT스카이라이프", hello: "LG헬로비전" };
+
+  function adminCfgFieldNum(path) {
+    var el = document.querySelector('#adminForm [data-cfg="' + path + '"]');
+    var raw = el ? el.value : getPath(CONFIG, path);
+    return Math.max(0, Math.round(num(raw)));
+  }
+  function adminFeeAutoSumModel() {
+    var rows = [], seen = {};
+    function add(key, name, extra) {
+      if (seen[key]) return;
+      var base = adminCfgFieldNum("sales." + key + ".base");
+      var per = adminCfgFieldNum("sales." + key + ".commission");
+      var total = Math.round(base * per);
+      var row = { key: key, name: name, base: base, per: per, total: total, extra: [] };
+      if (extra) {
+        var basicAdd = adminCfgFieldNum("sales." + key + ".commissionBasicAdd");
+        var fiveAdd = adminCfgFieldNum("sales." + key + ".commission5yrAdd");
+        row.extra.push("기본 " + fmt(total) + "원");
+        if (fiveAdd > 0) row.extra.push("5년 추가 적용 시 " + fmt(Math.round(base * (per + fiveAdd))) + "원");
+        if (basicAdd > 0) row.extra.push("기본형·프리미엄 추가 적용 시 " + fmt(Math.round(base * (per + basicAdd))) + "원");
+        if (fiveAdd > 0 && basicAdd > 0) row.extra.push("5년+기본형·프리미엄 " + fmt(Math.round(base * (per + fiveAdd + basicAdd))) + "원");
+      }
+      seen[key] = true;
+      rows.push(row);
+    }
+    ADMIN_FEE_SUM_CARRIERS.forEach(function (c) { add(c.key, c.name, c.extra); });
+    /* 기준 실수·실당 수수료 칸이 더 있는 통신사(스카이라이프·헬로비전 등)도 자동으로 합산 */
+    if ($("adminForm")) {
+      Array.prototype.forEach.call($("adminForm").querySelectorAll('[data-cfg^="sales."][data-cfg$=".base"]'), function (el) {
+        var p = el.getAttribute("data-cfg") || "";
+        var k = p.replace(/^sales\./, "").replace(/\.base$/, "");
+        if (!k || seen[k]) return;
+        if (!document.querySelector('#adminForm [data-cfg="sales.' + k + '.commission"]')) return;
+        add(k, ADMIN_FEE_SUM_MORE[k] || k.toUpperCase(), false);
+      });
+    }
+    return rows;
+  }
+  function adminFeeAutoSumHtml() {
+    var rows = adminFeeAutoSumModel();
+    var h = '<div class="afs-head"><b>🧮 자동 합계</b><span>기준 실수 × 실당 수수료 (부가세 별도)</span></div>';
+    if (!rows.length) return h + '<p class="afs-empty">기준 실수 · 실당 수수료를 입력하면 합계가 자동으로 계산됩니다.</p>';
+    rows.forEach(function (r) {
+      h += '<div class="afs-row" data-fee-sum="' + esc(r.key) + '"><div class="afs-line">' +
+        '<b class="afs-name">' + esc(r.name) + '</b>' +
+        '<span class="afs-formula"><b data-fee-sum-base>' + fmt(r.base) + '</b>실 × <b data-fee-sum-per>' + fmt(r.per) + '원</b></span>' +
+        '<span class="afs-eq">=</span><b class="afs-total" data-fee-sum-total>' + fmt(r.total) + '원</b></div>';
+      if (r.extra && r.extra.length > 1) {
+        h += '<div class="afs-sub">' + r.extra.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join(" · ") + '</div>';
+      }
+      h += '</div>';
     });
-    if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML = panes.multi + salesLgTierCardHtml();
-    if ($("adminPaneSoho")) $("adminPaneSoho").innerHTML = panes.soho + sohoFeeCardHtml();
-    if ($("adminPanePolicy")) $("adminPanePolicy").innerHTML = panes.policy + policyExtraHtml();
+    return h;
+  }
+  function updateAdminFeeAutoSum() {
+    var box = $("adminFeeAutoSum");
+    if (!box) return;
+    box.innerHTML = adminFeeAutoSumHtml();
+  }
+
+  function adminGroupDetailsHtml(g, open) {
+    var cls = g.cls === "fee" ? "fee" : "rate";
+    var html = '<details class="admin-group"' + (g.carrier ? ' data-carrier="' + g.carrier + '"' : "") +
+      ' data-admin-group="' + cls + '"' + (open ? " open" : "") + '><summary>' + esc(g.title) + '</summary>';
+    if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 자동 합계</b><span>기준 실수 × 실당 수수료 (부가세 별도)</span></div></div>';
+    html += '<div class="admin-grid">';
+    g.fields.forEach(function (f) { html += adminFieldHtml(f[0], f[1], f[3] || "number"); });
+    html += "</div></details>";
+    return html;
+  }
+
+  function buildAdminForm() {
+    var fee = { multi: "", soho: "" }, rate = { multi: "", soho: "" }, policy = "";
+    /* 맨 위 = 수수료 입력(첫 카드만 펼침) / 그 아래 = 고객 요금표(첫 카드만 펼침) */
+    var opened = { multi: false, soho: false, policy: false };
+    var openedRate = { multi: false, soho: false };
+    ADMIN_SCHEMA.forEach(function (g) {
+      var pane = (g.pane === "soho" || g.pane === "policy") ? g.pane : "multi";
+      var cls = g.cls === "fee" ? "fee" : "rate";
+      var open = false;
+      if (pane === "policy") { open = !opened.policy; opened.policy = true; }
+      else if (cls === "fee") { open = !opened[pane]; opened[pane] = true; }
+      else { open = !openedRate[pane]; openedRate[pane] = true; }
+      var html = adminGroupDetailsHtml(g, open);
+      if (pane === "policy") policy += html;
+      else if (cls === "fee") fee[pane] += html;
+      else rate[pane] += html;
+    });
+    var feeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>지원금 · 실당(객실당) 수수료 입력 (자동 합계)</b><small>본사·협력점 내부용 · 부가세 별도 · 실수 × 실당 수수료 자동 계산</small></div></div>';
+    var rateBanner = '<div class="admin-grp-banner rate"><span class="agb-ico" aria-hidden="true">📋</span><div class="agb-tx"><b>고객 요금표 (통신사별 월 요금 · 설치비)</b><small>고객에게 안내하는 월 요금 · 설치비</small></div></div>';
+    var partnerHint = '<p class="admin-grp-hint">협력점별 개별 단가는 [🤝 협력점·파트너] 탭 → 협력점 카드의 [🎯 개별 단가 설정]에서 바꿉니다.</p>';
+    if ($("adminPaneMulti")) $("adminPaneMulti").innerHTML =
+      '<section class="admin-grp admin-grp-fee" id="adminFeeGroupMulti" data-admin-group="fee">' + feeBanner +
+        fee.multi + salesLgTierCardHtml() + partnerHint + '</section>' +
+      '<section class="admin-grp admin-grp-rate" id="adminRateGroupMulti" data-admin-group="rate">' + rateBanner +
+        rate.multi + '</section>';
+    var sohoFeeBanner = '<div class="admin-grp-banner fee"><span class="agb-ico" aria-hidden="true">💰</span><div class="agb-tx"><b>소호·오피스넷 수수료 단가 (본사·협력점 내부용)</b><small>부가세 별도 · 건당 수수료 · 여기서 바꾸면 바로 반영</small></div></div>';
+    if ($("adminPaneSoho")) $("adminPaneSoho").innerHTML =
+      '<section class="admin-grp admin-grp-fee" id="adminFeeGroupSoho" data-admin-group="fee">' + sohoFeeBanner +
+        sohoFeeCardHtml() + fee.soho + partnerHint + '</section>' +
+      '<section class="admin-grp admin-grp-rate" id="adminRateGroupSoho" data-admin-group="rate">' + rateBanner +
+        rate.soho + sohoRateCardHtml() + '</section>';
+    if ($("adminPanePolicy")) $("adminPanePolicy").innerHTML = policy + policyExtraHtml();
+    updateAdminFeeAutoSum();
     wirePolicyExtras();
   }
 
@@ -29014,6 +29189,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       else if (el.hasAttribute("data-money")) el.value = moneyText(v == null ? 0 : v);
       else el.value = String(v == null ? 0 : v);
     });
+    updateAdminFeeAutoSum();
     Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg-toggle]"), function (el) {
       el.checked = !!getPath(CONFIG, el.getAttribute("data-cfg-toggle"));
     });
@@ -33021,6 +33197,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       });
     });
 
+    /* 2026-12-19 · 지원금 · 실당 수수료 칸을 바꿀 때마다 자동 합계를 즉시 다시 계산 */
+    if ($("adminForm") && !$("adminForm").__feeSumWired) {
+      $("adminForm").__feeSumWired = true;
+      var adminFeeSumLive = function (ev) {
+        var t = ev.target;
+        if (!t || !t.getAttribute) return;
+        var p = t.getAttribute("data-cfg") || "";
+        if (/^sales\./.test(p)) updateAdminFeeAutoSum();
+      };
+      $("adminForm").addEventListener("input", adminFeeSumLive);
+      $("adminForm").addEventListener("change", adminFeeSumLive);
+    }
     if ($("adminSave")) {
       $("adminSave").addEventListener("click", function () {
         collectAdminForm();
@@ -35836,7 +36024,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T20:10:26+09:00";
+  var BUILD_VERSION = "2026-12-19T20:36:07+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -36575,20 +36763,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return sohoCompareRows().length;
   }
 
-  /* 관리자 — 소호·오피스넷 수수료·요금 기준표 (언제든 수정) */
+  /* 관리자 — 소호·오피스넷 수수료 단가표 (본사·협력점 내부용 · 언제든 수정) */
   function sohoFeeCardHtml() {
-    var f = sohoFeeCfg(), c = sohoCfg(), o = officeCfg();
+    var f = sohoFeeCfg();
     function inp(path, label, val) {
       return '<label class="admin-field"><span>' + esc(label) + "</span>" +
         '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
     }
-    function inpText(path, label, val, step) {
-      return '<label class="admin-field"><span>' + esc(label) + "</span>" +
-        '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
-    }
-    var gen = f.gen || {}, safeAdd = f.safeAdd || {}, feePhone = f.phone || {}, feeTv = f.tv || {};
-    var g = c.general || {}, sa = c.safe || {}, ph = c.phone || {}, tv = c.tv || {};
-    var html = '<details class="admin-group" id="sohoFeeCard" open><summary>소호 · 오피스넷 수수료·요금 기준표 (여기서 바꾸면 바로 반영)</summary>' +
+    var gen = f.gen || {}, safeAdd = f.safeAdd || {};
+    var html = '<details class="admin-group" id="sohoFeeCard" open><summary>소호 · 오피스넷 수수료 단가 (부가세 별도)</summary>' +
       '<div style="padding:0 12px 12px">' +
         '<p class="admin-note"><b>소호 일반 단품 수수료</b> — 사장님 정책에서 직접 수정하세요 (부가세 별도)</p>' +
         '<div class="admin-grid">' +
@@ -36608,6 +36791,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           inp("sales.sohoFees.tps", "TPS(인터넷+070+TV) 수수료", f.tps) +
           inp("sales.sohoFees.extraLine", "추가 회선(2회선부터) 수수료", f.extraLine) +
         "</div>" +
+      '</div></details>';
+    /* (주)두웰 정책 참고는 수수료 참고자료라 수수료 단가표 그룹에 함께 둡니다 */
+    html += dowellPolicyHtml1215();
+    return html;
+  }
+
+  /* 관리자 — 소호·오피스넷 고객 요금표 (부가세 포함 월 요금 · 설치비) */
+  function sohoRateCardHtml() {
+    var c = sohoCfg(), o = officeCfg();
+    function inpText(path, label, val, step) {
+      return '<label class="admin-field"><span>' + esc(label) + "</span>" +
+        '<input type="text" inputmode="numeric" autocomplete="off" data-money data-cfg="' + esc(path) + '" value="' + esc(moneyText(val == null ? 0 : val)) + '"></label>';
+    }
+    var g = c.general || {}, sa = c.safe || {}, ph = c.phone || {}, tv = c.tv || {};
+    var html = '<details class="admin-group" id="sohoRateCard"><summary>소호 · 오피스넷 월 요금 기준표 (부가세 포함 · 3년 약정)</summary>' +
+      '<div style="padding:0 12px 12px">' +
         '<p class="admin-note"><b>소호 월 요금</b> (부가세 포함 · 3년 약정) — 일반 단품 / 안심보상</p>' +
         '<div class="admin-grid">' +
           inpText("sohoCompare.general.100M", "일반 100M", g["100M"]) + inpText("sohoCompare.general.500M", "일반 500M", g["500M"]) + inpText("sohoCompare.general.1G", "일반 1G", g["1G"]) +
@@ -36665,11 +36864,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         inpText("sohoCompare." + k + ".install.office", "설치비 오피스넷 회선", ins.office) +
         "</div>";
     });
+    html += "</div></details>";
+    return html;
+  }
+
+  /* (주)두웰 26년 12월 통합정책 — 수수료 참고 · 환수 규정 · 경품 가이드 (본사 전용) */
+  function dowellPolicyHtml1215() {
     /* ============================================================
        2026-12-15 · (주)두웰 26년 12월 통합정책 (본사 전용 참고)
        — 엑셀 시트 LG_소호 · SKB · KT · 환수규정에서 옮긴 값. 고객·협력점 화면에는 나오지 않습니다.
        ============================================================ */
-    html += '<details class="admin-group" id="dowellPolicy1215"><summary>📑 (주)두웰 26년 12월 통합정책 — 수수료 참고 · 환수 규정 · 경품 가이드 (본사 전용)</summary>' +
+    var html = '<details class="admin-group" id="dowellPolicy1215"><summary>📑 (주)두웰 26년 12월 통합정책 — 수수료 참고 · 환수 규정 · 경품 가이드 (본사 전용)</summary>' +
       '<div style="padding:0 12px 12px">' +
       '<p class="admin-note">2026년 12월 통합정책 엑셀의 <b>LG_소호 · SKB · KT · 환수규정</b> 시트를 옮긴 <b>본사 참고값</b>입니다. 정산은 <b>매주 금요일</b>(전주 월~일 개통분 = 익주 금요일 지급), 사은품은 개통 1주일 내 현금 · 본사상품권은 2~3일 내 발송입니다.</p>' +
       '<p class="admin-note"><b>LG U+ 소호 (부가세 별도 · 3년)</b><br>' +
@@ -36701,7 +36906,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '· 동일명의·동일장소·동일납부자 재가입(90일 이내) 및 기존회선 해지(360일) 전액 환수 · VOC 미처리 패널티 별도</p>' +
       '<p class="admin-note">금액은 <b>참고값</b>입니다. 실제 정산은 그 달 상부점(두웰) 정책서와 접수 조건으로 확정하세요. 사이트 계산기·견적서에는 이 수수료가 나오지 않습니다.</p>' +
       '</div></details>';
-    html += "</div></details>";
     return html;
   }
 
