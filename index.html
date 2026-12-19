@@ -2325,6 +2325,17 @@ body.work-sales #leadList{
 .lead-filter-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 9px;min-width:0}
 .lead-filter-label{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--muted);white-space:nowrap}
 .lead-filter{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+/* 2026-12-19 · 본사 보드 상단 필터 — 알약 대신 선택창 3개 */
+.lead-filter-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;min-width:0}
+.lead-filter-select{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0}
+.lead-filter-select .lead-filter-label{display:block;font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--muted);line-height:1.2}
+.lead-filter-select select{width:100%;min-width:0;min-height:38px;padding:8px 30px 8px 10px;border-radius:10px;border:1px solid var(--line);background-color:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px;color:var(--ink);font:inherit;font-size:12px;font-weight:800;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none}
+.lead-filter-select select:focus-visible{outline:2px solid color-mix(in srgb,var(--brand) 30%,transparent);outline-offset:1px;border-color:var(--brand)}
+@media (max-width:639px){
+  .lead-filter-selects{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .lead-filter-select:last-child{grid-column:1 / -1}
+  .lead-filter-select select{min-height:42px;font-size:13px}
+}
 @media (max-width:639px){
   .lead-field input,.lead-field textarea{font-size:16px;padding:12px 11px}
   .lead-field span{font-size:11px}
@@ -8490,23 +8501,22 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       <!-- 1) leads / settlement oversight -->
       <div class="admin-pane" id="adminPaneLeads">
         <div class="admin-lead-tools">
-          <div class="lead-filter-row">
-            <span class="lead-filter-label">협력점</span>
-            <div class="lead-filter" id="adminLeadRepFilter" role="group" aria-label="협력점 필터"></div>
-          </div>
-          <div class="lead-filter-row">
-            <span class="lead-filter-label">상태</span>
-            <div class="lead-filter" id="adminLeadStatusFilter" role="group" aria-label="접수 상태 필터"></div>
-          </div>
-          <div class="lead-filter-row">
-            <span class="lead-filter-label">진행단계</span>
-            <div class="lead-filter" id="adminProgressFilter" role="group" aria-label="진행단계 필터"></div>
+          <!-- 2026-12-19 · 알약 18개 → 선택창 3개(협력점·상태·진행단계)로 압축 -->
+          <div class="lead-filter-selects" id="adminLeadFilterSelects">
+            <label class="lead-filter-select">
+              <span class="lead-filter-label">협력점</span>
+              <select id="adminLeadRepFilter" aria-label="협력점 필터"></select>
+            </label>
+            <label class="lead-filter-select">
+              <span class="lead-filter-label">상태</span>
+              <select id="adminLeadStatusFilter" aria-label="접수 상태 필터"></select>
+            </label>
+            <label class="lead-filter-select">
+              <span class="lead-filter-label">진행단계</span>
+              <select id="adminProgressFilter" aria-label="진행단계 필터"></select>
+            </label>
           </div>
           <p class="admin-note" id="adminProgressSummary"></p>
-          <div class="admin-io-row" style="margin-top:6px">
-            <button type="button" class="admin-io-btn" id="adminClearLocalBtn" hidden>🧹 기기 테스트 데이터 비우기</button>
-            <span class="admin-note" style="margin:0">이 브라우저에만 남은 미전송 테스트 접수·테스트 협력점을 한 번에 지웁니다.</span>
-          </div>
         </div>
         <p class="admin-note" id="adminPayoutNote"></p>
         <p class="admin-note" id="adminClawbackNote"></p>
@@ -8557,6 +8567,11 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
               </div>
               <p class="admin-note" id="hsDbMsg">접수·협력점·진행상황·계약서·서류 메타데이터가 서버에 보관되고, 엑셀에는 <b>가입일자(개통일)·만기일·약정(3년/5년)</b>이 함께 들어갑니다.</p>
               <div class="hsdb-kpi" id="hsDbKpi"></div>
+            </div>
+            <!-- 2026-12-19 · 상단에서 이동: 기기 테스트 데이터 비우기 + 안내 문구 -->
+            <div class="admin-io-row adm-clear-local" id="adminClearLocalRow">
+              <button type="button" class="admin-io-btn" id="adminClearLocalBtn" hidden>🧹 기기 테스트 데이터 비우기</button>
+              <span class="admin-note" style="margin:0">이 브라우저에만 남은 미전송 테스트 접수·테스트 협력점을 한 번에 지웁니다.</span>
             </div>
           </div>
         </div>
@@ -24882,45 +24897,48 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         if (l.leadType !== "consult") return false;
       } else if (ADMIN_LEAD_REP !== "all" && l.agentName !== ADMIN_LEAD_REP) return false;
       if (ADMIN_LEAD_STATUS !== "all" && l.status !== ADMIN_LEAD_STATUS) return false;
+      if (typeof ADMIN_PROGRESS_FILTER === "string" && ADMIN_PROGRESS_FILTER !== "all" && !leadMatchesProgress(l)) return false;
       return true;
     });
   }
 
   function renderAdminLeadFilters() {
-    var repBox = $("adminLeadRepFilter");
-    if (repBox) {
+    var repSel = $("adminLeadRepFilter");
+    if (repSel) {
       var names = [];
       LEADS.forEach(function (l) { if (l.agentName && names.indexOf(l.agentName) < 0) names.push(l.agentName); });
       if (LEADS.some(function (l) { return l.leadType === "consult"; })) names.unshift("고객상담");
       PARTNERS.forEach(function (p) { if (p.name && names.indexOf(p.name) < 0) names.push(p.name); });
       if (ADMIN_LEAD_REP !== "all" && names.indexOf(ADMIN_LEAD_REP) < 0) ADMIN_LEAD_REP = "all";
-      var rh = '<button type="button" class="chip" data-al-rep="all" aria-pressed="' + (ADMIN_LEAD_REP === "all" ? "true" : "false") + '">전체</button>';
+      var repCounts = {};
+      LEADS.forEach(function (l) {
+        if (l.leadType === "consult") repCounts["고객상담"] = (repCounts["고객상담"] || 0) + 1;
+        if (l.agentName) repCounts[l.agentName] = (repCounts[l.agentName] || 0) + 1;
+      });
+      var rh = '<option value="all">전체 (' + LEADS.length + ")</option>";
       names.forEach(function (n) {
-        rh += '<button type="button" class="chip" data-al-rep="' + esc(n) + '" aria-pressed="' + (ADMIN_LEAD_REP === n ? "true" : "false") + '">' + esc(n) + "</button>";
+        rh += '<option value="' + esc(n) + '">' + esc(n) + " (" + (repCounts[n] || 0) + ")</option>";
       });
-      repBox.innerHTML = rh;
-      Array.prototype.forEach.call(repBox.querySelectorAll("[data-al-rep]"), function (b) {
-        b.addEventListener("click", function () {
-          ADMIN_LEAD_REP = b.getAttribute("data-al-rep");
-          renderAdminLeads();
-        });
-      });
+      if (repSel.getAttribute("data-opts") !== rh) { repSel.innerHTML = rh; repSel.setAttribute("data-opts", rh); }
+      if (repSel.value !== ADMIN_LEAD_REP) repSel.value = ADMIN_LEAD_REP;
+      repSel.onchange = function () {
+        ADMIN_LEAD_REP = repSel.value || "all";
+        renderAdminLeads();
+      };
     }
-    var stBox = $("adminLeadStatusFilter");
-    if (stBox) {
+    var stSel = $("adminLeadStatusFilter");
+    if (stSel) {
       var sh = "";
       ADMIN_STATUSES.forEach(function (k) {
         var n = k === "all" ? LEADS.length : LEADS.filter(function (l) { return l.status === k; }).length;
-        sh += '<button type="button" class="chip" data-al-status-filter="' + k + '" aria-pressed="' + (ADMIN_LEAD_STATUS === k ? "true" : "false") + '">' +
-          ADMIN_STATUS_LABEL[k] + " " + n + "</button>";
+        sh += '<option value="' + k + '">' + esc(ADMIN_STATUS_LABEL[k]) + " (" + n + ")</option>";
       });
-      stBox.innerHTML = sh;
-      Array.prototype.forEach.call(stBox.querySelectorAll("[data-al-status-filter]"), function (b) {
-        b.addEventListener("click", function () {
-          ADMIN_LEAD_STATUS = b.getAttribute("data-al-status-filter");
-          renderAdminLeads();
-        });
-      });
+      if (stSel.getAttribute("data-opts") !== sh) { stSel.innerHTML = sh; stSel.setAttribute("data-opts", sh); }
+      if (stSel.value !== ADMIN_LEAD_STATUS) stSel.value = ADMIN_LEAD_STATUS;
+      stSel.onchange = function () {
+        ADMIN_LEAD_STATUS = stSel.value || "all";
+        renderAdminLeads();
+      };
     }
   }
 
@@ -33584,7 +33602,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T13:00:00+09:00";
+  var BUILD_VERSION = "2026-12-19T13:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -39912,9 +39930,24 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       sum.innerHTML = '<b>전체 진행현황</b> · 접수 ' + counts.all + "건 · 7단계 완료 <b>" + done7 + '</b>건 · 진행 전 ' + counts.none + "건";
     }
     if (!box) return;
-    var chips = [["all", "전체", counts.all], ["none", "진행 전", counts.none]];
-    PROGRESS_STAGES.forEach(function (st) { chips.push([st.key, st.label, counts[st.key] || 0]); });
-    box.innerHTML = chips.map(function (c) {
+    var opts = [["all", "전체", counts.all], ["none", "진행 전", counts.none]];
+    PROGRESS_STAGES.forEach(function (st) { opts.push([st.key, st.label, counts[st.key] || 0]); });
+    var known = false;
+    opts.forEach(function (c) { if (c[0] === ADMIN_PROGRESS_FILTER) known = true; });
+    if (!known) ADMIN_PROGRESS_FILTER = "all";
+    if (box.tagName === "SELECT") {
+      var ph = opts.map(function (c) {
+        return '<option value="' + c[0] + '">' + esc(c[1]) + " (" + c[2] + ")</option>";
+      }).join("");
+      if (box.getAttribute("data-opts") !== ph) { box.innerHTML = ph; box.setAttribute("data-opts", ph); }
+      if (box.value !== ADMIN_PROGRESS_FILTER) box.value = ADMIN_PROGRESS_FILTER;
+      box.onchange = function () {
+        ADMIN_PROGRESS_FILTER = box.value || "all";
+        renderAdminLeads();
+      };
+      return;
+    }
+    box.innerHTML = opts.map(function (c) {
       return '<button type="button" class="chip" data-ap-filter="' + c[0] + '" aria-pressed="' + (ADMIN_PROGRESS_FILTER === c[0] ? "true" : "false") + '">' +
         esc(c[1]) + " " + c[2] + "</button>";
     }).join("");
