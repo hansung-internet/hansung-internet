@@ -7199,6 +7199,164 @@ body > footer{contain-intrinsic-size:auto 610px}
   html.is-scrolling .callbar a.cta-call::after{animation-play-state:paused!important}
   .ltm-bar,.pref-card{contain:layout style}
 }
+
+/* ============================================================
+   2026-12-19 · ① 고객용 이벤트 팝업 ② 협력점 특별 프로모션 광고판 ③ 본사 관리 카드
+   · backdrop-filter 등 모바일 렉 유발 요소 없음 (단색 반투명 배경 + 그라디언트)
+   · 고객 팝업은 body[data-mode="customer"] 에서만, 협력점 광고판은 body.work-sales 에서만 표시
+   ============================================================ */
+body:not([data-mode="customer"]) #eventPopup{display:none!important}
+.evp-modal{padding:14px;z-index:126;overscroll-behavior:contain}
+.evp-modal .modal-back{background:rgba(4,9,20,.76);-webkit-backdrop-filter:none;backdrop-filter:none}
+.evp-card{
+  position:relative;width:100%;max-width:400px;margin:auto;padding:26px 22px 18px;border-radius:24px;overflow:hidden;
+  background:
+    radial-gradient(420px 220px at 92% -8%,rgba(255,90,44,.36),transparent 62%),
+    radial-gradient(360px 220px at -8% 112%,rgba(201,154,62,.26),transparent 64%),
+    linear-gradient(158deg,#151D36 0%,#0B1224 54%,#0A1020 100%);
+  border:1px solid rgba(226,180,92,.48);
+  box-shadow:0 40px 90px -34px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.03);
+  color:#EDF2FB;text-align:left;
+}
+.evp-card > *{position:relative;z-index:1}
+.evp-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(118deg,rgba(226,180,92,.15) 0%,transparent 30%,transparent 70%,rgba(255,90,44,.15) 100%);
+}
+.evp-x{
+  position:absolute;right:12px;top:12px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.08);color:#D7E1F0;font-size:20px;line-height:1;
+}
+.evp-badge{
+  display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#FFB23E,#FF6A34 56%,#E5461A);color:#1C0E05;
+  font-size:11.5px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+}
+.evp-title{
+  margin:12px 0 0;padding-right:26px;font-family:var(--font-display);font-size:clamp(21px,5.7vw,25px);
+  font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#FFFFFF;
+}
+.evp-body{margin:10px 0 0;font-size:13.2px;line-height:1.76;color:#C9D4E7;white-space:pre-line;word-break:keep-all}
+.evp-period{
+  display:inline-block;margin:12px 0 0;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(226,180,92,.38);background:rgba(226,180,92,.12);color:#F3D28E;font-size:11px;font-weight:800;
+}
+.evp-cta{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;padding:12px 14px;
+  border:0;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,#FF7A3D,#FF5A2C 52%,#E0451A);color:#FFFFFF;
+  font-size:14.5px;font-weight:900;letter-spacing:-.01em;
+  box-shadow:0 16px 30px -16px rgba(224,69,26,.92),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.evp-cta:hover{filter:brightness(1.05)}
+.evp-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
+.evp-quiet{
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+  color:#C6D2E5;font-size:11.8px;font-weight:800;cursor:pointer;line-height:1.3;
+}
+.evp-quiet:hover{background:rgba(255,255,255,.11);color:#FFFFFF}
+.evp-quiet.is-plain{border-color:transparent;background:transparent;padding:7px 6px;color:#9DB0C9;text-decoration:underline;text-underline-offset:2px}
+.evp-sep{color:#61718D;font-size:11px}
+.evp-tel{margin:12px 0 0;text-align:center;font-size:11px;color:#8FA1BC}
+.evp-tel a{color:#F3D28E;font-weight:800;text-decoration:none;font-family:var(--font-num)}
+
+/* ② 협력점 전용 특별 프로모션 메인 광고판 (협력점 화면 최상단 전용 · 고객·파트너·본사 0건) */
+#salesPromoBoard{display:none}
+body[data-mode="sales"].work-sales #salesPromoBoard.is-on{display:block}
+body[data-mode="customer"] #salesPromoBoard,
+body[data-mode="agency"] #salesPromoBoard,
+body[data-mode="admin"] #salesPromoBoard{display:none!important}
+.spb{
+  position:relative;overflow:hidden;border-radius:22px;margin:0 0 12px;padding:18px 18px 16px;color:#EAF0FA;
+  background:
+    radial-gradient(540px 240px at 90% -22%,rgba(255,90,44,.40),transparent 62%),
+    radial-gradient(440px 230px at -4% 132%,rgba(226,180,92,.24),transparent 64%),
+    linear-gradient(150deg,#1B1328 0%,#101726 56%,#0B1220 100%);
+  border:1px solid rgba(226,180,92,.44);
+  box-shadow:0 30px 60px -40px rgba(2,6,23,.82),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.spb::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,90,44,.16) 0%,transparent 32%,transparent 68%,rgba(226,180,92,.14) 100%);
+}
+.spb > *{position:relative;z-index:1}
+.spb-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.spb-badge{
+  display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#FFB23E,#FF6A34 56%,#E5461A);color:#1C0E05;
+  font-size:11.5px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+}
+.spb-only{
+  margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(226,180,92,.42);
+  background:rgba(226,180,92,.10);color:#F3D28E;font-size:10.5px;font-weight:800;
+}
+.spb-title{margin:11px 0 0;font-family:var(--font-display);font-size:clamp(19px,4.6vw,25px);font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#FFFFFF}
+.spb-body{margin:8px 0 0;font-size:12.8px;line-height:1.72;color:#C8D4E8;white-space:pre-line;word-break:keep-all}
+.spb-period{
+  display:inline-block;margin:10px 0 0;padding:5px 10px;border-radius:999px;
+  border:1px solid rgba(226,180,92,.36);background:rgba(226,180,92,.10);color:#F3D28E;font-size:11px;font-weight:800;
+}
+
+/* ③ 본사 관리 카드 — 이벤트 팝업 · 협력점 광고판 관리 */
+#promoAdminFold{margin-top:10px}
+#promoAdminFold summary small{font-weight:700;font-size:10.6px;color:var(--muted);margin-left:4px}
+.promo-admin-body{padding:4px 12px 14px}
+.promo-admin-note{margin:0 0 8px;font-size:11.4px;line-height:1.62;color:var(--muted)}
+.promo-admin-card{margin-top:10px;padding:12px 12px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.promo-admin-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.promo-admin-head b{display:block;font-size:13.4px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.promo-admin-head .pa-sub{display:block;margin-top:2px;font-size:10.6px;line-height:1.5;color:var(--muted)}
+.promo-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;user-select:none}
+.promo-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.promo-switch .ps-track{position:relative;display:inline-block;width:50px;height:28px;border-radius:999px;background:#CBD5E1;transition:background .18s}
+.promo-switch .ps-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.32);transition:transform .18s}
+.promo-switch input:checked + .ps-track{background:linear-gradient(135deg,#FF6A34,#E0451A)}
+.promo-switch input:checked + .ps-track::after{transform:translateX(22px)}
+.promo-switch .ps-txt{min-width:34px;font-size:11.6px;font-weight:900;color:var(--muted)}
+.promo-switch input:checked ~ .ps-txt{color:var(--brand-strong)}
+.promo-switch input:focus-visible + .ps-track{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
+.promo-grid{margin-top:8px}
+.promo-admin-btns{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.promo-admin-btns .btn{width:auto;margin-top:0;flex:0 0 auto;min-height:40px}
+.promo-admin-msg{font-size:11.4px;font-weight:800;color:var(--muted)}
+.promo-admin-msg.is-ok{color:#0B7A55}
+.promo-admin-msg.is-err{color:#D14343}
+@media (prefers-color-scheme:dark){
+  .promo-admin-msg.is-ok{color:#6EE7B7}
+  .promo-admin-msg.is-err{color:#FCA5A5}
+  .promo-switch .ps-track{background:#3A4A63}
+}
+.pa-preview{margin-top:10px;padding:12px;border-radius:16px;background:#0B1220;border:1px dashed rgba(226,180,92,.4)}
+.pa-preview .evp-card{max-width:none;margin:0;padding:20px 18px 14px;border-radius:18px}
+.pa-preview .spb{margin:0}
+
+/* ============================================================
+   2026-12-19 · 다회선 비교 카드 CTA 위계
+   · '이 견적으로 상담 예약' = 선명한 오렌지 버튼(흰 글씨 굵게)
+   · '상세 요금 내역 보기 ▾' = 차분한 회색 보조 버튼
+   · 고객 모드 지원금 안내 텍스트(.rs-consult)
+   ============================================================ */
+.res-sum .rs-consult{font-weight:800;color:var(--ink-2)}
+.res-sum .rs-soft b{color:var(--ink-2)}
+.res-rows dd.rs-consult-dd{margin:0;font-weight:800;color:var(--ink-2)}
+.res-actions .res-quote-btn.res-quote-consult,
+.res-card.best .res-quote-btn.res-quote-consult{
+  border:1px solid #D9410F;
+  background:linear-gradient(135deg,#FF7A3D 0%,#FF5A2C 48%,#E0451A 100%);
+  color:#FFFFFF;font-weight:900;font-size:12px;letter-spacing:-.01em;min-height:40px;padding:9px 10px;
+  box-shadow:0 12px 24px -14px rgba(224,69,26,.95),inset 0 1px 0 rgba(255,255,255,.30);
+}
+.res-actions .res-quote-btn.res-quote-consult:hover,
+.res-card.best .res-quote-btn.res-quote-consult:hover{filter:brightness(1.05);color:#FFFFFF;border-color:#C93A0C}
+.res-actions .res-quote-btn.res-quote-consult .ic{color:#FFFFFF}
+.res-actions .res-detail-btn{
+  background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:700;box-shadow:none;
+}
+.res-actions .res-detail-btn:hover{background:var(--surface-soft);color:var(--ink-2);border-color:var(--line)}
+@media (max-width:640px){
+  .res-actions .res-quote-btn.res-quote-consult{min-height:42px;font-size:12.2px}
+  .res-actions .res-detail-btn{font-size:10px;color:var(--muted)}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -7710,6 +7868,17 @@ body > footer{contain-intrinsic-size:auto 610px}
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
   <div class="wrap">
+    <!-- 2026-12-19 · 협력점 전용 특별 프로모션 메인 광고판 — 협력점(work-sales) 화면 최상단 전용.
+         본사 마스터가 켰을 때만 보이고, 고객·파트너·본사 화면에는 절대 노출되지 않습니다. -->
+    <section class="spb" id="salesPromoBoard" hidden aria-label="협력점 전용 특별 프로모션">
+      <div class="spb-head">
+        <span class="spb-badge" id="spbBadgeEl">이달의 특별 프로모션</span>
+        <span class="spb-only">협력점 전용</span>
+      </div>
+      <h2 class="spb-title" id="spbTitleEl"></h2>
+      <p class="spb-body" id="spbBodyEl"></p>
+      <p class="spb-period" id="spbPeriodEl" hidden></p>
+    </section>
     <!-- 2026-12-14 · 본사 직영 견적 작성 모드 머리말 — 본사 보드에서 [📋 견적서 작성]을 누르면 나타납니다
          (body.admin-quote 클래스가 붙을 때만 보입니다. 협력점·고객 화면에는 나오지 않습니다) -->
     <!-- 2026-12-14 · [📋 견적·안내문·계약] 원스톱 — ① 견적서 · ② 개통안내문 · ③ 계약·신청서
@@ -8796,6 +8965,70 @@ body > footer{contain-intrinsic-size:auto 610px}
           <p class="mpl-empty" id="mplNote" hidden></p>
         </div>
       </section>
+
+      <!-- 2026-12-19 · 📢 이벤트 팝업 · 협력점 광고판 관리 — 본사 마스터 전용 (폰에서 켜기/끄기·문구·미리보기·저장)
+           저장은 서버(hs_public_promo_save)가 마스터 세션을 직접 확인합니다. -->
+      <details class="admin-group" id="promoAdminFold" hidden>
+        <summary>📢 이벤트 팝업 · 협력점 광고판 관리<small>고객 팝업 · 협력점 특별 프로모션</small></summary>
+        <div class="promo-admin-body">
+          <p class="promo-admin-note">켜면 <b>고객 화면 이벤트 팝업</b>과 <b>협력점 화면 맨 위 특별 프로모션 광고판</b>이 모든 기기에 바로 나타납니다. 예시 문구를 고친 뒤 켜고 <b>저장</b>을 눌러 주세요.</p>
+
+          <section class="promo-admin-card" id="paEvpCard" aria-label="고객용 이벤트 팝업 설정">
+            <div class="promo-admin-head">
+              <div>
+                <b>🎉 고객용 이벤트 팝업</b>
+                <span class="pa-sub">고객 화면에서만 뜹니다 · 협력점·파트너·본사 화면에는 절대 안 뜹니다</span>
+              </div>
+              <label class="promo-switch"><input type="checkbox" id="paEvpOn"><span class="ps-track" aria-hidden="true"></span><span class="ps-txt" id="paEvpTxt">꺼짐</span></label>
+            </div>
+            <div class="admin-grid promo-grid">
+              <label class="admin-field col"><span>배지 문구</span><input type="text" id="paEvpBadge" maxlength="40" placeholder="예: 🎉 견적왕 특별 이벤트"></label>
+              <label class="admin-field col"><span>제목</span><input type="text" id="paEvpTitle" maxlength="100" placeholder="큰 제목"></label>
+              <label class="admin-field col"><span>본문 내용</span><textarea id="paEvpBody" rows="4" maxlength="800" placeholder="이벤트 안내 내용을 적어 주세요"></textarea></label>
+              <label class="admin-field"><span>시작일 (비우면 제한 없음)</span><input type="date" id="paEvpStart"></label>
+              <label class="admin-field"><span>종료일 (비우면 제한 없음)</span><input type="date" id="paEvpEnd"></label>
+              <label class="admin-field col"><span>버튼 문구</span><input type="text" id="paEvpBtn" maxlength="40" placeholder="예: 무료 상담 예약하기"></label>
+              <label class="admin-field col"><span>버튼을 누르면</span>
+                <select id="paEvpAction">
+                  <option value="consult">상담 예약 열기</option>
+                  <option value="calc">요금 계산기로 이동</option>
+                  <option value="iso">3D 상품 담기 열기</option>
+                  <option value="close">팝업 닫기</option>
+                </select>
+              </label>
+            </div>
+            <div class="promo-admin-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="paEvpPreviewBtn">👀 미리보기</button>
+              <button type="button" class="btn btn-solid btn-sm" id="paEvpSave">이 팝업 저장</button>
+              <span class="promo-admin-msg" id="paEvpMsg" role="status" aria-live="polite"></span>
+            </div>
+            <div class="pa-preview" id="paEvpPreview" hidden></div>
+          </section>
+
+          <section class="promo-admin-card" id="paSpbCard" aria-label="협력점 특별 프로모션 광고판 설정">
+            <div class="promo-admin-head">
+              <div>
+                <b>📣 협력점 전용 특별 프로모션 광고판</b>
+                <span class="pa-sub">협력점 화면 맨 위에 크게 뜹니다 · 고객 화면에는 절대 노출되지 않습니다</span>
+              </div>
+              <label class="promo-switch"><input type="checkbox" id="paSpbOn"><span class="ps-track" aria-hidden="true"></span><span class="ps-txt" id="paSpbTxt">꺼짐</span></label>
+            </div>
+            <div class="admin-grid promo-grid">
+              <label class="admin-field col"><span>프로모션 배지</span><input type="text" id="paSpbBadge" maxlength="40" placeholder="예: 이달의 특별 프로모션"></label>
+              <label class="admin-field col"><span>큰 제목</span><input type="text" id="paSpbTitle" maxlength="100" placeholder="프로모션 제목"></label>
+              <label class="admin-field col"><span>상세 조건 · 혜택</span><textarea id="paSpbBody" rows="4" maxlength="800" placeholder="조건과 혜택을 적어 주세요"></textarea></label>
+              <label class="admin-field"><span>적용 시작일 (비우면 제한 없음)</span><input type="date" id="paSpbStart"></label>
+              <label class="admin-field"><span>적용 종료일 (비우면 제한 없음)</span><input type="date" id="paSpbEnd"></label>
+            </div>
+            <div class="promo-admin-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="paSpbPreviewBtn">👀 미리보기</button>
+              <button type="button" class="btn btn-solid btn-sm" id="paSpbSave">이 광고판 저장</button>
+              <span class="promo-admin-msg" id="paSpbMsg" role="status" aria-live="polite"></span>
+            </div>
+            <div class="pa-preview" id="paSpbPreview" hidden></div>
+          </section>
+        </div>
+      </details>
 
       <!-- 🧭 가이드·설명서는 접어 둡니다 — 내용·기능은 100% 그대로 -->
       <details class="admin-group admin-help" id="adminHelpWrap">
@@ -9960,6 +10193,27 @@ body > footer{contain-intrinsic-size:auto 610px}
         <button type="button" class="iso-btn iso-btn-consult" id="isoConsultBtn">바로 상담 예약</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 2026-12-19 · 고객용 이벤트 팝업 — 고객 화면(data-mode=customer) 전용.
+     본사 마스터가 켰을 때만 뜨고, 협력점·파트너·본사 화면에서는 CSS+JS 양쪽에서 차단합니다.
+     '오늘 하루 보지 않기' = 24시간 localStorage 저장(새 이벤트를 저장하면 다시 보임). -->
+<div class="modal evp-modal" id="eventPopup" hidden>
+  <div class="modal-back" id="evpBack" aria-hidden="true"></div>
+  <div class="evp-card" role="dialog" aria-modal="true" aria-labelledby="evpTitleEl">
+    <button type="button" class="evp-x" id="evpCloseX" aria-label="닫기">×</button>
+    <p class="evp-badge" id="evpBadgeEl">🎉 견적왕 특별 이벤트</p>
+    <h2 class="evp-title" id="evpTitleEl"></h2>
+    <p class="evp-body" id="evpBodyEl"></p>
+    <p class="evp-period" id="evpPeriodEl" hidden></p>
+    <button type="button" class="evp-cta" id="evpCta">무료 상담 예약하기</button>
+    <div class="evp-foot">
+      <button type="button" class="evp-quiet" id="evpHideToday">오늘 하루 보지 않기</button>
+      <span class="evp-sep" aria-hidden="true">·</span>
+      <button type="button" class="evp-quiet is-plain" id="evpCloseBtn">닫기</button>
+    </div>
+    <p class="evp-tel">지금 전화 상담 <a href="tel:1833-8859">1833-8859</a></p>
   </div>
 </div>
 
@@ -17889,9 +18143,14 @@ body > footer{contain-intrinsic-size:auto 610px}
   }
   function multiResSummaryHtml(r) {
     if (r.blocked) return "";
+    /* 2026-12-19 · 고객 화면에서는 지원금 금액을 열지 않습니다 — 버튼 대신 '상담 시 개별 안내'
+       (협력점·본사·파트너는 기존처럼 상세 보기 버튼) */
+    var canSupport = isStaff() || MODE === "agency";
     return '<p class="res-sum">' +
       '<span class="rs-item"><em>설치비</em><b>' + esc(multiInstallSummary(r)) + "</b></span>" +
-      '<span class="rs-item"><em>사은품·지원금</em><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + "</button></span>" +
+      (canSupport
+        ? '<span class="rs-item"><em>사은품·지원금</em><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + "</button></span>"
+        : '<span class="rs-item rs-soft"><em>사은품·지원금</em><b class="rs-consult">상담 시 개별 안내</b></span>') +
     "</p>";
   }
   function resDetailToggleHtml(key, panelId, open) {
@@ -17928,6 +18187,7 @@ body > footer{contain-intrinsic-size:auto 610px}
     var res = resAll.filter(function (r) { return r.key === "lg" || r.key === "sk" || r.key === "kt"; });
     var min = Math.min.apply(null, res.filter(function (r) { return !r.blocked; }).map(function (r) { return r.monthly; }));
     var staff = isStaff();
+    var canSupport = staff || MODE === "agency";   /* 2026-12-19 · 고객 화면에서는 지원금 상세 버튼 비노출 */
     /* 표시 순서만 LG U+ → KT → SK (요금 계산·금액은 그대로) */
     var resShown = res.slice().sort(function (a, b) {
       var ra = (CARRIER_RANK[a.key] != null) ? CARRIER_RANK[a.key] : 9;
@@ -17966,7 +18226,9 @@ body > footer{contain-intrinsic-size:auto 610px}
             "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
             "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
             (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd><b>일시불 ' + fmt(dcsInfo().supply) + '원</b> (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원 · 월 요금 별도</dd></div>' : "") +
-            '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
+            (canSupport
+              ? '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>'
+              : '<div><dt>지원금</dt><dd class="rs-consult-dd">상담 시 별도 안내</dd></div>') +
           "</dl>" +
           '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
           (staff ? salesPanelHtml(r.key, r) : "") +
@@ -20732,6 +20994,12 @@ body > footer{contain-intrinsic-size:auto 610px}
 
   /* ---------- 정확한 지원금·사은품 상세 ---------- */
   function openSupportDetail(key) {
+    /* 2026-12-19 · 고객 모드에서는 지원금 상세(금액) 창을 절대 열지 않습니다.
+       연락처(gateInfo)를 남겼든 안 남겼든 고객이 누르면 상담 예약 창으로 바로 연결합니다. */
+    if (!isStaff() && MODE !== "agency") {
+      try { openConsult(null); } catch (e) {}
+      return false;
+    }
     if (!gateUnlocked()) {
       openGate({ type: "support", key: key }, "정확한 지원금은 접수 후 바로 확인하실 수 있어요");
       return false;
@@ -34796,7 +35064,7 @@ body > footer{contain-intrinsic-size:auto 610px}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T18:30:38+09:00";
+  var BUILD_VERSION = "2026-12-19T18:44:42+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -45837,6 +46105,390 @@ body > footer{contain-intrinsic-size:auto 610px}
       io.observe(s);
     });
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* ============================================================
+   2026-12-19 · 고객 이벤트 팝업 · 협력점 특별 프로모션 광고판 · 본사 관리
+   · 읽기: hs_public_promos()  — 누구나 · 공개 필드만 서버가 화이트리스트로 내려줌
+   · 저장: hs_public_promo_save() — 본사 마스터 세션을 서버(hs_require_session)가 직접 확인
+   · 고객 팝업은 body[data-mode="customer"] 에서만 / 광고판은 body.work-sales 에서만 표시
+   ============================================================ */
+(function () {
+  var SB_URL = "https://zgbbatltjekyzrghsbwi.supabase.co";
+  var SB_KEY = "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i";
+  var HIDE_KEY = "hansung.eventPopup.hide.v1";
+  var SESS_KEY = "hansung.db.session.v1";
+  var MASTER_KEY = "hansung.master.session.v1";
+
+  var DEFAULT_POPUP = {
+    on: false,
+    badge: "🎉 견적왕 특별 이벤트",
+    title: "이달의 다회선 무료 현장 점검 이벤트",
+    body: "원룸·모텔·호텔·고시원·병원 다회선 건물이라면 지금 신청 시 현장 점검과 구내 랜공사 견적을 무료로 안내해 드립니다.\n모든 통신사 조건을 한 번에 비교해 가장 유리한 조건으로 도와드립니다.",
+    start: "",
+    end: "",
+    button: "무료 상담 예약하기",
+    action: "consult"
+  };
+  var DEFAULT_PROMO = {
+    on: false,
+    badge: "이달의 특별 프로모션",
+    title: "협력점 전용 이달의 특별 시책",
+    body: "이번 달 접수·개통 완료된 건에 한해 협력점 전용 특별 프로모션이 적용됩니다.\n자세한 조건과 혜택은 본사(1833-8859)로 문의해 주세요.",
+    start: "",
+    end: ""
+  };
+
+  var state = { loaded: false, popup: null, promo: null, popupAt: "", promoAt: "" };
+  var dirty = { popup: false, promo: false };
+  var dismissed = false;   /* 이 화면에서 사용자가 닫은 뒤에는 다시 띄우지 않음 (모드 이동·새 설정 저장 시 초기화) */
+  var lastMode = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function mode() { return (document.body && document.body.getAttribute("data-mode")) || "customer"; }
+  function isCustomer() { return mode() === "customer"; }
+  function isSales() { return mode() === "sales" && document.body.classList.contains("work-sales"); }
+  function isAdmin() { return mode() === "admin"; }
+  function sessionInfo() {
+    try { return JSON.parse(window.sessionStorage.getItem(SESS_KEY) || "null") || {}; } catch (e) { return {}; }
+  }
+  function masterOn() {
+    if (document.body && document.body.classList && document.body.classList.contains("master-on")) return true;
+    var s = sessionInfo();
+    if (s && s.m === true && s.r === "admin") return true;
+    try { if (window.sessionStorage.getItem(MASTER_KEY)) return true; } catch (e) {}
+    return false;
+  }
+  function kstToday() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+  function dateOk(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")); }
+  function inPeriod(start, end) {
+    var t = kstToday();
+    if (dateOk(start) && t < start) return false;
+    if (dateOk(end) && t > end) return false;
+    return true;
+  }
+  function periodText(start, end) {
+    var a = dateOk(start), b = dateOk(end);
+    if (!a && !b) return "";
+    var s1 = a ? start.replace(/-/g, ".") : "";
+    var s2 = b ? end.replace(/-/g, ".") : "";
+    if (a && b) return "적용 기간 · " + s1 + " ~ " + s2;
+    if (a) return "적용 기간 · " + s1 + " ~";
+    return "적용 기간 · ~ " + s2;
+  }
+  function withDefaults(saved, def) {
+    var out = {};
+    Object.keys(def).forEach(function (k) {
+      if (k === "on") out.on = !!(saved && saved.on === true);
+      else out[k] = (saved && typeof saved[k] === "string") ? saved[k] : def[k];
+    });
+    if (saved && typeof saved.on === "boolean") out.on = saved.on;
+    return out;
+  }
+  function rpc(fn, body) {
+    return fetch(SB_URL + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var d = null; try { d = JSON.parse(t); } catch (e) {}
+        if (!r.ok) return { ok: false, error: (d && (d.message || d.error)) || ("HTTP " + r.status) };
+        return d || { ok: false, error: "empty" };
+      });
+    }).catch(function () { return { ok: false, error: "network" }; });
+  }
+
+  /* ---------- ① 고객 이벤트 팝업 ---------- */
+  function popupHiddenToday(p) {
+    try {
+      var raw = window.localStorage.getItem(HIDE_KEY);
+      if (!raw) return false;
+      var o = JSON.parse(raw) || {};
+      if (!o.until || Date.now() >= Number(o.until)) return false;
+      if (o.sig && state.popupAt && String(o.sig) !== String(state.popupAt)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function applyPopup() {
+    var m = $("eventPopup");
+    if (!m) return;
+    var p = state.popup;
+    if (!isCustomer() || dismissed || !p || !p.on || !inPeriod(p.start, p.end) || popupHiddenToday(p)) {
+      m.hidden = true;
+      return;
+    }
+    var badge = $("evpBadgeEl"), title = $("evpTitleEl"), body = $("evpBodyEl"), per = $("evpPeriodEl"), cta = $("evpCta");
+    if (badge) { badge.textContent = p.badge || ""; badge.hidden = !p.badge; }
+    if (title) title.textContent = p.title || "견적왕 이벤트";
+    if (body) { body.textContent = p.body || ""; body.hidden = !p.body; }
+    var pt = periodText(p.start, p.end);
+    if (per) { per.textContent = pt; per.hidden = !pt; }
+    if (cta) {
+      var label = p.button || (p.action === "consult" ? "상담 예약하기" : p.action === "calc" ? "요금 계산하기" : p.action === "iso" ? "3D 상품 담기" : "닫기");
+      cta.textContent = label;
+      cta.setAttribute("data-action", p.action || "close");
+    }
+    m.hidden = false;
+  }
+  function closePopup() {
+    var m = $("eventPopup");
+    if (m) m.hidden = true;
+    dismissed = true;
+    try {
+      var anyOpen = false;
+      Array.prototype.forEach.call(document.querySelectorAll(".modal"), function (x) {
+        if (x !== m && !x.hidden) anyOpen = true;
+      });
+      if (!anyOpen) document.body.classList.remove("modal-open");
+    } catch (e) {}
+  }
+  function hideToday() {
+    try {
+      window.localStorage.setItem(HIDE_KEY, JSON.stringify({ until: Date.now() + 24 * 3600 * 1000, sig: state.popupAt || "", at: Date.now() }));
+    } catch (e) {}
+    closePopup();
+  }
+  function runPopupAction() {
+    var p = state.popup || {};
+    var act = p.action || "close";
+    closePopup();
+    if (act === "consult") {
+      try { if (window.__hansung && typeof window.__hansung.openConsult === "function") window.__hansung.openConsult(null); } catch (e) {}
+    } else if (act === "calc") {
+      try {
+        var q = $("quote");
+        if (q && q.scrollIntoView) q.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e) {}
+    } else if (act === "iso") {
+      try { if (window.__isoShop && typeof window.__isoShop.open === "function") window.__isoShop.open(); } catch (e) {}
+    }
+  }
+
+  /* ---------- ② 협력점 특별 프로모션 광고판 ---------- */
+  function applyPromo() {
+    var box = $("salesPromoBoard");
+    if (!box) return;
+    var p = state.promo;
+    var show = isSales() && p && p.on && inPeriod(p.start, p.end);
+    if (!show) {
+      box.hidden = true;
+      box.classList.remove("is-on");
+      return;
+    }
+    var badge = $("spbBadgeEl"), title = $("spbTitleEl"), body = $("spbBodyEl"), per = $("spbPeriodEl");
+    if (badge) { badge.textContent = p.badge || ""; badge.hidden = !p.badge; }
+    if (title) title.textContent = p.title || "이달의 특별 프로모션";
+    if (body) { body.textContent = p.body || ""; body.hidden = !p.body; }
+    var pt = periodText(p.start, p.end);
+    if (per) { per.textContent = pt; per.hidden = !pt; }
+    box.hidden = false;
+    box.classList.add("is-on");
+  }
+
+  /* ---------- ③ 본사 관리 카드 ---------- */
+  function inputsPopup() {
+    return {
+      on: !!($("paEvpOn") && $("paEvpOn").checked),
+      badge: ($("paEvpBadge") || {}).value || "",
+      title: ($("paEvpTitle") || {}).value || "",
+      body: ($("paEvpBody") || {}).value || "",
+      start: ($("paEvpStart") || {}).value || "",
+      end: ($("paEvpEnd") || {}).value || "",
+      button: ($("paEvpBtn") || {}).value || "",
+      action: ($("paEvpAction") || {}).value || "consult"
+    };
+  }
+  function inputsPromo() {
+    return {
+      on: !!($("paSpbOn") && $("paSpbOn").checked),
+      badge: ($("paSpbBadge") || {}).value || "",
+      title: ($("paSpbTitle") || {}).value || "",
+      body: ($("paSpbBody") || {}).value || "",
+      start: ($("paSpbStart") || {}).value || "",
+      end: ($("paSpbEnd") || {}).value || ""
+    };
+  }
+  function setVal(id, v) { var el = $(id); if (el) el.value = v == null ? "" : String(v); }
+  function setChk(id, v) { var el = $(id); if (el) el.checked = !!v; }
+  function syncToggles() {
+    var a = $("paEvpTxt"), b = $("paSpbTxt");
+    if (a && $("paEvpOn")) a.textContent = $("paEvpOn").checked ? "켜짐" : "꺼짐";
+    if (b && $("paSpbOn")) b.textContent = $("paSpbOn").checked ? "켜짐" : "꺼짐";
+  }
+  function fillAdmin(force) {
+    if (!$("promoAdminFold") || $("promoAdminFold").hidden) return;
+    var p = state.popup || DEFAULT_POPUP;
+    if (force || !dirty.popup) {
+      setChk("paEvpOn", p.on);
+      setVal("paEvpBadge", p.badge);
+      setVal("paEvpTitle", p.title);
+      setVal("paEvpBody", p.body);
+      setVal("paEvpStart", p.start);
+      setVal("paEvpEnd", p.end);
+      setVal("paEvpBtn", p.button);
+      if ($("paEvpAction")) $("paEvpAction").value = p.action || "consult";
+      dirty.popup = false;
+    }
+    var s = state.promo || DEFAULT_PROMO;
+    if (force || !dirty.promo) {
+      setChk("paSpbOn", s.on);
+      setVal("paSpbBadge", s.badge);
+      setVal("paSpbTitle", s.title);
+      setVal("paSpbBody", s.body);
+      setVal("paSpbStart", s.start);
+      setVal("paSpbEnd", s.end);
+      dirty.promo = false;
+    }
+    syncToggles();
+    renderPreviews();
+  }
+  function previewPopupHtml(p) {
+    var pt = periodText(p.start, p.end);
+    return '<div class="evp-card" role="presentation">' +
+      (p.badge ? '<p class="evp-badge">' + esc(p.badge) + '</p>' : '') +
+      '<h2 class="evp-title">' + esc(p.title || "견적왕 이벤트") + '</h2>' +
+      (p.body ? '<p class="evp-body">' + esc(p.body) + '</p>' : '') +
+      (pt ? '<p class="evp-period">' + esc(pt) + '</p>' : '') +
+      '<div class="evp-cta">' + esc(p.button || "상담 예약하기") + '</div>' +
+      '<div class="evp-foot"><span class="evp-quiet">오늘 하루 보지 않기</span><span class="evp-sep">·</span><span class="evp-quiet is-plain">닫기</span></div>' +
+      '</div>';
+  }
+  function previewPromoHtml(p) {
+    var pt = periodText(p.start, p.end);
+    return '<div class="spb" role="presentation">' +
+      '<div class="spb-head">' + (p.badge ? '<span class="spb-badge">' + esc(p.badge) + '</span>' : '') + '<span class="spb-only">협력점 전용</span></div>' +
+      '<h2 class="spb-title">' + esc(p.title || "이달의 특별 프로모션") + '</h2>' +
+      (p.body ? '<p class="spb-body">' + esc(p.body) + '</p>' : '') +
+      (pt ? '<p class="spb-period">' + esc(pt) + '</p>' : '') +
+      '</div>';
+  }
+  function renderPreviews() {
+    var a = $("paEvpPreview");
+    if (a && !a.hidden) a.innerHTML = previewPopupHtml(inputsPopup());
+    var b = $("paSpbPreview");
+    if (b && !b.hidden) b.innerHTML = previewPromoHtml(inputsPromo());
+  }
+  function setMsg(id, text, tone) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "promo-admin-msg" + (tone ? " is-" + tone : "");
+  }
+  function saveKind(kind) {
+    var tok = sessionInfo().t || "";
+    var msgId = kind === "customer_event" ? "paEvpMsg" : "paSpbMsg";
+    if (!tok) { setMsg(msgId, "본사 마스터로 로그인해야 저장할 수 있습니다.", "err"); return; }
+    var val = kind === "customer_event" ? inputsPopup() : inputsPromo();
+    setMsg(msgId, "저장 중…", "");
+    rpc("hs_public_promo_save", { p_token: tok, p_kind: kind, p_value: val }).then(function (res) {
+      if (res && res.ok) {
+        if (kind === "customer_event") {
+          state.popup = withDefaults(res.value, DEFAULT_POPUP);
+          state.popupAt = res.updated_at ? String(res.updated_at) : "";
+          dirty.popup = false;
+        } else {
+          state.promo = withDefaults(res.value, DEFAULT_PROMO);
+          state.promoAt = res.updated_at ? String(res.updated_at) : "";
+          dirty.promo = false;
+        }
+        setMsg(msgId, "✅ 저장 완료 · 모든 고객·협력점 기기에 반영됩니다", "ok");
+        applyAll();
+      } else {
+        setMsg(msgId, "저장 실패: " + ((res && res.error) || "오류"), "err");
+      }
+    });
+  }
+  function applyAdminVisibility() {
+    var fold = $("promoAdminFold");
+    if (!fold) return;
+    var show = isAdmin() && masterOn();
+    fold.hidden = !show;
+    if (show) fillAdmin(false);
+  }
+  function applyAll() {
+    var cur = mode();
+    if (cur !== lastMode) {
+      if (cur !== "customer") dismissed = false;
+      lastMode = cur;
+    }
+    applyPopup();
+    applyPromo();
+    applyAdminVisibility();
+  }
+
+  /* ---------- 초기화 & 모드 감시 ---------- */
+  function wire() {
+    var m;
+    if (($("evpBack"))) $("evpBack").addEventListener("click", closePopup);
+    if (($("evpCloseX"))) $("evpCloseX").addEventListener("click", closePopup);
+    if (($("evpCloseBtn"))) $("evpCloseBtn").addEventListener("click", closePopup);
+    if (($("evpHideToday"))) $("evpHideToday").addEventListener("click", hideToday);
+    if (($("evpCta"))) $("evpCta").addEventListener("click", runPopupAction);
+
+    [["paEvpOn", "popup"], ["paEvpBadge", "popup"], ["paEvpTitle", "popup"], ["paEvpBody", "popup"], ["paEvpStart", "popup"], ["paEvpEnd", "popup"], ["paEvpBtn", "popup"], ["paEvpAction", "popup"],
+     ["paSpbOn", "promo"], ["paSpbBadge", "promo"], ["paSpbTitle", "promo"], ["paSpbBody", "promo"], ["paSpbStart", "promo"], ["paSpbEnd", "promo"]].forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el) return;
+      var ev = (el.tagName === "SELECT") ? "change" : "input";
+      el.addEventListener(ev, function () { dirty[pair[1]] = true; syncToggles(); renderPreviews(); });
+      if (el.type === "checkbox") el.addEventListener("change", function () { dirty[pair[1]] = true; syncToggles(); renderPreviews(); });
+    });
+    if ($("paEvpPreviewBtn")) $("paEvpPreviewBtn").addEventListener("click", function () {
+      var box = $("paEvpPreview"); if (!box) return;
+      box.hidden = !box.hidden;
+      renderPreviews();
+    });
+    if ($("paSpbPreviewBtn")) $("paSpbPreviewBtn").addEventListener("click", function () {
+      var box = $("paSpbPreview"); if (!box) return;
+      box.hidden = !box.hidden;
+      renderPreviews();
+    });
+    if ($("paEvpSave")) $("paEvpSave").addEventListener("click", function () { saveKind("customer_event"); });
+    if ($("paSpbSave")) $("paSpbSave").addEventListener("click", function () { saveKind("sales_promo"); });
+
+    try {
+      var mo = new MutationObserver(function () { applyAll(); });
+      mo.observe(document.body, { attributes: true, attributeFilter: ["data-mode", "class"] });
+    } catch (e) {}
+  }
+
+  wire();
+  loadConfig();
+  function loadConfig() {
+    return rpc("hs_public_promos", {}).then(function (res) {
+      if (res && res.ok) {
+        state.loaded = true;
+        state.popup = withDefaults(res.popup, DEFAULT_POPUP);
+        state.promo = withDefaults(res.promo, DEFAULT_PROMO);
+        state.popupAt = res.popup_at ? String(res.popup_at) : "";
+        state.promoAt = res.promo_at ? String(res.promo_at) : "";
+      }
+      applyAll();
+      return res;
+    });
+  }
+
+  window.__hansungPromo = {
+    reload: loadConfig,
+    state: function () { return { loaded: state.loaded, popup: state.popup, promo: state.promo, popupAt: state.popupAt, promoAt: state.promoAt }; },
+    visible: function () {
+      var p = $("eventPopup"), b = $("salesPromoBoard");
+      return { popup: !!(p && p.hidden === false), board: !!(b && b.hidden === false) };
+    },
+    hideToday: hideToday,
+    DEFAULT_POPUP: DEFAULT_POPUP,
+    DEFAULT_PROMO: DEFAULT_PROMO
+  };
 })();
 </script>
 </body>
