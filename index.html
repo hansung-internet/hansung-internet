@@ -713,6 +713,9 @@ body:not(.master-on) .master-bar{display:none !important}
 .q-label .hint{font-weight:600;letter-spacing:0;font-size:11.5px;color:var(--muted);text-align:right}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .seg.two{grid-template-columns:repeat(2,1fr)}
+/* 2026-12-19 이한성 — 다회선 인터넷 속도(500M·1G)는 버튼이 2개뿐이라 기본 3열 그리드에서 오른쪽 1/3이 비어 보였습니다.
+   바로 아래 '약정 기간' 2버튼과 같은 2열 꽉 찬 배치로 맞춥니다. (TV 등급·건물 유형 등 3열 그룹은 그대로) */
+.seg.speed2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg button{
   min-height:56px;padding:12px 5px;border-radius:13px;cursor:pointer;
   background:var(--surface-soft);border:1px solid var(--surface-line);
@@ -7815,7 +7818,7 @@ body > footer{contain-intrinsic-size:auto 610px}
 
             <div class="q-block">
               <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준</span><span class="vat-chip">금액 VAT 별도</span></div>
-              <div class="seg" role="group" aria-label="인터넷 속도">
+              <div class="seg speed2" role="group" aria-label="인터넷 속도">
                 <button type="button" data-speed="500M" aria-pressed="true">500M</button>
                 <button type="button" data-speed="1G" aria-pressed="false">1G</button>
               </div>
@@ -34635,7 +34638,7 @@ body > footer{contain-intrinsic-size:auto 610px}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T16:26:41+09:00";
+  var BUILD_VERSION = "2026-12-19T17:08:19+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
