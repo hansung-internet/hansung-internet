@@ -1677,6 +1677,77 @@ body.modal-open{overflow:hidden}
   .taxxl-kpi em{grid-column:2;grid-row:1;display:block;font-size:8.4px;line-height:1.25;white-space:nowrap}
   .taxxl-kpi b{grid-column:1 / -1;grid-row:2;display:block;font-size:11.8px;line-height:1.25;white-space:nowrap}
 }
+/* ============================================================
+   본사 대시보드 (2026-12-19) — 핵심 KPI 4칸 + 세부 합계 접기 + 그래프 3종
+   ============================================================ */
+#adminLeadStats{display:block}
+.adk-core{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (min-width:760px){.adk-core{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.adk-card{padding:10px 11px;border-radius:12px;background:var(--surface);border:1px solid var(--line);min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.adk-card span{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adk-card b{display:block;margin-top:3px;font-family:var(--font-num);font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adk-card small{display:block;margin-top:2px;font-size:9.6px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adk-card.hot{background:linear-gradient(158deg,#FFF7F1 0%,#FFE6D7 100%);border-color:rgba(255,90,44,.48);box-shadow:0 0 0 1.5px rgba(255,90,44,.12),0 10px 22px -18px rgba(255,90,44,.5),inset 0 1px 0 #FFFFFF}
+.adk-card.hot span,.adk-card.hot small{color:#B4431F}
+.adk-card.hot b{color:#E0430F}
+.adk-more-btn{display:block;width:100%;margin-top:6px;padding:7px 10px;border-radius:10px;border:1px dashed var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:11.2px;font-weight:800;cursor:pointer}
+.adk-more-btn:active{transform:scale(.995)}
+.adk-more{margin-top:6px}
+.adk-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:640px){.adk-more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.adk-more-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.adk-more-grid .stat-card{padding:8px 9px}
+.adk-more-grid .stat-card b{font-size:13.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adg-card{margin-top:9px;padding:10px 12px 11px;border-radius:14px;border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 5%,var(--surface)),var(--surface));min-width:0}
+.adg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adg-title{font-size:12.6px;font-weight:900;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.adg-tools{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.adg-period{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;gap:2px}
+.adg-period button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:10.4px;font-weight:800;padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.adg-period button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.adg-fold{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:10.4px;font-weight:800;padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.adg-body{margin-top:8px}
+.adg-chart{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:8px 9px 6px;min-width:0}
+.adg-grid2{display:grid;grid-template-columns:1fr;gap:7px;margin-top:7px}
+@media (min-width:860px){.adg-grid2{grid-template-columns:1fr 1fr}}
+.adg-ch-head{display:flex;align-items:baseline;gap:5px 7px;flex-wrap:wrap;margin-bottom:3px}
+.adg-ch-head b{font-size:11.4px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.adg-ch-head span{font-size:9.4px;font-weight:800;color:var(--muted)}
+.adg-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 3px 0 6px;vertical-align:-1px}
+.adg-legend i.adg-sw-b{background:var(--brand)}
+.adg-legend i.adg-sw-l{background:#3B82F6}
+.adg-ch-head #adgFlowNote{margin-left:auto}
+.adg-svg{width:100%;min-width:0;overflow:hidden}
+.adg-svg svg{display:block;width:100%;height:auto}
+.adg-grid{stroke:var(--line);stroke-width:1}
+.adg-ax{fill:var(--muted);font-size:9px;font-weight:700;font-family:var(--font-body)}
+.adg-sub2{fill:var(--muted);font-size:8.2px;font-weight:700;font-family:var(--font-body)}
+.adg-empty{fill:var(--muted);font-size:8.8px;font-weight:700;font-family:var(--font-body)}
+.adg-bar{fill:var(--brand)}
+.adg-bar0{fill:var(--brand);opacity:.18}
+.adg-line{fill:none;stroke:#3B82F6;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.adg-dot{fill:#3B82F6}
+.adg-track{fill:var(--surface-soft)}
+.adg-bar2{fill:#3B82F6}
+.adg-pb-in{fill:#3B82F6}
+.adg-pb-out{fill:#94A3B8}
+.adg-pb-mar{fill:var(--brand)}
+.adg-pb-neg{fill:#DC2626}
+.adg-val{fill:var(--ink);font-size:9.4px;font-weight:800;font-family:var(--font-num)}
+.adg-neg-t{fill:#DC2626}
+@media (prefers-color-scheme: dark){
+  .adk-card{background:linear-gradient(180deg,#131E31,#111A2B);border-color:var(--line);box-shadow:none}
+  .adk-card.hot{background:linear-gradient(150deg,#1A2A46,#0F1728);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .adk-card.hot span,.adk-card.hot small{color:#FFBFA6}
+  .adk-card.hot b{color:#FF9B78}
+}
+@media (max-width:560px){
+  .adg-card{padding:9px 9px 9px}
+  .adg-title{font-size:11.8px}
+  .adg-period button{font-size:9.8px;padding:4px 7px}
+  .adg-fold{font-size:9.8px;padding:4px 7px}
+  .adg-chart{padding:7px 7px 5px}
+}
 .admin-lead-tools{display:grid;gap:6px}
 .partner-list{display:grid;gap:7px;margin-top:10px}
 .partner-card{padding:11px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
@@ -7068,7 +7139,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         <div>
           <p class="sdz-kicker">① 정산서 제출</p>
           <h3 class="fee-title">정산서 업로드 창</h3>
-          <p class="fee-desc">정산서를 올리고 <b>공급가·세금 유형·기지급액</b>을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산되어 본사로 넘어갑니다.</p>
+          <p class="fee-desc">정산서를 올리고 <b>공급가·세금 유형·기지급액</b>을 넣으면 <b>총 지급할 정산금과 잔여 미지급금</b>이 바로 계산되어 본사로 넘어갑니다.</p>
           <details class="hs-more">
             <summary>계산 방식과 거래명세표</summary>
             <div>올리면 <b>본사로 제출 요약이 전송</b>되고, 거래명세표(PDF·엑셀 파일)도 이 자리에서 받을 수 있습니다. 부가세 10%는 세금계산서 발행을 고르면 함께 계산됩니다.</div>
@@ -7078,7 +7149,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       </div>
       <div class="settle-dock" id="partnerSettleDock"></div>
     </section>
-    <p class="ag-note">정산서는 <b>건물별 카드 ②</b>에서도 올릴 수 있고, 올린 금액은 본사 [파트너 정산 관리]에 그대로 반영됩니다.</p>
+    <p class="ag-note">정산서는 <b>건물별 카드 ②</b>에서도 올릴 수 있고, 올린 금액은 본사 [파트너(상부점) 정산]에 그대로 반영됩니다.</p>
     <details class="hs-more">
       <summary>세금계산서 자동 발행은 언제 되나요</summary>
       <div>공급가·세금유형을 넣으면 부가세 10%와 <b>총 지급할 정산금·기지급액·잔여 미지급금</b>이 자동 계산됩니다. 실제 세금계산서 자동 발행은 <b>팝빌·바로빌·볼타 API 연동</b> 후 연결됩니다.</div>
@@ -7154,11 +7225,11 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       <div class="role-ai-log" id="partnerAiLog" role="log" aria-live="polite"></div>
       <div class="role-ai-chips" id="partnerAiChips"></div>
       <form class="role-ai-form" id="partnerAiForm" autocomplete="off">
-        <input type="text" id="partnerAiInput" placeholder="정산·검수·미수금 무엇이든 편하게 물어보세요">
+        <input type="text" id="partnerAiInput" placeholder="정산·검수·미지급금 무엇이든 편하게 물어보세요">
         <button type="submit">보내기</button>
       </form>
     </div>
-    <p class="ag-note">정산·미수금·증빙이 궁금하면 위 <b>파트너 AI 어드바이저</b>에 바로 물어보세요.</p>
+    <p class="ag-note">정산·미지급금·증빙이 궁금하면 위 <b>파트너 AI 어드바이저</b>에 바로 물어보세요.</p>
   </div>
 </section>
 
@@ -7355,16 +7426,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       <p class="calc-note">요금 계산기는 브라우저 스크립트가 켜져 있어야 동작합니다. 계산 없이 바로 상담받으시려면 <a href="tel:1833-8859"><b>1833-8859</b></a>로 전화 주세요.</p>
     </noscript>
 
-    <!-- ===== 어르신용 큰 상담 바 (큰글씨·쉬운보기 모드에서 표시) ===== -->
-    <div class="easy-assist" id="easyAssistBar" hidden aria-label="쉬운 상담 안내">
-      <p class="ea-title"><i aria-hidden="true"></i>어렵게 생각하지 마세요. 전화 한 통이면 됩니다</p>
-      <a class="ea-btn ea-call" id="easyCallBtn" href="tel:1833-8859">
-        <span aria-hidden="true">📞</span><span>1833-8859 바로 전화하기</span>
-      </a>
-      <button type="button" class="ea-btn ea-write" id="easyWriteBtn">
-        <span aria-hidden="true">📝</span><span>복잡하면 전화번호만 남기기</span>
-      </button>
-    </div>
+    <!-- 2026-12-19 · 큰글씨 토글(#easyModeToggle) 제거 후 표시될 수 없던 #easyAssistBar 숨김 블록 정리 (JS 는 null 가드로 무동작) -->
 
     <span id="calculator" aria-hidden="true"></span>
     <div class="preset-strip" id="presetStrip">
@@ -8618,7 +8680,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       <!-- 1c) 파트너 정산 관리 · 세금계산서 준비 -->
       <div class="admin-pane" id="adminPaneUpstream" hidden>
         <p class="admin-desc">
-          계약을 넣어 주는 <b>파트너</b>을 등록하고, 접수 건마다 <b>파트너 · 받을 정산금 · 입금 상태</b>를 기록합니다.
+          계약을 넣어 주는 <b>파트너</b>를 등록하고, 접수 건마다 <b>파트너 · 받을 정산금 · 입금 상태</b>를 기록합니다.
           파트너 × 상품별로 접수·완료·받을 금액·미수금을 한 표에서 보고, <b>거래명세표 · 홈택스용 계산서 엑셀 파일</b>까지 준비합니다.
           접수 건의 파트너·정산금은 <b>접수·정산 감독</b> 탭에서도 고칠 수 있습니다.
         </p>
@@ -21741,6 +21803,373 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     }
   }
 
+  /* ============================================================
+     본사 대시보드 (2026-12-19) — 핵심 KPI 4칸 + 세부 합계 접기 + 그래프 3종
+     · #adminLeadStats 안에만 그립니다 (협력점 #leadStats 는 기존 statsCardsHtml 유지)
+     · 차트는 SVG, 컨테이너 실폭 기준 viewBox 로 그려 모바일 390 / PC 1440 모두 선명
+     ============================================================ */
+  var ADMIN_DASH_PERIOD = "7d";      /* "7d" | "month" | "all" */
+  var ADMIN_DASH_FOLDED = false;      /* 그래프 카드 접기 */
+  var ADMIN_KPI_MORE = false;         /* 세부 합계 더보기 */
+
+  function adminDashLeadAt(l) { return taxYmd(l && l.at) || ""; }
+
+  function adminDashLeadOpen(l) {
+    var inst = leadInstalledAtOf(l);
+    if (inst) return inst;
+    if (upstreamDoneOf(l)) {
+      var s7 = taxYmd(stageAtOf(l, "s7"));
+      if (s7) return s7;
+      var st = taxYmd(l.settledAt);
+      if (st) return st;
+    }
+    return "";
+  }
+
+  function adminDashInPeriod(ymd, period) {
+    if (period === "all") return true;
+    if (!ymd) return false;
+    var today = todayYmd();
+    if (period === "month") return String(ymd).slice(0, 7) === today.slice(0, 7);
+    var t = parseYmd(today), d = parseYmd(String(ymd).slice(0, 10));
+    if (!t || !d) return false;
+    var start = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6);
+    return d.getTime() >= start.getTime() && d.getTime() <= t.getTime();
+  }
+
+  function adminDashBuckets(list, period) {
+    var today = todayYmd(), t = parseYmd(today), out = [], i, d;
+    if (period === "7d") {
+      for (i = 6; i >= 0; i--) {
+        d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - i);
+        out.push({ key: ymdOf(d), label: pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()), a: 0, o: 0 });
+      }
+    } else if (period === "month") {
+      var ym = today.slice(0, 7), last = Number(today.slice(8, 10)) || 1;
+      list.forEach(function (l) {
+        var a = adminDashLeadAt(l), o = adminDashLeadOpen(l);
+        if (a && a.slice(0, 7) === ym) last = Math.max(last, Number(a.slice(8, 10)));
+        if (o && o.slice(0, 7) === ym) last = Math.max(last, Number(o.slice(8, 10)));
+      });
+      for (i = 1; i <= Math.min(last, 31); i++) out.push({ key: ym + "-" + pad2(i), label: String(i), a: 0, o: 0 });
+    } else {
+      var cur = today.slice(0, 7);
+      list.forEach(function (l) {
+        var a = adminDashLeadAt(l);
+        if (a && a.slice(0, 7) < cur) cur = a.slice(0, 7);
+      });
+      var guard = 0;
+      while (cur <= today.slice(0, 7) && guard < 36) {
+        out.push({ key: cur, label: Number(cur.slice(5, 7)) + "월", a: 0, o: 0 });
+        var cy = Number(cur.slice(0, 4)), cm = Number(cur.slice(5, 7)) + 1;
+        if (cm > 12) { cm = 1; cy++; }
+        cur = cy + "-" + pad2(cm);
+        guard++;
+      }
+      if (out.length > 12) out = out.slice(out.length - 12);
+      if (!out.length) out.push({ key: today.slice(0, 7), label: Number(today.slice(5, 7)) + "월", a: 0, o: 0 });
+    }
+    return out;
+  }
+
+  function adminDashKpiHtml(list) {
+    list = list || [];
+    var opened = 0, settled = 0, claw = 0, cancel = 0, running = 0;
+    list.forEach(function (l) {
+      var st = String((l && l.status) || "");
+      if (st === "settled") settled++;
+      else if (st === "opened") opened++;
+      else if (st === "clawback") claw++;
+      else if (st === "cancelled") cancel++;
+      else running++;
+    });
+    var dueAmt = sumFee(list, false);
+    var payout = sumPayout(list, false);
+    var clawAmt = sumClawback(list);
+    var openAll = opened + settled;
+    var core = [
+      ["① 총 접수 · 개통", "총 " + list.length + "건", "개통 " + openAll + "건", true],
+      ["② 진행 중 · 정산완료", "진행 중 " + running + "건", "정산완료 " + settled + "건", false],
+      ["③ 정산 예정 금액", won(dueAmt), "부가세 별도", true],
+      ["④ 최종 실입금 · 환수", won(payout), "환수 " + claw + "건 · " + won(clawAmt), false]
+    ];
+    var html = '<div class="adk-core" id="adminLeadKpiCore" aria-label="본사 핵심 지표 4칸">' + core.map(function (c) {
+      return '<div class="adk-card' + (c[3] ? " hot" : "") + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b><small>" + esc(c[2]) + "</small></div>";
+    }).join("") + "</div>";
+
+    var multiCount = list.filter(function (l) { return leadGroupOf(l) === "multi"; }).length;
+    var dueCnt = list.filter(function (l) { return l.status !== "cancelled" && l.status !== "clawback" && num(l.fee) > 0; }).length;
+    var more = [
+      ["실지급 정산 완료 (부가세 별도)", won(sumFee(list, true))],
+      ["정산 예정 건수", dueCnt + "건"],
+      ["총 기준 수수료 (부가세 별도)", won(sumBaseFee(list))],
+      ["고객 지원금 합계", won(sumCustomerFee(list))],
+      ["본사 대면 차감 합계", won(sumHqDeduct(list))],
+      ["구내공사비 차감 합계", won(sumConstructionFee(list))],
+      ["다회선 상품", multiCount + "건"],
+      ["기업 상품", (list.length - multiCount) + "건"],
+      ["개통완료 (정산 전)", opened + "건"],
+      ["취소 · 환수 건수", (cancel + claw) + "건"]
+    ];
+    html += '<button type="button" class="adk-more-btn" id="adminKpiMoreBtn" aria-expanded="' + (ADMIN_KPI_MORE ? "true" : "false") + '" aria-controls="adminLeadKpiMore">' +
+      (ADMIN_KPI_MORE ? "📊 세부 합계 접기 ▴" : "📊 세부 합계 더보기 ▾") + "</button>" +
+      '<div class="adk-more" id="adminLeadKpiMore"' + (ADMIN_KPI_MORE ? "" : " hidden") + '><div class="adk-more-grid">' +
+      more.map(function (c) {
+        return '<div class="stat-card"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
+      }).join("") + "</div></div>";
+    return html;
+  }
+
+  function adminDashGraphHtml(period) {
+    var periods = [["7d", "최근 7일"], ["month", "이번 달"], ["all", "전체"]];
+    var pbtns = periods.map(function (p) {
+      return '<button type="button" data-adg-period="' + p[0] + '" aria-pressed="' + (period === p[0] ? "true" : "false") + '">' + p[1] + "</button>";
+    }).join("");
+    return '<section class="adg-card" id="adminDashCard" aria-label="본사 대시보드 그래프">' +
+      '<div class="adg-head">' +
+        '<b class="adg-title">📊 본사 대시보드 그래프</b>' +
+        '<div class="adg-tools">' +
+          '<div class="adg-period" role="group" aria-label="그래프 기간">' + pbtns + "</div>" +
+          '<button type="button" class="adg-fold" id="adminDashFold" aria-expanded="' + (ADMIN_DASH_FOLDED ? "false" : "true") + '" aria-controls="adminDashBody">' + (ADMIN_DASH_FOLDED ? "펼치기 ▾" : "접기 ▴") + "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="adg-body" id="adminDashBody"' + (ADMIN_DASH_FOLDED ? " hidden" : "") + ">" +
+        '<div class="adg-chart adg-c1"><div class="adg-ch-head"><b>① 날짜별 접수 · 개통 흐름</b>' +
+          '<span class="adg-legend"><i class="adg-sw-b"></i>접수 <i class="adg-sw-l"></i>개통</span>' +
+          '<span class="adg-note" id="adgFlowNote"></span></div><div class="adg-svg" id="adgFlow"></div></div>' +
+        '<div class="adg-grid2">' +
+          '<div class="adg-chart adg-c2"><div class="adg-ch-head"><b>② 진행단계 · 통신사 비율</b><span class="adg-note" id="adgRatioNote"></span></div><div class="adg-svg" id="adgRatio"></div></div>' +
+          '<div class="adg-chart adg-c3"><div class="adg-ch-head"><b>③ 매출 · 정산 · 순마진 비교</b><span class="adg-note" id="adgProfitNote"></span></div><div class="adg-svg" id="adgProfit"></div></div>' +
+        "</div>" +
+      "</div>" +
+    "</section>";
+  }
+
+  function adminDashHtml(list) {
+    return adminDashKpiHtml(list) + adminDashGraphHtml(ADMIN_DASH_PERIOD);
+  }
+
+  function adgEsc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function adgFlowSvg(buckets, W) {
+    W = Math.max(300, Math.round(W || 340));
+    var H = 172, padL = 30, padR = 10, padT = 14, padB = 24;
+    var plotW = Math.max(60, W - padL - padR), plotH = H - padT - padB;
+    var n = buckets.length || 1, maxV = 0, i;
+    buckets.forEach(function (b) { if (b.a > maxV) maxV = b.a; if (b.o > maxV) maxV = b.o; });
+    var yMax = Math.max(1, maxV);
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="날짜별 접수와 개통 건수 그래프">';
+    [0, 0.5, 1].forEach(function (f) {
+      if (f === 0.5 && yMax < 2) return;
+      var val = Math.round(yMax * f);
+      var y = Math.round(padT + plotH * (1 - f)) + 0.5;
+      svg += '<line class="adg-grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y + '" y2="' + y + '"/>';
+      svg += '<text class="adg-ax" x="' + (padL - 5) + '" y="' + (y + 3.2) + '" text-anchor="end">' + val + "</text>";
+    });
+    var slot = plotW / n;
+    var barW = Math.max(4, Math.min(22, slot * 0.46));
+    var pts = [];
+    for (i = 0; i < n; i++) {
+      var b = buckets[i];
+      var cx = padL + slot * (i + 0.5);
+      if (b.a > 0) {
+        var bh = Math.max(2, (b.a / yMax) * plotH);
+        svg += '<rect class="adg-bar" x="' + (cx - barW / 2).toFixed(1) + '" y="' + (padT + plotH - bh).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5"><title>' + adgEsc(buckets[i].label) + " 접수 " + b.a + "건</title></rect>";
+      } else {
+        svg += '<rect class="adg-bar0" x="' + (cx - barW / 2).toFixed(1) + '" y="' + (padT + plotH - 1.5) + '" width="' + barW.toFixed(1) + '" height="1.5" rx="0.75"/>';
+      }
+      var oy = padT + plotH - (b.o / yMax) * plotH;
+      pts.push([cx, oy, b.o]);
+    }
+    svg += '<polyline class="adg-line" points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+    pts.forEach(function (p) {
+      svg += '<circle class="adg-dot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (p[2] > 0 ? 2.8 : 2) + '"/>';
+    });
+    var step = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(plotW / 34))));
+    for (i = 0; i < n; i++) {
+      if (i % step !== 0 && i !== n - 1) continue;
+      if (i !== 0 && i !== n - 1 && (n - 1 - i) < step * 0.6) continue;
+      var lx = padL + slot * (i + 0.5);
+      svg += '<text class="adg-ax" x="' + lx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + adgEsc(buckets[i].label) + "</text>";
+    }
+    if (!maxV) {
+      svg += '<text class="adg-empty" x="' + (padL + plotW / 2) + '" y="' + (padT + plotH / 2 - 2) + '" text-anchor="middle">접수 기록이 없습니다 — 접수가 들어오면 바로 표시됩니다</text>';
+    }
+    svg += "</svg>";
+    return svg;
+  }
+
+  function adgRatioSvg(leads, W) {
+    W = Math.max(300, Math.round(W || 340));
+    var stages = (typeof PROGRESS_STAGES !== "undefined" && PROGRESS_STAGES) ? PROGRESS_STAGES : [];
+    var counts = { none: 0 };
+    stages.forEach(function (st) { counts[st.key] = 0; });
+    (leads || []).forEach(function (l) {
+      var cur = stages.length ? progressCurrentStage(l) : null;
+      if (cur) counts[cur.key] = (counts[cur.key] || 0) + 1; else counts.none++;
+    });
+    var total = (leads || []).length;
+    var rows = [];
+    if (counts.none > 0) rows.push({ label: "진행 전", v: counts.none, full: "진행 전 (단계 미시작)" });
+    stages.forEach(function (st) { rows.push({ label: st.short, v: counts[st.key] || 0, full: st.label }); });
+    var car = { lg: 0, kt: 0, sk: 0, etc: 0 };
+    (leads || []).forEach(function (l) {
+      var k = carrierKeyOf(l.carrier);
+      if (k === "lg") car.lg++; else if (k === "kt") car.kt++; else if (k === "sk") car.sk++; else car.etc++;
+    });
+    var cars = [["LG U+", car.lg], ["KT", car.kt], ["SK", car.sk], ["기타", car.etc]];
+    var rowH = 19, headH = 15, gap = 6;
+    var H = headH + rows.length * rowH + gap + headH + cars.length * rowH + 4;
+    var x0 = 52, padR = 68;
+    var barW = Math.max(50, W - x0 - padR);
+    var maxV = 1;
+    rows.forEach(function (r) { if (r.v > maxV) maxV = r.v; });
+    cars.forEach(function (c) { if (c[1] > maxV) maxV = c[1]; });
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="진행단계와 통신사 비율 그래프">';
+    var y = 10;
+    function hdr(t) { svg += '<text class="adg-sub2" x="0" y="' + y + '" style="font-weight:900;letter-spacing:.02em">' + adgEsc(t) + "</text>"; y += headH; }
+    function row(label, v, full, cls) {
+      var pct = total > 0 ? Math.round(v / total * 100) : 0;
+      svg += '<text class="adg-ax" x="' + (x0 - 5) + '" y="' + (y + 9) + '" text-anchor="end">' + adgEsc(label) + "</text>";
+      svg += '<rect class="adg-track" x="' + x0 + '" y="' + (y + 2) + '" width="' + barW + '" height="8" rx="4"/>';
+      var bw = v > 0 ? Math.max(3, Math.round(v / maxV * barW)) : 0;
+      if (bw > 0) svg += '<rect class="' + (cls || "adg-bar") + '" x="' + x0 + '" y="' + (y + 2) + '" width="' + bw + '" height="8" rx="4"><title>' + adgEsc(full || label) + " " + v + "건</title></rect>";
+      svg += '<text class="adg-val" x="' + (W - 2) + '" y="' + (y + 9.5) + '" text-anchor="end">' + v + "건" + (total > 0 ? " · " + pct + "%" : "") + "</text>";
+      y += rowH;
+    }
+    hdr("진행단계");
+    rows.forEach(function (r) { row(r.label, r.v, r.full); });
+    y += gap;
+    hdr("통신사");
+    cars.forEach(function (c) { row(c[0], c[1], c[0], "adg-bar2"); });
+    if (!total) {
+      svg += '<text class="adg-empty" x="' + Math.round(W / 2) + '" y="' + Math.round(H / 2) + '" text-anchor="middle">기간 내 접수 기록이 없습니다</text>';
+    }
+    svg += "</svg>";
+    return svg;
+  }
+
+  function adgProfitSvg(rev, W) {
+    W = Math.max(300, Math.round(W || 340));
+    var H = 206, padL = 10, padR = 10, padT = 26, padB = 46;
+    var plotW = Math.max(60, W - padL - padR), plotH = H - padT - padB;
+    var inc = Math.max(0, rev.inc), out = Math.max(0, rev.out), mar = rev.margin;
+    var maxAbs = Math.max(inc, out, Math.abs(mar), 1);
+    var bars = [
+      { label: "들어오는 돈", sub: "(상부점 공급가)", v: inc, cls: "adg-pb-in", pct: inc > 0 ? 100 : null },
+      { label: "나가는 돈", sub: "(하부점 지급)", v: out, cls: "adg-pb-out", pct: inc > 0 ? Math.round(out / inc * 100) : null },
+      { label: "남는 예상 마진", sub: "(공급가 − 지급)", v: mar, cls: mar < 0 ? "adg-pb-neg" : "adg-pb-mar", pct: inc > 0 ? Math.round(mar / inc * 100) : null }
+    ];
+    var slot = plotW / 3, barW = Math.min(54, slot * 0.5), baseY = padT + plotH;
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="매출 정산 순마진 비교 그래프">';
+    svg += '<line class="adg-grid" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (baseY + 0.5) + '" y2="' + (baseY + 0.5) + '"/>';
+    bars.forEach(function (b, i) {
+      var cx = padL + slot * (i + 0.5);
+      var h = b.v === 0 ? 0 : Math.max(3, Math.abs(b.v) / maxAbs * plotH);
+      if (h > 0) svg += '<rect class="' + b.cls + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + (baseY - h).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3"/>';
+      else svg += '<rect class="adg-track" x="' + (cx - barW / 2).toFixed(1) + '" y="' + (baseY - 3) + '" width="' + barW.toFixed(1) + '" height="3" rx="1.5"/>';
+      var vTxt = (b.v < 0 ? "-" : "") + won(Math.abs(b.v));
+      svg += '<text class="adg-val' + (b.v < 0 ? " adg-neg-t" : "") + '" x="' + cx.toFixed(1) + '" y="' + (baseY - h - 6).toFixed(1) + '" text-anchor="middle">' + vTxt + "</text>";
+      if (b.pct != null) svg += '<text class="adg-sub2" x="' + cx.toFixed(1) + '" y="' + (baseY - h - 17).toFixed(1) + '" text-anchor="middle">' + b.pct + "%</text>";
+      svg += '<text class="adg-ax" x="' + cx.toFixed(1) + '" y="' + (baseY + 14) + '" text-anchor="middle">' + b.label + "</text>";
+      svg += '<text class="adg-sub2" x="' + cx.toFixed(1) + '" y="' + (baseY + 25) + '" text-anchor="middle">' + b.sub + "</text>";
+    });
+    if (!inc && !out) {
+      svg += '<text class="adg-empty" x="' + Math.round(padL + plotW / 2) + '" y="' + Math.round(padT + plotH / 2) + '" text-anchor="middle">매출·정산 데이터가 없습니다 — 금액이 입력되면 비율이 표시됩니다</text>';
+    }
+    svg += "</svg>";
+    return svg;
+  }
+
+  function renderAdminLeadStats(list) {
+    var box = $("adminLeadStats");
+    if (!box) return;
+    list = list || adminLeads();
+    box.innerHTML = adminDashHtml(list);
+    wireAdminDash(list);
+  }
+
+  function wireAdminDash(list) {
+    var box = $("adminLeadStats");
+    if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-adg-period]"), function (b) {
+      b.addEventListener("click", function () {
+        var p = b.getAttribute("data-adg-period");
+        if (p !== "7d" && p !== "month" && p !== "all") return;
+        ADMIN_DASH_PERIOD = p;
+        renderAdminLeadStats();
+      });
+    });
+    if ($("adminKpiMoreBtn")) $("adminKpiMoreBtn").addEventListener("click", function () {
+      ADMIN_KPI_MORE = !ADMIN_KPI_MORE;
+      var more = $("adminLeadKpiMore");
+      if (more) more.hidden = !ADMIN_KPI_MORE;
+      var b = $("adminKpiMoreBtn");
+      if (b) {
+        b.setAttribute("aria-expanded", ADMIN_KPI_MORE ? "true" : "false");
+        b.textContent = ADMIN_KPI_MORE ? "📊 세부 합계 접기 ▴" : "📊 세부 합계 더보기 ▾";
+      }
+    });
+    if ($("adminDashFold")) $("adminDashFold").addEventListener("click", function () {
+      ADMIN_DASH_FOLDED = !ADMIN_DASH_FOLDED;
+      var body = $("adminDashBody");
+      if (body) body.hidden = ADMIN_DASH_FOLDED;
+      var b = $("adminDashFold");
+      if (b) {
+        b.setAttribute("aria-expanded", ADMIN_DASH_FOLDED ? "false" : "true");
+        b.textContent = ADMIN_DASH_FOLDED ? "펼치기 ▾" : "접기 ▴";
+      }
+    });
+
+    /* ---- 그래프 데이터 ---- */
+    list = list || [];
+    var period = ADMIN_DASH_PERIOD;
+    var buckets = adminDashBuckets(list, period);
+    list.forEach(function (l) {
+      var a = adminDashLeadAt(l);
+      if (a) for (var i = 0; i < buckets.length; i++) {
+        if (period === "all" ? (a.slice(0, 7) === buckets[i].key) : (a === buckets[i].key)) { buckets[i].a++; break; }
+      }
+      var o = adminDashLeadOpen(l);
+      if (o) for (var j = 0; j < buckets.length; j++) {
+        if (period === "all" ? (o.slice(0, 7) === buckets[j].key) : (o === buckets[j].key)) { buckets[j].o++; break; }
+      }
+    });
+    var periodList = period === "all" ? list : list.filter(function (l) { return adminDashInPeriod(adminDashLeadAt(l), period); });
+    var rev = { inc: 0, out: 0, margin: 0 };
+    periodList.forEach(function (l) {
+      var st = String((l && l.status) || "");
+      if (st === "cancelled" || st === "clawback") return;
+      rev.inc += upstreamFeeOf(l);
+      if (upstreamDoneOf(l)) rev.out += Math.max(0, Math.round(num(l && l.fee)));
+    });
+    rev.margin = rev.inc - rev.out;
+
+    var w = ($("adgFlow") && $("adgFlow").clientWidth) || 340;
+    if ($("adgFlow")) $("adgFlow").innerHTML = adgFlowSvg(buckets, w);
+    if ($("adgRatio")) $("adgRatio").innerHTML = adgRatioSvg(periodList, ($("adgRatio").clientWidth || w));
+    if ($("adgProfit")) $("adgProfit").innerHTML = adgProfitSvg(rev, ($("adgProfit").clientWidth || w));
+
+    var flowA = 0, flowO = 0;
+    buckets.forEach(function (b) { flowA += b.a; flowO += b.o; });
+    if ($("adgFlowNote")) $("adgFlowNote").textContent = (period === "all" ? "전체" : period === "month" ? "이번 달" : "최근 7일") + " · 접수 " + flowA + "건 · 개통 " + flowO + "건";
+    if ($("adgRatioNote")) $("adgRatioNote").textContent = "기간 내 접수 " + periodList.length + "건 기준";
+    if ($("adgProfitNote")) $("adgProfitNote").textContent = "기간 내 접수 " + periodList.length + "건 · 단위 원" + (!rev.inc && rev.out ? " · 상부점 공급가 미입력" : "");
+
+    if (!window.__hsAdgResizeBound) {
+      window.__hsAdgResizeBound = true;
+      var rt = null;
+      window.addEventListener("resize", function () {
+        if (!document.body || !document.body.classList || !document.body.classList.contains("work-admin")) return;
+        if (!$("adminDashCard")) return;
+        if (rt) clearTimeout(rt);
+        rt = setTimeout(function () { try { renderAdminLeadStats(); } catch (eR) {} }, 180);
+      });
+    }
+  }
+
   function carrierKeyOf(name) {
     var x = String(name || "");
     if (x.indexOf("LG") >= 0) return "lg";
@@ -21786,17 +22215,21 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         "</div>";
       }
       var isTaxInv = (l.taxType === "tax_invoice");
+      var isSettledRow = (l.status === "settled");
       var reqBtnLabel = l.partnerBillReq
         ? ((isTaxInv ? "🧾 계산서 발행·정산요청 ✓ " : "💰 3.3% 정산요청 ✓ ") + esc(l.partnerBillReqAt || ""))
         : (isTaxInv ? "🧾 계산서 발행·정산요청" : "💰 3.3% 발행(정산)요청");
+      /* 2026-12-19 · 정산완료 상태면 발행·정산요청 기록이 없어도 ① 단계도 완료로 표시 */
+      var reqDone = !!(l.partnerBillReq || isSettledRow);
       var staffFlowHtml =
         '<div class="settle-flow">' +
-          '<span class="settle-step ' + (l.partnerBillReq ? "done" : "wait") + '">' +
-            (l.partnerBillReq ? ("① " + (isTaxInv ? "계산서 발행요청 ✓" : "3.3% 정산요청 ✓") + (l.partnerBillReqAt ? " " + esc(l.partnerBillReqAt) : "")) : "① 발행·정산요청 대기") +
+          '<span class="settle-step ' + (reqDone ? "done" : "wait") + '">' +
+            (l.partnerBillReq ? ("① " + (isTaxInv ? "계산서 발행요청 ✓" : "3.3% 정산요청 ✓") + (l.partnerBillReqAt ? " " + esc(l.partnerBillReqAt) : ""))
+              : (isSettledRow ? "① 발행·정산요청 완료 ✓" : "① 발행·정산요청 대기")) +
           "</span>" +
           '<span class="settle-arrow">→</span>' +
-          '<span class="settle-step ' + (l.status === "settled" ? "done" : "wait") + '">' +
-            (l.status === "settled" ? ("② 본사 입금완료 ✓" + (l.settledAt ? " " + esc(l.settledAt) : "")) : "② 본사 입금 대기") +
+          '<span class="settle-step ' + (isSettledRow ? "done" : "wait") + '">' +
+            (isSettledRow ? ("② 본사 입금완료 ✓" + (l.settledAt ? " " + esc(l.settledAt) : "")) : "② 본사 입금 대기") +
           "</span>" +
         "</div>";
       return '<div class="lead-item" data-lead-id="' + esc(l.id) + '">' +
@@ -21817,7 +22250,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         staffFlowHtml +
         '<div class="lead-admin" style="margin-top:8px">' +
           '<button type="button" class="lb-status" data-lead-docs="' + esc(l.id) + '">📎 가입서류 확인·업로드' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
-          '<button type="button" class="lb-status" data-lead-bill-req="' + esc(l.id) + '" aria-pressed="' + (l.partnerBillReq ? "true" : "false") + '">' + reqBtnLabel + "</button>" +
+          (isSettledRow ? "" : '<button type="button" class="lb-status" data-lead-bill-req="' + esc(l.id) + '" aria-pressed="' + (l.partnerBillReq ? "true" : "false") + '">' + reqBtnLabel + "</button>") +
           (leadCanCancel(l) ? '<button type="button" class="lb-status lead-cancel-btn" data-lead-cancel="' + esc(l.id) + '">🚫 접수 취소</button>' : "") +
         "</div>" +
         adminHtml +
@@ -25350,7 +25783,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       $("adminPayoutNote").textContent = pn ? "정산 기준: " + pn : "";
     }
     var list = adminLeads();
-    if ($("adminLeadStats")) $("adminLeadStats").innerHTML = statsCardsHtml(list);
+    renderAdminLeadStats(list);
     var box = $("adminLeadList");
     if (!box) return;
     if (!list.length) {
@@ -25465,7 +25898,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
           '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(feeN) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
           '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
           '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
-          '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너로부터 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
           '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
             (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
           '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
@@ -28716,7 +29149,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     return "파일";
   }
 
-  /* 공급가·세금유형·기입금 → 부가세·총액·미수금 (화면·저장·테스트 공통) */
+  /* 공급가·세금유형·기지급액 → 부가세·총액·잔여 (화면·저장·테스트 공통) */
   function settleCalcOf(supply, tax, paid) {
     var s = Math.max(0, Math.round(num(supply)));
     var exempt = String(tax || "") === "exempt";
@@ -28726,13 +29159,15 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     return { supply: s, tax: exempt ? "exempt" : "vat", vat: vat, total: total, paid: p, left: Math.max(0, total - p) };
   }
 
-  function settleCalcHtml(c) {
+  /* dir === "partner" → 파트너가 본사에 '지급'하는 방향 문구 / 생략 시 본사(관리자) 방향 */
+  function settleCalcHtml(c, dir) {
     c = c || settleCalcOf(0, "vat", 0);
+    var partnerDir = (dir === "partner");
     return '<span><i>공급가</i><b>' + fmt(c.supply) + '원</b></span>' +
       '<span><i>부가세' + (c.tax === "exempt" ? ' (면제·별도)' : ' (10%)') + '</i><b>' + fmt(c.vat) + '원</b></span>' +
-      '<span class="total"><i>총 정산금</i><b>' + fmt(c.total) + '원</b></span>' +
-      '<span><i>이미 받은 금액</i><b>' + fmt(c.paid) + '원</b></span>' +
-      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>남은 금액</i><b>' + fmt(c.left) + '원</b></span>';
+      '<span class="total"><i>' + (partnerDir ? "총 지급할 정산금" : "총 정산금") + '</i><b>' + fmt(c.total) + '원</b></span>' +
+      '<span><i>' + (partnerDir ? "기지급액 (이미 지급한 금액)" : "이미 받은 금액") + '</i><b>' + fmt(c.paid) + '원</b></span>' +
+      '<span class="left"' + (c.left ? "" : ' data-zero="1"') + '><i>' + (partnerDir ? "잔여 미지급금" : "남은 금액") + '</i><b>' + fmt(c.left) + '원</b></span>';
   }
 
   function settleDocById(id) {
@@ -28804,7 +29239,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     }
     var lines = ["[견적왕 " + settleKindLabel(kind) + " 정산서] " + name];
     lines.push("· 공급가 " + fmt(c.supply) + "원 · 부가세 " + fmt(c.vat) + "원 · 총 " + fmt(c.total) + "원");
-    lines.push("· 기입금 " + fmt(c.paid) + "원 · 잔여 " + fmt(c.left) + "원");
+    lines.push("· 기지급액 " + fmt(c.paid) + "원 · 잔여 " + fmt(c.left) + "원");
     if (doc && doc.fileName) lines.push("· 첨부: " + doc.fileName);
     lines.push("· 문의: 정산담당 " + settleContactLabel());
     return lines.join("\n");
@@ -28826,7 +29261,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       phone: "",
       addr: "",
       product: "[정산서 제출] " + String(doc.fileName || "정산서") + (leadLabel ? " · " + leadLabel : ""),
-      memo: "공급가 " + fmt(c.supply) + "원 · 부가세 " + fmt(c.vat) + "원 · 총 " + fmt(c.total) + "원 · 기입금 " +
+      memo: "공급가 " + fmt(c.supply) + "원 · 부가세 " + fmt(c.vat) + "원 · 총 " + fmt(c.total) + "원 · 기지급액 " +
         fmt(c.paid) + "원 · 잔여 " + fmt(c.left) + "원 (" + (c.tax === "exempt" ? "면세·별도" : "세금계산서 +10%") + ")" +
         " · 파일 " + settleFileLabel({ name: doc.fileName, type: doc.fileType }),
       agent: "파트너 보드 · " + String(ownerName || ""),
@@ -29031,7 +29466,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       $("psdPaid") ? $("psdPaid").value : 0
     );
     var el = $("psdCalc");
-    if (el) el.innerHTML = settleCalcHtml(c);
+    if (el) el.innerHTML = settleCalcHtml(c, "partner");
     return c;
   }
 
@@ -29131,11 +29566,11 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         '<label><span>② 정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="psdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
         '<label><span>③ 정산 금액 (공급가, 원)</span><input type="text" id="psdSupply" inputmode="numeric" autocomplete="off" data-money placeholder="예: 1,200,000원"></label>' +
         '<label><span>④ 세금유형</span><select id="psdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>⑤ 이미 받은 금액 (기지급액, 원)</span><input type="text" id="psdPaid" inputmode="numeric" autocomplete="off" data-money placeholder="예: 500,000원"></label>' +
+        '<label><span>⑤ 기지급액 (이미 지급한 금액, 원)</span><input type="text" id="psdPaid" inputmode="numeric" autocomplete="off" data-money placeholder="예: 500,000원"></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="psdSave">정산서 올리고 본사 전달</button></div>' +
       '</div>' +
-      '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
-      '<p class="sd-note" id="psdMsg">정산 금액(공급가)과 이미 받은 금액(기지급액)을 넣으면 <b>총 정산 금액과 남은 금액</b>이 바로 계산됩니다.</p>' +
+      '<div class="sd-calc" id="psdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0), "partner") + '</div>' +
+      '<p class="sd-note" id="psdMsg">정산 금액(공급가)과 기지급액(이미 지급한 금액)을 넣으면 <b>총 지급할 정산금과 잔여 미지급금</b>이 바로 계산됩니다.</p>' +
       '<div class="sd-btns">' +
         '<button type="button" class="sd-btn" data-settle-statement="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 인쇄 · PDF</button>' +
         '<button type="button" class="sd-btn" data-settle-csv="upstream" data-settle-id="' + esc(owner.id) + '">거래명세표 엑셀 파일</button>' +
@@ -29205,7 +29640,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         '<label><span>정산서 파일 (이미지·PDF·엑셀·CSV)</span><input type="file" id="asdFile" accept="' + SETTLE_ACCEPT + '"></label>' +
         '<label><span>공급가 (원)</span><input type="text" id="asdSupply" inputmode="numeric" autocomplete="off" data-money></label>' +
         '<label><span>세금유형</span><select id="asdTax"><option value="vat">세금계산서 +10%</option><option value="exempt">면세·별도</option></select></label>' +
-        '<label><span>기입금액 (원)</span><input type="text" id="asdPaid" inputmode="numeric" autocomplete="off" data-money></label>' +
+        '<label><span>기지급액 (원)</span><input type="text" id="asdPaid" inputmode="numeric" autocomplete="off" data-money></label>' +
         '<div class="sd-btns"><button type="button" class="sd-btn main" id="asdSave">대리 첨부 저장</button></div>' +
       '</div>' +
       '<div class="sd-calc" id="asdCalc">' + settleCalcHtml(settleCalcOf(0, "vat", 0)) + '</div>' +
@@ -29519,7 +29954,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     renderPartnerBoard();
     renderAdminLeads();
     renderUpstream();
-    toast("정산서 반영 · 총 받을 " + won(s.total) + " · 잔여 " + won(s.left));
+    toast("정산서 반영 · 총 지급할 정산금 " + won(s.total) + " · 잔여 미지급금 " + won(s.left));
     return { ok: true, settle: s };
   }
 
@@ -29945,9 +30380,9 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       var cards = [
         ["접수건", list.length + "건", false, "partner-list", "접수건·단계 목록 보기"],
         ["개통완료", t.done + "건", false, "partner-done", "개통완료 건만 보기"],
-        ["받을 정산 금액", won(t.due), true, "partner-settle", "정산서·자금 칸 보기"],
-        ["이미 받은 금액", won(t.paid), false, "partner-settle", "정산서·자금 칸 보기"],
-        ["아직 못 받은 금액", won(t.left), true, "partner-settle", "정산서·자금 칸 보기"]
+        ["지급할 정산금", won(t.due), true, "partner-settle", "정산서·자금 칸 보기"],
+        ["이미 지급한 금액", won(t.paid), false, "partner-settle", "정산서·자금 칸 보기"],
+        ["남은 지급할 금액", won(t.left), true, "partner-settle", "정산서·자금 칸 보기"]
       ];
       $("partnerKpi").innerHTML = cards.map(function (c) {
         return '<div class="stat-card' + (c[2] ? " hot" : "") + '" role="button" tabindex="0" data-pkpi="' + esc(c[3]) + '" title="' + esc(c[4]) + '"><span>' + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
@@ -30102,7 +30537,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
               '<option value="vat"' + (s.tax === "vat" ? " selected" : "") + '>세금계산서 +10%</option>' +
               '<option value="exempt"' + (s.tax === "exempt" ? " selected" : "") + '>면세·별도</option>' +
             "</select></label>" +
-            '<label><span>기입금액 (원)</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-ag-paid="' + esc(l.id) + '" value="' + (s.paid ? moneyText(s.paid) : "") + '"></label>' +
+            '<label><span>기지급액 (원)</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-ag-paid="' + esc(l.id) + '" value="' + (s.paid ? moneyText(s.paid) : "") + '"></label>' +
             '<div class="up-btns"><button type="button" class="up-btn pay" data-ag-settle="' + esc(l.id) + '">정산 반영</button></div>' +
           "</div>" +
           '<p class="ag-guide">' + partnerExpectedGuideHtml(l) + "</p>" +
@@ -30214,8 +30649,8 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       var paid = Math.max(0, Math.round(num(pd ? pd.value : 0)));
       var out = box.querySelector('[data-ag-calc="' + id + '"]');
       if (out) {
-        out.innerHTML = "공급가 <b>" + fmt(supply) + "원</b> · 부가세 <b>" + fmt(vat) + "원</b> · 총 받을 금액 <b>" + fmt(supply + vat) +
-          "원</b> · 기입금 <b>" + fmt(paid) + "원</b> · <span class=\"left\">잔여 미수금 <b>" + fmt(Math.max(0, supply + vat - paid)) + "원</b></span>";
+        out.innerHTML = "공급가 <b>" + fmt(supply) + "원</b> · 부가세 <b>" + fmt(vat) + "원</b> · 총 지급할 금액 <b>" + fmt(supply + vat) +
+          "원</b> · 기지급액 <b>" + fmt(paid) + "원</b> · <span class=\"left\">잔여 미지급금 <b>" + fmt(Math.max(0, supply + vat - paid)) + "원</b></span>";
       }
     }
     Array.prototype.forEach.call(box.querySelectorAll("[data-ag-supply],[data-ag-paid]"), function (inp) {
@@ -33614,7 +34049,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T14:00:00+09:00";
+  var BUILD_VERSION = "2026-12-19T15:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -35412,6 +35847,39 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     return renderReportPage(decodeURIComponent(m[1]));
   }
 
+  /* 2026-12-19 · 알림톡 템플릿·기본값은 부트(buildAdminForm → wirePolicyExtras → wireAlimtalk)보다
+     먼저 초기화돼야 합니다. (뒤에 두면 초기화 전 접근으로 TypeError → 알림톡 카드·저장·복사 먹통) */
+  var ALIMTALK_DEFAULT = {
+    provider: "solapi",
+    apiKey: "",
+    apiSecret: "",
+    pfId: "",
+    templateCode: "",
+    partnerTemplateCode: "",
+    senderKey: "",
+    senderPhone: "",
+    channelUrl: "",
+    useNotify: true
+  };
+  var ALIMTALK_TEMPLATES = [
+    {
+      key: "customer",
+      title: "고객 접수 안내",
+      body: "[견적왕] #{고객명}님, 접수가 완료되었습니다.\n" +
+        "접수번호: #{접수번호}\n" +
+        "신청 상품: #{상품}\n" +
+        "통신사: #{통신사}\n" +
+        "예상 월 요금: #{요금}\n" +
+        "담당: #{담당자} #{연락처}\n" +
+        "상담 후 최종 조건을 안내드립니다."
+    },
+    {
+      key: "partner",
+      title: "하부점 진행단계 안내",
+      body: "[견적왕] #{협력점명}님, 접수하신 #{고객명}(#{상품명}) 건이 [#{진행단계}] 처리되었습니다. (#{진행순서}/6단계)"
+    }
+  ];
+
   loadAgencyFees();
   loadStaff();
   repairDuplicateCodes();
@@ -35895,7 +36363,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     var lines = ["상품은 소호(SOHO · 상가·매장·사무실·병원)예요."];
     lines.push("사무실·공장 소호/기업 인터넷 " + q.qty + "회선 기준이에요. (3년 약정 · 항목 금액 VAT 별도)");
     for (var i = 0; i < d.rows.length; i++) {
-      lines.push("· " + d.rows[i].name + " " + d.rows[i].qty + " × " + won(d.rows[i].unit) + " = " + won(d.rows[i].qty * d.rows[i].unit) + "원 (VAT 별도)");
+      lines.push("· " + d.rows[i].name + " " + d.rows[i].qty + " × " + won(d.rows[i].unit) + " = " + won(d.rows[i].qty * d.rows[i].unit) + " (VAT 별도)");
     }
     lines.push("월 합계 (VAT 별도) " + won(d.supply) + " · 부가세 " + won(d.vat) + " · 월 합계 (VAT 포함) " + won(d.total));
     lines.push("설치비 " + won(d.install) + " · 기업은 보증보험 발급이 필요해요.");
@@ -38579,7 +39047,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     partner: {
       log: "partnerAiLog", chips: "partnerAiChips", form: "partnerAiForm", input: "partnerAiInput",
       chipsList: [],
-      greet: "반가워요 😊 배정된 건 정산 금액이나 부가세·미수금, 서류 빠진 거 있으면 편하게 말씀해 주세요."
+      greet: "반가워요 😊 배정된 건 정산 금액이나 부가세·미지급금, 서류 빠진 거 있으면 편하게 말씀해 주세요."
     },
     admin: {
       log: "adminAiLog", chips: "adminAiChips", form: "adminAiForm", input: "adminAiInput",
@@ -39183,7 +39651,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
      파트너 AI — 정산 금액·검수·단가 비교를 대화로 이어서.
      ============================================================ */
   /* ============================================================
-     파트너 AI — 파트너 정산 관점 (공급가·부가세·총 정산금·기입금·미수금·검수)
+     파트너 AI — 파트너 정산 관점 (공급가·부가세·총 정산금·기지급액·잔여 미지급금·검수)
      ============================================================ */
   function partnerSupplyText() {
     var up = { due: 0, left: 0, paid: 0 };
@@ -39194,9 +39662,9 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       "· 공급가: 본사 단가표 기준으로 계산한 금액 — 정산서에 적는 금액\n" +
       "· 부가세: 공급가의 10% (세금계산서 발행분)\n" +
       "· 총 정산금 = 공급가 + 부가세\n" +
-      "· 기입금 = 이미 받은 금액 · 잔여 미수금 = 총 정산금 − 기입금\n" +
+      "· 기지급액 = 이미 지급한 금액 · 잔여 미지급금 = 총 정산금 − 기지급액\n" +
       "· 지금 배정 건: 공급가 합계 " + won(due) + " · 부가세 " + won(vat) + " · 총 정산금 " + won(due + vat) + "\n" +
-      "· 입금완료 " + won(paid) + " · 잔여 미수금 " + won(Math.max(0, num(up.left))) + "\n" +
+      "· 지급완료 " + won(paid) + " · 잔여 미지급금 " + won(Math.max(0, num(up.left))) + "\n" +
       "금액이 본사 단가와 다르면 검수에서 빨간 안내가 뜨니, 정산서·세금계산서 증빙과 함께 확인하세요.";
   }
 
@@ -39206,14 +39674,14 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     if (guard) return guard;
     var ctx = roleCtx("partner");
     ctx.turns++;
-    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "반가워요 😊 파트너 AI 어드바이저예요. 배정된 정산서 금액 검수, 부가세·미수금 계산, 누락 증빙 등 궁금한 점을 물어보세요."; }
+    if (aiIsGreeting(t) && t.length <= 12) { ctx.topic = "greeting"; return "반가워요 😊 파트너 AI 어드바이저예요. 배정된 정산서 금액 검수, 부가세·미지급금 계산, 누락 증빙 등 궁금한 점을 물어보세요."; }
     if (aiIsThanks(t)) { ctx.topic = "thanks"; return "도움이 되셨다면 다행이에요 😊 또 물어보세요."; }
-    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 파트너 정산을 돕는 AI 어드바이저예요. 배정된 정산서 금액과 부가세·미수금, 누락 증빙 확인을 도와드립니다."; }
-    if (aiIsHelp(t) && !/금액|공급가|정산/.test(t)) { ctx.topic = "help"; return "배정된 정산서의 공급가·부가세·미수금 계산이나 누락 증빙·개통완료 여부를 물어보시면 바로 확인해 드립니다."; }
+    if (aiIsIdentity(t)) { ctx.topic = "help"; return "저는 파트너 정산을 돕는 AI 어드바이저예요. 배정된 정산서 금액과 부가세·미지급금, 누락 증빙 확인을 도와드립니다."; }
+    if (aiIsHelp(t) && !/금액|공급가|정산/.test(t)) { ctx.topic = "help"; return "배정된 정산서의 공급가·부가세·미지급금 계산이나 누락 증빙·개통완료 여부를 물어보시면 바로 확인해 드립니다."; }
 
     var supply = aiParseMoneyKo(t, /(?:공급가?|청구|금액)?\s*([\d,]+)\s*만?\s*원?/);
-    var paid = aiParseMoneyKo(t, /(?:기입금|입금|받은\s*금액|선입금)\s*([\d,]+)\s*만?\s*원?/);
-    var moneyAsk = /공급가|기입금|미수|남은|잔금|정산금|얼마|받을/.test(t);
+    var paid = aiParseMoneyKo(t, /(?:기지급(?:액)?|기입금|지급한\s*금액|지급액|선지급|선입금)\s*([\d,]+)\s*만?\s*원?/);
+    var moneyAsk = /공급가|기입금|기지급|미수|미지급|남은|잔금|정산금|얼마|받을/.test(t);
     if (!supply && ctx.supply && moneyAsk) supply = ctx.supply;
     if (!paid && ctx.paid && moneyAsk) paid = ctx.paid;
     if (supply) ctx.supply = supply;
@@ -39233,11 +39701,16 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       }
       if (hit) {
         var s = agencySettleOf(hit);
-        check = "\n참고로 " + hit.customerName + "님 건은 배정 기준 공급가 " + won(s.expected) + "원이라 입력하신 " + won(supply) + "원과 " +
-          (s.mismatch ? "차이가 있어요. 정산서 금액을 한 번 더 확인해 주세요." : "딱 맞아요.");
+        var expected = Math.max(0, Math.round(num(s.expected)));
+        var diffN = supply - expected;
+        /* 2026-12-19 · 저장된 settleSupply(mismatch)가 아니라 사용자가 입력한 supply 와 기준 공급가를 직접 비교 */
+        check = "\n참고로 " + hit.customerName + "님 건은 " + (expected > 0
+          ? "배정 기준 공급가 " + won(expected) + "이라 입력하신 " + won(supply) + "과 " +
+            (diffN !== 0 ? "차이가 " + won(Math.abs(diffN)) + " 있어요. 정산서 금액을 한 번 더 확인해 주세요." : "딱 맞아요.")
+          : "본사 기준 공급가가 아직 등록되지 않았어요. 관리자에게 확인해 주세요.");
       }
-      return "공급가 " + won(supply) + "원 기준으로 부가세 10%(" + won(vat) + "원)를 더하면 총 정산금은 " + won(total) + "원이에요." +
-        (paid ? " 여기서 기입금 " + won(paid) + "원을 빼면 남은 미수금은 " + won(left) + "원이 됩니다." : " 입금받은 금액도 알려 주시면 남은 미수금까지 바로 빼 드릴게요.") +
+      return "공급가 " + won(supply) + " 기준으로 부가세 10%(" + won(vat) + ")를 더하면 총 정산금은 " + won(total) + "이에요." +
+        (paid ? " 여기서 기지급액 " + won(paid) + "을 빼면 남은 미지급금은 " + won(left) + "이 됩니다." : " 기지급액(이미 지급한 금액)도 알려 주시면 남은 미지급금까지 바로 빼 드릴게요.") +
         check;
     }
 
@@ -39250,7 +39723,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     if (/체크|검수|증빙|누락|개통/.test(t)) { ctx.topic = "check"; return partnerCheckText(aiIsDetail(t)); }
     if (/비교|불일치/.test(t)) { ctx.topic = "compare"; return partnerCompareText(aiIsDetail(t)); }
     if (/단가|공급가|부가세|vat|총\s*정산|단가표/.test(t)) { ctx.topic = "compare"; return partnerSupplyText(); }
-    if (/미수|남은|잔금|받을|정산금/.test(t)) {
+    if (/미수|미지급|남은|잔금|받을|정산금|지급/.test(t)) {
       ctx.topic = "money";
       var rows = agencyLeads(), due = 0, paidSum = 0;
       for (var j = 0; j < rows.length; j++) {
@@ -39267,7 +39740,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   function partnerMoneyExplain(supply, paid) {
     var vat = Math.round(supply * 0.1);
     var total = supply + vat;
-    return "계산 이유입니다.\n· 공급가는 부가세를 뺀 금액이라, 세금계산서를 발행하면 10% 부가세가 더 붙습니다.\n· " + won(supply) + " × 10% = " + won(vat) + " → 총 " + won(total) + "\n· 여기서 기입금 " + won(paid) + "을 빼면 미수금 " + won(Math.max(0, total - paid)) + "입니다.\n· 면세·별도로 받는 건이면 세금유형을 [면세·별도]로 바꿔 주세요.";
+    return "계산 이유입니다.\n· 공급가는 부가세를 뺀 금액이라, 세금계산서를 발행하면 10% 부가세가 더 붙습니다.\n· " + won(supply) + " × 10% = " + won(vat) + " → 총 " + won(total) + "\n· 여기서 기지급액 " + won(paid) + "을 빼면 미지급금 " + won(Math.max(0, total - paid)) + "입니다.\n· 면세·별도로 받는 건이면 세금유형을 [면세·별도]로 바꿔 주세요.";
   }
 
   function partnerCheckText(detail) {
@@ -39283,7 +39756,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       "· 배정 접수 " + rows.length + "건 / 개통완료 미처리 " + notDone + "건 / 정산서 미첨부 " + noFile + "건 / 금액 불일치 " + mismatch + "건",
       "· 공급가가 본사 기준 단가와 같은지 (다르면 빨간 안내가 뜹니다)",
       "· 세금유형(세금계산서 +10% / 면세·별도) 확인",
-      "· 기입금액 입력 후 잔여 미수금 확인",
+      "· 기지급액 입력 후 잔여 미지급금 확인",
       "· 개통완료를 먼저 찍어야 정산 표에 반영됩니다."];
     if (detail) out.push("· 정산서 파일은 PDF·이미지 모두 되고, 올리면 본사(관리자)로 제출 요약이 전송됩니다.\n· 금액이 다르면 파트너가 직접 고쳐 다시 올리는 것이 가장 빠릅니다.");
     return out.join("\n");
@@ -39297,7 +39770,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       var s2 = agencySettleOf(list2[k]);
       out.push("· " + (list2[k].customerName || "고객") + ": 본사 " + won(s2.expected) + " / 입력 " + won(s2.supply) + (s2.mismatch ? " ⚠" : " ✓"));
     }
-    if (detail) out.push("· ⚠ 표시는 본사 단가와 입력 금액이 다르다는 뜻입니다. 정산서를 다시 확인해 주세요.\n· 일치(✓) 건은 기입금만 확인하면 정산이 끝납니다.");
+    if (detail) out.push("· ⚠ 표시는 본사 단가와 입력 금액이 다르다는 뜻입니다. 정산서를 다시 확인해 주세요.\n· 일치(✓) 건은 기지급액만 확인하면 정산이 끝납니다.");
     return out.join("\n");
   }
 
@@ -39980,36 +40453,6 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   /* ============================================================
      ④ 고객 접수 안내 문자(SMS) · 알림톡 설정
      ============================================================ */
-  var ALIMTALK_DEFAULT = {
-    provider: "solapi",
-    apiKey: "",
-    apiSecret: "",
-    pfId: "",
-    templateCode: "",
-    partnerTemplateCode: "",
-    senderKey: "",
-    senderPhone: "",
-    channelUrl: "",
-    useNotify: true
-  };
-  var ALIMTALK_TEMPLATES = [
-    {
-      key: "customer",
-      title: "고객 접수 안내",
-      body: "[견적왕] #{고객명}님, 접수가 완료되었습니다.\n" +
-        "접수번호: #{접수번호}\n" +
-        "신청 상품: #{상품}\n" +
-        "통신사: #{통신사}\n" +
-        "예상 월 요금: #{요금}\n" +
-        "담당: #{담당자} #{연락처}\n" +
-        "상담 후 최종 조건을 안내드립니다."
-    },
-    {
-      key: "partner",
-      title: "하부점 진행단계 안내",
-      body: "[견적왕] #{협력점명}님, 접수하신 #{고객명}(#{상품명}) 건이 [#{진행단계}] 처리되었습니다. (#{진행순서}/6단계)"
-    }
-  ];
 
   function alimtalkDefaults() {
     return {
