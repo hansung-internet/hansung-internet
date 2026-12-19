@@ -4534,7 +4534,7 @@ body.easy-mode .promo-sound,body.easy-mode .promo-cta{min-height:56px;font-size:
    대체해 스크롤이 프레임을 놓치지 않게 합니다. (정지 화면 인상은 동일)
    ============================================================ */
 @media (max-width:900px){
-  .topbar,.callbar,.eyebrow,.fact,.glass-deck,.cpill,.btn-ghost,.promo-sub,.modal-back,.live-tabs,.prod-tabs{
+  .topbar,.callbar,.eyebrow,.fact,.glass-deck,.cpill,.btn-ghost,.promo-sub,.modal-back,.live-tabs,.prod-tabs,.pref-note,#prefAggNote,.iso-float,.iso-close,#custPhotoPreview,#leadStampPreview{
     -webkit-backdrop-filter:none !important;
     backdrop-filter:none !important;
   }
@@ -7046,6 +7046,61 @@ body.is-work-mode .ltm-sec{display:none !important}
 .ade-meta{margin-top:3px;font-size:10px;color:var(--muted);word-break:break-all}
 .ade-foot{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--muted)}
 
+/* ============================================================
+   2026-12-19 · 모바일·전체 스크롤 렉 원인 제거 (성능 패스 3차)
+   · 디자인·색·배치·문구·요금/보안 로직은 그대로 두고,
+     화면 밖 렌더링과 비싼 장식 루프만 쉬게 합니다.
+   ① 화면 밖 정적 섹션은 그리지 않습니다(content-visibility)
+   ② 화면 밖 섹션의 CSS 애니메이션은 멈춥니다(.anim-off)
+   ③ 모바일: 히어로 제목 이동·큰 광택 레이어·별빛 drop-shadow,
+      선호도 차트 SVG 반복 애니메이션·blur 필터를 정지/제거
+   ④ 모바일: 남아 있던 backdrop-filter 제거
+   ※ #quote 안에는 본사 모드의 position:fixed 버튼이 있어 content-visibility를
+      걸지 않습니다(걸면 버튼이 섹션 안에 갇힙니다).
+   ============================================================ */
+#overview,#process,#docguide,#faq,#contact,#partnerJoin,#partnerStrip,body > footer{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 400px;
+}
+#overview{contain-intrinsic-size:auto 305px}
+#process{contain-intrinsic-size:auto 227px}
+#docguide{contain-intrinsic-size:auto 87px}
+#faq{contain-intrinsic-size:auto 70px}
+#contact{contain-intrinsic-size:auto 699px}
+#partnerJoin{contain-intrinsic-size:auto 411px}
+#partnerStrip{contain-intrinsic-size:auto 162px}
+body > footer{contain-intrinsic-size:auto 610px}
+@media (min-width:901px){
+  #overview{contain-intrinsic-size:auto 204px}
+  #process{contain-intrinsic-size:auto 358px}
+  #docguide{contain-intrinsic-size:auto 70px}
+  #faq{contain-intrinsic-size:auto 70px}
+  #contact{contain-intrinsic-size:auto 568px}
+  #partnerJoin{contain-intrinsic-size:auto 300px}
+  #partnerStrip{contain-intrinsic-size:auto 90px}
+  body > footer{contain-intrinsic-size:auto 389px}
+}
+.anim-off,.anim-off *,
+.anim-off::before,.anim-off::after,
+.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
+/* 히어로 전체를 가로지르는 광택 층과 별빛의 다중 drop-shadow는 스크롤할 때마다
+   넓은 영역을 다시 칠합니다. 정지 화면의 색·모양은 그대로 두고 비용만 줄입니다. */
+.hero-sheen{display:none!important;animation:none!important}
+.hero-sparks i{filter:drop-shadow(0 0 4px rgba(255,214,100,.85))!important}
+.h1-stars i{filter:drop-shadow(0 0 5px rgba(255,214,100,.9))!important}
+@media (max-width:820px){
+  /* 히어로: 제목 그라디언트 이동과 전체 광택·별빛 필터는 매 프레임 다시 칠합니다 */
+  .hero h1 em{animation:none!important;background-position:195% 50%,166% 50%,0% 50%!important}
+  .hero-sparks i,.h1-stars i{filter:none!important}
+  .hero-sheen{display:none!important;animation:none!important}
+  .hero::after,.hero-aurora{will-change:auto}
+  /* 선호도 차트: SVG stroke·transform 반복 루프는 레이아웃/페인트를 계속 유발합니다 */
+  .pref-card::before,.pref-glow,.pref-line-glow,.pref-shimmer{filter:none!important}
+  .pref-shimmer{animation:none!important;display:none!important}
+  .pref-halo,.pref-spark{animation:none!important}
+  .pref-halo{opacity:.35}
+  .pref-spark{opacity:.75}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -9789,7 +9844,7 @@ body.is-work-mode .ltm-sec{display:none !important}
       <div class="iso-stagewrap">
         <div class="iso-stage">
           <div class="iso-canvas">
-            <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
+            <img class="iso-img" id="isoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/3d-iso-oneroom.webp" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" loading="lazy" decoding="async">
             <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치"></div>
             <div class="iso-float" id="isoFloat" hidden></div>
           </div>
@@ -34570,7 +34625,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T15:50:21+09:00";
+  var BUILD_VERSION = "2026-12-19T16:17:33+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -45112,7 +45167,7 @@ body.is-work-mode .ltm-sec{display:none !important}
   var IND = {
     oneroom: {
       tab: "원룸 · 고시원",
-      img: "assets/3d-iso-oneroom.png",
+      img: "assets/3d-iso-oneroom.webp",
       ar: "1154 / 669",
       alt: "원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸",
       pins: [
@@ -45126,7 +45181,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     },
     lodging: {
       tab: "숙박업소",
-      img: "assets/3d-iso-lodging.png",
+      img: "assets/3d-iso-lodging.webp",
       ar: "1081 / 695",
       alt: "숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구",
       pins: [
@@ -45140,7 +45195,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     },
     store: {
       tab: "매장 · 카페",
-      img: "assets/3d-iso-store.png",
+      img: "assets/3d-iso-store.webp",
       ar: "886 / 662",
       alt: "매장·카페 3D 설비 배치도 — 입구·카운터·홀",
       pins: [
@@ -45153,7 +45208,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     },
     office: {
       tab: "사무실 · 기업",
-      img: "assets/3d-iso-office.png",
+      img: "assets/3d-iso-office.webp",
       ar: "1092 / 697",
       alt: "사무실·기업 3D 설비 배치도 — 서버실·사무실·회의실",
       pins: [
@@ -45198,6 +45253,8 @@ body.is-work-mode .ltm-sec{display:none !important}
     isoLastFocus = document.activeElement;
     root.hidden = false;
     document.body.classList.add("modal-open");
+    isoImgSet();
+    isoWarmOthers();
     /* 숨겨진 동안(크기 0)에는 라벨 자리를 못 잡으므로 보이는 크기로 다시 잡습니다 */
     syncFloat();
     if (!floatEl.hidden) placeFloat();
@@ -45212,6 +45269,29 @@ body.is-work-mode .ltm-sec{display:none !important}
     if (refocus !== false && isoLastFocus && isoLastFocus.focus) { try { isoLastFocus.focus({ preventScroll: true }); } catch (eF) {} }
   }
   function isoIsOpen() { return !!(root && root.hidden === false); }
+  /* 2026-12-19 성능: 숨은 모달의 3D 도면(약 880KB×4장)은 첫 화면에서 받지 않습니다.
+     창을 처음 열 때 현재 업종 도면만 불러오고, 나머지는 창이 열린 뒤 미리 받아 둡니다. */
+  var isoWarmed = false;
+  function isoImgSet() {
+    if (!img) return;
+    var d = cur();
+    if (!d || !d.img) return;
+    if ((img.getAttribute("src") || "") !== d.img) {
+      img.setAttribute("data-src", d.img);
+      img.src = d.img;
+    }
+  }
+  function isoWarmOthers() {
+    if (isoWarmed) return;
+    isoWarmed = true;
+    setTimeout(function () {
+      Object.keys(IND).forEach(function (k) {
+        if (k === state.ind) return;
+        var im = new Image();
+        im.src = IND[k].img;
+      });
+    }, 450);
+  }
 
   function cur() { return IND[state.ind]; }
   function escHtml(s) {
@@ -45413,7 +45493,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     });
     if (panel && activeId) panel.setAttribute("aria-labelledby", activeId);
     root.setAttribute("data-iso-ind", state.ind);
-    img.src = d.img;
+    if (isoIsOpen()) isoImgSet();
     img.alt = d.alt;
     if (canvas && d.ar) canvas.style.aspectRatio = d.ar;
     state.hot = null;
@@ -45539,16 +45619,7 @@ body.is-work-mode .ltm-sec{display:none !important}
     rzT = setTimeout(function () { if (!floatEl.hidden) placeFloat(); }, 160);
   });
 
-  /* 다른 업종 배치도는 페이지가 다 뜬 뒤 미리 받아 둡니다 (탭 전환이 바로 되도록) */
-  window.addEventListener("load", function () {
-    setTimeout(function () {
-      Object.keys(IND).forEach(function (k) {
-        if (k === state.ind) return;
-        var im = new Image();
-        im.src = IND[k].img;
-      });
-    }, 1500);
-  });
+  /* 다른 업종 배치도 미리 받기는 isoOpen()에서 창을 처음 연 뒤에만 시작합니다 (첫 화면 로딩 절약) */
 
   /* 검증·디버그용 읽기 전용 상태 */
   window.__isoShop = {
@@ -45561,6 +45632,35 @@ body.is-work-mode .ltm-sec{display:none !important}
     close: function () { isoClose(false); },
     isOpen: isoIsOpen
   };
+})();
+</script>
+
+<script>
+/* ============================================================
+   2026-12-19 · 화면 밖 섹션 애니메이션 일시정지 (모바일·전체 스크롤 렉)
+   · 섹션이 화면에 가까이 있을 때만 CSS 애니메이션을 재생합니다.
+   · CSS(.anim-off * { animation-play-state: paused })로 제어하므로
+     나중에 다시 그려지는 선호도 차트 SVG에도 자동으로 적용됩니다.
+   · 디자인·색·배치·문구는 그대로, 보이지 않는 곳의 동작만 멈춥니다.
+   ============================================================ */
+(function () {
+  try {
+    if (typeof window.IntersectionObserver !== "function") return;
+    var secs = document.querySelectorAll("main > section, body > footer");
+    if (!secs.length) return;
+    var io = new window.IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en || !en.target) continue;
+        if (en.isIntersecting) en.target.classList.remove("anim-off");
+        else en.target.classList.add("anim-off");
+      }
+    }, { rootMargin: "0px", threshold: 0 });
+    Array.prototype.forEach.call(secs, function (s) {
+      s.classList.add("anim-off");
+      io.observe(s);
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
