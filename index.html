@@ -5132,6 +5132,89 @@ body.is-work-mode #workHead{display:block}
   .pg-sched-badge{background:rgba(245,158,11,.20);border-color:rgba(245,158,11,.6);color:#FCD34D}
 }
 .pg-term{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* ============================================================
+   2026-12-19 · 본사 접수 카드 깔끔 정리
+   · 3줄 요약(이름·상태 → 연락처·상품·배지 → 핵심 금액) · 7단계 1줄 · 액션 4개 · [⚙️ 상세·정산] 접기
+   ============================================================ */
+.lead-item.adm-card{padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.adm-card .lead-item-top{gap:5px;min-width:0}
+.adm-card .lead-item-top b{font-size:13.5px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.adm-card .lead-item-top .when{font-size:9.4px}
+.adm-line2{display:flex;flex-direction:column;gap:4px;min-width:0}
+.adm-l2-main{font-size:11.4px;font-weight:700;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.adm-l2-main .adm-phone{font-family:var(--font-num);font-weight:800;color:var(--ink)}
+.adm-l2-main .c-carrier{font-weight:900}
+.adm-l2-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:10px;line-height:1.5;color:var(--muted)}
+.adm-l2-badges .adm-referrer{font-weight:700}
+.adm-money{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--brand) 6%,var(--surface-soft));border:1px solid color-mix(in srgb,var(--brand) 24%,var(--surface-line))}
+.adm-money-k{font-size:9.6px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.adm-money-v,.adm-money-p{font-family:var(--font-num);font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.adm-money-p{color:var(--brand-strong,#C2410C)}
+.adm-money .adm-arrow{font-size:11px;font-weight:900;color:var(--muted)}
+.adm-money .lead-tax-note{font-size:9.4px;font-weight:800;color:var(--muted)}
+.lead-item .adm-pg{margin-top:0;gap:4px}
+.adm-pg-head{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;min-width:0}
+.adm-pg-label{font-size:9.6px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.adm-pg-head .pg-count{margin-left:auto;font-size:10.5px}
+.adm-pg-head .pg-sched-badge{font-size:9.8px;padding:3px 7px;border-radius:8px;border-width:1px}
+.lead-admin .adm-steps,.pg-toggle.adm-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:0}
+.adm-step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:44px;padding:4px 1px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface-soft);color:var(--muted);font:inherit;font-size:8.8px;font-weight:800;line-height:1.1;letter-spacing:-.04em;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;transition:background .15s,border-color .15s}
+.adm-step i{display:inline-flex;width:16px;height:16px;align-items:center;justify-content:center;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:9px;font-style:normal;font-weight:900}
+.adm-step.on{background:#DCFCE7;border-color:rgba(22,163,74,.55);color:#15803D}
+.adm-step.on i{background:#16A34A;border-color:#16A34A;color:#fff}
+@media (min-width:640px){
+  .adm-step{flex-direction:row;gap:5px;min-height:40px;font-size:11.5px;letter-spacing:-.02em}
+  .adm-step i{width:18px;height:18px;font-size:10px}
+}
+@media (prefers-color-scheme:dark){
+  .adm-step.on{background:rgba(22,163,74,.20);border-color:rgba(22,163,74,.55);color:#86EFAC}
+  .adm-step.on i{background:#16A34A;color:#F0FDF4;border-color:#16A34A}
+}
+.lead-admin.adm-actions{gap:6px;margin-top:0;padding-top:7px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.lead-admin.adm-actions > .adm-docs,.lead-admin.adm-actions > .lead-del-btn,.lead-admin.adm-actions > .adm-detail{grid-column:1 / -1}
+.lead-admin.adm-actions > .lead-del-btn{justify-content:center}
+.lead-admin.adm-actions > .lb-status{min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+@media (min-width:640px){
+  .lead-admin.adm-actions{display:flex;flex-wrap:wrap}
+  .lead-admin.adm-actions > .adm-status{width:auto;flex:0 0 auto}
+  .lead-admin.adm-actions > .adm-docs,.lead-admin.adm-actions > .lead-del-btn,.lead-admin.adm-actions > .adm-detail{grid-column:auto}
+  .lead-admin.adm-actions > .lead-del-btn{justify-content:flex-start}
+}
+.adm-docs-n{font-size:9px;font-weight:800;opacity:.82}
+.lead-admin .adm-status{display:inline-flex;align-items:center;gap:4px;padding:3px 3px 3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft);min-height:36px}
+.lead-admin .adm-status > span{font-size:9.4px;font-weight:800;color:var(--muted);white-space:nowrap}
+.lead-admin .adm-status select{border:0;background:transparent;padding:2px 4px;font-size:10.6px;font-weight:800;color:var(--ink);max-width:110px;width:auto;min-width:0;flex:1 1 auto;border-radius:7px;cursor:pointer}
+.lead-admin .adm-status{width:100%;box-sizing:border-box}
+.adm-actions .lead-del-btn{color:#B3261E;border-color:#E9B7B1;background:#FFF6F5}
+@media (prefers-color-scheme:dark){ .adm-actions .lead-del-btn{color:#FCA5A5;border-color:#5E2A2A;background:rgba(220,38,38,.14)} }
+.lead-admin .lead-admin-detail.adm-detail{flex-direction:column;align-items:stretch;gap:9px;padding:10px;border-style:solid}
+.adm-d-sec{display:flex;flex-direction:column;gap:5px;min-width:0}
+.adm-d-sec + .adm-d-sec{padding-top:9px;border-top:1px dashed var(--surface-line)}
+.adm-d-title{font-size:9.4px;font-weight:900;letter-spacing:.05em;color:var(--muted)}
+.adm-d-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.adm-d-grid > div{display:flex;flex-direction:column;gap:1px;padding:5px 7px;border-radius:8px;background:var(--surface-soft);border:1px solid var(--surface-line);min-width:0}
+.adm-d-grid span{font-size:8.8px;font-weight:800;color:var(--muted)}
+.adm-d-grid b{font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--ink-2);overflow-wrap:anywhere}
+.adm-d-grid b.hot{color:var(--brand)}
+.adm-d-lines{font-size:10.6px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+.adm-d-lines b{color:var(--ink-2)}
+.adm-d-fields{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lead-admin .adm-detail .pg-date-row,.lead-admin .adm-detail .pg-term{margin-top:0}
+.lead-admin .adm-detail .sms-btn{align-self:flex-start;margin-top:0}
+.lead-admin .adm-detail .settle-flow{margin-top:0;padding:6px 8px}
+.lead-admin .adm-detail .settle-step{font-size:10px;padding:2px 7px}
+@media (min-width:640px){ .adm-d-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* [⚙️ 백업·서버 도구] 접기 (기본 접힘) */
+.admin-io.adm-io-clean{gap:7px}
+.adm-io-quick{align-items:center}
+.admin-io-btn.adm-xls-btn{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));background:color-mix(in srgb,var(--brand) 6%,var(--surface));color:var(--brand-strong,#C2410C)}
+.admin-io-btn.adm-xls-btn:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--surface))}
+.admin-io-btn.adm-io-toggle{border-style:dashed;background:var(--surface);color:var(--ink-2)}
+.admin-io-btn.adm-io-toggle::after{content:" ▾";font-size:8px;opacity:.75}
+.admin-io-btn.adm-io-toggle[aria-expanded="true"]{border-style:solid;border-color:var(--brand);color:var(--brand)}
+.admin-io-btn.adm-io-toggle[aria-expanded="true"]::after{content:" ▴"}
+.adm-io-more{display:grid;gap:7px;min-width:0}
+.adm-io-more[hidden]{display:none}
 .pg-expiry{font-size:9.6px;font-weight:700;color:var(--muted)}
 .term-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.4px;font-weight:900;padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink-2)}
 .term-badge.t5{background:#EEF3FF;border-color:#C7D8FB;color:#1B4FA8}
@@ -8445,30 +8528,36 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         </div>
         <div class="lead-stats" id="adminLeadStats"></div>
         <div class="lead-list" id="adminLeadList"></div>
-        <div class="admin-io">
-          <div class="admin-io-row">
-            <button type="button" class="admin-io-btn" id="adminLeadCsv">엑셀 파일(.csv) 받기</button>
-            <button type="button" class="admin-io-btn" id="adminLeadJson">전체 자료 백업 파일 받기</button>
-            <label class="admin-file">파일 불러오기<input type="file" id="adminLeadFile" accept=".json,.csv,text/csv,application/json"></label>
+        <!-- 2026-12-19 · 깔끔 정리: 매일 쓰는 엑셀 받기만 밖에 두고, 백업·서버 도구는 [⚙️ 백업·서버 도구] 접기(기본 접힘) 안으로 -->
+        <div class="admin-io adm-io-clean">
+          <div class="admin-io-row adm-io-quick" id="adminIoQuick">
+            <button type="button" class="admin-io-btn adm-xls-btn" id="hsDbExport">📊 엑셀(.xls) 받기</button>
+            <button type="button" class="admin-io-btn adm-xls-btn" id="hsDbExportCsv">📄 엑셀(.csv) 받기</button>
+            <button type="button" class="admin-io-btn adm-io-toggle" id="adminIoToggle" aria-expanded="false" aria-controls="adminIoMore">⚙️ 백업·서버 도구</button>
           </div>
-          <textarea id="adminLeadText" spellcheck="false" aria-label="접수 내역 붙여넣기" placeholder="여기에 백업 파일 내용 또는 엑셀(.csv) 내용을 붙여 넣고 아래 [붙여 넣은 내역 불러오기]를 누르세요."></textarea>
-          <div class="admin-io-row">
-            <button type="button" class="admin-io-btn" id="adminLeadImport">붙여 넣은 내역 불러오기</button>
-          </div>
-          <p class="admin-note" id="adminLeadIoMsg">내보낸 파일은 그대로 백업용으로 보관하고, 다른 기기에서 불러오면 접수 내역이 합쳐집니다.</p>
-          <div class="hsdb-card" id="hsDbCard">
-            <div class="hsdb-head"><b>🔐 서버 저장소 연동 (수파베이스)</b><span id="hsDbState">확인 중…</span></div>
-            <p class="hsdb-desc">고객·협력점·진행상황·계약서·서류를 서버에 저장합니다. 서버는 <b>이름+고유코드(또는 본사 마스터 코드)</b>로만 확인하고, 저장 공간은 잠겨 있어 공개 열쇠만으로는 아무도 읽을 수 없습니다.</p>
-            <div class="hsdb-actions">
-              <button type="button" class="admin-io-btn" id="hsDbSyncLeads">서버에 접수 저장</button>
-              <button type="button" class="admin-io-btn" id="hsDbPullLeads">서버에서 접수 불러오기</button>
-              <button type="button" class="admin-io-btn" id="hsDbSyncPartners">서버에 협력점 저장</button>
-              <button type="button" class="admin-io-btn" id="hsDbExport">엑셀(.xls)로 받기</button>
-              <button type="button" class="admin-io-btn" id="hsDbExportCsv">엑셀 파일(.csv)로 받기</button>
-              <button type="button" class="admin-io-btn" id="hsDbStats">서버 저장 현황 보기</button>
+          <div class="adm-io-more" id="adminIoMore" hidden>
+            <div class="admin-io-row">
+              <button type="button" class="admin-io-btn" id="adminLeadCsv">이 기기 접수 엑셀(.csv) 받기</button>
+              <button type="button" class="admin-io-btn" id="adminLeadJson">전체 자료 백업 파일 받기</button>
+              <label class="admin-file">파일 불러오기<input type="file" id="adminLeadFile" accept=".json,.csv,text/csv,application/json"></label>
             </div>
-            <p class="admin-note" id="hsDbMsg">접수·협력점·진행상황·계약서·서류 메타데이터가 서버에 보관되고, 엑셀에는 <b>가입일자(개통일)·만기일·약정(3년/5년)</b>이 함께 들어갑니다.</p>
-            <div class="hsdb-kpi" id="hsDbKpi"></div>
+            <textarea id="adminLeadText" spellcheck="false" aria-label="접수 내역 붙여넣기" placeholder="여기에 백업 파일 내용 또는 엑셀(.csv) 내용을 붙여 넣고 아래 [붙여 넣은 내역 불러오기]를 누르세요."></textarea>
+            <div class="admin-io-row">
+              <button type="button" class="admin-io-btn" id="adminLeadImport">붙여 넣은 내역 불러오기</button>
+            </div>
+            <p class="admin-note" id="adminLeadIoMsg">내보낸 파일은 그대로 백업용으로 보관하고, 다른 기기에서 불러오면 접수 내역이 합쳐집니다.</p>
+            <div class="hsdb-card" id="hsDbCard">
+              <div class="hsdb-head"><b>🔐 서버 저장소 연동 (수파베이스)</b><span id="hsDbState">확인 중…</span></div>
+              <p class="hsdb-desc">고객·협력점·진행상황·계약서·서류를 서버에 저장합니다. 서버는 <b>이름+고유코드(또는 본사 마스터 코드)</b>로만 확인하고, 저장 공간은 잠겨 있어 공개 열쇠만으로는 아무도 읽을 수 없습니다.</p>
+              <div class="hsdb-actions">
+                <button type="button" class="admin-io-btn" id="hsDbSyncLeads">서버에 접수 저장</button>
+                <button type="button" class="admin-io-btn" id="hsDbPullLeads">서버에서 접수 불러오기</button>
+                <button type="button" class="admin-io-btn" id="hsDbSyncPartners">서버에 협력점 저장</button>
+                <button type="button" class="admin-io-btn" id="hsDbStats">서버 저장 현황 보기</button>
+              </div>
+              <p class="admin-note" id="hsDbMsg">접수·협력점·진행상황·계약서·서류 메타데이터가 서버에 보관되고, 엑셀에는 <b>가입일자(개통일)·만기일·약정(3년/5년)</b>이 함께 들어갑니다.</p>
+              <div class="hsdb-kpi" id="hsDbKpi"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -25236,18 +25325,42 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     var box = $("adminLeadList");
     if (!box) return;
     if (!list.length) {
-      box.innerHTML = '<p class="lead-empty">조건에 맞는 접수 건이 없습니다. 협력점 모드에서 접수하거나 아래에서 백업 파일·엑셀(.csv) 내용을 불러오세요.</p>';
+      box.innerHTML = '<p class="lead-empty">조건에 맞는 접수 건이 없습니다. 협력점 모드에서 접수하거나 아래 [⚙️ 백업·서버 도구]에서 백업 파일·엑셀(.csv) 내용을 불러오세요.</p>';
       return;
     }
+    var STATUS_CHOICES = ["pending", "consulting", "opened", "settled", "clawback", "hold", "cancelled"];
     box.innerHTML = list.map(function (l) {
-      var btns = "";
-      ADMIN_STATUSES.slice(1).forEach(function (s) {
-        btns += '<button type="button" class="lb-status" data-al-set="' + s + '" data-al-id="' + esc(l.id) + '" aria-pressed="' +
-          (l.status === s ? "true" : "false") + '">' + ADMIN_STATUS_LABEL[s] + "</button>";
-      });
+      var feeN = Math.max(0, Math.round(num(l.fee)));
+      var payoutN = payoutOfLead(l);
+      var adjustN = payoutN - feeN;
+      var baseFee = leadBase(l), hqDeduct = leadHqDeductOf(l), buildFee = leadConstructionOf(l), custFee = leadCustomerFee(l);
       var uBillDone = !!(l.upstreamBillIssued || (l.upstreamId && invoiceIssuedOf("upstream", l.upstreamId)));
       var uBillAt = l.upstreamBillIssuedAt || "";
-      var adminSettleFlow =
+      var sched = leadScheduledDateOf(l);
+      var expInfo = leadExpiryInfo(l);
+      var installedAt = leadInstalledAtOf(l);
+
+      /* 상태 변경 드롭다운 — 선택 즉시 기존 setLeadStatus(서버 저장 포함) 실행 */
+      var statusOpts = STATUS_CHOICES.map(function (s) {
+        return '<option value="' + s + '"' + (l.status === s ? " selected" : "") + ">" + esc(ADMIN_STATUS_LABEL[s]) + "</option>";
+      }).join("");
+      if (leadCanCancel(l)) statusOpts += '<option value="__cancel">🚫 접수 취소…</option>';
+
+      /* 7단계 진행 버튼 1줄 — 기존 data-pg-set(orders_progress 서버 저장) 그대로 사용
+         (초기 부팅 때 PROGRESS_STAGES 가 아직 선언되기 전 호출될 수 있어 방어) */
+      var stages = (typeof PROGRESS_STAGES !== "undefined" && PROGRESS_STAGES) ? PROGRESS_STAGES : null;
+      var steps = stages ? stages.map(function (st, i) {
+        var on = stageDone(l, st.key);
+        var at = stageAtOf(l, st.key);
+        return '<button type="button" class="adm-step' + (on ? " on" : "") + '" data-pg-set="' + st.key + '" data-pg-id="' + esc(l.id) +
+          '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc((i + 1) + "단계 " + st.label) +
+          '" title="' + esc(st.label + (on && at ? " · " + at : "")) + '">' +
+          '<i aria-hidden="true">' + (on ? "✓" : String(i + 1)) + "</i><span>" + esc(st.short) + "</span></button>";
+      }).join("") : "";
+      var progN = stages ? stages.filter(function (st) { return stageDone(l, st.key); }).length : 0;
+      var progTotal = stages ? stages.length : 7;
+
+      var settleFlow =
         '<div class="settle-flow">' +
           '<span class="settle-step ' + (l.partnerBillReq ? "done" : "wait") + '">' +
             (l.partnerBillReq ? ("하부점 " + ((l.partnerBillKind === "tax_invoice" || l.taxType === "tax_invoice") ? "계산서 요청 ✓" : "3.3% 요청 ✓") + (l.partnerBillReqAt ? " " + esc(l.partnerBillReqAt) : "")) : "하부점 정산요청 대기") +
@@ -25271,46 +25384,109 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
               "</span>"
             : "") +
         "</div>";
-      return '<div class="lead-item" data-al-row="' + esc(l.id) + '">' +
-        '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + '</b>' +
-          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' + leadChannelBadge(l) : "") +
-          '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
-          '<span class="when">' + esc(l.at) + "</span></div>" +
-        '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
-          "<br>" + esc(l.customerPhone) + (l.address ? " · " + esc(l.address) : "") +
-          "<br>" + (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier)) + " · " + esc(l.detail) + " · 월 " + fmt(l.monthly) + "원" + leadQuoteSummaryLine(l) +
-          "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
-          leadPayoutLine(l) +
+
+      var infoLines = "";
+      if (l.address) infoLines += "주소: " + esc(l.address) + "<br>";
+      if (l.leadType === "consult" && String(l.quoteSummary || "").trim()) infoLines += "신청 견적: " + esc(l.quoteSummary) + "<br>";
+      var memoClean = String(l.memo || "").replace(/\s*\[개통예정:\d{4}-\d{2}-\d{2}\]/g, "").trim();
+      if (memoClean) infoLines += "메모: " + esc(memoClean) + "<br>";
+      if (l.settleFileName) infoLines += "정산서: " + esc(l.settleFileName) + (l.settleAt ? " · " + esc(l.settleAt) : "") + "<br>";
+      if (infoLines.slice(-4) === "<br>") infoLines = infoLines.slice(0, -4);
+
+      var feeGrid =
+        '<div class="adm-d-grid">' +
+          "<div><span>기준 수수료</span><b>" + won(baseFee) + "</b></div>" +
+          (hqDeduct > 0 ? "<div><span>본사 대면 차감</span><b>-" + won(hqDeduct) + "</b></div>" : "") +
+          (buildFee > 0 ? "<div><span>구내공사 차감</span><b>-" + won(buildFee) + "</b></div>" : "") +
+          "<div><span>고객 지원금</span><b>" + won(custFee) + "</b></div>" +
+          "<div><span>실지급 정산금 (VAT 별도)</span><b>" + won(feeN) + "</b></div>" +
+          '<div><span>최종 실입금 (' + esc(taxModeLabel(taxModeOfLead(l))) + ')</span><b class="hot">' + won(payoutN) + "</b></div>" +
+        "</div>";
+
+      var detailHtml =
+        '<div class="adm-d-sec"><span class="adm-d-title">정산 현황</span>' + settleFlow + "</div>" +
+        '<div class="adm-d-sec"><span class="adm-d-title">금액 내역</span>' + feeGrid +
           (upstreamLabelOf(l)
-            ? "<br>파트너: <b>" + esc(upstreamLabelOf(l)) + "</b> · 받을 " + won(upstreamFeeOf(l)) + " · " +
-              (upstreamPaidOf(l) ? "입금완료 " + esc(upstreamPaidAtOf(l)) : "미입금") + " " + partnerFeeWarnHtml(l)
+            ? '<div class="adm-d-lines">파트너: <b>' + esc(upstreamLabelOf(l)) + "</b> · 받을 " + won(upstreamFeeOf(l)) + " · " +
+              (upstreamPaidOf(l) ? "입금완료 " + esc(upstreamPaidAtOf(l)) : "미입금") + " " + partnerFeeWarnHtml(l) + "</div>"
             : "") +
-          leadCancelledLine(l) +
-          (l.settleFileName ? "<br>정산서: " + esc(l.settleFileName) + (l.settleAt ? " · " + esc(l.settleAt) : "") : "") +
-          (l.memo ? "<br>메모: " + esc(l.memo) : "") +
-        "</p>" +
-        adminSettleFlow +
-        '<div class="lead-admin">' +
-          '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 하부서류 확인·상부전달' +
-            (l.docCount ? (" (하부 " + l.docCount + (l.upstreamDocCount ? " · 상부전달 " + l.upstreamDocCount : "") + ")") : "") + "</button>" +
-          btns +
-          '<button type="button" class="lb-status lb-detail-toggle" data-al-detail-toggle="' + esc(l.id) + '" aria-expanded="' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "true" : "false") + '" aria-controls="leadDetail-' + esc(l.id) + '">⚙️ 상세·정산 수정</button>' +
-          (leadCanCancel(l) ? '<button type="button" class="lb-status lead-cancel-btn" data-al-cancel="' + esc(l.id) + '">🚫 접수 취소</button>' : "") +
-          '<button type="button" class="lb-status lead-del-btn" data-al-delete="' + esc(l.id) + '">🗑️ 완전 삭제</button>' +
-          '<div class="lead-admin-detail" id="leadDetail-' + esc(l.id) + '" data-al-detail="' + esc(l.id) + '"' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "" : " hidden") + '>' +
-            '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
-            '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
-            '<label class="lb-num"><span>구내공사비</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-construction-fee="' + esc(l.id) + '" value="' + moneyText(leadConstructionOf(l)) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
-            '<label class="lb-num"><span>고객 지원금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-customer-fee="' + esc(l.id) + '" value="' + moneyText(leadCustomerFee(l)) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
-            '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(num(l.fee)) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
-            '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
-            '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
-            '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
-            '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
-              (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
-            '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
-              (upstreamPaidOf(l) ? "파트너 입금완료 " + esc(upstreamPaidAtOf(l)) : "파트너 미입금") + "</button>" +
+        "</div>" +
+        (infoLines || leadCancelledLine(l)
+          ? '<div class="adm-d-sec"><span class="adm-d-title">접수 정보</span>' +
+              (infoLines ? '<div class="adm-d-lines">' + infoLines + "</div>" : "") + leadCancelledLine(l) + "</div>"
+          : "") +
+        '<div class="adm-d-sec"><span class="adm-d-title">진행·일정</span>' +
+          '<div class="pg-term">' + leadTermBadge(l) + '<span class="pg-expiry">' +
+            (installedAt ? "개통일 " + esc(installedAt) : "개통일 미입력") +
+            (expInfo.expiryAt ? " · 만기 " + esc(expInfo.expiryAt) + " (" + esc(expInfo.label) + ")" : "") +
+          "</span></div>" +
+          '<div class="pg-date-row">' +
+            '<label>📅 <b>개통 예정일 (센터 일정)</b>' +
+              '<input type="date" data-pg-date="' + esc(l.id) + '" value="' + esc(sched) + '" aria-label="개통 예정일">' +
+            "</label>" +
+            '<span class="pg-date-hint">개통 3~4일 전까지 미리 입력해 주세요 · 협력점(영업자)·본사 목록에 바로 공유됩니다</span>' +
           "</div>" +
+          (stages ? customerSmsBtnHtml(l) : "") +
+        "</div>" +
+        '<div class="adm-d-sec"><span class="adm-d-title">금액·정산 수정</span><div class="adm-d-fields">' +
+          '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(installedAt) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
+          '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
+          '<label class="lb-num"><span>구내공사비</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-construction-fee="' + esc(l.id) + '" value="' + moneyText(buildFee) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
+          '<label class="lb-num"><span>고객 지원금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-customer-fee="' + esc(l.id) + '" value="' + moneyText(custFee) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
+          '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(feeN) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
+          '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
+          '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+          '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
+            (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
+          '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
+            (upstreamPaidOf(l) ? "파트너 입금완료 " + esc(upstreamPaidAtOf(l)) : "파트너 미입금") + "</button>" +
+        "</div></div>";
+
+      return '<div class="lead-item adm-card" data-al-row="' + esc(l.id) + '">' +
+        /* 1줄: 업체명(고객명) + 상태 배지 + 접수일시 */
+        '<div class="lead-item-top"><b>' + esc(l.customerName || "(고객명 없음)") + "</b>" +
+          (l.contract === "renew" ? '<b class="lead-renew">재약정</b>' : "") +
+          (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' + leadChannelBadge(l) : "") +
+          '<span class="lead-badge ' + esc(l.status) + '">' + esc(statusLabel(l.status)) + "</span>" +
+          '<span class="when">' + esc(l.at) + "</span></div>" +
+        /* 2줄: 연락처 · 통신사 · 상품/회선 + 계약구분·협력점 배지 */
+        '<div class="adm-line2">' +
+          '<div class="adm-l2-main">' +
+            '<span class="adm-phone">' + esc(l.customerPhone || "연락처 없음") + "</span> · " +
+            (carrierKeyOf(l.carrier) ? '<span class="c-carrier" data-carrier="' + carrierKeyOf(l.carrier) + '">' + esc(l.carrier) + "</span>" : esc(l.carrier || "통신사 미정")) +
+            " · " + esc(l.detail || (l.leadType === "consult" ? "상담 내용" : "상품 미정")) +
+            (num(l.monthly) > 0 ? " · 월 " + fmt(num(l.monthly)) + "원" : "") +
+          "</div>" +
+          '<div class="adm-l2-badges">' + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") +
+            ' <span class="adm-referrer">' + leadReferrerLine(l) + "</span></div>" +
+        "</div>" +
+        /* 3줄: 실지급 정산금 → 최종 실입금(세후/공제) 핵심 금액 */
+        '<div class="adm-money">' +
+          '<span class="adm-money-k">실지급 정산금</span><b class="adm-money-v">' + won(feeN) + "</b>" +
+          '<span class="adm-arrow">→</span>' +
+          '<span class="adm-money-k">최종 실입금</span><b class="adm-money-p">' + won(payoutN) + "</b>" +
+          leadTaxBadge(l) +
+          (adjustN !== 0 ? ' <span class="lead-tax-note">(' + (adjustN < 0 ? "-" : "+") + fmt(Math.abs(adjustN)) + "원)</span>" : "") +
+        "</div>" +
+        /* 7단계 진행 버튼 1줄 (기존 중복 2세트 → 1세트) */
+        '<div class="pg-wrap adm-pg">' +
+          '<div class="adm-pg-head">' +
+            '<span class="adm-pg-label">진행단계</span>' +
+            (sched ? '<span class="pg-sched-badge">📅 개통예정 ' + esc(sched) + "</span>" : "") +
+            '<em class="pg-count">' + progN + "/" + progTotal + "</em>" +
+          "</div>" +
+          '<div class="pg-toggle adm-steps" data-pg-lead="' + esc(l.id) + '" role="group" aria-label="7단계 진행상태">' + steps + "</div>" +
+        "</div>" +
+        /* 액션 4개: 서류 확인 · 상태 변경 · 상세·정산 · 완전 삭제 */
+        '<div class="lead-admin adm-actions">' +
+          '<button type="button" class="lb-status adm-docs" data-al-docs="' + esc(l.id) + '">📎 서류 확인' +
+            (l.docCount ? '<span class="adm-docs-n">(하부 ' + l.docCount + (l.upstreamDocCount ? " · 상부전달 " + l.upstreamDocCount : "") + ")</span>" : "") + "</button>" +
+          '<label class="adm-status"><span>상태 변경</span>' +
+            '<select data-al-status="' + esc(l.id) + '" aria-label="상태 변경">' + statusOpts + "</select></label>" +
+          '<button type="button" class="lb-status lb-detail-toggle" data-al-detail-toggle="' + esc(l.id) + '" aria-expanded="' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "true" : "false") + '" aria-controls="leadDetail-' + esc(l.id) + '">⚙️ 상세·정산</button>' +
+          '<button type="button" class="lb-status lead-del-btn" data-al-delete="' + esc(l.id) + '">🗑️ 완전 삭제</button>' +
+          '<div class="lead-admin-detail adm-detail" id="leadDetail-' + esc(l.id) + '" data-al-detail="' + esc(l.id) + '"' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "" : " hidden") + ">" + detailHtml + "</div>" +
         "</div>" +
       "</div>";
     }).join("");
@@ -25320,9 +25496,19 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         if (typeof openLeadDocsModal === "function") openLeadDocsModal(b.getAttribute("data-al-docs"));
       });
     });
-    Array.prototype.forEach.call(box.querySelectorAll("[data-al-set]"), function (b) {
-      b.addEventListener("click", function () {
-        setLeadStatus(b.getAttribute("data-al-id"), b.getAttribute("data-al-set"));
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-status]"), function (sel) {
+      sel.addEventListener("change", function () {
+        var id = sel.getAttribute("data-al-status");
+        var v = sel.value;
+        var curLead = findLeadById(id);
+        var cur = curLead ? curLead.status : "";
+        if (v === "__cancel") {
+          sel.value = cur || "pending";
+          if (typeof openLeadCancelDialog === "function") openLeadCancelDialog(id);
+          return;
+        }
+        if (v === cur) return;
+        setLeadStatus(id, v);
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-detail-toggle]"), function (b) {
@@ -25334,11 +25520,6 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         var panel = box.querySelector('[data-al-detail="' + id + '"]');
         if (panel) panel.hidden = !open;
         b.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-    });
-    Array.prototype.forEach.call(box.querySelectorAll("[data-al-cancel]"), function (b) {
-      b.addEventListener("click", function () {
-        openLeadCancelDialog(b.getAttribute("data-al-cancel"));
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-delete]"), function (b) {
@@ -25416,11 +25597,12 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         setUpstreamPaid(id, !upstreamPaidOf(l));
       });
     });
+    /* 7단계 버튼([data-pg-set]) · 개통 예정일([data-pg-date]) 이벤트 연결 (setProgressStage → orders_progress 서버 저장) */
+    try { wireProgressToggles(box); } catch (eW) {}
     renderExpiry();
     try { decorateAdminLeads(); } catch (eD) {}
     try { renderAdminProgress(); } catch (eP) {}
   }
-
   function setLeadStatus(id, status) {
     for (var i = 0; i < LEADS.length; i++) {
       if (LEADS[i].id === id) {
@@ -30670,6 +30852,16 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
       });
     }
 
+    /* 2026-12-19 · [⚙️ 백업·서버 도구] 접기/펼치기 (기본 접힘) */
+    if ($("adminIoToggle")) {
+      $("adminIoToggle").addEventListener("click", function () {
+        var more = $("adminIoMore");
+        if (!more) return;
+        var open = !!more.hidden;
+        more.hidden = !open;
+        $("adminIoToggle").setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
     /* lead export / import */
     if ($("adminLeadCsv")) {
       $("adminLeadCsv").addEventListener("click", function () {
@@ -33392,7 +33584,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T12:30:00+09:00";
+  var BUILD_VERSION = "2026-12-19T13:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
