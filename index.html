@@ -6968,6 +6968,74 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
 
 /* ============================================================
+   2026-12-20 · 월별 실시간 정책 공지 바 (고객 화면 전용 · #quote 계산기 상단)
+   · 오로라 네이비 × 골드 · 슬림 1줄 · 무거운 애니메이션/backdrop-filter 없음
+   · 클릭하면 최근 반영 내역 3줄만 펼쳐지는 토글 · 협력점·파트너·본사 화면에서는 숨김
+   ============================================================ */
+.policy-bar{
+  margin:0 0 16px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,#081226 0%,#101B38 52%,#1B1930 100%);
+  border:1px solid rgba(245,197,107,.42);
+  box-shadow:0 16px 34px -24px rgba(8,18,38,.75),inset 0 1px 0 rgba(255,255,255,.08);
+}
+body.is-work-mode .policy-bar,
+body[data-mode]:not([data-mode="customer"]) .policy-bar{display:none !important}
+.policy-bar-btn{
+  display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;
+  background:none;border:0;color:#F4F7FC;font-family:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.policy-bar-btn:hover{background:rgba(255,255,255,.04)}
+.policy-bar-btn:focus-visible{outline:2px solid #F5C56B;outline-offset:-2px;border-radius:14px}
+.pb-ic{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;
+  background:linear-gradient(135deg,rgba(245,197,107,.24),rgba(255,90,44,.16));
+  border:1px solid rgba(245,197,107,.45);font-size:14px;line-height:1}
+.pb-tx{flex:1 1 auto;min-width:0;font-size:13.2px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#E8EEF9;word-break:keep-all}
+.pb-tx b{font-family:var(--font-num);font-weight:800;color:#F5C56B;letter-spacing:-.01em;margin-right:4px}
+.pb-tx .pb-sep{color:rgba(245,197,107,.7);margin:0 3px}
+.pb-more{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;
+  border:1px solid rgba(245,197,107,.4);background:rgba(245,197,107,.1);color:#F7DFAE;
+  font-size:11.5px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+.pb-more i{font-style:normal;display:inline-block;transition:transform .16s ease}
+.policy-bar-btn[aria-expanded="true"] .pb-more i{transform:rotate(180deg)}
+.policy-bar-panel{padding:0 14px 12px 51px;border-top:1px solid rgba(245,197,107,.18)}
+.policy-bar-panel ul{display:grid;gap:7px;margin:10px 0 0}
+.policy-bar-panel li{display:flex;align-items:flex-start;gap:8px;font-size:12.4px;font-weight:600;line-height:1.55;color:#CFDAEA;letter-spacing:-.01em;word-break:keep-all}
+.policy-bar-panel li b{flex:0 0 auto;font-family:var(--font-num);font-size:11px;font-weight:800;color:#1A1408;
+  background:linear-gradient(135deg,#FCE3AE,#F5C56B 55%,#E2AC4A);padding:2px 6px;border-radius:6px;margin-top:1px}
+.policy-bar-panel .pb-note{margin-top:8px;font-size:11px;font-weight:600;color:#8E9DB8;line-height:1.5}
+@media (max-width:639px){
+  .policy-bar{margin-bottom:12px;border-radius:12px}
+  .policy-bar-btn{padding:9px 11px;gap:8px}
+  .pb-ic{width:26px;height:26px;font-size:13px}
+  .pb-tx{font-size:12.4px;line-height:1.45}
+  .pb-more{padding:4px 7px;font-size:10.8px}
+  .policy-bar-panel{padding:0 11px 10px 45px}
+  .policy-bar-panel li{font-size:11.8px}
+}
+@media (prefers-reduced-motion:reduce){.pb-more i{transition:none}}
+/* 2026-12-20 · #faq 52선 페이지 링크 카드 (고객 화면 전용 — #faq 는 작업 모드에서 숨김) */
+.faq-more{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#0B1220 0%,#16213A 58%,#241A22 100%);
+  border:1px solid rgba(245,197,107,.38);color:#F1F5FB;text-decoration:none;
+  box-shadow:0 20px 40px -30px rgba(11,18,32,.85)}
+.faq-more:hover{border-color:rgba(245,197,107,.7)}
+.faq-more-ic{flex:0 0 auto;font-size:21px;line-height:1}
+.faq-more-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.faq-more-tx b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#FFE7BC}
+.faq-more-tx small{font-size:11.8px;font-weight:600;color:#9FB0C9;line-height:1.45;word-break:keep-all}
+.faq-more-go{flex:0 0 auto;font-family:var(--font-num);font-size:17px;font-weight:800;color:#F5C56B}
+/* 2026-12-20 · #partnerJoin 정산 기준·5단계 등급·실시간 정산 보드 강조 칩 */
+.pj-perks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pj-perk{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 11px;border-radius:11px;
+  background:rgba(123,245,200,.08);border:1px solid rgba(94,234,212,.32);color:#D8F7EC;
+  font-size:12.2px;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.pj-perk>b{color:#7BF5C8;font-weight:900}
+.pj-perk-sub{color:rgba(216,247,236,.78);font-weight:600}
+.pj-perks-note{margin-top:9px;font-size:11.8px;line-height:1.6;color:rgba(186,226,214,.74)}
+@media (max-width:480px){.pj-perks{gap:6px}.pj-perk{width:100%;padding:7px 10px;font-size:11.8px}}
+
+/* ============================================================
    2026-12-19 · 3D 상품 담기 전용 모달 — 고급 네이비 × 주황(#FF5A2C)·골드(#F5C56B) 리디자인
    · 상단 메뉴(PC) · 모바일 ☰ 메뉴의 [3D 상품 담기]로 열고 ✕·바깥·Esc로 닫습니다 (고객 화면 전용)
    · 도면 위에는 작은 위치 점만(코랄=미담김 · 골드=담김, 선택된 점만 펄스 링 + 다크 라벨 1개)
@@ -7124,6 +7192,33 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   background:linear-gradient(135deg,#FF7A4D,#E5461A);border-color:transparent;color:#fff;
   box-shadow:0 8px 16px -10px rgba(229,70,26,.9),inset 0 1px 0 rgba(255,255,255,.22);
 }
+
+/* 2026-12-20 · 🏪 매장 오픈 풀세트 — 매장·카페(store) 업종 전용 원클릭 프리셋 */
+.iso-fullset{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(245,197,107,.20),rgba(255,90,44,.16) 60%,rgba(245,197,107,.10));
+  border:1px solid rgba(245,197,107,.6);color:#fff;text-align:left;cursor:pointer;font-family:inherit;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 26px -20px rgba(245,197,107,.7);
+  transition:filter .16s ease,border-color .16s ease,transform .14s ease;
+}
+.iso-fullset:hover{filter:brightness(1.08);border-color:#F5C56B}
+.iso-fullset:active{transform:translateY(1px)}
+.iso-fullset:focus-visible{outline:2px solid var(--iso-gold);outline-offset:2px}
+.iso-fullset-em{flex:0 0 auto;font-size:19px;line-height:1}
+.iso-fullset-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.iso-fullset-tx b{display:block;font-size:14px;font-weight:800;letter-spacing:-.025em;color:#FFE9C2;line-height:1.3}
+.iso-fullset-tx small{display:block;font-size:11.3px;font-weight:600;color:#C8D3E6;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.iso-fullset-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;padding:6px 9px;border-radius:999px;
+  background:linear-gradient(135deg,#FCE3AE 0%,#F5C56B 46%,#E2AC4A 100%);color:#1C1406;
+  font-size:11.5px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+@media (max-width:639px){
+  .iso-fullset{padding:8px 9px;gap:8px;border-radius:13px}
+  .iso-fullset-tx b{font-size:13.5px}
+  .iso-fullset-tx small{font-size:10.8px}
+  .iso-fullset-go{padding:5px 8px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.iso-fullset{transition:none}}
 
 /* 하단 고정 액션 바 — 선택한 상품 N개 + 요금 계산하기 → + 바로 상담 예약 */
 .iso-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
@@ -8465,6 +8560,24 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         </div>
       </div>
     </section>
+    <!-- 2026-12-20 · 월별 실시간 정책 공지 바 — 고객 화면 계산기(#quote) 상단 전용
+         · 클릭(버튼)하면 최근 반영 내역 3줄만 펼쳐지는 토글 · 협력점·파트너·본사 화면에서는 숨김 -->
+    <aside class="policy-bar" id="policyBar" aria-label="이달의 정책 반영 안내">
+      <button type="button" class="policy-bar-btn" id="policyBarToggle" aria-expanded="false" aria-controls="policyBarPanel">
+        <span class="pb-ic" aria-hidden="true">📢</span>
+        <span class="pb-tx"><b>2026.12</b> 통신 5사 정책 반영 완료<span class="pb-sep" aria-hidden="true">·</span>SK 소호·KT 셋톱 최신 기준 적용</span>
+        <span class="pb-more">최근 반영 내역 <i aria-hidden="true">▾</i></span>
+      </button>
+      <div class="policy-bar-panel" id="policyBarPanel" hidden>
+        <ul>
+          <li><b>12.20</b><span>SK 소상공인 든든 인터넷 일반가 최신화 — 100M 24,200원 · 500M 35,200원 · 1G 40,700원 (VAT 포함)</span></li>
+          <li><b>12.20</b><span>KT 다회선 셋톱 공식명 '지니TV 셋톱박스 UHD' 적용 · SK 다회선 셋톱 UHD·Smart 3 최신 기준</span></li>
+          <li><b>12.19</b><span>통신 5사 공식 상품명·채널 수 반영 · 다회선 인터넷 500M·1G 기준 정리</span></li>
+        </ul>
+        <p class="pb-note">모든 금액은 요금 계산기와 같은 단가표 기준입니다. 항목 단가는 VAT 별도, 최종 합계는 VAT 별도·포함을 함께 표시합니다.</p>
+      </div>
+    </aside>
+
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
@@ -10119,6 +10232,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
       <h2 class="pj-title">전국 파트너 · 영업점을 모십니다</h2>
       <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점·파트너</b>를 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
+      <!-- 2026-12-20 · 정산 기준(위탁계약서·통신사별 정산 규율 확인값)·5단계 등급·실시간 정산 보드 강조 칩 (금액·수수료 숫자 없음) -->
+      <div class="pj-perks" role="list" aria-label="협력점 정산 기준·등급 우대">
+        <span class="pj-perk" role="listitem"><b>🗓️ 통신사별 정산 기준</b> <span class="pj-perk-sub">LG U+ 개통 완료 기준 익주 금요일 · KT 개통 익월 20일 · SK 익월 말일</span></span>
+        <span class="pj-perk" role="listitem"><b>🏅 5단계 등급(브론즈~다이아)</b> <span class="pj-perk-sub">등급·업체별 우대 단가 · 본사 특별 시책 우선</span></span>
+        <span class="pj-perk" role="listitem"><b>📊 실시간 정산 보드</b> <span class="pj-perk-sub">개통 7단계 20초 동기화 · 정산 현황 한눈에</span></span>
+      </div>
+      <p class="pj-perks-note">정산 시기·지급 기준은 통신사·상품·협력점의 정산 규율과 단가표 정책에 따르며, 3.3% 원천징수 또는 세금계산서 발행 중 선택한 방식으로 지급합니다. KT스카이라이프·LG헬로비전은 본사 문의입니다.</p>
       <div class="pj-actions">
         <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
         <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
@@ -10250,6 +10370,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       </div>
       </div>
     </details>
+    <!-- 2026-12-20 · 건물주·사업자 FAQ 52선 전용 페이지 링크 (고객 화면 전용 · #faq 는 작업 모드에서 숨김) -->
+    <a class="faq-more" href="./faq.html" id="faq52Link">
+      <span class="faq-more-ic" aria-hidden="true">📚</span>
+      <span class="faq-more-tx"><b>건물주·사업자 자주 묻는 질문 52선 보기 →</b><small>원룸·다가구 다회선 / 모텔·호텔·펜션 / 고시원·기숙사·요양원 / 소호 매장·오피스넷 / 설치비·보증보험·A/S·구내공사 / 파트너·협력점 제휴</small></span>
+    </a>
   </div>
 </section>
 
@@ -36762,7 +36887,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T07:25:30+09:00";
+  var BUILD_VERSION = "2026-12-20T08:35:45+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -47512,6 +47637,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   /* 상품 선택 카드 리스트 — 업종의 모든 상품을 한눈에: 아이콘 + 쉬운 이름 + 1줄 설명 + + 담기/✓ 담김 */
   function buildList() {
     var pins = cur().pins, sel = state.sel[state.ind], html = "";
+    /* 2026-12-20 · 🏪 매장 오픈 풀세트 — 매장·카페(store) 업종만: 인터넷 500M + AI전화 + 지능형 CCTV 동시 담기 → 상담 신청서 */
+    if (state.ind === "store") {
+      html += '<button type="button" class="iso-fullset" id="isoFullsetBtn" data-iso-fullset="1" aria-label="매장 오픈 풀세트 한 번에 담기 — 인터넷 500M, AI전화, 지능형 CCTV 선택 후 상담 신청서로 이동">' +
+        '<span class="iso-fullset-em" aria-hidden="true">🏪</span>' +
+        '<span class="iso-fullset-tx"><b>매장 오픈 풀세트 한 번에 담기</b>' +
+        '<small>인터넷 500M + AI전화 + 지능형 CCTV → 상담 신청서로 이동</small></span>' +
+        '<span class="iso-fullset-go" aria-hidden="true">담기 →</span>' +
+      '</button>';
+    }
     pins.forEach(function (p) {
       var pk = isPicked(p.n);
       html += '<button type="button" class="iso-row' + (pk ? " is-picked" : "") + (p.n === sel ? " is-sel" : "") + '"' +
@@ -47706,15 +47840,30 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
   }
 
+  /* [🏪 매장 오픈 풀세트 한 번에 담기] — store 업종의 CCTV(1) · 포스·결제용 인터넷 500M(2) · AI전화(3) 동시 선택 후 상담 신청서(상담 예약)로 이동 */
+  var STORE_FULLSET = [1, 2, 3];
+  var STORE_FULLSET_NOTE = "매장 오픈 풀세트 (인터넷 500M + AI전화 + 지능형 CCTV)";
+  function applyFullset() {
+    if (state.ind !== "store") return;
+    state.sel.store = 2;
+    state.picked.store = STORE_FULLSET.slice();
+    syncPins();
+    syncList();
+    syncBar();
+    syncFloat();
+    goConsult(STORE_FULLSET_NOTE);
+  }
+
   /* [바로 상담 예약] — 기존 상담 예약 모달에 업종과 담은 상품 목록을 [상담 내용] 칸에 채워 엽니다 */
-  function goConsult() {
+  function goConsult(fullsetNote) {
     var api = window.__hansung;
     if (!api || typeof api.openConsult !== "function") return;
     /* 상담 예약 창을 열기 전에 3D 창을 닫습니다 (상담 내용에 담은 상품이 그대로 들어감) */
     isoClose(false);
     var d = cur();
     var names = pickedPins().map(function (p) { return p.product; });
-    var text = "3D 미리보기 · " + d.tab + " / 담은 상품 " + names.length + "개" + (names.length ? " · " + names.join(", ") : "");
+    var head = (typeof fullsetNote === "string" && fullsetNote) ? (d.tab + " / " + fullsetNote) : d.tab;
+    var text = "3D 미리보기 · " + head + " / 담은 상품 " + names.length + "개" + (names.length ? " · " + names.join(", ") : "");
     text = text.slice(0, 280);
     try {
       if (typeof api.setConsultNote === "function") api.setConsultNote(text);
@@ -47750,6 +47899,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* 상품 선택 카드 행 클릭 → 선택·담기 토글 / 호버·포커스 → 도면 점 밝게 반응 */
   listBox.addEventListener("click", function (e) {
+    var fs = e.target && e.target.closest ? e.target.closest("[data-iso-fullset]") : null;
+    if (fs) { applyFullset(); return; }
     var r = e.target && e.target.closest ? e.target.closest("[data-iso-row]") : null;
     if (!r) return;
     toggleItem(Number(r.getAttribute("data-iso-row")));
@@ -48259,6 +48410,32 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     hideToday: hideToday,
     DEFAULT_POPUP: DEFAULT_POPUP,
     DEFAULT_PROMO: DEFAULT_PROMO
+  };
+})();
+</script>
+
+<script>
+/* ============================================================
+   2026-12-20 · 월별 정책 공지 바 토글 — 고객 화면 계산기(#quote) 상단
+   · 버튼을 누르면 최근 반영 내역 3줄만 펼쳐지고, 다시 누르면 접힙니다 (가벼운 토글 · 애니메이션 없음)
+   ============================================================ */
+(function () {
+  var btn = document.getElementById("policyBarToggle");
+  var panel = document.getElementById("policyBarPanel");
+  if (!btn || !panel) return;
+  function sync() {
+    var open = btn.getAttribute("aria-expanded") === "true";
+    panel.hidden = !open;
+  }
+  btn.addEventListener("click", function () {
+    btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
+    sync();
+  });
+  sync();
+  window.__policyBar = {
+    toggle: function () { btn.click(); },
+    isOpen: function () { return btn.getAttribute("aria-expanded") === "true" && !panel.hidden; },
+    items: function () { return Array.prototype.map.call(panel.querySelectorAll("li"), function (li) { return li.textContent.trim(); }); }
   };
 })();
 </script>
