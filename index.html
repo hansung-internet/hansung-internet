@@ -2891,6 +2891,36 @@ body{font-variant-numeric:tabular-nums}
 .res-vat-dual b{font-family:var(--font-num);font-weight:800;color:var(--ink)}
 .res-vat-dual .rv-sub{color:var(--muted);font-weight:600}
 .res-extra .res-vat-dual{margin:4px 0 1px}
+
+/* 2026-12-19 · 비교 카드 1/3 슬림화 — 기본은 핵심 요약만, 세부 내역은 [상세 요금 내역 보기]로 접어서 펼칩니다 */
+.res-vat-one{margin:2px 0 0;font-size:10.8px;line-height:1.4}
+.res-card .res-prod{margin-top:3px;font-size:10.4px;line-height:1.4}
+.res-card .res-price{margin-top:3px}
+.res-sum{display:flex;flex-wrap:wrap;gap:1px 8px;margin:4px 0 0;padding:3px 7px;border-radius:9px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:10.2px;font-weight:700;line-height:1.4;color:var(--ink-2)}
+.res-sum .rs-item{display:inline-flex;align-items:baseline;gap:3px;min-width:0}
+.res-sum em{font-style:normal;font-size:8.8px;font-weight:900;letter-spacing:.01em;color:var(--muted);flex:0 0 auto}
+.res-sum b{font-weight:800;color:var(--ink-2)}
+.res-sum .res-link{border:0;background:none;padding:0;font-family:inherit;font-size:10.2px;font-weight:800;color:var(--brand-strong);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.res-sum .ic{width:10px;height:10px;margin-left:2px;vertical-align:-1px}
+.res-actions{display:flex;align-items:stretch;gap:6px;margin-top:5px}
+.res-actions .res-quote-btn{margin-top:0;flex:1 1 auto;width:auto;min-width:0;padding-top:6px;padding-bottom:6px}
+.res-actions .x-call{margin-top:0}
+.res-detail-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface-soft);font-family:inherit;font-size:10.2px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.res-detail-btn:hover{border-color:color-mix(in srgb,var(--c,var(--brand)) 35%,var(--line));color:var(--c-ink,var(--ink))}
+.res-detail-btn span{display:inline-flex;align-items:center;gap:3px}
+.res-detail-btn span[hidden]{display:none}
+.res-detail-btn .rdt-arrow{font-style:normal;font-size:9px;line-height:1}
+.res-detail{margin-top:7px;padding-top:8px;border-top:1px dashed var(--line)}
+.res-detail > .res-sub{margin-top:0}
+@media (max-width:640px){
+  .res-card{padding:11px 15px 9px}
+  .res-card + .res-card{margin-top:8px}
+  .xcard{padding:10px 13px 9px}
+  .x-top{row-gap:3px}
+  .res-top{row-gap:3px}
+  .res-actions{gap:5px}
+  .res-detail-btn{padding:5px 8px;font-size:10px}
+}
 .r-grand.r-grand-vat{display:grid;gap:4px}
 .r-grand-vat .r-vat-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .r-grand-vat .r-vat-row dt{font-size:12px;font-weight:800;color:var(--ink);line-height:1.4}
@@ -17518,17 +17548,25 @@ body > footer{contain-intrinsic-size:auto 610px}
     host.innerHTML = '<p class="x-head"><b>추가 비교 후보 · KT스카이라이프 · LG헬로비전</b>' +
         '<span>조건이 맞으면 위 3사보다 낮게 나오는 경우가 있습니다. 헬로비전은 설치 가능 권역 확인이 필요합니다.</span></p>' +
       list.map(function (r) {
-        return '<article class="xcard" data-extra="' + r.key + '">' +
+        var dOpen = !!MULTI_DETAIL[r.key];
+        var inst = (r.install === 0) ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)";
+        return '<article class="xcard' + (dOpen ? " is-open" : "") + '" data-extra="' + r.key + '">' +
           '<div class="x-top"><b>' + esc(r.name) + "</b>" +
             (r.key === "hello" ? '<em class="x-flag">권역 확인 필요</em>' : "") + "</div>" +
-          '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span>' +
-            '<small>객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원</small></p>" +
-          vatDualHtml(r.supply, r.monthly) +
-          '<dl class="x-rows"><div><dt>회선 구성</dt><dd>' + esc(r.parts) + "</dd></div>" +
-            "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
-            (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd>일시불 ' + fmt(dcsInfo().supply) + '원 (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원</dd></div>' : "") + "</dl>" +
-          '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
-          '<a class="x-call" href="tel:18338859">1833-8859 상담</a>' +
+          '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
+          '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>" +
+          '<p class="res-sum">' +
+            '<span class="rs-item"><em>설치비</em><b>' + esc(inst) + "</b></span>" +
+            '<span class="rs-item"><em>사은품·지원금</em><b>상담 확인</b></span>' +
+          "</p>" +
+          '<div class="res-actions"><a class="x-call" href="tel:18338859">1833-8859 상담</a>' + resDetailToggleHtml(r.key, "xDetail-" + r.key, dOpen) + "</div>" +
+          '<div class="res-detail" id="xDetail-' + esc(r.key) + '"' + (dOpen ? "" : " hidden") + ">" +
+            '<p class="res-sub">객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원</p>" +
+            '<dl class="x-rows"><div><dt>회선 구성</dt><dd>' + esc(r.parts) + "</dd></div>" +
+              "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
+              (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd>일시불 ' + fmt(dcsInfo().supply) + '원 (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원</dd></div>' : "") + "</dl>" +
+            '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
+          "</div>" +
         "</article>";
       }).join("");
   }
@@ -17844,6 +17882,44 @@ body > footer{contain-intrinsic-size:auto 610px}
     }
   }
 
+  /* 2026-12-19 · 비교 카드 슬림화 — 핵심 요약(금액·사은품·설치비)만 먼저 보여 주고, 세부 내역은 카드별로 펼칩니다 */
+  var MULTI_DETAIL = {};
+  function multiInstallSummary(r) {
+    return (r.install === 0) ? "무상 (공사비 포함)" : "1회성 " + won(r.install) + " (VAT 포함)";
+  }
+  function multiResSummaryHtml(r) {
+    if (r.blocked) return "";
+    return '<p class="res-sum">' +
+      '<span class="rs-item"><em>설치비</em><b>' + esc(multiInstallSummary(r)) + "</b></span>" +
+      '<span class="rs-item"><em>사은품·지원금</em><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + "</button></span>" +
+    "</p>";
+  }
+  function resDetailToggleHtml(key, panelId, open) {
+    return '<button type="button" class="res-detail-btn" data-res-detail="' + esc(key) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + esc(panelId) + '">' +
+      '<span class="rdb-off"' + (open ? " hidden" : "") + '>상세 요금 내역 보기 <i class="rdt-arrow" aria-hidden="true">▾</i></span>' +
+      '<span class="rdb-on"' + (open ? "" : " hidden") + '>상세 요금 내역 접기 <i class="rdt-arrow" aria-hidden="true">▴</i></span>' +
+    "</button>";
+  }
+  function wireDetailToggles() {
+    var sel = "#resList [data-res-detail], #resListExtra [data-res-detail]";
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-res-detail");
+        var open = !MULTI_DETAIL[key];
+        MULTI_DETAIL[key] = open;
+        var panel = $(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !open;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        var off = b.querySelector(".rdb-off"), on = b.querySelector(".rdb-on");
+        if (off) off.hidden = open;
+        if (on) on.hidden = !open;
+        var card = b.parentNode;
+        while (card && card.nodeType === 1 && !/\b(res-card|xcard)\b/.test(card.className || "")) card = card.parentNode;
+        if (card && card.nodeType === 1) card.classList.toggle("is-open", open);
+      });
+    });
+  }
+
   function renderMulti(writeNum) {
     MULTI.speed = multiSpeedNorm(MULTI.speed);
     if ($("multiSecurityBlock")) $("multiSecurityBlock").hidden = (MULTI.type === "rent");
@@ -17867,7 +17943,8 @@ body > footer{contain-intrinsic-size:auto 610px}
       if (MULTI.contract === "renew") return renewCardHtml(r);
       var best = (!r.blocked && r.monthly === min);
       var bKey = brandKeyOfName(r.name);
-      return '<article class="res-card' + (best ? " best" : "") + (r.blocked ? " blocked" : "") + '" data-carrier="' + r.key + '">' +
+      var dOpen = !!MULTI_DETAIL[r.key];
+      return '<article class="res-card' + (best ? " best" : "") + (r.blocked ? " blocked" : "") + (dOpen ? " is-open" : "") + '" data-carrier="' + r.key + '">' +
         '<div class="res-top"><h3 class="res-name' + (bKey ? " has-brand" : "") + '">' +
           (bKey ? brandSvg(bKey, { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
           (r.key === "lg" ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
@@ -17876,27 +17953,31 @@ body > footer{contain-intrinsic-size:auto 610px}
           (r.blocked ? '<span class="res-badge off">원룸 20실↑ 가입 불가</span>' : (r.check ? '<span class="res-badge off">19실 접수 확인</span>' : "")) +
         "</div>" +
         '<p class="res-price"><b>' + (r.blocked ? "가입 불가" : fmt(r.monthly)) + '</b><span>' + (r.blocked ? "숙박·고시원은 가능" : "원 / 월 · VAT 포함") + '</span></p>' +
-        (r.blocked ? "" : vatDualHtml(r.supply, r.monthly)) +
-        '<p class="res-sub">객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원 · " + MULTI.n + "실 기준</p>" +
+        (r.blocked ? "" : '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>") +
         '<p class="res-prod">' + multiProductLineHtml(r) + "</p>" +
-        carrierSpecHtml(r.key) +
-        '<dl class="res-rows">' +
-          "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
-          "<div><dt>TV 상품명</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
-          "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
-          "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
-          (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd><b>일시불 ' + fmt(dcsInfo().supply) + '원</b> (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원 · 월 요금 별도</dd></div>' : "") +
-          '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
-        "</dl>" +
-        '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
-        quoteCtaHtml("card", r.key) +
-        (staff ? salesPanelHtml(r.key, r) : "") +
+        multiResSummaryHtml(r) +
+        '<div class="res-actions">' + quoteCtaHtml("card", r.key) + resDetailToggleHtml(r.key, "resDetail-" + r.key, dOpen) + "</div>" +
+        '<div class="res-detail" id="resDetail-' + esc(r.key) + '"' + (dOpen ? "" : " hidden") + ">" +
+          '<p class="res-sub">객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원 · " + MULTI.n + "실 기준</p>" +
+          carrierSpecHtml(r.key) +
+          '<dl class="res-rows">' +
+            "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
+            "<div><dt>TV 상품명</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
+            "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
+            "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무상 (공사비 포함)" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
+            (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd><b>일시불 ' + fmt(dcsInfo().supply) + '원</b> (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원 · 월 요금 별도</dd></div>' : "") +
+            '<div><dt>지원금</dt><dd><button type="button" class="res-link res-support-btn" data-support-btn="' + esc(r.key) + '"' + (gateUnlocked() ? "" : ' data-locked="1"') + '>지원금 상세 보기' + (gateUnlocked() ? "" : lockIconSvg()) + '</button></dd></div>' +
+          "</dl>" +
+          '<p class="res-note">' + esc(r.notes.join(" · ")) + "</p>" +
+          (staff ? salesPanelHtml(r.key, r) : "") +
+        "</div>" +
       "</article>";
     }).join("");
     if (staff) wireSalesPanels();
     wireCardQuotes();
     wireSupportButtons();
     renderMultiExtra(resAll);
+    wireDetailToggles();
     syncCarrierProductUi();
 
     /* 값 표시·슬라이더·좌석·프리셋은 syncScaleUi 한 곳에서만 그립니다 (2026-12-14) */
@@ -34715,7 +34796,7 @@ body > footer{contain-intrinsic-size:auto 610px}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T17:41:41+09:00";
+  var BUILD_VERSION = "2026-12-19T18:30:38+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
