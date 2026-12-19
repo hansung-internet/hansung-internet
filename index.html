@@ -7206,95 +7206,202 @@ body > footer{contain-intrinsic-size:auto 610px}
    · 고객 팝업은 body[data-mode="customer"] 에서만, 협력점 광고판은 body.work-sales 에서만 표시
    ============================================================ */
 body:not([data-mode="customer"]) #eventPopup{display:none!important}
+/* ① 고객 이벤트 팝업 — 딥 블랙·퍼플 × 네온 마젠타·골드·오렌지·시안 VIP (2026-12-19 나이트 네온)
+   · 성능: backdrop-filter 없음 · 애니메이션은 transform/opacity만 · html.is-scrolling 정지 */
 .evp-modal{padding:14px;z-index:126;overscroll-behavior:contain}
-.evp-modal .modal-back{background:rgba(4,9,20,.76);-webkit-backdrop-filter:none;backdrop-filter:none}
+.evp-modal .modal-back{background:rgba(3,2,12,.82);-webkit-backdrop-filter:none;backdrop-filter:none}
 .evp-card{
-  position:relative;width:100%;max-width:400px;margin:auto;padding:26px 22px 18px;border-radius:24px;overflow:hidden;
+  position:relative;width:100%;max-width:400px;margin:auto;padding:28px 22px 18px;border-radius:24px;overflow:hidden;
   background:
-    radial-gradient(420px 220px at 92% -8%,rgba(255,90,44,.36),transparent 62%),
-    radial-gradient(360px 220px at -8% 112%,rgba(201,154,62,.26),transparent 64%),
-    linear-gradient(158deg,#151D36 0%,#0B1224 54%,#0A1020 100%);
-  border:1px solid rgba(226,180,92,.48);
-  box-shadow:0 40px 90px -34px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.03);
-  color:#EDF2FB;text-align:left;
+    radial-gradient(300px 210px at 96% -6%,rgba(255,46,147,.58),transparent 62%),
+    radial-gradient(260px 200px at -6% 106%,rgba(255,90,44,.48),transparent 64%),
+    radial-gradient(360px 230px at 52% 44%,rgba(124,58,237,.36),transparent 72%),
+    radial-gradient(210px 170px at 6% 10%,rgba(34,211,238,.24),transparent 66%),
+    linear-gradient(162deg,#1E0B38 0%,#120620 50%,#07030F 100%) padding-box,
+    linear-gradient(120deg,#FF2E93 0%,#FF2E93 16%,#FFD700 40%,#FF5A2C 62%,#22D3EE 84%,#FF2E93 100%) border-box;
+  border:2.5px solid transparent;
+  box-shadow:
+    0 0 0 1px rgba(255,215,0,.26),
+    0 0 30px -4px rgba(255,46,147,.68),
+    0 0 54px -8px rgba(255,215,0,.44),
+    0 0 78px -14px rgba(255,90,44,.44),
+    0 40px 90px -30px rgba(0,0,0,.92),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 0 34px rgba(255,46,147,.14);
+  color:#FFF7FF;text-align:left;
 }
 .evp-card > *{position:relative;z-index:1}
+/* 상단 레인보우/네온 글로우 띠 (은은한 펄스 = opacity만) */
 .evp-card::before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:linear-gradient(118deg,rgba(226,180,92,.15) 0%,transparent 30%,transparent 70%,rgba(255,90,44,.15) 100%);
+  content:"";position:absolute;left:0;right:0;top:0;height:5px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,#FF2E93 0%,#FF5A2C 22%,#FFD700 48%,#22D3EE 74%,#FF2E93 100%);
+  box-shadow:0 0 14px rgba(255,46,147,.95),0 0 26px rgba(255,215,0,.65),0 2px 10px rgba(34,211,238,.45);
+  animation:evpNeonPulse 3.2s ease-in-out infinite;
+}
+/* 카드 전체를 스치는 은은한 광택 스윕 — transform만 사용 */
+.evp-card::after{
+  content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:44%;pointer-events:none;z-index:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,214,255,.10) 34%,rgba(255,255,255,.26) 50%,rgba(255,215,0,.12) 66%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-170%,0,0) skewX(-18deg);
+  animation:evpNeonSweep 6.2s ease-in-out infinite;will-change:transform;
+}
+@keyframes evpNeonPulse{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes evpNeonSweep{
+  0%{transform:translate3d(-170%,0,0) skewX(-18deg)}
+  52%,100%{transform:translate3d(310%,0,0) skewX(-18deg)}
+}
+@keyframes evpCtaShine{
+  0%{transform:translate3d(-180%,0,0) skewX(-18deg)}
+  50%,100%{transform:translate3d(330%,0,0) skewX(-18deg)}
 }
 .evp-x{
-  position:absolute;right:12px;top:12px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;cursor:pointer;
-  background:rgba(255,255,255,.08);color:#D7E1F0;font-size:20px;line-height:1;
+  position:absolute;right:12px;top:14px;z-index:3;width:34px;height:34px;border:1px solid rgba(255,215,0,.55);border-radius:50%;cursor:pointer;
+  background:rgba(24,8,40,.72);color:#FFF7FF;font-size:20px;line-height:1;
+  box-shadow:0 0 12px rgba(255,46,147,.45),inset 0 1px 0 rgba(255,255,255,.16);
 }
+.evp-x:hover{background:rgba(255,46,147,.28);border-color:#FFD700;color:#FFFFFF}
 .evp-badge{
-  display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 12px;border-radius:999px;
-  background:linear-gradient(135deg,#FFB23E,#FF6A34 56%,#E5461A);color:#1C0E05;
-  font-size:11.5px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+  display:inline-flex;align-items:center;gap:4px;margin:0;padding:5px 13px;border-radius:999px;
+  background:linear-gradient(135deg,#FF2E93 0%,#FF5A8A 34%,#FFD700 100%);
+  color:#1A0522;font-size:11.5px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+  box-shadow:0 0 14px rgba(255,46,147,.78),0 0 22px rgba(255,215,0,.44),inset 0 1px 0 rgba(255,255,255,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.30);
 }
 .evp-title{
   margin:12px 0 0;padding-right:26px;font-family:var(--font-display);font-size:clamp(21px,5.7vw,25px);
   font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#FFFFFF;
+  text-shadow:0 0 16px rgba(255,215,0,.42),0 1px 2px rgba(5,2,15,.65);
 }
-.evp-body{margin:10px 0 0;font-size:13.2px;line-height:1.76;color:#C9D4E7;white-space:pre-line;word-break:keep-all}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .evp-title{
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 48%,#FFE680 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 0 12px rgba(255,215,0,.42)) drop-shadow(0 0 22px rgba(255,46,147,.22));
+  }
+}
+.evp-body{margin:10px 0 0;font-size:13.4px;line-height:1.78;color:#F5EEFF;white-space:pre-line;word-break:keep-all;text-shadow:0 1px 2px rgba(5,2,15,.55)}
 .evp-period{
-  display:inline-block;margin:12px 0 0;padding:5px 10px;border-radius:999px;
-  border:1px solid rgba(226,180,92,.38);background:rgba(226,180,92,.12);color:#F3D28E;font-size:11px;font-weight:800;
+  display:inline-block;margin:12px 0 0;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(255,215,0,.68);background:rgba(255,46,147,.20);color:#FFE680;font-size:11px;font-weight:900;
+  box-shadow:0 0 12px rgba(255,215,0,.28);
 }
 .evp-cta{
-  display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;padding:12px 14px;
-  border:0;border-radius:14px;cursor:pointer;
-  background:linear-gradient(135deg,#FF7A3D,#FF5A2C 52%,#E0451A);color:#FFFFFF;
-  font-size:14.5px;font-weight:900;letter-spacing:-.01em;
-  box-shadow:0 16px 30px -16px rgba(224,69,26,.92),inset 0 1px 0 rgba(255,255,255,.28);
+  position:relative;overflow:hidden;isolation:isolate;
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;padding:12px 14px;
+  border:1.5px solid #FFD700;border-radius:14px;cursor:pointer;
+  background:
+    radial-gradient(130% 125% at 14% -20%,rgba(209,250,229,.60) 0%,rgba(94,234,212,.22) 34%,rgba(16,185,129,0) 60%),
+    linear-gradient(135deg,#34D399 0%,#10B981 24%,#059669 52%,#047857 78%,#065F46 100%);
+  color:#FFFFFF;font-size:14.8px;font-weight:900;letter-spacing:-.01em;
+  text-shadow:0 1px 2px rgba(2,44,34,.55);
+  box-shadow:0 0 0 1px rgba(255,215,0,.38),0 14px 34px -12px rgba(16,185,129,.95),0 0 28px -4px rgba(255,215,0,.62),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -2px 6px rgba(2,44,34,.30);
 }
-.evp-cta:hover{filter:brightness(1.05)}
+.evp-cta::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 44%,rgba(255,255,255,0) 66%);
+}
+.evp-cta::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:42%;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,240,170,.34) 34%,rgba(255,255,255,.95) 50%,rgba(255,215,0,.42) 64%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) skewX(-18deg);
+  animation:evpCtaShine 4.6s ease-in-out infinite;will-change:transform;
+}
+.evp-cta:hover{filter:brightness(1.07)}
+.evp-cta:active{filter:brightness(.95)}
 .evp-foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px}
 .evp-quiet{
-  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
-  color:#C6D2E5;font-size:11.8px;font-weight:800;cursor:pointer;line-height:1.3;
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,215,0,.34);background:rgba(255,255,255,.07);
+  color:#F1E6FF;font-size:11.8px;font-weight:800;cursor:pointer;line-height:1.3;
 }
-.evp-quiet:hover{background:rgba(255,255,255,.11);color:#FFFFFF}
-.evp-quiet.is-plain{border-color:transparent;background:transparent;padding:7px 6px;color:#9DB0C9;text-decoration:underline;text-underline-offset:2px}
-.evp-sep{color:#61718D;font-size:11px}
-.evp-tel{margin:12px 0 0;text-align:center;font-size:11px;color:#8FA1BC}
-.evp-tel a{color:#F3D28E;font-weight:800;text-decoration:none;font-family:var(--font-num)}
+.evp-quiet:hover{background:rgba(255,46,147,.24);color:#FFFFFF;border-color:rgba(255,215,0,.65)}
+.evp-quiet.is-plain{border-color:transparent;background:transparent;padding:7px 6px;color:#D9C9F5;text-decoration:underline;text-underline-offset:2px}
+.evp-sep{color:#C89CE8;font-size:11px}
+.evp-tel{margin:12px 0 0;text-align:center;font-size:11px;color:#D6C4EE}
+.evp-tel a{color:#FFD700;font-weight:900;text-decoration:none;font-family:var(--font-num);text-shadow:0 0 10px rgba(255,215,0,.5)}
 
-/* ② 협력점 전용 특별 프로모션 메인 광고판 (협력점 화면 최상단 전용 · 고객·파트너·본사 0건) */
+/* ② 협력점 전용 특별 프로모션 메인 광고판 (협력점 화면 최상단 전용 · 고객·파트너·본사 0건)
+   · 일렉트릭 퍼플 × 핫 마젠타 × 골드 네온 + 네온 골드/시안 테두리 + VIP 배지 + 광택 스윕 */
 #salesPromoBoard{display:none}
 body[data-mode="sales"].work-sales #salesPromoBoard.is-on{display:block}
 body[data-mode="customer"] #salesPromoBoard,
 body[data-mode="agency"] #salesPromoBoard,
 body[data-mode="admin"] #salesPromoBoard{display:none!important}
 .spb{
-  position:relative;overflow:hidden;border-radius:22px;margin:0 0 12px;padding:18px 18px 16px;color:#EAF0FA;
+  position:relative;overflow:hidden;border-radius:22px;margin:0 0 12px;padding:20px 18px 17px;color:#FFF7FF;
   background:
-    radial-gradient(540px 240px at 90% -22%,rgba(255,90,44,.40),transparent 62%),
-    radial-gradient(440px 230px at -4% 132%,rgba(226,180,92,.24),transparent 64%),
-    linear-gradient(150deg,#1B1328 0%,#101726 56%,#0B1220 100%);
-  border:1px solid rgba(226,180,92,.44);
-  box-shadow:0 30px 60px -40px rgba(2,6,23,.82),inset 0 1px 0 rgba(255,255,255,.09);
-}
-.spb::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(118deg,rgba(255,90,44,.16) 0%,transparent 32%,transparent 68%,rgba(226,180,92,.14) 100%);
+    radial-gradient(460px 220px at 94% -18%,rgba(255,215,0,.52),transparent 60%),
+    radial-gradient(340px 220px at -6% 122%,rgba(34,211,238,.36),transparent 62%),
+    linear-gradient(180deg,rgba(12,3,30,.30) 0%,rgba(12,3,30,.06) 46%,rgba(12,3,30,.26) 100%),
+    linear-gradient(126deg,#25094F 0%,#4A10A6 24%,#8B10BE 46%,#C0167C 66%,#B24612 85%,#A87400 100%) padding-box,
+    linear-gradient(118deg,#FFD700 0%,#FFF3A0 20%,#22D3EE 48%,#FFD700 72%,#FF8A1F 100%) border-box;
+  border:2.5px solid transparent;
+  box-shadow:0 0 30px -6px rgba(255,215,0,.60),0 0 50px -12px rgba(34,211,238,.48),0 24px 54px -36px rgba(2,6,23,.85),inset 0 1px 0 rgba(255,255,255,.30);
 }
 .spb > *{position:relative;z-index:1}
+/* 상단 네온 골드·시안 글로우 띠 (은은한 펄스 = opacity만) */
+.spb::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,#FFD700 0%,#FFF3A0 24%,#22D3EE 50%,#FF2E93 76%,#FFD700 100%);
+  box-shadow:0 0 14px rgba(255,215,0,.85),0 0 24px rgba(34,211,238,.55);
+  animation:evpNeonPulse 3.4s ease-in-out infinite;
+}
+/* 광고판을 가로지르는 광택 스윕 — transform만 사용 */
+.spb::after{
+  content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:42%;pointer-events:none;z-index:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.10) 32%,rgba(255,250,220,.30) 50%,rgba(255,255,255,.10) 68%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) skewX(-18deg);
+  animation:evpNeonSweep 5.8s ease-in-out infinite;will-change:transform;
+}
 .spb-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
 .spb-badge{
-  display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
-  background:linear-gradient(135deg,#FFB23E,#FF6A34 56%,#E5461A);color:#1C0E05;
-  font-size:11.5px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;
+  background:
+    radial-gradient(120% 130% at 14% -20%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 60%),
+    linear-gradient(135deg,#FFF3A0 0%,#FFD700 34%,#FF9A1F 64%,#FF2E93 100%);
+  color:#22052E;font-size:11.8px;font-weight:900;letter-spacing:.01em;line-height:1.35;
+  box-shadow:0 0 16px rgba(255,215,0,.78),0 0 24px rgba(255,46,147,.44),inset 0 1px 0 rgba(255,255,255,.65);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+.spb-badge::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:48%;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.30) 36%,rgba(255,255,255,.92) 50%,rgba(255,255,255,.30) 64%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-170%,0,0) skewX(-18deg);
+  animation:evpCtaShine 3.4s ease-in-out infinite;will-change:transform;
 }
 .spb-only{
-  margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(226,180,92,.42);
-  background:rgba(226,180,92,.10);color:#F3D28E;font-size:10.5px;font-weight:800;
+  margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid rgba(125,249,255,.80);
+  background:rgba(5,4,24,.62);color:#7DF9FF;font-size:10.6px;font-weight:900;letter-spacing:.01em;
+  box-shadow:0 0 12px rgba(34,211,238,.45);text-shadow:0 0 8px rgba(34,211,238,.55);
 }
-.spb-title{margin:11px 0 0;font-family:var(--font-display);font-size:clamp(19px,4.6vw,25px);font-weight:900;line-height:1.3;letter-spacing:-.03em;color:#FFFFFF}
-.spb-body{margin:8px 0 0;font-size:12.8px;line-height:1.72;color:#C8D4E8;white-space:pre-line;word-break:keep-all}
+.spb-title{
+  margin:11px 0 0;font-family:var(--font-display);font-size:clamp(20px,4.8vw,26px);font-weight:900;line-height:1.3;letter-spacing:-.03em;
+  color:#FFFFFF;text-shadow:0 1px 3px rgba(12,2,28,.55);
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .spb-title{
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 54%,#FFE680 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 1px 2px rgba(12,2,28,.55)) drop-shadow(0 0 12px rgba(255,215,0,.35));
+  }
+}
+.spb-body{margin:9px 0 0;font-size:13px;line-height:1.74;color:#FFFFFF;font-weight:600;white-space:pre-line;word-break:keep-all;text-shadow:0 1px 3px rgba(12,2,28,.72)}
 .spb-period{
-  display:inline-block;margin:10px 0 0;padding:5px 10px;border-radius:999px;
-  border:1px solid rgba(226,180,92,.36);background:rgba(226,180,92,.10);color:#F3D28E;font-size:11px;font-weight:800;
+  display:inline-block;margin:10px 0 0;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(255,215,0,.70);background:rgba(12,4,28,.55);color:#FFE680;font-size:11px;font-weight:900;
+  box-shadow:0 0 12px rgba(255,215,0,.30);
+}
+/* 스크롤 중에는 광택 스윕·펄스 정지 (프레임 재계산 방지) */
+html.is-scrolling .evp-card::before,
+html.is-scrolling .evp-card::after,
+html.is-scrolling .evp-cta::after,
+html.is-scrolling .spb::before,
+html.is-scrolling .spb::after,
+html.is-scrolling .spb-badge::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .evp-card::before,.evp-card::after,.evp-cta::after,.spb::before,.spb::after,.spb-badge::after{animation:none!important}
 }
 
 /* ③ 본사 관리 카드 — 이벤트 팝업 · 협력점 광고판 관리 */
@@ -7308,12 +7415,12 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 .promo-admin-head .pa-sub{display:block;margin-top:2px;font-size:10.6px;line-height:1.5;color:var(--muted)}
 .promo-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:0 0 auto;user-select:none}
 .promo-switch input{position:absolute;opacity:0;width:1px;height:1px}
-.promo-switch .ps-track{position:relative;display:inline-block;width:50px;height:28px;border-radius:999px;background:#CBD5E1;transition:background .18s}
+.promo-switch .ps-track{position:relative;display:inline-block;width:52px;height:29px;border-radius:999px;background:#CBD5E1;transition:background .18s,box-shadow .18s}
 .promo-switch .ps-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.32);transition:transform .18s}
-.promo-switch input:checked + .ps-track{background:linear-gradient(135deg,#FF6A34,#E0451A)}
+.promo-switch input:checked + .ps-track{background:linear-gradient(135deg,#34D399,#10B981 52%,#059669);box-shadow:0 0 0 2px rgba(16,185,129,.30),0 6px 14px -4px rgba(16,185,129,.70)}
 .promo-switch input:checked + .ps-track::after{transform:translateX(22px)}
-.promo-switch .ps-txt{min-width:34px;font-size:11.6px;font-weight:900;color:var(--muted)}
-.promo-switch input:checked ~ .ps-txt{color:var(--brand-strong)}
+.promo-switch .ps-txt{min-width:38px;font-size:12.6px;font-weight:900;color:var(--ink-2);letter-spacing:-.01em}
+.promo-switch input:checked ~ .ps-txt{color:#059669;text-shadow:0 0 10px rgba(16,185,129,.22)}
 .promo-switch input:focus-visible + .ps-track{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
 .promo-grid{margin-top:8px}
 .promo-admin-btns{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -7321,10 +7428,13 @@ body[data-mode="admin"] #salesPromoBoard{display:none!important}
 .promo-admin-msg{font-size:11.4px;font-weight:800;color:var(--muted)}
 .promo-admin-msg.is-ok{color:#0B7A55}
 .promo-admin-msg.is-err{color:#D14343}
+.promo-admin-msg.is-warn{color:#B45309;font-weight:900}
 @media (prefers-color-scheme:dark){
   .promo-admin-msg.is-ok{color:#6EE7B7}
   .promo-admin-msg.is-err{color:#FCA5A5}
+  .promo-admin-msg.is-warn{color:#FBBF24}
   .promo-switch .ps-track{background:#3A4A63}
+  .promo-switch input:checked ~ .ps-txt{color:#34D399}
 }
 .pa-preview{margin-top:10px;padding:12px;border-radius:16px;background:#0B1220;border:1px dashed rgba(226,180,92,.4)}
 .pa-preview .evp-card{max-width:none;margin:0;padding:20px 18px 14px;border-radius:18px}
@@ -35441,7 +35551,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T19:38:50+09:00";
+  var BUILD_VERSION = "2026-12-19T19:59:24+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46799,7 +46909,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           state.promoAt = res.updated_at ? String(res.updated_at) : "";
           dirty.promo = false;
         }
-        setMsg(msgId, "✅ 저장 완료 · 모든 고객·협력점 기기에 반영됩니다", "ok");
+        if (val.on) {
+          setMsg(msgId, "✅ 저장 완료 · 모든 고객·협력점 기기에 반영됩니다", "ok");
+        } else {
+          setMsg(msgId, "⚠️ 현재 [꺼짐(비공개)] 상태로만 저장됐습니다 · 화면에 띄우려면 스위치를 켠 뒤 다시 저장하세요", "warn");
+        }
         applyAll();
       } else {
         setMsg(msgId, "저장 실패: " + ((res && res.error) || "오류"), "err");
