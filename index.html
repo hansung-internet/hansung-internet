@@ -7363,6 +7363,8 @@ body.is-work-mode .ltm-sec{display:none !important}
   .ltm-core,.ltm-ring,.ltm-sweep,.ltm-beam,.ltm-wave svg,.ltm-eq i,.ltm-chip::after{animation:none}
   .ltm-ring,.ltm-beam{display:none}
 }
+/* 2026-12-20 · 스크롤 중에는 실시간 감지 패널의 모든 반짝임·움직임을 잠시 멈춥니다 (모바일·PC 공통 · 스크롤 렉 방지) */
+html.is-scrolling .ltm-core,html.is-scrolling .ltm-ring,html.is-scrolling .ltm-sweep,html.is-scrolling .ltm-beam,html.is-scrolling .ltm-wave svg,html.is-scrolling .ltm-eq i,html.is-scrolling .ltm-chip::after{animation-play-state:paused!important}
 
 /* 2026-12-19 · 본사 실시간 오류 감지 배지·기록 */
 .ade-badge{cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;color:#065F46;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
@@ -7475,9 +7477,7 @@ body > footer{contain-intrinsic-size:auto 610px}
   .pref-halo{opacity:.35}
   .pref-spark{opacity:.75}
   .pref-card::before,.pref-glow,.pref-line-glow,.pref-shimmer{filter:none!important}
-  /* 실시간 감지 패널: 레이더·빔·웨이브·스캔 루프 정지 (정지 상태의 색·모양 유지) */
-  .ltm-core,.ltm-ring,.ltm-sweep,.ltm-beam,.ltm-wave svg,.ltm-eq i,.ltm-chip::after{animation:none!important;will-change:auto!important}
-  .ltm-beam{display:none!important}
+  /* 실시간 감지 패널: 모바일에서도 반짝임·움직임 유지 (스크롤 중 html.is-scrolling · 화면 밖 .anim-off 때만 정지) */
   .ltm-ring{transform:scale(.72);opacity:.5}
   /* 히어로 오로라·큰 장식 레이어는 정지 상태로 두고 합성 레이어 예약(will-change)을 해제 */
   .hero::after,.hero-aurora,.hero-art::before,.glass-deck{animation:none!important;will-change:auto!important}
@@ -36765,7 +36765,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T06:07:38+09:00";
+  var BUILD_VERSION = "2026-12-20T06:10:27+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -47811,20 +47811,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 <script>
 /* ============================================================
    2026-12-19 · 화면 밖 섹션 애니메이션 일시정지 (모바일·전체 스크롤 렉)
-   · 데스크톱에서만: 섹션이 화면에 가까이 있을 때만 CSS 애니메이션을 재생합니다.
-   · 모바일(≤900px)은 상시 장식 애니메이션 자체를 CSS에서 정지하므로
-     IntersectionObserver 관찰·클래스 토글을 하지 않습니다(스크롤 중 RecalcStyle 0).
+   · 데스크톱: 섹션이 화면에 가까이 있을 때만 CSS 애니메이션을 재생합니다.
+   · 모바일(≤900px): 상시 장식 애니메이션은 CSS에서 정지해 두고,
+     실시간 감지 패널(#liveTrustMonitor)만 화면에 보일 때 재생합니다(모바일·PC 공통).
    · CSS(.anim-off …)는 섹션 전체가 아니라 실제 움직이는 요소에만 적용합니다.
    ============================================================ */
 (function () {
   try {
     if (typeof window.IntersectionObserver !== "function") return;
-    var secs = document.querySelectorAll("main > section, body > footer");
-    if (!secs.length) return;
-    if (window.matchMedia && window.matchMedia("(max-width:900px)").matches) {
-      Array.prototype.forEach.call(secs, function (s) { s.classList.remove("anim-off"); });
-      return;
-    }
     var io = new window.IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
         var en = entries[i];
@@ -47833,6 +47827,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         else en.target.classList.add("anim-off");
       }
     }, { rootMargin: "0px", threshold: 0 });
+    /* 실시간 감지 패널은 모바일·PC 공통으로 뷰포트에 보일 때만 애니메이션 재생 */
+    var ltm = document.getElementById("liveTrustMonitor");
+    if (ltm) { ltm.classList.add("anim-off"); io.observe(ltm); }
+    if (window.matchMedia && window.matchMedia("(max-width:900px)").matches) {
+      var secsM = document.querySelectorAll("main > section, body > footer");
+      Array.prototype.forEach.call(secsM, function (s) { if (s !== ltm) s.classList.remove("anim-off"); });
+      return;
+    }
+    var secs = document.querySelectorAll("main > section, body > footer");
+    if (!secs.length) return;
     Array.prototype.forEach.call(secs, function (s) {
       s.classList.add("anim-off");
       io.observe(s);
