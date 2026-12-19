@@ -6480,7 +6480,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .iso-card .sec-kicker{color:#C2410C}
 .iso-card .sec-title{color:var(--iso-ink)}
 .iso-card .sec-desc{color:#475569}
-.iso-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.iso-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .iso-tab{
   display:flex;align-items:center;justify-content:center;gap:5px;
   min-height:48px;padding:8px 6px;border-radius:12px;
@@ -6494,15 +6494,15 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   box-shadow:0 10px 22px -14px rgba(11,18,32,.8)}
 .iso-tab .iso-tab-em{font-size:1.08em;line-height:1}
 .iso-stage{position:relative;border-radius:18px;overflow:hidden;background:#EEF1F6;border:1px solid var(--iso-line)}
-.iso-canvas{position:relative;width:100%;aspect-ratio:1344/756}
+.iso-canvas{position:relative;width:100%;aspect-ratio:1154/669}
 .iso-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .iso-pins{position:absolute;inset:0}
 .iso-pin{
-  position:absolute;z-index:4;width:30px;height:30px;padding:0;
+  position:absolute;z-index:4;width:36px;height:36px;padding:0;
   transform:translate(-50%,-50%);
   display:grid;place-items:center;border-radius:50%;
-  background:#fff;border:2.5px solid #FF5A2C;color:#FF5A2C;
-  font-family:var(--font-num);font-size:13px;font-weight:800;line-height:1;
+  background:#fff;border:3px solid #FF5A2C;color:#FF5A2C;
+  font-family:var(--font-num);font-size:15px;font-weight:800;line-height:1;
   box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px -4px rgba(15,23,42,.4);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease;
@@ -6583,25 +6583,32 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .iso-btn-calc:hover{background:#182444}
 .iso-btn-consult{background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;box-shadow:0 12px 26px -14px rgba(229,70,26,.85)}
 .iso-btn-consult:hover{background:linear-gradient(135deg,#FF6A3A,#D9410F)}
-@media (max-width:520px){
-  .iso-sec{padding:40px 0 6px}
-  .iso-pin{width:20px;height:20px;font-size:10px;border-width:2px}
-  .iso-pin.is-sel{transform:translate(-50%,-50%) scale(1.2)}
-  .iso-pin-tick{width:12px;height:12px;font-size:7.5px;top:-5px;right:-5px}
-  .iso-float{font-size:10.5px;padding:5px 10px;transform:translate(-50%,calc(-100% - 16px))}
-  .iso-float.is-below{transform:translate(-50%,16px)}
-  .iso-float.is-right{transform:translate(18px,-50%)}
-  .iso-float.is-left{transform:translate(calc(-100% - 18px),-50%)}
-  /* 숙박업소 4번(객실 기가 와이파이)과 6번(객실 전화)은 좌표가 가까워 좁은 화면에서만
-     같은 객실 안에서 각각 위·아래로 5px만 살짝 벌립니다 (좌표 앵커는 그대로) */
-  #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="4"]{margin-top:-5px}
-  #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="6"]{margin-top:5px}
+/* 2026-12-19 · 3D 도면을 최대한 크게 — 좁은 화면에서는 카드 좌우 여백을 줄여 스테이지가 화면을 가득 채웁니다 */
+@media (max-width:639px){
+  .iso-sec{padding:34px 0 6px}
+  .iso-sec > .wrap{padding:0 6px}
+  .iso-card{padding:14px 8px 12px;border-radius:20px}
+  .iso-card .sec-head{padding:0 6px;margin-bottom:12px}
+  .iso-tabs{gap:6px;margin:0 4px 10px}
+  .iso-detail,.iso-basket{margin-left:2px;margin-right:2px}
+  .iso-actions{margin-left:2px;margin-right:2px}
 }
-/* 좁은 폰(380px 이하) — 업종 탭 이름이 잘리지 않게 아이콘은 위·이름은 아래로 */
-@media (max-width:380px){
-  .iso-tabs{gap:6px}
-  .iso-tab{flex-direction:column;gap:2px;min-height:54px;padding:6px 4px;font-size:11px;letter-spacing:-.03em}
-  .iso-tab .iso-tab-em{font-size:13px}
+/* 4개 업종 탭 한 줄 — 좁은 화면에서는 아이콘 위·이름 아래로 접어 이름이 잘리지 않게 */
+@media (max-width:560px){
+  .iso-tab{flex-direction:column;gap:2px;min-height:56px;padding:6px 3px;font-size:clamp(9.5px,2.85vw,12px);letter-spacing:-.04em}
+  .iso-tab .iso-tab-em{font-size:14px}
+}
+@media (max-width:520px){
+  .iso-pin{width:32px;height:32px;font-size:13px;border-width:2.5px}
+  .iso-pin.is-sel{transform:translate(-50%,-50%) scale(1.18)}
+  .iso-pin-tick{width:12px;height:12px;font-size:7.5px;top:-5px;right:-5px}
+  .iso-float{font-size:11px;padding:5px 10px;transform:translate(-50%,calc(-100% - 20px))}
+  .iso-float.is-below{transform:translate(-50%,20px)}
+  .iso-float.is-right{transform:translate(22px,-50%)}
+  .iso-float.is-left{transform:translate(calc(-100% - 22px),-50%)}
+}
+@media (max-width:360px){
+  .iso-pin{width:30px;height:30px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .iso-pin.is-sel::after{animation:none}
@@ -7064,7 +7071,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 
 
 <!-- ===== 2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #quote 바로 위) =====
-     · 숙박업소 / 매장·카페 / 사무실·기업 3종 실사 아이소메트릭 배치도의 번호 핀을 눌러 상품을 담음
+     · 원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업 4종 실사 아이소메트릭 배치도의 번호 핀을 눌러 상품을 담음
+     · 기본 탭은 원룸·고시원(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다
      · 담은 상품은 [담은 상품으로 요금 계산하기 →]로 계산기 탭·건물 유형을 맞춰 이동하고,
        [담은 상품으로 바로 상담 예약]으로 상담 신청서 [상담 내용] 칸에 그대로 채워집니다
      · 작업 모드(협력점·파트너·본사)에서는 main > section 규칙으로 자동 숨김 -->
@@ -7077,22 +7085,23 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
         <p class="sec-desc">고른 상품이 아래 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
       </div>
       <div class="iso-tabs" role="tablist" aria-label="업종 선택">
-        <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
+        <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏠</span>원룸 · 고시원</button>
+        <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
         <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏪</span>매장 · 카페</button>
         <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏢</span>사무실 · 기업</button>
       </div>
-      <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabLodging">
+      <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
         <div class="iso-stage">
           <div class="iso-canvas">
-            <img class="iso-img" id="isoImg" src="assets/3d-iso-lodging.png" alt="숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구" width="1344" height="756" decoding="async">
+            <img class="iso-img" id="isoImg" src="assets/3d-iso-oneroom.png" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" decoding="async">
             <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치 번호"></div>
             <div class="iso-float" id="isoFloat" hidden></div>
           </div>
         </div>
         <div class="iso-detail" id="isoDetail" aria-live="polite">
-          <p class="iso-detail-idx" id="isoDetailIdx">03 / 06 · 객실</p>
-          <h3 class="iso-detail-name" id="isoDetailName">객실 IPTV · OTT 셋톱</h3>
-          <p class="iso-detail-desc" id="isoDetailDesc">객실 TV를 인터넷 1회선당 TV 8대(1:8) 기준으로 연결하고 넷플릭스·유튜브 OTT를 봅니다.</p>
+          <p class="iso-detail-idx" id="isoDetailIdx">04 / 06 · 원룸 방</p>
+          <h3 class="iso-detail-name" id="isoDetailName">원룸 방별 TV</h3>
+          <p class="iso-detail-desc" id="isoDetailDesc">방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다.</p>
           <p class="iso-detail-note">금액은 아래 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
           <div class="iso-detail-act">
             <button type="button" class="iso-add" id="isoAddBtn" aria-pressed="true">✓ 담김 (제거)</button>
@@ -33270,7 +33279,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T09:40:00+09:00";
+  var BUILD_VERSION = "2026-12-19T09:50:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43762,8 +43771,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 <script>
 /* ============================================================
    2026-12-19 · 3D 업종별 상품 담기 (고객 화면 섹션 동작)
-   · 3개 업종(숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀 클릭
-     → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 갱신
+   · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀 클릭
+     → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 갱신 (기본 탭은 원룸·고시원)
+   · 도면 이미지는 바깥 여백을 잘라 쓰고, 업종마다 실제 이미지 비율(ar)로 .iso-canvas 비율을 맞춥니다
+     (핀 좌표는 잘라 낸 이미지 기준 %)
    · [+ {상품명} 담기] / [✓ 담김 (제거)] 토글 → 담은 상품 (N개) 칩 표시(개별 × 삭제)
    · [담은 상품으로 요금 계산하기 →] : 업종에 맞는 계산기 탭·건물 유형으로 바꾸고 #quote로 스크롤
    · [담은 상품으로 바로 상담 예약] : 기존 상담 예약 모달을 열며 업종·담은 상품을 [상담 내용] 칸에 채움
@@ -43773,50 +43784,67 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   if (!root) return;
 
   var IND = {
+    oneroom: {
+      tab: "원룸 · 고시원",
+      img: "assets/3d-iso-oneroom.png",
+      ar: "1154 / 669",
+      alt: "원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸",
+      pins: [
+        { n: 1, x: 7.5, y: 54, zone: "현관", label: "복도·현관 CCTV", product: "복도·현관 CCTV", desc: "현관과 복도를 비추는 CCTV로 입출입과 외부인을 확인합니다." },
+        { n: 2, x: 19.5, y: 49, zone: "관리실", label: "관리실 인터넷·전화", product: "관리실 인터넷·전화", desc: "관리실 컴퓨터와 대표 전화를 함께 설치해 입주 문의와 관리를 받습니다." },
+        { n: 3, x: 49.5, y: 53, zone: "복도", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", desc: "건물 전체 인터넷 회선을 한곳에서 나눠 주는 메인 장비함입니다." },
+        { n: 4, x: 35, y: 17.5, zone: "원룸 방", label: "원룸 방별 TV", product: "원룸 방별 TV", desc: "방마다 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결합니다." },
+        { n: 5, x: 58, y: 32, zone: "원룸 방", label: "원룸 방별 와이파이", product: "원룸 방별 와이파이", desc: "방마다 와이파이 공유기를 설치해 입주민이 방에서 바로 접속합니다." },
+        { n: 6, x: 86, y: 55, zone: "원룸 방", label: "원룸 방별 인터넷", product: "원룸 방별 인터넷", desc: "방마다 인터넷 선을 따로 연결해 방별로 따로 씁니다." }
+      ]
+    },
     lodging: {
       tab: "숙박업소",
       img: "assets/3d-iso-lodging.png",
+      ar: "1081 / 695",
       alt: "숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구",
       pins: [
-        { n: 1, x: 33, y: 52, zone: "카운터", label: "카운터 인터넷·전화", product: "카운터 인터넷·전화", desc: "프런트 카운터의 업무용 인터넷과 대표 전화를 함께 설치합니다." },
-        { n: 2, x: 43, y: 56, zone: "통신실", label: "통신 메인 장비함(L2)", product: "메인 L2 스위치·장비함", desc: "객실 회선을 한곳에서 나눠 주는 메인 L2 스위치와 통신 장비함입니다." },
-        { n: 3, x: 57, y: 30, zone: "객실", label: "객실 TV · OTT 셋톱", product: "객실 IPTV · OTT 셋톱", desc: "객실 TV를 인터넷 1회선당 TV 8대(1:8) 기준으로 연결하고 넷플릭스·유튜브 OTT를 봅니다." },
-        { n: 4, x: 65, y: 28, zone: "객실", label: "객실 기가 와이파이", product: "객실 기가 Wi-Fi", desc: "객실마다 기가 와이파이 공유기를 설치해 투숙객이 방에서 바로 접속합니다." },
-        { n: 5, x: 73, y: 36, zone: "복도·입구", label: "복도 · 입구 CCTV", product: "복도·입구 CCTV", desc: "복도와 출입구를 비추는 CCTV로 야간 출입과 외부인을 확인합니다." },
-        { n: 6, x: 63, y: 35, zone: "객실", label: "객실 전화", product: "객실 유선전화", desc: "객실에서 프런트로 바로 연결되는 유선전화입니다." }
+        { n: 1, x: 28, y: 52, zone: "카운터", label: "카운터 인터넷·전화", product: "카운터 인터넷·전화", desc: "프런트 카운터의 업무용 인터넷과 대표 전화를 함께 설치합니다." },
+        { n: 2, x: 41, y: 56, zone: "통신실", label: "건물 메인 인터넷함", product: "건물 메인 인터넷함", desc: "객실 인터넷 회선을 한곳에서 나눠 주는 메인 장비함입니다." },
+        { n: 3, x: 46, y: 37, zone: "객실", label: "객실 TV", product: "객실 TV", desc: "객실 TV를 인터넷 1회선당 8대(1:8) 기준으로 연결하고 유튜브·넷플릭스도 시청합니다." },
+        { n: 4, x: 82, y: 15, zone: "객실", label: "객실 와이파이", product: "객실 와이파이", desc: "객실마다 와이파이 공유기를 설치해 투숙객이 방에서 바로 접속합니다." },
+        { n: 5, x: 78.6, y: 34.1, zone: "복도·입구", label: "복도·입구 CCTV", product: "복도·입구 CCTV", desc: "복도와 출입구를 비추는 CCTV로 야간 출입과 외부인을 확인합니다." },
+        { n: 6, x: 68, y: 38, zone: "객실", label: "객실 전화", product: "객실 유선전화", desc: "객실에서 프런트로 바로 연결되는 유선전화입니다." }
       ]
     },
     store: {
       tab: "매장 · 카페",
       img: "assets/3d-iso-store.png",
+      ar: "886 / 662",
       alt: "매장·카페 3D 설비 배치도 — 입구·카운터·홀",
       pins: [
-        { n: 1, x: 29, y: 53, zone: "입구", label: "입구 · 매장 CCTV", product: "매장 방범 CCTV", desc: "입구와 매장 안을 비추는 방범 CCTV입니다. 비는 시간 침입·분실을 확인합니다." },
-        { n: 2, x: 39, y: 49, zone: "카운터", label: "카운터 인터넷 · 포스/단말기", product: "소호 인터넷 (포스·카드단말기)", desc: "포스기·카드단말기·배달앱을 한 회선으로 쓰는 매장용 소호 인터넷입니다." },
-        { n: 3, x: 45, y: 53, zone: "카운터", label: "매장 유선전화 · 070", product: "매장 전화 (유선·070)", desc: "대표 유선번호나 070 인터넷 전화로 예약·주문 전화를 받습니다." },
-        { n: 4, x: 54, y: 33, zone: "매장 홀", label: "매장 TV · 메뉴보드", product: "매장 IPTV", desc: "홀 TV를 메뉴보드와 매장 방송으로 활용합니다." },
-        { n: 5, x: 52, y: 15, zone: "홀·좌석", label: "손님용 기가 와이파이", product: "매장 기가 Wi-Fi (결제망 분리)", desc: "손님용 와이파이를 결제·포스망과 분리해 안전하게 제공합니다." }
+        { n: 1, x: 17.9, y: 53, zone: "입구", label: "입구·매장 CCTV", product: "매장 방범 CCTV", desc: "입구와 매장 안을 비추는 방범 CCTV입니다. 비는 시간 침입·분실을 확인합니다." },
+        { n: 2, x: 32, y: 47, zone: "카운터", label: "포스·결제용 인터넷", product: "포스·결제용 인터넷", desc: "포스기·카드단말기·배달앱을 한 회선으로 쓰는 매장용 인터넷입니다." },
+        { n: 3, x: 43, y: 54, zone: "카운터", label: "매장 전화 (유선·070)", product: "매장 전화 (유선·070)", desc: "대표 유선번호나 070 인터넷 전화로 예약·주문 전화를 받습니다." },
+        { n: 4, x: 55.8, y: 30.1, zone: "매장 홀", label: "매장 TV", product: "매장 TV", desc: "홀 TV를 메뉴 안내와 매장 방송으로 활용합니다." },
+        { n: 5, x: 52.8, y: 9.6, zone: "홀·좌석", label: "손님용 와이파이", product: "손님용 와이파이", desc: "손님용 와이파이를 카운터 결제용 인터넷과 따로 나눠 안전하게 제공합니다." }
       ]
     },
     office: {
       tab: "사무실 · 기업",
       img: "assets/3d-iso-office.png",
+      ar: "1092 / 697",
       alt: "사무실·기업 3D 설비 배치도 — 서버실·사무실·회의실",
       pins: [
-        { n: 1, x: 35, y: 32, zone: "서버실", label: "서버·메인 L2 장비함", product: "기업용 오피스넷 (L2·고정IP)", desc: "서버와 임직원 PC를 묶는 기업용 오피스넷입니다. 고정IP와 L2 스위치를 함께 설계합니다." },
-        { n: 2, x: 49, y: 57, zone: "사무실", label: "임직원 PC · 사내 랜공사", product: "구내 랜공사 · PC 다회선", desc: "책상마다 랜포트를 배선하고 PC·프린터를 사내 네트워크로 연결합니다." },
-        { n: 3, x: 57, y: 60, zone: "사무실", label: "기업전화 · 키폰 · 녹취", product: "기업전화 · 키폰 · 통화녹취", desc: "대표번호 키폰과 통화 녹취를 구성해 업무 전화를 받습니다." },
-        { n: 4, x: 73, y: 29, zone: "회의실·사무실", label: "회의실 · 사무실 와이파이", product: "업소용 Wi-Fi AP", desc: "회의실과 사무실 천장에 업소용 AP를 달아 끊김 없는 와이파이를 채웁니다." },
-        { n: 5, x: 79, y: 33, zone: "회의실", label: "회의실 TV · 화상회의", product: "회의실 IPTV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." }
+        { n: 1, x: 31.6, y: 29.7, zone: "서버실", label: "사무실 메인 인터넷", product: "사무실 메인 인터넷", desc: "서버와 직원 컴퓨터를 한 번에 연결하는 사무실 전용 인터넷입니다." },
+        { n: 2, x: 48, y: 56, zone: "사무실", label: "직원 자리 랜선 공사", product: "직원 자리 랜선 공사", desc: "책상마다 인터넷 선을 뽑아 직원 컴퓨터와 프린터를 연결합니다." },
+        { n: 3, x: 59, y: 60.5, zone: "사무실", label: "사무실 전화·통화녹취", product: "사무실 전화·통화녹취", desc: "대표번호 전화기와 통화 녹취를 설치해 업무 전화를 받습니다." },
+        { n: 4, x: 56.5, y: 35.3, zone: "회의실·사무실", label: "회의실·사무실 와이파이", product: "회의실·사무실 와이파이", desc: "회의실과 사무실 천장에 와이파이 장비를 달아 끊김 없이 씁니다." },
+        { n: 5, x: 85.8, y: 30.8, zone: "회의실", label: "회의실 TV", product: "회의실 TV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." }
       ]
     }
   };
 
-  /* 기본 선택(핀)과 기본 담김 상품: 숙박=객실 IPTV(3), 매장=소호 인터넷(2), 사무실=기업용 오피스넷(1) */
+  /* 기본 선택(핀)과 기본 담김 상품: 원룸=원룸 방별 TV(4), 숙박=객실 TV(3), 매장=포스·결제용 인터넷(2), 사무실=사무실 메인 인터넷(1) */
   var state = {
-    ind: "lodging",
-    sel: { lodging: 3, store: 2, office: 1 },
-    picked: { lodging: [3], store: [2], office: [1] }
+    ind: "oneroom",
+    sel: { oneroom: 4, lodging: 3, store: 2, office: 1 },
+    picked: { oneroom: [4], lodging: [3], store: [2], office: [1] }
   };
 
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-iso-ind]"));
@@ -43832,6 +43860,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   var calcBtn = document.getElementById("isoCalcBtn");
   var consultBtn = document.getElementById("isoConsultBtn");
   var panel = document.getElementById("isoPanel");
+  var canvas = root.querySelector(".iso-canvas");
 
   function cur() { return IND[state.ind]; }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -43874,8 +43903,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     });
   }
 
-  /* 도면 위 작은 라벨 — 다른 번호 핀을 가리지 않는 자리를 골라 놓습니다
-     (위 → 아래 → 오른쪽 → 왼쪽 순서로 확인하고, 네 자리 모두 걸리면 위에 그대로 둔다) */
+  /* 도면 위 작은 라벨 — 핀을 가리지 않고 도면 안에 들어가는 자리를 자동으로 고릅니다
+     (위·아래·오른쪽·왼쪽 + 대각선 8곳까지 확인해서 겹침이 가장 적은 자리를 택함) */
   function syncFloat() {
     var p = pinByN(state.sel[state.ind]);
     if (!p) { floatEl.hidden = true; return; }
@@ -43888,35 +43917,56 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     placeFloat();
   }
 
-  function rectHit(a, b, pad) {
-    var q = pad || 0;
-    return !(a.right + q < b.left || a.left - q > b.right || a.bottom + q < b.top || a.top - q > b.bottom);
-  }
-
   function placeFloat() {
-    var stage = root.querySelector(".iso-stage");
-    if (!stage) return;
-    var sb = stage.getBoundingClientRect();
+    var p = pinByN(state.sel[state.ind]);
+    var box = floatEl.parentNode;
+    if (!p || !box || !box.getBoundingClientRect) return;
+    var bb = box.getBoundingClientRect();
     var others = Array.prototype.filter.call(pinsBox.querySelectorAll("[data-iso-pin]"), function (b) {
       return Number(b.getAttribute("data-iso-pin")) !== state.sel[state.ind];
+    }).map(function (b) {
+      var r = b.getBoundingClientRect();
+      return { l: r.left - bb.left, t: r.top - bb.top, r: r.right - bb.left, b: r.bottom - bb.top };
     });
-    var cands = ["", "is-below", "is-right", "is-left"];
-    var chosen = "";
-    for (var i = 0; i < cands.length; i++) {
-      floatEl.classList.remove("is-below", "is-right", "is-left");
-      if (cands[i]) floatEl.classList.add(cands[i]);
-      var lb = floatEl.getBoundingClientRect();
-      var inStage = lb.top >= sb.top - 1 && lb.bottom <= sb.bottom + 1 && lb.left >= sb.left - 1 && lb.right <= sb.right + 1;
-      var hit = !inStage;
-      if (!hit) {
-        for (var j = 0; j < others.length; j++) {
-          if (rectHit(lb, others[j].getBoundingClientRect(), 3)) { hit = true; break; }
-        }
-      }
-      if (!hit) { chosen = cands[i]; break; }
-    }
     floatEl.classList.remove("is-below", "is-right", "is-left");
-    if (chosen) floatEl.classList.add(chosen);
+    floatEl.style.transform = "none";
+    floatEl.style.left = "0px";
+    floatEl.style.top = "0px";
+    var lw = floatEl.offsetWidth, lh = floatEl.offsetHeight;
+    var px = p.x / 100 * bb.width, py = p.y / 100 * bb.height;
+    var W = bb.width, H = bb.height;
+    var R = W <= 420 ? 18 : 21, g = 4, edge = 2;   /* R: 핀 반지름+여유, g: 핀과 라벨 사이 간격 */
+    var pl = px - R, pr = px + R, pt = py - R, pb = py + R;
+    var xs = [px - lw / 2, pl, pr - lw, edge, W - lw - edge];
+    var ys = [py - lh / 2, pt, pb - lh, edge, H - lh - edge];
+    var cands = [];
+    for (var a = 0; a < xs.length; a++) {
+      cands.push([xs[a], pt - g - lh]);   /* 핀 위 */
+      cands.push([xs[a], pb + g]);        /* 핀 아래 */
+    }
+    for (var b2 = 0; b2 < ys.length; b2++) {
+      cands.push([pr + g, ys[b2]]);       /* 핀 오른쪽 */
+      cands.push([pl - g - lw, ys[b2]]);  /* 핀 왼쪽 */
+    }
+    var best = null, bestScore = Infinity;
+    for (var i = 0; i < cands.length; i++) {
+      var x = cands[i][0], y = cands[i][1];
+      var inside = x >= edge && y >= edge && x + lw <= W - edge && y + lh <= H - edge;
+      var hitArea = 0;
+      for (var j = 0; j < others.length; j++) {
+        var o = others[j];
+        var ox = Math.min(x + lw, o.r + 4) - Math.max(x, o.l - 4);
+        var oy = Math.min(y + lh, o.b + 4) - Math.max(y, o.t - 4);
+        if (ox > 0 && oy > 0) hitArea += ox * oy;
+      }
+      var dist = Math.abs((x + lw / 2) - px) + Math.abs((y + lh / 2) - py);
+      var score = (inside ? 0 : 100000000) + hitArea * 1000 + dist;
+      if (score < bestScore) { bestScore = score; best = [x, y]; }
+    }
+    if (best) {
+      floatEl.style.left = Math.round(best[0]) + "px";
+      floatEl.style.top = Math.round(best[1]) + "px";
+    }
   }
 
   function syncDetail() {
@@ -43979,6 +44029,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     root.setAttribute("data-iso-ind", state.ind);
     img.src = d.img;
     img.alt = d.alt;
+    if (canvas && d.ar) canvas.style.aspectRatio = d.ar;
     buildPins();
     syncFloat();
     syncDetail();
@@ -43996,10 +44047,10 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   /* [담은 상품으로 요금 계산하기 →] — 업종에 맞는 계산기 탭/건물 유형으로 바꾸고 #quote로 부드럽게 스크롤 */
   function goCalc() {
     var ind = state.ind;
-    if (ind === "lodging") {
+    if (ind === "lodging" || ind === "oneroom") {
       clickEl(document.getElementById("tabMulti"));
-      var stay = document.querySelector('[data-type="stay"]');
-      if (stay && stay.getAttribute("aria-pressed") !== "true") clickEl(stay);
+      var bt = document.querySelector('[data-type="' + (ind === "lodging" ? "stay" : "rent") + '"]');
+      if (bt && bt.getAttribute("aria-pressed") !== "true") clickEl(bt);
     } else {
       clickEl(document.getElementById("tabSoho"));
       var ver = ind === "office" ? "office" : "soho";
@@ -44027,7 +44078,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       if (typeof api.setConsultNote === "function") api.setConsultNote(text);
       api.openConsult();
       /* openConsult가 계산기 기준으로 주제를 다시 잡으므로 업종 주제를 마지막에 넣습니다 */
-      if (typeof api.setConsultTopic === "function") api.setConsultTopic(state.ind === "lodging" ? "stay" : "soho");
+      if (typeof api.setConsultTopic === "function") api.setConsultTopic(state.ind === "lodging" ? "stay" : (state.ind === "oneroom" ? "rent" : "soho"));
     } catch (e) {}
   }
 
