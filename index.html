@@ -2314,6 +2314,12 @@ body.work-sales #leadList{
 .lead-admin .lb-num{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border-radius:9px;background:var(--surface-soft);border:1px solid var(--surface-line);flex-wrap:wrap}
 .lead-admin .lb-num > span{font-size:9px;font-weight:800;color:var(--muted);white-space:nowrap}
 .lead-admin .lb-num input{width:96px}
+.lead-admin .lb-detail-toggle{border-style:dashed;background:var(--surface-soft);color:var(--ink-2)}
+.lead-admin .lb-detail-toggle::after{content:" ▾";font-size:8px;opacity:.75}
+.lead-admin .lb-detail-toggle[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);border-style:solid;color:#fff}
+.lead-admin .lb-detail-toggle[aria-expanded="true"]::after{content:" ▴"}
+.lead-admin .lead-admin-detail{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;padding:8px;border-radius:10px;background:var(--surface);border:1px dashed var(--surface-line)}
+.lead-admin .lead-admin-detail[hidden]{display:none}
 .lead-empty{padding:20px;text-align:center;font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 
 .lead-filter-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 9px;min-width:0}
@@ -4463,7 +4469,6 @@ body.is-work-mode .mode-bar{box-shadow:0 10px 24px -20px rgba(2,6,23,.9)}
 body.is-work-mode .footer{margin-top:0}
 body.is-work-mode .f-legal{max-width:760px}
 body.is-work-mode .nav,
-body.is-work-mode .topbar-3d,
 body.is-work-mode .visit-pill,
 body.is-work-mode .easy-toggle{display:none !important}
 body.is-work-mode #quote > .wrap{display:flex;flex-direction:column}
@@ -6373,24 +6378,6 @@ body.admin-archive #adminPanel > :not(#adminArchiveHost):not(#adminNoticeFloat){
   .topbar-in .nav{gap:2px;align-items:center}
   .topbar-in .nav a{padding:8px 5px;font-size:13.5px;white-space:nowrap}
 }
-/* ---------- 2026-12-18 · 상단 [3D 미리보기] 버튼 (PC 한 줄 머리말 오른쪽) ----------
-   · 메뉴 8개를 한 줄에 밀어 넣으면 기존 7개 메뉴가 붙어 버려서,
-     같은 줄 오른쪽에 별도 버튼으로 두었습니다 (메뉴·로고·전화 버튼은 그대로).
-   · 폰(1119.98px 이하)에서는 [≡ 메뉴] 드로어 안 항목으로 들어갑니다. */
-.topbar-3d{display:none}
-@media (min-width:1120px){
-  .topbar-3d{
-    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
-    height:38px;padding:0 14px 0 12px;border-radius:11px;
-    border:1px solid rgba(201,154,62,.5);
-    background:linear-gradient(150deg,rgba(201,154,62,.14),rgba(201,154,62,.05));
-    color:var(--ink);font-size:12.8px;font-weight:800;letter-spacing:-.01em;
-    text-decoration:none;white-space:nowrap;transition:border-color .16s,box-shadow .16s,background-color .16s;
-  }
-  .topbar-3d svg{width:17px;height:17px;flex:0 0 auto;color:#B9852F}
-  .topbar-3d:hover{border-color:rgba(201,154,62,.85);box-shadow:0 10px 22px -18px rgba(21,24,31,.9)}
-}
-
 /* ---------- 모바일 메뉴 버튼 ---------- */
 .navtoggle{
   display:none;align-items:center;justify-content:center;gap:6px;
@@ -6565,10 +6552,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
       <button type="button" class="top-admin-alert" id="topAdminAlertBtn" hidden aria-label="본사 새 상담신청 알림">
         <span aria-hidden="true">🔔</span><b id="topAdminAlertNum">0</b>
       </button>
-      <a class="topbar-3d" href="https://18338859.co.kr/3d.html" aria-label="3D 건물 미리보기 열기">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.4 7.4v9.2L12 21.2 3.6 16.6V7.4L12 2.8Z"/><path d="M3.8 7.5 12 12l8.2-4.5M12 12v9"/></svg>
-        <span>3D 미리보기</span>
-      </a>
       <a class="btn btn-sm btn-primary topbar-call" href="tel:1833-8859">
         <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-phone"/></svg>
         <span>1833-8859</span>
@@ -6612,7 +6595,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     <a href="#overview"><span class="mn-tx"><span class="mn-t">서비스</span><span class="mn-d">다회선 · 소호 · 기업 인터넷</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#carriers"><span class="mn-tx"><span class="mn-t">취급 통신사</span><span class="mn-d">LG U+ · KT · SKB · 스카이라이프 · 헬로비전</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#quote"><span class="mn-tx"><span class="mn-t">요금 계산</span><span class="mn-d">모든 통신사 요금 한눈에 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a href="https://18338859.co.kr/3d.html"><span class="mn-tx"><span class="mn-t">3D 건물 미리보기</span><span class="mn-d">건물을 돌려보고 인터넷·TV 들어갈 자리 확인</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
@@ -24918,6 +24900,8 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     return false;
   }
 
+  var ADMIN_LEAD_DETAIL_OPEN = {};
+
   function renderAdminLeads() {
     renderAdminLeadFilters();
     try { renderTaxSettleCard(); } catch (eTax) {}
@@ -24989,20 +24973,23 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
           '<button type="button" class="lb-status" data-al-docs="' + esc(l.id) + '">📎 하부서류 확인·상부전달' +
             (l.docCount ? (" (하부 " + l.docCount + (l.upstreamDocCount ? " · 상부전달 " + l.upstreamDocCount : "") + ")") : "") + "</button>" +
           btns +
-          '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
-          '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
-          '<label class="lb-num"><span>구내공사비</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-construction-fee="' + esc(l.id) + '" value="' + moneyText(leadConstructionOf(l)) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
-          '<label class="lb-num"><span>고객 지원금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-customer-fee="' + esc(l.id) + '" value="' + moneyText(leadCustomerFee(l)) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
-          '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(num(l.fee)) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
-          '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
-          '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
-          '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
-          '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
-            (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
-          '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
-            (upstreamPaidOf(l) ? "파트너 입금완료 " + esc(upstreamPaidAtOf(l)) : "파트너 미입금") + "</button>" +
+          '<button type="button" class="lb-status lb-detail-toggle" data-al-detail-toggle="' + esc(l.id) + '" aria-expanded="' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "true" : "false") + '" aria-controls="leadDetail-' + esc(l.id) + '">⚙️ 상세·정산 수정</button>' +
           (leadCanCancel(l) ? '<button type="button" class="lb-status lead-cancel-btn" data-al-cancel="' + esc(l.id) + '">🚫 접수 취소</button>' : "") +
           '<button type="button" class="lb-status lead-del-btn" data-al-delete="' + esc(l.id) + '">🗑️ 완전 삭제</button>' +
+          '<div class="lead-admin-detail" id="leadDetail-' + esc(l.id) + '" data-al-detail="' + esc(l.id) + '"' + (ADMIN_LEAD_DETAIL_OPEN[l.id] ? "" : " hidden") + '>' +
+            '<label class="lb-num"><span>개통일</span><input type="date" data-al-installed="' + esc(l.id) + '" value="' + esc(leadInstalledAtOf(l)) + '" aria-label="개통일 수정"><button type="button" class="lb-apply" data-al-installed-apply="' + esc(l.id) + '">개통일 적용</button></label>' +
+            '<label class="lb-num"><span>약정기간</span><select data-al-years="' + esc(l.id) + '" aria-label="약정기간 수정">' + termOptionsHtml(l) + '</select><button type="button" class="lb-apply" data-al-years-apply="' + esc(l.id) + '">약정 적용</button></label>' +
+            '<label class="lb-num"><span>구내공사비</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-construction-fee="' + esc(l.id) + '" value="' + moneyText(leadConstructionOf(l)) + '" aria-label="구내공사비 수정"><button type="button" class="lb-apply" data-al-const-apply="' + esc(l.id) + '">공사비 적용</button></label>' +
+            '<label class="lb-num"><span>고객 지원금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-customer-fee="' + esc(l.id) + '" value="' + moneyText(leadCustomerFee(l)) + '" aria-label="고객 지원금 수정"><button type="button" class="lb-apply" data-al-cf-apply="' + esc(l.id) + '">지원금 적용</button></label>' +
+            '<label class="lb-num"><span>실지급 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-fee="' + esc(l.id) + '" value="' + moneyText(num(l.fee)) + '" aria-label="실지급 정산금 수정"><button type="button" class="lb-apply" data-al-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+            '<label class="lb-num"><span>파트너</span><select data-al-upstream="' + esc(l.id) + '" aria-label="파트너 지정">' + upstreamOptionsHtml(l.upstreamId) + '</select><button type="button" class="lb-apply" data-al-upstream-apply="' + esc(l.id) + '">파트너 적용</button></label>' +
+            '<label class="lb-num"><span>본사 기준 금액</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-expected="' + esc(l.id) + '" value="' + moneyText(expectedPartnerFeeOf(l)) + '" aria-label="파트너 본사 기준 금액"><button type="button" class="lb-apply" data-al-expected-apply="' + esc(l.id) + '">기준 적용</button></label>' +
+            '<label class="lb-num"><span>파트너 정산금</span><input type="text" inputmode="numeric" autocomplete="off" data-money data-al-upstream-fee="' + esc(l.id) + '" value="' + moneyText(upstreamFeeOf(l)) + '" aria-label="파트너 받을 정산금"><button type="button" class="lb-apply" data-al-ufee-apply="' + esc(l.id) + '">정산금 적용</button></label>' +
+            '<button type="button" class="lb-status" data-al-ubill="' + esc(l.id) + '" aria-pressed="' + (uBillDone ? "true" : "false") + '">' +
+              (uBillDone ? "🧾 계산서 발행완료 ✓ " + esc(uBillAt) : "🧾 계산서 발행완료") + "</button>" +
+            '<button type="button" class="lb-status" data-al-upaid="' + esc(l.id) + '" aria-pressed="' + (upstreamPaidOf(l) ? "true" : "false") + '">' +
+              (upstreamPaidOf(l) ? "파트너 입금완료 " + esc(upstreamPaidAtOf(l)) : "파트너 미입금") + "</button>" +
+          "</div>" +
         "</div>" +
       "</div>";
     }).join("");
@@ -25015,6 +25002,17 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-set]"), function (b) {
       b.addEventListener("click", function () {
         setLeadStatus(b.getAttribute("data-al-id"), b.getAttribute("data-al-set"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-al-detail-toggle]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-al-detail-toggle");
+        var open = !ADMIN_LEAD_DETAIL_OPEN[id];
+        if (open) ADMIN_LEAD_DETAIL_OPEN[id] = true;
+        else delete ADMIN_LEAD_DETAIL_OPEN[id];
+        var panel = box.querySelector('[data-al-detail="' + id + '"]');
+        if (panel) panel.hidden = !open;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-al-cancel]"), function (b) {
@@ -33073,7 +33071,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-18T16:12:00+09:00";
+  var BUILD_VERSION = "2026-12-19T09:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
