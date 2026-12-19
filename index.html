@@ -18545,12 +18545,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (key === "lg" && !r.lgBiz) {
       return "인터넷 <b>" + esc(productMultiInetName("lg", MULTI.speed, false)) + "</b> · TV <b>홈 다회선 " + esc(productTvLine("lg", MULTI.grade)) + "</b>";
     }
+    var rLines = (r.lines != null && r.lines !== "") ? num(r.lines) : Math.max(1, Math.ceil(num(MULTI.n) / 8));
     if (key === "lg" && r.lgBiz) {
       return "<b>기업 다회선 · 기업 단체형 TV (219ch)</b> · " + esc(productMultiInetName("lg", MULTI.speed, true)) +
-        " · " + esc(cpOf("lg").addon) + " · 500M 회선";
+        " · " + esc(cpOf("lg").addon) + " · 인터넷 " + fmt(rLines) + "회선";
     }
     return "<b>" + esc(productMultiLine(key)) + "</b> · " + esc(productMultiInetName(key, MULTI.speed, false)) +
-      " · " + esc(MULTI.speed) + " 회선";
+      " · 인터넷 " + fmt(rLines) + "회선";
   }
   function lgBizNote() {
     return "원룸·빌라는 LG 일반 멀티라인(홈 다회선) 전용 · 병원·모텔·호텔·요양병원(요양원)·기숙사는 LG 기업 다회선 적용 (보증보험 필수 · SK/KT 전 업종 가능)";
@@ -18754,6 +18755,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       key: "lg",
       name: "LG U+",
       lgBiz: lgBiz,
+      lines: lgBiz ? Lg : L,
       supply: lgSupply,
       monthly: Math.round(lgSupply * 1.1),
       install: 0,
@@ -18782,6 +18784,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       supply: skSupply,
       monthly: Math.round(skSupply * 1.1),
       install: n * num(C.sk.install.perLine) + num(C.sk.install.base),
+      lines: L,
       blocked: skBlocked,
       check: skCheck,
       parts: "인터넷 " + L + "회선 · TV " + (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " " + n + "대 · 셋탑 " + (MULTI.skStb === "uhd4" ? "Smart 3" : "UHD") + " " + n + "대 · 공유기 포함",
@@ -18807,6 +18810,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       monthly: Math.round(ktSupply * 1.1),
       install: Math.round((num(kt.install.inet) + Math.max(0, L - 1) * num(kt.install.inetAdd) +
         L * num(kt.install.tvMain) + (n - L) * num(kt.install.tvAdd)) * 1.1),
+      lines: L,
       parts: "인터넷 " + L + "회선 · 지니TV Biz 라이트 " + n + "대 · 지니TV 셋톱박스 UHD " + n + "대 · Wi-Fi " + n + "대",
       notes: ktNotes
     });
@@ -18821,6 +18825,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       supply: skySupply,
       monthly: Math.round(skySupply * 1.1),
       install: L * num(skyInstall.inet) + n * num(skyInstall.tv),
+      lines: L,
       parts: "인터넷 " + L + "회선 · sky 베이직 " + n + "대 · 공유기 포함",
       notes: [
         "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +" + fmt(num(skyCfg.giWifi != null ? skyCfg.giWifi : 2000)) + "원/대 · VAT 별도)",
@@ -18841,6 +18846,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       supply: hlSupply,
       monthly: Math.round(hlSupply * 1.1),
       install: num(hlCfg.install),
+      lines: hlL,
       parts: "인터넷 1G " + hlL + "회선 (6실당 1회선) · 케이블TV " + n + "대 · 무상 AP",
       notes: [
         "3년·4년 동일 단가 · 설치비 무료",
@@ -36765,7 +36771,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T06:10:27+09:00";
+  var BUILD_VERSION = "2026-12-20T06:15:45+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
