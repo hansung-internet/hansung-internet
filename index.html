@@ -7965,8 +7965,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <span>메뉴</span>
       </button>
       <nav class="nav" aria-label="주요 메뉴">
-        <a href="#overview">서비스</a>
-        <a href="#carriers">통신사</a>
         <a href="#quote">요금 계산</a>
         <!-- 2026-12-19 · 3D 상품 담기 전용 화면 열기 (고객 화면 전용 — 작업 모드에서는 .nav 전체가 숨겨집니다) -->
         <a href="#isoShop" id="navIsoLink" class="nav-iso" role="button" aria-haspopup="dialog" aria-controls="isoShop">3D 상품 담기</a>
@@ -8029,8 +8027,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     </button>
   </div>
   <nav class="mn-links" aria-label="모바일 주요 메뉴">
-    <a href="#overview"><span class="mn-tx"><span class="mn-t">서비스</span><span class="mn-d">다회선 · 소호 · 기업 인터넷</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a href="#carriers"><span class="mn-tx"><span class="mn-t">취급 통신사</span><span class="mn-d">LG U+ · KT · SKB · 스카이라이프 · 헬로비전</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#quote"><span class="mn-tx"><span class="mn-t">요금 계산</span><span class="mn-d">모든 통신사 요금 한눈에 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <!-- 2026-12-19 · 3D 상품 담기 전용 화면 열기 (고객 화면 전용) -->
     <a href="#isoShop" id="mnIsoLink" class="mn-iso" role="button" aria-controls="isoShop"><span class="mn-tx"><span class="mn-t">3D 상품 담기</span><span class="mn-d">배치도 점을 눌러 필요한 상품만 담기</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
@@ -10116,29 +10112,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 </section>
 
 <!-- ===== 필수 구비서류 가이드 (고객 전용 · 다운로드 없음) ===== -->
-<!-- ===== 콤팩트 안내 : 핵심 강점 1줄 + 모든 통신사 안내 ===== -->
-<section class="section compact-sec" id="overview" aria-label="한성정보통신 핵심 강점과 취급 통신사">
+<!-- ===== 협력점 모집 · 회원가입 (공개 고객 화면 전용 · 내부 수수료·정산 정보 없음) ===== -->
+<section class="partner-join" id="partnerJoin" aria-label="협력점 모집">
   <div class="wrap">
-    <p class="ov-lead reveal">
-      <b>전국 어디든</b> 원룸·모텔·병원·공장·사무실 인터넷을 <b>모든 통신사 같은 기준</b>으로 비교해 드리고,
-      상담부터 개통·사후관리까지 <b>한 담당자</b>가 끝까지 맡습니다.
-    </p>
-    <ul class="ov-badges reveal" aria-label="핵심 강점">
-      <li>전국 설치</li>
-      <li>전 통신사 비교</li>
-      <li>무료 맞춤 견적</li>
-      <li>사은품·현금 지원 상담</li>
-    </ul>
-    <div class="ov-carriers reveal" id="carriers" aria-label="취급 통신사">
-      <span class="ov-c is-main"><i class="brand-slot" data-brand-mark="lg" data-brand-h="13" data-brand-mono></i>LG U+ <em>주력 추천·설치비 무상</em></span>
-      <span class="ov-c"><i class="brand-slot" data-brand-mark="kt" data-brand-h="13" data-brand-mono></i>KT</span>
-      <span class="ov-c"><i class="brand-slot" data-brand-mark="sk" data-brand-h="13" data-brand-mono></i>SK브로드밴드</span>
-      <span class="ov-c">KT스카이라이프</span>
-      <span class="ov-c">LG헬로비전</span>
+    <div class="pj-card">
+      <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
+      <h2 class="pj-title">전국 파트너 · 영업점을 모십니다</h2>
+      <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점·파트너</b>를 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
+      <div class="pj-actions">
+        <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
+        <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
+      </div>
+      <p class="pj-note">이미 접속코드를 받으신 협력점·파트너는 페이지 맨 아래 <b>관계자 로그인</b>을 이용해 주세요.</p>
     </div>
-    <p class="ov-note reveal">
-      숙박·임대 건물은 객실 수에 맞춰 인터넷 회선과 TV를 설계하고, 공장·사무실은 기업용 회선·기업전화·CCTV(에스원·캡스·텔레캅)까지 함께 정리합니다.
-    </p>
   </div>
 </section>
 
@@ -10300,22 +10286,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <span>전 통신사 비교</span>
       <span>무료 맞춤 견적</span>
       <span>사은품·현금 지원 상담</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 협력점 모집 · 회원가입 (공개 고객 화면 전용 · 내부 수수료·정산 정보 없음) ===== -->
-<section class="partner-join" id="partnerJoin" aria-label="협력점 모집">
-  <div class="wrap">
-    <div class="pj-card">
-      <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
-      <h2 class="pj-title">전국 파트너 · 영업점을 모십니다</h2>
-      <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점·파트너</b>를 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
-      <div class="pj-actions">
-        <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
-        <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
-      </div>
-      <p class="pj-note">이미 접속코드를 받으신 협력점·파트너는 페이지 맨 아래 <b>관계자 로그인</b>을 이용해 주세요.</p>
     </div>
   </div>
 </section>
@@ -10734,7 +10704,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <div class="sec-head iso-head">
       <p class="sec-kicker">3D 업종별 상품 담기</p>
       <h2 class="sec-title" id="isoShopTitle">필요한 상품만 골라 담으세요</h2>
-      <p class="sec-desc">고른 상품이 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
+      <p class="sec-desc">고른 상품이 상담 신청서에 그대로 들어갑니다.</p>
     </div>
     <div class="iso-tabs" role="tablist" aria-label="업종 선택">
       <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M5.8 9.8V19.4h12.4V9.8"/><path d="M9.8 19.4v-4.9h4.4v4.9"/></svg></span>원룸 · 고시원</button>
@@ -17623,7 +17593,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
      · 소호   : LG U+ 소호 · 500M 1회선 · TV·전화·결제안심·추가접속·팩스 0
      ============================================================ */
-  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
+  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
 
   function resetMultiConditions(silent) {
     Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
@@ -18439,7 +18409,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      좌석 그림은 100칸을 그대로 두고, 100실을 넘으면 1칸이 2실을 뜻하도록 표시합니다. */
   var MIN_N = 6, MAX_N = 200, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
+  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
   /* 2026-12-19 · 다회선·기업 다회선 100M 선택 삭제 — 어떤 경로(저장값·AI·공유 링크)로 들어와도 500M·1G만 씁니다 */
   function multiSpeedNorm(v) { return (String(v) === "1G") ? "1G" : "500M"; }
   function lgGuaranteeInfo() {
@@ -19191,6 +19161,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (key === "sk") return MULTI.skStb === "uhd4"
       ? "Smart 3 셋탑 " + MULTI.n + "대 · OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원"
       : "UHD 셋탑 " + MULTI.n + "대 · OTT 불가 · 유튜브 가능 · 기본 포함 (0원)";
+    if (key === "kt") return "지니TV 셋톱박스 UHD " + MULTI.n + "대";
     return "HD 셋탑 " + MULTI.n + "대";
   }
 
@@ -19217,7 +19188,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '<dl class="res-rows">' +
           "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
           "<div><dt>월 요금</dt><dd>별도 문의 (재약정)</dd></div>" +
-          "<div><dt>정산 수수료</dt><dd>별도 문의 (재약정)</dd></div>" +
+          (staff ? "<div><dt>정산 수수료</dt><dd>별도 문의 (재약정)</dd></div>" : "") +
         "</dl>" +
         '<p class="res-note">재약정은 LG U+만 취급합니다 · 신규 견적과 같은 기준으로 비교하지 마세요.</p>' +
         '<p class="res-note"><a class="res-link" href="tel:' + esc(String(CONFIG.company.phone || "").replace(/[^\d+]/g, "")) + '">1833-8859로 별도 문의</a></p>' +
@@ -19824,7 +19795,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       MULTI.speed = multiSpeedNorm(p.speed);
       MULTI.term = 3;
       MULTI.grade = "value";
-      MULTI.skStb = "";
+      MULTI.skStb = "uhd4";
       MULTI.bizInet = 0;
       MULTI.bizL2 = 0;
     } else if (p.tab === "soho") {
@@ -20671,6 +20642,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!s) return;
     SOHO[key] = Math.min(s.max, Math.max(s.min, num(SOHO[key]) + d));
     renderSoho();
+    if (key === "cctvQty" && typeof renderCctvTab === "function") renderCctvTab();
   }
 
   function tvOff() { return totalTvQty() === 0; }
@@ -36771,7 +36743,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T06:15:45+09:00";
+  var BUILD_VERSION = "2026-12-20T06:42:59+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
