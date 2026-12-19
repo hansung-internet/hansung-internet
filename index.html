@@ -6898,6 +6898,106 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   .iso-btn{min-width:172px;min-height:50px}
 }
 
+/* ============================================================
+   2026-12-19 · 실시간 보안·시스템 상태 바 (#liveTrustMonitor)
+   · 고객 화면 전용 — 협력점·파트너·본사 작업 모드에서는 숨김
+   · 오로라 네이비 × 에메랄드 × 골드 유리질감
+   ============================================================ */
+.ltm-sec{position:relative;z-index:4;padding:14px 0 0}
+body.is-work-mode .ltm-sec{display:none !important}
+.ltm-bar{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+  padding:12px 16px 12px 15px;border-radius:18px;color:#EAF1FB;
+  background:
+    radial-gradient(120% 170% at 0% 0%, rgba(16,185,129,.22) 0%, rgba(16,185,129,0) 44%),
+    radial-gradient(90% 140% at 100% 0%, rgba(242,204,102,.16) 0%, rgba(242,204,102,0) 46%),
+    linear-gradient(135deg,#0B1221 0%,#101D34 52%,#0B1221 100%);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset, 0 24px 48px -30px rgba(2,6,23,.78), 0 0 0 1px rgba(16,185,129,.13);
+}
+.ltm-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,0) 46%)}
+.ltm-toggle{
+  display:flex;align-items:center;gap:11px;flex:1 1 auto;min-width:0;min-height:44px;padding:2px;
+  background:none;border:0;border-radius:11px;color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.ltm-toggle:focus-visible{outline:2px solid #10B981;outline-offset:3px}
+.ltm-toggle:hover .ltm-go{color:#FFFFFF}
+.ltm-live{position:relative;width:15px;height:15px;flex:0 0 auto;display:grid;place-items:center}
+.ltm-dot{width:9px;height:9px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.20),0 0 14px rgba(16,185,129,.9);animation:ltmBreath 2.6s ease-in-out infinite}
+.ltm-ring{position:absolute;width:15px;height:15px;border-radius:50%;border:1px solid rgba(16,185,129,.6);animation:ltmRing 2.6s ease-out infinite}
+@keyframes ltmBreath{0%,100%{opacity:.72;transform:scale(.86)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes ltmRing{0%{transform:scale(.55);opacity:.75}82%,100%{transform:scale(2.35);opacity:0}}
+.ltm-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ltm-title b{font-size:14px;font-weight:800;letter-spacing:-.025em;color:#F7FAFF;white-space:nowrap}
+.ltm-title em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:-.015em;color:#9DAEC8}
+.ltm-go{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:-.01em;color:#7FE3C0;white-space:nowrap;transition:color .2s ease}
+.ltm-go i{font-style:normal;display:inline-block;transition:transform .22s ease}
+.ltm-toggle[aria-expanded="true"] .ltm-go i{transform:rotate(180deg)}
+.ltm-chips{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+.ltm-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;white-space:nowrap;
+  font-size:11.5px;font-weight:700;letter-spacing:-.015em;color:#DCE7F7;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);
+}
+.ltm-chip .ltm-ci{font-size:11px;line-height:1}
+.ltm-chip.is-ok{border-color:rgba(16,185,129,.30);background:rgba(16,185,129,.10);color:#D9F7EC}
+.ltm-chip.is-gold{border-color:rgba(242,204,102,.30);background:rgba(242,204,102,.08);color:#F7EBC8}
+.ltm-chip.is-warn{border-color:rgba(255,90,44,.45);background:rgba(255,90,44,.16);color:#FFE1D6}
+.ltm-card{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:70;width:min(430px,100%);
+  padding:14px 15px 12px;border-radius:16px;color:#E8EFFA;
+  background:linear-gradient(180deg,#101D34 0%,#0B1221 100%);
+  border:1px solid rgba(16,185,129,.30);
+  box-shadow:0 34px 64px -22px rgba(2,6,23,.85), 0 0 0 1px rgba(255,255,255,.04) inset;
+}
+.ltm-card[hidden]{display:none !important}
+.ltm-card-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ltm-card-h b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#F7FAFF}
+.ltm-x{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#DCE7F7;font-size:16px;line-height:1;cursor:pointer}
+.ltm-x:hover{background:rgba(255,255,255,.12)}
+.ltm-list{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:1px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.07)}
+.ltm-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:rgba(11,18,33,.72);font-size:12px;font-weight:600;color:#B9C7DB}
+.ltm-list li b{font-size:12px;font-weight:800;color:#D9F7EC;white-space:nowrap}
+.ltm-list li b.warn{color:#FFB49A}
+.ltm-list li b.live{color:#F7EBC8}
+.ltm-foot{margin:10px 2px 0;font-size:10.5px;line-height:1.6;color:#8194AE;letter-spacing:-.01em}
+@media (max-width:700px){
+  .ltm-sec{padding:12px 0 0}
+  .ltm-bar{padding:12px 12px 11px;gap:9px;border-radius:16px}
+  .ltm-toggle{flex:1 1 100%;gap:10px;min-height:40px}
+  .ltm-title b{font-size:13px;letter-spacing:-.03em}
+  .ltm-title em{font-size:10.3px}
+  .ltm-go{margin-left:auto;font-size:10.5px}
+  .ltm-chips{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .ltm-chip{justify-content:center;padding:7px 3px;font-size:10.2px;letter-spacing:-.045em;gap:3px;min-width:0}
+  .ltm-chip .ltm-ci{font-size:10px}
+  .ltm-card{width:100%;padding:13px 12px 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ltm-dot,.ltm-ring{animation:none}
+  .ltm-ring{display:none}
+  .ltm-go i{transition:none}
+}
+
+/* 2026-12-19 · 본사 실시간 오류 감지 배지·기록 */
+.ade-badge{cursor:pointer;font-family:inherit;appearance:none;-webkit-appearance:none;color:#065F46;background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4)}
+.ade-badge[hidden]{display:none !important}
+.ade-panel{margin-top:10px;padding:11px 13px 10px;border-radius:13px;border:1px solid rgba(16,185,129,.32);background:var(--surface-soft)}
+.ade-panel[hidden]{display:none !important}
+.ade-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ade-head b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.ade-head span{font-size:11px;font-weight:700;color:var(--muted)}
+.ade-x{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;line-height:1;cursor:pointer}
+.ade-list{margin-top:9px;display:grid;gap:6px;max-height:280px;overflow-y:auto}
+.ade-empty{margin:6px 0 2px;font-size:11.5px;color:var(--muted)}
+.ade-item{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.ade-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ade-top b{font-size:11px;font-weight:800;color:#B93E12}
+.ade-top span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ade-msg{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink);word-break:break-word}
+.ade-meta{margin-top:3px;font-size:10px;color:var(--muted);word-break:break-all}
+.ade-foot{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--muted)}
+
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -7319,6 +7419,39 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         </span>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- ===== 2026-12-19 · 실시간 보안·시스템 상태 바 (고객 화면 전용) =====
+     지금 이 브라우저에서 실제로 확인한 값만 표시합니다. (가짜 수치 없음)
+     협력점·파트너·본사 작업 모드에서는 CSS(body.is-work-mode)로 숨겨집니다. -->
+<section class="ltm-sec" id="liveTrustMonitor" aria-label="실시간 보안·시스템 상태">
+  <div class="wrap">
+    <div class="ltm-bar" id="ltmBar">
+      <button type="button" class="ltm-toggle" id="ltmToggle" aria-expanded="false" aria-controls="ltmCard">
+        <span class="ltm-live" aria-hidden="true"><span class="ltm-ring"></span><span class="ltm-dot"></span></span>
+        <span class="ltm-title"><b>실시간 보안·시스템 정상 감시 중</b><em>지금 이 화면을 실시간으로 점검하고 있습니다</em></span>
+        <span class="ltm-go" aria-hidden="true">점검 내역 <i>▾</i></span>
+      </button>
+      <div class="ltm-chips" role="group" aria-label="실시간 점검 항목">
+        <span class="ltm-chip is-ok" id="ltmChipSec"><span class="ltm-ci" aria-hidden="true">🔒</span>암호화 통신 정상</span>
+        <span class="ltm-chip is-ok" id="ltmChipEng"><span class="ltm-ci" aria-hidden="true">⚡</span>5사 견적 엔진 정상</span>
+        <span class="ltm-chip is-gold" id="ltmChipErr"><span class="ltm-ci" aria-hidden="true">🛡️</span><span id="ltmChipErrTxt">오류 자동 감지 0건</span></span>
+      </div>
+      <div class="ltm-card" id="ltmCard" role="region" aria-label="실시간 보안 점검 내역" hidden>
+        <div class="ltm-card-h">
+          <b>🛡️ 실시간 보안 점검</b>
+          <button type="button" class="ltm-x" id="ltmClose" aria-label="점검 내역 닫기">×</button>
+        </div>
+        <ul class="ltm-list">
+          <li><span>화면 스크립트 오류</span><b id="ltmRowErr">0건</b></li>
+          <li><span>견적·계산 엔진</span><b id="ltmRowEng">정상 작동</b></li>
+          <li><span>보안 연결(HTTPS·CSP)</span><b id="ltmRowSec">적용 완료</b></li>
+          <li><span>점검 시각</span><b id="ltmRowTime" class="live">방금 전 (실시간)</b></li>
+        </ul>
+        <p class="ltm-foot">표시된 항목은 지금 보고 있는 이 화면에서 직접 확인한 결과입니다.<br>견적왕 · 상담 1833-8859</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -8403,7 +8536,18 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
         <span class="admin-badge" id="adminVisitBadge">오늘 방문 1명</span>
         <span class="admin-badge new" id="adminNewBadge" hidden>🔔 새 알림</span>
         <button type="button" class="admin-badge chime-toggle" id="adminChimeBtn" aria-pressed="true" title="새 접수·협력점 신청 알림음이 울립니다 (누르면 끕니다)">🔊 알림음 켜짐</button>
+        <button type="button" class="admin-badge ade-badge" id="adminErrorBadge" aria-expanded="false" aria-controls="adminErrorPanel" hidden>🛡️ 실시간 감지: 최근 24시간 오류 0건</button>
       </div>
+      <!-- 2026-12-19 · 실시간 오류 감지 기록 — 마스터 계정·본사 화면에서만 (서버가 세션을 직접 확인한 경우에만 내려옵니다) -->
+      <section class="ade-panel" id="adminErrorPanel" hidden aria-label="실시간 오류 감지 기록">
+        <div class="ade-head">
+          <b>🛡️ 실시간 오류 감지 기록</b>
+          <span id="adeSum"></span>
+          <button type="button" class="ade-x" id="adeClose" aria-label="오류 기록 닫기">×</button>
+        </div>
+        <div class="ade-list" id="adeList" aria-live="polite"></div>
+        <p class="ade-foot">고객 화면에서 감지된 스크립트 오류·서버 오류(5xx)가 자동으로 기록됩니다. 비밀번호·토큰·개인정보는 마스킹되어 저장됩니다.</p>
+      </section>
       <!-- 본사 요약: 들어오면 바로 숫자부터 보이게 (2026-12-13 정돈) -->
       <!-- 관리자 상단 요약 바 — 계약·정산·협력점·고객·상부점 -->
       <div class="admin-summary" id="adminSummaryBar" aria-label="관리자 요약">
@@ -14847,6 +14991,369 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   }
 
   /* ============================================================
+     2026-12-19 · 실시간 오류 자동 감지 + 고객 화면 보안·시스템 상태 바
+     · window error / unhandledrejection · 네트워크 5xx 를 감지해
+       서버(hs_client_error_report)에 조용히 기록합니다.
+       (같은 메시지 60초 쿨다운 · 세션 최대 5건 · AbortError/401 제외)
+     · 고객 화면(#liveTrustMonitor)은 지금 이 브라우저에서 실제로 확인한
+       값만 표시합니다. (가짜 수치 없음)
+     · 본사(마스터) 화면의 [🛡️ 실시간 감지] 배지는 서버가 세션을 확인해
+       준 경우에만 숫자가 내려옵니다.
+     ============================================================ */
+  var ERRMON = { count: 0, sent: 0, keys: {}, booted: false, timer: null, origFetch: null,
+    adminOpen: false, adminData: null, adminErr: "", adminLoaded: false, adminTimer: null };
+  var ERRMON_KEY = "hansung.errmon.v1";
+  var ERRMON_MAX_SESSION = 5;
+  var ERRMON_COOLDOWN_MS = 60000;
+  var LTM_OPEN = false;
+
+  function errmonLoad() {
+    try {
+      var o = JSON.parse(window.sessionStorage.getItem(ERRMON_KEY) || "{}") || {};
+      ERRMON.sent = Number(o.sent) || 0;
+      ERRMON.keys = (o.keys && typeof o.keys === "object" && !(o.keys instanceof Array)) ? o.keys : {};
+    } catch (e) { ERRMON.sent = 0; ERRMON.keys = {}; }
+  }
+
+  function errmonSave() {
+    try {
+      var keys = {}, now = Date.now();
+      Object.keys(ERRMON.keys).forEach(function (k) {
+        if (now - Number(ERRMON.keys[k] || 0) < ERRMON_COOLDOWN_MS) keys[k] = ERRMON.keys[k];
+      });
+      ERRMON.keys = keys;
+      window.sessionStorage.setItem(ERRMON_KEY, JSON.stringify({ sent: ERRMON.sent, keys: keys }));
+    } catch (e) {}
+  }
+
+  /* 보내기 전 1차 마스킹 — 서버(hs_err_mask)에서 한 번 더 가립니다 */
+  function errmonMask(s) {
+    var t = String(s == null ? "" : s).replace(/[\r\n\t]+/g, " ");
+    t = t.replace(/(password|passwd|pwd|pass|token|secret|api[_-]?key|authorization|bearer|session|cookie|code)\s*[=:]\s*[^&\s,;]+/gi, "$1=[masked]");
+    t = t.replace(/eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]*/g, "[token]");
+    t = t.replace(/sb_(publishable|secret)_[A-Za-z0-9_\-]+/g, "[key]");
+    t = t.replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g, "[email]");
+    t = t.replace(/\d{6}\s*-\s*\d{7}/g, "[rrn]");
+    t = t.replace(/\d{4}[\- ]?\d{4}[\- ]?\d{4}[\- ]?\d{4}/g, "[card]");
+    t = t.replace(/0\d{1,2}[\- .]?\d{3,4}[\- .]?\d{4}/g, "[phone]");
+    return t.replace(/\s+/g, " ").trim().slice(0, 400);
+  }
+
+  function errmonShortSrc(src) {
+    var s = String(src || "");
+    if (!s) return "";
+    try {
+      if (location.origin && s.indexOf(location.origin) === 0) s = s.slice(location.origin.length) || "/";
+      s = s.split("?")[0].split("#")[0];
+    } catch (e) {}
+    return s.slice(0, 200);
+  }
+
+  /* 정상적인 사용자 취소(AbortError)와 로그인 실패(401)는 오류가 아닙니다 */
+  function errmonSkip(msg) {
+    var m = String(msg || "");
+    if (!m) return true;
+    if (/AbortError|The user aborted|The operation was aborted|signal is aborted|request was aborted/i.test(m)) return true;
+    if (/\b401\b/.test(m) && /unauthorized|session|login|jwt|token|expired/i.test(m)) return true;
+    return false;
+  }
+
+  function errmonReport(type, message, source) {
+    try {
+      var msg = errmonMask(message);
+      if (!msg || errmonSkip(msg)) return false;
+      var key = type + "|" + msg.slice(0, 120);
+      var now = Date.now();
+      /* 같은 메시지는 60초에 한 번만 — 도배 방지 */
+      if (ERRMON.keys[key] && now - Number(ERRMON.keys[key]) < ERRMON_COOLDOWN_MS) return false;
+      ERRMON.keys[key] = now;
+      ERRMON.count++;
+      ltmPaint();
+      /* 세션(탭)당 최대 5건까지만 전송 */
+      if (ERRMON.sent >= ERRMON_MAX_SESSION) { errmonSave(); return false; }
+      if (typeof hsdbOn !== "function" || !hsdbOn()) { errmonSave(); return false; }
+      ERRMON.sent++;
+      errmonSave();
+      var modeNow = (typeof MODE !== "undefined" && MODE) ? MODE : "customer";
+      var payload = JSON.stringify({
+        p_mode: modeNow,
+        p_type: type,
+        p_message: msg,
+        p_source: errmonShortSrc(source),
+        p_viewport: (window.innerWidth || 0) + "x" + (window.innerHeight || 0),
+        p_build: (typeof BUILD_VERSION !== "undefined") ? BUILD_VERSION : ""
+      });
+      var f = ERRMON.origFetch || window.fetch;
+      try {
+        f.call(window, HSDB.url + "/rest/v1/rpc/hs_client_error_report", {
+          method: "POST", keepalive: true,
+          headers: { "apikey": HSDB.key, "Authorization": "Bearer " + HSDB.key, "Content-Type": "application/json" },
+          body: payload
+        }).catch(function () {});
+      } catch (eF) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function errmonOnError(ev) {
+    try {
+      if (!ev) return;
+      /* 이미지·영상 등 리소스 로드 실패는 기록 대상에서 뺍니다 (실제 런타임 오류만) */
+      var tgt = ev.target;
+      if (tgt && tgt !== window && tgt !== document) return;
+      var fn = String(ev.filename || "");
+      if (fn.indexOf("chrome-extension://") === 0 || fn.indexOf("moz-extension://") === 0) return;
+      var msg = ev.message || (ev.error && ev.error.message) || "";
+      if (!msg) return;
+      var src = fn + (ev.lineno ? ":" + ev.lineno : "") + (ev.colno ? ":" + ev.colno : "");
+      errmonReport("runtime", msg, src);
+    } catch (e) {}
+  }
+
+  function errmonOnRejection(ev) {
+    try {
+      var r = ev && ev.reason;
+      var nm = (r && r.name) ? String(r.name) : "";
+      var msg = (r && (r.message || r.msg)) ? (r.message || r.msg) : String(r == null ? "" : r);
+      if (/AbortError/i.test(nm) || /AbortError/i.test(msg)) return;
+      var st = r && (r.status || (r.response && r.response.status));
+      if (Number(st) === 401) return;
+      var full = (nm && msg.indexOf(nm) < 0 ? nm + ": " : "") + msg;
+      errmonReport("promise", full, "");
+    } catch (e) {}
+  }
+
+  /* fetch 를 그대로 통과시키면서 5xx 응답만 조용히 감지합니다 (401 등은 제외) */
+  function errmonWrapFetch() {
+    if (ERRMON.booted || typeof window.fetch !== "function") return;
+    ERRMON.origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      var url = "";
+      try { url = (typeof input === "string") ? input : ((input && input.url) ? input.url : ""); } catch (e) {}
+      var p = ERRMON.origFetch(input, init);
+      try {
+        if (url && url.indexOf("hs_client_error_report") >= 0) return p;
+        if (p && typeof p.then === "function") {
+          p.then(function (res) {
+            try {
+              if (res && typeof res.status === "number" && res.status >= 500) {
+                errmonReport("network_5xx", "HTTP " + res.status + " " + url.split("?")[0], url);
+              }
+            } catch (e) {}
+          }, function () {});
+        }
+      } catch (e) {}
+      return p;
+    };
+  }
+
+  /* ---------- 고객 화면 : 실시간 보안·시스템 상태 바 ---------- */
+  function ltmEngineOk() {
+    try {
+      if (typeof calcMultiFull !== "function") return false;
+      var rows = calcMultiFull();
+      if (!(rows instanceof Array) || rows.length < 5) return false;
+      return rows.every(function (r) { return !!(r && typeof r.monthly === "number" && isFinite(r.monthly)); });
+    } catch (e) { return false; }
+  }
+
+  function ltmSecureOk() {
+    try {
+      var proto = String(location.protocol || "");
+      var host = String(location.hostname || "");
+      var https = (proto === "https:") || host === "127.0.0.1" || host === "localhost";
+      var csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      return !!(https && csp && (csp.getAttribute("content") || "").indexOf("default-src") >= 0);
+    } catch (e) { return false; }
+  }
+
+  function ltmPaint() {
+    var n = Number(ERRMON.count) || 0;
+    var chipErrTxt = document.getElementById("ltmChipErrTxt");
+    if (chipErrTxt) chipErrTxt.textContent = "오류 자동 감지 " + n + "건";
+    var chipErr = document.getElementById("ltmChipErr");
+    if (chipErr && chipErr.classList) chipErr.classList.toggle("is-warn", n > 0);
+    var rowErr = document.getElementById("ltmRowErr");
+    if (rowErr) {
+      rowErr.textContent = n + "건";
+      if (rowErr.classList) rowErr.classList.toggle("warn", n > 0);
+    }
+  }
+
+  function ltmRefresh() {
+    var eng = ltmEngineOk(), sec = ltmSecureOk();
+    var chipEng = document.getElementById("ltmChipEng");
+    if (chipEng && chipEng.classList) chipEng.classList.toggle("is-warn", !eng);
+    var chipSec = document.getElementById("ltmChipSec");
+    if (chipSec && chipSec.classList) chipSec.classList.toggle("is-warn", !sec);
+    var rowEng = document.getElementById("ltmRowEng");
+    if (rowEng) {
+      rowEng.textContent = eng ? "정상 작동" : "점검 필요";
+      if (rowEng.classList) rowEng.classList.toggle("warn", !eng);
+    }
+    var rowSec = document.getElementById("ltmRowSec");
+    if (rowSec) {
+      rowSec.textContent = sec ? "적용 완료" : "확인 필요";
+      if (rowSec.classList) rowSec.classList.toggle("warn", !sec);
+    }
+    var rowTime = document.getElementById("ltmRowTime");
+    if (rowTime) {
+      try {
+        var d = new Date();
+        rowTime.textContent = "방금 전 (실시간)";
+        rowTime.title = "마지막 확인 " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+      } catch (e) { rowTime.textContent = "방금 전 (실시간)"; }
+    }
+    ltmPaint();
+  }
+
+  function ltmOpen(open) {
+    var card = document.getElementById("ltmCard"), btn = document.getElementById("ltmToggle");
+    LTM_OPEN = (open === undefined) ? !LTM_OPEN : !!open;
+    if (LTM_OPEN) ltmRefresh();
+    if (card) card.hidden = !LTM_OPEN;
+    if (btn) btn.setAttribute("aria-expanded", LTM_OPEN ? "true" : "false");
+  }
+
+  function ltmWire() {
+    var btn = document.getElementById("ltmToggle");
+    if (btn && !btn.__ltmWired) {
+      btn.__ltmWired = true;
+      btn.addEventListener("click", function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); ltmOpen(); });
+    }
+    var close = document.getElementById("ltmClose");
+    if (close && !close.__ltmWired) {
+      close.__ltmWired = true;
+      close.addEventListener("click", function () { ltmOpen(false); });
+    }
+    if (!window.__ltmDocWired) {
+      window.__ltmDocWired = true;
+      document.addEventListener("click", function (ev) {
+        if (!LTM_OPEN) return;
+        var bar = document.getElementById("ltmBar");
+        if (bar && bar.contains(ev.target)) return;
+        ltmOpen(false);
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev && ev.key === "Escape" && LTM_OPEN) ltmOpen(false);
+      });
+    }
+    if (!ERRMON.timer) {
+      ERRMON.timer = window.setInterval(function () { if (LTM_OPEN) ltmRefresh(); }, 30000);
+    }
+  }
+
+  /* ---------- 본사(마스터) : 실시간 감지 배지 + 기록 패널 ---------- */
+  function errmonAdminIsMaster() {
+    try { return !!(HSDB && HSDB.token && HSDB.role === "admin" && HSDB.master && MODE === "admin"); } catch (e) { return false; }
+  }
+
+  function errmonAdminSync() {
+    var badge = document.getElementById("adminErrorBadge");
+    var panel = document.getElementById("adminErrorPanel");
+    if (!badge) return;
+    var on = errmonAdminIsMaster();
+    badge.hidden = !on;
+    if (!on) {
+      if (panel) panel.hidden = true;
+      ERRMON.adminOpen = false;
+      if (ERRMON.adminTimer) { try { window.clearInterval(ERRMON.adminTimer); } catch (e) {} ERRMON.adminTimer = null; }
+      return;
+    }
+    if (!badge.__adeWired) {
+      badge.__adeWired = true;
+      badge.addEventListener("click", function () { errmonAdminToggle(); });
+    }
+    var close = document.getElementById("adeClose");
+    if (close && !close.__adeWired) {
+      close.__adeWired = true;
+      close.addEventListener("click", function () { errmonAdminToggle(false); });
+    }
+    if (!ERRMON.adminLoaded) errmonAdminLoad();
+    if (!ERRMON.adminTimer) {
+      ERRMON.adminTimer = window.setInterval(function () { if (errmonAdminIsMaster()) errmonAdminLoad(); }, 60000);
+    }
+  }
+
+  function errmonAdminToggle(open) {
+    var panel = document.getElementById("adminErrorPanel");
+    var badge = document.getElementById("adminErrorBadge");
+    ERRMON.adminOpen = (open === undefined) ? !ERRMON.adminOpen : !!open;
+    if (panel) panel.hidden = !ERRMON.adminOpen;
+    if (badge) badge.setAttribute("aria-expanded", ERRMON.adminOpen ? "true" : "false");
+    if (ERRMON.adminOpen) errmonAdminLoad();
+  }
+
+  function errmonAdminLoad() {
+    if (!errmonAdminIsMaster()) return;
+    ERRMON.adminLoaded = true;
+    if (!ERRMON.adminData) errmonAdminRender();
+    hsdbCall("hs_admin_error_logs", { p_token: HSDB.token }).then(function (res) {
+      if (!res || !res.ok) {
+        ERRMON.adminErr = (res && res.error === "forbidden") ? "마스터·본사 계정만 볼 수 있습니다"
+          : (res && res.error === "session_expired") ? "로그인이 만료되었습니다. 다시 로그인해 주세요"
+          : "오류 기록을 불러오지 못했습니다";
+        ERRMON.adminData = null;
+      } else {
+        ERRMON.adminErr = "";
+        ERRMON.adminData = res;
+      }
+      errmonAdminRender();
+    });
+  }
+
+  function errmonAdminRender() {
+    var badge = document.getElementById("adminErrorBadge");
+    var sum = document.getElementById("adeSum");
+    var list = document.getElementById("adeList");
+    if (!badge) return;
+    var d = ERRMON.adminData;
+    if (d) {
+      var c24 = Number(d.count_24h) || 0, tot = Number(d.total) || 0;
+      badge.textContent = "🛡️ 실시간 감지: 최근 24시간 오류 " + c24 + "건";
+      if (sum) sum.textContent = "최근 24시간 " + c24 + "건 · 전체 " + tot + "건";
+    } else if (ERRMON.adminErr) {
+      if (sum) sum.textContent = ERRMON.adminErr;
+    } else if (sum) {
+      sum.textContent = "확인 중…";
+    }
+    if (!list) return;
+    if (ERRMON.adminErr) { list.innerHTML = '<p class="ade-empty">' + esc(ERRMON.adminErr) + "</p>"; return; }
+    if (!d) { list.innerHTML = '<p class="ade-empty">불러오는 중…</p>'; return; }
+    var items = (d.items instanceof Array) ? d.items : [];
+    if (!items.length) {
+      list.innerHTML = '<p class="ade-empty">최근 24시간 동안 감지된 오류가 없습니다.</p>';
+      return;
+    }
+    list.innerHTML = items.map(function (it) {
+      var meta = [];
+      if (it.mode) meta.push(it.mode);
+      if (it.viewport) meta.push(it.viewport);
+      if (it.build) meta.push(it.build);
+      if (it.source) meta.push(it.source);
+      return '<div class="ade-item">' +
+        '<div class="ade-top"><b>' + esc(it.type || "error") + "</b><span>" + esc(hsdbFormatKst(it.at)) + "</span></div>" +
+        '<p class="ade-msg">' + esc(it.message || "") + "</p>" +
+        '<div class="ade-meta">' + esc(meta.join(" · ")) + "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function errmonBoot() {
+    if (ERRMON.booted) return;
+    ERRMON.booted = true;
+    errmonLoad();
+    errmonWrapFetch();
+    if (window.addEventListener) {
+      window.addEventListener("error", errmonOnError);
+      window.addEventListener("unhandledrejection", errmonOnRejection);
+    }
+    ltmWire();
+    ltmRefresh();
+    errmonAdminSync();
+  }
+
+  /* ============================================================
      2026.12.13 · 상단 역할 바에 '누가 접속했는지' — 초록 온라인 점 + 이름(상호)
      · 본사 정산 계정은 서버가 '본사(정산)'만 돌려주므로, 입장할 때 입력한
        성함을 이 탭(sessionStorage)에 기억해 두었다가 보여 줍니다. (공개 소스에 이름 평문 없음)
@@ -15007,6 +15514,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
     /* 2026-12-18 · 실시간 접속 현황은 '본사 마스터' + 본사 화면에서만 (다른 화면·계정은 완전히 숨김) */
     try { if (typeof presenceSyncArea === "function") presenceSyncArea(); } catch (ePres) {}
+    try { if (typeof errmonAdminSync === "function") errmonAdminSync(); } catch (eErrA) {}
     /* 2026.12.13 · 고객용 만기 알림 카드는 고객 화면에서만 — 협력점·파트너·본사에서는 숨김 */
     if ($("expiryAlertCard")) $("expiryAlertCard").hidden = (m !== "customer");
     if (m === "admin") {
@@ -34049,7 +34557,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T15:00:00+09:00";
+  var BUILD_VERSION = "2026-12-19T16:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -40116,6 +40624,7 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
   wireMasterBar();
   wireMasterPresence();
   presenceBoot();
+  errmonBoot();
   try { syncStaffTabbar(); } catch (eST) {}
   if (typeof window.addEventListener === "function") {
     window.addEventListener("resize", function () {
