@@ -6456,6 +6456,151 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:-.02em;box-shadow:0 12px 24px -14px rgba(229,70,26,.9)}
 .mn-call .ic{width:18px;height:18px}
 .mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
+
+/* ============================================================
+   2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #quote 바로 위)
+   · 숙박업소 / 매장·카페 / 사무실·기업 3종 아이소메트릭 배치도
+   · 번호 핀 클릭 → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 → 상품 담기
+   · 작업 모드(협력점·파트너·본사)에서는 main > section 규칙으로 숨겨집니다
+   ============================================================ */
+.iso-sec{padding:56px 0 8px}
+.iso-card{
+  --iso-ink:#0F172A;--iso-ink2:#334155;--iso-muted:#64748B;--iso-line:#E2E8F0;--iso-soft:#F1F5F9;
+  --iso-navy:#0B1220;--iso-orange:#FF5A2C;--iso-orange-d:#E5461A;--iso-orange-soft:#FFF1EA;
+  position:relative;overflow:hidden;
+  background:#fff;color:var(--iso-ink);
+  border:1px solid var(--iso-line);border-radius:24px;
+  padding:clamp(16px,3.4vw,34px);
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 56px -34px rgba(15,23,42,.32);
+}
+.iso-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(560px 240px at 100% 0%,rgba(255,90,44,.07),transparent 70%)}
+.iso-card > *{position:relative}
+.iso-card .sec-head{margin-bottom:16px;max-width:44em}
+.iso-card .sec-kicker{color:#C2410C}
+.iso-card .sec-title{color:var(--iso-ink)}
+.iso-card .sec-desc{color:#475569}
+.iso-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.iso-tab{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:48px;padding:8px 6px;border-radius:12px;
+  border:1px solid var(--iso-line);background:var(--iso-soft);color:#3B4A61;
+  font-size:clamp(12px,3.3vw,15px);font-weight:800;letter-spacing:-.02em;line-height:1.2;
+  cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.iso-tab:hover{border-color:#CBD5E1;background:#E9EEF5}
+.iso-tab[aria-selected="true"]{background:var(--iso-navy);border-color:var(--iso-navy);color:#fff;
+  box-shadow:0 10px 22px -14px rgba(11,18,32,.8)}
+.iso-tab .iso-tab-em{font-size:1.08em;line-height:1}
+.iso-stage{position:relative;border-radius:18px;overflow:hidden;background:#EEF1F6;border:1px solid var(--iso-line)}
+.iso-canvas{position:relative;width:100%;aspect-ratio:1344/756}
+.iso-img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.iso-pins{position:absolute;inset:0}
+.iso-pin{
+  position:absolute;z-index:4;width:30px;height:30px;padding:0;
+  transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:50%;
+  background:#fff;border:2.5px solid #FF5A2C;color:#FF5A2C;
+  font-family:var(--font-num);font-size:13px;font-weight:800;line-height:1;
+  box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 14px -4px rgba(15,23,42,.4);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.iso-pin::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.iso-pin:hover{z-index:4;transform:translate(-50%,-50%) scale(1.1)}
+.iso-pin.is-picked{background:#FFE1D4;border-color:#FFA98D;color:#C2410C}
+.iso-pin.is-sel{
+  z-index:5;background:#FF5A2C;border-color:#fff;color:#fff;
+  transform:translate(-50%,-50%) scale(1.24);
+  box-shadow:0 0 0 3px rgba(255,90,44,.35),0 10px 22px -6px rgba(229,70,26,.7);
+}
+.iso-pin.is-sel::after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid rgba(255,90,44,.5);animation:isoPinPulse 2s ease-out infinite;pointer-events:none;
+}
+@keyframes isoPinPulse{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.45);opacity:0}}
+.iso-pin-tick{display:none}
+.iso-float{
+  position:absolute;z-index:3;left:50%;top:50%;
+  transform:translate(-50%,calc(-100% - 24px));
+  padding:6px 12px;border-radius:999px;background:#0B1220;color:#fff;
+  font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;
+  max-width:78%;overflow:hidden;text-overflow:ellipsis;pointer-events:none;
+  box-shadow:0 10px 22px -12px rgba(2,6,23,.75);
+}
+.iso-float.is-below{transform:translate(-50%,24px)}
+.iso-float.is-right{transform:translate(24px,-50%)}
+.iso-float.is-left{transform:translate(calc(-100% - 24px),-50%)}
+.iso-detail{
+  margin-top:12px;padding:14px 16px;border-radius:16px;
+  background:#F8FAFC;border:1px solid var(--iso-line);
+}
+.iso-detail-idx{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  background:var(--iso-orange-soft);color:#C2410C;font-size:11px;font-weight:900;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.iso-detail-name{margin:8px 0 0;font-size:clamp(17px,4.4vw,20px);font-weight:800;letter-spacing:-.03em;color:var(--iso-ink);line-height:1.3}
+.iso-detail-desc{margin:5px 0 0;font-size:13px;font-weight:600;color:#475569;line-height:1.6;word-break:keep-all}
+.iso-detail-note{margin:5px 0 0;font-size:11.5px;font-weight:600;color:#64748B;line-height:1.5}
+.iso-detail-act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.iso-add{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 100%;
+  min-height:50px;padding:12px 16px;border-radius:13px;border:2px solid transparent;
+  background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;
+  font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;cursor:pointer;
+  box-shadow:0 12px 24px -14px rgba(229,70,26,.85);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .14s ease,background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.iso-add:active{transform:translateY(1px)}
+.iso-add[aria-pressed="true"]{background:#fff;border-color:#FFB69C;color:#C2410C;box-shadow:none}
+@media (min-width:640px){ .iso-add{flex:0 0 auto;min-width:230px} }
+.iso-basket{
+  display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;
+  margin-top:10px;padding:11px 14px;border-radius:14px;
+  background:#FFF6F2;border:1px solid #FFD5C4;
+}
+.iso-basket-title{font-size:13px;font-weight:900;color:#C2410C;white-space:nowrap}
+.iso-basket-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.iso-basket-empty{font-size:12.5px;font-weight:700;color:#9A6B58}
+.iso-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 4px 4px 11px;border-radius:999px;background:#fff;border:1px solid #FFCDB8;
+  font-size:12.5px;font-weight:800;color:#1E293B;line-height:1.3;max-width:100%;
+}
+.iso-chip button{
+  flex:0 0 auto;width:26px;height:26px;padding:0;border:0;border-radius:50%;
+  background:#FFE4D8;color:#C2410C;font-size:15px;font-weight:900;line-height:1;
+  display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.iso-chip button:hover{background:#FFCDB8}
+.iso-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media (min-width:640px){ .iso-actions{grid-template-columns:1fr 1fr} }
+.iso-actions .btn{width:100%;min-height:52px;border-radius:14px;font-size:15.5px;white-space:normal;text-align:center;line-height:1.25;padding:12px 14px}
+.iso-btn-calc{background:var(--iso-navy);color:#fff;box-shadow:0 12px 26px -16px rgba(11,18,32,.8)}
+.iso-btn-calc:hover{background:#182444}
+.iso-btn-consult{background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;box-shadow:0 12px 26px -14px rgba(229,70,26,.85)}
+.iso-btn-consult:hover{background:linear-gradient(135deg,#FF6A3A,#D9410F)}
+@media (max-width:520px){
+  .iso-sec{padding:40px 0 6px}
+  .iso-pin{width:20px;height:20px;font-size:10px;border-width:2px}
+  .iso-pin.is-sel{transform:translate(-50%,-50%) scale(1.2)}
+  .iso-pin-tick{width:12px;height:12px;font-size:7.5px;top:-5px;right:-5px}
+  .iso-float{font-size:10.5px;padding:5px 10px;transform:translate(-50%,calc(-100% - 16px))}
+  .iso-float.is-below{transform:translate(-50%,16px)}
+  .iso-float.is-right{transform:translate(18px,-50%)}
+  .iso-float.is-left{transform:translate(calc(-100% - 18px),-50%)}
+  /* 숙박업소 4번(객실 기가 와이파이)과 6번(객실 전화)은 좌표가 가까워 좁은 화면에서만
+     같은 객실 안에서 각각 위·아래로 5px만 살짝 벌립니다 (좌표 앵커는 그대로) */
+  #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="4"]{margin-top:-5px}
+  #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="6"]{margin-top:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .iso-pin.is-sel::after{animation:none}
+  .iso-pin,.iso-tab,.iso-add,.iso-chip button{transition:none}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -6911,6 +7056,54 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   </div>
 </section>
 
+
+<!-- ===== 2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #quote 바로 위) =====
+     · 숙박업소 / 매장·카페 / 사무실·기업 3종 실사 아이소메트릭 배치도의 번호 핀을 눌러 상품을 담음
+     · 담은 상품은 [담은 상품으로 요금 계산하기 →]로 계산기 탭·건물 유형을 맞춰 이동하고,
+       [담은 상품으로 바로 상담 예약]으로 상담 신청서 [상담 내용] 칸에 그대로 채워집니다
+     · 작업 모드(협력점·파트너·본사)에서는 main > section 규칙으로 자동 숨김 -->
+<section class="section iso-sec" id="isoShop" aria-labelledby="isoShopTitle">
+  <div class="wrap">
+    <div class="iso-card reveal" id="isoCard">
+      <div class="sec-head iso-head">
+        <p class="sec-kicker">3D 업종별 상품 담기</p>
+        <h2 class="sec-title" id="isoShopTitle">점을 눌러 보고, 필요한 상품만 담으세요</h2>
+        <p class="sec-desc">고른 상품이 아래 요금 계산기와 상담 신청서에 그대로 들어갑니다.</p>
+      </div>
+      <div class="iso-tabs" role="tablist" aria-label="업종 선택">
+        <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true">🏨</span>숙박업소</button>
+        <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏪</span>매장 · 카페</button>
+        <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true">🏢</span>사무실 · 기업</button>
+      </div>
+      <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabLodging">
+        <div class="iso-stage">
+          <div class="iso-canvas">
+            <img class="iso-img" id="isoImg" src="assets/3d-iso-lodging.png" alt="숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구" width="1344" height="756" decoding="async">
+            <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치 번호"></div>
+            <div class="iso-float" id="isoFloat" hidden></div>
+          </div>
+        </div>
+        <div class="iso-detail" id="isoDetail" aria-live="polite">
+          <p class="iso-detail-idx" id="isoDetailIdx">03 / 06 · 객실</p>
+          <h3 class="iso-detail-name" id="isoDetailName">객실 IPTV · OTT 셋톱</h3>
+          <p class="iso-detail-desc" id="isoDetailDesc">객실 TV를 인터넷 1회선당 TV 8대(1:8) 기준으로 연결하고 넷플릭스·유튜브 OTT를 봅니다.</p>
+          <p class="iso-detail-note">금액은 아래 요금 계산기에서 통신사별로 확인 · VAT 별도</p>
+          <div class="iso-detail-act">
+            <button type="button" class="iso-add" id="isoAddBtn" aria-pressed="true">✓ 담김 (제거)</button>
+          </div>
+        </div>
+        <div class="iso-basket" id="isoBasket">
+          <span class="iso-basket-title" id="isoBasketTitle">담은 상품 (1개)</span>
+          <div class="iso-basket-chips" id="isoBasketChips"></div>
+        </div>
+        <div class="iso-actions">
+          <button type="button" class="btn iso-btn-calc" id="isoCalcBtn">담은 상품으로 요금 계산하기 →</button>
+          <button type="button" class="btn iso-btn-consult" id="isoConsultBtn">담은 상품으로 바로 상담 예약</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
@@ -33071,7 +33264,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T09:00:00+09:00";
+  var BUILD_VERSION = "2026-12-19T09:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43558,6 +43751,340 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     } catch (e2) {}
   }
   setTimeout(run, 80);
+})();
+</script>
+<script>
+/* ============================================================
+   2026-12-19 · 3D 업종별 상품 담기 (고객 화면 섹션 동작)
+   · 3개 업종(숙박업소 / 매장·카페 / 사무실·기업) 배치도의 번호 핀 클릭
+     → 핀 강조(#FF5A2C) + 도면 위 라벨 + 상세 카드 갱신
+   · [+ {상품명} 담기] / [✓ 담김 (제거)] 토글 → 담은 상품 (N개) 칩 표시(개별 × 삭제)
+   · [담은 상품으로 요금 계산하기 →] : 업종에 맞는 계산기 탭·건물 유형으로 바꾸고 #quote로 스크롤
+   · [담은 상품으로 바로 상담 예약] : 기존 상담 예약 모달을 열며 업종·담은 상품을 [상담 내용] 칸에 채움
+   ============================================================ */
+(function () {
+  var root = document.getElementById("isoShop");
+  if (!root) return;
+
+  var IND = {
+    lodging: {
+      tab: "숙박업소",
+      img: "assets/3d-iso-lodging.png",
+      alt: "숙박업소 3D 설비 배치도 — 카운터·객실·복도·입구",
+      pins: [
+        { n: 1, x: 33, y: 52, zone: "카운터", label: "카운터 인터넷·전화", product: "카운터 인터넷·전화", desc: "프런트 카운터의 업무용 인터넷과 대표 전화를 함께 설치합니다." },
+        { n: 2, x: 43, y: 56, zone: "통신실", label: "통신 메인 장비함(L2)", product: "메인 L2 스위치·장비함", desc: "객실 회선을 한곳에서 나눠 주는 메인 L2 스위치와 통신 장비함입니다." },
+        { n: 3, x: 57, y: 30, zone: "객실", label: "객실 TV · OTT 셋톱", product: "객실 IPTV · OTT 셋톱", desc: "객실 TV를 인터넷 1회선당 TV 8대(1:8) 기준으로 연결하고 넷플릭스·유튜브 OTT를 봅니다." },
+        { n: 4, x: 65, y: 28, zone: "객실", label: "객실 기가 와이파이", product: "객실 기가 Wi-Fi", desc: "객실마다 기가 와이파이 공유기를 설치해 투숙객이 방에서 바로 접속합니다." },
+        { n: 5, x: 73, y: 36, zone: "복도·입구", label: "복도 · 입구 CCTV", product: "복도·입구 CCTV", desc: "복도와 출입구를 비추는 CCTV로 야간 출입과 외부인을 확인합니다." },
+        { n: 6, x: 63, y: 35, zone: "객실", label: "객실 전화", product: "객실 유선전화", desc: "객실에서 프런트로 바로 연결되는 유선전화입니다." }
+      ]
+    },
+    store: {
+      tab: "매장 · 카페",
+      img: "assets/3d-iso-store.png",
+      alt: "매장·카페 3D 설비 배치도 — 입구·카운터·홀",
+      pins: [
+        { n: 1, x: 29, y: 53, zone: "입구", label: "입구 · 매장 CCTV", product: "매장 방범 CCTV", desc: "입구와 매장 안을 비추는 방범 CCTV입니다. 비는 시간 침입·분실을 확인합니다." },
+        { n: 2, x: 39, y: 49, zone: "카운터", label: "카운터 인터넷 · 포스/단말기", product: "소호 인터넷 (포스·카드단말기)", desc: "포스기·카드단말기·배달앱을 한 회선으로 쓰는 매장용 소호 인터넷입니다." },
+        { n: 3, x: 45, y: 53, zone: "카운터", label: "매장 유선전화 · 070", product: "매장 전화 (유선·070)", desc: "대표 유선번호나 070 인터넷 전화로 예약·주문 전화를 받습니다." },
+        { n: 4, x: 54, y: 33, zone: "매장 홀", label: "매장 TV · 메뉴보드", product: "매장 IPTV", desc: "홀 TV를 메뉴보드와 매장 방송으로 활용합니다." },
+        { n: 5, x: 52, y: 15, zone: "홀·좌석", label: "손님용 기가 와이파이", product: "매장 기가 Wi-Fi (결제망 분리)", desc: "손님용 와이파이를 결제·포스망과 분리해 안전하게 제공합니다." }
+      ]
+    },
+    office: {
+      tab: "사무실 · 기업",
+      img: "assets/3d-iso-office.png",
+      alt: "사무실·기업 3D 설비 배치도 — 서버실·사무실·회의실",
+      pins: [
+        { n: 1, x: 35, y: 32, zone: "서버실", label: "서버·메인 L2 장비함", product: "기업용 오피스넷 (L2·고정IP)", desc: "서버와 임직원 PC를 묶는 기업용 오피스넷입니다. 고정IP와 L2 스위치를 함께 설계합니다." },
+        { n: 2, x: 49, y: 57, zone: "사무실", label: "임직원 PC · 사내 랜공사", product: "구내 랜공사 · PC 다회선", desc: "책상마다 랜포트를 배선하고 PC·프린터를 사내 네트워크로 연결합니다." },
+        { n: 3, x: 57, y: 60, zone: "사무실", label: "기업전화 · 키폰 · 녹취", product: "기업전화 · 키폰 · 통화녹취", desc: "대표번호 키폰과 통화 녹취를 구성해 업무 전화를 받습니다." },
+        { n: 4, x: 73, y: 29, zone: "회의실·사무실", label: "회의실 · 사무실 와이파이", product: "업소용 Wi-Fi AP", desc: "회의실과 사무실 천장에 업소용 AP를 달아 끊김 없는 와이파이를 채웁니다." },
+        { n: 5, x: 79, y: 33, zone: "회의실", label: "회의실 TV · 화상회의", product: "회의실 IPTV", desc: "회의실 TV로 화상회의와 화면 공유를 진행합니다." }
+      ]
+    }
+  };
+
+  /* 기본 선택(핀)과 기본 담김 상품: 숙박=객실 IPTV(3), 매장=소호 인터넷(2), 사무실=기업용 오피스넷(1) */
+  var state = {
+    ind: "lodging",
+    sel: { lodging: 3, store: 2, office: 1 },
+    picked: { lodging: [3], store: [2], office: [1] }
+  };
+
+  var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-iso-ind]"));
+  var img = document.getElementById("isoImg");
+  var pinsBox = document.getElementById("isoPins");
+  var floatEl = document.getElementById("isoFloat");
+  var detailIdx = document.getElementById("isoDetailIdx");
+  var detailName = document.getElementById("isoDetailName");
+  var detailDesc = document.getElementById("isoDetailDesc");
+  var addBtn = document.getElementById("isoAddBtn");
+  var basketTitle = document.getElementById("isoBasketTitle");
+  var basketChips = document.getElementById("isoBasketChips");
+  var calcBtn = document.getElementById("isoCalcBtn");
+  var consultBtn = document.getElementById("isoConsultBtn");
+  var panel = document.getElementById("isoPanel");
+
+  function cur() { return IND[state.ind]; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function pinByN(n) {
+    var pins = cur().pins;
+    for (var i = 0; i < pins.length; i++) if (pins[i].n === n) return pins[i];
+    return null;
+  }
+  function pickedList() { return state.picked[state.ind]; }
+  function isPicked(n) { return pickedList().indexOf(n) >= 0; }
+  function pickedPins() {
+    var pins = cur().pins, arr = [];
+    for (var i = 0; i < pins.length; i++) if (isPicked(pins[i].n)) arr.push(pins[i]);
+    return arr;
+  }
+
+  function buildPins() {
+    var pins = cur().pins, sel = state.sel[state.ind], html = "";
+    pins.forEach(function (p) {
+      var on = p.n === sel;
+      html += '<button type="button" class="iso-pin' + (on ? " is-sel" : "") + (isPicked(p.n) ? " is-picked" : "") + '"' +
+        ' data-iso-pin="' + p.n + '" style="left:' + p.x + '%;top:' + p.y + '%"' +
+        ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + p.n + '번 ' + escHtml(p.label) + '">' +
+        '<span aria-hidden="true">' + p.n + '</span></button>';
+    });
+    pinsBox.innerHTML = html;
+  }
+
+  function syncPins() {
+    var sel = state.sel[state.ind];
+    Array.prototype.forEach.call(pinsBox.querySelectorAll("[data-iso-pin]"), function (b) {
+      var n = Number(b.getAttribute("data-iso-pin"));
+      var on = n === sel;
+      b.classList.toggle("is-sel", on);
+      b.classList.toggle("is-picked", isPicked(n));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* 도면 위 작은 라벨 — 다른 번호 핀을 가리지 않는 자리를 골라 놓습니다
+     (위 → 아래 → 오른쪽 → 왼쪽 순서로 확인하고, 네 자리 모두 걸리면 위에 그대로 둔다) */
+  function syncFloat() {
+    var p = pinByN(state.sel[state.ind]);
+    if (!p) { floatEl.hidden = true; return; }
+    floatEl.hidden = false;
+    floatEl.textContent = p.label;
+    floatEl.setAttribute("data-iso-for", String(p.n));
+    floatEl.style.left = p.x + "%";
+    floatEl.style.top = p.y + "%";
+    floatEl.classList.remove("is-below", "is-right", "is-left");
+    placeFloat();
+  }
+
+  function rectHit(a, b, pad) {
+    var q = pad || 0;
+    return !(a.right + q < b.left || a.left - q > b.right || a.bottom + q < b.top || a.top - q > b.bottom);
+  }
+
+  function placeFloat() {
+    var stage = root.querySelector(".iso-stage");
+    if (!stage) return;
+    var sb = stage.getBoundingClientRect();
+    var others = Array.prototype.filter.call(pinsBox.querySelectorAll("[data-iso-pin]"), function (b) {
+      return Number(b.getAttribute("data-iso-pin")) !== state.sel[state.ind];
+    });
+    var cands = ["", "is-below", "is-right", "is-left"];
+    var chosen = "";
+    for (var i = 0; i < cands.length; i++) {
+      floatEl.classList.remove("is-below", "is-right", "is-left");
+      if (cands[i]) floatEl.classList.add(cands[i]);
+      var lb = floatEl.getBoundingClientRect();
+      var inStage = lb.top >= sb.top - 1 && lb.bottom <= sb.bottom + 1 && lb.left >= sb.left - 1 && lb.right <= sb.right + 1;
+      var hit = !inStage;
+      if (!hit) {
+        for (var j = 0; j < others.length; j++) {
+          if (rectHit(lb, others[j].getBoundingClientRect(), 3)) { hit = true; break; }
+        }
+      }
+      if (!hit) { chosen = cands[i]; break; }
+    }
+    floatEl.classList.remove("is-below", "is-right", "is-left");
+    if (chosen) floatEl.classList.add(chosen);
+  }
+
+  function syncDetail() {
+    var pins = cur().pins;
+    var p = pinByN(state.sel[state.ind]);
+    if (!p) return;
+    detailIdx.textContent = pad2(p.n) + " / " + pad2(pins.length) + " · " + p.zone;
+    detailName.textContent = p.product;
+    detailDesc.textContent = p.desc;
+    var on = isPicked(p.n);
+    addBtn.textContent = on ? "✓ 담김 (제거)" : "+ " + p.product + " 담기";
+    addBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function syncBasket() {
+    var arr = pickedPins();
+    basketTitle.textContent = "담은 상품 (" + arr.length + "개)";
+    if (!arr.length) {
+      basketChips.innerHTML = '<span class="iso-basket-empty">아직 담은 상품이 없습니다 · 배치도의 번호 점을 눌러 상품을 담아 보세요.</span>';
+      return;
+    }
+    var html = "";
+    arr.forEach(function (p) {
+      html += '<span class="iso-chip" data-iso-chip="' + p.n + '">' + escHtml(p.product) +
+        '<button type="button" data-iso-remove="' + p.n + '" aria-label="' + escHtml(p.product) + ' 빼기">×</button></span>';
+    });
+    basketChips.innerHTML = html;
+  }
+
+  function selectPin(n) {
+    if (!pinByN(n)) return;
+    state.sel[state.ind] = n;
+    syncPins();
+    syncFloat();
+    syncDetail();
+  }
+
+  function setPicked(n, on) {
+    if (!pinByN(n)) return;
+    var list = pickedList();
+    var i = list.indexOf(n);
+    if (on && i < 0) list.push(n);
+    if (!on && i >= 0) list.splice(i, 1);
+    list.sort(function (a, b) { return a - b; });
+    syncPins();
+    syncDetail();
+    syncBasket();
+  }
+
+  function renderIndustry() {
+    var d = cur();
+    var activeId = "";
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-iso-ind") === state.ind;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on) activeId = t.id;
+    });
+    if (panel && activeId) panel.setAttribute("aria-labelledby", activeId);
+    root.setAttribute("data-iso-ind", state.ind);
+    img.src = d.img;
+    img.alt = d.alt;
+    buildPins();
+    syncFloat();
+    syncDetail();
+    syncBasket();
+  }
+
+  function setIndustry(key) {
+    if (!IND[key] || state.ind === key) return;
+    state.ind = key;
+    renderIndustry();
+  }
+
+  function clickEl(el) { if (el && typeof el.click === "function") { try { el.click(); } catch (e) {} } }
+
+  /* [담은 상품으로 요금 계산하기 →] — 업종에 맞는 계산기 탭/건물 유형으로 바꾸고 #quote로 부드럽게 스크롤 */
+  function goCalc() {
+    var ind = state.ind;
+    if (ind === "lodging") {
+      clickEl(document.getElementById("tabMulti"));
+      var stay = document.querySelector('[data-type="stay"]');
+      if (stay && stay.getAttribute("aria-pressed") !== "true") clickEl(stay);
+    } else {
+      clickEl(document.getElementById("tabSoho"));
+      var ver = ind === "office" ? "office" : "soho";
+      var vb = document.querySelector('[data-soho-ver="' + ver + '"]');
+      if (vb && vb.getAttribute("aria-pressed") !== "true") clickEl(vb);
+    }
+    var q = document.getElementById("quote");
+    if (q && q.scrollIntoView) {
+      setTimeout(function () {
+        try { q.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        catch (e) { q.scrollIntoView(); }
+      }, 60);
+    }
+  }
+
+  /* [담은 상품으로 바로 상담 예약] — 기존 상담 예약 모달에 업종과 담은 상품 목록을 [상담 내용] 칸에 채워 엽니다 */
+  function goConsult() {
+    var api = window.__hansung;
+    if (!api || typeof api.openConsult !== "function") return;
+    var d = cur();
+    var names = pickedPins().map(function (p) { return p.product; });
+    var text = "3D 미리보기 · " + d.tab + " / 담은 상품 " + names.length + "개" + (names.length ? " · " + names.join(", ") : "");
+    text = text.slice(0, 280);
+    try {
+      if (typeof api.setConsultNote === "function") api.setConsultNote(text);
+      api.openConsult();
+      /* openConsult가 계산기 기준으로 주제를 다시 잡으므로 업종 주제를 마지막에 넣습니다 */
+      if (typeof api.setConsultTopic === "function") api.setConsultTopic(state.ind === "lodging" ? "stay" : "soho");
+    } catch (e) {}
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { setIndustry(t.getAttribute("data-iso-ind")); });
+    t.addEventListener("keydown", function (e) {
+      var dir = e.key === "ArrowRight" ? 1 : (e.key === "ArrowLeft" ? -1 : 0);
+      if (!dir) return;
+      e.preventDefault();
+      var nt = tabs[(i + dir + tabs.length) % tabs.length];
+      try { nt.focus(); } catch (eF) {}
+      setIndustry(nt.getAttribute("data-iso-ind"));
+    });
+  });
+
+  pinsBox.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-iso-pin]") : null;
+    if (!b) return;
+    selectPin(Number(b.getAttribute("data-iso-pin")));
+  });
+
+  addBtn.addEventListener("click", function () {
+    var n = state.sel[state.ind];
+    setPicked(n, !isPicked(n));
+  });
+
+  basketChips.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-iso-remove]") : null;
+    if (!b) return;
+    setPicked(Number(b.getAttribute("data-iso-remove")), false);
+  });
+
+  calcBtn.addEventListener("click", goCalc);
+  consultBtn.addEventListener("click", goConsult);
+
+  renderIndustry();
+
+  /* 화면 폭이 바뀌면(폰 회전·창 크기) 도면 위 라벨 자리를 다시 잡습니다 */
+  var rzT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(rzT);
+    rzT = setTimeout(function () { if (!floatEl.hidden) placeFloat(); }, 160);
+  });
+
+  /* 다른 업종 배치도는 페이지가 다 뜬 뒤 미리 받아 둡니다 (탭 전환이 바로 되도록) */
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      Object.keys(IND).forEach(function (k) {
+        if (k === state.ind) return;
+        var im = new Image();
+        im.src = IND[k].img;
+      });
+    }, 1500);
+  });
+
+  /* 검증·디버그용 읽기 전용 상태 */
+  window.__isoShop = {
+    state: function () {
+      return { ind: state.ind, sel: state.sel[state.ind], picked: state.picked[state.ind].slice() };
+    },
+    goCalc: goCalc,
+    goConsult: goConsult
+  };
 })();
 </script>
 </body>
