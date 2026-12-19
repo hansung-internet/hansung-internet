@@ -6597,6 +6597,12 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
   #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="4"]{margin-top:-5px}
   #isoShop[data-iso-ind="lodging"] .iso-pin[data-iso-pin="6"]{margin-top:5px}
 }
+/* 좁은 폰(380px 이하) — 업종 탭 이름이 잘리지 않게 아이콘은 위·이름은 아래로 */
+@media (max-width:380px){
+  .iso-tabs{gap:6px}
+  .iso-tab{flex-direction:column;gap:2px;min-height:54px;padding:6px 4px;font-size:11px;letter-spacing:-.03em}
+  .iso-tab .iso-tab-em{font-size:13px}
+}
 @media (prefers-reduced-motion:reduce){
   .iso-pin.is-sel::after{animation:none}
   .iso-pin,.iso-tab,.iso-add,.iso-chip button{transition:none}
@@ -33264,7 +33270,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-19T09:30:00+09:00";
+  var BUILD_VERSION = "2026-12-19T09:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
