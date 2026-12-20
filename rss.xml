@@ -7,6 +7,13 @@
   <language>ko</language>
   <atom:link href="https://18338859.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>창원 의원·치과 인터넷·창원 병원 랜공사 — 상남동·중앙동·팔용동·마산합포·진해 의원·치과·한의원 소호 인터넷·EMR/PACS·환자 와이파이 망 분리와 구내 랜공사</title>
+    <link>https://18338859.co.kr/tips/2026-12-20-1520-changwon-clinic-dental-soho-internet-cabling.html</link>
+    <guid>https://18338859.co.kr/tips/2026-12-20-1520-changwon-clinic-dental-soho-internet-cabling.html</guid>
+    <pubDate>Sun, 20 Dec 2026 15:20:00 +0900</pubDate>
+    <description>창원 의원·치과·한의원 소호·오피스넷 인터넷 가이드. 성산구 상남동·중앙동, 의창구 팔용동, 마산합포구, 진해구 권역의 의원·치과·한의원 소규모 병의원 인터넷과 창원 통계(의원·치과의원·한의원 영업 중 1,231곳, 의창·성산 의료기관 642곳, 마산합포·회원 488곳, 상남동 치과 49곳, 진해구 200~201곳)를 정리한다. 진료실 수·장비별 소호 100M·500M·1G와 오피스넷 선택, CBCT(수십~수백 MB)·CT(50~500MB)·MRI(100MB~1GB) 영상 업로드 대역폭 산정(하루 20건 4GB→8시간 평균 약 1.1Mbps, 하루 100건 100GB→약 28Mbps), EMR·차트·건강보험심사평가원 요양기관업무포털(biz.hira.or.kr)·HIRA e-Form/e-Image·심사자료 업로더 청구, 접수대 카드단말기·키오스크·원내 070 전화와 결제안심(LTE 백업, 전환 30~40초, 결제 단말 최대 3대, EMR·PACS·환자 와이파이·CCTV는 미지원) 범위, VLAN 6개 망 분리(EMR·PACS·원무·결제·CCTV·환자 와이파이·의료기기)와 QoS, 개인정보의 안전성 확보조치 기준(외부 접속 안전 인증, 접속기록 1년·민감정보 2년, 대규모 처리자 망 차단)·의료법 제23조 전자의무기록 기준·개인정보위 의료분야 개선권고, 소호 일반·안심보상·결제안심·SK 사장님안심·오피스넷 유동·고정IP 선택과 2026년 12월 20일 기준 요금(부가세 포함·3년: 500M LG U+ 일반 33,000·안심보상 36,300·결제안심 36,300원, KT 일반 34,100·결제안심 36,300원, SK 일반 35,200·사장님안심 38,500원), 설치비(36,300/36,000/36,300원), 500M 36개월 총액(1,224,300~1,422,300원), 오피스넷 유동IP 30,800/44,000/49,500원, 500M 고정IP 구성 LG U+ 99,000·KT/SK 93,500원, 070 전화 요금을 비교한다. 구내 랜공사(배선 포설·단자함·L2/PoE 스위치·천장 Wi-Fi 6 AP·몰딩)·개통 당일 시험 10항목·계약 전 체크리스트 12항목, 의원 통신관리·24시간 A/S·전 통신사 소호·기업 인터넷 개통 원스톱(1833-8859).</description>
+  </item>
+  <item>
     <title>대구 애견미용실 인터넷·대구 매장 인터넷 — 범어·황금·만촌·상인·월성·동성로 상가 인터넷 CCTV·결제·망 분리와 구내 랜공사</title>
     <link>https://18338859.co.kr/tips/2026-12-20-1240-daegu-pet-grooming-shop-soho-cctv-internet.html</link>
     <guid>https://18338859.co.kr/tips/2026-12-20-1240-daegu-pet-grooming-shop-soho-cctv-internet.html</guid>
