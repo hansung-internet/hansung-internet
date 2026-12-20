@@ -37226,7 +37226,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T14:15:00+09:00";
+  var BUILD_VERSION = "2026-12-21T04:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -43300,12 +43300,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     b.textContent = PROMO_SOUND_ON ? "🔇 소리 끄기" : "🔊 소리 켜기";
   }
 
+  /* play()가 돌려주는 Promise의 거절(코덱 미지원·소스 로드 실패·자동재생 차단·오프라인 미니앱 등)은
+     반드시 받아서 삼킵니다 — 처리하지 않으면 unhandledrejection(NotSupportedError)으로 오류 감시에 잡힙니다. */
+  function promoPlaySafe(v) {
+    if (!v || typeof v.play !== "function") return;
+    try {
+      var r = v.play();
+      if (r && typeof r.catch === "function") r.catch(function () {});
+    } catch (e) {}
+  }
+
   function togglePromoSound() {
     PROMO_SOUND_ON = !PROMO_SOUND_ON;
     var v = $("promoVideo");
     if (v) {
       v.muted = !PROMO_SOUND_ON;
-      if (typeof v.play === "function") { try { v.play(); } catch (e) {} }
+      promoPlaySafe(v);
     }
     syncPromoSound();
     return PROMO_SOUND_ON;
@@ -43344,7 +43354,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                 }
               } else if (promoAutoPaused && !promoEnded && v.paused) {
                 promoAutoPaused = false;
-                try { v.play(); } catch (e) {}
+                promoPlaySafe(v);
               }
             }
           }, { threshold: 0.15 });
@@ -43368,7 +43378,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           PROMO_REMOTE_TRIED = true;
           v.setAttribute("src", PROMO_REMOTE);
           if (typeof v.load === "function") { try { v.load(); } catch (e) {} }
-          if (typeof v.play === "function") { try { v.play(); } catch (e) {} }
+          promoPlaySafe(v);
           return;
         }
         var sec = $("promo");
