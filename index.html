@@ -2386,13 +2386,10 @@ body.work-sales.staff-view-lead #recruitCardStaff,
 body.work-sales.staff-view-ledger #myContractCard,
 body.work-sales.staff-view-ledger #staffDocCard,
 body.work-sales.staff-view-ledger #recruitCardStaff{display:none!important}
-/* ②③④ 화면 — 계산기·인기조합은 숨김 */
+/* ②③④ 화면 — 계산기·보조바는 숨김 */
 body.work-sales.staff-view-lead #calcShell,
 body.work-sales.staff-view-ledger #calcShell,
 body.work-sales.staff-view-docs #calcShell,
-body.work-sales.staff-view-lead #presetStrip,
-body.work-sales.staff-view-ledger #presetStrip,
-body.work-sales.staff-view-docs #presetStrip,
 body.work-sales.staff-view-lead #easyAssistBar,
 body.work-sales.staff-view-ledger #easyAssistBar,
 body.work-sales.staff-view-docs #easyAssistBar{display:none!important}
@@ -2686,6 +2683,8 @@ body.work-sales #leadList{
 .qd-service p{margin:0}
 .qd-service p.h{font-weight:800;letter-spacing:.02em}
 .qd-line{margin:7px 0 0;font-size:9.7px;letter-spacing:-.03em;line-height:1.5}
+/* 2026-12-20 · LG 견적서 — 4K4(4K) 할인 안내 문구 삭제 후 서비스 안내 박스를 전체 폭으로 넓혀 아래 문구와 균형을 맞춥니다 */
+.qd-sheet[data-kind="multi"][data-theme="lg"] .qd-service{width:100%}
 .qd-ott{margin:6px 0 0;background:#FDE6D3;padding:5px 8px;font-size:9.6px;line-height:1.45;letter-spacing:-.03em}
 .qd-warn{margin:6px 0 0;color:#DC2626;font-size:9.5px;line-height:1.55;letter-spacing:-.03em}
 .qd-notes{margin:7px 0 0;font-size:9.5px;line-height:1.62;letter-spacing:-.03em}
@@ -2771,6 +2770,7 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-items tfoot td.tot{font-size:12.6px}
   #quotePrintSheet .qd-items tfoot td.tnote{font-size:10.8px}
   #quotePrintSheet .qd-service{margin-top:12px;padding:10px 13px 11px;width:74%;font-size:11.8px;line-height:1.82}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="lg"] .qd-service{width:100%}
   #quotePrintSheet .qd-line{margin:12px 0 0;font-size:11.8px;line-height:1.66}
   #quotePrintSheet .qd-ott{margin:12px 0 0;padding:9px 11px;font-size:11.6px;line-height:1.6}
   #quotePrintSheet .qd-warn{margin:12px 0 0;font-size:11.4px;line-height:1.66}
@@ -3702,8 +3702,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .preset[aria-pressed="true"] .preset-ico{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.28)}
 .preset[aria-pressed="true"] small{color:rgba(255,255,255,.84)}
 .preset[aria-pressed="true"] .preset-go{color:rgba(255,255,255,.8)}
-.preset-hint{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin:2px 2px 0 0;font-size:10.8px;font-weight:700;color:#94A3B8;letter-spacing:-.01em}
-.preset-hint b{font-weight:900;color:#FF5A2C}
 @media (min-width:640px){
   .preset{flex-basis:calc((100% - 22px)/2.35)}
   .preset b{font-size:14px}
@@ -3722,7 +3720,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .preset small{color:#94A3B8}
   .preset-go{color:#475569}
   .preset-arrow{background:#182540;border-color:#2A3A55;color:#E2E8F0}
-  .preset-hint{color:#7C8AA5}
   .preset[aria-pressed="true"]{background:linear-gradient(135deg,#FF6B3D,#FF4D1A);color:#fff}
 }
 
@@ -3812,7 +3809,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .preset-ico{width:34px;height:34px;border-radius:11px;font-size:17px}
   .preset b{font-size:13px}
   .preset small{font-size:10px}
-  .preset-hint{font-size:10px}
 }
 
 @media (prefers-color-scheme: dark){
@@ -4754,7 +4750,11 @@ body.is-work-mode #adminPanel,body.is-work-mode #staffArea{box-shadow:inset 0 3p
 @media (prefers-color-scheme: light){
   body.is-work-mode #quote{background:linear-gradient(180deg,#DFE5EE 0%,#EDF1F6 16%,#F8FAFC 42%)}
 }
-body.work-admin #calcShell,body.work-admin #presetStrip,body.work-admin #easyAssistBar{display:none !important}
+/* 2026-12-20 · 인기 조합(#presetStrip)은 고객 화면 전용 — 협력점·파트너·본사(직영 견적 포함) 화면에서는 완전히 숨김 */
+body.is-work-mode #presetStrip,
+body.work-sales #presetStrip,body.work-agency #presetStrip,body.work-admin #presetStrip,
+body[data-mode="sales"] #presetStrip,body[data-mode="agency"] #presetStrip,body[data-mode="admin"] #presetStrip{display:none !important}
+body.work-admin #calcShell,body.work-admin #easyAssistBar{display:none !important}
 body.is-work-mode .mode-bar{box-shadow:0 10px 24px -20px rgba(2,6,23,.9)}
 body.is-work-mode .footer{margin-top:0}
 body.is-work-mode .f-legal{max-width:760px}
@@ -4763,7 +4763,6 @@ body.is-work-mode .visit-pill,
 body.is-work-mode .easy-toggle{display:none !important}
 body.is-work-mode #quote > .wrap{display:flex;flex-direction:column}
 body.work-sales #staffArea{order:2;margin-top:0}
-body.is-work-mode #presetStrip{order:3;margin-top:14px}
 body.is-work-mode #calcShell{order:4;margin-top:14px}
 body.work-admin #adminPanel{order:2;margin:18px auto 40px;max-width:1180px;padding:12px 16px 0;display:block !important}
 body.work-admin #staffArea{display:none !important}
@@ -6559,7 +6558,6 @@ body.master-on #modeBar{display:none !important}
 
 /* 본사 직영 견적 작성 모드 — 본사 보드 대신 계산기를 그 자리에 보여 줍니다 */
 body.work-admin.admin-quote #adminPanel{display:none !important}
-body.work-admin.admin-quote #presetStrip,
 body.work-admin.admin-quote #calcShell{display:block !important}
 body.work-admin.admin-quote #quote{padding-top:8px}
 
@@ -6967,53 +6965,6 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-call .ic{width:18px;height:18px}
 .mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
 
-/* ============================================================
-   2026-12-20 · 월별 실시간 정책 공지 바 (고객 화면 전용 · #quote 계산기 상단)
-   · 오로라 네이비 × 골드 · 슬림 1줄 · 무거운 애니메이션/backdrop-filter 없음
-   · 클릭하면 최근 반영 내역 3줄만 펼쳐지는 토글 · 협력점·파트너·본사 화면에서는 숨김
-   ============================================================ */
-.policy-bar{
-  margin:0 0 16px;border-radius:14px;overflow:hidden;
-  background:linear-gradient(135deg,#081226 0%,#101B38 52%,#1B1930 100%);
-  border:1px solid rgba(245,197,107,.42);
-  box-shadow:0 16px 34px -24px rgba(8,18,38,.75),inset 0 1px 0 rgba(255,255,255,.08);
-}
-body.is-work-mode .policy-bar,
-body[data-mode]:not([data-mode="customer"]) .policy-bar{display:none !important}
-.policy-bar-btn{
-  display:flex;align-items:center;gap:9px;width:100%;padding:10px 14px;
-  background:none;border:0;color:#F4F7FC;font-family:inherit;text-align:left;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.policy-bar-btn:hover{background:rgba(255,255,255,.04)}
-.policy-bar-btn:focus-visible{outline:2px solid #F5C56B;outline-offset:-2px;border-radius:14px}
-.pb-ic{flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;
-  background:linear-gradient(135deg,rgba(245,197,107,.24),rgba(255,90,44,.16));
-  border:1px solid rgba(245,197,107,.45);font-size:14px;line-height:1}
-.pb-tx{flex:1 1 auto;min-width:0;font-size:13.2px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#E8EEF9;word-break:keep-all}
-.pb-tx b{font-family:var(--font-num);font-weight:800;color:#F5C56B;letter-spacing:-.01em;margin-right:4px}
-.pb-tx .pb-sep{color:rgba(245,197,107,.7);margin:0 3px}
-.pb-more{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;
-  border:1px solid rgba(245,197,107,.4);background:rgba(245,197,107,.1);color:#F7DFAE;
-  font-size:11.5px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
-.pb-more i{font-style:normal;display:inline-block;transition:transform .16s ease}
-.policy-bar-btn[aria-expanded="true"] .pb-more i{transform:rotate(180deg)}
-.policy-bar-panel{padding:0 14px 12px 51px;border-top:1px solid rgba(245,197,107,.18)}
-.policy-bar-panel ul{display:grid;gap:7px;margin:10px 0 0}
-.policy-bar-panel li{display:flex;align-items:flex-start;gap:8px;font-size:12.4px;font-weight:600;line-height:1.55;color:#CFDAEA;letter-spacing:-.01em;word-break:keep-all}
-.policy-bar-panel li b{flex:0 0 auto;font-family:var(--font-num);font-size:11px;font-weight:800;color:#1A1408;
-  background:linear-gradient(135deg,#FCE3AE,#F5C56B 55%,#E2AC4A);padding:2px 6px;border-radius:6px;margin-top:1px}
-.policy-bar-panel .pb-note{margin-top:8px;font-size:11px;font-weight:600;color:#8E9DB8;line-height:1.5}
-@media (max-width:639px){
-  .policy-bar{margin-bottom:12px;border-radius:12px}
-  .policy-bar-btn{padding:9px 11px;gap:8px}
-  .pb-ic{width:26px;height:26px;font-size:13px}
-  .pb-tx{font-size:12.4px;line-height:1.45}
-  .pb-more{padding:4px 7px;font-size:10.8px}
-  .policy-bar-panel{padding:0 11px 10px 45px}
-  .policy-bar-panel li{font-size:11.8px}
-}
-@media (prefers-reduced-motion:reduce){.pb-more i{transition:none}}
 /* 2026-12-20 · #faq 52선 페이지 링크 카드 (고객 화면 전용 — #faq 는 작업 모드에서 숨김) */
 .faq-more{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;
   background:linear-gradient(135deg,#0B1220 0%,#16213A 58%,#241A22 100%);
@@ -8560,24 +8511,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         </div>
       </div>
     </section>
-    <!-- 2026-12-20 · 월별 실시간 정책 공지 바 — 고객 화면 계산기(#quote) 상단 전용
-         · 클릭(버튼)하면 최근 반영 내역 3줄만 펼쳐지는 토글 · 협력점·파트너·본사 화면에서는 숨김 -->
-    <aside class="policy-bar" id="policyBar" aria-label="이달의 정책 반영 안내">
-      <button type="button" class="policy-bar-btn" id="policyBarToggle" aria-expanded="false" aria-controls="policyBarPanel">
-        <span class="pb-ic" aria-hidden="true">📢</span>
-        <span class="pb-tx"><b>2026.12</b> 통신 5사 정책 반영 완료<span class="pb-sep" aria-hidden="true">·</span>SK 소호·KT 셋톱 최신 기준 적용</span>
-        <span class="pb-more">최근 반영 내역 <i aria-hidden="true">▾</i></span>
-      </button>
-      <div class="policy-bar-panel" id="policyBarPanel" hidden>
-        <ul>
-          <li><b>12.20</b><span>SK 소상공인 든든 인터넷 일반가 최신화 — 100M 24,200원 · 500M 35,200원 · 1G 40,700원 (VAT 포함)</span></li>
-          <li><b>12.20</b><span>KT 다회선 셋톱 공식명 '지니TV 셋톱박스 UHD' 적용 · SK 다회선 셋톱 UHD·Smart 3 최신 기준</span></li>
-          <li><b>12.19</b><span>통신 5사 공식 상품명·채널 수 반영 · 다회선 인터넷 500M·1G 기준 정리</span></li>
-        </ul>
-        <p class="pb-note">모든 금액은 요금 계산기와 같은 단가표 기준입니다. 항목 단가는 VAT 별도, 최종 합계는 VAT 별도·포함을 함께 표시합니다.</p>
-      </div>
-    </aside>
-
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
@@ -8593,7 +8526,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <!-- 2026-12-19 · 큰글씨 토글(#easyModeToggle) 제거 후 표시될 수 없던 #easyAssistBar 숨김 블록 정리 (JS 는 null 가드로 무동작) -->
 
     <span id="calculator" aria-hidden="true"></span>
-    <!-- 2026-12-19 · 자주 비교하는 인기 조합 — 가로 스와이프 슬라이드 (모바일·PC 공통)
+    <!-- 2026-12-19 · 자주 비교하는 인기 조합 — 가로 스와이프 슬라이드 (고객 화면 전용 · 협력점·파트너·본사에서는 숨김)
          · scroll-snap + overflow-x:auto, 스크롤바 숨김. ‹/› 버튼은 scrollBy만 호출(스크롤 이벤트 리스너 없음 = 렉 0)
          · 카드(data-preset-key)를 누르면 기존처럼 계산기에 조건이 바로 입력됩니다 -->
     <div class="preset-strip" id="presetStrip">
@@ -8635,7 +8568,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <i class="preset-go" aria-hidden="true">›</i>
           </button>
         </div>
-        <p class="preset-hint" id="presetHint" aria-hidden="true"><span>옆으로 넘겨 보세요</span> <b>→</b></p>
       </div>
     </div>
 
@@ -10234,7 +10166,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점·파트너</b>를 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
       <!-- 2026-12-20 · 정산 기준(위탁계약서·통신사별 정산 규율 확인값)·5단계 등급·실시간 정산 보드 강조 칩 (금액·수수료 숫자 없음) -->
       <div class="pj-perks" role="list" aria-label="협력점 정산 기준·등급 우대">
-        <span class="pj-perk" role="listitem"><b>🗓️ 통신사별 정산 기준</b> <span class="pj-perk-sub">LG U+ 개통 완료 기준 익주 금요일 · KT 개통 익월 20일 · SK 익월 말일</span></span>
+        <span class="pj-perk" role="listitem"><b>🗓️ 통신사별 정산 기준</b> <span class="pj-perk-sub">LG U+ 개통 완료 기준 익주 금요일 · KT·SK 개통 익월 말</span></span>
         <span class="pj-perk" role="listitem"><b>🏅 5단계 등급(브론즈~다이아)</b> <span class="pj-perk-sub">등급·업체별 우대 단가 · 본사 특별 시책 우선</span></span>
         <span class="pj-perk" role="listitem"><b>📊 실시간 정산 보드</b> <span class="pj-perk-sub">개통 7단계 20초 동기화 · 정산 현황 한눈에</span></span>
       </div>
@@ -10818,10 +10750,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      · 2026-12-19 고급 리디자인 — 딥 네이비 × 주황(#FF5A2C)·골드(#F5C56B), 도면 위 작은 위치 점,
        상품 선택 카드 리스트(+ 담기 / ✓ 담김), 하단 고정 액션 바(선택 N개 · 요금 계산하기 → · 바로 상담 예약)
      · 상단 메뉴(PC) · 모바일 ☰ 메뉴 드로어의 [3D 상품 담기]로만 열립니다 (협력점·파트너·본사 모드에서는 메뉴·창 모두 숨김)
-     · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) — 사무실 6번 = 사무실 팩스 (복합기)
+     · 4개 업종(매장·카페 / 원룸·고시원 / 숙박업소 / 사무실·기업) — 사무실 6번 = 사무실 팩스 (복합기)
      · 도면의 점을 눌러도, 아래(PC는 오른쪽) 리스트의 상품 행을 눌러도 선택·담기 토글이 되고 서로 연동됩니다
      · [요금 계산하기 →] → 창을 닫고 #quote 계산기로 / [바로 상담 예약] → 창을 닫고 상담 예약 창으로
-     · 기본 탭은 원룸·고시원(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다 -->
+     · 기본 탭은 매장·카페(첫 번째)이고, 상품 이름·설명은 고객이 바로 알아듣는 쉬운 말로 적습니다 -->
 <div class="modal iso-modal" id="isoShop" hidden aria-labelledby="isoShopTitle">
   <div class="modal-back" data-iso-close></div>
   <div class="modal-card iso-card" id="isoCard" role="dialog" aria-modal="true" aria-labelledby="isoShopTitle">
@@ -10832,16 +10764,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <p class="sec-desc">고른 상품이 상담 신청서에 그대로 들어갑니다.</p>
     </div>
     <div class="iso-tabs" role="tablist" aria-label="업종 선택">
-      <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M5.8 9.8V19.4h12.4V9.8"/><path d="M9.8 19.4v-4.9h4.4v4.9"/></svg></span>원룸 · 고시원</button>
+      <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="true" aria-controls="isoPanel"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.4 5.5 4.4h13L20 9.4"/><path d="M5 9.4V19.6h14V9.4"/><path d="M9.4 19.6v-5.4h5.2v5.4"/></svg></span>매장 · 카페</button>
+      <button type="button" role="tab" class="iso-tab" id="isoTabOneroom" data-iso-ind="oneroom" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 11.3 12 4.4l8.4 6.9"/><path d="M5.8 9.8V19.4h12.4V9.8"/><path d="M9.8 19.4v-4.9h4.4v4.9"/></svg></span>원룸 · 고시원</button>
       <button type="button" role="tab" class="iso-tab" id="isoTabLodging" data-iso-ind="lodging" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 18.6V8.6"/><path d="M3.2 15h17.6v3.6"/><path d="M20.8 15v-3.1a2.5 2.5 0 0 0-2.5-2.5H9.4V15"/><circle cx="6.6" cy="11.7" r="1.15"/></svg></span>숙박업소</button>
-      <button type="button" role="tab" class="iso-tab" id="isoTabStore" data-iso-ind="store" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.4 5.5 4.4h13L20 9.4"/><path d="M5 9.4V19.6h14V9.4"/><path d="M9.4 19.6v-5.4h5.2v5.4"/></svg></span>매장 · 카페</button>
       <button type="button" role="tab" class="iso-tab" id="isoTabOffice" data-iso-ind="office" aria-selected="false" aria-controls="isoPanel" tabindex="-1"><span class="iso-tab-em" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19.8V4.6h9v15.2"/><path d="M14 9.6h5v10.2"/><path d="M8 8.2h3M8 11.6h3M8 15h3"/><path d="M3.6 19.8h16.8"/></svg></span>사무실 · 기업</button>
     </div>
-    <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabOneroom">
+    <div class="iso-panel" id="isoPanel" role="tabpanel" aria-labelledby="isoTabStore">
       <div class="iso-stagewrap">
         <div class="iso-stage">
           <div class="iso-canvas">
-            <img class="iso-img" id="isoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/3d-iso-oneroom.webp" alt="원룸·고시원 3D 설비 배치도 — 현관·관리실·복도·원룸" width="1154" height="669" loading="lazy" decoding="async">
+            <img class="iso-img" id="isoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/3d-iso-store.webp" alt="매장·카페 3D 설비 배치도 — 입구·카운터·홀" width="886" height="662" loading="lazy" decoding="async">
             <div class="iso-pins" id="isoPins" role="group" aria-label="배치도 설비 위치"></div>
             <div class="iso-float" id="isoFloat" hidden></div>
           </div>
@@ -11040,9 +10972,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <h2 id="qpTitle">견적서 미리보기</h2>
     <p class="modal-desc">지금 계산하신 조건으로 만든 견적서입니다. 담당자·고객명·지원금은 필요하면 고쳐서 인쇄할 수 있습니다. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
     <div class="qp-controls">
-      <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="비우면 견적왕 전담 상담팀"></label>
-      <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="비우면 대표번호 1833-8859"></label>
-      <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객 귀하"></label>
+      <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="이름을 입력하세요"></label>
+      <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="연락처를 입력하세요"></label>
+      <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객님 귀하"></label>
       <label class="lead-field" id="qpSupportPerField" hidden><span>호실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
       <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
       <p class="qp-support-calc wide" id="qpSupportCalc" hidden></p>
@@ -12862,7 +12794,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       kt: {
         cash: 1570000, voucher: 140000, base: 15, commission: 250000,
         commissionNote: "",
-        payout: "3.3% 공제 또는 계산서 발행 후 개통 익월 20일 입금 · 상품권 140,000원 별도",
+        payout: "3.3% 공제 또는 계산서 발행 후 개통 익월 말 입금 · 상품권 140,000원 별도",
         install: "1회성 설치비 213,400원 고객부담 (15실 기준)",
         note: "500M·라이트·HD 셋탑 3년 약정. 20실 이상은 공동청약 10% 할인(추가단말 7,200→6,480원, 셋탑 3,000→2,700원).",
         prepay: [1100, 2200, 3300, 4400],
@@ -21511,7 +21443,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function qpCustomerName() {
     if ($("leadCustomerName") && $("leadCustomerName").value.trim()) return $("leadCustomerName").value.trim();
-    return "고객 귀하";
+    return "고객님 귀하";
   }
 
   function qpIssuedAt() {
@@ -22023,7 +21955,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var lineText = isPartner ? "전국 설치 · 전 통신사 맞춤 상담" : "전국 다회선 · 소호 · 기업 전문 상담";
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
-        '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객 귀하") + "</b> 貴中</td></tr>" +
+        '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객님 귀하") + "</b> 貴中</td></tr>" +
         '<tr><th>참 조</th><td>' + esc(refText) + "</td></tr>" +
         '<tr><th>빌 링</th><td>사용 익월 요금청구서 발행</td></tr>' +
         '<tr class="amt"><th>공급가액/월 (VAT 별도)</th><td class="r">' + esc(amtS) + "</td></tr>" +
@@ -22150,8 +22082,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var installTxt = (model.install === 0 || model.install == null)
       ? "공사비, 설치비 무상"
       : "1회성 설치비 " + won(model.install) + " 발생 (VAT 포함)";
-    var termLine = "☞ 3년 약정 시 WIFI, " + (doc && doc.biz ? "4K" : "4K4") +
-      " STB 개통 전 할인 적용 (개통 후 가입시 대 당 월 " + fmt(num(doc && doc.biz ? (CONFIG.multi.lgBiz || {}).stb4k : CONFIG.multi.lg.stb)) + "원 VAT 별도 / 약정 별도)";
+    /* 2026-12-20 · LG 견적서 — 4K4(4K) STB 임대료 별도 안내 문구 삭제 (4K4 임대료는 이제 요금에 포함되어 추가됨) */
+    var termLine = "";
     var dcsLine = (model && model.dcs && model.dcs.on)
       ? "<p>☞ ☎ 통화 녹취용 교환기(DCS) " + esc(model.dcs.tier) + " " + esc(fmt(num(model.dcs.supply))) + "원 (VAT 별도) / " + esc(fmt(num(model.dcs.vat))) + "원 (VAT 포함) · 일시불 · 위 월 요금과 별도</p>"
       : "";
@@ -22165,7 +22097,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         dcsLine +
         "<p>☞ 고객 지원금(사은품): " + esc(supportTxt) + " / 1회성 / 일시불 / 미공제 / " + esc(brand.short) + " 전산 개통 완료 기준 익주 금요일 입금 · " + esc(brand.short) + " 직접 지급</p>" +
       "</div>" +
-      '<p class="qd-line">' + esc(termLine) + "</p>" +
+      (termLine ? '<p class="qd-line">' + esc(termLine) + "</p>" : "") +
       (key === "sk" ? qpSkNotesHtml() : "") +
       '<p class="qd-ott">★ 넷플릭스, 디즈니 등 모든 계정은 별도 가입 또는 ' + (qpMultiIsBiz(doc, model) ? "투숙객(이용자)" : "사용자(세입자)") + ' 본인 계정으로 로그인 후 시청 가능합니다.</p>' +
       '<p class="qd-warn">** 3년 약정 이내 해지 시 공사비, 설치비, 할인 반환금 등 위약금 발생 (정상 사용일 수 또는 정상 요금 납부 기준)<br>' +
@@ -22382,7 +22314,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       issuer: (MODE === "sales" && ACTIVE_REP) ? "partner" : "hq",
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
       repPhone: ($("qpRepPhone") && qpFormatPhone($("qpRepPhone").value)) || "",
-      customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객 귀하",
+      customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객님 귀하",
       support: Math.max(0, Math.round(moneyNum($("qpSupport") ? $("qpSupport").value : 0))),
       supportPerUnit: (rooms > 1 && $("qpSupportPerUnit"))
         ? Math.max(0, Math.round(moneyNum($("qpSupportPerUnit").value)))
@@ -36887,7 +36819,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T08:35:45+09:00";
+  var BUILD_VERSION = "2026-12-20T09:02:48+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -47436,7 +47368,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 <script>
 /* ============================================================
    2026-12-19 · 3D 업종별 상품 담기 (고객 화면 전용 · #isoShop 모달 · 고급 리디자인)
-   · 4개 업종(원룸·고시원 / 숙박업소 / 매장·카페 / 사무실·기업) 배치도 + 상품 선택 카드 리스트
+   · 4개 업종(매장·카페 / 원룸·고시원 / 숙박업소 / 사무실·기업) 배치도 + 상품 선택 카드 리스트
    · 도면 위 작은 위치 점(코랄 = 미담김 · 골드 = 담김) 클릭 = 그 상품을 선택하고 담기/해제 토글
    · 상품 카드 행 클릭 = 같은 동작, 행에 호버/포커스하면 도면 위 해당 점이 밝게 반응
    · 선택된 점 1개만 은은한 펄스 링 + 도면 위 다크 플로팅 라벨로 위치를 보여 줍니다
@@ -47520,7 +47452,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* 기본 선택(점 강조)과 기본 담김 상품: 원룸=원룸 방별 TV(4), 숙박=객실 TV(3), 매장=포스·결제용 인터넷(2), 사무실=사무실 메인 인터넷(1) */
   var state = {
-    ind: "oneroom",
+    ind: "store",
     sel: { oneroom: 4, lodging: 3, store: 2, office: 1 },
     picked: { oneroom: [4], lodging: [3], store: [2], office: [1] },
     hot: null
@@ -48410,32 +48342,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     hideToday: hideToday,
     DEFAULT_POPUP: DEFAULT_POPUP,
     DEFAULT_PROMO: DEFAULT_PROMO
-  };
-})();
-</script>
-
-<script>
-/* ============================================================
-   2026-12-20 · 월별 정책 공지 바 토글 — 고객 화면 계산기(#quote) 상단
-   · 버튼을 누르면 최근 반영 내역 3줄만 펼쳐지고, 다시 누르면 접힙니다 (가벼운 토글 · 애니메이션 없음)
-   ============================================================ */
-(function () {
-  var btn = document.getElementById("policyBarToggle");
-  var panel = document.getElementById("policyBarPanel");
-  if (!btn || !panel) return;
-  function sync() {
-    var open = btn.getAttribute("aria-expanded") === "true";
-    panel.hidden = !open;
-  }
-  btn.addEventListener("click", function () {
-    btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
-    sync();
-  });
-  sync();
-  window.__policyBar = {
-    toggle: function () { btn.click(); },
-    isOpen: function () { return btn.getAttribute("aria-expanded") === "true" && !panel.hidden; },
-    items: function () { return Array.prototype.map.call(panel.querySelectorAll("li"), function (li) { return li.textContent.trim(); }); }
   };
 })();
 </script>
