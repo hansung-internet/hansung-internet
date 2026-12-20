@@ -3650,7 +3650,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- 인기 견적 프리셋 — 렉 없는 가로 스와이프 슬라이드 (모바일·PC 공통) ----------
    2026-12-19 · overflow-x:auto + scroll-snap-type:x mandatory. 스크롤바 숨김, backdrop-filter·무한 애니메이션 없음.
-   JS는 ‹/› 클릭 시 scrollBy만 호출하고 scroll 이벤트 리스너는 두지 않습니다(강제 리플로우 0). */
+   JS는 ‹/› 클릭과 3.7초 자동 슬라이드(2026-12-20) 때만 scrollBy/scrollTo(smooth)를 호출하고 scroll 이벤트 리스너는 두지 않습니다(강제 리플로우 0). */
 #calculator{display:block;scroll-margin-top:88px}
 .preset-strip{
   display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 14px;padding:15px 18px 11px;border-radius:18px;
@@ -16763,6 +16763,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { setTimeout(hsSyncHeadVar, 60); } catch (eHH2) {}
     /* 2026-12-19 · 화면에 들어올 때 서버의 본사 공통 수수료·요금표를 다시 확인합니다 (4초 안 중복 호출은 생략) */
     try { hsSyncConfigFromServer(); } catch (eCfgMode) {}
+    /* 2026-12-20 · 인기 조합 자동 슬라이드는 고객 화면에서만 — 화면을 옮기면 바로 멈추거나 다시 시작 */
+    try { if (typeof window.__presetAutoSync === "function") window.__presetAutoSync(); } catch (ePresetAuto) {}
   }
 
   /* ---------- 역할별 업무 대시보드 머리말 ---------- */
@@ -19953,24 +19955,143 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   /* 2026-12-19 · 인기 조합 가로 슬라이드 ‹/› 버튼 — 클릭 때만 카드 한 장 폭만큼 scrollBy(smooth).
-     scroll 이벤트 리스너를 두지 않으므로 스크롤 중 계산·리플로우가 전혀 없습니다. */
+     scroll 이벤트 리스너를 두지 않으므로 스크롤 중 계산·리플로우가 전혀 없습니다.
+     2026-12-20 · 자동 슬라이드(wirePresetAutoSlide) 연결 — "당연히 렉 안생기게해줘" */
   function wirePresetSlider() {
     var row = $("presetRow");
     if (!row) return;
-    function step(dir) {
+    function stepPx() {
       var card = row.querySelector(".preset");
       var gap = 10;
       try { gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 10; } catch (e) {}
-      var stepPx = card ? (card.getBoundingClientRect().width + gap) : Math.round(row.clientWidth * 0.8);
-      if (!(stepPx > 0)) stepPx = Math.max(160, Math.round(row.clientWidth * 0.8));
+      var px = card ? (card.getBoundingClientRect().width + gap) : Math.round(row.clientWidth * 0.8);
+      if (!(px > 0)) px = Math.max(160, Math.round(row.clientWidth * 0.8));
+      return px;
+    }
+    function step(dir) {
+      var px = stepPx();
       if (typeof row.scrollBy === "function") {
-        try { row.scrollBy({ left: dir * stepPx, behavior: "smooth" }); return; } catch (e) {}
+        try { row.scrollBy({ left: dir * px, behavior: "smooth" }); return; } catch (e) {}
       }
-      row.scrollLeft += dir * stepPx;
+      row.scrollLeft += dir * px;
     }
     var prev = $("presetPrev"), next = $("presetNext");
     if (prev) prev.addEventListener("click", function () { step(-1); });
     if (next) next.addEventListener("click", function () { step(1); });
+    wirePresetAutoSlide(row, stepPx);
+  }
+
+  /* 2026-12-20 이한성 · 인기 조합(#presetStrip) 자동 슬라이드 — 렉 방지 최우선.
+     · 3.7초마다 카드 한 장 폭만큼 scrollBy/scrollTo(smooth), 끝에 닿으면 첫 카드로 부드럽게 복귀.
+     · scroll 리스너 없음 · backdrop-filter 없음 · 타이머 1개가 3.7초에 한 번 도는 게 전부입니다.
+     · #presetStrip 이 화면 밖(IntersectionObserver)이거나 탭 숨김(document.hidden), 마우스가 올라와 있거나
+       손가락으로 만지는 중(touchstart/pointerdown)이면 멈춤. 손을 뗀 뒤 5.5초 뒤 재개.
+     · 스크롤 중(html.is-scrolling)에는 건너뛰고 0.7초 뒤 다시 확인. 고객 모드에서만 동작. */
+  function wirePresetAutoSlide(row, stepPx) {
+    var strip = $("presetStrip");
+    if (!strip) return;
+    var INTERVAL = 3700, RESUME_DELAY = 5500, SCROLL_RETRY = 700;
+    var timer = 0, resumeTimer = 0;
+    var inView = true, hovering = false, touching = false;
+
+    function isCustomer() {
+      return !!(document.body && document.body.getAttribute("data-mode") === "customer");
+    }
+    function canRun() {
+      return inView && !document.hidden && !hovering && !touching && isCustomer();
+    }
+    function stop() {
+      if (timer) { clearTimeout(timer); timer = 0; }
+    }
+    function schedule(delay) {
+      stop();
+      if (!canRun()) return;
+      timer = setTimeout(tick, (delay == null) ? INTERVAL : delay);
+    }
+    function advance() {
+      var max = row.scrollWidth - row.clientWidth;
+      if (!(max > 4)) return;
+      if (row.scrollLeft >= max - 4) {
+        if (typeof row.scrollTo === "function") {
+          try { row.scrollTo({ left: 0, behavior: "smooth" }); return; } catch (e) {}
+        }
+        row.scrollLeft = 0;
+        return;
+      }
+      var px = stepPx();
+      if (typeof row.scrollBy === "function") {
+        try { row.scrollBy({ left: px, behavior: "smooth" }); return; } catch (e) {}
+      }
+      row.scrollLeft += px;
+    }
+    function tick() {
+      timer = 0;
+      if (!canRun()) return;
+      if (document.documentElement && document.documentElement.classList &&
+          document.documentElement.classList.contains("is-scrolling")) {
+        timer = setTimeout(tick, SCROLL_RETRY);
+        return;
+      }
+      advance();
+      timer = setTimeout(tick, INTERVAL);
+    }
+    function releaseSoon() {
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { resumeTimer = 0; schedule(0); }, RESUME_DELAY);
+    }
+    function hoveringDevice() {
+      try { return !!(window.matchMedia && window.matchMedia("(hover: hover)").matches); } catch (e) { return false; }
+    }
+
+    if ("IntersectionObserver" in window) {
+      try {
+        var io = new IntersectionObserver(function (entries) {
+          var vis = false;
+          entries.forEach(function (en) { if (en.target === strip) vis = !!en.isIntersecting; });
+          if (vis === inView) return;
+          inView = vis;
+          if (inView) schedule(INTERVAL); else stop();
+        }, { threshold: 0.15 });
+        io.observe(strip);
+      } catch (eIO) {}
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else schedule(INTERVAL);
+    });
+    strip.addEventListener("mouseenter", function () { if (!hoveringDevice()) return; hovering = true; stop(); });
+    strip.addEventListener("mouseleave", function () { if (!hovering) return; hovering = false; schedule(INTERVAL); });
+    strip.addEventListener("touchstart", function () {
+      touching = true;
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = 0; }
+      stop();
+    }, { passive: true });
+    strip.addEventListener("touchend", function () { touching = false; releaseSoon(); }, { passive: true });
+    strip.addEventListener("touchcancel", function () { touching = false; releaseSoon(); }, { passive: true });
+    strip.addEventListener("pointerdown", function (e) {
+      if (e && e.pointerType === "mouse") { if (hoveringDevice()) hovering = true; stop(); return; }
+      touching = true;
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = 0; }
+      stop();
+    }, { passive: true });
+    strip.addEventListener("pointerup", function (e) {
+      if (e && e.pointerType === "mouse") return;
+      touching = false; releaseSoon();
+    }, { passive: true });
+    strip.addEventListener("pointercancel", function (e) {
+      if (e && e.pointerType === "mouse") return;
+      touching = false; releaseSoon();
+    }, { passive: true });
+
+    /* setMode 에서 모드가 바뀔 때 바로 멈추거나 다시 시작 */
+    window.__presetAutoSync = function () { if (canRun()) schedule(INTERVAL); else stop(); };
+    /* 내부 점검용 상태 */
+    window.__presetAutoState = function () {
+      return { running: !!timer, inView: inView, hovering: hovering, touching: touching,
+        hidden: !!document.hidden, mode: document.body.getAttribute("data-mode"),
+        scrollLeft: row.scrollLeft, max: row.scrollWidth - row.clientWidth };
+    };
+    try { if (window.__hansung) window.__hansung.presetAuto = window.__presetAutoState; } catch (ePA) {}
+    window.__presetAutoSync();
   }
 
   /* ============================================================
@@ -36868,7 +36989,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T11:29:00+09:00";
+  var BUILD_VERSION = "2026-12-20T13:22:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
