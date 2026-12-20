@@ -1984,6 +1984,9 @@ body.modal-open{overflow:hidden}
 [data-carrier="kt"]{--c:var(--kt);--c-soft:var(--kt-soft);--c-line:var(--kt-line);--c-bright:#5AB0EB;--c-ink:#0369A1}
 [data-carrier="sky"]{--c:#7C3AED;--c-soft:#F2ECFF;--c-line:#DDD0FA;--c-bright:#A78BFA;--c-ink:#5B21B6}
 [data-carrier="hello"]{--c:#0F766E;--c-soft:#E6F5F2;--c-line:#BBE7DF;--c-bright:#2DD4BF;--c-ink:#115E59}
+/* 2026-12-20 · 스카이라이프·헬로비전 협력점 참고 패널(xcard 안 포함)도 통신사 색을 맞춥니다 */
+[data-sales="sky"]{--c:#7C3AED;--c-soft:#F2ECFF;--c-line:#DDD0FA;--c-ink:#5B21B6}
+[data-sales="hello"]{--c:#0F766E;--c-soft:#E6F5F2;--c-line:#BBE7DF;--c-ink:#115E59}
 @media (prefers-color-scheme: dark){
   [data-carrier="lg"]{--c-ink:#FF5CAE}
   [data-carrier="sk"]{--c-ink:#FF934D}
@@ -5888,6 +5891,23 @@ body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margi
   background:rgba(255,255,255,.06);border:1px solid rgba(201,154,62,.30);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
+/* 2026-12-20 · 오늘의 시장 흐름 슬림 1줄 (고객 모드 전용 · 애니메이션·backdrop-filter 없음) */
+.pref-market-pill{
+  position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+  margin:0 0 10px;padding:7px 11px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(201,154,62,.17),rgba(255,255,255,.05) 62%,rgba(255,255,255,.02));
+  border:1px solid rgba(201,154,62,.30);
+  font-size:11.4px;line-height:1.5;letter-spacing:-.02em;color:rgba(243,230,190,.94);
+}
+.pref-market-pill[hidden]{display:none!important}
+body:not([data-mode="customer"]) .pref-market-pill{display:none!important}
+.pmp-tag{
+  flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
+  font-size:9.6px;font-weight:900;letter-spacing:-.01em;color:#1B1305;
+  background:linear-gradient(180deg,#FDE68A,#C99A3E);white-space:nowrap;
+}
+.pmp-text{flex:1 1 0;min-width:0;font-weight:800;color:#F4E9CB}
+.pmp-at{font-weight:800;color:rgba(226,232,240,.66);white-space:nowrap}
 
 /* ---------- 곡선 그래프 ---------- */
 .pref-chart{position:relative;z-index:1;margin-top:2px;padding:6px 0 0;border-radius:16px}
@@ -6033,6 +6053,9 @@ body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margi
   .pref-price b{font-size:14.8px}
   .pref-mini{font-size:9px}
   .pref-consult{font-size:9.6px;padding:6px 8px}
+  .pref-market-pill{font-size:10.8px;gap:3px 6px;padding:6px 9px}
+  .pmp-tag{font-size:9.2px;padding:2px 6px}
+  .pmp-at{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
   .pref-line,.pref-line-glow,.pref-area,.pref-dot,.pref-halo,.pref-spark,.pref-shimmer,.pref-glow,.pref-live i{animation:none !important}
@@ -8419,13 +8442,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <h2 class="sec-title">실시간 고객 설치 선호도</h2>
         <p class="sec-desc">
           설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
-          통신사별 <b>지원금 순위(1·2·3위)</b>에 고객 견적 조회(선호도)·실제 접수·개통완료를 합산해 <b>총 종합 순위</b>를 매기고,
+          통신사별 <b>지원금 순위(1·2·3위)</b>에 고객 견적 조회(선호도)·실제 접수·개통완료·<b>시장 흐름(통신사별 공시·프로모션 추이)</b>을 합산해 <b>총 종합 순위</b>를 매기고,
           30분마다 다시 계산합니다. 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 합계(VAT 포함)이며, 항목 금액은 VAT 별도입니다.
         </p>
       </div>
       <div class="pref-top">
         <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
         <span class="pref-note" id="prefAggNote">3사 비교 · VAT 별도·포함 표기 · 30분 집계</span>
+      </div>
+      <div class="pref-market-pill" id="prefMarketPill" role="note" aria-label="오늘의 시장 흐름">
+        <span class="pmp-tag">오늘의 시장 흐름</span>
+        <span class="pmp-text"><span id="prefMarketSummary">12월 3주 사은품 동결 구간 · 다회선 LG U+ 우위 · SK 소호 요금 최신화</span> <span class="pmp-at">· <span id="prefMarketAt">2026-12-20 09:38 기준</span></span></span>
       </div>
       <div class="pref-chart" id="prefChart">
         <div class="pref-glow" aria-hidden="true"></div>
@@ -8438,7 +8465,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
            곡선 그래프와 기준 표시는 그대로 두고, ※ 안내 문구만 남깁니다.
            (같은 금액은 바로 아래 요금 계산기에서 같은 단가표로 계산됩니다) -->
       <p class="pref-foot" id="prefFoot">
-        <span class="pref-foot-star">※ 본 그래프는 지원금 수준·고객 견적 조회(선호도)·실제 접수 및 개통완료 건수를 30분 단위로 종합해 자동 반영됩니다.</span>
+        <span class="pref-foot-star">※ 본 그래프는 지원금 수준·고객 견적 조회(선호도)·실제 접수 및 개통완료 건수·시장 흐름(통신사별 공시·프로모션 추이)을 30분 단위로 종합해 자동 반영됩니다.</span>
         <span class="pref-foot-sub">최근 6시간 30분 구간 흐름 · 금액은 아래 계산기와 같은 단가표(항목 VAT 별도 · 합계 VAT 별도/포함) · 설치비·사은품은 현장 조건에 따라 다름 · 문의 1833-8859</span>
       </p>
     </div>
@@ -9155,6 +9182,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
               <button type="button" class="chip chip-brand" data-lead-carrier="lg" data-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12"></i>LG U+</button>
               <button type="button" class="chip chip-brand" data-lead-carrier="sk" data-carrier="sk"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12"></i>SK브로드밴드</button>
               <button type="button" class="chip chip-brand" data-lead-carrier="kt" data-carrier="kt"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12"></i>KT</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="sky" data-carrier="sky">KT스카이라이프</button>
+              <button type="button" class="chip chip-brand" data-lead-carrier="hello" data-carrier="hello">LG헬로비전</button>
             </div>
           </div>
           <div class="lead-quote lead-quote-top wide" id="leadQuote"></div>
@@ -18610,7 +18639,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   var SALES = {
     lg: { support: null, touched: false, prepay: 0, includeSupport: true },
     sk: { support: null, touched: false, prepay: 0, includeSupport: true },
-    kt: { support: null, touched: false, prepay: 0, includeSupport: true }
+    kt: { support: null, touched: false, prepay: 0, includeSupport: true },
+    sky: { support: null, touched: false, prepay: 0, includeSupport: true },
+    hello: { support: null, touched: false, prepay: 0, includeSupport: true }
   };
 
   var seatEls = [];
@@ -18972,9 +19003,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
               "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
               (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd>일시불 ' + fmt(dcsInfo().supply) + '원 (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원</dd></div>' : "") + "</dl>" +
             '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
+            /* 2026-12-20 · 협력점·본사에서만 협력점용 지원금·다회선 수수료 참고 박스를 붙입니다 (고객 화면은 isStaff() false → 0건) */
+            (isStaff() ? salesPanelHtml(r.key, r) : "") +
           "</div>" +
         "</article>";
       }).join("");
+    /* xcard 안 참고 박스 입력칸도 연결 (협력점·본사 전용) */
+    if (isStaff()) wireSalesPanelsIn(host);
   }
 
   /* 스카이라이프·헬로비전 보조 비교 펼치기 상태 */
@@ -19163,7 +19198,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   function findRes(key) {
-    var res = calcMulti();
+    /* 2026-12-20 · 스카이라이프·헬로비전까지 포함해야 xcard 참고 박스·접수 수수료 계산이 됩니다 */
+    var res = calcMultiFull();
     for (var i = 0; i < res.length; i++) if (res[i].key === key) return res[i];
     return null;
   }
@@ -19180,9 +19216,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (pout) pout.innerHTML = prepayText(info, r);
   }
 
-  function wireSalesPanels() {
-    Array.prototype.forEach.call($("resList").querySelectorAll("[data-sales]"), function (panel) {
+  function wireSalesPanelsIn(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-sales]"), function (panel) {
       var key = panel.getAttribute("data-sales");
+      if (!SALES[key]) SALES[key] = { support: null, touched: false, prepay: 0, includeSupport: true };
       var input = panel.querySelector("[data-sp-support]");
       if (input) {
         /* 2026-12-15 · 기본 0원 — 칸을 누르면 0을 지워 바로 새 금액을 치게 하고, 비운 채 나가면 0으로 되돌립니다
@@ -19222,6 +19260,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         });
       }
     });
+  }
+  /* 2026-12-20 · 메인 3사 카드(#resList)와 추가 후보 xcard(#resListExtra) 모두 연결 */
+  function wireSalesPanels() {
+    wireSalesPanelsIn($("resList"));
+    wireSalesPanelsIn($("resListExtra"));
   }
 
   function tvTierLabel(key) {
@@ -26567,7 +26610,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       b.addEventListener("click", function () {
         var wantKey = b.getAttribute("data-lead-carrier");
         if (MULTI.contract === "renew" && wantKey !== "lg") {
-          toast("SK브로드밴드·KT는 재약정 미취급입니다. LG U+만 재약정 가능합니다");
+          toast("LG U+ 다회선만 재약정 가능합니다 (SK브로드밴드·KT·스카이라이프·헬로비전 재약정 미취급)");
           return;
         }
         LEAD_CARRIER = wantKey;
@@ -30073,6 +30116,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     renderSohoCompare();
     renderQuick();
     if (isStaff()) renderStaff();
+    /* 2026-12-20 · 본사 저장 직후 협력점 '내 적용 수수료 단가' 카드도 즉시 갱신 */
+    try { renderSalesMyFeeCard(); } catch (eMy0) {}
     renderPartners();
     renderUpstream();
     if (MODE === "admin") renderAdminLeads();
@@ -36822,7 +36867,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T09:08:24+09:00";
+  var BUILD_VERSION = "2026-12-20T11:29:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -41052,8 +41097,21 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   /* 지원금 순위 — 통신사 정책상 고정 (LG U+ 1위 > KT 2위 > SK브로드밴드 3위).
      정확한 사은품 금액은 경품고시제·정책상 노출하지 않고 순위로만 보여 줍니다. */
   var PREF_SUPPORT_RANK = { lg: 1, kt: 2, sk: 3 };
-  /* 총 종합 점수 = 지원금 순위 점수 + 고객 견적 조회(1점) + 실제 접수(10점) + 개통완료(20점) */
+  /* 총 종합 점수 = 지원금 순위 점수 + 고객 견적 조회(1점) + 실제 접수(10점) + 개통완료(20점) + 시장 흐름(0~3점 × 6점) */
   var PREF_SUPPORT_PTS = { 1: 40, 2: 26, 3: 12 };
+  /* 2026-12-20 · 시장 흐름(통신사별 공시·프로모션 추이) — 매일 09:30 브리핑 결과를 서버(hs_public_market_trend_get)에서 받아
+     30분마다 집계와 함께 다시 계산합니다. 네트워크가 늦어도 바로 그리도록 같은 기본값을 코드에도 둡니다.
+     지원금·사은품 액수·본사 수수료 숫자는 넣지 않습니다. */
+  var PREF_MARKET_UNIT = 6;
+  var PREF_MARKET_DEFAULT = {
+    updatedAt: "2026-12-20 09:38",
+    summary: "12월 3주 사은품 동결 구간 · 다회선 LG U+ 우위 · SK 소호 요금 최신화",
+    scores: { lg: 3, kt: 2, sk: 1 },
+    tags: { lg: "다회선·소호 우위", kt: "결합 안정세", sk: "소호 요금 최신화" }
+  };
+  var PREF_MARKET = PREF_MARKET_DEFAULT;  /* 지금 화면에 반영된 시장 흐름 */
+  var PREF_MARKET_AT = 0;                 /* 마지막으로 받은 시각(ms) */
+  var PREF_MARKET_BUSY = false;
   /* 굴곡 파형 — 통신사마다 주기·위상을 달리해 세 줄이 서로 다르게 오르내립니다. */
   var PREF_WAVE = {
     lg: { amp: 0.074, f1: 1.0, f2: 2.0, ph1: 0.45, ph2: 2.30 },
@@ -41088,6 +41146,63 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       PREF_STATS_BUSY = false;
       if (cb) cb(null);
     });
+  }
+
+  /* ============================================================
+     2026-12-20 · 오늘의 시장 흐름 (통신사별 공시·프로모션 추이)
+     · 읽기: hs_public_market_trend_get() — 공개 필드만 서버가 잘라 내려줌
+     · 30분마다 고객 집계와 함께 다시 받아 총 종합 점수에 합산합니다.
+     · 실패해도 코드 기본값(PREF_MARKET_DEFAULT)으로 바로 그립니다.
+     ============================================================ */
+  function prefMarketCopy(src) {
+    var d = (src && typeof src === "object") ? src : PREF_MARKET_DEFAULT;
+    var sc = (d.scores && typeof d.scores === "object") ? d.scores : PREF_MARKET_DEFAULT.scores;
+    var tg = (d.tags && typeof d.tags === "object") ? d.tags : PREF_MARKET_DEFAULT.tags;
+    function scNum(v) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(3, Math.round(v))) : 0; }
+    function txt(v, n, fb) { v = String(v == null ? "" : v).trim(); return v ? v.slice(0, n) : fb; }
+    return {
+      updatedAt: txt(d.updatedAt, 20, PREF_MARKET_DEFAULT.updatedAt),
+      summary: txt(d.summary, 120, PREF_MARKET_DEFAULT.summary),
+      scores: { lg: scNum(sc.lg), kt: scNum(sc.kt), sk: scNum(sc.sk) },
+      tags: { lg: txt(tg.lg, 24, ""), kt: txt(tg.kt, 24, ""), sk: txt(tg.sk, 24, "") }
+    };
+  }
+  function prefMarketFresh() {
+    return !!(PREF_MARKET_AT && (Date.now() - PREF_MARKET_AT) < PREF_AGG_MS);
+  }
+  function prefMarketLoad(cb) {
+    if (!hsdbOn()) { if (cb) cb(PREF_MARKET); return; }
+    if (PREF_MARKET_BUSY) { if (cb) cb(null); return; }
+    if (prefMarketFresh()) { if (cb) cb(PREF_MARKET); return; }
+    PREF_MARKET_BUSY = true;
+    hsdbCall("hs_public_market_trend_get", {}).then(function (res) {
+      PREF_MARKET_BUSY = false;
+      if (res && res.ok && !res.empty && res.summary) {
+        PREF_MARKET = prefMarketCopy(res);
+      }
+      PREF_MARKET_AT = Date.now();
+      if (cb) cb(PREF_MARKET);
+    }).catch(function () {
+      PREF_MARKET_BUSY = false;
+      if (cb) cb(null);
+    });
+  }
+  /* 통신사 한 곳의 시장 흐름 점수 (0~3) */
+  function prefMarketScore(key) {
+    var s = (PREF_MARKET && PREF_MARKET.scores) ? Number(PREF_MARKET.scores[key]) : 0;
+    if (!isFinite(s)) s = 0;
+    return Math.max(0, Math.min(3, s));
+  }
+  function prefRenderMarketPill() {
+    var m = PREF_MARKET || PREF_MARKET_DEFAULT;
+    if ($("prefMarketSummary")) $("prefMarketSummary").textContent = String(m.summary || PREF_MARKET_DEFAULT.summary);
+    if ($("prefMarketAt")) $("prefMarketAt").textContent = String(m.updatedAt || PREF_MARKET_DEFAULT.updatedAt) + " 기준";
+    var pill = $("prefMarketPill");
+    if (pill) {
+      var tg = m.tags || {};
+      var tip = ["LG U+ " + (tg.lg || ""), "KT " + (tg.kt || ""), "SK " + (tg.sk || "")].join(" · ").trim();
+      try { pill.setAttribute("title", tip); } catch (eP0) {}
+    }
   }
 
   /* ============================================================
@@ -41168,17 +41283,20 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return (b && b.length) ? b : null;
   }
 
-  /* 통신사 한 곳의 총 종합 점수 — 지원금 순위 점수 + 조회 + 접수·개통완료 */
+  /* 통신사 한 곳의 총 종합 점수 — 지원금 순위 점수 + 시장 흐름 점수 + 조회 + 접수·개통완료 */
   function prefComposite(key, c) {
     var sr = PREF_SUPPORT_RANK[key] || 3;
     var pts = PREF_SUPPORT_PTS[sr] || 0;
+    var market = prefMarketScore(key);
+    var marketPts = market * PREF_MARKET_UNIT;
     var views = (c && c.views) || 0;
     var received = (c && c.received) || 0;
     var opened = (c && c.opened) || 0;
     return {
       support: sr, supportPts: pts,
+      market: market, marketPts: marketPts,
       views: views, received: received, opened: opened,
-      total: pts + views * PREF_W_VIEW + received * PREF_W_LEAD + opened * PREF_W_OPEN
+      total: pts + marketPts + views * PREF_W_VIEW + received * PREF_W_LEAD + opened * PREF_W_OPEN
     };
   }
 
@@ -41361,12 +41479,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
       var r = byKey[v.key] || {};
       var nm = String(r.name || v.key).replace(/브로드밴드$/, "브로드밴드");
-      labels += '<text class="pref-endname is-' + v.key + '" x="' + (x1 + 9).toFixed(1) + '" y="' +
+      var mtag = (PREF_MARKET && PREF_MARKET.tags && PREF_MARKET.tags[v.key]) ? String(PREF_MARKET.tags[v.key]) : "";
+      var mlab = "시장 흐름 " + prefMarketScore(v.key) + "점" + (mtag ? " · " + mtag : "");
+      labels += '<g><title>' + esc(nm + " — " + mlab) + '</title>' +
+        '<text class="pref-endname is-' + v.key + '" x="' + (x1 + 9).toFixed(1) + '" y="' +
         (endY - 1).toFixed(1) + '">' + esc(nm) + "</text>" +
         '<text class="pref-endprice" x="' + (x1 + 9).toFixed(1) + '" y="' + (endY + 11).toFixed(1) + '">' +
         fmt(r.monthly) + "원/월</text>" +
         '<text class="pref-endsup" x="' + (x1 + 9).toFixed(1) + '" y="' + (endY + 21).toFixed(1) + '">지원금 ' +
-        (PREF_SUPPORT_RANK[v.key] || 3) + "위</text>";
+        (PREF_SUPPORT_RANK[v.key] || 3) + "위</text></g>";
     });
 
     defs += '<linearGradient id="prefFadeX" x1="0" y1="0" x2="1" y2="0">' +
@@ -41414,8 +41535,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     svg.innerHTML = '<title id="prefSvgTitle">실시간 고객 설치 선호도 곡선 — ' +
       rows.map(function (v, i) {
         return (v.compRank || i + 1) + "위 " + ((byKey[v.key] || {}).name || v.key) +
-          " (지원금 " + (PREF_SUPPORT_RANK[v.key] || 3) + "위)";
+          " (지원금 " + (PREF_SUPPORT_RANK[v.key] || 3) + "위 · 시장 흐름 " + prefMarketScore(v.key) + "점)";
       }).join(", ") +
+      " · 오늘의 시장 흐름: " + esc((PREF_MARKET && PREF_MARKET.summary) || PREF_MARKET_DEFAULT.summary) +
+      " (" + esc((PREF_MARKET && PREF_MARKET.updatedAt) || PREF_MARKET_DEFAULT.updatedAt) + " 기준)" +
       "</title>" + defs + grid + '<g mask="url(#prefFade)">' + fills + "</g>" + lines + dots + labels + badge;
     PREF_LAST_W = W;
   }
@@ -41508,6 +41631,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var aggAt = (PREF_STATS && PREF_STATS.bucket) ? (PREF_STATS.bucket + " 집계") : "30분 집계";
       $("prefAggNote").textContent = "3사 비교 · VAT 별도·포함 표기 · " + aggAt;
     }
+    /* 오늘의 시장 흐름 1줄 + 갱신 시각 (고객 모드 전용 — 다른 모드는 CSS에서 숨김) */
+    try { prefRenderMarketPill(); } catch (ePM) {}
 
     try { if (typeof hydrateBrandMarks === "function") hydrateBrandMarks(); } catch (eB) {}
     Array.prototype.forEach.call(host.querySelectorAll("[data-ra-consult]"), function (b) {
@@ -41523,6 +41648,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         if (!d || PREF_RENDER_LOCK) return;
         PREF_RENDER_LOCK = true;
         try { platformRenderSection(cat.key); } catch (eR) {}
+        PREF_RENDER_LOCK = false;
+      });
+    }
+    /* 오늘의 시장 흐름도 30분마다 함께 받아 점수·안내 줄에 바로 반영합니다. */
+    if (!PREF_MARKET_BUSY && !prefMarketFresh()) {
+      prefMarketLoad(function (m) {
+        if (!m || PREF_RENDER_LOCK) return;
+        PREF_RENDER_LOCK = true;
+        try { platformRenderSection(cat.key); } catch (eM) {}
         PREF_RENDER_LOCK = false;
       });
     }
@@ -41590,12 +41724,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           PREF_TIMER = setInterval(function () {
             if (document.hidden) return;
             PREF_STATS_AT = 0;
+            PREF_MARKET_AT = 0;
             prefStatsLoad(function (d) {
-              if (d && !PREF_RENDER_LOCK) {
+              prefMarketLoad(function (m) {
+                if (!d && !m) return;
+                if (PREF_RENDER_LOCK) return;
                 PREF_RENDER_LOCK = true;
                 try { platformRenderSection("telecom"); } catch (eT) {}
                 PREF_RENDER_LOCK = false;
-              }
+              });
             });
           }, PREF_AGG_MS);
         } catch (eTimer) { PREF_TIMER = null; }
@@ -41604,15 +41741,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (!window.__prefFreshWired) {
         window.__prefFreshWired = true;
         var prefRefresh = function () {
-          if (!prefStatsFresh()) {
-            prefStatsLoad(function (d) {
-              if (d && !PREF_RENDER_LOCK) {
-                PREF_RENDER_LOCK = true;
-                try { platformRenderSection("telecom"); } catch (eT2) {}
-                PREF_RENDER_LOCK = false;
-              }
+          if (prefStatsFresh() && prefMarketFresh()) return;
+          prefStatsLoad(function (d) {
+            prefMarketLoad(function (m) {
+              if (!d && !m) return;
+              if (PREF_RENDER_LOCK) return;
+              PREF_RENDER_LOCK = true;
+              try { platformRenderSection("telecom"); } catch (eT2) {}
+              PREF_RENDER_LOCK = false;
             });
-          }
+          });
         };
         if (document.addEventListener) {
           document.addEventListener("visibilitychange", function () {
@@ -46613,6 +46751,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       platformCategories: function () { return PLATFORM_CATEGORIES; },
       platformEnabled: platformEnabledList,
       platformRenderSection: platformRenderSection,
+      prefMarketState: function () { return { market: PREF_MARKET, at: PREF_MARKET_AT, fresh: prefMarketFresh() }; },
+      prefComposite: prefComposite,
+      prefMarketLoad: prefMarketLoad,
       sohoData: sohoData,
       getSoho: function () { return SOHO; },
       setSoho: function (v) {
