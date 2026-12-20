@@ -1589,6 +1589,28 @@ body.modal-open{overflow:hidden}
 .admin-cut{position:relative;height:0;margin:14px 8px 12px;border-top:2px dashed rgba(255,90,44,.6)}
 .admin-cut span{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:0 8px;background:var(--surface-soft);color:#E4572E;font-size:11px;line-height:16px}
 @media (max-width:420px){ .afs-total{font-size:13.6px} .admin-grp{padding:8px 8px 10px} .admin-fee-sum{margin:2px 4px 8px} }
+/* 2026-12-20 · 본사 고객 복권(???) 표시용 기준 금액 카드 — 잠금/열림 토글 + 12실 미리보기 */
+.admin-scratch-bar{margin:2px 12px 10px;padding:11px 12px;border-radius:12px;border:1.5px solid rgba(17,44,102,.18);background:linear-gradient(160deg,#F8FAFF,#FFFFFF);min-width:0}
+.admin-scratch-bar.is-open{border-color:rgba(220,38,38,.6);background:linear-gradient(160deg,#FFF7ED,#FEF2F2)}
+.asb-top{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.asb-toggle{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(17,44,102,.28);background:#fff;color:#0F172A;font-size:12px;font-weight:900;letter-spacing:-.02em;cursor:pointer;min-height:38px;touch-action:manipulation}
+.asb-toggle .asb-on{display:none}
+.asb-toggle.is-open{border-color:rgba(220,38,38,.65);background:#FEF2F2;color:#B91C1C}
+.asb-toggle.is-open .asb-off{display:none}
+.asb-toggle.is-open .asb-on{display:inline}
+.asb-toggle.is-armed{border-color:#F59E0B;background:#FFFBEB;color:#92400E;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
+.asb-warn{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:#DC2626;color:#fff;font-size:11px;font-weight:900;letter-spacing:-.01em}
+.asb-warn[hidden]{display:none}
+.asb-desc{margin:8px 0 0;font-size:11px;line-height:1.6;color:#3d4761;word-break:keep-all}
+.asb-desc b{color:#0F172A}
+.admin-scratch-bar.is-open .asb-desc b{color:#B91C1C}
+.asb-preview{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(15,23,42,.16)}
+.asp-label{flex:0 0 100%;font-size:10.5px;font-weight:900;color:#B45309;letter-spacing:-.01em}
+.admin-scratch-bar.is-open .asp-label{color:#B91C1C}
+.asp-item{display:inline-flex;align-items:baseline;gap:4px;padding:3px 8px;border-radius:999px;background:#0B1220;color:#E8EFFF;font-size:10.5px;font-weight:800;white-space:nowrap}
+.asp-item em{font-style:normal;color:#9FC3FF;font-weight:800}
+.asp-item b{font-family:var(--font-num);font-weight:900;color:#FFD79A;letter-spacing:-.02em}
+.admin-scratch-bar.is-open .asp-item b{color:#FFB4A2}
 .admin-guide{margin-top:12px;border-color:rgba(230,0,126,.28);background:linear-gradient(180deg,rgba(230,0,126,.06),rgba(255,255,255,.5))}
 .admin-guide summary{font-size:14px;font-weight:800;color:#8a0050}
 .admin-guide-body{padding:4px 14px 14px}
@@ -3650,7 +3672,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- 인기 견적 프리셋 — 렉 없는 가로 스와이프 슬라이드 (모바일·PC 공통) ----------
    2026-12-19 · overflow-x:auto + scroll-snap-type:x mandatory. 스크롤바 숨김, backdrop-filter·무한 애니메이션 없음.
-   JS는 ‹/› 클릭과 3.7초 자동 슬라이드(2026-12-20) 때만 scrollBy/scrollTo(smooth)를 호출하고 scroll 이벤트 리스너는 두지 않습니다(강제 리플로우 0). */
+   JS는 ‹/› 클릭과 자동 슬라이드(2026-12-20 · 첫 1.5초 뒤 / 이후 2.8초 간격, 카드 위치로 scrollTo(smooth)) 때만 스크롤을 호출하고 scroll 이벤트 리스너는 두지 않습니다(강제 리플로우 0). */
 #calculator{display:block;scroll-margin-top:88px}
 .preset-strip{
   display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 14px;padding:15px 18px 11px;border-radius:18px;
@@ -12495,6 +12517,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   var DEFAULTS = {
     version: 19,
+    /* 2026-12-20 · 고객 복권(???) 열림/잠금 — 기본은 잠금(물음표만 표시). 본사 '고객 복권 기준 금액' 카드에서 전환 */
+    customerScratchOpen: false,
     access: {
       salesPinHash: "111021112",
       /* 2026.12.13 보안: 관리자(정산) 접속코드는 화면에 두지 않습니다. 서버(hs_login)만 판정합니다. */
@@ -13240,11 +13264,40 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function cfgSalesSnapshot() {
     return (CONFIG && CONFIG.sales && typeof CONFIG.sales === "object") ? clone(CONFIG.sales) : {};
   }
+  /* 2026-12-20 · 고객 복권 열림/잠금 상태 — 직원/본사 저장 시 서버 함께 저장 */
+  function cfgScratchSnapshot() {
+    return { open: !!(CONFIG && CONFIG.customerScratchOpen === true) };
+  }
   function hsConfigRoleCanSeeSales() {
     try {
       return !!(typeof HSDB !== "undefined" && HSDB && HSDB.token &&
         (HSDB.role === "admin" || HSDB.role === "admin_settle" || HSDB.role === "staff" || HSDB.role === "partner"));
     } catch (e) { return false; }
+  }
+  /* 2026-12-20 · 서버 공개 응답의 고객 복권 전용 필드만 반영.
+     · customerScratchOpen: boolean (기본 false = 잠금)
+     · customerScratchCash: {lg, lg5, sk, kt, sky, hello} 숫자만 — commission·sohoFees 등 기밀은 절대 받지 않습니다 */
+  function applyCustomerScratchFromServer(res) {
+    var changed = false;
+    if (res && typeof res.customerScratchOpen === "boolean") {
+      if (CONFIG.customerScratchOpen !== res.customerScratchOpen) { CONFIG.customerScratchOpen = res.customerScratchOpen; changed = true; }
+    }
+    var cc = res && res.customerScratchCash;
+    if (cc && typeof cc === "object" && !(cc instanceof Array)) {
+      var clean = {};
+      [["lg", "cash", "lg"], ["lg5", "cash5yr", "lg"], ["sk", "cash", "sk"], ["kt", "cash", "kt"], ["sky", "cash", "sky"], ["hello", "cash", "hello"]].forEach(function (m) {
+        if (cc[m[0]] == null) return;
+        var v = num(cc[m[0]]);
+        if (!isFinite(v)) return;
+        v = Math.max(0, Math.round(v));
+        clean[m[0]] = v;
+        if (!CONFIG.sales) CONFIG.sales = {};
+        if (!CONFIG.sales[m[2]] || typeof CONFIG.sales[m[2]] !== "object") CONFIG.sales[m[2]] = {};
+        if (num(CONFIG.sales[m[2]][m[1]]) !== v) { CONFIG.sales[m[2]][m[1]] = v; changed = true; }
+      });
+      if (Object.keys(clean).length) CONFIG.customerScratchCash = clean;
+    }
+    return changed;
   }
   /* 서버에서 받은 sales·요금표를 CONFIG 에 병합 — sales 는 본사·협력점 세션일 때만 적용합니다 */
   function applyServerConfig(res) {
@@ -13262,6 +13315,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         }
       });
     }
+    if (applyCustomerScratchFromServer(res)) changed = true;
     if (!changed) return false;
     try { window.localStorage.setItem(CFG_KEY, JSON.stringify(CONFIG)); } catch (e1) {}
     try { refreshAll(); fillAdminForm(); } catch (e2) {}
@@ -13291,7 +13345,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (typeof hsdbOn !== "function" || !hsdbOn()) { done({ ok: false, error: "offline" }); return; }
     if (typeof HSDB === "undefined" || !HSDB || !HSDB.token) { done({ ok: false, error: "nosession" }); return; }
     if (HSDB.role !== "admin") { done({ ok: false, error: "notmaster" }); return; }
-    hsdbCall("hs_config_save", { p_token: HSDB.token, p_sales: cfgSalesSnapshot(), p_rates: cfgRatesSnapshot() })
+    hsdbCall("hs_config_save", { p_token: HSDB.token, p_sales: cfgSalesSnapshot(), p_rates: cfgRatesSnapshot(), p_scratch: cfgScratchSnapshot() })
       .then(function (res) {
         if (res && res.ok) { HS_CFG_PULL_AT = Date.now(); HS_CFG_PULL_TOK = String(HSDB.token); }
         done(res || { ok: false, error: "empty" });
@@ -19452,6 +19506,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function scratchMaskWon(n) {
     n = Math.round(num(n) || 0);
     if (!(n > 0)) return "별도 우대 안내";
+    /* 2026-12-20 · 본사에서 🔓 열림으로 전환한 경우에만 실제 금액 표시 (기본 🔒 잠금 = 물음표 마스킹) */
+    if (CONFIG && CONFIG.customerScratchOpen === true) return fmt(n) + "원";
     var f = fmt(n), out = "";
     for (var i = 0; i < f.length; i++) {
       var ch = f.charAt(i);
@@ -19459,11 +19515,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     return out + "원";
   }
-  /* 고객 기준 지원금 — 협력점이 입력한 값이 있으면 그 총액, 없으면 조건 기준 환산 지원금 */
+  /* 고객 기준 지원금 — 협력점이 입력한 값이 있으면 그 총액, 없으면 조건 기준 환산 지원금.
+     2026-12-20 · 스카이라이프·LG헬로비전은 cash 가 0 이라 복권이 "별도 우대 안내"로만 떠서,
+     실수 기준(1실당 80,000원)으로 ? 자리수를 만들어 복권이 정상 표시되게 합니다.
+     (어차피 scratchMaskWon 이 모든 숫자를 ? 로 가려 고객 화면에는 금액 숫자가 노출되지 않습니다.) */
   function customerSupportAmount(key, r) {
     try {
       var info = salesInfo(key, r);
-      return (info.support > 0) ? info.support : info.auto;
+      var amt = (info.support > 0) ? info.support : info.auto;
+      if (!(amt > 0) && (key === "sky" || key === "hello")) {
+        amt = Math.max(1, Math.round(num(MULTI.n))) * 80000;
+      }
+      return amt;
     } catch (e) { return 0; }
   }
   function scratchCondText() {
@@ -19956,7 +20019,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* 2026-12-19 · 인기 조합 가로 슬라이드 ‹/› 버튼 — 클릭 때만 카드 한 장 폭만큼 scrollBy(smooth).
      scroll 이벤트 리스너를 두지 않으므로 스크롤 중 계산·리플로우가 전혀 없습니다.
-     2026-12-20 · 자동 슬라이드(wirePresetAutoSlide) 연결 — "당연히 렉 안생기게해줘" */
+     2026-12-20 · 자동 슬라이드(wirePresetAutoSlide) 연결 — "당연히 렉 안생기게해줘" · v2 삼성 인터넷 호환(카드 위치 scrollTo) */
   function wirePresetSlider() {
     var row = $("presetRow");
     if (!row) return;
@@ -19981,16 +20044,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     wirePresetAutoSlide(row, stepPx);
   }
 
-  /* 2026-12-20 이한성 · 인기 조합(#presetStrip) 자동 슬라이드 — 렉 방지 최우선.
-     · 3.7초마다 카드 한 장 폭만큼 scrollBy/scrollTo(smooth), 끝에 닿으면 첫 카드로 부드럽게 복귀.
-     · scroll 리스너 없음 · backdrop-filter 없음 · 타이머 1개가 3.7초에 한 번 도는 게 전부입니다.
+  /* 2026-12-20 이한성 · 인기 조합(#presetStrip) 자동 슬라이드 v2 — 렉 방지 + 삼성 인터넷 호환.
+     · 화면에 들어온 뒤 1.5초 뒤 첫 이동, 이후 2.8초마다 다음 카드로 이동. 끝(마지막 카드)에 닿으면 첫 카드(left: 0)로 부드럽게 복귀.
+     · 삼성 인터넷은 scrollBy(smooth)+scroll-snap 에서 멈추는 경우가 있어, 현재 row.scrollLeft 기준으로 실제 .preset 카드의
+       다음 카드 위치를 찾아 row.scrollTo({left: 카드 위치, behavior:"smooth"}) 로 이동합니다(카드 위치 = offsetLeft 차이).
+     · prefers-reduced-motion 설정이 있어도 자동 슬라이드는 멈추지 않고 일반 이동을 보장합니다.
+     · scroll 리스너 없음 · backdrop-filter 없음 · 타이머 1개.
      · #presetStrip 이 화면 밖(IntersectionObserver)이거나 탭 숨김(document.hidden), 마우스가 올라와 있거나
        손가락으로 만지는 중(touchstart/pointerdown)이면 멈춤. 손을 뗀 뒤 5.5초 뒤 재개.
      · 스크롤 중(html.is-scrolling)에는 건너뛰고 0.7초 뒤 다시 확인. 고객 모드에서만 동작. */
   function wirePresetAutoSlide(row, stepPx) {
     var strip = $("presetStrip");
     if (!strip) return;
-    var INTERVAL = 3700, RESUME_DELAY = 5500, SCROLL_RETRY = 700;
+    var FIRST_DELAY = 1500, INTERVAL = 2800, RESUME_DELAY = 5500, SCROLL_RETRY = 700;
     var timer = 0, resumeTimer = 0;
     var inView = true, hovering = false, touching = false;
 
@@ -20008,21 +20074,37 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (!canRun()) return;
       timer = setTimeout(tick, (delay == null) ? INTERVAL : delay);
     }
+    /* 카드 위치(px)로 직접 scrollTo(smooth) — 삼성 인터넷 scroll-snap 호환용 */
+    function scrollRowTo(left) {
+      var target = (left > 0) ? left : 0;
+      try {
+        if (typeof row.scrollTo === "function") { row.scrollTo({ left: target, top: 0, behavior: "smooth" }); return; }
+      } catch (e) {}
+      try {
+        if (typeof row.scrollTo === "function") { row.scrollTo(target, 0); return; }
+      } catch (e2) {}
+      row.scrollLeft = target;
+    }
     function advance() {
+      var list = row.querySelectorAll(".preset");
+      if (!list || !list.length) return;
       var max = row.scrollWidth - row.clientWidth;
       if (!(max > 4)) return;
-      if (row.scrollLeft >= max - 4) {
-        if (typeof row.scrollTo === "function") {
-          try { row.scrollTo({ left: 0, behavior: "smooth" }); return; } catch (e) {}
-        }
-        row.scrollLeft = 0;
-        return;
+      var base = list[0].offsetLeft;
+      var cur = row.scrollLeft;
+      /* 마지막 카드(끝)에 도달했거나 끝 근처면 첫 카드(left: 0)로 부드럽게 복귀 */
+      if (cur >= max - 8) { scrollRowTo(0); return; }
+      var nextIdx = -1, curIdx = 0;
+      for (var i = 0; i < list.length; i++) {
+        var left = list[i].offsetLeft - base;
+        if (left <= cur + 4) curIdx = i;
+        else if (nextIdx < 0) nextIdx = i;
       }
-      var px = stepPx();
-      if (typeof row.scrollBy === "function") {
-        try { row.scrollBy({ left: px, behavior: "smooth" }); return; } catch (e) {}
-      }
-      row.scrollLeft += px;
+      /* 현재 마지막 카드이거나 다음 카드가 없으면 첫 카드로 복귀 */
+      if (nextIdx < 0 || curIdx >= list.length - 1) { scrollRowTo(0); return; }
+      var targetLeft = list[nextIdx].offsetLeft - base;
+      if (targetLeft > max) targetLeft = max;
+      scrollRowTo(targetLeft);
     }
     function tick() {
       timer = 0;
@@ -20050,16 +20132,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           entries.forEach(function (en) { if (en.target === strip) vis = !!en.isIntersecting; });
           if (vis === inView) return;
           inView = vis;
-          if (inView) schedule(INTERVAL); else stop();
+          if (inView) schedule(FIRST_DELAY); else stop();
         }, { threshold: 0.15 });
         io.observe(strip);
       } catch (eIO) {}
     }
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else schedule(INTERVAL);
+      if (document.hidden) stop(); else schedule(FIRST_DELAY);
     });
     strip.addEventListener("mouseenter", function () { if (!hoveringDevice()) return; hovering = true; stop(); });
-    strip.addEventListener("mouseleave", function () { if (!hovering) return; hovering = false; schedule(INTERVAL); });
+    strip.addEventListener("mouseleave", function () { if (!hovering) return; hovering = false; schedule(FIRST_DELAY); });
     strip.addEventListener("touchstart", function () {
       touching = true;
       if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = 0; }
@@ -20083,12 +20165,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }, { passive: true });
 
     /* setMode 에서 모드가 바뀔 때 바로 멈추거나 다시 시작 */
-    window.__presetAutoSync = function () { if (canRun()) schedule(INTERVAL); else stop(); };
+    window.__presetAutoSync = function () {
+      if (!canRun()) { stop(); return; }
+      if (!timer) schedule(FIRST_DELAY);
+    };
     /* 내부 점검용 상태 */
     window.__presetAutoState = function () {
       return { running: !!timer, inView: inView, hovering: hovering, touching: touching,
         hidden: !!document.hidden, mode: document.body.getAttribute("data-mode"),
-        scrollLeft: row.scrollLeft, max: row.scrollWidth - row.clientWidth };
+        scrollLeft: row.scrollLeft, max: row.scrollWidth - row.clientWidth,
+        firstDelay: FIRST_DELAY, interval: INTERVAL };
     };
     try { if (window.__hansung) window.__hansung.presetAuto = window.__presetAutoState; } catch (ePA) {}
     window.__presetAutoSync();
@@ -29166,6 +29252,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       fields: []
     },
     {
+      /* 2026-12-20 · 사용자 지시 — 고객 복권(???) 표시용 기준 금액. 기존 CONFIG.sales.{key}.cash / cash5yr 필드 그대로 연결 */
+      pane: "multi", cls: "fee", scratchCard: true,
+      title: "🎟️ 고객 복권(???) 표시용 기준 금액 (고객 화면 ? 자릿수 계산용)",
+      fields: [
+        ["sales.lg.cash", "LG 고객 지원금 기준 (3년 · 15실 기준)"],
+        ["sales.lg.cash5yr", "LG 고객 지원금 기준 (5년 · 15실 기준)"],
+        ["sales.sk.cash", "SK 고객 지원금 기준 (3년 · 12실 기준)"],
+        ["sales.kt.cash", "KT 고객 지원금 기준 (3년 · 15실 기준)"],
+        ["sales.sky.cash", "스카이라이프 고객 지원금 기준 (3년 · 15실 기준 · 0이면 실수 자동)"],
+        ["sales.hello.cash", "헬로비전 고객 지원금 기준 (3년 · 15실 기준 · 0이면 실수 자동)"]
+      ]
+    },
+    {
       pane: "multi", cls: "fee", title: "LG U+ 기업 다회선 기본 수수료 (건당 · 보증보험료 포함)",
       fields: [
         ["sales.lg.bizCommission", "기업 다회선 기본 수수료 (건당 · 보증보험료 포함)"]
@@ -30057,11 +30156,138 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     box.innerHTML = adminFeeAutoSumHtml();
   }
 
+  /* ============================================================
+     2026-12-20 · 본사 '고객 복권(???) 표시용 기준 금액' 카드 + 열림/잠금 토글
+     · 입력 6개는 기존 CONFIG.sales.{key}.cash / cash5yr 와 그대로 연결됩니다.
+     · 🔒 잠금(기본) = 고객 복권에 물음표(?,???,???원)만, 🔓 열림 = 실제 금액 표시.
+     · 열림 전환은 두 번 눌러 확인(실수 방지) + 빨간 경고 배지.
+     · 12실 복권 미리보기는 입력값을 바꾸면 즉시 다시 계산됩니다.
+     ============================================================ */
+  function adminScratchMaskOnly(n) {
+    n = Math.round(num(n) || 0);
+    if (!(n > 0)) return "별도 우대 안내";
+    var f = fmt(n), out = "";
+    for (var i = 0; i < f.length; i++) {
+      var ch = f.charAt(i);
+      out += (ch >= "0" && ch <= "9") ? "?" : ch;
+    }
+    return out + "원";
+  }
+  function adminScratchAuto(total, base, rooms) {
+    total = Math.max(0, Math.round(num(total)));
+    var b = Math.max(1, Math.round(num(base) || 0));
+    var perUnit = b > 0 ? Math.round(total / b) : 0;
+    return Math.round(perUnit / 1000) * 1000 * Math.max(1, Math.round(num(rooms) || 12));
+  }
+  function adminScratch12Model() {
+    var rooms = 12;
+    function cfgNum(p) { return Math.max(0, Math.round(num(getPath(CONFIG, p)))); }
+    var lgCash = adminCfgFieldNum("sales.lg.cash");
+    var lg5Cash = adminCfgFieldNum("sales.lg.cash5yr");
+    var lgBase = cfgNum("sales.lg.base") || 15;
+    var skCash = adminCfgFieldNum("sales.sk.cash");
+    var skBase = cfgNum("sales.sk.base") || 12;
+    var ktCash = adminCfgFieldNum("sales.kt.cash");
+    var ktVoucher = cfgNum("sales.kt.voucher");
+    var ktBase = cfgNum("sales.kt.base") || 15;
+    var skyCash = adminCfgFieldNum("sales.sky.cash");
+    var skyBase = cfgNum("sales.sky.base") || 15;
+    var helloCash = adminCfgFieldNum("sales.hello.cash");
+    var helloBase = cfgNum("sales.hello.base") || 15;
+    return [
+      { key: "lg", label: "LG U+", amount: adminScratchAuto(lgCash, lgBase, rooms) },
+      { key: "lg5", label: "LG 5년", amount: adminScratchAuto(lg5Cash > 0 ? lg5Cash : lgCash, lgBase, rooms) },
+      { key: "sk", label: "SK", amount: adminScratchAuto(skCash, skBase, rooms) },
+      { key: "kt", label: "KT", amount: adminScratchAuto(ktCash + ktVoucher, ktBase, rooms) },
+      { key: "sky", label: "스카이", amount: skyCash > 0 ? adminScratchAuto(skyCash, skyBase, rooms) : rooms * 80000 },
+      { key: "hello", label: "헬로비전", amount: helloCash > 0 ? adminScratchAuto(helloCash, helloBase, rooms) : rooms * 80000 }
+    ];
+  }
+  function adminScratchPreviewHtml() {
+    var open = !!(CONFIG && CONFIG.customerScratchOpen === true);
+    var rows = adminScratch12Model();
+    var h = '<span class="asp-label">' + (open ? "🔓 열림 · 12실 복권 미리보기 (실제 금액 표시)" : "🔒 잠금 · 12실 복권 미리보기 (물음표 표시)") + '</span>';
+    rows.forEach(function (r) {
+      var txt = (r.amount > 0) ? (open ? fmt(r.amount) + "원" : adminScratchMaskOnly(r.amount)) : "별도 우대 안내";
+      h += '<span class="asp-item" data-scratch-prev="' + r.key + '"><em>' + esc(r.label) + '</em><b>' + esc(txt) + '</b></span>';
+    });
+    return h;
+  }
+  function adminScratchBarHtml() {
+    var open = !!(CONFIG && CONFIG.customerScratchOpen === true);
+    return '<div class="admin-scratch-bar' + (open ? " is-open" : "") + '" id="adminScratchBar" data-scratch-open="' + (open ? "1" : "0") + '">' +
+      '<div class="asb-top">' +
+        '<button type="button" class="asb-toggle' + (open ? " is-open" : "") + '" id="adminScratchToggle" aria-pressed="' + (open ? "true" : "false") + '" data-armed="0">' +
+          '<span class="asb-off">🔒 잠금 (??? 물음표 표시 · 기본)</span>' +
+          '<span class="asb-on">🔓 열림 (고객에게 실제 금액 표시)</span>' +
+        '</button>' +
+        '<span class="asb-warn" id="adminScratchWarn"' + (open ? "" : " hidden") + '>⚠️ 현재 열림 — 고객 복권에 실제 금액 표시 중</span>' +
+      '</div>' +
+      '<p class="asb-desc" id="adminScratchDesc">' + (open
+        ? "🔓 <b>열림 상태</b> — 고객 화면 복권에 실제 금액이 표시됩니다. 잠그려면 버튼을 한 번 누르세요."
+        : "🔒 <b>잠금 상태 (기본)</b> — 고객 화면 복권은 물음표(?,???,???원)로만 표시됩니다. 열려면 버튼을 두 번 눌러 확인하세요.") + '</p>' +
+      '<div class="asb-preview" id="adminScratchPreview" aria-live="polite">' + adminScratchPreviewHtml() + '</div>' +
+    '</div>';
+  }
+  function updateAdminScratchUi() {
+    var bar = $("adminScratchBar");
+    if (!bar) return;
+    var open = !!(CONFIG && CONFIG.customerScratchOpen === true);
+    if (bar.classList) bar.classList.toggle("is-open", open);
+    bar.setAttribute("data-scratch-open", open ? "1" : "0");
+    var btn = $("adminScratchToggle");
+    if (btn) {
+      if (btn.classList) { btn.classList.toggle("is-open", open); btn.classList.remove("is-armed"); }
+      btn.setAttribute("aria-pressed", open ? "true" : "false");
+      btn.setAttribute("data-armed", "0");
+    }
+    var warn = $("adminScratchWarn"); if (warn) warn.hidden = !open;
+    var desc = $("adminScratchDesc");
+    if (desc) desc.innerHTML = open
+      ? "🔓 <b>열림 상태</b> — 고객 화면 복권에 실제 금액이 표시됩니다. 잠그려면 버튼을 한 번 누르세요."
+      : "🔒 <b>잠금 상태 (기본)</b> — 고객 화면 복권은 물음표(?,???,???원)로만 표시됩니다. 열려면 버튼을 두 번 눌러 확인하세요.";
+    var pv = $("adminScratchPreview"); if (pv) pv.innerHTML = adminScratchPreviewHtml();
+  }
+  function adminScratchToggleClick(btn) {
+    if (!btn) return;
+    var open = !!(CONFIG && CONFIG.customerScratchOpen === true);
+    if (open) {
+      CONFIG.customerScratchOpen = false;
+      try { saveConfig(); } catch (eS0) {}
+      updateAdminScratchUi();
+      toast("🔒 고객 복권을 잠갔습니다 · 고객 화면은 물음표로만 표시됩니다");
+      return;
+    }
+    /* 잠금 → 열림: 실수로 열리지 않게 두 번 눌러 확인 */
+    if (btn.getAttribute("data-armed") !== "1") {
+      btn.setAttribute("data-armed", "1");
+      if (btn.classList) btn.classList.add("is-armed");
+      if (btn._scratchArmTimer) clearTimeout(btn._scratchArmTimer);
+      btn._scratchArmTimer = setTimeout(function () {
+        var b2 = $("adminScratchToggle");
+        if (b2 && b2.getAttribute("data-armed") === "1") {
+          b2.setAttribute("data-armed", "0");
+          if (b2.classList) b2.classList.remove("is-armed");
+        }
+      }, 5000);
+      toast("⚠️ 한 번 더 누르면 고객 복권에 실제 금액이 표시됩니다");
+      return;
+    }
+    if (btn._scratchArmTimer) clearTimeout(btn._scratchArmTimer);
+    btn.setAttribute("data-armed", "0");
+    if (btn.classList) btn.classList.remove("is-armed");
+    CONFIG.customerScratchOpen = true;
+    try { saveConfig(); } catch (eS1) {}
+    updateAdminScratchUi();
+    toast("🔓 고객 복권을 열었습니다 · 고객 화면에 실제 금액이 표시됩니다");
+  }
+
   function adminGroupDetailsHtml(g, open) {
     var cls = g.cls === "fee" ? "fee" : "rate";
     var html = '<details class="admin-group"' + (g.carrier ? ' data-carrier="' + g.carrier + '"' : "") +
       ' data-admin-group="' + cls + '"' + (open ? " open" : "") + '><summary>' + esc(g.title) + '</summary>';
     if (g.autoSum) html += '<div class="admin-fee-sum" id="adminFeeAutoSum" aria-live="polite"><div class="afs-head"><b>🧮 1실당 적용 단가</b><span>기본 기준 실수 참고 합계 · 부가세 별도</span></div></div>';
+    if (g.scratchCard) html += adminScratchBarHtml();
     if (g.carrierBlocks && g.carrierBlocks.length) {
       g.carrierBlocks.forEach(function (blk, i) {
         if (i > 0) html += '<div class="admin-cut" role="separator" aria-hidden="true"><span>✂</span></div>';
@@ -30114,6 +30340,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         rate.soho + sohoRateCardHtml() + '</section>';
     if ($("adminPanePolicy")) $("adminPanePolicy").innerHTML = policy + policyExtraHtml();
     updateAdminFeeAutoSum();
+    try { updateAdminScratchUi(); } catch (eScr0) {}
     wirePolicyExtras();
   }
 
@@ -30126,6 +30353,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       else el.value = String(v == null ? 0 : v);
     });
     updateAdminFeeAutoSum();
+    try { updateAdminScratchUi(); } catch (eScr1) {}
     Array.prototype.forEach.call($("adminForm").querySelectorAll("[data-cfg-toggle]"), function (el) {
       el.checked = !!getPath(CONFIG, el.getAttribute("data-cfg-toggle"));
     });
@@ -34142,10 +34370,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var t = ev.target;
         if (!t || !t.getAttribute) return;
         var p = t.getAttribute("data-cfg") || "";
-        if (/^sales\./.test(p)) updateAdminFeeAutoSum();
+        if (/^sales\./.test(p)) {
+          updateAdminFeeAutoSum();
+          updateAdminScratchUi();
+        }
       };
       $("adminForm").addEventListener("input", adminFeeSumLive);
       $("adminForm").addEventListener("change", adminFeeSumLive);
+      /* 2026-12-20 · 고객 복권 잠금/열림 토글 (버튼은 다시 그려지므로 클릭 위임) */
+      $("adminForm").addEventListener("click", function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest("#adminScratchToggle") : null;
+        if (t) { adminScratchToggleClick(t); }
+      });
     }
     if ($("adminSave")) {
       $("adminSave").addEventListener("click", function () {
@@ -36989,7 +37225,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-20T13:22:00+09:00";
+  var BUILD_VERSION = "2026-12-20T14:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46851,6 +47087,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     window.__hansung = {
       getMode: function () { return MODE; },
       config: function () { return CONFIG; },
+      applyConfigFromServer: applyServerConfig,
+      scratchPreview: adminScratch12Model,
       calcMulti: calcMulti,
       calcMultiFull: calcMultiFull,
       calcMultiFor: calcMultiFor,
