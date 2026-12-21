@@ -37520,7 +37520,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T21:00:00+09:00";
+  var BUILD_VERSION = "2026-12-21T21:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46048,15 +46048,39 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      · PDF는 본문 텍스트(있으면) → 파일명 순으로 판별하고, 스캔본·이미지처럼 글자가 없으면 파일명으로 판별합니다.
      · 날짜(2026.10 · 26-10-01 · 261130 등)·쪽수·'약관 제외 Np' 같은 부가표기는 문서명에서 지웁니다. */
   function dbfFlatLow(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
-  function dbfCarrierGuess(s) {
-    var v = dbfFlatLow(s);
+  function dbfCountMatches(v, re) { var m = v.match(re); return m ? m.length : 0; }
+  /* 파일명의 통신사 토큰(kt·sk·lg …)은 가장 확실한 단서입니다 */
+  function dbfCarrierFromName(name) {
+    var v = dbfFlatLow(name);
     if (!v) return "";
     if (/스카이라이프|skylife|kt스카이/.test(v)) return "sky";
     if (/헬로비전|hellovision|lghello/.test(v)) return "hello";
-    if (/lg유플러스|lguplus|유플러스|lg\+|\[lg-|lg\[|lgu/.test(v)) return "lg";
-    if (/sk브로드밴드|skbroadband|skb|bworld|sk텔레콤|btv/.test(v)) return "sk";
-    if (/케이티|olleh|지니tv|kt유선|kt통합|kt기업|kt일반|kt위임|\bkt\b/.test(v) || /kt/.test(v.replace(/sk|akt|okt|ekt|nkt/g, ""))) return "kt";
+    if (/lg유플러스|lguplus|유플러스|lgu/.test(v) || /(^|[^a-z])lg([^a-z]|$)/.test(v)) return "lg";
+    if (/sk브로드밴드|skbroadband|sk텔레콤|skb|bworld|b월드/.test(v) || /(^|[^a-z])sk([^a-z]|$)/.test(v)) return "sk";
+    if (/케이티|olleh|지니tv/.test(v) || /(^|[^a-z])kt([^a-z]|$)/.test(v)) return "kt";
     return "";
+  }
+  /* PDF 본문 — 머리말(앞 400자)에 뚜렷한 통신사 표기가 있으면 그것을, 아니면 전체 등장 횟수로 고릅니다.
+     (신청서 양식은 안내 표에 통신사 이름이 모두 나열되므로 단순히 '처음 나오는 이름'만 보면 틀립니다) */
+  function dbfCarrierFromText(txt) {
+    var v = dbfFlatLow(txt);
+    if (!v) return "";
+    var head = v.slice(0, 400);
+    if (/스카이라이프|skylife|kt스카이/.test(head)) return "sky";
+    if (/헬로비전|hellovision/.test(head)) return "hello";
+    if (/lg유플러스|lguplus|유플러스|lgu\+/.test(head)) return "lg";
+    if (/sk브로드밴드|skbroadband|bworld|b월드|sk텔레콤/.test(head)) return "sk";
+    if (/케이티|kt는|kt의|olleh|지니tv/.test(head)) return "kt";
+    var sc = {
+      sky: dbfCountMatches(v, /스카이라이프|skylife|kt스카이/g),
+      hello: dbfCountMatches(v, /헬로비전|hellovision/g),
+      lg: dbfCountMatches(v, /lg유플러스|lguplus|유플러스|lgu\+|lgu/g),
+      sk: dbfCountMatches(v, /sk브로드밴드|skbroadband|sk텔레콤|bworld|b월드|btv|sk텔링크/g),
+      kt: dbfCountMatches(v, /케이티|kt는|kt의|olleh|지니tv|kt유선|kt통합|kt기업|kt일반|kt위임/g)
+    };
+    var best = "", bestN = 0;
+    ["kt", "sk", "lg", "sky", "hello"].forEach(function (k) { if (sc[k] > bestN) { best = k; bestN = sc[k]; } });
+    return best;
   }
   function dbfProductGuess(s) {
     var v = dbfFlatLow(s);
@@ -46071,9 +46095,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!v) return "";
     if (/위임장|위임내용|위임받는자/.test(v)) return "poa";
     if (/명의변경/.test(v)) return "name";
-    if (/재약정|약정갱신/.test(v)) return "renew";
     if (/개인정보.{0,8}(활용|수집|이용|제공|위탁|동의)|활용동의서|고유식별정보.{0,6}동의|동의서/.test(v)) return "consent";
     if (/변경신청서|변경신청|해지신청|전환신청/.test(v)) return "change";
+    if (/재약정|약정갱신/.test(v)) return "renew";
     if (/신규|가입신청|신청서|서비스이용계약서|이용계약서/.test(v)) return "new";
     return "";
   }
@@ -46099,7 +46123,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     var num = "";
     var fnBase = dbfCleanFileName(fname);
-    var m = /(?:동의서|활용동의서)[\s._-]*(\d+)/.exec(String(fname || "")) || /동의서\s*[\-（(]?\s*(\d+)\s*[)）]?/.exec(String(txt || "")) || /(?:^|[\s._-])(\d{1,2})\s*$/.exec(fnBase);
+    var m = /(?:동의서|활용동의서)[\s._-]*(\d+)/.exec(String(fname || "")) || /(?:^|[\s._-])(\d{1,2})\s*$/.exec(fnBase) || /(?:^|[^\d])(\d{1,2})\s*$/.exec(fnBase);
     if (m) num = " " + m[1];
     if (joinKey === "poa") return (car + " " + (prod ? prod + " " : "") + "위임장").replace(/\s+/g, " ").trim();
     if (joinKey === "consent") return (car + " 개인정보활용동의서" + num).trim();
@@ -46113,9 +46137,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var fname = String(f.name || "");
     var body = String(firstTxt || "") + " " + String(fullTxt || "").slice(0, 4000);
     var hasText = dbfFlatLow(firstTxt || "").length >= 20 || dbfFlatLow(fullTxt || "").length >= 20;
-    var car = dbfCarrierGuess(body) || dbfCarrierGuess(fname);
-    var prod = dbfProductGuess(body) || dbfProductGuess(fname);
-    var join = dbfJoinGuess(fname) || dbfJoinGuess(firstTxt || "") || dbfJoinGuess(body);
+    var car = dbfCarrierFromName(fname) || dbfCarrierFromText(firstTxt || "") || dbfCarrierFromText(body);
+    var prod = dbfProductGuess(fname) || dbfProductGuess(String(firstTxt || "").slice(0, 600)) || dbfProductGuess(body);
+    var join = dbfJoinGuess(fname) || dbfJoinGuess(dbfFlatLow(firstTxt || "").slice(0, 600));
     /* 본문이 거의 없는 스캔본·이미지는 파일명만으로 판별하고, 그래도 비면 현재 선택을 유지합니다 */
     if (car && $("dbfCarrier")) { $("dbfCarrier").value = car; }
     if (prod && $("dbfProduct")) { $("dbfProduct").value = prod; }
