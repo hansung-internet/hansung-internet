@@ -7013,7 +7013,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-foot p{margin-top:8px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
 
 /* 2026-12-20 · #faq 52선 페이지 링크 카드 (고객 화면 전용 — #faq 는 작업 모드에서 숨김) */
-.faq-more{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;
+.faq-more{display:flex;align-items:center;gap:12px;margin-top:0;padding:14px 16px;border-radius:16px;
   background:linear-gradient(135deg,#0B1220 0%,#16213A 58%,#241A22 100%);
   border:1px solid rgba(245,197,107,.38);color:#F1F5FB;text-decoration:none;
   box-shadow:0 20px 40px -30px rgba(11,18,32,.85)}
@@ -7326,7 +7326,8 @@ body.is-work-mode #navIsoLink,body.is-work-mode #mnIsoLink{display:none !importa
      (장식 레이어는 전부 aria-hidden, transform/opacity 위주 GPU 가속)
    · 고객 점검 내역 팝오버 없음 — 항상 표시되는 상태 바만
    ============================================================ */
-.ltm-sec{position:relative;z-index:4;padding:14px 0 0}
+.ltm-sec{display:none !important;position:relative;z-index:4;padding:14px 0 0}
+/* 2026-12-21 · 고객 화면 글 정리 — 보안 상태 바(#liveTrustMonitor)는 고객 화면에서 숨김. 실시간 오류 감지·보고 JS는 그대로 동작 */
 body.is-work-mode .ltm-sec{display:none !important}
 .ltm-bar{
   position:relative;overflow:hidden;isolation:isolate;
@@ -8064,7 +8065,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <a href="./network-cabling.html">구내 랜공사</a>
         <a href="./tips.html">칼럼</a>
         <a href="#process">진행 절차</a>
-        <a href="#faq" aria-label="자주 묻는 질문">FAQ</a>
+        <a href="./faq.html" aria-label="자주 묻는 질문">FAQ</a>
       </nav>
     </div>
     <a class="brand" href="#top" aria-label="견적왕, 맨 위로">
@@ -8126,7 +8127,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a href="#faq"><span class="mn-tx"><span class="mn-t">자주 묻는 질문</span><span class="mn-d">설치 지역 · 통신사 · 비용 · 서류</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="./faq.html"><span class="mn-tx"><span class="mn-t">자주 묻는 질문</span><span class="mn-d">설치 지역 · 통신사 · 요금 · 서류</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
   </nav>
   <div class="mn-foot">
     <a class="mn-call" href="tel:1833-8859"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>1833-8859 전화 상담</span></a>
@@ -8329,10 +8330,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <div class="hero-copy">
       <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
       <h1><span class="h1-l1">가입만 하고 끝낼 건가요?</span><br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
-      <p class="hero-sub">
-        견적왕은 원룸·호텔·기업 다회선 인터넷의 모든 통신사 조건 비교와 지원금 최대 지급까지 한 번에 진행합니다.
-        상담부터 사후관리까지 한 담당자가 끝까지 맡습니다.
-      </p>
+      <p class="hero-sub">원룸·호텔·기업 전 통신사 비교부터 개통·사후관리까지 한 담당자가 끝까지 맡습니다.</p>
       <div class="hero-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
         <div class="hero-cta-main">
           <a class="btn btn-light cta-call" href="tel:1833-8859" data-consult-call aria-label="1833-8859로 바로 전화걸기">
@@ -8362,7 +8360,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <div class="promo-copy">
           <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 14초 안내</p>
           <h2 class="promo-title">14초로 보는 견적왕</h2>
-          <p class="promo-desc">모든 통신사 요금 비교부터 지원금 최대 지급까지, 14초로 정리했습니다.</p>
         </div>
         <div class="promo-frame">
           <video id="promoVideo" loop src="./promo.mp4?v=202612122010" poster="./promo-poster.jpg?v=202612122010" autoplay muted playsinline controls preload="metadata" aria-label="견적왕 14초 홍보 영상"></video>
@@ -8371,7 +8368,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
           <a class="promo-cta" href="#quote">요금 계산하기</a>
         </div>
-        <p class="promo-note">소리는 필요할 때 켜세요.</p>
       </div>
     </section>
   </div>
@@ -8383,25 +8379,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <ul class="trust-card gold-card reveal" aria-label="견적왕 신뢰 배지">
       <li class="trust-item gold-item">
         <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span>
-        <span class="trust-txt"><b>모든 통신사 요금 투명 비교</b><span>LG · SK · KT · 스카이라이프 · 헬로비전</span></span>
+        <span class="trust-txt"><b>모든 통신사 요금 비교</b><span>5사 비교</span></span>
       </li>
       <li class="trust-item gold-item">
         <span class="gold-medal shield" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
-        <span class="trust-txt"><b>사은품 통신사 직접 입금</b><span>오영업·구두약속 ZERO · 통신사 입금 확인</span></span>
+        <span class="trust-txt"><b>사은품 통신사 직접 입금</b><span>구두약속 ZERO</span></span>
       </li>
       <li class="trust-item gold-item">
         <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>
-        <span class="trust-txt"><b>다회선·기업 전문 설계</b><span>원룸·모텔·병원·공장·사무실 1분 견적</span></span>
+        <span class="trust-txt"><b>다회선·기업 전문 설계</b><span>원룸·모텔·병원·사무실</span></span>
       </li>
       <li class="trust-item gold-item">
         <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
-        <span class="trust-txt"><b>전국 설치 · 직통 상담</b><span>1833-8859 · 접수 즉시 안내</span></span>
+        <span class="trust-txt"><b>전국 설치 · 직통 상담</b><span>1833-8859</span></span>
       </li>
       <li class="trust-credit">
         <span class="trust-credit-ic" aria-hidden="true"><svg class="ic"><use href="#i-award"/></svg></span>
         <span class="trust-credit-txt">
           <b>전국 다회선 1등 전문점</b>
-          <span>안심 개통 · 검증된 실적</span>
+          <span>안심 개통</span>
         </span>
       </li>
     </ul>
@@ -8463,9 +8459,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <p class="sec-kicker">실시간 통계 · 30분 반영</p>
         <h2 class="sec-title">실시간 고객 설치 선호도</h2>
         <p class="sec-desc">
-          설치비·공유기·사후조건까지 함께 따진 <b>원룸·모텔 12실 · 500M · 3년</b> 기준입니다.
-          통신사별 <b>지원금 순위(1·2·3위)</b>에 고객 견적 조회(선호도)·실제 접수·개통완료·<b>시장 흐름(통신사별 공시·프로모션 추이)</b>을 합산해 <b>총 종합 순위</b>를 매기고,
-          30분마다 다시 계산합니다. 금액은 바로 아래 요금 계산기와 같은 단가표로 계산한 월 합계(VAT 포함)이며, 항목 금액은 VAT 별도입니다.
+          <b>12실·500M·3년</b> 기준, 지원금·선호도·개통 실적·시장 흐름을 30분마다 반영한 종합 순위입니다. 금액은 아래 계산기와 같은 단가표(VAT 포함) 기준입니다.
         </p>
       </div>
       <div class="pref-top">
@@ -8487,8 +8481,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
            곡선 그래프와 기준 표시는 그대로 두고, ※ 안내 문구만 남깁니다.
            (같은 금액은 바로 아래 요금 계산기에서 같은 단가표로 계산됩니다) -->
       <p class="pref-foot" id="prefFoot">
-        <span class="pref-foot-star">※ 본 그래프는 지원금 수준·고객 견적 조회(선호도)·실제 접수 및 개통완료 건수·시장 흐름(통신사별 공시·프로모션 추이)을 30분 단위로 종합해 자동 반영됩니다.</span>
-        <span class="pref-foot-sub">최근 6시간 30분 구간 흐름 · 금액은 아래 계산기와 같은 단가표(항목 VAT 별도 · 합계 VAT 별도/포함) · 설치비·사은품은 현장 조건에 따라 다름 · 문의 1833-8859</span>
+        <span class="pref-foot-star">※ 지원금·선호도·개통 실적·시장 흐름을 30분마다 자동 반영합니다.</span>
+        <span class="pref-foot-sub">최근 6시간 흐름 · 항목 VAT 별도 · 합계 VAT 별도/포함 · 문의 1833-8859</span>
       </p>
     </div>
   </div>
@@ -8565,9 +8559,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <div class="sec-head reveal">
       <p class="sec-kicker">실시간 견적 계산기</p>
       <h2 class="sec-title">통신사 요금,<br>조건만 넣으면 바로 나옵니다</h2>
-      <p class="sec-desc">
-        세대 수·속도·TV 등급만 고르면 모든 통신사 월 요금이 바로 나옵니다.
-      </p>
+      <p class="sec-desc">호실 수·속도·TV 등급만 고르면 모든 통신사 월 요금이 바로 나옵니다.</p>
     </div>
 
     <noscript>
@@ -8649,7 +8641,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="pane" id="paneMulti" role="tabpanel" aria-labelledby="tabMulti">
         <div class="calc-grid">
           <div class="calc-col">
-            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>모든 항목 단가는 <b>VAT 별도(공급가액)</b> 기준이며, <b>최종 합계</b>는 <b>VAT 별도·포함</b>을 함께 표시합니다. (설치비 1회성·VAT 포함)</span></p>
             <div class="q-block carrier-first">
               <div class="q-label">1단계 · 통신사 선택 <span class="hint">고르면 아래 상품명이 그 통신사 공식 이름으로 바뀝니다</span></div>
               <div class="seg four" role="group" aria-label="통신사 선택">
@@ -8680,7 +8672,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                 <button type="button" data-type="gosiwon" aria-pressed="false">고시원·오피스텔</button>
                 <button type="button" data-type="hospital" aria-pressed="false">병원·요양원·기숙사</button>
               </div>
-              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 일반 멀티라인(홈 다회선)</b>만 가능하며, <b>병원·모텔·호텔·요양병원(요양원)·기숙사·고시원 = 기업 다회선(보증보험 발행 필수)</b>으로 자동 적용됩니다. (SK·KT는 전 업종 가능)</p>
+              <p class="contract-note" id="typeNote">LG U+는 <b>원룸·빌라 = 홈 다회선</b>, <b>병원·모텔·호텔·요양병원(요양원)·기숙사·고시원 = 기업 다회선(보증보험 필수)</b>으로 자동 적용됩니다. (SK·KT 전 업종 가능)</p>
             </div>
 
             <div class="q-block">
@@ -8725,7 +8717,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                   <button type="button" id="bizL2Inc" aria-label="L2 층장비 늘리기">＋</button>
                 </div>
               </div>
-              <p class="contract-note" id="bizExtraNote">인터넷 회선 2개당 L2 1대(홀수는 올림)로 자동 계산됩니다. 회선을 ＋로 늘리면 L2도 같이 오르고, L2만 따로 더 넣을 수도 있습니다.</p>
+              <p class="contract-note" id="bizExtraNote">인터넷 회선 2개당 L2 1대(홀수 올림) 자동 계산 · L2만 따로 추가할 수 있습니다.</p>
             </div>
 
             <!-- 2026-12-14 · 통화 녹취용 교환기(DCS) — 호텔·모텔 등 기업 다회선에서 녹취가 필요할 때만 선택합니다.
@@ -8739,7 +8731,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                   <span class="dcs-price" id="dcsPrice">110회선 이하 750,000원 <em>(VAT 별도 · VAT 포함 825,000원 · 일시불)</em></span>
                 </span>
               </label>
-              <p class="contract-note" id="dcsNote">110회선(객실) 이하 750,000원 · 111회선 이상 2,200,000원 (VAT 별도 · 일시불). 월 요금 합계에는 들어가지 않습니다.</p>
+              <p class="contract-note" id="dcsNote">110회선 이하 750,000원 · 111회선 이상 2,200,000원 (VAT 별도·일시불, 월 합계 별도).</p>
             </div>
 
             <div class="q-block">
@@ -8801,10 +8793,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                 <span id="multiExtraToggleOn" hidden>－ 스카이라이프 · 헬로비전 접기</span>
               </button>
             </div>
-            <p class="lg-lead-line" id="lgLeadLine"><b>주력 추천은 LG U+</b> — 설치비 무상(공사비 포함)에 지원금 조건이 가장 유리해 원룸·다회선에서 가장 많이 선택합니다. KT는 기업·안정성(월 요금은 높은 편), SK는 보조 옵션으로 같은 조건에서 함께 비교합니다. 표시 금액은 모든 통신사 실제 단가표 그대로입니다.</p>
+            <p class="lg-lead-line" id="lgLeadLine"><b>주력 추천은 LG U+</b> — 설치비 무상(공사비 포함)에 지원금 조건이 가장 유리해 원룸·다회선에서 가장 많이 선택합니다. KT는 기업·안정성, SK는 보조 옵션으로 함께 비교합니다.</p>
             <p class="calc-note">
-              약정 기간 안에 해지하면 위약금과 할인 반환금이 청구되니 상담 때 함께 확인하세요.<br>
-              표시 요금은 3년 약정 기준이며, 항목별 금액은 <b>VAT 별도</b>, 최종 합계에 <b>VAT 별도·포함</b> 금액을 함께 안내합니다. 설치비는 1회성이며 VAT 포함 금액입니다.
+              약정 중 해지 시 위약금·할인 반환금이 청구됩니다. 3년 약정 기준 · 항목 <b>VAT 별도</b> · 합계 <b>VAT 별도·포함</b> · 설치비 1회성(VAT 포함).
             </p>
             <div class="calc-actions consult-actions" data-consult-actions>
               <a class="btn btn-solid cta-call" href="tel:1833-8859" data-consult-call>
@@ -8840,7 +8831,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="pane" id="paneSoho" role="tabpanel" aria-labelledby="tabSoho" hidden>
         <div class="calc-grid">
           <div class="calc-col">
-            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>모든 항목 단가는 <b>VAT 별도(공급가액)</b> 기준이며, <b>최종 합계</b>는 <b>VAT 별도·포함</b>을 함께 표시합니다. (설치비 1회성·VAT 포함)</span></p>
             <div class="q-block" id="sohoCarrierBlock">
               <div class="q-label">희망 통신사 <span class="hint">통신사를 선택하면 해당 통신사 상품·단가로 바뀝니다</span></div>
               <div class="chips" id="sohoCarrierChips" role="group" aria-label="소호·기업 통신사">
@@ -8954,9 +8945,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>
             <div class="soho-sales" id="sohoSales" hidden></div>
             <p class="calc-note">
-              표시 요금은 <b>3년 약정</b> 기준이며, 항목별 금액은 <b>VAT 별도</b>, 최종 합계에
-              <b>VAT 별도·포함</b> 금액을 함께 안내합니다. 설치비(1회성·VAT 포함)와 지원금은 현장 조건과
-              상담 시점에 따라 달라지며, 최종 견적은 전화 상담으로 확정됩니다.
+              <b>3년 약정</b> 기준 · 항목 <b>VAT 별도</b> · 합계 <b>VAT 별도·포함</b> · 설치비 1회성(VAT 포함). 현장 조건에 따라 최종 견적은 상담으로 확정됩니다.
             </p>
           </div>
         </div>
@@ -9047,7 +9036,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="pane" id="paneQuick" role="tabpanel" aria-labelledby="tabQuick" hidden>
         <div class="quick-wrap">
           <div class="quick-col">
-            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>이 계산기의 <b>모든 항목 단가·금액은 VAT 별도(공급가액)</b> 기준입니다. <b>최종 합계</b>는 <b>VAT 별도</b>와 <b>VAT 포함</b> 두 가지를 함께 표시합니다. (설치비는 1회성·VAT 포함)</span></p>
+            <p class="vat-basis"><span class="vb-ic" aria-hidden="true">💡</span><span>모든 항목 단가는 <b>VAT 별도(공급가액)</b> 기준이며, <b>최종 합계</b>는 <b>VAT 별도·포함</b>을 함께 표시합니다. (설치비 1회성·VAT 포함)</span></p>
             <div class="quick-block">
               <div class="quick-label">1단계 · 희망 통신사</div>
               <div class="chips" role="group" aria-label="통신사">
@@ -9132,7 +9121,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <span class="ex-ico" aria-hidden="true">🔔</span>
         <div class="ex-head-txt">
           <b>내 인터넷 만기일 무료 알림 받기</b>
-          <span>인터넷 약정 <b class="ex-nb">만기 90일 전,</b> 갈아타기 딱 좋은 시점만 무료로 알려드려요. 지금 우리 고객이 아니어도 신청할 수 있습니다.</span>
+          <span>약정 <b class="ex-nb">만기 90일 전</b>에 무료로 알려드립니다. 지금 고객이 아니어도 신청할 수 있습니다.</span>
         </div>
       </div>
       <div class="ex-seg" role="group" aria-label="설치 시점을 아는지 선택해 주세요">
@@ -10226,7 +10215,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
         <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
       </div>
-      <p class="pj-note">이미 접속코드를 받으신 협력점·파트너는 페이지 맨 아래 <b>관계자 로그인</b>을 이용해 주세요.</p>
+      <p class="pj-note">이미 접속코드를 받으신 분은 협력점은 <b>/sales</b>, 파트너는 <b>/partner</b> 전용 주소에서 입장해 주세요.</p>
     </div>
   </div>
 </section>
@@ -10246,28 +10235,28 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <span class="step-num">01</span>
         <div>
           <h3>상담·조건 확인</h3>
-          <p>건물 유형과 규모, 희망 통신사를 알려 주세요. 필요한 회선과 장비를 함께 확인합니다.</p>
+          <p>건물 유형·규모와 희망 통신사를 확인합니다.</p>
         </div>
       </li>
       <li class="step reveal">
         <span class="step-num">02</span>
         <div>
           <h3>비교·무료 견적</h3>
-          <p>전 통신사 조건을 같은 기준으로 비교해 가장 알맞은 구성을 안내해 드립니다.</p>
+          <p>전 통신사 조건을 같은 기준으로 비교해 안내합니다.</p>
         </div>
       </li>
       <li class="step reveal">
         <span class="step-num">03</span>
         <div>
           <h3>설치 일정 조율</h3>
-          <p>사업장 일정에 맞춰 설치 날짜와 시간을 정합니다. 전국 어디든 진행합니다.</p>
+          <p>사업장 일정에 맞춰 설치 날짜를 정합니다.</p>
         </div>
       </li>
       <li class="step reveal">
         <span class="step-num">04</span>
         <div>
           <h3>개통·사후 관리</h3>
-          <p>설치와 개통까지 확인하고, 이후 회선 추가나 변경 상담도 이어서 도와드립니다.</p>
+          <p>개통 확인 후 회선 추가·변경·A/S까지 맡습니다.</p>
         </div>
       </li>
     </ol>
@@ -10314,53 +10303,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
 <section class="section fold-sec" id="faq">
   <div class="wrap">
-    <details class="fold-card">
-      <summary>
-        <span class="fold-ic" aria-hidden="true">💬</span>
-        <span class="fold-txt"><b>자주 묻는 질문</b><small>설치 지역 · 통신사 비교 · 비용 · 서류 7가지</small></span>
-        <span class="fold-cue" aria-hidden="true"></span>
-      </summary>
-      <div class="fold-body">
-<div class="faq reveal">
-      <details>
-        <summary>설치 가능한 지역은 어디까지인가요?</summary>
-        <p class="ans">전국 어디든 설치 상담이 가능합니다. 지역과 건물 유형을 알려 주시면 설치 일정을 확인해 드립니다.</p>
-      </details>
-      <details>
-        <summary>어떤 통신사를 비교해 주나요?</summary>
-        <p class="ans">KT, SK브로드밴드, LG U+, 스카이라이프, LG헬로비전 등 <b>전 통신사</b>를 취급하며, 같은 조건으로 요금과 설치 조건을 비교해 드립니다.</p>
-      </details>
-      <details>
-        <summary>객실이 몇 실부터 다회선 상담이 되나요?</summary>
-        <p class="ans">객실 수와 건물 유형에 따라 알맞은 구성이 달라집니다. 실 수를 알려 주시면 상담 때 확인해 가장 나은 방법으로 안내해 드립니다.</p>
-      </details>
-      <details>
-        <summary>기존 인터넷 약정이 남아 있는데 바꿀 수 있나요?</summary>
-        <p class="ans">네, 기존 약정과 위약금을 함께 확인해 드립니다. 남은 기간과 조건을 비교해 유리한 쪽을 안내해 드리니 부담 없이 문의해 주세요.</p>
-      </details>
-      <details>
-        <summary>에스원·캡스·텔레캅 CCTV·보안 상담도 함께 되나요?</summary>
-        <p class="ans">네! 소호 인터넷과 함께 에스원(세콤)·SK쉴더스 캡스·KT텔레캅 CCTV 및 보안 상담도 가능합니다. 설치할 카메라 대수만 알려주시면 현장 조건에 맞춰 함께 정리해 드립니다.</p>
-      </details>
-      <details>
-        <summary>견적에 비용이 있나요?</summary>
-        <p class="ans">아니요, <b>무료</b>입니다. 건물 유형과 규모를 알려 주시면 비교한 견적을 안내해 드립니다.</p>
-      </details>
-      <details>
-        <summary>화면에 나오는 계산 금액 그대로 가입되나요?</summary>
-        <p class="ans">계산기는 통신사 요금표의 <b>단가와 할인 조건</b>을 그대로 적용해 월 요금과 설치비를 계산합니다. 다만 지원금·사은품, 선납권 사용 여부, 현장 공사 조건에 따라 최종 금액은 달라질 수 있어 상담으로 확정해 드립니다.</p>
-      </details>
-      </div>
-      </div>
-    </details>
-    <!-- 2026-12-20 · 건물주·사업자 FAQ 52선 전용 페이지 링크 (고객 화면 전용 · #faq 는 작업 모드에서 숨김) -->
+    <!-- 2026-12-21 · 자주 묻는 질문 하나로 통합 — 기존 접이식 7문항과 52선 링크 두 개를 단일 링크 카드로 합침 (고객 화면 전용 · #faq 는 작업 모드에서 숨김) -->
     <a class="faq-more" href="./faq.html" id="faq52Link">
-      <span class="faq-more-ic" aria-hidden="true">📚</span>
-      <span class="faq-more-tx"><b>건물주·사업자 자주 묻는 질문 52선 보기 →</b><small>원룸·다가구 다회선 / 모텔·호텔·펜션 / 고시원·기숙사·요양원 / 소호 매장·오피스넷 / 설치비·보증보험·A/S·구내공사 / 제휴 안내</small></span>
+      <span class="faq-more-ic" aria-hidden="true">💬</span>
+      <span class="faq-more-tx"><b>자주 묻는 질문</b><small>설치 지역·통신사 비교·요금·서류·업종별 Q&amp;A 한눈에 보기 →</small></span>
     </a>
   </div>
 </section>
-
 
 <!-- ===== contact ===== -->
 <section class="contact" id="contact">
@@ -10369,8 +10318,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <p class="eyebrow" style="border-color:rgba(255,255,255,.2)"><span class="dot" aria-hidden="true"></span>전화 한 통이면 충분합니다</p>
     <h2 class="sec-title" style="margin-top:16px">지금 조건으로<br>무료 견적 받아보세요</h2>
     <p style="margin-top:14px;max-width:32em;font-size:15.5px;line-height:1.72">
-      건물 유형과 객실 수, 희망 통신사만 알려 주시면 됩니다.
-      비교한 견적부터 설치 일정까지 한 번에 안내해 드립니다.
+      건물 유형·객실 수·희망 통신사만 알려 주세요. 비교 견적부터 설치 일정까지 한 번에 안내합니다.
     </p>
     <a class="phone-big" href="tel:1833-8859">
       1833-8859
@@ -10389,7 +10337,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     </div>
     <div class="contact-meta">
       <span class="cm-rank">전국 다회선·기업 인터넷 No.1 전문점</span>
-      <span class="cm-rank">설치부터 사후관리까지 전담 케어</span>
       <span>전국 설치</span>
       <span>전 통신사 비교</span>
       <span>무료 맞춤 견적</span>
@@ -10434,6 +10381,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       본 페이지의 요금·지원금·사은품·설치 조건은 통신사 정책·상품·약정 및 상담 시점에 따라 차등 적용될 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다. 실제 가입 조건은 상담을 통해 확정됩니다.
       표시된 통신사명은 각 사의 상표입니다. · 서비스 통계 및 보안 점검을 위해 접속 시 IP, 대략적 지역(시/도), 유입 경로·검색어, 기기 정보가 기록될 수 있습니다.
     </p>
+    <!-- 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) 분리 — 고객 화면에서는 관계자 로그인 버튼을 숨깁니다 -->
+    <style>#modeStaff{display:none !important}</style>
     <div class="f-mode">
       <div class="f-mode-actions">
         <button type="button" class="f-signup f-signup-primary" id="modeStaff" data-mode-open="staff" aria-haspopup="dialog" aria-pressed="false">
@@ -10443,7 +10392,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="button" class="f-signup" id="modeSignup">협력점·파트너 가입 신청</button>
         <button type="button" class="f-signup" id="modeCustomer" data-mode-set="customer" aria-pressed="true" hidden>일반 고객 화면으로</button>
       </div>
-      <p class="f-role-note" id="roleModeNote">관계자 로그인은 이름과 접속코드로 입장합니다.</p>
+      <p class="f-role-note" id="roleModeNote">협력점은 /sales · 파트너는 /partner · 본사는 /admin 전용 주소에서 이름과 접속코드로 입장합니다.</p>
       <span class="f-mode-note">접속코드 전용 · 본사 1833-8859</span>
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--muted);opacity:.78;display:flex;flex-direction:column;gap:4px">
@@ -10591,6 +10540,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
       <p class="modal-foot">본사가 승인하면 <b>접속코드</b>가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있고, 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+      <button type="button" class="btn btn-outline" id="pinGoSignup" style="width:100%;margin-top:8px">아직 접속코드가 없으신가요? 가입 신청하기</button>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
@@ -13413,24 +13363,26 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* 역할별 입장 창 — 문구는 '관계자 로그인(협력점·파트너·본사 공용)' 하나로 통일하고,
      코드 종류(협력점·파트너·본사·본사 정산·마스터)는 입력한 코드로 자동 판별합니다. */
+  /* 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) — 주소에 맞는 로그인 창 문구.
+     코드 종류는 입력한 코드로 서버(hs_login)가 자동 판별하므로 어떤 역할의 코드든 입장은 그대로 됩니다. */
   var ROLE_HEAD = {
     sales: {
-      kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
-      desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
+      kicker: "협력점 전용 주소 · /sales", title: "협력점 로그인",
+      desc: "등록한 성함(업체명)과 접속코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
+      hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     },
     agency: {
-      kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
-      desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
+      kicker: "파트너 전용 주소 · /partner", title: "파트너 로그인",
+      desc: "등록한 성함(업체명)과 접속코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
+      hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     },
     admin: {
-      kicker: "협력점 · 파트너 · 본사 공용", title: "관계자 로그인",
-      desc: "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.",
-      name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
-      hint: "<b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
+      kicker: "본사 전용 주소 · /admin", title: "본사 로그인",
+      desc: "성함과 접속코드를 입력하세요. 본사 계정은 이름과 코드가 모두 맞아야 입장됩니다.",
+      name: "성함 *", ph: "등록한 성함",
+      hint: "<b>본사 계정은 성함과 접속코드가 모두 일치</b>해야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     }
   };
 
@@ -13466,10 +13418,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function openPin(target) {
     PIN_TARGET = (target === "admin") ? "admin" : (target === "agency" ? "agency" : (target === "auto" ? "auto" : "sales"));
-    /* 어느 버튼으로 들어와도 창은 '관계자 로그인' 하나입니다. 코드로 역할을 자동 판별합니다. */
-    if ($("pinKicker")) $("pinKicker").textContent = "협력점 · 파트너 · 본사 공용";
-    if ($("pinTitle")) $("pinTitle").textContent = "관계자 로그인";
-    if ($("pinDesc")) $("pinDesc").textContent = "등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.";
+    /* 역할별 전용 주소 문구는 바로 아래 selectGateTab → applyGateHead 가 ROLE_HEAD 로 채웁니다. */
     GATE_TAB = "login";
     selectGateTab("login");
     if ($("pinErr")) $("pinErr").textContent = "";
@@ -16737,7 +16686,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     });
     if ($("roleModeNote")) {
       $("roleModeNote").innerHTML = (m === "customer")
-        ? "관계자 로그인은 이름과 접속코드로 입장합니다."
+        ? "협력점은 /sales · 파트너는 /partner · 본사는 /admin 전용 주소에서 이름과 접속코드로 입장합니다."
         : (m === "sales" ? "협력점 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
           : (m === "agency" ? "파트너 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
@@ -18644,7 +18593,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("dcsNote")) {
       $("dcsNote").innerHTML = MULTI.dcs
         ? "<b>포함됨</b> — 이 견적 " + d.rooms + "실 기준 " + fmt(d.supply) + "원 (VAT 별도) / " + fmt(d.vat) + "원 (VAT 포함) 일시불 · 월 요금 합계와는 별도입니다."
-        : "110회선(객실) 이하 750,000원 · 111회선 이상 2,200,000원 (VAT 별도 · 일시불). 월 요금 합계에는 들어가지 않습니다.";
+        : "110회선 이하 750,000원 · 111회선 이상 2,200,000원 (VAT 별도·일시불, 월 합계 별도).";
     }
   }
 
@@ -19414,7 +19363,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         $("bizExtraNote").innerHTML = "현장 추가 반영 — " + addTxt.join(" · ") +
           " (월 · VAT 별도) · 기본값(1:8 회선 · 회선 2개당 L2 1대) 아래로는 내려가지 않습니다.";
       } else {
-        $("bizExtraNote").innerHTML = "인터넷 회선 2개당 L2 1대(홀수는 올림)로 자동 계산됩니다. 회선을 ＋로 늘리면 L2도 같이 오르고, L2만 따로 더 넣을 수도 있습니다.";
+        $("bizExtraNote").innerHTML = "인터넷 회선 2개당 L2 1대(홀수 올림) 자동 계산 · L2만 따로 추가할 수 있습니다.";
       }
     }
   }
@@ -32816,7 +32765,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var badge = primaryBadgeText().replace(/^주력\s*추천\s*[·:：-]\s*/, "");
     var others = carrierOrder().filter(function (k) { return k !== p; }).map(function (k) { return CARRIER_LABEL[k]; }).join(" · ");
     return "<b>주력 추천은 " + esc(CARRIER_LABEL[p]) + "</b> — " + esc(badge) +
-      " 조건으로 가장 많이 진행합니다. " + esc(others) + "도 같은 조건에서 함께 비교합니다. 표시 금액은 모든 통신사 실제 단가표 그대로입니다.";
+      " 조건으로 가장 많이 진행합니다. " + esc(others) + "도 같은 조건에서 함께 비교합니다.";
   }
 
   function renderCarriers() {
@@ -34601,6 +34550,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("modeSignup")) {
       $("modeSignup").addEventListener("click", openSignupGate);
     }
+    if ($("pinGoSignup")) {
+      $("pinGoSignup").addEventListener("click", function () { openSignupGate(); });
+    }
     if ($("partnerRecruitHero")) {
       $("partnerRecruitHero").addEventListener("click", function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -34732,8 +34684,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       selectGateTab("signup");
       return true;
     }
-    var m = /[?&]mode=(sales|admin)(?:[&#]|$)/.exec(search);
-    if (m) openPin(m[1]);
+    /* 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) → ?role= 로 들어오면 해당 역할 로그인 창을 바로 엽니다.
+       기존 ?mode=sales|admin 도 그대로 호환합니다. 이미 그 모드로 로그인된 상태면 창을 다시 띄우지 않습니다. */
+    var m = /[?&](?:mode|role)=(sales|agency|partner|admin)(?:[&#]|$)/.exec(search);
+    if (m) {
+      var rr = (m[1] === "partner") ? "agency" : m[1];
+      if (MODE === rr) return false;
+      openPin(rr);
+      return true;
+    }
+    return false;
   }
 
   /* ---------- header shadow ---------- */
@@ -37170,7 +37130,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T17:05:00+09:00";
+  var BUILD_VERSION = "2026-12-21T17:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
