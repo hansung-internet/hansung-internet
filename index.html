@@ -37520,7 +37520,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T20:55:00+09:00";
+  var BUILD_VERSION = "2026-12-21T21:00:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -48439,7 +48439,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!root || root.hidden) return;
     root.hidden = true;
     var cm = document.getElementById("consultModal"), pm = document.getElementById("pinModal");
-    if ((!cm || cm.hidden !== false) && (!pm || pm.hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
+    var am = document.getElementById("applyModal");
+    if ((!cm || cm.hidden !== false) && (!pm || pm.hidden !== false) && (!am || am.hidden !== false)) document.body.classList.remove("modal-open");
     if (refocus !== false && isoLastFocus && isoLastFocus.focus) { try { isoLastFocus.focus({ preventScroll: true }); } catch (eF) {} }
   }
   function isoIsOpen() { return !!(root && root.hidden === false); }
