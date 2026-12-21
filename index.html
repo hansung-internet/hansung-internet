@@ -3258,7 +3258,38 @@ body{font-variant-numeric:tabular-nums}
 }
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
-.f-legal-btn.f-legal-login{font-weight:800;text-decoration:none;border-color:color-mix(in srgb,var(--brand) 38%,var(--line));color:var(--ink)}
+.f-legal-btn.f-legal-login{
+  position:relative;overflow:hidden;isolation:isolate;
+  font-weight:800;text-decoration:none;
+  border-color:rgba(94,234,212,.85);
+  background:linear-gradient(135deg,#F2FFF9 0%,#5EEAD4 52%,#10D9A0 100%);
+  color:#04231C;
+  box-shadow:0 10px 22px -14px rgba(45,212,191,.95),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.f-legal-btn.f-legal-login>span{position:relative;z-index:1}
+/* 2026-12-22 · 모바일 우측 하단 AI 상담 버튼이 푸터 [전용 로그인]을 가리지 않도록 오른쪽 여백 확보 */
+@media (max-width:560px){.f-legal-nav{padding-right:58px}}
+/* 대각선 빛줄기 반짝임 — transform만 사용(스크롤 중에는 정지) */
+.f-legal-btn.f-legal-login::after{
+  content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:42%;pointer-events:none;z-index:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 40%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.42) 60%,rgba(255,255,255,0) 100%);
+  transform:translate3d(-170%,0,0) skewX(-18deg);
+  animation:footerLoginShine 4.8s ease-in-out infinite;
+  will-change:transform;
+}
+.f-legal-btn.f-legal-login:hover{
+  border-color:#FFFFFF;color:#04231C;
+  background:linear-gradient(135deg,#FFFFFF 0%,#7BF5E0 52%,#2AE5B3 100%);
+  box-shadow:0 12px 26px -14px rgba(45,212,191,1),inset 0 1px 0 rgba(255,255,255,.9);
+}
+@keyframes footerLoginShine{
+  0%{transform:translate3d(-170%,0,0) skewX(-18deg)}
+  58%,100%{transform:translate3d(320%,0,0) skewX(-18deg)}
+}
+html.is-scrolling .f-legal-btn.f-legal-login::after{animation-play-state:paused!important}
+.anim-off .f-legal-btn.f-legal-login::after{animation:none!important;display:none!important}
+@media (prefers-reduced-motion:reduce){.f-legal-btn.f-legal-login::after{animation:none!important;display:none!important}}
 
 /* ---------- 2026.12.17 · 고객용 현장사진 보내기 : 본사 발급 링크로만 열리는 전송 창 ----------
    공개 푸터 버튼은 없앴습니다. 본사에서 발급한 ?p=토큰 링크로 들어온 고객에게만 폼이 열리고,
@@ -10467,7 +10498,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="f-legal-nav">
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('privacy')">개인정보처리방침</button>
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('terms')">이용약관</button>
-        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog">전용 로그인</button>
+        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog"><span>전용 로그인</span></button>
       </div>
     </div>
   </div>
@@ -13519,7 +13550,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     /* 2026-12-21 · /partner 전용 로그인 창 — 가입 신청 탭은 없앴습니다. 이름+접속코드로 역할을 자동 구분합니다. */
     partner: {
       kicker: "견적왕 전용 로그인", title: "접속코드 로그인",
-      desc: "성함(업체명)과 접속코드를 입력하세요. 역할에 맞는 화면으로 자동으로 안내합니다.",
+      desc: "성함(업체명)과 접속코드를 입력하시면 전용 화면으로 바로 연결됩니다.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
       hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     }
@@ -37521,7 +37552,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T21:15:00+09:00";
+  var BUILD_VERSION = "2026-12-22T01:25:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -46181,7 +46212,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      · 제목 비교: 괄호·날짜·'약관 제외 Np'·'작성본' 같은 부가표기를 빼고, 멀티라인↔다회선을 같은 말로 봅니다.
      · 내용 비교: PDF 본문에서 뽑은 구분 키워드(집합건물·변경·위임장·통합A/B·10대 이상/미만·소호·오피스넷 등)가
        서로 어긋나면 제목이 비슷해도 다른 계약서로 보고 지우지 않습니다. */
-  var DBF_SYN = [["멀티라인", "다회선"], ["멀티 라인", "다회선"]];
+  var DBF_SYN = [["멀티라인서비스", "다회선"], ["멀티라인", "다회선"], ["멀티 라인", "다회선"], ["가입신청서", "신청서"]];
   var DBF_DECO = [
     /\([^)]*\)/g,
     /\[[^\]]*\]/g,
@@ -46240,27 +46271,77 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     for (var j = 0; j < y.length; j++) { if (x.indexOf(y[j]) < 0) return true; }
     return false;
   }
-  function dbfIsDup(row, car, title, fileName, disc) {
+  /* 문서 용도 태그 — 같은 통신사·상품군·가입유형·문서명이어도 용도가 다르면 다른 서식으로 봅니다.
+     (가입유형 new/change/renew/poa 등으로 이미 구분되는 말은 빼고, 이름·용도만 봅니다)
+     예: 오피스텔용 / 다가구용 / 집합건물 / 작성본 / 통합A·B / 10대 이상·미만 */
+  var DBF_PURPOSE = [
+    ["officetel", ["오피스텔"]],
+    ["dagagu", ["다가구"]],
+    ["jiphap", ["집합건물"]],
+    ["written", ["작성본"]],
+    ["home", ["홈용", "홈가입", "홈신청"]],
+    ["soho", ["우리가게", "소호"]],
+    ["office", ["오피넷", "오피스넷"]],
+    ["unitA", ["통합a"]],
+    ["unitB", ["통합b"]],
+    ["over10", ["10대이상"]],
+    ["under10", ["10대미만"]],
+    ["cctv", ["cctv"]],
+    ["bizcall", ["ai비즈콜"]]
+  ];
+  function dbfPurposeTags(s) {
+    var v = dbfFlat(String(s == null ? "" : s)).toLowerCase();
+    var out = [];
+    for (var i = 0; i < DBF_PURPOSE.length; i++) {
+      var keys = DBF_PURPOSE[i][1];
+      for (var j = 0; j < keys.length; j++) {
+        if (v.indexOf(dbfFlat(keys[j])) >= 0) { out.push(DBF_PURPOSE[i][0]); break; }
+      }
+    }
+    return out.sort().join(",");
+  }
+  /* 문서 종류 — 신규 가입 신청서끼리(예: ‘다회선 신규 신청서’와 ‘다회선 가입신청서’) 같은 용도로 묶을 때 씁니다 */
+  function dbfDocKind(s) {
+    var v = dbfFlat(String(s == null ? "" : s)).toLowerCase();
+    if (/위임장/.test(v)) return "poa";
+    if (/동의서/.test(v)) return "consent";
+    if (/명의변경/.test(v)) return "name";
+    if (/재약정/.test(v)) return "renew";
+    if (/변경신청|변경서/.test(v)) return "change";
+    if (/이용계약서|계약서/.test(v)) return "contract";
+    if (/신청서|신청\(|가입신청/.test(v)) return "application";
+    return "other";
+  }
+  /* 새 서식을 올릴 때 기존 것과 ‘같은 서식’인지 판별:
+     · 통신사·상품군·가입유형이 같고
+     · 문서명이 같고(괄호·날짜·작성본 표기 제거, 멀티라인=다회선, 가입신청서=신청서)
+     · 용도 태그(오피스텔용·다가구용·집합건물·작성본·통합A/B 등)가 같으면 → 기존 것을 교체합니다.
+     · 또는 같은 통신사·상품군·가입유형(new)의 ‘신규 신청서’끼리는 문서명이 조금 달라도 같은 용도로 보고 교체합니다. */
+  function dbfIsDup(row, car, prod, join, title, fileName, disc) {
     if (!row) return false;
     if (car && String(row.carrier || "") !== String(car)) return false;
+    if (prod && String(row.product || "all") !== String(prod)) return false;
+    if (join && String(row.join_type || "all") !== String(join)) return false;
+    /* 제목이 같아도 용도가 다르면(예: 오피스텔용 vs 다가구용, 집합건물 vs 신규, 작성본 vs 정본) 다른 서식입니다 */
+    if (dbfPurposeTags(title) !== dbfPurposeTags(row.title)) return false;
     var nb = dbfTitleBase(title);
     var nf = dbfTitleBase(fileName);
     var rb = dbfTitleBase(row.title);
     var rf = dbfTitleBase(row.file_name);
-    var sameName = (!!nb && nb === rb) || (!!nf && nf === rf) || (!!nb && nb === rf) || (!!nf && nf === rb);
-    if (!sameName) return false;
-    /* 제목이 같아도 내용 구분 키워드가 어긋나면(예: 집합건물·변경·위임장·통합A/B) 다른 계약서입니다 */
-    var nd = dbfDisc(title + " " + fileName).concat(disc || []);
-    var rd = dbfDisc(String(row.title || "") + " " + String(row.file_name || ""));
-    return !dbfDiscClash(nd, rd);
+    var sameName = (!!nb && (nb === rb || nb === rf)) || (!!nf && (nf === rb || nf === rf));
+    if (sameName) return true;
+    /* 동일 용도 신규 신청서 — 가입유형이 신규(new)이고 둘 다 신청서이면 문서명이 조금 달라도 같은 서식 */
+    if (String(join || "") === "new" && String(row.join_type || "") === "new" &&
+        dbfDocKind(title) === "application" && dbfDocKind(row.title) === "application") return true;
+    return false;
   }
 
-  function dbfPurgeOld(car, title, fileName, disc, newPath, extraId) {
+  function dbfPurgeOld(car, prod, join, title, fileName, disc, newPath, extraId) {
     var rows = (DGF_LIST || []).slice().filter(function (f) {
       if (!f || !f.id) return false;
       if (newPath && String(f.file_path || "") === String(newPath)) return false;
       if (extraId && String(f.id) === String(extraId)) return true;
-      return dbfIsDup(f, car, title, fileName, disc);
+      return dbfIsDup(f, car, prod, join, title, fileName, disc);
     });
     if (!rows.length) return Promise.resolve({ count: 0, ids: [], titles: [] });
     var ids = [], titles = [];
@@ -46370,7 +46451,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           if (!r2 || !r2.ok) { stop("목록 등록 실패 · " + ((r2 && r2.error) || "")); return; }
           var oldId = DGF_REPLACE;
           dbfClearReplace();
-          dbfPurgeOld(car, title, title + "." + ext, (isPdf && DBF_SCAN.key === key ? DBF_SCAN.disc : null), path, oldId).then(function (purged) {
+          dbfPurgeOld(car, prod, jn, title, title + "." + ext, (isPdf && DBF_SCAN.key === key ? DBF_SCAN.disc : null), path, oldId).then(function (purged) {
             var n = (purged && purged.count) || 0;
             if (purged && purged.ids && purged.ids.length) {
               var gone = purged.ids;
@@ -47960,7 +48041,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       /* 2026-12-09 파트너 수수료·물량·직원 권한·제휴 문의·배포 버전 */
       buildVersion: function () { return BUILD_VERSION; },
       /* 2026-12-16 · 약관 자동 제외·중복 계약서 판별 확인용 */
-      dbfDupCheck: function (row, car, title, fileName, disc) { return dbfIsDup(row, car, title, fileName, disc); },
+      dbfDupCheck: function (row, car, title, fileName, disc, prod, join) { return dbfIsDup(row, car, prod, join, title, fileName, disc); },
       dbfTitleBase: dbfTitleBase,
       dbfDisc: dbfDisc,
       dbfScanInfo: function () { return { status: DBF_SCAN.status, disc: DBF_SCAN.disc || [], keep: DBF_SCAN.keep || [], total: DBF_SCAN.total || 0, auto: DBF_SCAN.auto || null }; },
