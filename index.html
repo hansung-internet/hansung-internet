@@ -37520,7 +37520,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T20:45:00+09:00";
+  var BUILD_VERSION = "2026-12-21T20:55:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -45913,8 +45913,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         DBF_SCAN.status = "done";
         /* 2026-12-21 · AI 자동 분류 — PDF 본문 + 파일명으로 통신사·상품군·서류 구분·깔끔한 문서명을 자동으로 채웁니다 */
         try {
-          var allTxt = "";
-          for (var ti = 1; ti <= total; ti++) allTxt += " " + (texts[ti] || "");
+          var allTxt = "", totalP = (pages && pages.length) || DBF_SCAN.total || 0;
+          for (var ti = 1; ti <= totalP; ti++) allTxt += " " + (texts[ti] || "");
           dbfAutoClassify(f, allTxt, texts[keep[0]] || texts[1] || "");
         } catch (eAC) {}
         dbfPageBoxRender();
