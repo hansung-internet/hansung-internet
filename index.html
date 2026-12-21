@@ -2073,6 +2073,48 @@ body.modal-open{overflow:hidden}
   .admin-file,.admin-io-btn{min-height:40px}
 }
 
+/* ---------- 2026-12-21 · 협력점 회원가입 모달(#applyModal) — 정산 방식 가로 2칸 · 모바일 압축 · 제출 버튼 완전 노출 ---------- */
+#applyTaxChips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#applyTaxChips .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:8px 6px;text-align:center;font-size:12.4px;font-weight:800;line-height:1.25;white-space:normal;word-break:keep-all}
+#applyTaxChips .chip b{font-weight:800;font-size:12.4px;line-height:1.25}
+#applyTaxChips .chip small{font-size:9.8px;font-weight:600;line-height:1.25;color:var(--muted);letter-spacing:-.02em}
+#applyTaxChips .chip[aria-pressed="true"] small{color:var(--brand-strong)}
+#applyModal{padding:8px 10px calc(92px + env(safe-area-inset-bottom,0px));align-items:flex-start}
+#applyModal .modal-card{max-width:486px;width:100%;max-height:none;margin:6px auto 0;padding:16px 14px 22px;border-radius:18px;overflow:visible}
+#applyModal .modal-desc{font-size:11px;line-height:1.5;margin-top:4px}
+#applyModal .signup-sec{margin-top:10px;padding-top:8px;font-size:10px}
+#applyModal .signup-grid{gap:6px;margin-top:6px}
+#applyModal .lead-field{gap:3px}
+#applyModal .lead-field span{font-size:10.6px}
+#applyModal .lead-field input,#applyModal .lead-field textarea{min-height:42px;padding:8px 10px;font-size:14px}
+#applyModal .signup-hint{font-size:9.6px;line-height:1.45;margin-top:4px}
+#applyModal .lead-fee-note{font-size:9.8px;line-height:1.45;padding:6px 8px;margin-top:5px}
+#applyModal .doc-grid{gap:6px;margin-top:6px}
+#applyModal .doc-field{padding:8px 9px}
+#applyModal .doc-note{font-size:9.2px;line-height:1.4;margin-top:2px}
+#applyModal .doc-actions{margin-top:5px;gap:6px}
+#applyModal .doc-btn,#applyModal .doc-clear{min-height:30px;padding:5px 10px;font-size:10px}
+#applyModal .ct-panel{margin:8px 0}
+#applyModal .ct-head{padding:8px 10px}
+#applyModal .ct-lead{font-size:9.8px;line-height:1.45;padding:0 10px}
+#applyModal .ct-body{max-height:120px;padding:4px 10px 6px}
+#applyModal .ct-clause{padding:5px 0}
+#applyModal .ct-clause p{font-size:9.6px;line-height:1.5}
+#applyModal .ct-date{margin:4px 10px;font-size:9.8px}
+#applyModal .ct-acts{padding:0 10px 8px}
+#applyModal .gate-agree{margin-top:8px;padding:8px 9px;gap:7px;border-radius:10px}
+#applyModal .gate-agree input{width:18px;height:18px}
+#applyModal .gate-agree span{font-size:9.4px;line-height:1.5}
+#applyModal .gate-agree b{font-size:10px;margin-bottom:1px}
+#applyModal .sign-block{margin:8px 0 4px;padding:9px 10px;border-radius:12px}
+#applyModal .sign-head b{font-size:11px}
+#applyModal .sign-head span{font-size:9.4px}
+#applyModal #signPad{height:118px;margin-top:6px}
+#applyModal .sign-acts{margin-top:5px}
+#applyModal .sign-acts .btn{width:auto}
+#applyModal .pin-err{margin-top:4px}
+#applyModal #applySubmit{min-height:50px;margin-top:10px;font-size:15px}
+@media (min-width:520px){#applyModal{padding:18px 18px 40px}#applyModal .modal-card{padding:20px 20px 26px}}
 /* ---------- pin modal ---------- */
 .modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal-card{margin:auto}
@@ -3216,6 +3258,7 @@ body{font-variant-numeric:tabular-nums}
 }
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
+.f-legal-btn.f-legal-login{font-weight:800;text-decoration:none;border-color:color-mix(in srgb,var(--brand) 38%,var(--line));color:var(--ink)}
 
 /* ---------- 2026.12.17 · 고객용 현장사진 보내기 : 본사 발급 링크로만 열리는 전송 창 ----------
    공개 푸터 버튼은 없앴습니다. 본사에서 발급한 ?p=토큰 링크로 들어온 고객에게만 폼이 열리고,
@@ -5519,6 +5562,9 @@ body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margi
 .dg-cl-item b{display:block;font-size:11px;color:var(--ink);font-weight:900;margin-bottom:2px}
 .dg-cl-item em{font-style:normal;color:#A32626;font-weight:800}
 .dg-list{display:grid;gap:7px;margin-top:8px}
+.dg-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--brand) 7%,var(--surface));border:1px solid var(--line);font-size:12px}
+.dg-group-head b{font-weight:800;color:var(--ink)}
+.dg-group-head span{font-size:10.5px;font-weight:700;color:var(--muted)}
 .dg-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
 .dg-item .dg-meta{min-width:0;flex:1 1 160px}
 .dg-item b{display:block;font-size:11.6px;font-weight:900}
@@ -10420,6 +10466,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="f-legal-nav">
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('privacy')">개인정보처리방침</button>
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('terms')">이용약관</button>
+        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog">전용 로그인</button>
       </div>
     </div>
   </div>
@@ -10545,20 +10592,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <h2 id="pinTitle">관계자 로그인</h2>
     <p class="modal-desc" id="pinDesc">등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.</p>
 
-    <!-- 2026-12-21 · /partner 관계자 통합 입구 — 창 상단에 [신규 가입 신청] / [기존 가입자 로그인] 두 가지를 크게 나란히.
-         이 탭은 PIN_TARGET === "partner"(/partner·?role=partner)일 때만 보입니다. -->
-    <div class="gate-entry-tabs" id="gateTabs" role="tablist" aria-label="관계자 통합 입구" hidden>
-      <button type="button" class="gate-entry-tab" role="tab" data-gate-tab="signup" aria-selected="true" aria-controls="gateSignup">
-        <span class="get-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M12 17v-6M9 14l3-3 3 3"/></svg></span>
-        <span class="get-tx"><b>신규 가입 신청</b><small>처음이신 분 · 가입서 작성</small></span>
-      </button>
-      <button type="button" class="gate-entry-tab" role="tab" data-gate-tab="login" aria-selected="false" aria-controls="gateLogin">
-        <span class="get-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14.5v2.4"/></svg></span>
-        <span class="get-tx"><b>기존 가입자 로그인</b><small>접속코드를 받으신 분</small></span>
-      </button>
-    </div>
-
-    <!-- 2026-12-13 : 로그인 창과 가입 신청 창을 분리했습니다. /partner 통합 입구에서만 위 두 탭으로 오갑니다. -->
+    <!-- 2026-12-21 · 전용 로그인 창 1개 — 이름+접속코드로 본사·파트너·협력점을 서버가 자동 구분합니다. 가입 신청은 메인 사이트의 별도 모달(#applyModal)입니다. -->
 
     <div class="gate-view" id="gateLogin">
       <form id="pinForm" novalidate>
@@ -10573,7 +10607,6 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
       <p class="modal-foot">본사가 승인하면 <b>접속코드</b>가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있고, 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
-      <button type="button" class="btn btn-outline" id="pinGoSignup" style="width:100%;margin-top:8px">아직 접속코드가 없으신가요? 가입 신청하기</button>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
@@ -10585,138 +10618,150 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <button type="button" class="rep-apply-link" id="agencyBackLogin">이전 화면으로</button>
     </div>
 
-    <div class="gate-view" id="gateSignup" hidden>
-      <form id="applyForm" novalidate>
-        <p class="signup-sec">1. 기본 신상정보</p>
-        <div class="signup-grid">
-          <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO (띄어쓰기 없이)"></label>
-          <p class="signup-hint" id="applyNameHint" hidden></p>
-          <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-          <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
-          <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점">
-            <span class="org-chips" id="applyOrgChips" role="group" aria-label="소속·업종 빠른 선택">
-              <button type="button" class="chip" data-org="통신영업" aria-pressed="false">통신영업</button>
-              <button type="button" class="chip" data-org="프리랜서" aria-pressed="false">프리랜서</button>
-              <button type="button" class="chip" data-org="법인·대리점" aria-pressed="false">법인·대리점</button>
-              <button type="button" class="chip" data-org="건물·시설관리" aria-pressed="false">건물·시설관리</button>
-              <button type="button" class="chip" data-org="부동산·임대" aria-pressed="false">부동산·임대</button>
-              <button type="button" class="chip" data-org="숙박·펜션" aria-pressed="false">숙박·펜션</button>
-              <button type="button" class="chip" data-org="기타" aria-pressed="false">기타(직접 입력)</button>
-            </span>
-          </label>
-          <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 서울 강남 · 경기 수원 · 부산 해운대"></label>
-          <label class="lead-field wide"><span>추천인 (소개한 협력점 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
-        </div>
-        <datalist id="orgSuggest">
-          <option value="통신영업"></option>
-          <option value="프리랜서"></option>
-          <option value="법인·대리점"></option>
-          <option value="건물·시설관리"></option>
-          <option value="부동산·임대"></option>
-          <option value="숙박·펜션"></option>
-          <option value="인테리어·시공"></option>
-          <option value="유선방송·케이블"></option>
-        </datalist>
+  </div>
+</div>
 
-        <p class="signup-sec">2. 정산 계좌 · 세금계산서</p>
-        <div class="signup-grid">
-          <label class="lead-field"><span>은행명 *</span><input type="text" id="applyBank" placeholder="예: 국민은행"></label>
-          <label class="lead-field"><span>계좌번호 *</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
-          <label class="lead-field"><span>예금주 *</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
-          <label class="lead-field"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상"></label>
-        </div>
-        <div class="lead-field wide" style="margin-top:8px"><span>정산 방식 *</span>
-          <div class="chips tax-chips" id="applyTaxChips" role="group" aria-label="정산 방식">
-            <button type="button" class="chip" data-apply-tax="withholding_33" aria-pressed="true">3.3% 원천징수 공제 (개인·프리랜서)</button>
-            <button type="button" class="chip" data-apply-tax="tax_invoice" aria-pressed="false">세금계산서 발행 (+10% 부가세, 사업자)</button>
-          </div>
-          <p class="lead-fee-note" id="applyTaxNote">3.3% 원천징수 공제 · 실입금 = 지급액 × 0.967 (개인·프리랜서)</p>
-        </div>
-        <div class="signup-grid" id="applyBizFields">
-          <label class="lead-field"><span>사업자번호 (선택)</span><input type="text" id="applyBizNo" inputmode="numeric" placeholder="000-00-00000"></label>
-          <label class="lead-field"><span>상호 · 대표자 (선택)</span><input type="text" id="applyBizName" placeholder="OO상회 · 김OO ((주) 없이)">
-            <span class="org-chips" style="margin-top:4px"><small style="color:var(--muted);font-size:10.5px">(주)·주식회사 없이 상호명만, 띄어쓰기 없이 입력합니다</small></span></label>
-          <label class="lead-field wide"><span>홈택스(세금계산서 수신) 이메일 <span class="req" id="applyHometaxReq">(계산서 발행 시 필수)</span></span><input type="email" id="applyHometaxEmail" autocomplete="email" placeholder="세금계산서를 받을 이메일"></label>
-        </div>
-        <p class="bizdoc-note">세금계산서 발행(+10% 부가세)으로 정산하면 공급가에 부가세 10%를 더해 발행합니다. 사업자등록증 사본과 홈택스 수신 이메일이 있으면 관리자 승인 후 바로 발행할 수 있습니다.</p>
+<!-- ===== 2026-12-21 · 협력점 회원가입 신청 모달 (#applyModal) — 메인 사이트 [협력점 회원가입 신청]·?join=1 로만 열립니다.
+     · 탭 없이 신규 가입 신청서 하나만 — 상단 문구 「견적왕 협력점 가입 / 협력점 회원가입 신청」
+     · 정산 방식은 가로 2칸, 세금계산서를 고를 때만 사업자 항목이 펼쳐집니다.
+     · 개인정보 동의 → 자필 전자서명 → 가입 신청 제출 순서로 정리했습니다. ===== -->
+<div class="modal" id="applyModal" hidden>
+  <div class="modal-back" data-apply-close></div>
+  <div class="modal-card wide" id="applyCard" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <button type="button" class="modal-x" data-apply-close aria-label="닫기">×</button>
+    <p class="modal-kicker" id="applyKicker">견적왕 협력점 가입</p>
+    <h2 id="applyTitle">협력점 회원가입 신청</h2>
+    <p class="modal-desc" id="applyDesc">가입 신청서를 작성하면 본사 확인 후 접속코드를 안내드립니다.</p>
+    <form id="applyForm" novalidate>
+            <p class="signup-sec">1. 기본 신상정보</p>
+            <div class="signup-grid">
+              <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO (띄어쓰기 없이)"></label>
+              <p class="signup-hint" id="applyNameHint" hidden></p>
+              <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+              <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
+              <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점">
+                <span class="org-chips" id="applyOrgChips" role="group" aria-label="소속·업종 빠른 선택">
+                  <button type="button" class="chip" data-org="통신영업" aria-pressed="false">통신영업</button>
+                  <button type="button" class="chip" data-org="프리랜서" aria-pressed="false">프리랜서</button>
+                  <button type="button" class="chip" data-org="법인·대리점" aria-pressed="false">법인·대리점</button>
+                  <button type="button" class="chip" data-org="건물·시설관리" aria-pressed="false">건물·시설관리</button>
+                  <button type="button" class="chip" data-org="부동산·임대" aria-pressed="false">부동산·임대</button>
+                  <button type="button" class="chip" data-org="숙박·펜션" aria-pressed="false">숙박·펜션</button>
+                  <button type="button" class="chip" data-org="기타" aria-pressed="false">기타(직접 입력)</button>
+                </span>
+              </label>
+              <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 서울 강남 · 경기 수원 · 부산 해운대"></label>
+              <label class="lead-field wide"><span>추천인 (소개한 협력점 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
+            </div>
+            <datalist id="orgSuggest">
+              <option value="통신영업"></option>
+              <option value="프리랜서"></option>
+              <option value="법인·대리점"></option>
+              <option value="건물·시설관리"></option>
+              <option value="부동산·임대"></option>
+              <option value="숙박·펜션"></option>
+              <option value="인테리어·시공"></option>
+              <option value="유선방송·케이블"></option>
+            </datalist>
 
-        <p class="signup-sec">3. 증빙 서류 사진</p>
-        <p class="signup-hint">휴대폰 카메라로 촬영하거나 앨범에서 선택하세요. 사진은 자동으로 줄여서 이 브라우저에만 저장되며, <b>촬영 시각과 위치(허용한 경우)가 사진 오른쪽 아래에 자동 기록</b>됩니다. 관리자 승인·정산 확인에만 사용합니다.</p>
-        <div class="doc-grid" id="docGrid">
-        <div class="doc-field">
-          <div class="doc-head"><b>신분증 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-idCardBadge">미첨부</span></div>
-          <p class="doc-note">정산·본인확인·법적 증빙용 · 주민등록번호 뒷자리는 가린 사진을 올려 주세요.</p>
-          <div class="doc-actions">
-            <label class="doc-btn" for="doc-idCard">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" tabindex="-1" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
-            <button type="button" class="doc-clear" id="doc-idCardClear" hidden>삭제</button>
-          </div>
-          <img decoding="async" class="doc-thumb" id="doc-idCardThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="신분증 사본 미리보기" hidden>
-        </div>
-        <div class="doc-field">
-          <div class="doc-head"><b>정산 통장 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
-          <p class="doc-note">정산금 입금 계좌 확인용 · 은행명·예금주·계좌번호가 보이게 촬영하세요.</p>
-          <div class="doc-actions">
-            <label class="doc-btn" for="doc-bankbook">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" tabindex="-1" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
-            <button type="button" class="doc-clear" id="doc-bankbookClear" hidden>삭제</button>
-          </div>
-          <img decoding="async" class="doc-thumb" id="doc-bankbookThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="정산 통장 사본 미리보기" hidden>
-        </div>
-        <div class="doc-field">
-          <div class="doc-head"><b>사업자등록증 사본 <span class="req" style="color:var(--muted)">세금계산서 발행 시 필수</span></b><span class="doc-badge miss" id="doc-bizRegBadge">미첨부</span></div>
-          <p class="doc-note">세금계산서 발행 정산용 · 사업자번호·상호·대표자가 보이게 올려 주세요. 3.3% 정산은 선택입니다.</p>
-          <div class="doc-actions">
-            <label class="doc-btn" for="doc-bizReg">사진 촬영 / 앨범 선택</label>
-            <input type="file" class="doc-input" tabindex="-1" id="doc-bizReg" accept="image/*" aria-label="사업자등록증 사본 사진">
-            <button type="button" class="doc-clear" id="doc-bizRegClear" hidden>삭제</button>
-          </div>
-          <img decoding="async" class="doc-thumb" id="doc-bizRegThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="사업자등록증 사본 미리보기" hidden>
-        </div>
-        </div>
+            <p class="signup-sec">2. 정산 계좌 · 세금계산서</p>
+            <div class="signup-grid">
+              <label class="lead-field"><span>은행명 *</span><input type="text" id="applyBank" placeholder="예: 국민은행"></label>
+              <label class="lead-field"><span>계좌번호 *</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
+              <label class="lead-field"><span>예금주 *</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
+              <label class="lead-field"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상"></label>
+            </div>
+            <div class="lead-field wide" style="margin-top:8px"><span>정산 방식 *</span>
+              <div class="chips tax-chips" id="applyTaxChips" role="group" aria-label="정산 방식">
+                <button type="button" class="chip" data-apply-tax="withholding_33" aria-pressed="true"><b>3.3% 원천징수</b><small>개인·프리랜서</small></button>
+                <button type="button" class="chip" data-apply-tax="tax_invoice" aria-pressed="false"><b>세금계산서 발행</b><small>+10% 부가세 · 사업자</small></button>
+              </div>
+              <p class="lead-fee-note" id="applyTaxNote">3.3% 원천징수 공제 · 실입금 = 지급액 × 0.967 (개인·프리랜서)</p>
+            </div>
+            <div class="signup-grid" id="applyBizFields" hidden>
+              <label class="lead-field"><span>사업자번호 (선택)</span><input type="text" id="applyBizNo" inputmode="numeric" placeholder="000-00-00000"></label>
+              <label class="lead-field"><span>상호 · 대표자 (선택)</span><input type="text" id="applyBizName" placeholder="OO상회 · 김OO ((주) 없이)">
+                <span class="org-chips" style="margin-top:4px"><small style="color:var(--muted);font-size:10.5px">(주)·주식회사 없이 상호명만, 띄어쓰기 없이 입력합니다</small></span></label>
+              <label class="lead-field wide"><span>홈택스(세금계산서 수신) 이메일 <span class="req" id="applyHometaxReq">(계산서 발행 시 필수)</span></span><input type="email" id="applyHometaxEmail" autocomplete="email" placeholder="세금계산서를 받을 이메일"></label>
+            </div>
+            <p class="bizdoc-note" id="applyBizNote" hidden>세금계산서 발행(+10% 부가세)으로 정산하면 공급가에 부가세 10%를 더해 발행합니다. 사업자등록증 사본과 홈택스 수신 이메일이 있으면 관리자 승인 후 바로 발행할 수 있습니다.</p>
 
-        <div class="ct-panel" id="contractPanel">
-          <div class="ct-head"><b>견적왕 업무위탁(협력점) 계약서</b><em class="ct-legal">위탁인(갑) 한성정보통신 (서비스명: 견적왕 · 사업자등록번호 163-75-00390)</em><span id="contractVersionTag">2026-12-12 v2</span></div>
-          <p class="ct-lead">아래 계약서 전문을 끝까지 확인하고 동의해 주세요. <b>중요 표시(중요)</b>된 조항은 환수·제재·관할에 관한 핵심 조항입니다.</p>
-          <div class="ct-body" id="contractFull"></div>
-          <p class="ct-date">체결일(서명 당일 자동 기입 · Asia/Seoul): <b id="contractDateText">-</b><span id="contractDateYmd" hidden></span></p>
-          <div class="ct-acts">
-            <button type="button" class="btn btn-outline btn-sm" id="contractOpen">전문 접기 / 펼치기</button>
-            <button type="button" class="btn btn-outline btn-sm" id="contractCopy">계약서 전문 복사</button>
-          </div>
-        </div>
-        <label class="gate-agree">
-          <input type="checkbox" id="applyContractAgree">
-          <span><b>위 업무위탁(협력점) 계약서 전문을 확인하고 아래 ①~④ 중요 조항에 모두 동의합니다 (필수)</b>
-          ① <strong>개통 후 실사용 1년(365일, 이용정지 기간 제외) 이내 해지·직권해지·장기정지·요금제 하향 시 지급 수수료 100% 환수</strong>를 확인했습니다.<br>
-          ② <strong>명의도용·허위·유령개통 및 사은품 임의 착복 적발 시 사기·횡령·업무방해 형사고소, 100% 환수 + 실손해 전액 + 약정 위약벌 2배 및 미지급 시 지급명령·강제집행 책임</strong>을 확인했고, <strong>고객 사은품(지원금)은 각 해당 통신사가 고객 본인 계좌로 직접 입금하며 협력점은 위탁 정산 수수료만 받는다</strong>는 점을 확인했습니다.<br>
-          ③ 분쟁 시 <strong>대전지방법원 천안지원</strong>을 제1심 전속적 합의관할 법원으로 정하는 데 동의합니다.<br>
-          ④ <strong>사기·부정이력·본사 블랙리스트 대조 및 예금주 실명 일치 자동 검증</strong>에 동의합니다.</span>
-        </label>
-        <div class="sign-block">
-          <div class="sign-head"><b>자필 전자서명 (필수)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
-          <canvas id="signPad" width="600" height="200" aria-label="자필 서명 입력란"></canvas>
-          <div class="sign-acts">
-            <button type="button" class="btn btn-outline btn-sm" id="signClear">지우기</button>
-            <span class="sign-msg" id="signMsg">서명란에 직접 서명해 주세요(필수).</span>
-          </div>
-          <div class="sign-preview" id="signPreview" hidden></div>
-        </div>
-        <label class="gate-agree">
-          <input type="checkbox" id="applyAgree">
-          <span><b>개인정보 수집·이용 · 정산 규정에 동의합니다 (필수)</b>
-          ① 이름·연락처·생년월일·정산계좌·증빙서류 사진은 협력점 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
-          ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b> (업무위탁 계약서 제4조·제5조에 동일하게 정하고 있습니다.)</span>
-        </label>
-        <p class="pin-err" id="applyMsg" role="alert"></p>
-        <div class="signup-contract-done" id="signupContractDone" hidden>
-          <b>서명한 위탁계약서가 보관되었습니다.</b>
-          <span>내 계약서를 PDF로 저장하거나 인쇄할 수 있습니다.</span>
-          <button type="button" class="btn btn-outline btn-sm" id="signupContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
-        </div>
-        <button type="submit" class="btn btn-solid" id="applySubmit">회원가입 신청</button>
-      </form>
-    </div>
+            <p class="signup-sec">3. 증빙 서류 사진</p>
+            <p class="signup-hint">휴대폰 카메라로 촬영하거나 앨범에서 선택하세요. 사진은 자동으로 줄여서 이 브라우저에만 저장되며, <b>촬영 시각과 위치(허용한 경우)가 사진 오른쪽 아래에 자동 기록</b>됩니다. 관리자 승인·정산 확인에만 사용합니다.</p>
+            <div class="doc-grid" id="docGrid">
+            <div class="doc-field">
+              <div class="doc-head"><b>신분증 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-idCardBadge">미첨부</span></div>
+              <p class="doc-note">정산·본인확인·법적 증빙용 · 주민등록번호 뒷자리는 가린 사진을 올려 주세요.</p>
+              <div class="doc-actions">
+                <label class="doc-btn" for="doc-idCard">사진 촬영 / 앨범 선택</label>
+                <input type="file" class="doc-input" tabindex="-1" id="doc-idCard" accept="image/*" aria-label="신분증 사본 사진">
+                <button type="button" class="doc-clear" id="doc-idCardClear" hidden>삭제</button>
+              </div>
+              <img decoding="async" class="doc-thumb" id="doc-idCardThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="신분증 사본 미리보기" hidden>
+            </div>
+            <div class="doc-field">
+              <div class="doc-head"><b>정산 통장 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
+              <p class="doc-note">정산금 입금 계좌 확인용 · 은행명·예금주·계좌번호가 보이게 촬영하세요.</p>
+              <div class="doc-actions">
+                <label class="doc-btn" for="doc-bankbook">사진 촬영 / 앨범 선택</label>
+                <input type="file" class="doc-input" tabindex="-1" id="doc-bankbook" accept="image/*" aria-label="정산 통장 사본 사진">
+                <button type="button" class="doc-clear" id="doc-bankbookClear" hidden>삭제</button>
+              </div>
+              <img decoding="async" class="doc-thumb" id="doc-bankbookThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="정산 통장 사본 미리보기" hidden>
+            </div>
+            <div class="doc-field" id="applyBizDocField" hidden>
+              <div class="doc-head"><b>사업자등록증 사본 <span class="req" style="color:var(--muted)">세금계산서 발행 시 필수</span></b><span class="doc-badge miss" id="doc-bizRegBadge">미첨부</span></div>
+              <p class="doc-note">세금계산서 발행 정산용 · 사업자번호·상호·대표자가 보이게 올려 주세요. 3.3% 정산은 선택입니다.</p>
+              <div class="doc-actions">
+                <label class="doc-btn" for="doc-bizReg">사진 촬영 / 앨범 선택</label>
+                <input type="file" class="doc-input" tabindex="-1" id="doc-bizReg" accept="image/*" aria-label="사업자등록증 사본 사진">
+                <button type="button" class="doc-clear" id="doc-bizRegClear" hidden>삭제</button>
+              </div>
+              <img decoding="async" class="doc-thumb" id="doc-bizRegThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="사업자등록증 사본 미리보기" hidden>
+            </div>
+            </div>
+
+            <div class="ct-panel" id="contractPanel">
+              <div class="ct-head"><b>견적왕 업무위탁(협력점) 계약서</b><em class="ct-legal">위탁인(갑) 한성정보통신 (서비스명: 견적왕 · 사업자등록번호 163-75-00390)</em><span id="contractVersionTag">2026-12-12 v2</span></div>
+              <p class="ct-lead">아래 계약서 전문을 끝까지 확인하고 동의해 주세요. <b>중요 표시(중요)</b>된 조항은 환수·제재·관할에 관한 핵심 조항입니다.</p>
+              <div class="ct-body" id="contractFull"></div>
+              <p class="ct-date">체결일(서명 당일 자동 기입 · Asia/Seoul): <b id="contractDateText">-</b><span id="contractDateYmd" hidden></span></p>
+              <div class="ct-acts">
+                <button type="button" class="btn btn-outline btn-sm" id="contractOpen">전문 접기 / 펼치기</button>
+                <button type="button" class="btn btn-outline btn-sm" id="contractCopy">계약서 전문 복사</button>
+              </div>
+            </div>
+            <label class="gate-agree">
+              <input type="checkbox" id="applyContractAgree">
+              <span><b>위 업무위탁(협력점) 계약서 전문을 확인하고 아래 ①~④ 중요 조항에 모두 동의합니다 (필수)</b>
+              ① <strong>개통 후 실사용 1년(365일, 이용정지 기간 제외) 이내 해지·직권해지·장기정지·요금제 하향 시 지급 수수료 100% 환수</strong>를 확인했습니다.<br>
+              ② <strong>명의도용·허위·유령개통 및 사은품 임의 착복 적발 시 사기·횡령·업무방해 형사고소, 100% 환수 + 실손해 전액 + 약정 위약벌 2배 및 미지급 시 지급명령·강제집행 책임</strong>을 확인했고, <strong>고객 사은품(지원금)은 각 해당 통신사가 고객 본인 계좌로 직접 입금하며 협력점은 위탁 정산 수수료만 받는다</strong>는 점을 확인했습니다.<br>
+              ③ 분쟁 시 <strong>대전지방법원 천안지원</strong>을 제1심 전속적 합의관할 법원으로 정하는 데 동의합니다.<br>
+              ④ <strong>사기·부정이력·본사 블랙리스트 대조 및 예금주 실명 일치 자동 검증</strong>에 동의합니다.</span>
+            </label>
+            <label class="gate-agree">
+              <input type="checkbox" id="applyAgree">
+              <span><b>개인정보 수집·이용 · 정산 규정에 동의합니다 (필수)</b>
+              ① 이름·연락처·생년월일·정산계좌·증빙서류 사진은 협력점 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
+              ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b> (업무위탁 계약서 제4조·제5조에 동일하게 정하고 있습니다.)</span>
+            </label>
+            <div class="sign-block">
+              <div class="sign-head"><b>자필 전자서명 (필수)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
+              <canvas id="signPad" width="600" height="200" aria-label="자필 서명 입력란"></canvas>
+              <div class="sign-acts">
+                <button type="button" class="btn btn-outline btn-sm" id="signClear">지우기</button>
+                <span class="sign-msg" id="signMsg">서명란에 직접 서명해 주세요(필수).</span>
+              </div>
+              <div class="sign-preview" id="signPreview" hidden></div>
+            </div>
+            <p class="pin-err" id="applyMsg" role="alert"></p>
+            <div class="signup-contract-done" id="signupContractDone" hidden>
+              <b>서명한 위탁계약서가 보관되었습니다.</b>
+              <span>내 계약서를 PDF로 저장하거나 인쇄할 수 있습니다.</span>
+              <button type="button" class="btn btn-outline btn-sm" id="signupContractPrint">내 위탁계약서 PDF 저장/인쇄</button>
+            </div>
+            <button type="submit" class="btn btn-solid" id="applySubmit">회원가입 신청</button>
+          </form>
   </div>
 </div>
 
@@ -11376,8 +11421,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     });
   }
 
+  /* 2026-12-21 보안: 같은 브라우저에서 계정을 바꿔도 이전 계정의 접수·협력점·파트너 목록이 섞이지 않게
+     메모리와 localStorage 캐시를 통째로 비웁니다. (새 계정 데이터는 서버에서 다시 받습니다) */
+  var ACCOUNT_CACHE_KEYS = [LEAD_KEY || "hansung.quote.leads.v1", PARTNER_KEY || "hansung.quote.partners.v1", "hansung.quote.upstream.v1", "hansung.quote.rep.v1"];
+  function clearAccountDataCache() {
+    try { if (typeof LEADS !== "undefined" && LEADS && LEADS.splice) LEADS.splice(0, LEADS.length); } catch (e1) {}
+    try { if (typeof PARTNERS !== "undefined" && PARTNERS && PARTNERS.splice) PARTNERS.splice(0, PARTNERS.length); } catch (e2) {}
+    try { if (typeof UPSTREAMS !== "undefined" && UPSTREAMS && UPSTREAMS.splice) UPSTREAMS.splice(0, UPSTREAMS.length); } catch (e3) {}
+    try { window.localStorage.removeItem("hansung.quote.leads.v1"); } catch (e4) {}
+    try { window.localStorage.removeItem("hansung.quote.partners.v1"); } catch (e5) {}
+    try { window.localStorage.removeItem("hansung.quote.upstream.v1"); } catch (e6) {}
+    try { window.localStorage.removeItem("hansung.quote.rep.v1"); } catch (e7) {}
+    try { HSDB_PULL_AT = 0; HSDB_PULL_TOKEN = ""; } catch (e8) {}
+    try { window.__HS_LEADS_BASELINE = false; } catch (e9) {}
+    return true;
+  }
+
   function hsdbLogout() {
     var t = HSDB.token;
+    try { clearAccountDataCache(); } catch (eCC) {}
     hsdbClearSession();
     if (!t) return { ok: true };
     return hsdbCall("hs_logout", { p_token: t });
@@ -13453,10 +13515,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       name: "성함 *", ph: "등록한 성함",
       hint: "<b>본사 계정은 성함과 접속코드가 모두 일치</b>해야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     },
-    /* 2026-12-21 · /partner 관계자 통합 입구 — 신규 가입 신청 / 기존 가입자 로그인 두 탭을 한 창에서 */
+    /* 2026-12-21 · /partner 전용 로그인 창 — 가입 신청 탭은 없앴습니다. 이름+접속코드로 역할을 자동 구분합니다. */
     partner: {
-      kicker: "견적왕 관계자 통합 입구", title: "관계자 입장",
-      desc: "신규 가입 신청과 기존 가입자 로그인을 한 곳에서 합니다.",
+      kicker: "견적왕 전용 로그인", title: "접속코드 로그인",
+      desc: "성함(업체명)과 접속코드를 입력하세요. 역할에 맞는 화면으로 자동으로 안내합니다.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
       hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     }
@@ -13467,17 +13529,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var h = ROLE_HEAD[role] || ROLE_HEAD.sales;
     var signup = ((role === "sales" || role === "partner") && GATE_TAB === "signup");
     if (role === "partner") {
-      /* 2026-12-21 · /partner 통합 입구 — 탭에 맞춰 머리말을 바꿉니다. */
-      if ($("pinKicker")) $("pinKicker").textContent = "견적왕 관계자 통합 입구";
-      if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 가입 신청" : "기존 가입자 로그인";
-      if ($("pinDesc")) $("pinDesc").textContent = signup
-        ? "가입 신청서를 작성하면 본사 확인 후 접속코드를 안내드립니다. 승인 뒤에는 같은 입구에서 접속코드로 입장합니다."
-        : "성함(업체명)과 접속코드를 입력하세요. 역할에 맞는 화면으로 자동으로 안내합니다.";
+      /* 2026-12-21 · /partner 전용 로그인 — kicker 「견적왕 전용 로그인」 · 제목 「접속코드 로그인」 하나만 */
+      if ($("pinKicker")) $("pinKicker").textContent = h.kicker;
+      if ($("pinTitle")) $("pinTitle").textContent = h.title;
+      if ($("pinDesc")) $("pinDesc").textContent = h.desc;
       if ($("pinNameLabel")) $("pinNameLabel").textContent = h.name;
       if ($("pinName")) $("pinName").setAttribute("placeholder", h.ph);
-      if ($("pinHint")) $("pinHint").innerHTML = signup
-        ? "이름·연락처·정산계좌·증빙서류를 등록하면 본사 확인 후 접속코드가 활성화됩니다."
-        : h.hint;
+      if ($("pinHint")) $("pinHint").innerHTML = h.hint;
       return;
     }
     if ($("pinKicker")) $("pinKicker").textContent = signup ? "협력점 가입" : h.kicker;
@@ -13492,29 +13550,48 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       : h.hint;
   }
 
+  /* 2026-12-21 · 탭 없음 — 'signup' 요청은 별도 회원가입 모달(#applyModal)로, 그 외에는 전용 로그인 창(#pinModal)만 */
   function selectGateTab(name) {
-    var role = PIN_TARGET || "sales";
-    var canSignup = (role === "sales" || role === "partner");
-    GATE_TAB = (name === "signup" && canSignup) ? "signup" : "login";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
-      b.setAttribute("aria-selected", b.getAttribute("data-gate-tab") === GATE_TAB ? "true" : "false");
-    });
-    if ($("gateTabs")) $("gateTabs").hidden = (role !== "partner");
+    if (name === "signup") { openApplyModal(); return; }
+    GATE_TAB = "login";
+    if ($("gateTabs")) $("gateTabs").hidden = true;
     if ($("gateAgency")) $("gateAgency").hidden = true;
-    if ($("gateLogin")) $("gateLogin").hidden = (GATE_TAB !== "login");
-    if ($("gateSignup")) $("gateSignup").hidden = (GATE_TAB !== "signup");
-    if ($("pinCard")) $("pinCard").classList.toggle("wide", GATE_TAB === "signup");
+    if ($("gateLogin")) $("gateLogin").hidden = false;
+    if ($("pinCard")) $("pinCard").classList.remove("wide");
     if ($("pinErr")) $("pinErr").textContent = "";
     if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     applyGateHead();
   }
 
+  /* 2026-12-21 · 협력점 회원가입 신청 모달 — 메인 [협력점 회원가입 신청] 버튼·?join=1 로 열립니다 */
+  function openApplyModal() {
+    if ($("pinModal")) $("pinModal").hidden = true;
+    if ($("applyMsg")) $("applyMsg").textContent = "";
+    if ($("applyKicker")) $("applyKicker").textContent = "견적왕 협력점 가입";
+    if ($("applyTitle")) $("applyTitle").textContent = "협력점 회원가입 신청";
+    if ($("applyModal")) {
+      $("applyModal").hidden = false;
+      try { if ($("applyModal").scrollTo) $("applyModal").scrollTo(0, 0); else $("applyModal").scrollTop = 0; } catch (e0) {}
+    }
+    document.body.classList.add("modal-open");
+    setTimeout(function () { try { if ($("applyName")) $("applyName").focus(); } catch (e1) {} }, 40);
+    return true;
+  }
+  function closeApplyModal() {
+    if ($("applyModal")) $("applyModal").hidden = true;
+    var pm = $("pinModal"), cm = $("consultModal"), dm = $("docModal"), rm = $("referralModal");
+    if ((!pm || pm.hidden !== false) && (!cm || cm.hidden !== false) && (!dm || dm.hidden !== false) && (!rm || rm.hidden !== false)) {
+      document.body.classList.remove("modal-open");
+    }
+  }
+
   function openPin(target) {
     PIN_TARGET = (target === "admin") ? "admin" : (target === "agency" ? "agency" : (target === "partner" ? "partner" : (target === "auto" ? "auto" : "sales")));
     /* 역할별 전용 주소 문구는 바로 아래 selectGateTab → applyGateHead 가 ROLE_HEAD 로 채웁니다.
-       2026-12-21 · /partner 통합 입구는 [신규 가입 신청] 탭을 먼저 보여 줍니다. */
+       2026-12-21 · /partner 는 기존 가입자 로그인 창 1개만 엽니다. */
+    if ($("applyModal")) $("applyModal").hidden = true;
     GATE_TAB = "login";
-    selectGateTab(PIN_TARGET === "partner" ? "signup" : "login");
+    selectGateTab("login");
     if ($("pinErr")) $("pinErr").textContent = "";
     if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     if ($("pinInput")) $("pinInput").value = "";
@@ -13523,7 +13600,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     document.body.classList.add("modal-open");
     setTimeout(function () {
       try {
-        var f = (GATE_TAB === "login") ? $("pinName") : $("applyName");
+        var f = $("pinName");
         if (f) f.focus();
       } catch (e) {}
     }, 40);
@@ -13843,7 +13920,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function closeConsult() {
     if ($("consultModal")) $("consultModal").hidden = true;
-    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+    if ((!$("pinModal") || $("pinModal").hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
   }
 
   function submitConsult() {
@@ -15862,6 +15939,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   /* 서버 로그인 성공 → 역할에 맞는 화면 하나만 엽니다 */
   function applyHsdbLogin(res, code, typedName) {
     if (!res || !res.ok) return false;
+    /* 2026-12-21 보안: 계정이 바뀌므로 이전 계정의 로컬 캐시를 지운 뒤 현재 계정 서버 데이터만 새로 받습니다 */
+    try { clearAccountDataCache(); } catch (eCC0) {}
+    try { if (typeof closeApplyModal === "function") closeApplyModal(); } catch (eCA) {}
     hsdbStoreSession(res);
     /* 서버가 master로 확인해 준 경우에만 이 탭에 화면 전환(마스터) 권한을 엽니다.
        코드를 소스에서 알아보지 않으므로, 여기서 받은 확인이 유일한 근거입니다.
@@ -15921,7 +16001,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function hsdbTryLoginAuto(name, code) {
     if (!hsdbOn()) return false;
     if ($("pinErr")) $("pinErr").textContent = "서버에서 접속코드를 확인하고 있어요…";
-    var roles = (PIN_TARGET === "agency" || PIN_TARGET === "partner") ? ["agency", "admin", "partner"] : ["admin", "partner", "agency"];
+    /* 2026-12-21 · /partner·전용 로그인은 admin(마스터·본사 정산) → agency(파트너) → partner(협력점) 순으로 확인 */
+    var roles = (PIN_TARGET === "agency") ? ["agency", "admin", "partner"] : ["admin", "agency", "partner"];
     var i = 0;
     var step = function () {
       if (i >= roles.length) {
@@ -15942,6 +16023,19 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       }).catch(function () { pinError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
     };
     step();
+    return true;
+  }
+
+  /* 이름 빈칸 로그인 — 마스터(대표) 코드만 이름 없이 본사 화면으로 들어갑니다. 그 외 계정은 이름 입력을 요구합니다. */
+  function hsdbTryLoginAdminOnly(code) {
+    if ($("pinErr")) $("pinErr").textContent = "서버에서 접속코드를 확인하고 있어요…";
+    hsdbLogin("admin", "", code).then(function (res) {
+      if (res && res.ok) { applyHsdbLogin(res, code, ""); return; }
+      var why = res && res.error;
+      if (why === "rate_limited") { pinError("로그인 시도가 너무 많습니다. 10분 뒤에 다시 시도해 주세요."); return; }
+      if (why === "offline" || why === "network") { pinError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+      pinError("등록한 성함(업체명)을 함께 입력해 주세요.");
+    }).catch(function () { pinError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); });
     return true;
   }
 
@@ -22845,7 +22939,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function closeQuote() {
     if ($("quoteModal")) $("quoteModal").hidden = true;
-    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+    if ((!$("pinModal") || $("pinModal").hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
   }
 
   /* ============================================================
@@ -24185,7 +24279,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function closeReferral() {
     if ($("referralModal")) $("referralModal").hidden = true;
-    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+    if ((!$("pinModal") || $("pinModal").hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
   }
 
   function loosePhone(v) {
@@ -27219,6 +27313,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         : "3.3% 원천징수 공제 · 실입금 = 지급액 × 0.967 (개인·프리랜서)";
     }
     if ($("applyHometaxReq")) $("applyHometaxReq").textContent = SIGNUP_TAX === "tax_invoice" ? "(필수)" : "(선택 · 계산서 발행 시 필수)";
+    /* 2026-12-21 · 세금계산서 발행을 고를 때만 사업자 항목·사업자등록증·안내문을 펼칩니다 (기본 3.3%는 숨김) */
+    var inv = SIGNUP_TAX === "tax_invoice";
+    ["applyBizFields", "applyBizNote", "applyBizDocField"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.hidden = !inv;
+    });
   }
 
   function setSignupTax(v) {
@@ -27852,7 +27952,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (codeTaken(code)) return fail("이미 사용 중인 코드입니다(" + codeTaken(code) + "). 다른 번호를 입력하세요.", "applyCode");
     if (!docIsAttached(SIGNUP_DOCS, "idCard")) return fail("신분증 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-idCard");
     if (!docIsAttached(SIGNUP_DOCS, "bankbook")) return fail("정산 통장 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-bankbook");
-    var bizish = SIGNUP_TAX === "tax_invoice" || !!bizNo || !!bizName;
+    var bizish = SIGNUP_TAX === "tax_invoice";
     if (bizish && !docIsAttached(SIGNUP_DOCS, "bizReg")) {
       return fail("사업자(세금계산서 발행·사업자번호 입력)로 등록하려면 사업자등록증 사본을 첨부해야 합니다.", "doc-bizReg");
     }
@@ -28034,7 +28134,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function closeDocView() {
     if ($("docModal")) $("docModal").hidden = true;
     DOC_VIEW = null;
-    if ($("pinModal") && $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+    if (($("pinModal") && $("pinModal").hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
   }
 
   function downloadDataUrl(url, filename) {
@@ -28515,7 +28615,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function closeRenewalSms() {
     if ($("renewalSmsModal")) $("renewalSmsModal").hidden = true;
-    if (!$("pinModal") || $("pinModal").hidden !== false) document.body.classList.remove("modal-open");
+    if ((!$("pinModal") || $("pinModal").hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
   }
 
   function markRenewalSmsSent(id) {
@@ -34656,8 +34756,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      ============================================================ */
   function openSignupGate() {
     if ($("applyMsg")) $("applyMsg").textContent = "";
-    openPin("sales");
-    selectGateTab("signup");
+    openApplyModal();
   }
 
   /* 2026-12-16 · 메인 '협력점 모집중' 배너 → 하부 #partnerJoin 으로 부드럽게 스크롤을 마친 뒤 협력점 회원가입 창을 바로 엽니다
@@ -34769,12 +34868,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("modeSignup")) {
       $("modeSignup").addEventListener("click", openSignupGate);
     }
-    if ($("pinGoSignup")) {
-      $("pinGoSignup").addEventListener("click", function () {
-        if (PIN_TARGET === "partner") { selectGateTab("signup"); return; }
-        openSignupGate();
+    if ($("footerLoginBtn")) {
+      $("footerLoginBtn").addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        openPin("partner");
       });
     }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-apply-close]"), function (b) {
+      b.addEventListener("click", closeApplyModal);
+    });
     if ($("partnerRecruitHero")) {
       $("partnerRecruitHero").addEventListener("click", function (e) {
         if (e && e.preventDefault) e.preventDefault();
@@ -34861,6 +34963,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var typed = String($("pinName") ? $("pinName").value : "").trim();
         var nameRuleMsg = nameRuleBlocked(typed);
         if (nameRuleMsg) { pinError(nameRuleMsg); return; }
+        /* 2026-12-21 보안: 빈 이름은 프론트에서 먼저 막습니다 — 마스터(대표) 코드만 이름 없이 입장합니다. */
+        if (!typed) {
+          if (hsdbOn()) { hsdbTryLoginAdminOnly(v); return; }
+          pinError("등록한 성함(업체명)을 함께 입력해 주세요."); return;
+        }
         var ok = enterWithCode(v, typed);
         /* 본사 정산 계정은 성함 + 접속코드가 모두 맞아야 하므로, 거절되면 서버에 다시 묻지 않습니다. */
         if (!ok && gateCodeKnownLocally(v)) return;
@@ -34881,6 +34988,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     document.addEventListener("keydown", function (e) {
       if (e && e.key === "Escape" && $("pinModal") && !$("pinModal").hidden) closePin();
+      if (e && e.key === "Escape" && $("applyModal") && !$("applyModal").hidden) closeApplyModal();
       if (e && e.key === "Escape" && $("referralModal") && $("referralModal").hidden === false) closeReferral();
       if (e && e.key === "Escape" && $("consultModal") && $("consultModal").hidden === false) closeConsult();
     });
@@ -34901,9 +35009,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function openModeFromUrl() {
     var search = "";
     try { search = String(window.location.search || window.location.href || ""); } catch (e) { search = ""; }
-    if (/[?&]join=partner(?:[&#]|$)/.test(search)) {
-      openPin("partner");
-      selectGateTab("signup");
+    if (/[?&]join=(?:1|partner)(?:[&#]|$)/.test(search)) {
+      openApplyModal();
       return true;
     }
     /* 2026-12-21 · 관계자 통합 입구(/partner) — ?role=partner 로 들어오면 창 상단 [신규 가입 신청]·[기존 가입자 로그인] 두 탭이 있는
@@ -37354,7 +37461,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T18:45:00+09:00";
+  var BUILD_VERSION = "2026-12-21T20:15:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -45018,7 +45125,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   var CONTRACT_JOINS = [
     { key: "new", label: "신규" },
     { key: "renew", label: "재약정" },
-    { key: "name", label: "명의변경" }
+    { key: "name", label: "명의변경" },
+    { key: "poa", label: "위임장" },
+    { key: "consent", label: "동의서" },
+    { key: "change", label: "해지·변경" },
+    { key: "etc", label: "기타 서류" }
   ];
   var OFFICIAL_FORMS = {
     lg: { label: "LG U+ 기업 서식실", url: "https://www.lguplus.com/biz/support/document", tel: "1544-0001" },
@@ -45069,6 +45180,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return String(key || "");
   }
   function joinLabelOf(key) {
+    if (!key || key === "all") return "전체";
     for (var i = 0; i < CONTRACT_JOINS.length; i++) if (CONTRACT_JOINS[i].key === key) return CONTRACT_JOINS[i].label;
     return String(key || "");
   }
@@ -45197,15 +45309,27 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (DOC_GUIDE.join !== "all" && fj !== "all" && fj !== DOC_GUIDE.join) return false;
       return true;
     });
-    var remoteItems = remote.map(function (f) {
-      var ttl = f.title || f.file_name || "계약서";
-      return '<div class="dg-item"><div class="dg-meta"><b>' + esc(ttl) + "</b><span>" +
-        esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
-        (f.uploaded_at ? " · " + esc(String(f.uploaded_at).slice(0, 10)) : "") + "</span></div>" +
-        (f.file_path ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-          '<button type="button" class="btn btn-outline btn-sm" data-dg-prev="' + esc(f.file_path) + '" data-dg-title="' + esc(ttl) + '">미리보기</button>' +
-          '<button type="button" class="btn btn-solid btn-sm" data-dg-db="' + esc(f.file_path) + '" data-dg-name="' + esc(f.file_name || ttl) + '">다운로드</button>' +
-        "</div>" : "") + "</div>";
+    /* 2026-12-21 · 상품군(다회선·소호·오피스넷·기업)마다 서류·위임장 목록을 따로 묶어 보여 줍니다 */
+    var DG_PROD_ORDER = ["multi", "soho", "office", "all"];
+    var DG_JOIN_ORDER = ["new", "renew", "name", "poa", "consent", "change", "etc", "all"];
+    var dgJoinOrd = function (j) { var k = DG_JOIN_ORDER.indexOf(String(j || "all")); return k < 0 ? 99 : k; };
+    var dgGroups = {};
+    remote.forEach(function (f) { var pk = String(f.product || "all"); (dgGroups[pk] = dgGroups[pk] || []).push(f); });
+    var remoteItems = DG_PROD_ORDER.map(function (pk) {
+      var arr = dgGroups[pk];
+      if (!arr || !arr.length) return "";
+      arr.sort(function (a, b) { return dgJoinOrd(a.join_type) - dgJoinOrd(b.join_type); });
+      var head = '<div class="dg-group-head"><b>' + esc(pk === "all" ? "공통 서류" : (productLabelOf(pk) + " 서류 · 위임장")) + '</b><span>' + arr.length + '건</span></div>';
+      return head + arr.map(function (f) {
+        var ttl = f.title || f.file_name || "계약서";
+        return '<div class="dg-item"><div class="dg-meta"><b>' + esc(ttl) + "</b><span>" +
+          esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
+          (f.uploaded_at ? " · " + esc(String(f.uploaded_at).slice(0, 10)) : "") + "</span></div>" +
+          (f.file_path ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button type="button" class="btn btn-outline btn-sm" data-dg-prev="' + esc(f.file_path) + '" data-dg-title="' + esc(ttl) + '">미리보기</button>' +
+            '<button type="button" class="btn btn-solid btn-sm" data-dg-db="' + esc(f.file_path) + '" data-dg-name="' + esc(f.file_name || ttl) + '">다운로드</button>' +
+          "</div>" : "") + "</div>";
+      }).join("");
     }).join("");
     body.innerHTML = "" +
       '<div class="dg-filter">' +
@@ -45575,7 +45699,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           '<label class="admin-field"><span>통신사</span><select id="dbfCarrier">' + opt(CONTRACT_CARRIERS, "lg") + "</select></label>" +
           '<label class="admin-field"><span>상품군</span><select id="dbfProduct">' + opt(CONTRACT_PRODUCTS, "multi") + "</select></label>" +
           '<label class="admin-field"><span>가입유형</span><select id="dbfJoin"><option value="all">전체</option>' + opt(CONTRACT_JOINS, "new") + "</select></label>" +
-          '<label class="admin-field"><span>문서명 (비워두면 통신사·상품 기준 자동 생성)</span><input type="text" id="dbfTitle" placeholder="예: LG U+ 다회선 신규 가입 신청서"></label>' +
+          '<label class="admin-field"><span>문서명 (비워두면 AI가 자동 분류·입력)</span><input type="text" id="dbfTitle" placeholder="파일을 고르면 통신사·상품·종류를 자동으로 채웁니다"></label>' +
           '<label class="admin-field wide"><span>파일 (PDF·HWP·DOCX·이미지 · 8MB 이하)</span><input type="file" id="dbfFile" accept=".pdf,.hwp,.hwpx,.docx,.xls,.xlsx,image/*"></label>' +
         "</div>" +
         '<div id="dbfPageBox" hidden></div>' +
@@ -45726,6 +45850,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         DBF_SCAN.autoKeep = keep.slice();
         DBF_SCAN.note = note;
         DBF_SCAN.status = "done";
+        /* 2026-12-21 · AI 자동 분류 — PDF 본문 + 파일명으로 통신사·상품군·서류 구분·깔끔한 문서명을 자동으로 채웁니다 */
+        try {
+          var allTxt = "";
+          for (var ti = 1; ti <= total; ti++) allTxt += " " + (texts[ti] || "");
+          dbfAutoClassify(f, allTxt, texts[keep[0]] || texts[1] || "");
+        } catch (eAC) {}
         dbfPageBoxRender();
         resolve(DBF_SCAN);
       }
@@ -45853,16 +45983,107 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   /* 파일을 고르면 바로 페이지를 살펴봅니다 (PDF가 아니면 그대로 올린다고 알려 줌) */
+  /* ----- 2026-12-21 · 업로드 파일 자동 분류 (통신사 · 상품군 · 서류 구분 · 깔끔한 문서명) -----
+     · PDF는 본문 텍스트(있으면) → 파일명 순으로 판별하고, 스캔본·이미지처럼 글자가 없으면 파일명으로 판별합니다.
+     · 날짜(2026.10 · 26-10-01 · 261130 등)·쪽수·'약관 제외 Np' 같은 부가표기는 문서명에서 지웁니다. */
+  function dbfFlatLow(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); }
+  function dbfCarrierGuess(s) {
+    var v = dbfFlatLow(s);
+    if (!v) return "";
+    if (/스카이라이프|skylife|kt스카이/.test(v)) return "sky";
+    if (/헬로비전|hellovision|lghello/.test(v)) return "hello";
+    if (/lg유플러스|lguplus|유플러스|lg\+|\[lg-|lg\[|lgu/.test(v)) return "lg";
+    if (/sk브로드밴드|skbroadband|skb|bworld|sk텔레콤|btv/.test(v)) return "sk";
+    if (/케이티|olleh|지니tv|kt유선|kt통합|kt기업|kt일반|kt위임|\bkt\b/.test(v) || /kt/.test(v.replace(/sk|akt|okt|ekt|nkt/g, ""))) return "kt";
+    return "";
+  }
+  function dbfProductGuess(s) {
+    var v = dbfFlatLow(s);
+    if (!v) return "";
+    if (/오피스넷|오피넷|기업iptv|기업인터넷|통합a|통합b|기업서비스|기업용/.test(v)) return "office";
+    if (/우리가게|소호|사장님광장|우리가게패키지/.test(v)) return "soho";
+    if (/멀티라인|다회선|집합건물|다가구|오피스텔|원룸|기업다회선/.test(v)) return "multi";
+    return "";
+  }
+  function dbfJoinGuess(s) {
+    var v = dbfFlatLow(s);
+    if (!v) return "";
+    if (/위임장|위임내용|위임받는자/.test(v)) return "poa";
+    if (/명의변경/.test(v)) return "name";
+    if (/재약정|약정갱신/.test(v)) return "renew";
+    if (/개인정보.{0,8}(활용|수집|이용|제공|위탁|동의)|활용동의서|고유식별정보.{0,6}동의|동의서/.test(v)) return "consent";
+    if (/변경신청서|변경신청|해지신청|전환신청|서비스이용계약서/.test(v)) return "change";
+    if (/신규|가입신청|신청서/.test(v)) return "new";
+    return "";
+  }
+  function dbfCleanFileName(name) {
+    var v = String(name == null ? "" : name).replace(/\.[a-z0-9]{1,6}$/i, "");
+    v = v.replace(/[（(\[][^)\]]*(?:19|20)\d{2}[^)\]]*[)\]]/g, " ");
+    v = v.replace(/\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]?\s*\d{0,2}\s*일?/g, " ");
+    v = v.replace(/\b\d{2}\s*[-./]\s*\d{1,2}\s*[-./]\s*\d{1,2}\b/g, " ");
+    v = v.replace(/\b\d{6}\b/g, " ");
+    v = v.replace(/약관\s*제외\s*\d*\s*p?/gi, " ").replace(/\b\d+\s*p\b/gi, " ");
+    v = v.replace(/ver\.?\s*\d+(\.\d+)*/gi, " ").replace(/최신|공란|정본|사본|스캔본|스캔/g, " ");
+    return v.replace(/[\s_]+/g, " ").replace(/^[-·\s]+|[-·\s]+$/g, "").trim();
+  }
+  function dbfAutoTitle(carKey, prodKey, joinKey, fname, txt) {
+    var car = carrierLabelOf(carKey || "lg");
+    var prod = prodKey && prodKey !== "all" ? productLabelOf(prodKey) : "";
+    var clean = dbfCleanFileName(fname);
+    var generic = /^(form|file|document|doc|scan|image|photo|img|kakao|카카오톡?|screenshot|스크린샷|새문서|문서|첨부|download|pdf|\d+)([\s._-]*\d*)*$/i.test(clean) || clean.length < 2;
+    if (!generic) {
+      var hasCar = /(lg|sk|kt|헬로|스카이|유플러스|브로드밴드|케이티)/i.test(clean);
+      var out = hasCar ? clean : (car + " " + clean);
+      return out.replace(/\s+/g, " ").trim().slice(0, 90);
+    }
+    var num = "";
+    var m = /(?:동의서|활용동의서)[\s._-]*(\d+)/.exec(String(fname || "")) || /동의서\s*[\-（(]?\s*(\d+)\s*[)）]?/.exec(String(txt || ""));
+    if (m) num = " " + m[1];
+    if (joinKey === "poa") return (car + " " + (prod ? prod + " " : "") + "위임장").replace(/\s+/g, " ").trim();
+    if (joinKey === "consent") return (car + " 개인정보활용동의서" + num).trim();
+    if (joinKey === "name") return (car + " 명의변경 신청서").trim();
+    if (joinKey === "change") return (car + " 변경신청서").trim();
+    if (joinKey === "renew") return (car + " 재약정 신청서").trim();
+    return (car + " " + (prod ? prod + " " : "") + "신규 신청서").replace(/\s+/g, " ").trim();
+  }
+  function dbfAutoClassify(f, fullTxt, firstTxt) {
+    if (!f) return false;
+    var fname = String(f.name || "");
+    var body = String(firstTxt || "") + " " + String(fullTxt || "").slice(0, 4000);
+    var hasText = dbfFlatLow(firstTxt || "").length >= 20 || dbfFlatLow(fullTxt || "").length >= 20;
+    var car = dbfCarrierGuess(body) || dbfCarrierGuess(fname);
+    var prod = dbfProductGuess(body) || dbfProductGuess(fname);
+    var join = dbfJoinGuess(fname) || dbfJoinGuess(firstTxt || "") || dbfJoinGuess(body);
+    /* 본문이 거의 없는 스캔본·이미지는 파일명만으로 판별하고, 그래도 비면 현재 선택을 유지합니다 */
+    if (car && $("dbfCarrier")) { $("dbfCarrier").value = car; }
+    if (prod && $("dbfProduct")) { $("dbfProduct").value = prod; }
+    if (join && $("dbfJoin")) { $("dbfJoin").value = join; }
+    var finalCar = $("dbfCarrier") ? $("dbfCarrier").value : (car || "lg");
+    var finalProd = $("dbfProduct") ? $("dbfProduct").value : (prod || "all");
+    var finalJoin = $("dbfJoin") ? $("dbfJoin").value : (join || "all");
+    var autoT = dbfAutoTitle(finalCar, finalProd, finalJoin, fname, body);
+    if ($("dbfTitle")) {
+      var cur = String($("dbfTitle").value || "").trim();
+      if (!cur || DBF_SCAN.autoTitle === cur) { $("dbfTitle").value = autoT; }
+    }
+    DBF_SCAN.autoTitle = autoT;
+    DBF_SCAN.auto = { carrier: finalCar, product: finalProd, join: finalJoin, title: autoT, text: hasText };
+    try { dbfSay("🤖 자동 분류 · " + carrierLabelOf(finalCar) + " / " + productLabelOf(finalProd) + " / " + joinLabelOf(finalJoin) + " · " + autoT + (hasText ? "" : " (스캔·이미지라 파일명 기준)")); } catch (eSay) {}
+    return true;
+  }
+
   function dbfFileChosen() {
     var f = $("dbfFile") && $("dbfFile").files ? $("dbfFile").files[0] : null;
     if (!f) { dbfScanClear(); return; }
     if (f.size > DBF_MAX_SCAN_BYTES) {
       DBF_SCAN = { key: dbfFileKey(f), name: String(f.name || ""), status: "other", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "파일이 40MB를 넘어 페이지를 살펴보지 않습니다. 나누어 올려 주세요." };
+      try { dbfAutoClassify(f, "", ""); } catch (e1) {}
       dbfPageBoxRender();
       return;
     }
     if (!dbfIsPdf(f)) {
       DBF_SCAN = { key: dbfFileKey(f), name: String(f.name || ""), status: "other", promise: null, total: 0, pages: [], keep: [], autoKeep: [], note: "", changed: false, msg: "PDF가 아니라서 페이지 정리 없이 그대로 올립니다." };
+      try { dbfAutoClassify(f, "", ""); } catch (e2) {}
       dbfPageBoxRender();
       return;
     }
@@ -46011,7 +46232,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!hsdbHasSession()) { dbfSay("본사(마스터)로 입장한 뒤 올릴 수 있습니다."); return false; }
     if (!f) { dbfSay("파일을 골라 주세요."); return false; }
     if (!title) {
-      title = carrierLabelOf(car) + " " + productLabelOf(prod) + (jn && jn !== "all" ? " " + joinLabelOf(jn) : "") + " 신청서";
+      title = dbfAutoTitle(car, prod, jn, String(f.name || ""), "");
       if ($("dbfTitle")) $("dbfTitle").value = title;
     }
     var isPdf = dbfIsPdf(f);
@@ -46157,19 +46378,36 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var rows = DGF_LIST || [];
     if ($("dgfCount")) $("dgfCount").textContent = rows.length + "건";
     if (!el) return false;
-    el.innerHTML = rows.length ? rows.map(function (f) {
+    /* 2026-12-21 · 상품군별로 묶어 표시 — 다회선 / 소호 / 오피스넷·기업 / 공통 */
+    var DGF_PROD_ORDER = ["multi", "soho", "office", "all"];
+    var DGF_JOIN_ORDER = ["new", "renew", "name", "poa", "consent", "change", "etc", "all"];
+    var dgfJoinOrd = function (j) { var k = DGF_JOIN_ORDER.indexOf(String(j || "all")); return k < 0 ? 99 : k; };
+    var dgfRowHtml = function (f) {
       var path = String(f.file_path || "");
       var when = f.uploaded_at ? hsdbFormatKst(f.uploaded_at) : "";
       return '<div class="dg-item dgf-item" data-dgf-row="' + esc(String(f.id)) + '">' +
         '<div class="dg-meta"><b>' + esc(f.title || f.file_name || "계약서") + "</b><span>" +
           esc(carrierLabelOf(f.carrier)) + " · " + esc(productLabelOf(f.product)) + " · " + esc(joinLabelOf(f.join_type)) +
-          (f.file_name ? " · " + esc(f.file_name) : "") + (when ? " · " + esc(when) : "") + "</span></div>" +
+          (when ? " · " + esc(when) : "") + "</span></div>" +
         '<div class="dgf-acts">' +
           (path ? '<button type="button" class="btn btn-outline btn-sm" data-dgf-open="' + esc(path) + '" data-dgf-name="' + esc(f.file_name || f.title || "계약서") + '">받기</button>' : "") +
           '<button type="button" class="admin-io-btn" data-dgf-replace="' + esc(String(f.id)) + '">새 파일로 교체</button>' +
           '<button type="button" class="admin-io-btn del" data-dgf-del="' + esc(String(f.id)) + '">삭제</button>' +
         "</div></div>";
-    }).join("") : '<p class="dg-empty">서버에 올린 계약서·서식이 없습니다. 위에서 파일을 골라 [서버에 올리기]를 누르면 협력점·파트너 화면에 바로 나옵니다.</p>';
+    };
+    if (!rows.length) {
+      el.innerHTML = '<p class="dg-empty">서버에 올린 계약서·서식이 없습니다. 위에서 파일을 골라 [서버에 올리기]를 누르면 협력점·파트너 화면에 바로 나옵니다.</p>';
+    } else {
+      var dgfG = {};
+      rows.forEach(function (f) { var pk = String(f.product || "all"); (dgfG[pk] = dgfG[pk] || []).push(f); });
+      var html = DGF_PROD_ORDER.map(function (pk) {
+        var arr = dgfG[pk];
+        if (!arr || !arr.length) return "";
+        arr.sort(function (a, b) { return dgfJoinOrd(a.join_type) - dgfJoinOrd(b.join_type); });
+        return '<div class="dg-group-head"><b>' + esc(pk === "all" ? "공통 서류" : (productLabelOf(pk) + " 서류 · 위임장")) + '</b><span>' + arr.length + '건</span></div>' + arr.map(dgfRowHtml).join("");
+      }).join("");
+      el.innerHTML = html;
+    }
     Array.prototype.forEach.call(el.querySelectorAll("[data-dgf-open]"), function (b) {
       b.addEventListener("click", function () {
         try { hsdbOpenFile(b.getAttribute("data-dgf-open"), b.getAttribute("data-dgf-name") || "계약서"); }
@@ -47638,7 +47876,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       dbfDupCheck: function (row, car, title, fileName, disc) { return dbfIsDup(row, car, title, fileName, disc); },
       dbfTitleBase: dbfTitleBase,
       dbfDisc: dbfDisc,
-      dbfScanInfo: function () { return { status: DBF_SCAN.status, disc: DBF_SCAN.disc || [], keep: DBF_SCAN.keep || [], total: DBF_SCAN.total || 0 }; },
+      dbfScanInfo: function () { return { status: DBF_SCAN.status, disc: DBF_SCAN.disc || [], keep: DBF_SCAN.keep || [], total: DBF_SCAN.total || 0, auto: DBF_SCAN.auto || null }; },
       buildNoticeSheetPngFile: buildNoticeSheetPngFile,
       noticeSheetNumbers: noticeSheetNumbers,
       noticeSheetAddressLine: noticeSheetAddressLine,
@@ -48139,7 +48377,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!root || root.hidden) return;
     root.hidden = true;
     var cm = document.getElementById("consultModal"), pm = document.getElementById("pinModal");
-    if ((!cm || cm.hidden !== false) && (!pm || pm.hidden !== false)) document.body.classList.remove("modal-open");
+    if ((!cm || cm.hidden !== false) && (!pm || pm.hidden !== false) && (!$("applyModal") || $("applyModal").hidden !== false)) document.body.classList.remove("modal-open");
     if (refocus !== false && isoLastFocus && isoLastFocus.focus) { try { isoLastFocus.focus({ preventScroll: true }); } catch (eF) {} }
   }
   function isoIsOpen() { return !!(root && root.hidden === false); }
