@@ -1860,6 +1860,9 @@ body.modal-open{overflow:hidden}
 }
 .partner-meta{margin-top:3px;font-size:10.8px;line-height:1.55;color:var(--muted);word-break:break-all}
 .partner-memo{margin-top:4px;font-size:10.6px;line-height:1.55;color:var(--ink-2);background:var(--surface-soft);border-radius:8px;padding:6px 8px}
+/* 2026-12-21 · 승인 대기 카드 — 협력점(하부) / 파트너(상부) 역할 선택 안내 */
+.partner-role-ask{margin-top:6px;font-size:10.8px;line-height:1.55;font-weight:700;color:var(--ink-2);background:color-mix(in srgb,var(--brand) 9%,var(--surface-soft));border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));border-radius:9px;padding:7px 9px}
+.partner-role-ask b{color:var(--brand-strong);font-weight:800}
 .partner-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .partner-actions button{padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface-soft);font-size:10px;font-weight:800;color:var(--ink-2);cursor:pointer}
 .partner-actions button:hover{border-color:var(--brand);color:var(--brand)}
@@ -2123,6 +2126,24 @@ body.modal-open{overflow:hidden}
 .modal-card.wide{max-width:486px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
 .gate-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px;padding:4px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--line)}
 .gate-tabs[hidden]{display:none}
+/* 2026-12-21 · /partner 통합 입구 — 창 상단에 [신규 가입 신청] / [기존 가입자 로그인] 큰 탭 두 개를 나란히 */
+.gate-entry-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.gate-entry-tabs[hidden]{display:none}
+.gate-entry-tab{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;text-align:left;cursor:pointer;font-family:inherit;
+  padding:11px 11px 10px;border-radius:15px;border:1.5px solid var(--surface-line);background:var(--surface-soft);
+  color:var(--ink-2);transition:border-color .15s,background-color .15s,box-shadow .15s}
+.gate-entry-tab .get-ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--surface-line);color:var(--muted)}
+.gate-entry-tab .get-ico svg{width:17px;height:17px;display:block}
+.gate-entry-tab .get-tx{display:flex;flex-direction:column;gap:2px;min-width:0;width:100%}
+.gate-entry-tab .get-tx b{font-size:13px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink);white-space:nowrap}
+.gate-entry-tab .get-tx small{font-size:9.4px;font-weight:600;line-height:1.3;color:var(--muted);letter-spacing:-.03em;white-space:nowrap}
+.gate-entry-tab[aria-selected="true"]{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+.gate-entry-tab[aria-selected="true"] .get-ico{background:var(--brand);border-color:var(--brand);color:#fff}
+.gate-entry-tab[aria-selected="true"] .get-tx b{color:var(--brand-strong)}
+.gate-entry-tab[aria-selected="true"] .get-tx small{color:var(--ink-2)}
+@media (min-width:520px){.gate-entry-tab{padding:13px 14px 12px;gap:8px}.gate-entry-tab .get-ico{width:34px;height:34px}.gate-entry-tab .get-ico svg{width:19px;height:19px}.gate-entry-tab .get-tx b{font-size:14.5px}.gate-entry-tab .get-tx small{font-size:10.4px}}
+@media (max-width:359px){.gate-entry-tabs{grid-template-columns:1fr}}
 .gate-tabs.pin-roles{display:flex;gap:6px;padding:0;border:0;background:transparent;margin-top:10px}
 .gate-tabs.pin-roles button{flex:1 1 0;min-width:0;padding:10px 6px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:12px}
 .gate-tabs.pin-roles button[aria-selected="true"]{background:color-mix(in srgb,var(--brand) 13%,var(--surface));border-color:color-mix(in srgb,var(--brand) 55%,var(--surface-line));color:var(--brand-strong);box-shadow:none}
@@ -10022,7 +10043,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           <div class="lead-filter" id="partnerFilter" role="group" aria-label="협력점 상태 필터"></div>
         </div>
         <div class="partner-list" id="partnerList"></div>
-        <p class="admin-note" id="partnerListNote">승인대기 → 활동중 순서로 보입니다. 카드에서 승인·정지·개별 단가·서류를 그 자리에서 처리하세요.</p>
+        <p class="admin-note" id="partnerListNote">승인대기 → 활동중 순서로 보입니다. 가입 신청은 <b>[협력점(하부) 승인]</b> 또는 <b>[파트너(상부) 승인]</b>을 골라 바로 승인하고, 카드에서 정지·개별 단가·서류를 처리하세요.</p>
         <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 <b>기본 수수료</b>가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 ① 내 적용 수수료 단가 카드 ② 지원금 참고(다회선 수수료 줄·안내 문구) ③ ② 계약 접수 ④ ③ 진행·정산이 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
 
         <!-- ↓ 명단 아래 보조 도구 — 필요할 때만 펼쳐 씁니다 -->
@@ -10216,7 +10237,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
         <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
       </div>
-      <p class="pj-note">이미 접속코드를 받으신 분은 협력점은 <b>/sales</b>, 파트너는 <b>/partner</b> 전용 주소에서 입장해 주세요.</p>
+      <p class="pj-note">이미 접속코드를 받으신 분은 별도 안내받으신 전용 주소에서 입장해 주세요.</p>
     </div>
   </div>
 </section>
@@ -10382,7 +10403,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       본 페이지의 요금·지원금·사은품·설치 조건은 통신사 정책·상품·약정 및 상담 시점에 따라 차등 적용될 수 있으며, 가정용 상품은 방송통신위원회 경품고시제 기준을 준수합니다. 실제 가입 조건은 상담을 통해 확정됩니다.
       표시된 통신사명은 각 사의 상표입니다. · 서비스 통계 및 보안 점검을 위해 접속 시 IP, 대략적 지역(시/도), 유입 경로·검색어, 기기 정보가 기록될 수 있습니다.
     </p>
-    <!-- 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) 분리 — 고객 화면에서는 관계자 로그인 버튼을 숨깁니다 -->
+    <!-- 2026-12-21 · 역할별 전용 주소 분리 — 고객 화면에서는 관계자 로그인 버튼·주소 안내를 숨깁니다 (고객 화면에 주소 경로 노출 금지) -->
     <style>#modeStaff{display:none !important}</style>
     <div class="f-mode">
       <div class="f-mode-actions">
@@ -10393,8 +10414,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="button" class="f-signup" id="modeSignup">협력점·파트너 가입 신청</button>
         <button type="button" class="f-signup" id="modeCustomer" data-mode-set="customer" aria-pressed="true" hidden>일반 고객 화면으로</button>
       </div>
-      <p class="f-role-note" id="roleModeNote">협력점은 /sales · 파트너는 /partner · 본사는 /admin 전용 주소에서 이름과 접속코드로 입장합니다.</p>
-      <span class="f-mode-note">접속코드 전용 · 본사 1833-8859</span>
+      <p class="f-role-note" id="roleModeNote" hidden></p>
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;line-height:1.65;color:var(--muted);opacity:.78;display:flex;flex-direction:column;gap:4px">
       <div>상호: 한성정보통신 · 대표자: 이한성 · 사업자등록번호: 163-75-00390 · 대표번호: 1833-8859 · 이메일: babysochun@naver.com · 주소: 충남 천안시 서북구 봉서산샛길 65</div>
@@ -10526,7 +10546,20 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <h2 id="pinTitle">관계자 로그인</h2>
     <p class="modal-desc" id="pinDesc">등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.</p>
 
-    <!-- 2026-12-13 : 로그인 창과 가입 신청 창을 분리했습니다. 전환 탭은 두지 않습니다. -->
+    <!-- 2026-12-21 · /partner 관계자 통합 입구 — 창 상단에 [신규 가입 신청] / [기존 가입자 로그인] 두 가지를 크게 나란히.
+         이 탭은 PIN_TARGET === "partner"(/partner·?role=partner)일 때만 보입니다. -->
+    <div class="gate-entry-tabs" id="gateTabs" role="tablist" aria-label="관계자 통합 입구" hidden>
+      <button type="button" class="gate-entry-tab" role="tab" data-gate-tab="signup" aria-selected="true" aria-controls="gateSignup">
+        <span class="get-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M12 17v-6M9 14l3-3 3 3"/></svg></span>
+        <span class="get-tx"><b>신규 가입 신청</b><small>처음이신 분 · 가입서 작성</small></span>
+      </button>
+      <button type="button" class="gate-entry-tab" role="tab" data-gate-tab="login" aria-selected="false" aria-controls="gateLogin">
+        <span class="get-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14.5v2.4"/></svg></span>
+        <span class="get-tx"><b>기존 가입자 로그인</b><small>접속코드를 받으신 분</small></span>
+      </button>
+    </div>
+
+    <!-- 2026-12-13 : 로그인 창과 가입 신청 창을 분리했습니다. /partner 통합 입구에서만 위 두 탭으로 오갑니다. -->
 
     <div class="gate-view" id="gateLogin">
       <form id="pinForm" novalidate>
@@ -11883,15 +11916,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     AGENCY_SYNC_LOCK = true;
     hsdbCall("hs_partners_list", { p_token: HSDB.token, p_kind: "agency" }).then(function (res) {
       var rows = (res && res.ok && res.rows) || [];
-      var bySite = {}, byName = {};
-      rows.forEach(function (r) { if (r.site_id) bySite[String(r.site_id)] = r; byName[normName(r.name)] = r; });
+      var bySite = {}, byName = {}, byId = {};
+      rows.forEach(function (r) { if (r.site_id) bySite[String(r.site_id)] = r; if (r.id) byId[String(r.id)] = r; byName[normName(r.name)] = r; });
       var done = 0, ok = 0, made = 0, fixed = 0, lastErr = "";
       UPSTREAMS.forEach(function (u) {
-        var hit = bySite[String(u.id)] || byName[normName(u.name)] || null;
+        var hit = (u.dbId && byId[String(u.dbId)]) || bySite[String(u.id)] || byName[normName(u.name)] || null;
         var row = { kind: "agency", site_id: String(u.id), name: nameClean(u.name || ""),
-          code: digits(String(u.code || "")),
           phone: digits(String(u.contact || "")), org: String(u.carrier || ""), status: "active" };
-        if (hit) { row.id = hit.id; fixed++; } else made++;
+        /* 2026-12-21 · 접속코드를 모르는 서버 관리 파트너(가입 승인으로 생겨 본사 기기에 평문 코드가 없는 경우)는
+           코드를 비워 보내 기존 서버 코드를 그대로 둡니다 — 새 코드가 덮어쓰지 않게. */
+        var ucode = (u.codeUnknown && !u.code) ? "" : digits(String(u.code || ""));
+        if (ucode) row.code = ucode;
+        if (hit) { row.id = hit.id; u.dbId = String(hit.id); fixed++; } else made++;
         hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: row }).then(function (r2) {
           done++;
           if (r2 && r2.ok) { ok++; if (r2.id) { u.dbId = String(r2.id); } }
@@ -11914,6 +11950,35 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return hsdbSyncAgencies(true);
   }
 
+  /* 서버 sales_partners(kind='agency', active) → 본사 [파트너] 목록(UPSTREAMS)에 합칩니다.
+     · 가입 승인으로 파트너가 된 계정도 다른 기기에서 [파트너] 목록에 보이게 합니다.
+     · 서버는 코드를 해시로만 보관하므로 이 기기에 없는 코드는 비워 두고(markUnknown) 끝 2자리(code_hint)만 남깁니다. */
+  function mergeServerAgencies(rows) {
+    var changed = false;
+    (rows || []).forEach(function (row) {
+      if (!row || row.kind !== "agency" || row.status !== "active") return;
+      var hit = null;
+      for (var i = 0; i < UPSTREAMS.length; i++) {
+        var u = UPSTREAMS[i];
+        if ((row.id && String(u.dbId || "") === String(row.id)) || normName(u.name) === normName(row.name)) { hit = u; break; }
+      }
+      if (hit) {
+        if (row.id && String(hit.dbId || "") !== String(row.id)) { hit.dbId = String(row.id); changed = true; }
+        if (row.phone && hit.contact !== row.phone) { hit.contact = String(row.phone); changed = true; }
+        if (row.org && hit.carrier !== row.org) { hit.carrier = String(row.org); changed = true; }
+        if (row.code_hint && hit.codeHint !== row.code_hint) { hit.codeHint = String(row.code_hint); changed = true; }
+        if (!hit.code && !hit.codeUnknown) { hit.codeUnknown = true; changed = true; }
+      } else {
+        UPSTREAMS.push({ id: newUpstreamId(), dbId: String(row.id || ""), name: row.name || "파트너",
+          carrier: row.org || "", contact: row.phone || "", code: "", codeHint: String(row.code_hint || ""),
+          codeUnknown: true, memo: row.memo || "서버 파트너 계정", at: stampNow() });
+        changed = true;
+      }
+    });
+    if (changed) { try { persistUpstreams(); } catch (e) {} try { renderUpstream(); } catch (e2) {} }
+    return changed;
+  }
+
   function hsdbPullPartners(silent) {
     if (!hsdbHasSession() || (HSDB.role !== "admin" && HSDB.role !== "admin_settle")) return false;
     hsdbCall("hs_partners_list", { p_token: HSDB.token }).then(function (res) {
@@ -11921,12 +11986,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var added = 0, merged = 0, pruned = 0;
       /* 2026-12-14 · 서버에서 지운 협력점(예: 테스트 더미)은 이 기기 명단에서도 함께 정리합니다.
          · 서버에서 불러온 행(source:"server")만 대상 — 이 기기에서 직접 만든 협력점은 건드리지 않습니다. */
+      /* 2026-12-21 · 서버 명단에는 협력점(kind=partner)·파트너(kind=agency)·본사직원(kind=staff)이 함께 옵니다.
+         협력점 목록(PARTNERS)에는 협력점 행만 넣고, 파트너 행은 mergeServerAgencies 로 [파트너] 목록(UPSTREAMS)에 따로 맞춥니다. */
       var seenIds = {};
       (res.rows || []).forEach(function (row) {
-        if (row && row.id) seenIds[String(row.id)] = 1;
+        if (row && row.id && (!row.kind || row.kind === "partner")) seenIds[String(row.id)] = 1;
       });
+      try { mergeServerAgencies(res.rows || []); } catch (eAg) {}
       (res.rows || []).forEach(function (row) {
         if (!row) return;
+        if (row.kind && row.kind !== "partner") return;
         var siteId = String(row.site_id || "");
         var hit = null;
         for (var i = 0; i < PARTNERS.length; i++) {
@@ -13364,33 +13433,54 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   /* 역할별 입장 창 — 문구는 '관계자 로그인(협력점·파트너·본사 공용)' 하나로 통일하고,
      코드 종류(협력점·파트너·본사·본사 정산·마스터)는 입력한 코드로 자동 판별합니다. */
-  /* 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) — 주소에 맞는 로그인 창 문구.
+  /* 2026-12-21 · 역할별 로그인 창 문구 — 고객 화면에 주소 경로가 절대 보이지 않도록 주소(/sales·/partner·/admin)는 문구에 쓰지 않습니다.
      코드 종류는 입력한 코드로 서버(hs_login)가 자동 판별하므로 어떤 역할의 코드든 입장은 그대로 됩니다. */
   var ROLE_HEAD = {
     sales: {
-      kicker: "협력점 전용 주소 · /sales", title: "협력점 로그인",
+      kicker: "관계자 · 협력점 로그인", title: "관계자 로그인",
       desc: "등록한 성함(업체명)과 접속코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
       hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     },
     agency: {
-      kicker: "파트너 전용 주소 · /partner", title: "파트너 로그인",
+      kicker: "파트너 · 총판 로그인", title: "파트너 로그인",
       desc: "등록한 성함(업체명)과 접속코드를 입력하세요.",
       name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
       hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     },
     admin: {
-      kicker: "본사 전용 주소 · /admin", title: "본사 로그인",
+      kicker: "본사 전용", title: "본사 로그인",
       desc: "성함과 접속코드를 입력하세요. 본사 계정은 이름과 코드가 모두 맞아야 입장됩니다.",
       name: "성함 *", ph: "등록한 성함",
       hint: "<b>본사 계정은 성함과 접속코드가 모두 일치</b>해야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
+    },
+    /* 2026-12-21 · /partner 관계자 통합 입구 — 신규 가입 신청 / 기존 가입자 로그인 두 탭을 한 창에서 */
+    partner: {
+      kicker: "견적왕 관계자 통합 입구", title: "관계자 입장",
+      desc: "신규 가입 신청과 기존 가입자 로그인을 한 곳에서 합니다.",
+      name: "성함 또는 업체명 *", ph: "등록한 성함 또는 업체명",
+      hint: "<b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요."
     }
   };
 
   function applyGateHead() {
     var role = PIN_TARGET || "sales";
     var h = ROLE_HEAD[role] || ROLE_HEAD.sales;
-    var signup = (role === "sales" && GATE_TAB === "signup");
+    var signup = ((role === "sales" || role === "partner") && GATE_TAB === "signup");
+    if (role === "partner") {
+      /* 2026-12-21 · /partner 통합 입구 — 탭에 맞춰 머리말을 바꿉니다. */
+      if ($("pinKicker")) $("pinKicker").textContent = "견적왕 관계자 통합 입구";
+      if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 가입 신청" : "기존 가입자 로그인";
+      if ($("pinDesc")) $("pinDesc").textContent = signup
+        ? "가입 신청서를 작성하면 본사가 확인 후 협력점 또는 파트너로 승인합니다. 승인 뒤에는 같은 입구에서 접속코드로 입장합니다."
+        : "성함(업체명)과 접속코드를 입력하세요. 협력점·파트너 어느 화면으로 들어갈지는 서버가 자동으로 판별합니다.";
+      if ($("pinNameLabel")) $("pinNameLabel").textContent = h.name;
+      if ($("pinName")) $("pinName").setAttribute("placeholder", h.ph);
+      if ($("pinHint")) $("pinHint").innerHTML = signup
+        ? "이름·연락처·정산계좌·증빙서류를 등록하면 본사 확인 후 접속코드가 활성화됩니다."
+        : h.hint;
+      return;
+    }
     if ($("pinKicker")) $("pinKicker").textContent = signup ? "관계자 가입" : h.kicker;
     if ($("pinTitle")) $("pinTitle").textContent = signup ? "신규 회원가입 (협력점·파트너)" : h.title;
     if ($("pinDesc")) $("pinDesc").textContent = signup
@@ -13405,23 +13495,27 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function selectGateTab(name) {
     var role = PIN_TARGET || "sales";
-    GATE_TAB = (name === "signup" && role === "sales") ? "signup" : "login";
+    var canSignup = (role === "sales" || role === "partner");
+    GATE_TAB = (name === "signup" && canSignup) ? "signup" : "login";
     Array.prototype.forEach.call(document.querySelectorAll("[data-gate-tab]"), function (b) {
       b.setAttribute("aria-selected", b.getAttribute("data-gate-tab") === GATE_TAB ? "true" : "false");
     });
-    if ($("gateTabs")) $("gateTabs").hidden = true;
+    if ($("gateTabs")) $("gateTabs").hidden = (role !== "partner");
     if ($("gateAgency")) $("gateAgency").hidden = true;
     if ($("gateLogin")) $("gateLogin").hidden = (GATE_TAB !== "login");
     if ($("gateSignup")) $("gateSignup").hidden = (GATE_TAB !== "signup");
     if ($("pinCard")) $("pinCard").classList.toggle("wide", GATE_TAB === "signup");
+    if ($("pinErr")) $("pinErr").textContent = "";
+    if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     applyGateHead();
   }
 
   function openPin(target) {
-    PIN_TARGET = (target === "admin") ? "admin" : (target === "agency" ? "agency" : (target === "auto" ? "auto" : "sales"));
-    /* 역할별 전용 주소 문구는 바로 아래 selectGateTab → applyGateHead 가 ROLE_HEAD 로 채웁니다. */
+    PIN_TARGET = (target === "admin") ? "admin" : (target === "agency" ? "agency" : (target === "partner" ? "partner" : (target === "auto" ? "auto" : "sales")));
+    /* 역할별 전용 주소 문구는 바로 아래 selectGateTab → applyGateHead 가 ROLE_HEAD 로 채웁니다.
+       2026-12-21 · /partner 통합 입구는 [신규 가입 신청] 탭을 먼저 보여 줍니다. */
     GATE_TAB = "login";
-    selectGateTab("login");
+    selectGateTab(PIN_TARGET === "partner" ? "signup" : "login");
     if ($("pinErr")) $("pinErr").textContent = "";
     if ($("agencyPinErr")) $("agencyPinErr").textContent = "";
     if ($("pinInput")) $("pinInput").value = "";
@@ -15714,7 +15808,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var typedName = String(nameArg != null ? nameArg : ($("pinName") ? $("pinName").value : "")).trim();
     /* 상단 역할 바에 보여 줄 이름 — 이 탭에서만 기억합니다 */
     setLoginWho(typedName);
-    var unified = ( role === "sales" || role === "auto" );
+    var unified = ( role === "sales" || role === "auto" || role === "partner" );
     /* 2026.12.18 — 기기에 남은 지문으로 서버 없이 입장하던 오프라인 경로를 제거했습니다.
        마스터·본사 정산 코드는 서버(hs_login)가 확인한 뒤 applyHsdbLogin 으로만 입장합니다. */
     try { purgeLegacyTrustKeys(); } catch (ePT0) {}
@@ -15828,7 +15922,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function hsdbTryLoginAuto(name, code) {
     if (!hsdbOn()) return false;
     if ($("pinErr")) $("pinErr").textContent = "서버에서 접속코드를 확인하고 있어요…";
-    var roles = (PIN_TARGET === "agency") ? ["agency", "admin", "partner"] : ["admin", "partner", "agency"];
+    var roles = (PIN_TARGET === "agency" || PIN_TARGET === "partner") ? ["agency", "admin", "partner"] : ["admin", "partner", "agency"];
     var i = 0;
     var step = function () {
       if (i >= roles.length) {
@@ -16686,11 +16780,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       b.setAttribute("aria-pressed", b.getAttribute("data-role-mode") === m ? "true" : "false");
     });
     if ($("roleModeNote")) {
-      $("roleModeNote").innerHTML = (m === "customer")
-        ? "협력점은 /sales · 파트너는 /partner · 본사는 /admin 전용 주소에서 이름과 접속코드로 입장합니다."
-        : (m === "sales" ? "협력점 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
+      if (m === "customer") { $("roleModeNote").innerHTML = ""; $("roleModeNote").hidden = true; }
+      else {
+        $("roleModeNote").hidden = false;
+        $("roleModeNote").innerHTML = (m === "sales" ? "협력점 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
           : (m === "agency" ? "파트너 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
             : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
+      }
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
     /* 2026-12-18 · 실시간 접속 현황은 '본사 마스터' + 본사 화면에서만 (다른 화면·계정은 완전히 숨김) */
@@ -26797,6 +26893,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     p.code = code;
     persistPartners();
     renderPartners();
+    try { pushPartnerCode(p); } catch (eRPC) {}
     return { ok: true, msg: p.name + " 새 접속코드 " + code + "로 재부여했습니다", code: code };
   }
 
@@ -26810,7 +26907,24 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     p.code = code;
     persistPartners();
     renderPartners();
+    try { pushPartnerCode(p); } catch (eSPC) {}
     return { ok: true, msg: p.name + " 접속코드를 " + code + "로 저장했습니다", code: code };
+  }
+
+  /* 2026-12-21 · 본사가 재부여·변경한 협력점 접속코드를 서버(sales_partners.code_hash)에도 바로 반영합니다.
+     서버 반영이 빠지면 새 코드로 /partner 에서 입장할 수 없습니다. */
+  function pushPartnerCode(p) {
+    if (!p || !p.dbId || !hsdbOn() || !hsdbHasSession()) return "nosession";
+    if (HSDB.role !== "admin" && HSDB.role !== "staff") return "nosession";
+    var code = digits(String(p.code || ""));
+    if (code.length < 4 || code.length > 8) return "nosession";
+    hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: { id: String(p.dbId), kind: "partner", code: code } })
+      .then(function (r) {
+        if (r && r.ok) return;
+        var why = (r && (r.error || r.message)) || "";
+        if (typeof toast === "function") toast("접속코드 서버 반영 실패 · " + (why === "code_taken" ? "이미 다른 계정이 쓰는 코드입니다" : (why || "권한을 확인하세요")));
+      }).catch(function () {});
+    return "queued";
   }
 
   var QUOTA_MSG = "저장 공간이 부족해 신청을 저장하지 못했습니다. 사진을 더 작게 다시 올리거나 브라우저 저장 공간을 정리한 뒤 다시 시도하세요.";
@@ -26898,9 +27012,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     renderRepGate();
     renderRepSelf();
     updateAdminBadge();
-    /* 추방·추방 해제는 서버(sales_partners)에도 바로 알립니다.
-       서버가 알아야 로그인·재가입이 실제로 막히고, 열린 세션도 폐기됩니다. */
-    if (status === "banned" || prevStatus === "banned") { try { hsdbPushPartnerStatus(p); } catch (ePS) {} }
+    /* 2026-12-21 · 상태 변화(승인·정지·복구·추방)를 서버(sales_partners)에도 바로 알립니다.
+       서버가 알아야 로그인·재가입이 실제로 막히고, 다른 기기에서도 승인·정지 상태가 맞게 보입니다. */
+    if (p.dbId && prevStatus !== status) { try { hsdbPushPartnerStatus(p); } catch (ePS) {} }
     return true;
   }
 
@@ -30602,12 +30716,102 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return "queued";
   }
 
+  /* ============================================================
+     2026-12-21 · 가입 신청 승인 — 협력점(하부, kind=partner) / 파트너(상부, kind=agency)
+     · 승인 즉시 서버 hs_partner_approve 로 kind·status 를 바꿉니다(로그인이 바로 열림).
+     · 승인된 계정은 /partner 에서 이름 + 접속코드로 입장하고, 서버가 kind 로 화면을 가릅니다.
+     ============================================================ */
+  function approvePartnerRequest(id, role, reason) {
+    var p = partnerById(id);
+    if (!p) return { ok: false, msg: "가입 신청을 찾지 못했습니다." };
+    var isAgency = (role === "agency");
+    var roleName = isAgency ? "파트너(상부)" : "협력점(하부)";
+    var noteBox = $("partnerListNote");
+    var noteDefault = noteBox ? (noteBox.getAttribute("data-default") || noteBox.textContent) : "";
+    if (noteBox && !noteBox.getAttribute("data-default")) noteBox.setAttribute("data-default", noteDefault);
+    function failApproval(msg) {
+      if (noteBox) noteBox.textContent = noteDefault;
+      if (typeof toast === "function") toast(msg);
+      return { ok: false, msg: msg };
+    }
+    function finishApproval(serverSaved) {
+      if (isAgency) promotePendingToUpstream(p);
+      else setPartnerStatus(id, "active", reason);
+      if (noteBox) noteBox.textContent = noteDefault;
+      toast(p.name + " 님을 " + roleName + "로 승인했습니다" + (serverSaved ? "" : " · 이 기기에만 저장됨"));
+      if (serverSaved) { try { hsdbPullPartners(true); } catch (eP) {} }
+      return { ok: true };
+    }
+    if (!p.dbId) return finishApproval(false);
+    if (!hsdbOn() || !hsdbHasSession() || ["admin", "staff", "admin_settle"].indexOf(HSDB.role) < 0) {
+      return failApproval("본사 계정으로 로그인한 뒤 승인해 주세요. 서버에 승인되어야 " + p.name + " 님이 입장할 수 있습니다.");
+    }
+    if (noteBox) noteBox.textContent = p.name + " 님을 " + roleName + "로 승인하는 중…";
+    hsdbCall("hs_partner_approve", { p_token: HSDB.token, p_id: String(p.dbId), p_role: isAgency ? "agency" : "partner" }).then(function (res) {
+      if (!res || !res.ok) {
+        var why = (res && res.error) || "";
+        var msg = why === "code_conflict" ? "같은 접속코드를 쓰는 다른 계정이 있어 승인하지 못했습니다. 코드를 다시 부여한 뒤 승인해 주세요."
+          : why === "banned" ? "추방된 계정은 승인할 수 없습니다."
+          : (why === "forbidden" || why === "insufficient_privilege") ? "이 계정에는 협력점·파트너 승인 권한이 없습니다."
+          : why === "not_found" ? "서버에서 이 신청을 찾지 못했습니다. 새로고침 후 다시 시도해 주세요."
+          : "승인 저장에 실패했습니다 · " + (why || "서버 응답 없음");
+        failApproval(msg);
+        return;
+      }
+      finishApproval(true);
+    }).catch(function () {
+      failApproval("서버에 연결하지 못해 승인하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    });
+    return { ok: true, pending: true };
+  }
+
+  /* 승인 대기 신청 → 파트너(상부) 목록(UPSTREAMS). 접속코드는 신청 때 정한 코드를 그대로 쓰고,
+     이 기기에 코드가 없으면(서버 가입건) codeUnknown 으로 두고 끝 2자리(code_hint)만 표시합니다. */
+  function promotePendingToUpstream(p) {
+    if (!p) return null;
+    var nameKey = normName(p.name);
+    var hit = null;
+    for (var i = 0; i < UPSTREAMS.length; i++) {
+      var u = UPSTREAMS[i];
+      if ((p.dbId && String(u.dbId || "") === String(p.dbId)) || (nameKey && normName(u.name) === nameKey)) { hit = u; break; }
+    }
+    var code = digits(String(p.code || ""));
+    if (!hit) {
+      hit = { id: newUpstreamId(), dbId: String(p.dbId || ""), name: p.name, carrier: "", contact: String(p.phone || ""),
+        code: code, codeHint: String(p.codeHint || code.slice(-2) || ""), codeUnknown: !code,
+        memo: "가입 신청 승인 · 파트너(상부)", at: stampNow() };
+      UPSTREAMS.push(hit);
+    } else {
+      if (p.dbId) hit.dbId = String(p.dbId);
+      if (code) { hit.code = code; hit.codeUnknown = false; hit.codeHint = code.slice(-2); }
+    }
+    persistUpstreams();
+    for (var pi = 0; pi < PARTNERS.length; pi++) { if (PARTNERS[pi].id === p.id) { PARTNERS.splice(pi, 1); break; } }
+    if (ACTIVE_REP && ACTIVE_REP.id === p.id) { try { setActiveRep(null); } catch (eAR) {} }
+    persistPartners();
+    try {
+      var patch = {};
+      if (p.bizNo) patch.bizNo = p.bizNo;
+      if (p.bizName) patch.bizName = p.bizName;
+      if (p.hometaxEmail) patch.email = p.hometaxEmail;
+      if (p.name) patch.ceo = p.name;
+      if (Object.keys(patch).length) setTaxInfo("upstream", hit.id, patch);
+    } catch (eT) {}
+    try { renderUpstream(); } catch (eU) {}
+    try { renderPartners(); } catch (eR) {}
+    try { renderRepSelect(); } catch (eS) {}
+    try { renderRepGate(); } catch (eG) {}
+    try { renderRepSelf(); } catch (eF) {}
+    try { updateAdminBadge(); } catch (eB) {}
+    return hit;
+  }
+
   function partnerCardHtml(p) {
     var acts = "";
     var id = esc(p.id);
     if (p.status === "pending") {
-      acts += '<button type="button" class="primary" data-p-act="approve" data-p-id="' + id + '">협력점으로 승인</button>' +
-        '<button type="button" data-p-act="approve-agency" data-p-id="' + id + '">파트너로 승인</button>' +
+      acts += '<button type="button" class="primary" data-p-act="approve" data-p-id="' + id + '">협력점(하부) 승인</button>' +
+        '<button type="button" class="primary" data-p-act="approve-agency" data-p-id="' + id + '">파트너(상부) 승인</button>' +
         '<button type="button" data-p-act="reject" data-p-id="' + id + '">거절</button>';
     } else if (p.status === "active") {
       acts += '<button type="button" data-p-act="suspend" data-p-id="' + id + '">일시정지</button>';
@@ -30625,8 +30829,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       partnerSafetyCheckHtml(p) +
       partnerInfoHtml(p) +
       partnerFeePanelHtml(p) +
+      (p.status === "pending"
+        ? '<p class="partner-role-ask">승인할 역할을 고르세요 — <b>협력점(하부)</b>은 영업·접수 화면, <b>파트너(상부)</b>는 상부 보드로 입장합니다. 승인 즉시 서버에 저장되고, 두 역할 모두 같은 관계자 입구에서 접속코드로 입장합니다.</p>'
+        : "") +
       '<div class="partner-code-row">' +
-        '<span class="partner-code-now">접속코드 <b>' + esc(p.code || "-") + '</b></span>' +
+        '<span class="partner-code-now">접속코드 <b>' + esc(p.code || (p.codeHint ? ("··" + p.codeHint) : "-")) + '</b>' + (!p.code && p.codeHint ? ' <small>(신청자 입력 코드 끝 2자리)</small>' : '') + '</span>' +
         '<input type="text" inputmode="numeric" maxlength="8" data-p-code data-p-id="' + id + '" value="' + esc(p.code || "") + '" placeholder="접속코드 4~8자리">' +
         '<button type="button" data-p-act="savecode" data-p-id="' + id + '">코드 저장</button>' +
         '<button type="button" class="primary" data-p-act="regencode" data-p-id="' + id + '">코드 재부여</button>' +
@@ -30694,19 +30901,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var feeEl = box.querySelector('[data-p-fee][data-p-id="' + id + '"]');
         var reason = reasonEl ? String(reasonEl.value).trim() : "";
 
-        if (act === "approve" || act === "restore") {
-          setPartnerStatus(id, "active", reason);
-          toast(p.name + " 협력점을 승인했습니다");
+        if (act === "approve") {
+          approvePartnerRequest(id, "partner", reason);
         } else if (act === "approve-agency") {
-          /* 가입 신청을 파트너(상부점)로 승인 — 같은 접속코드로 파트너 명단에 등록 */
-          var up = addUpstream({ name: p.name, contact: p.phone || "", code: p.code || "", memo: "가입 신청 승인 · 파트너" });
-          if (!up || up.ok === false) { toast((up && up.msg) || "파트너로 등록하지 못했습니다"); return; }
-          for (var pi = 0; pi < PARTNERS.length; pi++) { if (PARTNERS[pi].id === id) { PARTNERS.splice(pi, 1); break; } }
-          persistPartners();
-          renderPartners();
-          renderRepSelect();
-          updateAdminBadge();
-          toast(p.name + " 님을 파트너(상부점)로 승인했습니다");
+          approvePartnerRequest(id, "agency", reason);
+        } else if (act === "restore") {
+          setPartnerStatus(id, "active", reason);
+          toast(p.name + " 계정을 복구했습니다");
         } else if (act === "reject") {
           setPartnerStatus(id, "rejected", reason || "등록 거절");
           toast(p.name + " 협력점 등록을 거절했습니다");
@@ -30814,16 +31015,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       u = u || {};
       return {
         id: String(u.id || newUpstreamId()),
+        dbId: String(u.dbId || ""),
         name: String(u.name || "").trim(),
         carrier: String(u.carrier || "").trim(),
         contact: String(u.contact || "").trim(),
         code: digits(String(u.code || "")),
+        codeHint: String(u.codeHint || ""),
+        codeUnknown: !!u.codeUnknown,
         memo: String(u.memo || "").trim(),
         at: String(u.at || stampNow())
       };
     }).filter(function (u) { return !!u.name; });
     var changed = false;
     UPSTREAMS.forEach(function (u) {
+      /* 2026-12-21 · 서버에만 코드가 있는 파트너(가입 승인 뒤 본사 기기에 평문 코드가 없는 경우)는
+         임의 코드를 새로 만들지 않고 그대로 둡니다 — 나중에 서버 코드를 덮어쓰지 않게. */
+      if (u.codeUnknown && !u.code) return;
       if (!u.code || codeTaken(u.code, { type: "upstream", id: u.id })) {
         u.code = genUniqueCode(4, { type: "upstream", id: u.id });
         changed = true;
@@ -30908,8 +31115,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var owner = codeTaken(code, { type: "upstream", id: u.id });
       if (owner) return { ok: false, msg: "이미 " + owner + "이(가) 쓰는 코드입니다. 다른 번호로 정해 주세요." };
       u.code = code;
+      u.codeUnknown = false;
+      u.codeHint = code.slice(-2);
     }
-    if (!u.code || codeTaken(u.code, { type: "upstream", id: u.id })) u.code = genUniqueCode(4, { type: "upstream", id: u.id });
+    if (!u.code && !u.codeUnknown) u.code = genUniqueCode(4, { type: "upstream", id: u.id });
     if (o.memo != null) u.memo = String(o.memo).trim();
     persistUpstreams();
     setTaxInfo("upstream", u.id, o);
@@ -30923,8 +31132,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!u) return { ok: false, msg: "상부점을 찾지 못했습니다." };
     var code = genUniqueCode(4, { type: "upstream", id: u.id });
     u.code = code;
+    u.codeUnknown = false;
+    u.codeHint = code.slice(-2);
     persistUpstreams();
     renderUpstream();
+    try { hsdbPushAgency(u); } catch (eRG) {}
     return { ok: true, msg: u.name + " 새 상부점 코드 " + code + "로 재부여했습니다", code: code };
   }
 
@@ -30939,6 +31151,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     persistTaxInfo();
     renderUpstream();
     renderAdminLeads();
+    /* 2026-12-21 · 서버에 있는 파트너 계정을 삭제하면 서버에서도 사용중지(paused)해 다시 목록에 살아나지 않게 합니다. */
+    if (u.dbId && hsdbOn() && hsdbHasSession() && HSDB.role === "admin") {
+      hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: { id: String(u.dbId), kind: "agency", status: "paused" } })
+        .then(function (r) { if (r && r.ok) { try { toast("파트너 " + u.name + " 서버 계정도 사용중지했습니다"); } catch (eT) {} } })
+        .catch(function () {});
+    }
     return { ok: true, msg: "파트너 " + u.name + "을(를) 삭제했습니다. 접수의 파트너 지정도 해제됩니다." };
   }
 
@@ -31841,11 +32059,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         return '<div class="up-item" data-up-id="' + esc(u.id) + '">' +
           '<div class="up-item-top"><b>' + esc(u.name) + "</b>" +
             (u.carrier ? '<span class="up-tag">' + esc(u.carrier) + "</span>" : "") +
-            '<span class="up-tag">접속코드 ' + esc(u.code || "-") + "</span>" +
+            '<span class="up-tag">접속코드 ' + esc(u.code || (u.codeHint ? ("··" + u.codeHint + " (신청자 입력 코드)") : "-")) + "</span>" +
             '<span class="up-sum">접수 ' + t.total + "건 · 완료 " + t.done + "건 · 받을 " + won(t.due) + " · 미수 " + won(t.left) + " · " + esc(invoiceStatusLabel("upstream", u.id)) + "</span></div>" +
           '<div class="up-fields">' +
             upFieldHtml(u.id, "name", "파트너명", u.name) +
-            upFieldHtml(u.id, "code", "상부점 고유코드", u.code) +
+            upFieldHtml(u.id, "code", (u.codeUnknown && !u.code ? "상부점 고유코드 (새 코드 입력 시 변경)" : "상부점 고유코드"), u.code) +
             upFieldHtml(u.id, "carrier", "통신사", u.carrier) +
             upFieldHtml(u.id, "contact", "담당 연락처", u.contact, "tel") +
             upFieldHtml(u.id, "memo", "메모", u.memo) +
@@ -32848,8 +33066,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!id) return "";
     if (!upstreamById(id)) {
       UPSTREAMS.push({
-        id: id, name: String(res.name || res.org || "우리 파트너"), carrier: "",
-        contact: digits(String(res.org || "")), code: "", memo: "서버 계정", at: stampNow(), serverOnly: true
+        id: id, dbId: id, name: String(res.name || res.org || "우리 파트너"), carrier: "",
+        contact: digits(String(res.phone || res.org || "")), code: "", codeHint: "", codeUnknown: true,
+        memo: "서버 계정", at: stampNow(), serverOnly: true
       });
     }
     setActiveAgency(id);
@@ -34552,7 +34771,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       $("modeSignup").addEventListener("click", openSignupGate);
     }
     if ($("pinGoSignup")) {
-      $("pinGoSignup").addEventListener("click", function () { openSignupGate(); });
+      $("pinGoSignup").addEventListener("click", function () {
+        if (PIN_TARGET === "partner") { selectGateTab("signup"); return; }
+        openSignupGate();
+      });
     }
     if ($("partnerRecruitHero")) {
       $("partnerRecruitHero").addEventListener("click", function (e) {
@@ -34643,7 +34865,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var ok = enterWithCode(v, typed);
         /* 본사 정산 계정은 성함 + 접속코드가 모두 맞아야 하므로, 거절되면 서버에 다시 묻지 않습니다. */
         if (!ok && gateCodeKnownLocally(v)) return;
-        if (PIN_TARGET === "sales" || PIN_TARGET === "auto") {
+        if (PIN_TARGET === "sales" || PIN_TARGET === "auto" || PIN_TARGET === "partner") {
           if (ok) { try { hsdbSilentAuto(v, typed); } catch (eSA) {} return; }
           /* 이 기기에 없는 코드만 서버에서 확인합니다. 이미 알고 거절된 코드는
              enterWithCode 가 남긴 구체적인 안내(이름 불일치·중지된 계정 등)를 그대로 둡니다. */
@@ -34681,16 +34903,18 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var search = "";
     try { search = String(window.location.search || window.location.href || ""); } catch (e) { search = ""; }
     if (/[?&]join=partner(?:[&#]|$)/.test(search)) {
-      openPin("sales");
+      openPin("partner");
       selectGateTab("signup");
       return true;
     }
-    /* 2026-12-21 · 역할별 전용 주소(/sales · /partner · /admin) → ?role= 로 들어오면 해당 역할 로그인 창을 바로 엽니다.
+    /* 2026-12-21 · 관계자 통합 입구(/partner) — ?role=partner 로 들어오면 창 상단 [신규 가입 신청]·[기존 가입자 로그인] 두 탭이 있는
+       통합 창을 열고, 기존 /sales·?role=sales 링크도 같은 통합 창으로 보냅니다. 본사(/admin)만 별도 창입니다.
        기존 ?mode=sales|admin 도 그대로 호환합니다. 이미 그 모드로 로그인된 상태면 창을 다시 띄우지 않습니다. */
     var m = /[?&](?:mode|role)=(sales|agency|partner|admin)(?:[&#]|$)/.exec(search);
     if (m) {
-      var rr = (m[1] === "partner") ? "agency" : m[1];
-      if (MODE === rr) return false;
+      var rr = (m[1] === "admin") ? "admin" : "partner";
+      if (rr === "partner" && (MODE === "sales" || MODE === "agency")) return false;
+      if (rr === "admin" && MODE === "admin") return false;
       openPin(rr);
       return true;
     }
@@ -37131,7 +37355,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T17:45:00+09:00";
+  var BUILD_VERSION = "2026-12-21T18:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -47052,6 +47276,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       isAdminNotice: function () { return ADMIN_NOTICE; },
       noticeQuoteContext: noticeQuoteContext,
       openPin: openPin,
+      selectGateTab: selectGateTab,
+      getPinTarget: function () { return PIN_TARGET; },
+      getGateTab: function () { return GATE_TAB; },
+      approvePartnerRequest: approvePartnerRequest,
+      hsdbPullPartners: function (silent) { return hsdbPullPartners(silent); },
       getPartners: function () { return PARTNERS; },
       getLeads: function () { return LEADS; },
       setLeadStatus: setLeadStatus,
