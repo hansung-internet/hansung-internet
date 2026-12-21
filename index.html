@@ -37520,7 +37520,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-21T20:35:00+09:00";
+  var BUILD_VERSION = "2026-12-21T20:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -45886,6 +45886,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       function stop(msg) {
         DBF_SCAN.status = "error";
         DBF_SCAN.msg = msg;
+        /* 2026-12-21 · PDF를 읽지 못해도 파일명으로 통신사·상품·구분·문서명을 자동으로 채웁니다 */
+        try { dbfAutoClassify(f, "", ""); } catch (eACerr) {}
         dbfPageBoxRender();
         resolve(DBF_SCAN);
       }
@@ -46071,8 +46073,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (/명의변경/.test(v)) return "name";
     if (/재약정|약정갱신/.test(v)) return "renew";
     if (/개인정보.{0,8}(활용|수집|이용|제공|위탁|동의)|활용동의서|고유식별정보.{0,6}동의|동의서/.test(v)) return "consent";
-    if (/변경신청서|변경신청|해지신청|전환신청|서비스이용계약서/.test(v)) return "change";
-    if (/신규|가입신청|신청서/.test(v)) return "new";
+    if (/변경신청서|변경신청|해지신청|전환신청/.test(v)) return "change";
+    if (/신규|가입신청|신청서|서비스이용계약서|이용계약서/.test(v)) return "new";
     return "";
   }
   function dbfCleanFileName(name) {
@@ -46089,14 +46091,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var car = carrierLabelOf(carKey || "lg");
     var prod = prodKey && prodKey !== "all" ? productLabelOf(prodKey) : "";
     var clean = dbfCleanFileName(fname);
-    var generic = /^(form|file|document|doc|scan|image|photo|img|kakao|카카오톡?|screenshot|스크린샷|새문서|문서|첨부|download|pdf|\d+)([\s._-]*\d*)*$/i.test(clean) || clean.length < 2;
+    var generic = /^(form|file|document|doc|scan|image|photo|img|kakao|카카오톡?|screenshot|스크린샷|새문서|문서|첨부|download|pdf|\d+)([\s._-]*\d*)*$/i.test(clean) || clean.length < 2 || !/[가-힣]/.test(clean);
     if (!generic) {
       var hasCar = /(lg|sk|kt|헬로|스카이|유플러스|브로드밴드|케이티)/i.test(clean);
       var out = hasCar ? clean : (car + " " + clean);
       return out.replace(/\s+/g, " ").trim().slice(0, 90);
     }
     var num = "";
-    var m = /(?:동의서|활용동의서)[\s._-]*(\d+)/.exec(String(fname || "")) || /동의서\s*[\-（(]?\s*(\d+)\s*[)）]?/.exec(String(txt || ""));
+    var fnBase = dbfCleanFileName(fname);
+    var m = /(?:동의서|활용동의서)[\s._-]*(\d+)/.exec(String(fname || "")) || /동의서\s*[\-（(]?\s*(\d+)\s*[)）]?/.exec(String(txt || "")) || /(?:^|[\s._-])(\d{1,2})\s*$/.exec(fnBase);
     if (m) num = " " + m[1];
     if (joinKey === "poa") return (car + " " + (prod ? prod + " " : "") + "위임장").replace(/\s+/g, " ").trim();
     if (joinKey === "consent") return (car + " 개인정보활용동의서" + num).trim();
