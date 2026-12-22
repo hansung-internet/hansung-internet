@@ -341,8 +341,8 @@ main{position:relative;z-index:2;max-width:520px;margin:-52px auto 0;padding:0 1
 
       <div class="checks">
         <label class="check">
-          <input type="checkbox" id="chkMulti">
-          <span>견적왕(18338859.co.kr) 다회선 협력점도 함께 문의하기</span>
+          <input type="checkbox" id="chkMulti" checked>
+          <span><span class="req">[필수]</span> 견적왕(18338859.co.kr) 다회선 협력점도 함께 신청·문의</span>
         </label>
 
         <div class="privacy-row">
@@ -522,7 +522,7 @@ main{position:relative;z-index:2;max-width:520px;margin:-52px auto 0;padding:0 1
   function validate() {
     var v = collect();
     clearError();
-    ['bizName', 'ownerName', 'phone', 'regionProv', 'regionCity', 'chkAgree'].forEach(function (id) {
+    ['bizName', 'ownerName', 'phone', 'regionProv', 'regionCity', 'chkMulti', 'chkAgree'].forEach(function (id) {
       markInvalid($(id), false);
     });
 
@@ -535,6 +535,7 @@ main{position:relative;z-index:2;max-width:520px;margin:-52px auto 0;padding:0 1
     if (!v.prov) { markInvalid($('regionProv'), true); $('regionProv').focus(); return { msg: '영업 지역의 시·도를 선택해 주세요.' }; }
     if (v.city.length < 1) { markInvalid($('regionCity'), true); $('regionCity').focus(); return { msg: '영업 지역의 시·군·구를 입력해 주세요.' }; }
     if (v.industries.length < 1) { return { msg: '취급 업종을 1개 이상 선택해 주세요.' }; }
+    if (!v.multi) { markInvalid($('chkMulti'), true); $('chkMulti').focus(); return { msg: '견적왕 다회선 협력점 함께 신청 항목에 동의해 주세요.' }; }
     if (!v.agreed) { markInvalid($('chkAgree'), true); $('chkAgree').focus(); return { msg: '개인정보 수집·이용에 동의해 주세요.' }; }
     return null;
   }
