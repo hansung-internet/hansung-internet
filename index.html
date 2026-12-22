@@ -8250,6 +8250,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   body[data-mode="customer"] #resList{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;padding:0 2px 4px;margin:0 -2px}
   body[data-mode="customer"] #resList::-webkit-scrollbar{display:none}
   body[data-mode="customer"] #resList .res-card{flex:0 0 86%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  /* 2026-12-22 · 카드가 1장(LG U+·KT·SK 단일 선택)일 때는 86% 스와이프 폭 대신 100% 정중앙 — 위쪽 입력 박스(.seg)와 좌우 1px 오차 없이 정렬. 2장 이상('전체 비교')은 기존 가로 스와이프 그대로 */
+  body[data-mode="customer"] #resList.single-card{display:block;gap:0;overflow:visible;scroll-snap-type:none;padding:0;margin:0}
+  body[data-mode="customer"] #resList.single-card > .res-card,
+  body[data-mode="customer"] #resList > .res-card:only-child{flex:1 1 100%;width:100%;max-width:100%;min-width:0;margin:0;scroll-snap-align:none;scroll-snap-stop:normal}
+  @supports selector(:has(*)){
+    body[data-mode="customer"] #resList:has(> .res-card:only-child){display:block;gap:0;overflow:visible;scroll-snap-type:none;padding:0;margin:0}
+  }
   #resList .res-card{padding:10px 15px 9px;border-radius:16px}
   body[data-mode="customer"] #resList .res-card + .res-card{margin-top:0}
   #resList .res-card + .res-card{margin-top:8px}
@@ -20227,6 +20234,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         "</div>" +
       "</article>";
     }).join("");
+    /* 2026-12-22 · 카드가 1장이면 가로 스와이프용 86% 폭을 풀고 100% 정중앙 카드로 (2장 이상 '전체 비교'는 기존 스와이프 유지) */
+    try {
+      var rlEl = $("resList");
+      if (resShown.length === 1) { if (rlEl.classList) rlEl.classList.add("single-card"); rlEl.scrollLeft = 0; }
+      else if (rlEl.classList) rlEl.classList.remove("single-card");
+    } catch (eSingle) {}
     if (staff) wireSalesPanels();
     wireCardQuotes();
     wireSupportButtons();
@@ -38020,7 +38033,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T21:20:00+09:00";
+  var BUILD_VERSION = "2026-12-22T21:30:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
