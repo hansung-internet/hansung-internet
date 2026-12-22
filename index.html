@@ -8860,7 +8860,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <div class="q-block" id="skStbBlock">
               <div class="q-label">SK 셋탑 <span class="hint">SK브로드밴드 · 선택 시 적용</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="chips" role="group" aria-label="SK 셋탑">
-                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD · OTT 불가 · 유튜브 가능 · 기본 포함</button>
+                <button type="button" class="chip" data-skstb="uhd3" data-carrier="sk" aria-pressed="false">UHD · OTT 불가 · 유튜브 가능 · 추가금 없음</button>
                 <button type="button" class="chip" data-skstb="uhd4" data-carrier="sk" aria-pressed="false">Smart 3 · OTT 가능 · +1,000원/실</button>
               </div>
             </div>
@@ -19067,7 +19067,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (MULTI.speed !== "500M") skNotes.push("SK 다회선은 500M 단일 단가로 산정");
     skNotes.push("TV " + fmt(num(skPair[0])) + "원/실 (VAT 별도) · 최초 TV 추가금 " + fmt(num(C.sk.tvAddFlat)) + "원 사업장 월 1회 (VAT 별도)");
     skNotes.push("설치비 17,600원/실 (1회성 · VAT 포함)");
-    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 Smart 3 · OTT 가능 · 실당 +" + fmt(num(C.sk.stb4)) + "원" : "셋탑 UHD · OTT 불가 · 유튜브 가능 · 기본 포함");
+    skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 Smart 3 · OTT 가능 · 실당 +" + fmt(num(C.sk.stb4)) + "원" : "셋탑 UHD · OTT 불가 · 유튜브 가능 · 추가금 없음");
     if (skBlocked) skNotes.push("원룸은 20실 이상 가입 불가 (18실까지 · 19실 접수 여부 확인)");
     else if (skCheck) skNotes.push("원룸 19실 — 접수 가능 여부 확인 필요");
     res.push({
@@ -19494,7 +19494,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
     if (key === "sk") return MULTI.skStb === "uhd4"
       ? "Smart 3 셋탑 " + MULTI.n + "대 · OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원"
-      : "UHD 셋탑 " + MULTI.n + "대 · OTT 불가 · 유튜브 가능 · 기본 포함 (0원)";
+      : "UHD 셋탑 " + MULTI.n + "대 · OTT 불가 · 유튜브 가능 · 추가금 없음 (0원)";
     if (key === "kt") return "지니TV 셋톱박스 UHD " + MULTI.n + "대";
     return "HD 셋탑 " + MULTI.n + "대";
   }
@@ -21877,7 +21877,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (lgBizNow()) return "4K (실당 월 " + fmt(num((CONFIG.multi.lgBiz || {}).stb4k != null ? (CONFIG.multi.lgBiz || {}).stb4k : 2000)) + "원 · VAT 별도)";
       return "4K4 (실당 월 " + fmt(num(CONFIG.multi.lg.stb)) + "원 · VAT 별도)";
     }
-    if (key === "sk") return MULTI.skStb === "uhd4" ? "Smart 3 (OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원)" : "UHD (OTT 불가 · 유튜브 가능 · 기본 포함)";
+    if (key === "sk") return MULTI.skStb === "uhd4" ? "Smart 3 (OTT 가능 · 실당 +" + fmt(num(CONFIG.multi.sk.stb4)) + "원)" : "UHD (OTT 불가 · 유튜브 가능 · 추가금 없음)";
     return "HD";
   }
 
@@ -22207,7 +22207,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       if (n - L > 0) rows.push(qpDocRow(skTv + " 추가", "CH", price(skPair[1]), n - L, skCh));
       rows.push(qpDocRow("TV 추가금", "사업장", price(C.sk.tvAddFlat), 1, "최초 TV 추가금 · 월 1회"));
       if (MULTI.skStb === "uhd4") rows.push(qpDocRow("Smart 3", "STB", price(C.sk.stb4), n, "OTT 가능 · +" + fmt(num(C.sk.stb4)) + "원/실"));
-      else rows.push(qpDocRow("UHD", "STB", "", n, "OTT 불가 · 유튜브 가능 · 기본 포함"));
+      else rows.push(qpDocRow("UHD", "STB", "", n, "OTT 불가 · 유튜브 가능 · 추가금 없음"));
       rows.push(qpDocRow("GIGA WIFI", "EA", num(C.sk.wifi[sp]) > 0 ? price(C.sk.wifi[sp]) : "", n, "공유기 기본 포함"));
     } else if (key === "kt") {
       var kt = C.kt;
@@ -37572,7 +37572,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T09:46:38+09:00";
+  var BUILD_VERSION = "2026-12-22T13:59:46+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -37877,7 +37877,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     sk: {
       wifi: "공유기 기본 포함 (별도 Wi-Fi 추가금 없음)",
       wifiFee: "3년 약정 · TV 1대당 설치비 17,600원 (VAT 포함)",
-      stb: "UHD 셋탑 기본 포함 · OTT 불가 · 유튜브 가능 (Smart 3는 실당 +1,000원)",
+      stb: "Smart 3 셋탑 기본 포함 · OTT 가능 · 실당 +1,000원 (UHD는 OTT 불가·유튜브 가능)",
       stbNote: "기업 B tv · TV 7,000원/실 (VAT 별도) + 최초 TV 추가금 5,000원 사업장 월 1회 (VAT 별도)",
       install: "TV 1대당 17,600원 (VAT 포함)",
       feat: "원룸은 18실까지 · 19실 접수 확인 · 20실 이상 가입 불가 (숙박·고시원·병원 등 전 업종 가능)"
@@ -38676,7 +38676,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var n = Math.round(num(rooms));
     if (!(n >= 2 && n <= 200)) return null;
     var list = [];
-    try { list = calcMultiFor({ type: "rent", n: n, speed: "500M", grade: "value", term: 3, skStb: "" }); } catch (e) { list = []; }
+    try { list = calcMultiFor({ type: "rent", n: n, speed: "500M", grade: "value", term: 3, skStb: "uhd4" }); } catch (e) { list = []; }
     var best = null;
     list.forEach(function (r) {
       if (!r || ["lg", "kt", "sk"].indexOf(r.key) < 0) return;
@@ -39258,6 +39258,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       t: Number(MULTI.term) === 5 ? 5 : 3,
       ty: MULTI.type,
       dcs: dcsInfo().on ? 1 : 0,
+      sb: (MULTI.skStb === "uhd4" ? 1 : 0),
       c: chosen ? chosen.key : "lg",
       p: who.name.slice(0, 30),
       ph: digits(who.phone) || "18338859"
@@ -39305,7 +39306,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var term = Number(payload.t) === 5 ? 5 : 3;
     var type = payload.ty || "rent";
     var list = [];
-    try { list = calcMultiFor({ type: type, n: rooms, speed: speed, grade: grade, term: term, skStb: "" }); } catch (e) { list = []; }
+    try { list = calcMultiFor({ type: type, n: rooms, speed: speed, grade: grade, term: term, skStb: (payload.sb === 0 ? "" : "uhd4") }); } catch (e) { list = []; }
     var rows = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0; });
     if (!rows.length) return { html: "", best: null, worst: null, rooms: rooms };
     var sorted = rows.slice().sort(function (a, b) { return a.monthly - b.monthly; });
@@ -39937,7 +39938,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return {
         ok: true, kind: "info",
         text: "소호·기업 IPTV는 셋탑이 UHD4로 나가고 대당 " + won(num(CONFIG.soho.stb)) + "원(VAT 별도 · VAT 포함 " + won(Math.round(num(CONFIG.soho.stb) * 1.1)) + "원)이에요. OTT 앱도 사용할 수 있습니다.\n" +
-          "다회선 쪽은 SK도 셋탑과 공유기가 기본 포함이고, UHD(OTT 불가 · 유튜브 가능) 기본에 Smart 3(OTT 가능 · 실당 +1,000원)를 선택할 수 있습니다.",
+          "다회선 쪽은 SK도 셋탑과 공유기가 기본 포함이고, 기본 셋탑은 Smart 3(OTT 가능 · 실당 +1,000원)이며 UHD(OTT 불가 · 유튜브 가능 · 추가금 없음)를 선택할 수 있습니다.",
         actions: aiActions("soho", { type: "soho", lines: c.lines }, "soho")
       };
     }
@@ -39946,9 +39947,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     for (var i = 0; i < q.res.length; i++) if (q.res[i].key === "sk") sk = q.res[i];
     return {
       ok: true, kind: "info",
-      text: "SK 셋탑·공유기는 기본 포함입니다.\n· UHD: 기본 포함 · OTT 불가 · 유튜브 가능\n· Smart 3: OTT(넷플릭스·유튜브) 사용 가능 — 실당 +1,000원\n" +
-        aiCondLabel(q) + " 기준으로 계산기 SK 셋탑에서 Smart 3를 선택하면 월 요금에 바로 반영됩니다." +
-        (sk ? "\n현재 UHD 기준 SK 월 합계는 VAT 별도 " + won(sk.supply) + " · VAT 포함 " + won(sk.monthly) + "입니다." : ""),
+      text: "SK 셋탑·공유기는 기본 포함입니다.\n· Smart 3(기본): OTT(넷플릭스·유튜브) 사용 가능 — 실당 +1,000원\n· UHD: OTT 불가 · 유튜브 가능 — 추가금 없음\n" +
+        aiCondLabel(q) + " 기준으로 계산기 SK 셋탑 선택에 따라 월 요금에 바로 반영됩니다." +
+        (sk ? "\n현재 " + (sk.parts.indexOf("Smart 3") >= 0 ? "Smart 3" : "UHD") + " 기준 SK 월 합계는 VAT 별도 " + won(sk.supply) + " · VAT 포함 " + won(sk.monthly) + "입니다." : ""),
       condition: { type: q.type, rooms: q.n, speed: q.speed, term: q.term },
       actions: aiActions("multi", { type: q.type, rooms: q.n, speed: q.speed, term: q.term }, q.type)
     };
@@ -42270,7 +42271,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       speed: q.speed || "500M",
       grade: q.grade || "value",
       term: Number(q.term) === 5 ? 5 : 3,
-      skStb: ""
+      skStb: "uhd4"
     };
     var list = [];
     try { list = calcMultiFor(opts); } catch (e) { list = []; }
@@ -42376,7 +42377,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     MULTI.speed = multiSpeedNorm(q.speed);
     MULTI.grade = q.grade || "value";
     MULTI.term = Number(q.term) === 5 ? 5 : 3;
-    MULTI.skStb = "";
+    MULTI.skStb = "uhd4";
     MULTI.contract = "new";
     LEAD_CARRIER = vendorKey || cat.pick || "lg";
     return true;
