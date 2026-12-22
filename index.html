@@ -2736,6 +2736,21 @@ body.work-sales #leadList{
 .qd-seal{position:absolute;right:0;top:50%;display:block;width:20px;height:20px;margin:-10px 0 0}
 .qd-partner{flex:1 1 auto;display:flex;align-items:stretch;min-height:54px}
 .qd-partner .lbl{flex:0 0 17%;display:flex;align-items:center;justify-content:center;border-right:1px dotted #4B5563;font-size:10.6px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.22;padding:2px}
+/* 2026-12-22 · 협력점(하부점) 화이트라벨 견적서 오른쪽 공급자 칸 — 협력 파트너 라벨 없이 병합, 상호명(선택)·매장 로고(선택)·담당자(필수)·직통 연락처 */
+.qd-pw{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0;min-height:54px}
+.qd-pw-brand{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 9px;border-bottom:1px dotted #4B5563;min-width:0}
+.qd-pw-logo{flex:0 0 auto;display:block;width:38px;height:38px;object-fit:contain;border:0;background:transparent;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qd-pw-shop{flex:0 1 auto;min-width:0;margin:0;font-size:17.6px;font-weight:900;line-height:1.15;letter-spacing:-.035em;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qd-pw-main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6px 8px 5px;min-width:0}
+.qd-pw-rep{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#111827;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.qd-pw-rep-empty{font-weight:700;color:#9CA3AF;letter-spacing:-.02em}
+.qd-pw-tel{margin:2px 0 0;font-size:9.6px;font-weight:800;color:#B91C1C;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qd-pw-tel b{font-size:11.4px;font-weight:900}
+/* 상호명 없음 — 상호명 줄 0px 제거, 담당자·연락처를 칸 한가운데 황금 비율로 크게 */
+.qd-pw.qd-pw-noshop .qd-pw-main{padding:8px 8px 7px}
+.qd-pw.qd-pw-noshop .qd-pw-rep{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.qd-pw.qd-pw-noshop .qd-pw-tel{margin-top:5px;font-size:11px}
+.qd-pw.qd-pw-noshop .qd-pw-tel b{font-size:13.5px}
 .qd-partner .body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px 6px 5px;min-width:0}
 .qd-partner .rep{margin:0;white-space:nowrap}
 .qd-rep-n{font-size:17px;font-weight:800;letter-spacing:-.03em;color:#111827}
@@ -2848,6 +2863,19 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-rep-tel b{font-size:14.5px}
   #quotePrintSheet .qd-rep-line{font-size:11.6px;margin-top:3px}
   #quotePrintSheet .qd-rep-mail{font-size:11.6px;margin-top:4px}
+  /* 2026-12-22 · 협력점(하부점) 화이트라벨 견적서 인쇄 배율 */
+  #quotePrintSheet .qd-pw{min-height:76px}
+  #quotePrintSheet .qd-pw-brand{gap:11px;padding:5px 10px 6px}
+  #quotePrintSheet .qd-pw-logo{width:44px;height:44px}
+  #quotePrintSheet .qd-pw-shop{font-size:19px}
+  #quotePrintSheet .qd-pw-main{padding:10px 8px 9px}
+  #quotePrintSheet .qd-pw-rep{font-size:21.5px}
+  #quotePrintSheet .qd-pw-tel{margin-top:3px;font-size:12px}
+  #quotePrintSheet .qd-pw-tel b{font-size:14.5px}
+  #quotePrintSheet .qd-pw.qd-pw-noshop .qd-pw-main{padding:12px 8px 11px}
+  #quotePrintSheet .qd-pw.qd-pw-noshop .qd-pw-rep{font-size:26px}
+  #quotePrintSheet .qd-pw.qd-pw-noshop .qd-pw-tel{margin-top:6px;font-size:14px}
+  #quotePrintSheet .qd-pw.qd-pw-noshop .qd-pw-tel b{font-size:18px}
   #quotePrintSheet .qd-greet{padding:13px 10px 12px}
   #quotePrintSheet .qd-greet p{font-size:13.4px}
   #quotePrintSheet .qd-greet p.en{font-size:11.4px;margin-top:4px}
@@ -2945,6 +2973,24 @@ body.work-sales #leadList{
 .qp-card{max-width:740px;max-height:94vh;overflow-y:auto;overscroll-behavior:contain}
 .qp-controls{display:grid;gap:7px;grid-template-columns:1fr 1fr;margin-top:10px}
 .qp-controls .wide{grid-column:1/-1}
+/* 2026-12-22 · 협력점 화이트라벨 견적서 입력칸(상호명·매장 로고·필수 안내) */
+.qp-controls .qp-pw-field[hidden]{display:none}
+.qp-opt{margin-left:3px;font-style:normal;font-weight:700;font-size:9.5px;color:var(--muted);letter-spacing:0}
+.qp-req{margin-left:3px;font-style:normal;font-weight:900;color:#DC2626;letter-spacing:0}
+.qp-logo-row{display:flex;align-items:center;gap:6px;min-width:0;min-height:38px;flex-wrap:wrap}
+.qp-logo-pick{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;padding:8px 10px;border-radius:9px;border:1px dashed var(--line);background:var(--surface-soft);font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.qp-logo-pick:hover{border-color:var(--brand);color:var(--brand-strong,var(--brand))}
+.qp-logo-prev{display:block;width:38px;height:38px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px;flex:0 0 auto}
+.qp-logo-prev[hidden]{display:none}
+.qp-logo-clear{flex:0 0 auto;border:0;background:none;padding:5px 4px;font-size:11px;font-weight:800;color:#B91C1C;text-decoration:underline;cursor:pointer;white-space:nowrap}
+.qp-logo-clear[hidden]{display:none}
+.lead-field .qp-logo-hint{font-size:9.6px;font-weight:600;color:var(--muted);letter-spacing:-.01em;line-height:1.35}
+.qp-req-msg{grid-column:1/-1;margin:0;padding:8px 10px;border-radius:8px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-size:11.5px;font-weight:800;line-height:1.45}
+.qp-req-msg[hidden]{display:none}
+@media (max-width:639px){
+  .qp-controls .qp-pw-field{grid-column:1/-1}
+  .lead-field .qp-logo-hint{display:none}
+}
 .qp-support-calc{grid-column:1/-1;margin:-2px 2px 1px;font-size:11.2px;line-height:1.55;font-weight:700;color:var(--muted)}
 .qp-support-calc b{color:var(--ink-2);font-weight:800}
 .qp-preview-frame{max-height:48vh;overflow:auto;margin-top:9px;padding:9px;border-radius:11px;background:#EEF1F5;border:1px solid var(--line)}
@@ -11067,8 +11113,21 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <h2 id="qpTitle">견적서 미리보기</h2>
     <p class="modal-desc">지금 계산하신 조건으로 만든 견적서입니다. 담당자·고객명·지원금은 필요하면 고쳐서 인쇄할 수 있습니다. 협력점 내부 수수료(실지급 정산금)는 이 견적서에 표시되지 않습니다.</p>
     <div class="qp-controls">
-      <label class="lead-field"><span>담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="이름을 입력하세요"></label>
-      <label class="lead-field"><span>담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="연락처를 입력하세요"></label>
+      <!-- 2026-12-22 · 협력점(하부점) 견적서 화이트라벨 필드 — 협력점으로 접속했을 때만 보입니다 -->
+      <label class="lead-field qp-pw-field" id="qpShopNameField" hidden><span>상호명 (업체명) <em class="qp-opt">선택</em></span><input type="text" id="qpShopName" placeholder="예: OO통신 천안점 · 비우면 표시 안 함" autocomplete="organization"></label>
+      <div class="lead-field qp-pw-field" id="qpShopLogoField" hidden>
+        <span>매장 로고 <em class="qp-opt">선택</em></span>
+        <div class="qp-logo-row">
+          <label class="qp-logo-pick" for="qpShopLogo">🖼️ 로고 선택</label>
+          <input type="file" id="qpShopLogo" accept="image/*" hidden>
+          <img id="qpShopLogoPrev" class="qp-logo-prev" alt="매장 로고 미리보기" hidden>
+          <button type="button" class="qp-logo-clear" id="qpShopLogoClear" hidden>로고 지우기</button>
+        </div>
+        <span class="qp-logo-hint">비우면 로고 없이 공란으로 출력돼요</span>
+      </div>
+      <label class="lead-field"><span id="qpRepNameLabel">담당자 (협력점·본사 담당)</span><input type="text" id="qpRepName" placeholder="이름을 입력하세요"></label>
+      <label class="lead-field"><span id="qpRepPhoneLabel">담당 연락처</span><input type="tel" id="qpRepPhone" inputmode="tel" placeholder="연락처를 입력하세요"></label>
+      <p class="qp-req-msg wide" id="qpPartnerMsg" role="alert" hidden></p>
       <label class="lead-field wide"><span>수신 (고객명 / 건물명)</span><input type="text" id="qpCustomer" placeholder="고객님 귀하"></label>
       <label class="lead-field" id="qpSupportPerField" hidden><span>호실당 고객 지원금 (원/실)</span><input type="text" id="qpSupportPerUnit" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
       <label class="lead-field" id="qpSupportField"><span id="qpSupportLabel">전체 고객 지원금 (원)</span><input type="text" id="qpSupport" inputmode="numeric" autocomplete="off" data-money value="0원"></label>
@@ -21800,7 +21859,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
      CUSTOMER QUOTE SHEET — 통신사별 공식 견적서 (인쇄 · PDF)
      고객용이므로 협력점 내부 수수료(실지급 정산금)는 절대 넣지 않는다.
      ============================================================ */
-  var QP = { source: null, model: null };
+  var QP = { source: null, model: null, shopLogo: "" };
 
   function qpCompany() {
     var c = CONFIG.company || DEFAULTS.company;
@@ -22366,16 +22425,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var amtS = consult ? "별도 문의" : (supply == null ? "-" : fmt(supply));
     var amtV = consult ? "별도 문의" : (vatInc == null ? "-" : fmt(vatInc));
     var amtVat = consult ? "별도 문의" : ((supply == null || vatInc == null) ? "-" : fmt(Math.max(0, Math.round(vatInc) - Math.round(supply))));
-    var co = qpCompany();
-    /* 2026.12.12 — 발행 주체 구분 : 협력점 발행은 [협력 파트너], 본사(마스터)·비로그인 기본은 [담당자](범용) */
     var isPartner = qpIssuerPartner(o);
-    var repName = String(o.repName || "").trim();
-    var repPhone = qpFormatPhone(o.repPhone);
-    var who = isPartner
-      ? (/\s*파트너$/.test(repName) ? repName : (repName || "협력 파트너") + " 파트너")
-      : ((repName && repName !== "협력 파트너") ? repName : "견적왕 전담 상담팀");
-    var telText = isPartner ? repPhone : (repPhone || qpFormatPhone(co.phone));
-    var lineText = isPartner ? "전국 설치 · 전 통신사 맞춤 상담" : "전국 다회선 · 소호 · 기업 전문 상담";
     return '<div class="qd-info">' +
       '<table class="qd-grid qd-grid-l">' +
         '<tr><th>수 신</th><td><b>' + esc(o.customer || "고객님 귀하") + "</b> 貴中</td></tr>" +
@@ -22386,7 +22436,50 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '<tr class="hl"><th>최종 합계/월 (VAT 포함)</th><td class="r">' + esc(amtV) +
           (perRoomText ? '<div class="qd-perroom">' + esc(perRoomText) + "</div>" : "") + "</td></tr>" +
       "</table>" +
-      '<div class="qd-side">' +
+      (isPartner ? qpPartnerSideHtml(o) : qpHqSideHtml(o)) +
+    "</div>";
+  }
+
+  /* 2026-12-22 · 협력점(하부점) 견적서 오른쪽 칸 — 화이트라벨.
+     · 본사 식별자(한성정보통신 로고·상호·사업자번호·대표 인장·1833-8859·e-mail) 완전 제거
+     · '협력 파트너' 라벨 없이 칸을 넓게 병합
+     · 상호명(선택): 있으면 담당자 위에 표시, 없으면 상호명 줄 자체를 빼고 칸 한가운데 자동 비율 정렬
+     · 매장 로고(선택): 있으면 상호명 옆에, 없으면 공란(문구 없음)
+     · 담당자 이름은 필수, 직통 연락처는 입력한 그대로 표시 */
+  function qpPartnerSideHtml(o) {
+    o = o || {};
+    var repName = String(o.repName || "").trim();
+    var repPhone = qpFormatPhone(o.repPhone);
+    var shopName = String(o.shopName || "").trim();
+    var shopLogo = String(o.shopLogo || "").trim();
+    var repLabel = repName ? (/담당/.test(repName) ? repName : ("담당자 " + repName)) : "";
+    var hasBrand = !!(shopName || shopLogo);
+    var html = '<div class="qd-side">' +
+      '<div class="qd-pw' + (shopName ? "" : " qd-pw-noshop") + '">';
+    if (hasBrand) {
+      html += '<div class="qd-pw-brand">' +
+        (shopLogo ? '<img class="qd-pw-logo" src="' + esc(shopLogo) + '" alt="" decoding="sync">' : "") +
+        (shopName ? '<p class="qd-pw-shop">' + esc(shopName) + "</p>" : "") +
+        "</div>";
+    }
+    html += '<div class="qd-pw-main">' +
+        '<p class="qd-pw-rep">' + (repLabel ? esc(repLabel) : '<span class="qd-pw-rep-empty">담당자 이름을 입력해 주세요</span>') + "</p>" +
+        (repPhone ? '<p class="qd-pw-tel">TEL: <b>' + esc(repPhone) + "</b></p>" : "") +
+      "</div>" +
+    "</div></div>";
+    return html;
+  }
+
+  /* 본사(hq) 견적서 오른쪽 칸 — 기존 한성정보통신 로고·사업자번호·인장·1833-8859·담당자 100% 그대로 */
+  function qpHqSideHtml(o) {
+    o = o || {};
+    var co = qpCompany();
+    var repName = String(o.repName || "").trim();
+    var repPhone = qpFormatPhone(o.repPhone);
+    var who = (repName && repName !== "협력 파트너") ? repName : "견적왕 전담 상담팀";
+    var telText = repPhone || qpFormatPhone(co.phone);
+    var lineText = "전국 다회선 · 소호 · 기업 전문 상담";
+    return '<div class="qd-side">' +
         '<div class="qd-prov">' +
           '<div class="qd-prov-sup">' +
             '<img class="qd-prov-mark qd-hs-mark" src="' + QP_HS_LOGO + '" alt="" aria-hidden="true" width="40" height="40" decoding="sync">' +
@@ -22403,15 +22496,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           "</div>" +
         "</div>" +
         '<div class="qd-partner">' +
-          '<div class="lbl">' + (isPartner ? "협력 파트너" : "담당자") + "</div>" +
+          '<div class="lbl">담당자</div>' +
           '<div class="body">' +
-            '<p class="rep"><b class="qd-rep-n' + (isPartner ? "" : " qd-rep-n-hq") + '">' + esc(who) + "</b></p>" +
+            '<p class="rep"><b class="qd-rep-n qd-rep-n-hq">' + esc(who) + "</b></p>" +
             (telText ? '<p class="qd-rep-tel">TEL: <b>' + esc(telText) + "</b></p>" : "") +
             '<p class="qd-rep-line">' + esc(lineText) + "</p>" +
           "</div>" +
         "</div>" +
-      "</div>" +
-    "</div>";
+      "</div>";
   }
 
   /* 견적서 발행 주체 — 협력점이 발행하면 파트너, 본사·비로그인 기본은 회사(담당자) */
@@ -22725,7 +22817,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     else if (doc && kind === "corp") body += qpCorpFooter(brandKey, model);
     body += '<p class="qd-export">** 이 견적은 타인 또는 외부 유출을 금하며 발행 당 월에 한해서만 유효합니다.</p>' +
       '<p class="qd-legal' + (qpIssuerPartner(o) ? ' qd-legal-partner' : '') + '">' + (qpIssuerPartner(o)
-        ? "※ 협력 파트너는 독립 위탁사업자(대리권 없음)이며 본 견적서는 참고용입니다. 지원금은 통신사 직접 지급 원칙이며, 영업자의 오안내·임의 수정·구두 약속·금전 거래에 대해 본사는 책임지지 않습니다."
+        ? "※ 본 견적서는 협력 영업점의 안내 자료이며, 실제 가입·시공·청구 조건은 통신사 공식 신청서 기준으로 확정됩니다."
         : "※ 본 견적서는 견적왕(한성정보통신)의 단순 요금 안내용이며, 실제 청약·설치 시 통신사 정책 및 현장 여건에 따라 변동될 수 있습니다.") + "</p>" +
       '<p class="qd-corp">' + esc(brand.full) + "</p>" +
     "</div>";
@@ -22733,11 +22825,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
   function quoteOpts() {
     var rooms = Math.max(0, Math.round(num(QP && QP.rooms)));
+    var isPartner = qpIsPartnerNow();
     return {
-      issuer: (MODE === "sales" && ACTIVE_REP) ? "partner" : "hq",
+      issuer: isPartner ? "partner" : "hq",
       repName: ($("qpRepName") && $("qpRepName").value.trim()) || "",
       repPhone: ($("qpRepPhone") && qpFormatPhone($("qpRepPhone").value)) || "",
       customer: ($("qpCustomer") && $("qpCustomer").value.trim()) || "고객님 귀하",
+      /* 2026-12-22 · 협력점 견적서 화이트라벨 — 상호명·매장 로고(선택) */
+      shopName: isPartner ? (($("qpShopName") && $("qpShopName").value.trim()) || "") : "",
+      shopLogo: isPartner ? String(QP.shopLogo || "") : "",
       support: Math.max(0, Math.round(moneyNum($("qpSupport") ? $("qpSupport").value : 0))),
       supportPerUnit: (rooms > 1 && $("qpSupportPerUnit"))
         ? Math.max(0, Math.round(moneyNum($("qpSupportPerUnit").value)))
@@ -22745,6 +22841,102 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       rooms: rooms,
       at: qpIssuedAt()
     };
+  }
+
+  /* ============================================================
+     2026-12-22 · 협력점(하부점) 견적서 화이트라벨 도우미
+     · 협력점 계정으로 접속(MODE=sales + ACTIVE_REP)했을 때만 적용
+     · 상호명·매장 로고는 이 브라우저에 협력점별로 기억(localStorage — 서버 전송 없음)
+     · 담당자 이름은 필수 — 비어 있으면 안내 후 입력칸으로 포커스
+     ============================================================ */
+  function qpIsPartnerNow() {
+    return (typeof MODE !== "undefined" && MODE === "sales" && typeof ACTIVE_REP !== "undefined" && !!ACTIVE_REP);
+  }
+
+  var QP_PARTNER_BRAND_KEY = "hansung.quote.partnerbrand.v1";
+  function qpPartnerBrandKey() {
+    var id = (ACTIVE_REP && (ACTIVE_REP.id || ACTIVE_REP.code)) || "default";
+    return QP_PARTNER_BRAND_KEY + "." + id;
+  }
+  function loadPartnerBrand() {
+    var out = { shopName: (ACTIVE_REP && ACTIVE_REP.org) ? String(ACTIVE_REP.org) : "", shopLogo: "" };
+    try {
+      var raw = window.localStorage.getItem(qpPartnerBrandKey());
+      if (raw) {
+        var obj = JSON.parse(raw) || {};
+        if (typeof obj.shopName === "string") out.shopName = obj.shopName;
+        if (typeof obj.shopLogo === "string" && /^data:image\//.test(obj.shopLogo)) out.shopLogo = obj.shopLogo;
+      }
+    } catch (e) {}
+    return out;
+  }
+  function savePartnerBrand() {
+    try {
+      var shopName = ($("qpShopName") && $("qpShopName").value.trim()) || "";
+      window.localStorage.setItem(qpPartnerBrandKey(), JSON.stringify({ shopName: shopName, shopLogo: String(QP.shopLogo || "") }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function qpSyncPartnerLogoUI() {
+    var prev = $("qpShopLogoPrev"), clr = $("qpShopLogoClear");
+    if (prev) {
+      if (QP.shopLogo) { prev.src = QP.shopLogo; prev.hidden = false; }
+      else { prev.removeAttribute("src"); prev.hidden = true; }
+    }
+    if (clr) clr.hidden = !QP.shopLogo;
+  }
+  function qpSetPartnerLogo(dataUrl) {
+    QP.shopLogo = String(dataUrl || "");
+    qpSyncPartnerLogoUI();
+    if (!savePartnerBrand() && QP.shopLogo) toast("로고가 커서 이 브라우저에는 저장하지 못했어요 (이번 견적서에는 그대로 들어갑니다)");
+    renderQuotePreview();
+  }
+  function qpReadLogoFile(file) {
+    if (!file || !/^image\//i.test(file.type || "")) { toast("이미지 파일만 넣을 수 있어요"); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var raw = String(reader.result || "");
+      if (!/^data:image\//.test(raw)) { toast("로고 이미지를 읽지 못했습니다"); return; }
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width || 1, h = img.naturalHeight || img.height || 1;
+          var max = 320;
+          var scale = Math.min(1, max / Math.max(w, h));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w * scale));
+          c.height = Math.max(1, Math.round(h * scale));
+          var cx = c.getContext("2d");
+          cx.clearRect(0, 0, c.width, c.height);
+          cx.drawImage(img, 0, 0, c.width, c.height);
+          qpSetPartnerLogo(c.toDataURL("image/png"));
+        } catch (e) { qpSetPartnerLogo(raw); }
+      };
+      img.onerror = function () { qpSetPartnerLogo(raw); };
+      img.src = raw;
+    };
+    reader.onerror = function () { toast("로고 이미지를 읽지 못했습니다"); };
+    reader.readAsDataURL(file);
+  }
+  function qpPartnerMsg(text) {
+    var el = $("qpPartnerMsg");
+    if (!el) return;
+    if (text) { el.textContent = text; el.hidden = false; }
+    else { el.textContent = ""; el.hidden = true; }
+  }
+  /* 협력점 견적서는 담당자 이름이 필수 — 비어 있으면 안내하고 해당 입력칸으로 포커스 */
+  function qpPartnerRepMissing() {
+    if (!qpIsPartnerNow()) return false;
+    var el = $("qpRepName");
+    var v = (el && el.value.trim()) || "";
+    if (v) { qpPartnerMsg(""); return false; }
+    qpPartnerMsg("견적서에 표시할 담당자 이름을 꼭 입력해 주세요. (필수)");
+    if (el) {
+      try { el.focus(); } catch (e1) {}
+      try { if (el.scrollIntoView) el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e2) {}
+    }
+    toast("견적서를 만들려면 담당자 이름을 먼저 입력해 주세요");
+    return true;
   }
 
   /* ============================================================
@@ -22974,6 +23166,22 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("qpRepName")) $("qpRepName").value = qpRepName();
     if ($("qpRepPhone")) $("qpRepPhone").value = qpFormatPhone(qpRepPhone());
     if ($("qpCustomer")) $("qpCustomer").value = qpCustomerName();
+    /* 2026-12-22 · 협력점(하부점) 견적서 화이트라벨 — 상호명·매장 로고 칸은 협력점 접속일 때만 보입니다 */
+    var isPartnerQuote = qpIsPartnerNow();
+    if ($("qpShopNameField")) $("qpShopNameField").hidden = !isPartnerQuote;
+    if ($("qpShopLogoField")) $("qpShopLogoField").hidden = !isPartnerQuote;
+    if ($("qpRepNameLabel")) $("qpRepNameLabel").innerHTML = isPartnerQuote ? '담당자 이름 <span class="qp-req">* 필수</span>' : '담당자 (협력점·본사 담당)';
+    if ($("qpRepPhoneLabel")) $("qpRepPhoneLabel").textContent = isPartnerQuote ? '직통 연락처' : '담당 연락처';
+    qpPartnerMsg("");
+    if (isPartnerQuote) {
+      var pb = loadPartnerBrand();
+      if ($("qpShopName")) $("qpShopName").value = pb.shopName || "";
+      QP.shopLogo = pb.shopLogo || "";
+    } else {
+      if ($("qpShopName")) $("qpShopName").value = "";
+      QP.shopLogo = "";
+    }
+    qpSyncPartnerLogoUI();
     if ($("qpSupport")) setMoneyInput($("qpSupport"), Math.max(0, support));
     QP.rooms = qpRoomsOf(model);
     var supportMulti = QP.rooms > 1;
@@ -23217,6 +23425,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return false;
     }
     if (!quoteGate({ type: "print", src: (QP.source || { kind: "lead" }) })) return false;
+    if (qpPartnerRepMissing()) return false;
     if (!QP.model) return false;
     if (document.body.classList) {
       document.body.classList.remove("print-invoice");
@@ -23282,6 +23491,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return false;
     }
     if (!quoteGate({ type: "print", src: (QP.source || { kind: "lead" }) })) return false;
+    if (qpPartnerRepMissing()) return;
     if (!QP.model) return;
     if (document.body.classList) document.body.classList.remove("print-invoice");
     if (document.body.classList) document.body.classList.remove("print-notice");
@@ -23326,6 +23536,30 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     ["qpRepName", "qpRepPhone", "qpCustomer"].forEach(function (id) {
       if ($(id)) $(id).addEventListener("input", renderQuotePreview);
     });
+    /* 2026-12-22 · 협력점 화이트라벨 입력칸 — 상호명·매장 로고 저장(브라우저 내) 및 필수 안내 해제 */
+    if ($("qpRepName")) {
+      $("qpRepName").addEventListener("input", function () {
+        if (this.value.trim()) qpPartnerMsg("");
+      });
+    }
+    if ($("qpShopName")) {
+      $("qpShopName").addEventListener("input", function () {
+        savePartnerBrand();
+        renderQuotePreview();
+      });
+    }
+    if ($("qpShopLogo")) {
+      $("qpShopLogo").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (f) qpReadLogoFile(f);
+        try { this.value = ""; } catch (eV) {}
+      });
+    }
+    if ($("qpShopLogoClear")) {
+      $("qpShopLogoClear").addEventListener("click", function () {
+        qpSetPartnerLogo("");
+      });
+    }
     /* 2026-12-18 · 입력창을 벗어나면 하이픈을 넣어 정리합니다 (01077730200 → 010-7773-0200) */
     if ($("qpRepPhone")) {
       ["blur", "change"].forEach(function (ev) {
@@ -37575,7 +37809,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T13:59:46+09:00";
+  var BUILD_VERSION = "2026-12-22T20:40:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
