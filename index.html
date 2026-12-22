@@ -8994,12 +8994,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <div class="q-block carrier-first">
               <div class="q-label">1단계 · 통신사 선택 <span class="hint">고르면 아래 상품명이 그 통신사 공식 이름으로 바뀝니다</span></div>
               <div class="seg four" role="group" aria-label="통신사 선택">
-                <button type="button" data-multi-carrier="all" aria-pressed="true">전체 비교</button>
-                <button type="button" data-multi-carrier="lg" aria-pressed="false"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
+                <button type="button" data-multi-carrier="lg" aria-pressed="true"><i class="brand-slot" data-brand-mark="lg" data-brand-h="12" data-brand-mono></i>LG U+</button>
                 <button type="button" data-multi-carrier="kt" aria-pressed="false"><i class="brand-slot" data-brand-mark="kt" data-brand-h="12" data-brand-mono></i>KT</button>
                 <button type="button" data-multi-carrier="sk" aria-pressed="false"><i class="brand-slot" data-brand-mark="sk" data-brand-h="12" data-brand-mono></i>SK브로드밴드</button>
-                <button type="button" data-multi-carrier="sky" data-extra-chip="1" aria-pressed="false">KT스카이라이프</button>
-                <button type="button" data-multi-carrier="hello" data-extra-chip="1" aria-pressed="false">LG헬로비전</button>
+                <button type="button" data-multi-carrier="all" aria-pressed="false">전체 비교</button>
+                <button type="button" data-multi-carrier="sky" data-extra-chip="1" aria-pressed="false" hidden>KT스카이라이프</button>
+                <button type="button" data-multi-carrier="hello" data-extra-chip="1" aria-pressed="false" hidden>LG헬로비전</button>
               </div>
               <p class="contract-note" id="productNameNote"></p>
             </div>
@@ -18190,12 +18190,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
   function resetMultiConditions(silent) {
     Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
-    MULTI_CARRIER = "all";
+    MULTI_CARRIER = "lg";
     MULTI_EXTRA_OPEN = false;
     SOHO.multiCctvQty = 0;
     SOHO.multiCctvBrand = "none";
     Array.prototype.forEach.call(document.querySelectorAll("[data-multi-carrier]"), function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-multi-carrier") === "all" ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-multi-carrier") === "lg" ? "true" : "false");
     });
     try { syncCarrierProductUi(); } catch (e1) {}
     renderMulti(true);
@@ -18312,7 +18312,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }
 
     var key = "all", n = 12, speed = "500M", term = 3, typeLabel = "";
-    try { key = String(MULTI_CARRIER || "all"); } catch (eM0) { key = "all"; }
+    try { key = String(MULTI_CARRIER || "lg"); } catch (eM0) { key = "lg"; }
     try { n = num(MULTI.n) || 12; } catch (eM1) { n = 12; }
     try { speed = String(MULTI.speed || "500M"); } catch (eM2) { speed = "500M"; }
     try { term = (Number(MULTI.term) === 5) ? 5 : 3; } catch (eM3) { term = 3; }
@@ -20184,7 +20184,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var rb = (CARRIER_RANK[b.key] != null) ? CARRIER_RANK[b.key] : 9;
       return ra - rb;
     });
-    /* 통신사를 먼저 고르면 그 통신사 카드만 보입니다 (기본값: 전체 3사 비교) */
+    /* 통신사를 먼저 고르면 그 통신사 카드만 보입니다 (기본값: LG U+ 1장) */
     if (MULTI_CARRIER !== "all") {
       resShown = resShown.filter(function (r) { return r.key === MULTI_CARRIER; });
     }
@@ -38020,7 +38020,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T21:10:00+09:00";
+  var BUILD_VERSION = "2026-12-22T21:20:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -38297,7 +38297,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   };
   var CP_KEYS = ["lg", "kt", "sk"];
   var CP_KEYS_ALL = ["lg", "kt", "sk", "sky", "hello"];
-  var MULTI_CARRIER = "all";
+  var MULTI_CARRIER = "lg";
 
   /* ============================================================
      통신사별 장비 · 임대료 · 설치비 · 상품 특성 (항목 단가는 VAT 별도 · 설치비는 VAT 포함 · 3년 약정 기준)
