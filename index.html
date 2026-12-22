@@ -8127,6 +8127,208 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   .res-scratch.is-open .rs-win{animation:none}
   .rs-foil,.rs-hint{transition:none}
 }
+/* ============================================================
+   2026-12-22 · 모바일(≤768px) 화면 절반 슬림화 — PC(769px↑)는 100% 그대로
+   · 접기/토글(.m-fold-btn + .m-fold-body)은 모바일에서만 접힘(기본 닫힘), PC는 항상 펼침
+   · 계산기 비교 카드는 고객 화면 모바일에서 가로 스와이프(한 장 높이로 3사 비교)
+   · 문구·요금·라벨·스크래치 복권·VAT 별도/포함 표기는 전부 그대로 유지
+   ============================================================ */
+.m-fold-btn{display:none}
+.res-swipe-hint{display:none}
+@media (max-width:768px){
+  /* 접기/펼치기 공통 */
+  .m-fold-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:40px;margin:8px 0 0;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .m-fold-btn i{font-style:normal;font-size:10px;line-height:1;transition:transform .18s ease}
+  .m-fold-btn.is-open i{transform:rotate(180deg)}
+  .m-fold-body{display:none}
+  .m-fold-body.is-open{display:block}
+
+  /* ---------- 히어로 + 14초 영상 ---------- */
+  .hero{padding:14px 0 40px}
+  .hero-in{gap:16px}
+  .hero .eyebrow.rank{padding:5px 10px 5px 9px;font-size:10.2px;gap:5px}
+  .hero h1{margin-top:10px;font-size:27px;line-height:1.16}
+  .hero-sub{margin-top:8px;font-size:13.2px;line-height:1.55}
+  .hero-cta{gap:8px;margin-top:14px}
+  .hero-cta-main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:6px}
+  .hero-cta .btn{min-height:46px;padding:10px 8px;border-radius:12px;font-size:12.4px;gap:5px}
+  .hero-calc-link{font-size:12.4px;padding:1px 2px}
+  .hero-facts{margin-top:12px;gap:5px}
+  .hero-facts .fact{padding:5px 9px 5px 7px;font-size:10.8px;gap:5px}
+  .hero-facts .fact .ic{width:14px;height:14px;padding:2px}
+  #promo{padding:11px 12px 10px;border-radius:18px;margin-top:0}
+  #promo .promo-in{gap:8px}
+  #promo .promo-copy{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  #promo .promo-kicker{margin:0;font-size:9.6px}
+  #promo .promo-title{margin:0;font-size:15px;line-height:1.25}
+  #promo .promo-frame{max-width:252px;margin:0 auto;padding:4px;border-radius:14px}
+  #promo .promo-actions{gap:6px}
+  #promo .promo-sound,#promo .promo-cta{min-height:34px;padding:6px 11px;font-size:12px}
+
+  /* ---------- 신뢰 스트립(골드 4배지) ---------- */
+  .trust-strip{margin-top:-28px;padding:0 0 2px}
+  .trust-card{grid-template-columns:1fr 1fr;border-radius:16px}
+  .trust-item,.gold-item{padding:8px 9px;gap:7px}
+  .gold-medal{width:26px;height:26px}
+  .gold-medal::after{inset:2px}
+  .gold-medal .ic{width:13px;height:13px}
+  .gold-item .trust-txt b{font-size:11px;line-height:1.25}
+  .gold-item .trust-txt span{margin-top:1px;font-size:9.4px;line-height:1.3}
+  .trust-credit{padding:7px 9px;gap:6px;flex-wrap:nowrap}
+  .trust-credit-ic{width:20px;height:20px;border-radius:7px}
+  .trust-credit-ic .ic{width:11px;height:11px}
+  .trust-credit-txt{display:flex;align-items:baseline;gap:6px;flex-wrap:nowrap;min-width:0}
+  .trust-credit-txt b{display:inline;font-size:11px;white-space:nowrap}
+  .trust-credit-txt span{display:inline;margin-top:0;font-size:9.8px;white-space:nowrap}
+
+  /* ---------- 실시간 고객 설치 선호도(접힘) ---------- */
+  #supportChartSection{padding:14px 0 16px;contain-intrinsic-size:auto 120px}
+  #supportChartSection .pref-card{padding:13px 13px 12px;border-radius:18px}
+  #supportChartSection .pref-head{margin:0 0 2px}
+  #supportChartSection .pref-head .sec-title{margin-top:6px;font-size:19px}
+  #supportChartSection .m-fold-btn{margin-top:8px}
+  #supportChartSection .m-fold-body.is-open{margin-top:10px}
+
+  /* ---------- 섹션 머리·인기 조합 ---------- */
+  #quote{padding:18px 0;contain-intrinsic-size:auto 1700px}
+  #quote .sec-head{margin-bottom:12px}
+  #quote .sec-head .sec-title{font-size:23px}
+  #quote .sec-head .sec-desc{margin-top:7px}
+  .preset-strip{padding:9px 10px 7px;margin-bottom:10px;gap:6px;border-radius:14px}
+  .preset-sub{display:none}
+  .preset{padding:8px 9px;gap:7px}
+  .preset-ico{width:30px;height:30px;border-radius:10px;font-size:15px}
+  .preset b{font-size:12.2px}
+  .preset small{font-size:9.4px}
+  .preset-arrow{width:30px;height:30px;font-size:18px}
+
+  /* ---------- 계산기 슬림화 (입력) ---------- */
+  .calc-shell{padding:10px;border-radius:20px}
+  .calc-tabs{padding:4px;gap:4px;border-radius:13px}
+  .calc-tabs button{padding:7px 3px;font-size:11px;border-radius:9px}
+  .calc-tabs .t-sub{margin-top:1px;font-size:8.4px;line-height:1.15}
+  .calc-reset-row{margin:6px 2px 0}
+  .calc-reset-hint{display:none}
+  .calc-reset-btn{min-height:40px;padding:5px 12px;font-size:11px}
+  .pane{padding:10px 0 4px}
+  .calc-grid{gap:10px}
+  .vat-basis{margin:0 0 8px;padding:6px 8px;gap:6px;font-size:10.4px;line-height:1.45;border-radius:10px}
+  .vat-basis .vb-ic{font-size:11px}
+  .q-block + .q-block{margin-top:10px}
+  .q-label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:6px;margin-bottom:4px;font-size:11.5px;line-height:1.35}
+  .q-label .hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;text-align:right}
+  .vat-chip{margin-left:0;padding:1px 5px;font-size:9px}
+  .seg{gap:5px}
+  .seg button{min-height:40px;padding:6px 4px;border-radius:10px;font-size:12px;line-height:1.25}
+  .seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .seg.four button{padding:5px 0;font-size:9.8px;letter-spacing:-.05em;gap:2px}
+  .seg.four .brand-slot{margin-right:0}
+  .seg button.has-pname{min-height:48px;padding:5px 4px}
+  .pname{margin-top:1px;font-size:8.4px;line-height:1.22}
+  .carrier-first{padding:8px;border-radius:12px}
+  .contract-note{margin-top:5px;padding:5px 7px;font-size:9px;line-height:1.36;border-radius:8px}
+  .scale-head{gap:8px}
+  .scale-value{font-size:28px}
+  .scale-value .unit{font-size:15px}
+  .num-field{padding:4px 8px;border-radius:10px}
+  .num-field input{width:48px;font-size:16px}
+  .scale-slider-wrap{margin-top:4px}
+  .scale-step{width:40px;height:40px;border-radius:11px}
+  .presets{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin-top:6px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .presets::-webkit-scrollbar{display:none}
+  .presets button{flex:0 0 auto;min-width:52px;min-height:40px;padding:0 8px;font-size:12.4px}
+  .seat-cap{display:none}
+  #seats{display:none}
+  .chips{gap:5px}
+  .chip{padding:7px 11px;font-size:11.2px}
+  .qty-row{padding:7px 9px;gap:6px}
+
+  /* ---------- 계산기 슬림화 (결과) — 고객 모바일은 가로 스와이프 카드 ---------- */
+  .res-label{margin-bottom:4px;gap:6px;font-size:11.5px;line-height:1.35;align-items:center;flex-wrap:wrap}
+  .res-label .hint{font-size:10px}
+  .res-swipe-hint{display:none}
+  body[data-mode="customer"] #resList{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;padding:0 2px 4px;margin:0 -2px}
+  body[data-mode="customer"] #resList::-webkit-scrollbar{display:none}
+  body[data-mode="customer"] #resList .res-card{flex:0 0 86%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  #resList .res-card{padding:10px 15px 9px;border-radius:16px}
+  body[data-mode="customer"] #resList .res-card + .res-card{margin-top:0}
+  #resList .res-card + .res-card{margin-top:8px}
+  .res-top{flex-wrap:wrap;gap:2px 6px}
+  .res-name{font-size:15.5px;line-height:1.25}
+  .res-badge,.res-tier{padding:2px 6px;font-size:9.2px}
+  .res-price{margin-top:1px;gap:4px}
+  .res-price b{font-size:25px;line-height:1.2}
+  .res-price span{font-size:10.4px}
+  .res-vat-one{margin-top:1px;font-size:10px}
+  .res-card .res-prod{margin-top:2px;font-size:10px;line-height:1.35}
+  .res-sum{margin-top:3px;padding:2px 6px;font-size:9.8px}
+  .res-actions{margin-top:4px;gap:5px}
+  .res-detail-btn{min-height:40px;padding:5px 10px;font-size:10px}
+  .res-scratch{margin-top:6px;padding:7px 10px 8px;border-radius:14px}
+  .rs-top{gap:5px}
+  .rs-tag{padding:1px 6px;font-size:9.2px}
+  .rs-stage{height:118px}
+  .rs-amount{font-size:28px}
+  .rs-cta{min-height:36px;font-size:12.2px}
+  .res-extra-toggle{margin-top:6px}
+  .x-toggle{min-height:40px;padding:7px 10px;font-size:11px}
+  .lg-lead-line{margin-top:8px;padding:7px 9px;font-size:10.6px;line-height:1.5;border-radius:10px}
+  .calc-note{margin-top:8px;font-size:10.6px;line-height:1.55}
+  .calc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+  .calc-actions .btn{min-width:0;min-height:44px;padding:9px 6px;font-size:12px;line-height:1.3;border-radius:12px;white-space:normal;word-break:keep-all}
+  .calc-actions > :not(.btn){grid-column:1/-1;min-width:0}
+  .consult-note{margin-top:6px;font-size:10.4px}
+
+  /* ---------- 만기일 알림(접힘) ---------- */
+  #expiryAlertCard{margin-top:10px;padding:12px}
+  #expiryAlertCard .ex-head{gap:8px;align-items:center}
+  #expiryAlertCard .ex-ico{width:32px;height:32px;font-size:15px;border-radius:9px}
+  #expiryAlertCard .ex-head-txt b{font-size:13.6px;line-height:1.3}
+  #expiryAlertCard .ex-head-txt span{margin-top:1px;font-size:10.8px;line-height:1.45}
+  #expiryAlertCard .m-fold-body.is-open{margin-top:8px}
+  #expiryAlertCard .ex-form{margin-top:8px}
+
+  /* ---------- 협력점 모집(접힘) ---------- */
+  #partnerJoin{padding:14px 0 8px;contain-intrinsic-size:auto 150px}
+  #partnerJoin .pj-card{padding:14px 14px 13px;border-radius:16px}
+  #partnerJoin .pj-kicker{padding:4px 10px;font-size:10.6px}
+  #partnerJoin .pj-title{margin-top:8px;font-size:19px}
+  #partnerJoin .m-fold-btn{margin-top:8px}
+  #partnerJoin .pj-actions{margin-top:12px;gap:8px}
+  #partnerJoin .pj-note{margin-top:9px}
+
+  /* ---------- 진행 절차 ---------- */
+  #process{padding:18px 0;contain-intrinsic-size:auto 220px}
+  #process .sec-head{margin-bottom:10px}
+  #process .sec-title{font-size:21px}
+
+  /* ---------- 상담 신청서 ---------- */
+  #contact{padding:22px 0 20px;contain-intrinsic-size:auto 470px}
+  #contact .eyebrow{padding:5px 10px;font-size:10.2px}
+  #contact .sec-title{margin-top:8px !important;font-size:21px;line-height:1.25}
+  #contact .contact-in > p:not(.eyebrow){margin-top:8px !important;font-size:13px !important;line-height:1.55 !important}
+  .phone-big{margin-top:10px;font-size:34px}
+  .phone-big small{font-size:11px}
+  .contact-cta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+  .contact-cta .btn{min-height:44px;padding:9px 6px;font-size:12px;border-radius:12px}
+  .contact-meta{gap:5px;margin-top:12px}
+  .contact-meta span{padding:4px 9px;font-size:10.8px}
+
+  /* ---------- 사기 피해 제보 ---------- */
+  #partnerStrip{padding:8px 0;contain-intrinsic-size:auto 120px}
+
+  /* ---------- 푸터 ---------- */
+  footer.footer{padding:16px 0 14px;contain-intrinsic-size:auto 430px}
+  .footer-in{gap:8px}
+  .f-brand strong{font-size:15.5px}
+  .f-info{gap:3px 10px;font-size:11px;line-height:1.45}
+  .f-seo{gap:3px 10px !important;font-size:11px !important;line-height:1.5 !important}
+  .f-legal{font-size:10.4px;line-height:1.55}
+  .f-mode{padding-top:0}
+  .footer-in > div:last-child{margin-top:6px !important;padding-top:8px !important;font-size:10px !important;line-height:1.5 !important;gap:3px !important}
+  .f-legal-nav{gap:5px;margin-top:2px;padding-right:52px}
+  .f-legal-btn{min-height:30px;padding:6px 10px;font-size:11px}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -8606,6 +8808,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           <b>12실·500M·3년</b> 기준, 지원금·선호도·개통 실적·시장 흐름을 30분마다 반영한 종합 순위입니다. 금액은 아래 계산기와 같은 단가표(VAT 포함) 기준입니다.
         </p>
       </div>
+      <button type="button" class="m-fold-btn" data-m-fold="prefFoldBody" aria-expanded="false" aria-controls="prefFoldBody"><span class="mfb-open">그래프 보기</span><span class="mfb-close" hidden>그래프 접기</span><i aria-hidden="true">▾</i></button>
+      <div class="m-fold-body" id="prefFoldBody">
       <div class="pref-top">
         <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
         <span class="pref-note" id="prefAggNote">3사 비교 · VAT 별도·포함 표기 · 30분 집계</span>
@@ -8628,6 +8832,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <span class="pref-foot-star">※ 지원금·선호도·개통 실적·시장 흐름을 30분마다 자동 반영합니다.</span>
         <span class="pref-foot-sub">최근 6시간 흐름 · 항목 VAT 별도 · 합계 VAT 별도/포함 · 문의 1833-8859</span>
       </p>
+      </div>
     </div>
   </div>
 </section>
@@ -9268,6 +9473,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           <span>약정 <b class="ex-nb">만기 90일 전</b>에 무료로 알려드립니다. 지금 고객이 아니어도 신청할 수 있습니다.</span>
         </div>
       </div>
+      <button type="button" class="m-fold-btn" data-m-fold="expiryFoldBody" aria-expanded="false" aria-controls="expiryFoldBody"><span class="mfb-open">만기일 알림 신청 열기</span><span class="mfb-close" hidden>만기일 알림 신청 접기</span><i aria-hidden="true">▾</i></button>
+      <div class="m-fold-body" id="expiryFoldBody">
       <div class="ex-seg" role="group" aria-label="설치 시점을 아는지 선택해 주세요">
         <button type="button" class="ex-seg-btn is-on" data-ex-mode="install" aria-pressed="true"><span aria-hidden="true">📅</span>설치 년·월 알아요</button>
         <button type="button" class="ex-seg-btn" data-ex-mode="unknown" aria-pressed="false"><span aria-hidden="true">❓</span>잘 몰라요 (대신 확인)</button>
@@ -9314,6 +9521,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <button type="submit" class="btn btn-solid ex-go" id="exSubmit">무료 알림 신청</button>
         <p class="ex-msg" id="exMsg"></p>
       </form>
+      </div>
     </section>
 
     <section class="staff-area" id="staffArea" hidden aria-label="협력점 업무 도구">
@@ -10361,12 +10569,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <div class="pj-card">
       <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
       <h2 class="pj-title">전국 협력점을 모십니다</h2>
+      <button type="button" class="m-fold-btn" data-m-fold="partnerJoinFoldBody" aria-expanded="false" aria-controls="partnerJoinFoldBody"><span class="mfb-open">모집 안내·신청 열기</span><span class="mfb-close" hidden>모집 안내 접기</span><i aria-hidden="true">▾</i></button>
+      <div class="m-fold-body" id="partnerJoinFoldBody">
       <p class="pj-desc">다회선·기업 인터넷 영업을 함께할 <b>협력점</b>을 모집합니다. 아래 <b>협력점 회원가입 신청</b>을 누르면 신청서를 작성할 수 있고, 본사 확인 후 접속코드를 안내드립니다.</p>
       <div class="pj-actions">
         <button type="button" class="btn btn-primary" id="partnerJoinSignup">협력점 회원가입 신청</button>
         <a class="btn btn-outline" href="tel:1833-8859">전화 문의 1833-8859</a>
       </div>
       <p class="pj-note">이미 접속코드를 받으신 분은 별도 안내받으신 전용 주소에서 입장해 주세요.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -37809,7 +38020,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T20:40:00+09:00";
+  var BUILD_VERSION = "2026-12-22T21:10:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -49655,6 +49866,33 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     DEFAULT_POPUP: DEFAULT_POPUP,
     DEFAULT_PROMO: DEFAULT_PROMO
   };
+})();
+</script>
+<!-- 2026-12-22 · 모바일(≤768px) 접기·펼치기 토글 (선호도 그래프·만기일 알림·협력점 모집). PC에서는 버튼이 숨겨지고 내용은 항상 펼침 -->
+<script>
+(function () {
+  function setFold(btn, open) {
+    var id = btn.getAttribute("data-m-fold");
+    var body = id ? document.getElementById(id) : null;
+    if (!body) return;
+    body.classList.toggle("is-open", open);
+    btn.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    var o = btn.querySelector(".mfb-open"), c = btn.querySelector(".mfb-close");
+    if (o) o.hidden = open;
+    if (c) c.hidden = !open;
+    if (open && id === "prefFoldBody") {
+      setTimeout(function () {
+        try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+      }, 80);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest("[data-m-fold]") : null;
+    if (!btn) return;
+    setFold(btn, !btn.classList.contains("is-open"));
+  });
 })();
 </script>
 </body>
