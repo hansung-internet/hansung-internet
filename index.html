@@ -144,7 +144,7 @@
           "name": "다회선·단체 인터넷 요금 기준은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "다회선은 인터넷 1회선당 TV 8대(1:8) 구성을 기본으로 하며, 12실 3년 약정 기준 월 합계(VAT 별도 / VAT 포함) LG U+ 178,000원 / 195,800원, KT 194,000원 / 213,400원, SK브로드밴드 149,000원 / 163,900원, KT스카이라이프 146,000원 / 160,600원, LG헬로비전 140,000원 / 154,000원 수준으로 건물 환경에 맞게 설계됩니다."
+            "text": "다회선은 인터넷 1회선당 TV 8대(1:8) 구성을 기본으로 하며, 12실 3년 약정 기준 월 합계(VAT 별도 / VAT 포함) LG U+ 178,000원 / 195,800원, KT 194,000원 / 213,400원, SK브로드밴드 161,000원 / 177,100원, KT스카이라이프 146,000원 / 160,600원, LG헬로비전 140,000원 / 154,000원 수준으로 건물 환경에 맞게 설계됩니다."
           }
         },
         {
@@ -10622,7 +10622,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     <button type="button" class="modal-x" data-pin-close aria-label="닫기">×</button>
     <p class="modal-kicker" id="pinKicker">협력점 · 본사 공용</p>
     <h2 id="pinTitle">관계자 로그인</h2>
-    <p class="modal-desc" id="pinDesc">등록한 성함(업체명)과 부여받은 고유코드를 입력하세요.</p>
+    <p class="modal-desc" id="pinDesc">등록한 성함(업체명)과 접속코드를 입력하세요.</p>
 
     <!-- 2026-12-21 · 전용 로그인 창 1개 — 이름+접속코드로 본사·파트너·협력점을 서버가 자동 구분합니다. 가입 신청은 메인 사이트의 별도 모달(#applyModal)입니다. -->
 
@@ -10632,13 +10632,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
           <input type="text" id="pinName" autocomplete="name" placeholder="등록한 성함 또는 업체명 (띄어쓰기 없이)"></label>
         <p class="pin-hint" id="pinNameHint" hidden></p>
         <div class="pin-field">
-          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="고유코드 4~8자리" aria-label="부여받은 고유코드 4~8자리">
+          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*" placeholder="접속코드 4~8자리" aria-label="부여받은 접속코드 4~8자리">
         </div>
-        <p class="pin-hint" id="pinHint"><b>등록한 성함(업체명)과 고유코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+        <p class="pin-hint" id="pinHint"><b>등록한 성함(업체명)과 접속코드</b>가 모두 맞아야 입장됩니다. 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
         <p class="pin-err" id="pinErr" role="alert"></p>
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
-      <p class="modal-foot">본사가 승인하면 <b>접속코드</b>가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있고, 코드를 잊으셨다면 대표번호 <b>1833-8859</b>로 문의하세요.</p>
+      <p class="modal-foot">견적왕에서 승인하면 <b>접속코드</b>가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있습니다.</p>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
@@ -13378,6 +13378,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var v = num(cc[m[0]]);
         if (!isFinite(v)) return;
         v = Math.max(0, Math.round(v));
+        /* 2026-12-22 · 서버값 0(미설정)은 고객 복권 기본 금액을 덮어쓰지 않습니다.
+           (12-21 공개 요금표의 customerScratchCash 가 전부 0으로 내려와 LG·SK 복권이 '별도 우대 안내'로 떴던 문제) */
+        if (v === 0) {
+          var dv = (DEFAULTS.sales && DEFAULTS.sales[m[2]]) ? Math.round(num(DEFAULTS.sales[m[2]][m[1]])) : 0;
+          if (!(dv > 0)) return;
+          v = dv;
+        }
         clean[m[0]] = v;
         if (!CONFIG.sales) CONFIG.sales = {};
         if (!CONFIG.sales[m[2]] || typeof CONFIG.sales[m[2]] !== "object") CONFIG.sales[m[2]] = {};
@@ -13578,7 +13585,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if ($("pinNameLabel")) $("pinNameLabel").textContent = h.name;
     if ($("pinName")) $("pinName").setAttribute("placeholder", h.ph);
     if ($("pinHint")) $("pinHint").innerHTML = signup
-      ? "이름·연락처·정산계좌·증빙서류를 등록하면 본사 확인 후 고유코드가 부여됩니다."
+      ? "이름·연락처·정산계좌·증빙서류를 등록하면 본사 확인 후 접속코드가 부여됩니다."
       : h.hint;
   }
 
@@ -19671,6 +19678,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var amt = (info.support > 0) ? info.support : info.auto;
       if (!(amt > 0) && (key === "sky" || key === "hello")) {
         amt = Math.max(1, Math.round(num(MULTI.n))) * 80000;
+      }
+      if (!(amt > 0) && DEFAULTS.sales && DEFAULTS.sales[key]) {
+        /* 2026-12-22 · 서버값 0(미설정)·옛 저장값 0으로 cash가 비어도 기본값 기준 금액으로 ? 자리를 만듭니다.
+           (실제 금액은 scratchMaskWon 이 전부 ? 로 가려 고객 화면에는 숫자가 나오지 않습니다) */
+        var ds = DEFAULTS.sales[key];
+        var dTotal = (key === "lg" && Number(MULTI.term) === 5 && num(ds.cash5yr) > 0)
+          ? num(ds.cash5yr) : num(ds.cash) + (key === "lg" ? 0 : num(ds.voucher));
+        if (dTotal > 0) {
+          var dBase = num(ds.base) > 0 ? num(ds.base) : 1;
+          amt = Math.round(Math.round(dTotal / dBase) / 1000) * 1000 * Math.max(1, Math.round(num(MULTI.n)));
+        }
       }
       return amt;
     } catch (e) { return 0; }
@@ -37552,7 +37570,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2026-12-22T01:25:00+09:00";
+  var BUILD_VERSION = "2026-12-22T09:46:38+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
