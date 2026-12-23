@@ -3310,6 +3310,8 @@ body{font-variant-numeric:tabular-nums}
 .f-legal-btn:active{transform:translateY(1px)}
 /* 2026-12-23 · 메인 푸터 [전용 로그인] 숨김 — 전용 로그인은 /wholesale/ 과 /partner 주소로만 안내한다 */
 #footerLoginBtn{display:none !important}
+/* 2026-12-24 · 고객 메인 '협력점 모집' 섹션(#partnerJoin) 비노출 — 도매·협력점 입구는 /wholesale/ 로 완전 분리 */
+#partnerJoin{display:none !important}
 .f-legal-btn.f-legal-login{
   position:relative;overflow:hidden;isolation:isolate;
   font-weight:800;text-decoration:none;
@@ -10582,7 +10584,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
 <!-- ===== 필수 구비서류 가이드 (고객 전용 · 다운로드 없음) ===== -->
 <!-- ===== 협력점 모집 · 회원가입 (공개 고객 화면 전용 · 내부 수수료·정산 정보 없음) ===== -->
-<section class="partner-join" id="partnerJoin" aria-label="협력점 모집">
+<section class="partner-join" id="partnerJoin" aria-label="협력점 모집" hidden>
   <div class="wrap">
     <div class="pj-card">
       <p class="pj-kicker"><i aria-hidden="true"></i>협력점 모집중</p>
