@@ -1382,6 +1382,10 @@ body.modal-open{overflow:hidden}
   transition:background-color .18s,border-color .18s;
 }
 .mode-exit:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+/* 2026-12-23 · 협력점·파트너 화면에서는 고객 화면 복귀 버튼을 숨깁니다 (본사 화면에서만 유지) */
+body.work-sales #modeCustomer,body.work-agency #modeCustomer,
+body.work-sales #modeExit,body.work-agency #modeExit,
+body.work-agency #partnerBoardExit{display:none !important}
 @media (max-width:640px){
   .mode-bar-in{padding:7px 0;gap:5px;flex-wrap:nowrap}
   .mode-bar-note{display:none}
@@ -17185,10 +17189,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         : (ACTIVE_REP ? ACTIVE_REP.name + " · " + partnerStatusLabel(ACTIVE_REP.status) + " 계정으로 접속 중입니다."
           : "협력점 업무 화면입니다. 접수·정산·세입자 안내와 견적 계산을 사용하세요.")));
 
+    /* 2026-12-23 · 협력점(sales)·파트너(agency) 화면에서는 고객 화면으로 돌아가는 버튼·안내를 모두 숨깁니다 (본사 admin만 유지) */
+    var custReturnHidden = (m === "customer" || m === "sales" || m === "agency");
     if ($("modeCustomer")) {
-      $("modeCustomer").hidden = (m === "customer");
+      $("modeCustomer").hidden = custReturnHidden;
       $("modeCustomer").setAttribute("aria-pressed", m === "customer" ? "true" : "false");
     }
+    if ($("modeExit")) $("modeExit").hidden = custReturnHidden;
+    if ($("partnerBoardExit")) $("partnerBoardExit").hidden = (m === "agency");
     if ($("modeStaff")) {
       $("modeStaff").hidden = (m !== "customer");
       $("modeStaff").setAttribute("aria-pressed", m === "sales" ? "true" : "false");
@@ -17198,12 +17206,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       b.setAttribute("aria-pressed", b.getAttribute("data-role-mode") === m ? "true" : "false");
     });
     if ($("roleModeNote")) {
-      if (m === "customer") { $("roleModeNote").innerHTML = ""; $("roleModeNote").hidden = true; }
+      if (custReturnHidden) { $("roleModeNote").innerHTML = ""; $("roleModeNote").hidden = true; }
       else {
         $("roleModeNote").hidden = false;
-        $("roleModeNote").innerHTML = (m === "sales" ? "협력점 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
-          : (m === "agency" ? "파트너 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."
-            : "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다."));
+        $("roleModeNote").innerHTML = "관리자 업무 화면입니다. 고객용을 누르면 고객 사이트로 돌아갑니다.";
       }
     }
     if ($("adminPanel")) $("adminPanel").hidden = (m !== "admin");
