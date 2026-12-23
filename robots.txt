@@ -1,25 +1,83 @@
+# 견적왕(18338859.co.kr) robots.txt — 2026-12-23
+# 검색 노출(네이버·구글·다음)은 유지하고, AI 학습·대량 수집 크롤러는 전면 차단,
+# 사업자 전용 비공개 경로(/wholesale/, /partner/, /partner.html)는 모든 봇에서 차단한다.
+
+# ── 일반 검색봇: 일반 페이지 허용 + 비공개 경로 차단 ──
 User-agent: *
 Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
 
 User-agent: Googlebot
 Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
 
 User-agent: Yeti
 Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
 
+User-agent: Daumoa
+Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
+
+# ── 실시간 검색 인용 봇: 일반 페이지 허용 + 비공개 경로 차단 ──
 User-agent: OAI-SearchBot
 Allow: /
-
-User-agent: GPTBot
-Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /wholesale/
+Disallow: /partner/
+Disallow: /partner.html
+
+# ── 학습·대량 수집 전용 AI 봇: 전면 차단 ──
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
 
 Sitemap: https://18338859.co.kr/sitemap.xml
