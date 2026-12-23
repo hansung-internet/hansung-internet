@@ -13909,11 +13909,25 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     setTimeout(function () { try { if ($("applyName")) $("applyName").focus(); } catch (e1) {} }, 40);
     return true;
   }
-  function closeApplyModal() {
+  /* 2026-12-23 · 전용 입구(?role=partner·?join=1)로 들어온 창을 사용자가 X·배경 클릭·ESC 로 닫을 때는
+     일반 고객 사이트를 보여주지 않고 도매 전용 페이지(/wholesale/)로 바로 이동합니다.
+     로그인 성공처럼 내부에서 닫는 호출은 { internal: true } 를 넘겨 리디렉션하지 않습니다. */
+  function privateEntryUrl(kind) {
+    var search = "";
+    try { search = String(window.location.search || ""); } catch (e) { search = ""; }
+    if (kind === "join") return /[?&]join=(?:1|partner)(?:[&#]|$)/.test(search);
+    return /[?&](?:mode|role)=(?:sales|agency|partner)(?:[&#]|$)/.test(search);
+  }
+
+  function closeApplyModal(opts) {
     if ($("applyModal")) $("applyModal").hidden = true;
     var pm = $("pinModal"), cm = $("consultModal"), dm = $("docModal"), rm = $("referralModal");
     if ((!pm || pm.hidden !== false) && (!cm || cm.hidden !== false) && (!dm || dm.hidden !== false) && (!rm || rm.hidden !== false)) {
       document.body.classList.remove("modal-open");
+    }
+    if (opts && opts.internal) return;
+    if (MODE === "customer" && privateEntryUrl("join")) {
+      try { window.location.replace("/wholesale/"); } catch (e0) {}
     }
   }
 
@@ -13938,9 +13952,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     }, 40);
   }
 
-  function closePin() {
+  function closePin(opts) {
     if ($("pinModal")) $("pinModal").hidden = true;
     document.body.classList.remove("modal-open");
+    if (opts && opts.internal) return;
+    if (MODE === "customer" && (PIN_TARGET === "partner" || privateEntryUrl("partner"))) {
+      try { window.location.replace("/wholesale/"); } catch (e0) {}
+    }
   }
 
   /* ============================================================
@@ -16137,7 +16155,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         pinError("공용 협력점 코드 사용이 중지되었습니다. 관리자에게 승인받은 개인 접속코드를 입력하세요.");
         return false;
       }
-      closePin();
+      closePin({ internal: true });
       setActiveRep(null);
       setMode("sales");
       toast("협력점 모드로 입장했습니다");
@@ -16155,7 +16173,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       pinError("성함(업체명)과 고유코드가 일치하지 않습니다. 가입할 때 등록한 이름을 정확히 입력하세요.");
       return false;
     }
-    closePin();
+    closePin({ internal: true });
     setActiveRep(rep);
     setMode("sales");
     toast(rep.name + " 계정으로 입장했습니다");
@@ -16198,7 +16216,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (st.active === false) { pinError("사용 중지된 직원 계정입니다. 총괄 관리자에게 문의하세요."); return false; }
     if (!typedName) { pinError("등록한 성함(업체명)을 함께 입력해 주세요."); return false; }
     if (!nameMatches(typedName, st.name)) { pinError("성함(업체명)과 고유코드가 일치하지 않습니다."); return false; }
-    closePin();
+    closePin({ internal: true });
     setStaffSession(st);
     setAdminScope("master");
     setMode("admin");
@@ -16273,7 +16291,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (!res || !res.ok) return false;
     /* 2026-12-21 보안: 계정이 바뀌므로 이전 계정의 로컬 캐시를 지운 뒤 현재 계정 서버 데이터만 새로 받습니다 */
     try { clearAccountDataCache(); } catch (eCC0) {}
-    try { if (typeof closeApplyModal === "function") closeApplyModal(); } catch (eCA) {}
+    try { if (typeof closeApplyModal === "function") closeApplyModal({ internal: true }); } catch (eCA) {}
     hsdbStoreSession(res);
     /* 서버가 master로 확인해 준 경우에만 이 탭에 화면 전환(마스터) 권한을 엽니다.
        코드를 소스에서 알아보지 않으므로, 여기서 받은 확인이 유일한 근거입니다.
@@ -16284,7 +16302,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     } else {
       try { clearMasterSession(); } catch (eMC) {}
     }
-    closePin();
+    closePin({ internal: true });
     var r = res.role || "partner";
     if (r === "pstaff" || res.partner_staff) {
       /* 파트너 직원 — 자기 파트너 화면에서 허용받은 칸만 엽니다 (마스터 전환·직원 관리 불가) */
@@ -34600,7 +34618,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   function enterAgencyMode() {
-    closePin();
+    closePin({ internal: true });
     setMode("agency");
     toast((currentAgency() ? currentAgency().name : "파트너") + " 모드로 입장했습니다");
     return true;
