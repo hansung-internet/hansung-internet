@@ -3308,6 +3308,8 @@ body{font-variant-numeric:tabular-nums}
 }
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
+/* 2026-12-23 · 메인 푸터 [전용 로그인] 숨김 — 전용 로그인은 /wholesale/ 과 /partner 주소로만 안내한다 */
+#footerLoginBtn{display:none !important}
 .f-legal-btn.f-legal-login{
   position:relative;overflow:hidden;isolation:isolate;
   font-weight:800;text-decoration:none;
@@ -10776,7 +10778,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <div class="f-legal-nav">
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('privacy')">개인정보처리방침</button>
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('terms')">이용약관</button>
-        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog"><span>전용 로그인</span></button>
+        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog" hidden><span>전용 로그인</span></button>
       </div>
     </div>
   </div>
