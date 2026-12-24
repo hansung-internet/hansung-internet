@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noai,noimageai">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://zgbbatltjekyzrghsbwi.supabase.co https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<title>견적왕 · 한성정보통신 — 10초 간편 상담 접수</title>
+<meta name="description" content="명함을 받으셨다면 연락처만 남겨 주세요. 원룸·숙박·매장·사무실 인터넷·TV, 전 통신사 비교 상담.">
+<meta name="theme-color" content="#0F172A">
+<style>
+:root{
+  --bg:#F5F6F8; --card:#FFFFFF; --ink:#0F172A; --ink2:#334155; --sub:#64748B; --faint:#94A3B8;
+  --line:#ECEEF2; --line2:#E2E6EC; --navy:#0F172A; --orange:#FF5A2C; --orange-d:#E8431A;
+  --font:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.5;letter-spacing:-.02em;
+  word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+h1,h2,p,dl,dt,dd{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+[hidden]{display:none !important}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:2px}
+::selection{background:rgba(255,90,44,.22)}
+
+/* ---------- 딥 네이비 프로필 헤더 ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 54px}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(115% 85% at 100% 0%, rgba(255,90,44,.26) 0%, rgba(255,90,44,0) 56%),
+    radial-gradient(70% 50% at 0% 100%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 70%);
+}
+.hero-in{position:relative;max-width:520px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:20px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.brand .mark svg{width:22px;height:22px}
+.brand b{font-size:18px;font-weight:800;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.brand span{font-size:14px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap}
+.profile h1{font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.05em;color:#fff}
+.profile h1 small{display:block;margin-bottom:4px;font-size:14px;font-weight:700;color:#FFB596;letter-spacing:-.02em}
+.hero .sub{margin-top:12px;font-size:15px;line-height:1.6;font-weight:500;letter-spacing:-.02em;color:rgba(255,255,255,.82)}
+.hero .sub b{color:#fff;font-weight:700}
+
+/* ---------- 본문 ---------- */
+main{position:relative;z-index:2;max-width:520px;margin:-30px auto 0;padding:0 16px 28px}
+
+/* ---------- 첫 화면 큰 버튼 3개 ---------- */
+.actions{display:grid;gap:10px;margin-bottom:14px}
+.act{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  height:60px;border-radius:18px;font-size:18px;font-weight:800;letter-spacing:-.03em;
+  transition:transform .12s ease, box-shadow .15s ease;
+}
+.act:active{transform:scale(.985)}
+.act svg{width:22px;height:22px;flex:none}
+.act-call{background:var(--orange);color:#fff;box-shadow:0 14px 30px -14px rgba(255,90,44,.75)}
+.act-call small{margin-left:4px;font-size:12.5px;font-weight:700;opacity:.92}
+.act-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act-sub{background:var(--card);color:var(--ink);border:1.5px solid var(--line2);height:56px;font-size:16.5px;box-shadow:0 10px 24px -20px rgba(15,23,42,.4)}
+.act-sub svg{width:20px;height:20px;color:var(--orange-d)}
+
+/* ---------- 화이트 카드 ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:22px 18px 20px;
+  box-shadow:0 22px 48px -28px rgba(15,23,42,.42), 0 2px 10px rgba(15,23,42,.05);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card-head h2{font-size:21px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.card-head .badge{
+  flex:none;padding:5px 11px;border-radius:999px;background:#FFF1EB;color:var(--orange-d);
+  font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+}
+.lead{margin-bottom:16px;font-size:14.5px;line-height:1.55;font-weight:600;color:var(--sub)}
+
+/* ---------- 폼 ---------- */
+.field{margin-top:18px}
+.field:first-of-type{margin-top:0}
+.lbl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.lbl .req{color:#fff;background:var(--orange);padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:-.01em}
+.lbl .opt{color:var(--faint);font-size:12.5px;font-weight:600}
+.inp{
+  width:100%;height:56px;border:1.5px solid var(--line2);border-radius:15px;background:#FAFBFC;
+  padding:0 15px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em;
+  outline:0;transition:border-color .15s,box-shadow .15s,background .15s;
+  -webkit-appearance:none;appearance:none;min-width:0;
+}
+.inp::placeholder{color:#A0ABBB;font-weight:500;font-size:14px;letter-spacing:-.03em}
+.inp:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 3px rgba(255,90,44,.13)}
+.inp[aria-invalid="true"]{border-color:#E5484D;background:#FFF8F8}
+
+/* 유형 선택 칩 2열 · 큼직하게 */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{
+  min-height:50px;padding:0 8px;border-radius:14px;border:1.5px solid var(--line2);background:#FAFBFC;
+  font-size:15.5px;font-weight:700;color:var(--ink2);letter-spacing:-.03em;
+  display:flex;align-items:center;justify-content:center;transition:all .12s ease;
+}
+.chip[aria-checked="true"]{border-color:var(--orange);background:#FFF3ED;color:var(--orange-d);box-shadow:0 0 0 2px rgba(255,90,44,.14)}
+.chip:active{transform:scale(.98)}
+
+/* 동의 */
+.agree{margin-top:20px;padding:14px 14px 12px;border:1.5px solid var(--line2);border-radius:15px;background:#FAFBFC}
+.chk{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--orange);cursor:pointer}
+.chk span{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.chk span b{color:var(--orange-d);font-weight:800;font-size:13px}
+.more{margin:6px 0 0 34px;min-height:32px;font-size:13px;font-weight:700;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+#privacyBox{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:13px;line-height:1.6;color:var(--ink2)}
+#privacyBox div{display:flex;gap:10px;margin-top:4px}
+#privacyBox div:first-child{margin-top:0}
+#privacyBox dt{flex:none;width:76px;font-weight:800;color:var(--ink)}
+#privacyBox dd{font-weight:500;color:var(--ink2)}
+
+.err{margin-top:14px;padding:0;font-size:14px;line-height:1.5;font-weight:700;color:#D93A3F;letter-spacing:-.02em}
+.err.show{padding:11px 13px;border-radius:12px;background:#FFF3F3;border:1px solid #F8C9CB}
+.err a{color:#B42318;text-decoration:underline;text-underline-offset:2px}
+
+.submit{
+  display:flex;align-items:center;justify-content:center;width:100%;height:60px;margin-top:18px;
+  border-radius:18px;background:var(--navy);color:#fff;font-size:18.5px;font-weight:800;letter-spacing:-.03em;
+  box-shadow:0 16px 32px -18px rgba(15,23,42,.6);transition:transform .12s ease, opacity .15s;
+}
+.submit:active{transform:scale(.985)}
+.submit[disabled]{opacity:.62;cursor:wait}
+.submit.loading{background:var(--ink2)}
+.hint{margin-top:12px;text-align:center;font-size:13px;line-height:1.5;font-weight:500;color:var(--sub)}
+
+/* 허니팟 */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* 완료 화면 */
+.done{text-align:center;padding-top:30px}
+.done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#FFF1EB;display:flex;align-items:center;justify-content:center}
+.done .ok svg{width:32px;height:32px;color:var(--orange)}
+.done h2{font-size:24px;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.done p{margin-top:8px;font-size:15px;line-height:1.6;font-weight:600;color:var(--sub)}
+.done p b{color:var(--ink);font-weight:800}
+.done dl{margin:18px 0 0;padding:16px 14px;border-radius:15px;background:#FAFBFC;border:1px solid var(--line);text-align:left}
+.done dl div{display:flex;gap:12px;padding:5px 0}
+.done dt{flex:none;width:78px;font-size:13.5px;font-weight:800;color:var(--sub)}
+.done dd{font-size:14.5px;font-weight:700;color:var(--ink)}
+.done .act-call{margin-top:20px}
+
+/* 하단 링크·푸터 */
+.calc{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;margin-top:14px;
+  border-radius:16px;border:1.5px dashed var(--line2);background:transparent;
+  font-size:15.5px;font-weight:800;color:var(--ink2);letter-spacing:-.03em;
+}
+.calc span{color:var(--orange-d)}
+.site-foot{margin-top:22px;padding:0 6px 10px;text-align:center;font-size:12px;line-height:1.7;color:var(--sub);letter-spacing:-.02em}
+.site-foot b{display:block;margin-bottom:2px;font-size:13px;font-weight:800;color:var(--ink2)}
+.site-foot a{font-weight:800;color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+
+@media (min-width:760px){
+  main{max-width:560px}
+  .hero-in{max-width:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  .act,.submit,.chip{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4v6h6V4h4v16h-4v-6H9v6H5V4z" fill="#fff"/></svg>
+      </span>
+      <b>견적왕</b><span>· 한성정보통신</span>
+    </div>
+    <div class="profile">
+      <h1><small>대표</small>이한성</h1>
+      <p class="sub">전국 다회선 · 소호 · 기업 인터넷<br>원룸·숙박·매장·사무실 <b>전 통신사 비교 · 1833-8859</b></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 첫 화면 핵심 버튼 3개 -->
+  <section class="actions" aria-label="빠른 연락">
+    <a class="act act-call" href="tel:1833-8859" aria-label="1833-8859 바로 전화">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>1833-8859</span><small>바로 전화</small>
+    </a>
+    <div class="act-row">
+      <a class="act act-sub" href="sms:010-7773-0200" aria-label="문자 보내기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>문자 보내기</span>
+      </a>
+      <a class="act act-sub" href="./hansung.vcf" download="한성정보통신_이한성.vcf" aria-label="연락처 저장">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+        <span>연락처 저장</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 10초 간편 상담 접수 -->
+  <section class="card" id="formCard" aria-labelledby="formTitle">
+    <div class="card-head">
+      <h2 id="formTitle">10초 간편 상담 접수</h2>
+      <span class="badge">연락처만 있으면 OK</span>
+    </div>
+    <p class="lead">연락처만 남겨 주세요. 나머지는 선택이에요.</p>
+
+    <form id="cardForm" novalidate>
+      <div class="field">
+        <label class="lbl" for="phone">연락처 <span class="req">필수</span></label>
+        <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="14" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="name">성함 / 상호 <span class="opt">선택</span></label>
+        <input class="inp" id="name" name="name" type="text" autocomplete="name" placeholder="예: 김철수 / 행복빌라" maxlength="40">
+      </div>
+
+      <div class="field">
+        <div class="lbl" id="typeLbl">어떤 곳인가요? <span class="opt">선택 · 하나만</span></div>
+        <div class="chips" id="typeChips" role="radiogroup" aria-labelledby="typeLbl">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="원룸·빌라">원룸·빌라</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="모텔·펜션">모텔·펜션</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="고시원·오피스텔">고시원·오피스텔</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="매장·가게">매장·가게</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="사무실·회사">사무실·회사</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-type="가정·기타">가정·기타</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="note">한 줄 메모 <span class="opt">선택</span></label>
+        <input class="inp" id="note" name="note" type="text" placeholder="예: 원룸 12실 교체 / 매장 인터넷·TV / 사무실 5회선" maxlength="120">
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="hpWebsite">홈페이지</label>
+        <input id="hpWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="field agree">
+        <label class="chk" for="chkAgree">
+          <input type="checkbox" id="chkAgree">
+          <span>개인정보 수집·이용에 동의해요 <b>(필수)</b></span>
+        </label>
+        <button type="button" class="more" id="privacyToggle" aria-expanded="false" aria-controls="privacyBox">내용 보기</button>
+        <div id="privacyBox" hidden>
+          <dl>
+            <div><dt>수집 항목</dt><dd>연락처, 성함(상호), 문의 유형·내용</dd></div>
+            <div><dt>이용 목적</dt><dd>상담 및 견적 연락</dd></div>
+            <div><dt>보유 기간</dt><dd>상담 완료 후 파기 (법령에 따른 보관 기간 제외)</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="err" id="formError" role="alert"></p>
+
+      <button type="submit" class="submit" id="submitBtn"><span id="submitText">연락처 남기고 상담 받기</span></button>
+      <p class="hint">접수 후 담당자(이한성 대표)가 직접 연락드립니다.</p>
+    </form>
+  </section>
+
+  <!-- 접수 완료 -->
+  <section class="card done" id="doneCard" hidden aria-live="polite">
+    <div class="ok" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h2 id="doneTitle" tabindex="-1" style="outline:none">접수 완료되었습니다</h2>
+    <p><b>이한성 대표</b>가 곧 연락드립니다.<br>급하시면 바로 전화 주세요.</p>
+    <dl>
+      <div><dt>접수 번호</dt><dd id="doneNo">—</dd></div>
+      <div><dt>연락처</dt><dd id="donePhone">—</dd></div>
+      <div id="doneNameRow" hidden><dt>성함/상호</dt><dd id="doneName">—</dd></div>
+      <div id="doneTypeRow" hidden><dt>유형</dt><dd id="doneType">—</dd></div>
+      <div id="doneNoteRow" hidden><dt>메모</dt><dd id="doneNote">—</dd></div>
+    </dl>
+    <a class="act act-call" href="tel:1833-8859" aria-label="1833-8859 바로 전화">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span>1833-8859</span><small>바로 전화</small>
+    </a>
+  </section>
+
+  <a class="calc" href="https://18338859.co.kr/">직접 요금 계산해 보기 <span>→</span></a>
+
+  <footer class="site-foot">
+    <b>한성정보통신</b>
+    사업자 163-75-00390 · 대표 이한성<br>
+    충남 천안시 서북구 봉서산샛길 65 · <a href="tel:1833-8859">1833-8859</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var SB_URL = 'https://zgbbatltjekyzrghsbwi.supabase.co';
+  var SB_KEY = 'sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i';
+  var INGEST_URL = 'https://script.google.com/macros/s/AKfycbyZj9QhaJgVLM1udTw4ecFge7nlFi5oAM1XPpST6PIn7OqDJYhonVqLAJotuawnrkS5/exec';
+  var INGEST_KEY = 'hs-ingest-2026';
+  var PAGE_URL = 'https://18338859.co.kr/card/';
+  var TAG = '[명함QR 간편접수]';
+
+  var SUBMITTING = false;
+
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function digits(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+  function trim(s) { return String(s == null ? '' : s).trim(); }
+
+  /* 한국 시간(KST) 기준 표기 */
+  function kstParts() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return {
+      y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(),
+      hh: d.getUTCHours(), mm: d.getUTCMinutes()
+    };
+  }
+  function kstStamp() {
+    var p = kstParts();
+    return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + pad2(p.hh) + ':' + pad2(p.mm);
+  }
+  function kstYmd() {
+    var p = kstParts();
+    return '' + p.y + pad2(p.m) + pad2(p.d);
+  }
+  function makeReceipt() {
+    var rnd = '';
+    try {
+      var a = new Uint8Array(2);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      rnd = ('0000' + (((a[0] << 8) | a[1]) % 10000)).slice(-4);
+    } catch (e) {
+      rnd = ('0000' + Math.floor(Math.random() * 10000)).slice(-4);
+    }
+    return 'CD-' + kstYmd() + '-' + rnd;
+  }
+
+  /* 한국 전화번호 자동 하이픈 (휴대폰·유선 모두) */
+  function formatPhone(v) {
+    var d = digits(v).slice(0, 11);
+    if (!d) return '';
+    if (d.charAt(0) !== '0') return d;
+    if (d.indexOf('02') === 0) {
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return d.slice(0, 2) + '-' + d.slice(2);
+      if (d.length <= 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+      return d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6, 10);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function validPhone(v) {
+    var d = digits(v);
+    return /^0\d{8,10}$/.test(d);
+  }
+
+  var phoneEl = $('phone');
+  if (phoneEl) {
+    phoneEl.addEventListener('input', function () {
+      var before = phoneEl.value;
+      var next = formatPhone(before);
+      if (next !== before) phoneEl.value = next;
+      phoneEl.removeAttribute('aria-invalid');
+    });
+  }
+
+  /* 유형 칩 — 1개만 선택 (다시 누르면 해제) */
+  var chipsBox = $('typeChips');
+  function chosenType() {
+    if (!chipsBox) return '';
+    var on = chipsBox.querySelector('.chip[aria-checked="true"]');
+    return on ? on.getAttribute('data-type') : '';
+  }
+  if (chipsBox) {
+    chipsBox.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.chip') : null;
+      if (!b) return;
+      var wasOn = b.getAttribute('aria-checked') === 'true';
+      Array.prototype.forEach.call(chipsBox.querySelectorAll('.chip'), function (c) {
+        c.setAttribute('aria-checked', 'false');
+      });
+      if (!wasOn) b.setAttribute('aria-checked', 'true');
+    });
+  }
+
+  /* 개인정보 안내 펼치기 */
+  var pToggle = $('privacyToggle');
+  var pBox = $('privacyBox');
+  if (pToggle && pBox) {
+    pToggle.addEventListener('click', function () {
+      var open = pBox.hidden;
+      pBox.hidden = !open;
+      pToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      pToggle.textContent = open ? '내용 접기' : '내용 보기';
+    });
+  }
+
+  function showError(html) {
+    var box = $('formError');
+    if (!box) return;
+    box.innerHTML = html;
+    box.classList.add('show');
+  }
+  function clearError() {
+    var box = $('formError');
+    if (!box) return;
+    box.textContent = '';
+    box.classList.remove('show');
+  }
+
+  /* 수파베이스 RPC — 본사 접수함(hs_leads)에 저장 */
+  function submitLead(payload) {
+    return fetch(SB_URL + '/rest/v1/rpc/hs_lead_submit', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ p_lead: payload })
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        if (!r.ok) return { ok: false, error: (data && (data.message || data.error)) || ('HTTP ' + r.status) };
+        return data || { ok: false, error: 'empty' };
+      });
+    }).catch(function () { return { ok: false, error: 'network' }; });
+  }
+
+  /* 구글 접수시트 + 네이버 메일 알림 (기존 사이트와 같은 파이프라인) */
+  function sendIngest(data) {
+    var fields = ['type', 'key', 'at', 'name', 'phone', 'addr', 'product', 'memo', 'agent', 'fee', 'channel', 'page'];
+    var parts = [];
+    fields.forEach(function (k) {
+      var v = data[k] == null ? '' : data[k];
+      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v).slice(0, 1200)));
+    });
+    try {
+      fetch(INGEST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: parts.join('&'),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var form = $('cardForm');
+  var submitBtn = $('submitBtn');
+  var submitText = $('submitText');
+
+  function setBusy(on) {
+    SUBMITTING = !!on;
+    if (submitBtn) {
+      submitBtn.disabled = !!on;
+      submitBtn.classList.toggle('loading', !!on);
+      submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+    if (submitText) submitText.textContent = on ? '접수 중…' : '연락처 남기고 상담 받기';
+  }
+
+  function validate() {
+    clearError();
+    if (phoneEl) phoneEl.removeAttribute('aria-invalid');
+    if (!phoneEl || !validPhone(phoneEl.value)) {
+      if (phoneEl) {
+        phoneEl.setAttribute('aria-invalid', 'true');
+        try { phoneEl.focus(); } catch (e) {}
+      }
+      return '연락처를 정확히 입력해 주세요. 예) 010-1234-5678';
+    }
+    if (!$('chkAgree') || !$('chkAgree').checked) {
+      return '개인정보 수집·이용 동의에 체크해 주세요.';
+    }
+    return '';
+  }
+
+  function showDone(info) {
+    $('doneNo').textContent = info.receipt;
+    $('donePhone').textContent = info.phoneFmt;
+    if (info.name) { $('doneName').textContent = info.name; $('doneNameRow').hidden = false; }
+    if (info.type) { $('doneType').textContent = info.type; $('doneTypeRow').hidden = false; }
+    if (info.note) { $('doneNote').textContent = info.note; $('doneNoteRow').hidden = false; }
+    if ($('formCard')) $('formCard').hidden = true;
+    if ($('doneCard')) $('doneCard').hidden = false;
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    try { $('doneTitle').focus({ preventScroll: true }); } catch (e2) {}
+  }
+
+  function friendlyError(err) {
+    if (err === 'rate_limited') return '짧은 시간에 접수가 많아 잠시 지연되고 있어요. 1~2분 뒤 다시 시도하시거나 <a href="tel:1833-8859">1833-8859</a>로 전화 주세요.';
+    if (err === 'phone_invalid') return '연락처를 다시 확인해 주세요.';
+    if (err === 'network') return '네트워크 연결을 확인한 뒤 다시 시도하시거나 <a href="tel:1833-8859">1833-8859</a>로 전화 주세요.';
+    return '접수 저장에 실패했어요. 잠시 후 다시 시도하시거나 <a href="tel:1833-8859">1833-8859</a>로 전화 주세요.';
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (SUBMITTING) return;
+
+      /* honeypot — 봇이면 조용히 걸러냅니다(저장·알림 없음) */
+      if ($('hpWebsite') && trim($('hpWebsite').value)) {
+        showDone({
+          receipt: makeReceipt(), phoneFmt: formatPhone(phoneEl ? phoneEl.value : ''),
+          name: '', type: '', note: ''
+        });
+        return;
+      }
+
+      var bad = validate();
+      if (bad) { showError(bad); return; }
+
+      var phoneDigits = digits(phoneEl.value);
+      var phoneFmt = formatPhone(phoneDigits);
+      var name = trim($('name') ? $('name').value : '').slice(0, 40);
+      var type = chosenType();
+      var note = trim($('note') ? $('note').value : '').slice(0, 120);
+      var receipt = makeReceipt();
+      var stamp = kstStamp();
+      var leadId = 'card-' + kstYmd() + '-' + receipt.slice(-4) + '-' + String(Date.now()).slice(-5);
+      var typeLabel = type || '유형 미선택';
+      var group = (type === '사무실·회사' || type === '매장·가게' || type === '고시원·오피스텔') ? 'biz' : 'multi';
+
+      var payload = {
+        id: leadId,
+        lead_type: 'consult',
+        customer_name: name || '명함QR 고객',
+        customer_phone: phoneDigits,
+        address: '',
+        memo: (TAG + ' 접수번호 ' + receipt + ' · 유형: ' + typeLabel + (note ? ' · 메모: ' + note : '') +
+          ' · 개인정보 동의: ' + stamp + ' · 유입: 18338859.co.kr/card/').slice(0, 1000),
+        carrier: '',
+        detail: (TAG + ' ' + typeLabel + (note ? ' · ' + note : '')).slice(0, 300),
+        product_group: group,
+        consult_topic: '명함QR 간편접수',
+        monthly: null,
+        install: null,
+        rooms: null,
+        contract: '',
+        contract_years: null,
+        quote_summary: ('유형: ' + typeLabel + (note ? ' · ' + note : '')).slice(0, 500),
+        channel: 'card_qr',
+        agent_name: '명함QR 간편접수',
+        agent_org: '18338859.co.kr'
+      };
+
+      clearError();
+      setBusy(true);
+
+      submitLead(payload).then(function (res) {
+        if (!res || !res.ok) {
+          setBusy(false);
+          showError(friendlyError(res && res.error));
+          return;
+        }
+        /* 저장 성공 → 기존 접수·문의 수집 파이프라인으로 시트 저장 + 알림 메일 */
+        try {
+          sendIngest({
+            type: 'consult', key: INGEST_KEY, at: stamp,
+            name: name || '명함QR 고객', phone: phoneFmt, addr: '',
+            product: TAG + ' ' + typeLabel + (note ? ' · ' + note : ''),
+            memo: '접수번호 ' + receipt + (note ? ' · ' + note : ''),
+            agent: '명함QR 간편접수', fee: '', channel: '명함QR',
+            page: PAGE_URL
+          });
+        } catch (eIng) {}
+
+        showDone({ receipt: receipt, phoneFmt: phoneFmt, name: name, type: type, note: note });
+        setBusy(false);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

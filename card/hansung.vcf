@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:이한성;;;;
+FN;CHARSET=UTF-8:이한성
+ORG;CHARSET=UTF-8:한성정보통신(견적왕)
+TITLE;CHARSET=UTF-8:대표
+NOTE;CHARSET=UTF-8:다회선 · 소호 · 기업 인터넷 전문 | 원룸·숙박·매장·사무실 전 통신사 비교 견적 | 대표번호 1833-8859
+TEL;TYPE=CELL:010-7773-0200
+TEL;TYPE=WORK,VOICE:1833-8859
+EMAIL;TYPE=WORK:babysochun@naver.com
+URL:https://18338859.co.kr/
+ADR;TYPE=WORK;CHARSET=UTF-8:;;충남 천안시 서북구 봉서산샛길 65;;;;
+END:VCARD
