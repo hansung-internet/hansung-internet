@@ -2738,9 +2738,9 @@ body.work-sales #leadList{
 .qd-prov-r{text-align:right;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .qd-prov p.co{margin:0;font-size:10.9px;font-weight:900;line-height:14px;letter-spacing:-.03em;color:#111827}
 .qd-prov p.biz{font-size:9.1px;line-height:14.5px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
-.qd-prov p.ceo{position:relative;padding-right:25px;font-size:9.3px;line-height:14.5px;font-weight:700;letter-spacing:.05em;color:#111827}
+.qd-prov p.ceo{position:relative;padding-right:25px;font-size:9.3px;line-height:17.5px;font-weight:700;letter-spacing:.05em;color:#111827}
 .qd-prov p.tel{font-size:9.3px;line-height:14.5px;font-weight:700;color:#374151;letter-spacing:0;font-variant-numeric:tabular-nums}
-.qd-seal{position:absolute;right:0;top:50%;display:block;width:20px;height:20px;margin:-10px 0 0;opacity:0.94}
+.qd-seal{position:absolute;right:0;top:50%;display:block;width:19px;height:19px;aspect-ratio:1/1;object-fit:contain;margin:0;transform:translateY(calc(-50% - 0.6px));opacity:0.94}
 .qd-partner{flex:1 1 auto;display:flex;align-items:stretch;min-height:54px}
 .qd-partner .lbl{flex:0 0 17%;display:flex;align-items:center;justify-content:center;border-right:1px dotted #4B5563;font-size:10.6px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.22;padding:2px}
 /* 2026-12-22 · 협력점(하부점) 화이트라벨 견적서 오른쪽 공급자 칸 — 협력 파트너 라벨 없이 병합, 상호명(선택)·매장 로고(선택)·담당자(필수)·직통 연락처 */
@@ -2858,8 +2858,8 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-prov p.co{font-size:11.6px;line-height:16.5px;margin:0}
   #quotePrintSheet .qd-prov p.biz{font-size:11.2px;line-height:16.5px}
   #quotePrintSheet .qd-prov p.ceo,#quotePrintSheet .qd-prov p.tel{font-size:11.2px;line-height:16.5px}
-  #quotePrintSheet .qd-prov p.ceo{padding-right:30px}
-  #quotePrintSheet .qd-seal{width:23px;height:23px;margin:-11.5px 0 0}
+  #quotePrintSheet .qd-prov p.ceo{padding-right:30px;line-height:21px}
+  #quotePrintSheet .qd-seal{width:22px;height:22px;aspect-ratio:1/1;object-fit:contain;top:50%;margin:0;transform:translateY(calc(-50% - 1px))}
   #quotePrintSheet .qd-partner{min-height:76px}
   #quotePrintSheet .qd-partner .lbl{font-size:13px}
   #quotePrintSheet .qd-partner .body{padding:10px 8px 9px}
@@ -2953,6 +2953,8 @@ body.work-sales #leadList{
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov-sup p.nm{font-size:16.5px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.co{font-size:11px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.biz,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.ceo,#quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.tel{font-size:10.4px;line-height:15px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-prov p.ceo{line-height:20px}
+  #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-seal{width:20px;height:20px;transform:translateY(calc(-50% - 1px))}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-partner{min-height:62px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-n{font-size:18px}
   #quotePrintSheet .qd-sheet[data-kind="multi"][data-theme="kt"] .qd-rep-t{font-size:15.5px}
