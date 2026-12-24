@@ -13121,13 +13121,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         install: { perLine: 17600, base: 0 }
       },
       /* KT스카이라이프 · 3년 약정 · 1:8
-         인터넷 500M 25,000원/회선 + 스카이TV 8,000원/실 · 공유기 포함(기가WiFi 선택 시 2,000원/대)
-         설치비 인터넷 20,000원/회선 + TV 10,000원/대 (부가세 포함) */
+         인터넷 500M 25,000원/회선 + Sky All 안드로이드 TV 8,000원/실 · 공유기 포함(기가WiFi 선택 시 2,000원/대)
+         설치비(2026-12-24 CSC 공식 견적): 인터넷 기본 35,000원 + 인터넷 추가 20,000원/회선 + TV 10,000원/대 (부가세 포함) */
       sky: {
         inet: 25000,
         tv: 8000,
         giWifi: 2000,
-        install: { inet: 20000, tv: 10000 }
+        install: { base: 35000, inet: 20000, tv: 10000 }
       },
       /* LG헬로비전(케이블) · 3년·4년 동일 단가 · 6실당 1회선 · 설치비 무료 · 설치 가능 권역 확인 필수
          인터넷 1G 16,000원/회선 + TV 9,000원/실 + 무상 AP(유료 기가AP +2,000원/대) */
@@ -13253,8 +13253,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         cash: 0, voucher: 0, base: 15, commission: 0,
         commissionNote: "",
         payout: "추후 확인 (본사 문의)",
-        install: "인터넷 20,000원/회선 + TV 10,000원/대 (부가세 포함)",
-        note: "KT 회선 기반 · sky 베이직(196채널) · 3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
+        install: "인터넷 기본 35,000원 + 인터넷 추가 20,000원/회선 + TV 10,000원/대 (부가세 포함)",
+        note: "KT 회선 기반 · Sky All 안드로이드 TV · 3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
         prepay: [],
         prepayNote: "",
         sohoInstall: "",
@@ -19435,13 +19435,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       name: "KT스카이라이프",
       supply: skySupply,
       monthly: Math.round(skySupply * 1.1),
-      install: L * num(skyInstall.inet) + n * num(skyInstall.tv),
+      install: num(skyInstall.base) + L * num(skyInstall.inet) + n * num(skyInstall.tv),
       lines: L,
-      parts: "인터넷 " + L + "회선 · sky 베이직 " + n + "대 · 공유기 포함",
+      parts: "인터넷 " + L + "회선 · Sky All 안드로이드 TV " + n + "대 · 공유기 포함",
       notes: [
         "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +" + fmt(num(skyCfg.giWifi != null ? skyCfg.giWifi : 2000)) + "원/대 · VAT 별도)",
-        "설치비 인터넷 " + fmt(num(skyInstall.inet)) + "원/회선 + TV " + fmt(num(skyInstall.tv)) + "원/대 (1회성 · VAT 포함)",
-        "KT 회선 기반 · sky 베이직(196채널) 기준"
+        "설치비 인터넷 기본 " + fmt(num(skyInstall.base)) + "원 + 인터넷 추가 " + fmt(num(skyInstall.inet)) + "원/회선 + TV " + fmt(num(skyInstall.tv)) + "원/대 (1회성 · VAT 포함)",
+        "KT 회선 기반 · Sky All 안드로이드 TV 기준"
       ]
     });
 
@@ -19801,7 +19801,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function tvTierLabel(key) {
     if (key === "lg") return lgBizNow() ? "LG 기업 단체형 TV (IPTV 219ch · 등급 무관)" : "LG 홈 다회선 TV · " + LG_GRADE_LABEL[MULTI.grade];
     if (key === "sk") return (SK_GRADE_LABEL[MULTI.grade] || "단체형") + " (SK)";
-    if (key === "sky") return "sky 베이직 (KT스카이라이프)";
+    if (key === "sky") return "Sky All 안드로이드 TV (KT스카이라이프)";
     if (key === "hello") return "케이블TV (LG헬로비전)";
     return "라이트 (KT)";
   }
@@ -22559,7 +22559,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     } else if (key === "sky") {
       var sky = C.sky || DEFAULTS.multi.sky;
       rows.push(qpDocRow("인터넷", "회선", price(sky.inet), L, "속도: " + sp));
-      rows.push(qpDocRow("sky 베이직", "CH", price(sky.tv), n, productTvCh("sky", MULTI.grade) || "196채널"));
+      rows.push(qpDocRow(productTvName("sky", MULTI.grade), "CH", price(sky.tv), n, productTvCh("sky", MULTI.grade)));
       rows.push(qpDocRow("UHD 셋톱박스", "STB", "", n, "기본 포함"));
       rows.push(qpDocRow("공유기", "EA", "", n, "기가WiFi 선택 시 +" + fmt(num(sky.giWifi != null ? sky.giWifi : 2000)) + "원"));
     } else if (key === "hello") {
@@ -22871,7 +22871,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     /* 2026-12-24 · KT스카이라이프·LG헬로비전 — 실제 계산식(CONFIG) 그대로 설치비 안내를 맞춥니다 */
     var skyIns = (key === "sky") ? ((CONFIG.multi.sky || {}).install || {}) : null;
     if (key === "sky") {
-      installTxt = "1회성 설치비 " + won(model.install) + " 발생 (VAT 포함 · 인터넷 " + fmt(num(skyIns.inet)) + "원/회선 + TV " + fmt(num(skyIns.tv)) + "원/대)";
+      installTxt = "1회성 설치비 " + won(model.install) + " 발생 (VAT 포함 · 인터넷 기본 " + fmt(num(skyIns.base)) + "원 + 인터넷 추가 " + fmt(num(skyIns.inet)) + "원/회선 + TV " + fmt(num(skyIns.tv)) + "원/대)";
     } else if (key === "hello") {
       installTxt = (model.install === 0 || model.install == null)
         ? "기본 인입공사비·설치비 무료 (별도 현장 공사 필요 시 별도 협의)"
@@ -22887,7 +22887,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     else if (key === "kt") termLine = "☞ 3년 약정 시 객실 Wi-Fi 실당 월 " + fmt(num((CONFIG.multi.kt || {}).wifi)) + "원 (VAT 별도)";
     else if (key === "sky") {
       termLine = "☞ 3년 약정 시 공유기 포함 (기가WiFi 선택 시 대당 +" + fmt(num((CONFIG.multi.sky || {}).giWifi)) + "원 · VAT 별도)";
-      extraNote = "☞ KT 회선 기반 · sky 베이직(196채널) 기준 · 인터넷 1회선당 TV 8대(1:8) 구성";
+      extraNote = "☞ KT 회선 기반 · Sky All 안드로이드 TV 기준 · 인터넷 1회선당 TV 8대(1:8) 구성";
     } else if (key === "hello") {
       termLine = "☞ 3년·4년 동일 단가 · 3년 약정 시 무상 AP 기본 (유료 기가AP 선택 시 대당 +" + fmt(num((CONFIG.multi.hello || {}).giAp)) + "원 · VAT 별도)";
       extraNote = "☞ 설치 가능 권역 확인 필요 — LG헬로비전은 케이블 방식으로 전국 설치가 불가하며, 설치 가능 지역(권역) 확인 후 가입·설치가 확정됩니다. · 인터넷 1회선당 6실(6실당 1회선) · 헬로tv UHD 뉴베이직(247~248채널) 기준";
@@ -29941,9 +29941,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       pane: "multi", title: "다회선 · KT스카이라이프 (3년 · 1:8 · 부가세 별도)", carrier: "sky",
       fields: [
         ["multi.sky.inet", "인터넷 500M (회선당)"],
-        ["multi.sky.tv", "sky 베이직 (실당)"],
+        ["multi.sky.tv", "Sky All 안드로이드 TV (실당)"],
         ["multi.sky.giWifi", "기가WiFi 선택 (대당)"],
-        ["multi.sky.install.inet", "설치비 · 인터넷 (회선당 · 부가세 포함)"],
+        ["multi.sky.install.base", "설치비 · 인터넷 기본 (1회성 · 부가세 포함)"],
+        ["multi.sky.install.inet", "설치비 · 인터넷 추가 (회선당 · 부가세 포함)"],
         ["multi.sky.install.tv", "설치비 · TV (대당 · 부가세 포함)"]
       ]
     },
@@ -38369,8 +38370,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       multiInet: { "500M": "스카이라이프 다회선 인터넷 500M", "1G": "스카이라이프 다회선 인터넷 1G" },
       multiInetShort: { "500M": "다회선 500M", "1G": "다회선 1G" },
       tvBrand: "sky",
-      tv: { value: "sky 베이직", basic: "sky 베이직", premium: "sky 베이직" },
-      tvCh: { value: "196채널", basic: "196채널", premium: "196채널" },
+      tv: { value: "Sky All 안드로이드 TV", basic: "Sky All 안드로이드 TV", premium: "Sky All 안드로이드 TV" },
+      /* 2026-12-24 · Sky All 안드로이드 TV 채널 수는 확인되지 않아 표기하지 않습니다 */
+      tvCh: { value: "", basic: "", premium: "" },
       soho: "스카이라이프 인터넷",
       office: { label: "스카이라이프 기업 인터넷", tiers: {} },
       multi: "스카이라이프 다회선",
@@ -38436,8 +38438,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       wifi: "공유기 포함 (기가WiFi 선택 시 대당 +2,000원 · VAT 별도)",
       wifiFee: "3년 약정 · 인터넷 1회선당 TV 8대(1:8)",
       stb: "스카이라이프 UHD 셋톱박스 기본 포함",
-      stbNote: "sky 베이직(196채널) 기준 · 설치비 TV 10,000원/대 (VAT 포함)",
-      install: "인터넷 20,000원/회선 + TV 10,000원/대 (VAT 포함)",
+      stbNote: "Sky All 안드로이드 TV 기준 · 설치비 TV 10,000원/대 (VAT 포함)",
+      install: "인터넷 기본 35,000원 + 인터넷 추가 20,000원/회선 + TV 10,000원/대 (VAT 포함)",
       feat: "KT 회선 기반 · 채널 단가가 낮아 TV 대수가 많은 건물에 유리"
     },
     hello: {
@@ -43417,7 +43419,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var sk = m.sk || {};
     add("sk", "· SK브로드밴드 다회선 — 인터넷 500M " + won(num(sk.inet && sk.inet["500M"])) + "/회선 · B tv " + won(num(sk.tv && sk.tv.value ? sk.tv.value[0] : 0)) + "/실 · 최초 TV 추가금 " + won(num(sk.tvAddFlat)) + "(사업장 월 1회) · 설치비 TV 1대당 " + won(num(sk.install && sk.install.perLine)));
     var sky = m.sky || {};
-    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "/회선 · sky 베이직 " + won(num(sky.tv)) + "/실 (VAT 별도) · 설치비 인터넷 " + won(num(sky.install && sky.install.inet)) + "/회선 + TV " + won(num(sky.install && sky.install.tv)) + "/대 (VAT 포함)");
+    add("sky", "· KT스카이라이프 — 인터넷 " + won(num(sky.inet)) + "/회선 · Sky All 안드로이드 TV " + won(num(sky.tv)) + "/실 (VAT 별도) · 설치비 인터넷 기본 " + won(num(sky.install && sky.install.base)) + " + 인터넷 추가 " + won(num(sky.install && sky.install.inet)) + "/회선 + TV " + won(num(sky.install && sky.install.tv)) + "/대 (VAT 포함)");
     var hello = m.hello || {};
     add("hello", "· LG헬로비전 — 인터넷 1G " + won(num(hello.inet)) + "/회선 · TV " + won(num(hello.tv)) + "/실 · 6실당 1회선 · 설치비 무료 (권역 확인 필수)");
     var s = (CONFIG && CONFIG.sales) || {};
