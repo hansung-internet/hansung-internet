@@ -8351,6 +8351,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   .f-legal-nav{gap:5px;margin-top:2px;padding-right:52px}
   .f-legal-btn{min-height:30px;padding:6px 10px;font-size:11px}
 }
+/* ===== 2026-12-26 · 분야별 대표 안내 허브 3곳 (/wonroom · /soho · /office) 링크 스트립 ===== */
+.hub-strip-sec{padding:16px 0 2px}
+.hub-strip{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:0;list-style:none}
+@media (min-width:760px){.hub-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.hub-strip a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-decoration:none;transition:border-color .16s ease,transform .16s ease}
+.hub-strip a:hover{border-color:rgba(255,90,44,.5);transform:translateY(-2px)}
+.hub-strip .hs-tx{min-width:0}
+.hub-strip b{display:block;font-size:14.2px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.hub-strip small{display:block;margin-top:2px;font-size:11.6px;color:var(--muted);line-height:1.45;font-weight:600}
+.hub-strip .hs-arr{flex:0 0 auto;font-weight:800;color:var(--brand);font-size:15px}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -8769,6 +8779,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         </span>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- ===== 2026-12-26 · 분야별 대표 안내 허브 3곳 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
+<section class="hub-strip-sec" aria-label="분야별 대표 안내">
+  <div class="wrap">
+    <nav class="hub-strip" aria-label="분야별 안내 허브">
+      <a href="./wonroom/"><span class="hs-tx"><b>원룸·다회선</b><small>원룸·모텔 단체인터넷 5사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+      <a href="./soho/"><span class="hs-tx"><b>매장·병원·소호</b><small>매장·상가·병원 인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+      <a href="./office/"><span class="hs-tx"><b>기업·랜공사</b><small>사무실·공장 오피스넷·구내 랜공사</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+    </nav>
   </div>
 </section>
 

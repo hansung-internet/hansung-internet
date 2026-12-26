@@ -1,0 +1,40 @@
+/* ============================================================
+   2026-12-26 · 분야별 대표 허브(/wonroom · /soho · /office) 보완 스타일
+   subpage.css 뒤에 이어 붙여 씁니다. (기존 페이지에는 영향 없음)
+   ============================================================ */
+.hub-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 40px}
+@media (min-width:820px){.hub-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.hub-kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.hub-kpi small{display:block;font-size:11.2px;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.45}
+.hub-kpi b{display:block;margin-top:5px;font-size:clamp(15.5px,2.3vw,18.5px);font-weight:800;letter-spacing:-.035em;line-height:1.32;color:var(--ink);word-break:keep-all}
+.hub-kpi span{display:block;margin-top:5px;font-size:11.4px;color:var(--muted);line-height:1.5;font-weight:600}
+
+/* 현장 사진 */
+.shots{display:grid;gap:14px;margin-top:18px}
+@media (min-width:760px){.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shot{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);min-width:0}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.shot figcaption{padding:11px 14px 13px;font-size:12.4px;color:var(--ink-2);line-height:1.62;font-weight:600}
+.shot figcaption b{display:block;margin-bottom:2px;font-size:12.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:759px){.shots.two{grid-template-columns:1fr}}
+
+/* 분야별 허브 3곳 카드 */
+.hub-links{display:grid;gap:12px;margin-top:16px}
+@media (min-width:760px){.hub-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hub-link{display:block;padding:18px 18px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:border-color .16s ease,transform .16s ease;min-width:0}
+.hub-link:hover{border-color:rgba(255,90,44,.45);transform:translateY(-2px)}
+.hub-link .k{font-family:var(--font-num);font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--brand)}
+.hub-link b{display:block;margin-top:5px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.hub-link small{display:block;margin-top:5px;font-size:12.4px;color:var(--muted);line-height:1.62}
+.hub-link[aria-current="page"]{border-color:rgba(255,90,44,.55);background:linear-gradient(180deg,#FFF7F2 0%,#FFFFFF 70%)}
+.hub-link[aria-current="page"] .k::after{content:" · 지금 보는 페이지"}
+
+/* 칼럼 허브(tips.html) 상단 빠른 이동 */
+.hub-quick{display:grid;gap:10px;margin:0 0 22px}
+@media (min-width:760px){.hub-quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hub-quick a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:border-color .16s ease,transform .16s ease;min-width:0}
+.hub-quick a:hover{border-color:rgba(255,90,44,.45);transform:translateY(-2px)}
+.hub-quick b{font-size:14.8px;font-weight:800;letter-spacing:-.02em}
+.hub-quick small{font-size:11.8px;color:var(--muted);line-height:1.5}
+.hub-quick .hk{font-family:var(--font-num);font-size:10.8px;font-weight:700;letter-spacing:.05em;color:var(--brand)}
