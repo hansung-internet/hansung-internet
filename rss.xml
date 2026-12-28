@@ -7,6 +7,13 @@
   <language>ko</language>
   <atom:link href="https://18338859.co.kr/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>고시원 인터넷·기숙사 와이파이 끊김 해결 — 호실별 AP 구성법과 다회선 인터넷 설계 (대구 고시원 인터넷 사례 · 고시원 와이파이 끊김 · 원룸 인터넷 단체가입 · 건물주 인터넷 · 인터넷 견적왕)</title>
+    <link>https://18338859.co.kr/tips/2026-12-28-1005-daegu-gosiwon-dormitory-wifi-ap-group-internet.html</link>
+    <guid>https://18338859.co.kr/tips/2026-12-28-1005-daegu-gosiwon-dormitory-wifi-ap-group-internet.html</guid>
+    <pubDate>Mon, 28 Dec 2026 10:05:00 +0900</pubDate>
+    <description>고시원 인터넷·기숙사 와이파이·고시원 와이파이 끊김·원룸 인터넷 단체가입·다회선 인터넷·건물주 인터넷·대구 고시원 인터넷 가이드. 고시원 와이파이 끊김 7대 원인(채널 간섭·이중 NAT·AP 과부하·방화문 감쇠·DHCP 고갈·QoS 미적용·100M UTP 병목), AP 구성 3방식(복도형 천장 AP·호실별 월플레이트 AP·층별 메시) 비교, PoE 스위칭허브 용량 계산(802.3af/at/bt·80% 규칙·×1.3 여유), VLAN 호실 격리·DHCP·QoS·802.11k/v/r 로밍·채널 설계, 인터넷 1회선당 TV 8대 회선 산정, 구내 랜공사 6항목, 건물주 사기예방 7함정. 대구 2,344,141명·1,123,916세대·1인 세대 464,842(41.36%)·9개 시군구 표, 고시원 96건(북구 27·달서구 23·중구 22), 대학 4곳 46,891명·기숙사 수용률, 원룸 월세 33만 원, 상가 공실률 18.4%·19.6%. 3사 500M 다회선 월 요금·설치비·36개월 총액·SK 셋탑·LG U+ 1G(2026-12-28 실측), 세입자 통신관리·24시간 A/S·구내 랜공사·전 통신사 개통 원스톱, FAQ 8, 1833-8859.</description>
+  </item>
+  <item>
     <title>원룸 인터넷 단체가입·다회선 인터넷 요금 비교 — 공실 원룸 인터넷 절약·회선 조정 기준 (세종·조치원 원룸 사례 · 원룸 단체 인터넷 · 원룸 인터넷 요금 비교 · 건물주 인터넷 · 세종 원룸 인터넷 · 인터넷 견적왕)</title>
     <link>https://18338859.co.kr/tips/2026-12-27-1005-sejong-wonroom-group-internet-vacancy-cost-saving.html</link>
     <guid>https://18338859.co.kr/tips/2026-12-27-1005-sejong-wonroom-group-internet-vacancy-cost-saving.html</guid>
