@@ -225,6 +225,9 @@
   --brand-strong:#E5461A;
   --brand-soft:#FFF1EA;
   --accent:#FF5A2C;
+  /* 2026-12-28 · 흰 글씨 주 버튼 배경 — #FF5A2C(3.11:1) → #C43D16(5.22:1), 장식·로고 오렌지 톤은 --brand 유지 */
+  --brand-btn:#C43D16;
+  --brand-btn-hover:#A8320F;
   --accent-deep:#D9410F;
   --navy:#0B1220;
   --radius:20px;
@@ -327,8 +330,8 @@ body:not(.master-on) .master-bar{display:none !important}
 }
 .btn:active{transform:translateY(1px)}
 .btn[hidden]{display:none}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px -14px rgba(255,90,44,.85)}
-.btn-primary:hover{background:var(--brand-strong)}
+.btn-primary{background:var(--brand-btn);color:#fff;box-shadow:0 12px 26px -14px rgba(196,61,22,.85)}
+.btn-primary:hover{background:var(--brand-btn-hover)}
 .btn-light{background:#fff;color:#15181F;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
 .btn-light:hover{background:#F1F5F9}
 .btn-ghost{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#EAF0FA}
@@ -725,8 +728,8 @@ body:not(.master-on) .master-bar{display:none !important}
 }
 .seg button:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--surface-line));color:var(--ink-2)}
 .seg button[aria-pressed="true"]{
-  background:var(--brand);border-color:var(--brand);color:#fff;
-  box-shadow:0 10px 22px -14px rgba(255,90,44,.95);
+  background:var(--brand-btn);border-color:var(--brand-btn);color:#fff;
+  box-shadow:0 10px 22px -14px rgba(196,61,22,.95);
 }
 .scale-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .scale-value{
@@ -757,7 +760,7 @@ body:not(.master-on) .master-bar{display:none !important}
   transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s,transform .06s;
 }
 .scale-step:hover:not(:disabled){color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
-.scale-step:active:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff;transform:scale(.93);box-shadow:0 8px 18px -12px rgba(255,90,44,.9)}
+.scale-step:active:not(:disabled){background:var(--brand-btn);border-color:var(--brand-btn);color:#fff;transform:scale(.93);box-shadow:0 8px 18px -12px rgba(196,61,22,.9)}
 .scale-step:disabled{opacity:.3;cursor:not-allowed}
 .scale-step svg{display:block;width:20px;height:20px}
 .scale-step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -838,7 +841,7 @@ input[type="range"]::-moz-range-thumb{
   padding:4px 9px;border-radius:999px;
   background:rgba(255,90,44,.22);border:1px solid rgba(255,90,44,.45);
 }
-.res-card.best .res-badge{color:#fff;background:linear-gradient(180deg,#FF7A4D,#EE4413);border:0}
+.res-card.best .res-badge{color:#fff;background:linear-gradient(180deg,#CE4520,#C43D16);border:0}
 .res-price{display:flex;align-items:baseline;gap:5px;margin-top:5px}
 .res-price b{
   font-family:var(--font-num);font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;
@@ -1228,10 +1231,10 @@ input[type="range"]::-moz-range-thumb{
   .np-sheet{max-width:none;width:100%;font-size:10.2pt;padding:.2cm .2cm}
 }
 .btn-solid{
-  background:var(--brand);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;
-  box-shadow:0 14px 28px -18px rgba(255,90,44,.95);
+  background:var(--brand-btn);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;min-height:48px;
+  box-shadow:0 14px 28px -18px rgba(196,61,22,.95);
 }
-.btn-solid:hover{background:var(--brand-strong)}
+.btn-solid:hover{background:var(--brand-btn-hover)}
 .btn-solid .ic{color:#fff;stroke-width:2}
 .btn-outline{
   background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
@@ -3081,8 +3084,8 @@ body{font-variant-numeric:tabular-nums}
 
 /* buttons */
 .btn{border-radius:15px;font-weight:800}
-.btn-primary{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:rgba(214,62,14,.5);box-shadow:0 14px 28px -16px rgba(240,74,29,.9),inset 0 1px 0 rgba(255,255,255,.32)}
-.btn-primary:hover{background:linear-gradient(180deg,#FF8158,#E5461A)}
+.btn-primary{background:linear-gradient(180deg,#CE4520,#C43D16);border-color:rgba(168,50,15,.5);box-shadow:0 14px 28px -16px rgba(168,50,15,.9),inset 0 1px 0 rgba(255,255,255,.26)}
+.btn-primary:hover{background:linear-gradient(180deg,#D24B24,#A8320F)}
 .btn-outline{background:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .btn-outline:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:var(--brand-soft)}
 
@@ -3098,7 +3101,7 @@ body{font-variant-numeric:tabular-nums}
   box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -14px rgba(15,23,42,.10),0 60px 120px -90px rgba(15,23,42,.28)}
 .calc-tabs{background:#F1F5F9;border-color:#E2E8F0}
 .calc-tabs button[aria-selected="true"]{box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px -16px rgba(15,23,42,.45)}
-.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:#E5461A;box-shadow:0 12px 24px -15px rgba(240,74,29,.95),inset 0 1px 0 rgba(255,255,255,.3)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#CE4520,#C43D16);border-color:#A8320F;box-shadow:0 12px 24px -15px rgba(168,50,15,.95),inset 0 1px 0 rgba(255,255,255,.26)}
 .seats{background:linear-gradient(180deg,#F8FAFC,#F1F5F9)}
 .num-field,.presets button,.qty-row,.opt,.scale-step{background:#F8FAFC;border-color:#E2E8F0}
 .opt[aria-pressed="true"]{background:var(--brand-soft);box-shadow:inset 0 0 0 1px rgba(255,90,44,.25),0 6px 16px -14px rgba(240,74,29,.7)}
@@ -3113,7 +3116,7 @@ body{font-variant-numeric:tabular-nums}
 .res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
 .res-name.has-brand{display:inline-flex;align-items:center;gap:8px}
 .res-name.has-brand::before,.res-card[data-carrier] .res-name.has-brand::before{content:none;display:none}
-.res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
+.res-badge{background:linear-gradient(180deg,#CE4520,#C43D16);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(168,50,15,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
 
 /* 추가 비교 후보 — KT스카이라이프 · LG헬로비전 */
@@ -3204,7 +3207,7 @@ body{font-variant-numeric:tabular-nums}
   background:linear-gradient(180deg,rgba(255,90,44,.045) 0%,#FFFFFF 36%);
   box-shadow:0 0 0 4px rgba(255,90,44,.055),0 22px 48px -24px rgba(255,90,44,.34),0 12px 32px -18px rgba(15,23,42,.12)}
 .res-card.best::before{display:none}
-.res-card.best .res-badge{background:linear-gradient(180deg,#FF7A4D,#EE4413);border:0;color:#fff;box-shadow:0 8px 18px -10px rgba(238,68,19,.7)}
+.res-card.best .res-badge{background:linear-gradient(180deg,#CE4520,#C43D16);border:0;color:#fff;box-shadow:0 8px 18px -10px rgba(168,50,15,.7)}
 .res-card.best .res-name{color:var(--ink)}
 .res-card.best .res-name::before{background:var(--c,var(--brand));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--brand)) 16%,transparent)}
 .res-card.best .res-price b{color:var(--ink)}
@@ -3958,7 +3961,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- 모바일 헤더 : 회사명·방문 pill 잘림 방지 ---------- */
 @media (max-width:480px){
-  .wrap{padding:0 14px}
+  .wrap{padding:0 20px}
   .topbar-in{gap:8px}
   .brand{gap:8px}
   .brand-mark{width:36px;height:36px;border-radius:10px}
@@ -8361,6 +8364,80 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 .hub-strip b{display:block;font-size:14.2px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .hub-strip small{display:block;margin-top:2px;font-size:11.6px;color:var(--muted);line-height:1.45;font-weight:600}
 .hub-strip .hs-arr{flex:0 0 auto;font-weight:800;color:var(--brand);font-size:15px}
+
+/* ============================================================
+   2026-12-28 · GPT 고객 화면 개선안 TOP5 반영 (히어로 → 요금 계산기 → 비교 요약 → 안내)
+   · 흰 글씨 주 버튼 #C43D16 · 주 버튼 최소 높이 48px · 모바일 좌우 20px
+   ============================================================ */
+.hero-compare-btn{min-height:56px;font-size:16.5px;letter-spacing:-.02em;background:linear-gradient(135deg,#C43D16 0%,#A8320F 100%) !important;border:1px solid rgba(255,178,146,.42) !important;color:#fff !important;box-shadow:0 16px 34px -16px rgba(120,34,10,.85),inset 0 1px 0 rgba(255,255,255,.22) !important;text-shadow:none}
+.hero-compare-btn:hover{background:linear-gradient(135deg,#D24B24 0%,#B53711 100%) !important}
+.hero-compare-btn .ic{color:#fff;stroke-width:2.2}
+.hero-cta-note{display:flex;align-items:center;gap:6px;margin:0;font-size:12.8px;font-weight:600;color:#BAC6D9;line-height:1.5}
+.hero-cta-note .ic{width:14px;height:14px;color:#FFB29A;stroke-width:2.8}
+.hero-call-btn{justify-self:center;width:auto !important;min-height:48px;padding:12px 22px !important;font-size:14.5px;font-weight:800;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.24);color:#EAF0FA;box-shadow:none}
+.hero-call-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.hero-call-btn .ic{width:16px;height:16px}
+.hero-cta .hero-cta-main{grid-template-columns:minmax(0,1fr)}
+.hero-cta .hero-compare-btn{width:100%}
+/* 신뢰 스트립은 계산기 아래에서 겹침 없이 이어지도록 */
+.trust-strip{margin-top:0 !important;padding:26px 0 4px}
+/* 3사 비교 요약표 */
+.multi-summary{margin:14px 0 0;padding:14px 15px 13px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.multi-summary[hidden]{display:none !important}
+.ms-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:8px}
+.ms-head b{font-size:15px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.ms-head span{font-size:11.2px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.ms-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ms-table th,.ms-table td{padding:7px 4px;border-top:1px solid var(--surface-line);font-size:12.8px;text-align:right;vertical-align:middle}
+.ms-table thead th{border-top:0;font-size:10.8px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.ms-table th:first-child{text-align:left;font-weight:800;color:var(--ink);white-space:nowrap}
+.ms-table td{font-family:var(--font-num);font-weight:800;color:var(--ink);white-space:nowrap}
+.ms-table td:last-child{font-weight:900}
+.ms-table tr.ms-check td{font-family:var(--font-body);font-weight:700;color:var(--muted);text-align:left;font-size:11.2px;white-space:normal}
+.ms-table tr.ms-check td b{color:#92400E;font-weight:900;margin-right:4px}
+.ms-note{margin:7px 0 0;font-size:11px;font-weight:600;line-height:1.55;color:var(--muted)}
+.ms-note.ms-support{margin-top:3px;font-weight:800;color:var(--ink-2)}
+/* 결과 카드 조건 칩 · 별도 확인 */
+.res-cond{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+.rc-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--surface-line);font-size:10.6px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap}
+.rc-chip.warn{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
+.res-price.res-condfail b{font-size:22px;letter-spacing:-.03em;color:#92400E}
+.res-price.res-condfail span{display:block;margin-top:3px;font-size:11px;font-weight:700;line-height:1.5;color:var(--muted);white-space:normal}
+.res-card.is-condfail{border-style:dashed}
+.res-extra .x-price.x-condfail{display:block}
+.res-extra .x-price.x-condfail b{font-size:17px;color:#92400E}
+.res-extra .x-price.x-condfail span{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--muted);white-space:normal;line-height:1.5}
+/* 견적 저장·공유 묶음 */
+/* 견적 저장·공유 묶음 — 2026-12-08 고객 견적 복사 차단 규칙 유지: 고객 화면에서는 묶음 자체를 숨기고 협력점·파트너·본사(직원) 모드에서만 보입니다 */
+body[data-mode="customer"] #saveShareBox{display:none !important}
+.save-share{margin-top:2px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.save-share>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);background:var(--surface-soft)}
+.save-share>summary::-webkit-details-marker{display:none}
+.save-share>summary::after{content:"▾";font-size:11px;color:var(--muted);transition:transform .18s ease}
+.save-share[open]>summary::after{transform:rotate(180deg)}
+.save-share .ss-body{display:grid;gap:8px;padding:10px 11px 12px;border-top:1px solid var(--surface-line)}
+.save-share .ss-body .btn{min-height:48px}
+/* 가입 전 안내 묶음 머리 */
+.before-join-head{padding:56px 0 10px}
+@media (max-width:480px){ .before-join-head{padding:40px 0 6px} }
+/* 주 버튼(흰 글씨) 최소 높이 48px */
+.consult-actions .btn,.calc-actions .btn{min-height:48px}
+.res-actions .res-quote-btn.res-quote-consult{min-height:48px}
+/* PC: 영상 카드를 히어로에서 분리한 뒤 히어로 한 칸 정렬 */
+@media (min-width:900px){ .hero-in{grid-template-columns:minmax(0,1fr)} }
+/* 모바일 슬림 규칙(≤768px) 위에 우선하는 히어로 버튼·영상 카드 */
+@media (max-width:768px){
+  .hero-cta .btn{min-height:48px;padding:12px 14px;border-radius:13px;font-size:14.5px}
+  .hero-cta .hero-compare-btn{min-height:56px;font-size:16.5px}
+  .hero-cta .hero-call-btn{min-height:48px;width:auto !important;padding:12px 22px !important;font-size:14.5px}
+  #promo.promo-sec{padding:26px 0 30px;border-radius:0}
+  #promo .promo-in{gap:14px}
+  #promo .promo-copy{display:block}
+  #promo .promo-kicker{font-size:10.5px}
+  #promo .promo-title{margin-top:8px;font-size:20px}
+  #promo .promo-frame{max-width:100%;padding:7px;border-radius:18px}
+  #promo .promo-sound,#promo .promo-cta{min-height:44px;padding:10px 14px;font-size:13px}
+}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -8706,23 +8783,20 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   <span class="hero-sheen" aria-hidden="true"></span>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="eyebrow rank"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전국 다회선·기업 인터넷 No.1 전문점</p>
-      <h1><span class="h1-l1">가입만 하고 끝낼 건가요?</span><br><em>대한민국 다회선의 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
-      <p class="hero-sub">원룸·호텔·기업 전 통신사 비교부터 개통·사후관리까지 한 담당자가 끝까지 맡습니다.</p>
-      <div class="hero-cta" data-consult-actions data-primary-class="btn btn-light" data-secondary-class="btn btn-ghost">
+      <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전 통신사 요금 비교 · 원룸·사업장 인터넷</p>
+      <h1><span class="h1-l1">원룸·사업장</span><br><em>인터넷·TV 요금 비교<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
+      <p class="hero-sub">월 요금과 약정 기간 총비용을 비교하세요.</p>
+      <div class="hero-cta" data-consult-actions data-primary-class="btn hero-call-btn" data-secondary-class="btn hero-call-btn">
         <div class="hero-cta-main">
-          <a class="btn btn-light cta-call" href="tel:1833-8859" data-consult-call aria-label="1833-8859로 바로 전화걸기">
-            <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
-            <span data-consult-call-label>1833-8859 바로 전화걸기</span>
+          <a class="btn btn-solid hero-compare-btn" href="#quote" id="heroCompareBtn" aria-label="우리 건물 요금 비교하기 — 요금 계산기로 바로 이동">
+            <svg class="ic" aria-hidden="true"><use href="#i-compare"/></svg>
+            <span>우리 건물 요금 비교하기</span>
           </a>
-          <button type="button" class="btn btn-ghost cta-book" data-consult-open aria-label="원하는 시간 상담 예약">
-            <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
-            <span data-consult-open-label>원하는 시간 상담 예약</span>
-          </button>
         </div>
-        <a class="hero-calc-link" href="#quote">
-          요금 계산하기
-          <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <p class="hero-cta-note"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>연락처 없이 예상 요금을 확인할 수 있어요.</p>
+        <a class="btn hero-call-btn cta-call" href="tel:1833-8859" data-consult-call aria-label="1833-8859로 전화 상담">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span data-consult-call-label data-consult-short="1">전화 상담 1833-8859</span>
         </a>
       </div>
       <ul class="hero-facts">
@@ -8732,155 +8806,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         <li class="fact"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사은품·현금 지원</li>
       </ul>
     </div>
-    <!-- 2026-12-17 · 14초 홍보 영상 카드 — PC 히어로 오른쪽 칸으로 올려 좌우 비율을 맞춥니다 -->
-    <section class="promo-sec hero-promo" id="promo" aria-label="견적왕 14초 홍보 영상">
-      <div class="promo-in">
-        <div class="promo-copy">
-          <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 14초 안내</p>
-          <h2 class="promo-title">14초로 보는 견적왕</h2>
-        </div>
-        <div class="promo-frame">
-          <video id="promoVideo" loop src="./promo.mp4?v=202612122010" poster="./promo-poster.jpg?v=202612122010" autoplay muted playsinline controls preload="metadata" aria-label="견적왕 14초 홍보 영상"></video>
-        </div>
-        <div class="promo-actions">
-          <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
-          <a class="promo-cta" href="#quote">요금 계산하기</a>
-        </div>
-      </div>
-    </section>
   </div>
 </section>
-
-<!-- ===== KPI 신뢰 스트립 : 오로라 히어로와 본문을 잇는 글래스 카드 ===== -->
-<section class="trust-strip" aria-label="견적왕 안내 요약">
-  <div class="wrap">
-    <ul class="trust-card gold-card reveal" aria-label="견적왕 신뢰 배지">
-      <li class="trust-item gold-item">
-        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span>
-        <span class="trust-txt"><b>모든 통신사 요금 비교</b><span>5사 비교</span></span>
-      </li>
-      <li class="trust-item gold-item">
-        <span class="gold-medal shield" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
-        <span class="trust-txt"><b>사은품 통신사 직접 입금</b><span>구두약속 ZERO</span></span>
-      </li>
-      <li class="trust-item gold-item">
-        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>
-        <span class="trust-txt"><b>다회선·기업 전문 설계</b><span>원룸·모텔·병원·사무실</span></span>
-      </li>
-      <li class="trust-item gold-item">
-        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
-        <span class="trust-txt"><b>전국 설치 · 직통 상담</b><span>1833-8859</span></span>
-      </li>
-      <li class="trust-credit">
-        <span class="trust-credit-ic" aria-hidden="true"><svg class="ic"><use href="#i-award"/></svg></span>
-        <span class="trust-credit-txt">
-          <b>전국 다회선 1등 전문점</b>
-          <span>안심 개통</span>
-        </span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===== 2026-12-26 · 분야별 대표 안내 허브 3곳 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
-<section class="hub-strip-sec" aria-label="분야별 대표 안내">
-  <div class="wrap">
-    <nav class="hub-strip" aria-label="분야별 안내 허브">
-      <a href="./wonroom/"><span class="hs-tx"><b>원룸·다회선</b><small>원룸·모텔 단체인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-      <a href="./soho/"><span class="hs-tx"><b>매장·병원·소호</b><small>매장·상가·병원 인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-      <a href="./office/"><span class="hs-tx"><b>기업·랜공사</b><small>사무실·공장 오피스넷·구내 랜공사</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-    </nav>
-  </div>
-</section>
-
-<!-- ===== 2026-12-19 · 실시간 감지 퍼포먼스 패널 (고객 화면 전용) =====
-     지금 이 브라우저에서 실제로 확인한 값만 표시합니다. (가짜 수치 없음)
-     클릭·점검 내역 팝오버 없이 항상 표시만 합니다.
-     협력점·파트너·본사 작업 모드에서는 CSS(body.is-work-mode)로 숨겨집니다. -->
-<section class="ltm-sec" id="liveTrustMonitor" aria-label="실시간 보안·시스템 상태">
-  <div class="wrap">
-    <div class="ltm-bar" id="ltmBar">
-      <span class="ltm-grid" aria-hidden="true"></span>
-      <span class="ltm-beam" aria-hidden="true"></span>
-      <span class="ltm-wave" aria-hidden="true">
-        <svg viewBox="0 0 1200 34" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <linearGradient id="ltmWaveGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#10B981" stop-opacity="0"/>
-              <stop offset=".3" stop-color="#10B981" stop-opacity=".75"/>
-              <stop offset=".62" stop-color="#7FE3C0" stop-opacity=".9"/>
-              <stop offset=".85" stop-color="#FF5A2C" stop-opacity=".65"/>
-              <stop offset="1" stop-color="#FF5A2C" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M0 21 C 40 10, 80 10, 120 19 S 200 30, 240 20 S 320 8, 360 18 S 440 30, 480 21 S 560 12, 600 20 S 640 10, 680 19 S 760 30, 800 20 S 880 8, 920 18 S 1000 30, 1040 21 S 1120 12, 1200 20"/>
-          <path class="ltm-wave-2" d="M0 27 C 60 22, 120 30, 180 26 S 300 18, 360 25 S 480 32, 540 26 S 660 20, 720 27 S 840 32, 900 26 S 1020 18, 1080 25 S 1140 28, 1200 27"/>
-        </svg>
-      </span>
-      <div class="ltm-top">
-        <span class="ltm-live" aria-hidden="true">
-          <span class="ltm-sweep"></span>
-          <span class="ltm-ring ltm-r1"></span>
-          <span class="ltm-ring ltm-r2"></span>
-          <span class="ltm-core"></span>
-        </span>
-        <span class="ltm-title"><b>실시간 보안·시스템 정상 감시 중</b><em>지금 이 화면을 실시간으로 점검하고 있습니다</em></span>
-        <span class="ltm-telemetry" id="ltmTelemetry">
-          <span class="ltm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <b id="ltmChipErrTxt">실시간 0건 오류</b><span class="ltm-sep" aria-hidden="true">·</span><span class="ltm-on">가동중</span>
-        </span>
-      </div>
-      <div class="ltm-chips" role="group" aria-label="실시간 보안·시스템 상태 항목">
-        <span class="ltm-chip is-shield" id="ltmChipDef"><span class="ltm-ci" aria-hidden="true">🛡️</span><span class="ltm-ct">24H 보안·해킹 실시간 방어</span></span>
-        <span class="ltm-chip is-eng" id="ltmChipEng"><span class="ltm-ci" aria-hidden="true">⚡</span><span class="ltm-ct">실시간 견적 엔진 정상</span></span>
-        <span class="ltm-chip is-scan" id="ltmChipScan"><span class="ltm-ci" aria-hidden="true">🔍</span><span class="ltm-ct">오류 자동 감지 가동중</span></span>
-        <span class="ltm-chip is-sec" id="ltmChipSec"><span class="ltm-ci" aria-hidden="true">🔒</span><span class="ltm-ct">암호화 통신 보호</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 2026-12-13 · 고객 설치 선호 순위 (세로 기둥 차트 · 계산기 단가표 그대로) ===== -->
-<section class="section trend-sec" id="supportChartSection">
-  <div class="wrap">
-    <div class="pref-card reveal" id="prefCard">
-      <div class="sec-head pref-head">
-        <p class="sec-kicker">실시간 통계 · 30분 반영</p>
-        <h2 class="sec-title">실시간 고객 설치 선호도</h2>
-        <p class="sec-desc">
-          <b>12실·500M·3년</b> 기준, 지원금·선호도·개통 실적·시장 흐름을 30분마다 반영한 종합 순위입니다. 금액은 아래 계산기와 같은 단가표(VAT 포함) 기준입니다.
-        </p>
-      </div>
-      <button type="button" class="m-fold-btn" data-m-fold="prefFoldBody" aria-expanded="false" aria-controls="prefFoldBody"><span class="mfb-open">그래프 보기</span><span class="mfb-close" hidden>그래프 접기</span><i aria-hidden="true">▾</i></button>
-      <div class="m-fold-body" id="prefFoldBody">
-      <div class="pref-top">
-        <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
-        <span class="pref-note" id="prefAggNote">3사 비교 · VAT 별도·포함 표기 · 30분 집계</span>
-      </div>
-      <div class="pref-market-pill" id="prefMarketPill" role="note" aria-label="오늘의 시장 흐름">
-        <span class="pmp-tag">오늘의 시장 흐름</span>
-        <span class="pmp-text"><span id="prefMarketSummary">12월 3주 사은품 동결 구간 · 다회선 LG U+ 우위 · SK 소호 요금 최신화</span> <span class="pmp-at">· <span id="prefMarketAt">2026-12-20 09:38 기준</span></span></span>
-      </div>
-      <div class="pref-chart" id="prefChart">
-        <div class="pref-glow" aria-hidden="true"></div>
-        <svg class="pref-svg" id="prefSvg" role="img" aria-labelledby="prefSvgTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="prefSvgTitle">실시간 고객 설치 선호도 곡선 — 1위 LG U+ (지원금 1위), 2위 KT (지원금 2위), 3위 SK브로드밴드 (지원금 3위)</title>
-        </svg>
-        <p class="pref-chart-empty" id="prefChartEmpty" hidden>그래프를 잠시 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
-      </div>
-      <!-- 2026-12-17 · 그래프 아래 '통신사 요금 카드 3장' 목록은 사이트가 길어 보인다는 지시로 화면에서 뺐습니다.
-           곡선 그래프와 기준 표시는 그대로 두고, ※ 안내 문구만 남깁니다.
-           (같은 금액은 바로 아래 요금 계산기에서 같은 단가표로 계산됩니다) -->
-      <p class="pref-foot" id="prefFoot">
-        <span class="pref-foot-star">※ 지원금·선호도·개통 실적·시장 흐름을 30분마다 자동 반영합니다.</span>
-        <span class="pref-foot-sub">최근 6시간 흐름 · 항목 VAT 별도 · 합계 VAT 별도/포함 · 문의 1833-8859</span>
-      </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
 
 <!-- ===== quote ===== -->
 <section class="section soft" id="quote">
@@ -9127,7 +9054,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             </div>
 
             <div class="q-block">
-              <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준</span><span class="vat-chip">금액 VAT 별도</span></div>
+              <div class="q-label">인터넷 속도 <span class="hint">KT는 500M 기준 · 1G는 별도 확인</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="seg speed2" role="group" aria-label="인터넷 속도">
                 <button type="button" data-speed="500M" aria-pressed="true">500M</button>
                 <button type="button" data-speed="1G" aria-pressed="false">1G</button>
@@ -9135,7 +9062,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             </div>
 
             <div class="q-block">
-              <div class="q-label">약정 기간 <span class="hint">SK·KT는 3년 기준</span><span class="vat-chip">금액 VAT 별도</span></div>
+              <div class="q-label">약정 기간 <span class="hint">SK·KT는 3년 기준 · 5년은 별도 확인</span><span class="vat-chip">금액 VAT 별도</span></div>
               <div class="seg two" role="group" aria-label="약정 기간">
                 <button type="button" data-term="3" aria-pressed="true">3년 약정</button>
                 <button type="button" data-term="5" aria-pressed="false">5년 약정</button>
@@ -9185,33 +9112,40 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
                 <span id="multiExtraToggleOn" hidden>－ 스카이라이프 · 헬로비전 접기</span>
               </button>
             </div>
+            <!-- 2026-12-28 · 비교 요약표 (월 요금 · 약정개월 총액 · 별도 확인 · 지원금 안내) -->
+            <div id="multiSummary" class="multi-summary" aria-live="polite"></div>
             <p class="lg-lead-line" id="lgLeadLine"><b>주력 추천은 LG U+</b> — 설치비 무상(공사비 포함)에 지원금 조건이 가장 유리해 원룸·다회선에서 가장 많이 선택합니다. KT는 기업·안정성, SK는 보조 옵션으로 함께 비교합니다.</p>
             <p class="calc-note">
               약정 중 해지 시 위약금·할인 반환금이 청구됩니다. 3년 약정 기준 · 항목 <b>VAT 별도</b> · 합계 <b>VAT 별도·포함</b> · 설치비 1회성(VAT 포함).
             </p>
             <div class="calc-actions consult-actions" data-consult-actions>
-              <a class="btn btn-solid cta-call" href="tel:1833-8859" data-consult-call>
-                <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span data-consult-call-label>1833-8859 바로 전화걸기</span>
-              </a>
-              <button type="button" class="btn btn-outline cta-book" data-consult-open>
+              <button type="button" class="btn btn-solid cta-book" data-consult-open data-consult-keep-class="1">
                 <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-calendar"/></svg>
-                <span data-consult-open-label>원하는 시간 상담 예약</span>
+                <span data-consult-open-label>이 조건으로 상담 예약</span>
               </button>
-              <button type="button" class="btn btn-outline" data-copy="multi" data-staff-only="copy" hidden>
-                <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
-                이 견적 복사
-              </button>
-              <button type="button" class="btn btn-outline" id="reportLinkBtn" data-staff-only="copy" hidden>🔗 건물주 카톡용 1페이지 리포트</button>
-              <input type="text" id="reportBuilding" data-staff-only="copy" hidden placeholder="건물·현장 이름 (예: OO모텔)" style="flex:1 1 100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12.4px;font-weight:700">
-              <div class="copy-box" id="reportCopyBox" data-staff-only="copy" hidden>
-                <p class="copy-box-cap">이 링크를 카톡으로 보내면 건물주가 1페이지 리포트로 봅니다 · 길게 눌러 복사</p>
-                <p class="copy-box-text"></p>
-              </div>
-              <div class="copy-box" id="copyBoxMulti" hidden>
-                <p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p>
-                <p class="copy-box-text"></p>
-              </div>
+              <a class="btn btn-outline cta-call" href="tel:1833-8859" data-consult-call data-consult-keep-class="1">
+                <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
+                <span data-consult-call-label data-consult-short="1">전화 상담 1833-8859</span>
+              </a>
+              <details class="save-share" id="saveShareBox">
+                <summary>견적 저장·공유</summary>
+                <div class="ss-body">
+                  <button type="button" class="btn btn-outline" data-copy="multi">
+                    <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
+                    이 견적 복사
+                  </button>
+                  <button type="button" class="btn btn-outline" id="reportLinkBtn" data-staff-only="copy" hidden>🔗 건물주 카톡용 1페이지 리포트</button>
+                  <input type="text" id="reportBuilding" data-staff-only="copy" hidden placeholder="건물·현장 이름 (예: OO모텔)" style="flex:1 1 100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-family:inherit;font-size:12.4px;font-weight:700">
+                  <div class="copy-box" id="reportCopyBox" data-staff-only="copy" hidden>
+                    <p class="copy-box-cap">이 링크를 카톡으로 보내면 건물주가 1페이지 리포트로 봅니다 · 길게 눌러 복사</p>
+                    <p class="copy-box-text"></p>
+                  </div>
+                  <div class="copy-box" id="copyBoxMulti" hidden>
+                    <p class="copy-box-cap">아래 내용을 길게 눌러 복사하세요</p>
+                    <p class="copy-box-text"></p>
+                  </div>
+                </div>
+              </details>
             </div>
             <p class="consult-note" data-consult-note><span class="cdot" aria-hidden="true"></span><span data-consult-note-text>상담 가능 시간 <b>10:00~21:00</b></span></p>
             <p class="sr-only" aria-live="polite" id="liveMulti"></p>
@@ -9316,14 +9250,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
             <p class="res-label"><span>견적서 미리보기</span><span class="hint">3년 약정 · 항목 VAT 별도 · 합계 VAT 별도/포함</span></p>
             <div id="receiptBox"></div>
             <div class="calc-actions consult-actions" data-consult-actions>
-              <a class="btn btn-solid cta-call" href="tel:1833-8859" data-consult-call>
-                <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
-                <span data-consult-call-label>1833-8859 바로 전화걸기</span>
-              </a>
-              <button type="button" class="btn btn-outline cta-book" data-consult-open>
+              <button type="button" class="btn btn-solid cta-book" data-consult-open data-consult-keep-class="1">
                 <svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-calendar"/></svg>
-                <span data-consult-open-label>원하는 시간 상담 예약</span>
+                <span data-consult-open-label>이 조건으로 상담 예약</span>
               </button>
+              <a class="btn btn-outline cta-call" href="tel:1833-8859" data-consult-call data-consult-keep-class="1">
+                <svg class="ic" aria-hidden="true" style="width:18px;height:18px"><use href="#i-phone"/></svg>
+                <span data-consult-call-label data-consult-short="1">전화 상담 1833-8859</span>
+              </a>
               <button type="button" class="btn btn-outline" id="sohoQuotePdf" data-print-only="1" hidden>견적서 파일 출력(인쇄)</button>
               <button type="button" class="btn btn-outline" data-copy="soho" data-staff-only="copy" hidden>
                 <svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>
@@ -10625,6 +10559,156 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   </div>
 </section>
 
+<!-- ===== KPI 신뢰 스트립 : 오로라 히어로와 본문을 잇는 글래스 카드 ===== -->
+<section class="trust-strip" aria-label="견적왕 안내 요약">
+  <div class="wrap">
+    <ul class="trust-card gold-card reveal" aria-label="견적왕 신뢰 배지">
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-compare"/></svg></span>
+        <span class="trust-txt"><b>모든 통신사 요금 비교</b><span>5사 비교</span></span>
+      </li>
+      <li class="trust-item gold-item">
+        <span class="gold-medal shield" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <span class="trust-txt"><b>사은품 통신사 직접 입금</b><span>구두약속 ZERO</span></span>
+      </li>
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-building"/></svg></span>
+        <span class="trust-txt"><b>다회선·기업 전문 설계</b><span>원룸·모텔·병원·사무실</span></span>
+      </li>
+      <li class="trust-item gold-item">
+        <span class="gold-medal" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <span class="trust-txt"><b>전국 설치 · 직통 상담</b><span>1833-8859</span></span>
+      </li>
+      <li class="trust-credit">
+        <span class="trust-credit-ic" aria-hidden="true"><svg class="ic"><use href="#i-award"/></svg></span>
+        <span class="trust-credit-txt">
+          <b>통신 3사 요금 비교</b>
+          <span>설치비 포함 총액 기준</span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== 2026-12-26 · 분야별 대표 안내 허브 3곳 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
+<section class="hub-strip-sec" aria-label="분야별 대표 안내">
+  <div class="wrap">
+    <nav class="hub-strip" aria-label="분야별 안내 허브">
+      <a href="./wonroom/"><span class="hs-tx"><b>원룸·다회선</b><small>원룸·모텔 단체인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+      <a href="./soho/"><span class="hs-tx"><b>매장·병원·소호</b><small>매장·상가·병원 인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+      <a href="./office/"><span class="hs-tx"><b>기업·랜공사</b><small>사무실·공장 오피스넷·구내 랜공사</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== 2026-12-28 · 14초 홍보 영상 — 요금 비교표 아래로 이동 ===== -->
+<section class="promo-sec" id="promo" aria-label="견적왕 14초 홍보 영상">
+  <div class="wrap">
+    <div class="promo-in">
+        <div class="promo-copy">
+          <p class="promo-kicker"><span aria-hidden="true">✦</span>AI 홍보 영상 · 14초 안내</p>
+          <h2 class="promo-title">14초로 보는 견적왕</h2>
+        </div>
+        <div class="promo-frame">
+          <video id="promoVideo" loop src="./promo.mp4?v=202612122010" poster="./promo-poster.jpg?v=202612122010" autoplay muted playsinline controls preload="metadata" aria-label="견적왕 14초 홍보 영상"></video>
+        </div>
+        <div class="promo-actions">
+          <button type="button" class="promo-sound" id="promoSoundBtn" aria-pressed="false">🔊 소리 켜기</button>
+          <a class="promo-cta" href="#quote">요금 계산하기</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ===== 2026-12-13 · 고객 설치 선호 순위 (세로 기둥 차트 · 계산기 단가표 그대로) ===== -->
+<section class="section trend-sec" id="supportChartSection">
+  <div class="wrap">
+    <div class="pref-card reveal" id="prefCard">
+      <div class="sec-head pref-head">
+        <p class="sec-kicker">실시간 통계 · 30분 반영</p>
+        <h2 class="sec-title">실시간 고객 설치 선호도</h2>
+        <p class="sec-desc">
+          <b>12실·500M·3년</b> 기준, 최근 6시간 고객 견적 조회·상담 접수·개통 실적과 시장 흐름을 30분마다 반영한 고객 선호도입니다. 금액은 요금 계산기와 같은 단가표(VAT 포함) 기준입니다.
+        </p>
+      </div>
+      <button type="button" class="m-fold-btn" data-m-fold="prefFoldBody" aria-expanded="false" aria-controls="prefFoldBody"><span class="mfb-open">그래프 보기</span><span class="mfb-close" hidden>그래프 접기</span><i aria-hidden="true">▾</i></button>
+      <div class="m-fold-body" id="prefFoldBody">
+      <div class="pref-top">
+        <span class="pref-live"><i aria-hidden="true"></i>12실 · 500M · 3년 기준</span>
+        <span class="pref-note" id="prefAggNote">3사 비교 · VAT 별도·포함 표기 · 30분 집계</span>
+      </div>
+      <div class="pref-market-pill" id="prefMarketPill" role="note" aria-label="오늘의 시장 흐름">
+        <span class="pmp-tag">오늘의 시장 흐름</span>
+        <span class="pmp-text"><span id="prefMarketSummary">12월 3주 사은품 동결 구간 · 다회선 LG U+ 우위 · SK 소호 요금 최신화</span> <span class="pmp-at">· <span id="prefMarketAt">2026-12-20 09:38 기준</span></span></span>
+      </div>
+      <div class="pref-chart" id="prefChart">
+        <div class="pref-glow" aria-hidden="true"></div>
+        <svg class="pref-svg" id="prefSvg" role="img" aria-labelledby="prefSvgTitle" xmlns="http://www.w3.org/2000/svg">
+          <title id="prefSvgTitle">실시간 고객 설치 선호도 곡선</title>
+        </svg>
+        <p class="pref-chart-empty" id="prefChartEmpty" hidden>그래프를 잠시 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</p>
+      </div>
+      <!-- 2026-12-17 · 그래프 아래 '통신사 요금 카드 3장' 목록은 사이트가 길어 보인다는 지시로 화면에서 뺐습니다.
+           곡선 그래프와 기준 표시는 그대로 두고, ※ 안내 문구만 남깁니다.
+           (같은 금액은 바로 아래 요금 계산기에서 같은 단가표로 계산됩니다) -->
+      <p class="pref-foot" id="prefFoot">
+        <span class="pref-foot-star">※ 고객 견적 조회·상담 접수·개통 실적·시장 흐름을 30분마다 자동 반영합니다.</span>
+        <span class="pref-foot-sub">최근 6시간 흐름 · 항목 VAT 별도 · 합계 VAT 별도/포함 · 문의 1833-8859</span>
+      </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== 2026-12-19 · 실시간 감지 퍼포먼스 패널 (고객 화면 전용) =====
+     지금 이 브라우저에서 실제로 확인한 값만 표시합니다. (가짜 수치 없음)
+     클릭·점검 내역 팝오버 없이 항상 표시만 합니다.
+     협력점·파트너·본사 작업 모드에서는 CSS(body.is-work-mode)로 숨겨집니다. -->
+<section class="ltm-sec" id="liveTrustMonitor" aria-label="실시간 보안·시스템 상태">
+  <div class="wrap">
+    <div class="ltm-bar" id="ltmBar">
+      <span class="ltm-grid" aria-hidden="true"></span>
+      <span class="ltm-beam" aria-hidden="true"></span>
+      <span class="ltm-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 34" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="ltmWaveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#10B981" stop-opacity="0"/>
+              <stop offset=".3" stop-color="#10B981" stop-opacity=".75"/>
+              <stop offset=".62" stop-color="#7FE3C0" stop-opacity=".9"/>
+              <stop offset=".85" stop-color="#FF5A2C" stop-opacity=".65"/>
+              <stop offset="1" stop-color="#FF5A2C" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 21 C 40 10, 80 10, 120 19 S 200 30, 240 20 S 320 8, 360 18 S 440 30, 480 21 S 560 12, 600 20 S 640 10, 680 19 S 760 30, 800 20 S 880 8, 920 18 S 1000 30, 1040 21 S 1120 12, 1200 20"/>
+          <path class="ltm-wave-2" d="M0 27 C 60 22, 120 30, 180 26 S 300 18, 360 25 S 480 32, 540 26 S 660 20, 720 27 S 840 32, 900 26 S 1020 18, 1080 25 S 1140 28, 1200 27"/>
+        </svg>
+      </span>
+      <div class="ltm-top">
+        <span class="ltm-live" aria-hidden="true">
+          <span class="ltm-sweep"></span>
+          <span class="ltm-ring ltm-r1"></span>
+          <span class="ltm-ring ltm-r2"></span>
+          <span class="ltm-core"></span>
+        </span>
+        <span class="ltm-title"><b>실시간 보안·시스템 정상 감시 중</b><em>지금 이 화면을 실시간으로 점검하고 있습니다</em></span>
+        <span class="ltm-telemetry" id="ltmTelemetry">
+          <span class="ltm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <b id="ltmChipErrTxt">실시간 0건 오류</b><span class="ltm-sep" aria-hidden="true">·</span><span class="ltm-on">가동중</span>
+        </span>
+      </div>
+      <div class="ltm-chips" role="group" aria-label="실시간 보안·시스템 상태 항목">
+        <span class="ltm-chip is-shield" id="ltmChipDef"><span class="ltm-ci" aria-hidden="true">🛡️</span><span class="ltm-ct">24H 보안·해킹 실시간 방어</span></span>
+        <span class="ltm-chip is-eng" id="ltmChipEng"><span class="ltm-ci" aria-hidden="true">⚡</span><span class="ltm-ct">실시간 견적 엔진 정상</span></span>
+        <span class="ltm-chip is-scan" id="ltmChipScan"><span class="ltm-ci" aria-hidden="true">🔍</span><span class="ltm-ct">오류 자동 감지 가동중</span></span>
+        <span class="ltm-chip is-sec" id="ltmChipSec"><span class="ltm-ci" aria-hidden="true">🔒</span><span class="ltm-ct">암호화 통신 보호</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 필수 구비서류 가이드 (고객 전용 · 다운로드 없음) ===== -->
 <!-- ===== 협력점 모집 · 회원가입 (공개 고객 화면 전용 · 내부 수수료·정산 정보 없음) ===== -->
 <section class="partner-join" id="partnerJoin" aria-label="협력점 모집" hidden>
@@ -10645,6 +10729,17 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   </div>
 </section>
 
+
+<!-- ===== 가입 전 안내 묶음 (진행 절차 · 구비서류 · FAQ) ===== -->
+<section class="section tight before-join-head" id="beforeJoin" aria-label="가입 전 안내">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:0">
+      <p class="sec-kicker">가입 전 안내</p>
+      <h2 class="sec-title">가입 전에 확인하세요</h2>
+      <p class="sec-desc">진행 절차 · 필수 구비서류 · 자주 묻는 질문을 한곳에 모았습니다.</p>
+    </div>
+  </div>
+</section>
 
 <!-- ===== process ===== -->
 <section class="section" id="process">
@@ -10761,7 +10856,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       <button type="button" class="btn btn-ghost" id="refOpen">고객 소개하고 정산받기</button>
     </div>
     <div class="contact-meta">
-      <span class="cm-rank">전국 다회선·기업 인터넷 No.1 전문점</span>
+      <span class="cm-rank">전 통신사 요금 비교</span>
       <span>전국 설치</span>
       <span>전 통신사 비교</span>
       <span>무료 맞춤 견적</span>
@@ -14098,12 +14193,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var ask = box.querySelector("[data-consult-open]");
       if (call) {
         call.setAttribute("href", phoneHref());
-        call.className = (open ? P : S) + " cta-call";
+        /* 2026-12-28 · 계산 결과의 [이 조건으로 상담 예약](주) · [전화 상담](보조) 위계는 시간대와 무관하게 유지 */
+        if (call.getAttribute("data-consult-keep-class") !== "1") call.className = (open ? P : S) + " cta-call";
         call.hidden = false;
       }
-      if (callLabel) callLabel.textContent = phone + " 바로 전화걸기";
+      if (callLabel) callLabel.textContent = (callLabel.getAttribute && callLabel.getAttribute("data-consult-short") === "1")
+        ? ("전화 상담 " + phone) : (phone + " 바로 전화걸기");
       if (ask) {
-        ask.className = (open ? S : P) + " cta-book";
+        if (ask.getAttribute("data-consult-keep-class") !== "1") ask.className = (open ? S : P) + " cta-book";
         /* 2026.12.14 · 라벨은 고정 — [바로 전화걸기]와 역할이 섞이지 않도록 */
         ask.hidden = false;
       }
@@ -14128,8 +14225,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var qty = Math.max(1, num(SOHO.cctvQty || 4));
       return "[CCTV·보안 업체 이관 상담] " + bLabel + " · 카메라 " + qty + "대";
     }
+    if (consultMultiCompareActive()) return consultCompareText();
     q = q || leadQuote();
     var lines = [];
+    if (q && q.condCheck) {
+      lines.push((q.name ? q.name + " · " : "") + "별도 확인 상담");
+      if (q.detail) lines.push(q.detail);
+      if (q.condNote) lines.push(q.condNote);
+      return lines.filter(Boolean).join(" · ");
+    }
     lines.push(q.detail || "");
     if (q.kind === "renew") lines.push(q.name + " 재약정 · 별도 문의");
     else if (num(q.monthly) > 0) lines.push(q.name + " 월 합계 (VAT 별도) " + won(q.supply != null ? q.supply : vatExclOf(q.monthly)) + " / 월 합계 (VAT 포함) " + won(num(q.monthly)));
@@ -14149,7 +14253,14 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         '<p class="cq-price"><b>' + esc(bLabel) + '</b><span>카메라 ' + qty + '대</span></p>' +
         '<p class="cq-sub">선택하신 보안 업체로 이관되어 전문 담당자가 직접 연락드립니다.</p>';
     }
+    if (consultMultiCompareActive()) return consultCompareHtml();
     q = q || leadQuote();
+    if (q && q.condCheck) {
+      return '<p class="cq-cap">내가 짠 견적 요약</p>' +
+        '<p class="cq-main">' + (q.name ? esc(q.name) + " · " : "") + '별도 확인 상담</p>' +
+        '<p class="cq-price"><b>별도 확인</b><span>' + esc(q.condNote || "") + '</span></p>' +
+        (q.detail ? '<p class="cq-sub">' + esc(q.detail) + '</p>' : "");
+    }
     var priceHtml = '<p class="cq-price"><b>요금 상담 후 안내</b></p>';
     if (q.kind === "renew") priceHtml = '<p class="cq-price"><b>재약정</b><span>요금·지원금 별도 상담</span></p>';
     else if (num(q.monthly) > 0) {
@@ -14300,7 +14411,70 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     return "";
   }
 
+  /* 2026-12-28 · 예약창 요약 — 전체 비교(3사 비교) 상태에서는 '3사 비교 상담'을,
+     특정 통신사 카드에서 들어온 경우에만 그 통신사를 표시합니다. */
+  var CONSULT_PICK = "";
+  function consultPickKeyOf(src) {
+    var n = (src && src.nodeType === 1) ? src : null;
+    if (!n) return "";
+    var k = n.getAttribute("data-quote-key") || n.getAttribute("data-rs-consult") || "";
+    return /^(lg|kt|sk|sky|hello)$/.test(k) ? k : "";
+  }
+  function consultInMultiPane() { return !!($("paneMulti") && !$("paneMulti").hidden); }
+  function consultMultiCompareActive() {
+    if (CONSULT_TOPIC === "cctv" || !consultInMultiPane()) return false;
+    if (MULTI.contract === "renew") return false;
+    if (CONSULT_PICK) return false;
+    return MULTI_CARRIER === "all";
+  }
+  function consultCompareRows() {
+    var all = [];
+    try { all = calcMultiFull(); } catch (e) { all = []; }
+    var main = all.filter(function (r) { return r && (r.key === "lg" || r.key === "kt" || r.key === "sk"); });
+    return {
+      main: main,
+      ok: main.filter(function (r) { return r.condOk !== false && !r.blocked; }),
+      chk: main.filter(function (r) { return r.condOk === false; })
+    };
+  }
+  function consultCompareCondText() {
+    return TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · TV " + (GRADE_LABEL[MULTI.grade] || "포함") + " · " + MULTI.term + "년 약정";
+  }
+  function consultCompareText() {
+    var c = consultCompareRows();
+    var priceBits = c.ok.map(function (r) { return r.name + " 월 " + won(r.monthly) + " (VAT 포함)"; });
+    var chkBits = c.chk.map(function (r) { return r.name + " 별도 확인(" + r.condNote + ")"; });
+    return "3사 비교 상담 · " + consultCompareCondText() +
+      (priceBits.length ? " · " + priceBits.join(" / ") : "") +
+      (chkBits.length ? " · " + chkBits.join(" / ") : "");
+  }
+  function consultCompareHtml() {
+    var c = consultCompareRows();
+    var range = "";
+    if (c.ok.length > 1) {
+      var ms = c.ok.map(function (r) { return num(r.monthly); });
+      range = "월 " + fmt(Math.min.apply(null, ms)) + "원~" + fmt(Math.max.apply(null, ms)) + "원";
+    } else if (c.ok.length === 1) {
+      range = "월 " + fmt(c.ok[0].monthly) + "원";
+    }
+    var sub = consultCompareCondText() +
+      (c.ok.length ? " · " + c.ok.map(function (r) { return r.name; }).join(" · ") : "") +
+      (c.chk.length ? " · " + c.chk.map(function (r) { return r.name; }).join(" · ") + " 별도 확인" : "");
+    return '<p class="cq-cap">내가 짠 견적 요약</p>' +
+      '<p class="cq-main">3사 비교 상담</p>' +
+      '<p class="cq-price"><b>' + esc(range || "3사 월 요금 비교") + '</b><span>VAT 포함</span></p>' +
+      '<p class="cq-sub">' + esc(sub) + '</p>';
+  }
+
   function openConsult(src) {
+    var pickKey = consultPickKeyOf(src);
+    if (consultInMultiPane()) {
+      if (pickKey) { CONSULT_PICK = pickKey; try { LEAD_CARRIER = pickKey; } catch (ePick) {} }
+      else if (MULTI_CARRIER !== "all") {
+        CONSULT_PICK = (MULTI_CARRIER === "lg" || MULTI_CARRIER === "kt" || MULTI_CARRIER === "sk") ? MULTI_CARRIER : "";
+        if (CONSULT_PICK) { try { LEAD_CARRIER = CONSULT_PICK; } catch (ePick2) {} }
+      } else CONSULT_PICK = "";
+    } else CONSULT_PICK = "";
     setConsultTopic(autoConsultTopic(consultSourceKey(src)));
     if ($("consultQuote")) $("consultQuote").innerHTML = isConsult3D() ? consult3DHtml(consultNoteText()) : consultSummaryHtml();
     if ($("consultForm")) $("consultForm").hidden = false;
@@ -14337,6 +14511,11 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var q = leadQuote();
     /* 3D 미리보기 상담은 계산기 기본값을 싣지 않습니다 — 담은 구성만 그대로 전달 */
     if (isConsult3D()) q = { name: "", detail: noteExtra, monthly: 0, install: null, rooms: 0, term: 3, kind: "" };
+    /* 2026-12-28 · 전체 비교(3사 비교) 상태의 공통 상담 예약은 특정 통신사가 아닌 '3사 비교 상담'으로 접수 */
+    if (!isConsult3D() && consultMultiCompareActive()) {
+      q = { key: "all", name: "3사 비교 상담", monthly: 0, supply: 0, install: null, rooms: MULTI.n, term: MULTI.term, kind: "", condCheck: true, condNote: "3사 비교 상담",
+        detail: TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · " + MULTI.term + "년 약정 (3사 비교)" };
+    }
     var open = isConsultOpen();
     var summary = consultSummaryText(q);
     var topic = consultTopicInfo();
@@ -19358,6 +19537,41 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     });
   }
 
+  /* 2026-12-28 · 결과 조건(속도·약정) 일치 여부 — 조건이 다른 통신사/상품은 '별도 확인'으로 분리하고 비교·순위에서 제외합니다.
+     · 요금표에 있는 조건만 숫자로 보여 줍니다 (KT 1G · SK/KT 5년 등은 요금표에 없어 별도 확인). */
+  function multiCondCheck(r) {
+    var t = Number(MULTI.term) === 5 ? 5 : 3;
+    var sp = MULTI.speed === "1G" ? "1G" : "500M";
+    var k = r && r.key;
+    if (k === "lg") {
+      if (r.lgBiz) {
+        if (sp !== "500M") return { ok: false, note: "LG 기업 다회선은 500M 기준 요금표 · 1G는 별도 확인" };
+        if (t !== 3) return { ok: false, note: "LG 기업 다회선은 3년 약정 기준 · 5년은 별도 확인" };
+      }
+      return { ok: true, note: "" };
+    }
+    if (k === "sk") {
+      if (t !== 3) return { ok: false, note: "SK 다회선은 3년 약정 요금표만 있어 5년은 별도 확인" };
+      return { ok: true, note: "" };
+    }
+    if (k === "kt") {
+      if (sp !== "500M") return { ok: false, note: "KT 다회선은 500M 기준 요금표만 있어 1G는 별도 확인" };
+      if (t !== 3) return { ok: false, note: "KT 다회선은 3년 약정 요금표만 있어 5년은 별도 확인" };
+      return { ok: true, note: "" };
+    }
+    if (k === "sky") {
+      if (sp !== "500M") return { ok: false, note: "KT스카이라이프는 500M 기준 · 1G는 별도 확인" };
+      if (t !== 3) return { ok: false, note: "KT스카이라이프는 3년 약정 기준 · 5년은 별도 확인" };
+      return { ok: true, note: "" };
+    }
+    if (k === "hello") {
+      if (sp !== "1G") return { ok: false, note: "LG헬로비전은 1G 기준 상품 · " + sp + "는 별도 확인" };
+      if (t !== 3) return { ok: false, note: "LG헬로비전은 3년·4년 동일 단가 · 5년은 별도 확인" };
+      return { ok: true, note: "" };
+    }
+    return { ok: true, note: "" };
+  }
+
   function calcMultiFull() {
     MULTI.speed = multiSpeedNorm(MULTI.speed);
     var n = MULTI.n;
@@ -19385,8 +19599,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         lgBizNote(),
         "기업 단체형 TV (IPTV 219ch 단일) · L2 층장비 " + fmt(num(B.l2 != null ? B.l2 : 5000)) + "원/대 (인터넷 회선 2개당 1대 · 24포트) · 4K 셋탑 " + fmt(num(B.stb4k != null ? B.stb4k : 2000)) + "원/실 (VAT 별도)"
       ];
-      if (MULTI.speed !== "500M") lgNotes.push("선택 속도와 무관하게 500M 기준으로 산정");
-      if (Number(t) !== 3) lgNotes.push("기업 다회선은 3년 약정 기준");
+      if (MULTI.speed !== "500M") lgNotes.push("LG 기업 다회선은 500M 기준 요금표 · 1G는 별도 확인");
+      if (Number(t) !== 3) lgNotes.push("LG 기업 다회선은 3년 약정 기준 · 5년은 별도 확인");
     } else {
       var lgPair = C.lg.tv[MULTI.grade][t];
       var lgStb = num(C.lg.stb) * n;
@@ -19420,7 +19634,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var skBlocked = (MULTI.type === "rent" && n >= 20);
     var skCheck = (MULTI.type === "rent" && n === 19);
     var skNotes = ["3년(36개월) 약정 · 공유기 포함"];
-    if (MULTI.speed !== "500M") skNotes.push("SK 다회선은 500M 단일 단가로 산정");
+    if (MULTI.speed !== "500M") skNotes.push("SK 다회선 1G는 500M과 같은 단가 기준");
+    if (Number(t) !== 3) skNotes.push("SK 다회선은 3년 약정 요금표만 있어 5년은 별도 확인");
     skNotes.push("TV " + fmt(num(skPair[0])) + "원/실 (VAT 별도) · 최초 TV 추가금 " + fmt(num(C.sk.tvAddFlat)) + "원 사업장 월 1회 (VAT 별도)");
     skNotes.push("설치비 17,600원/실 (1회성 · VAT 포함)");
     skNotes.push(MULTI.skStb === "uhd4" ? "셋탑 Smart 3 · OTT 가능 · 실당 +" + fmt(num(C.sk.stb4)) + "원" : "셋탑 UHD · OTT 불가 · 유튜브 가능 · 추가금 없음");
@@ -19448,7 +19663,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       num(kt.wifi) * n;
     var ktNotes = ["500M·지니TV Biz 라이트·지니TV 셋톱박스 UHD 기준 · 3년 약정",
       bulk ? "20실 이상 공동청약 10% 할인 반영" : "20실 이상이면 추가 TV·셋탑 10% 할인"];
-    if (MULTI.speed !== "500M") ktNotes.push("선택 속도와 무관하게 500M 기준");
+    if (MULTI.speed !== "500M") ktNotes.push("KT 다회선은 500M 기준 요금표만 있어 1G는 별도 확인");
+    if (Number(t) !== 3) ktNotes.push("KT 다회선은 3년 약정 요금표만 있어 5년은 별도 확인");
     ktNotes.push("Wi-Fi 실당 " + fmt(num(kt.wifi)) + "원 (VAT 별도)");
     if (MULTI.grade !== "basic") ktNotes.push("TV는 라이트 기준");
     res.push({
@@ -19467,6 +19683,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var skyCfg = C.sky || DEFAULTS.multi.sky;
     var skyInstall = skyCfg.install || {};
     var skySupply = num(skyCfg.inet) * L + num(skyCfg.tv) * n;
+    var skyNotes = [
+        "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +" + fmt(num(skyCfg.giWifi != null ? skyCfg.giWifi : 2000)) + "원/대 · VAT 별도)",
+        "설치비 인터넷 기본 " + fmt(num(skyInstall.base)) + "원 + 인터넷 추가 " + fmt(num(skyInstall.inet)) + "원/회선 + TV " + fmt(num(skyInstall.tv)) + "원/대 (1회성 · VAT 포함)",
+        "KT 회선 기반 · Sky All 안드로이드 TV 기준"
+      ];
+    if (MULTI.speed !== "500M") skyNotes.push("KT스카이라이프는 500M 기준 · 1G는 별도 확인");
+    if (Number(t) !== 3) skyNotes.push("KT스카이라이프는 3년 약정 기준 · 5년은 별도 확인");
     res.push({
       key: "sky",
       name: "KT스카이라이프",
@@ -19475,11 +19698,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       install: num(skyInstall.base) + L * num(skyInstall.inet) + n * num(skyInstall.tv),
       lines: L,
       parts: "인터넷 " + L + "회선 · Sky All 안드로이드 TV " + n + "대 · 공유기 포함",
-      notes: [
-        "3년 약정 · 공유기 포함 (기가WiFi 선택 시 +" + fmt(num(skyCfg.giWifi != null ? skyCfg.giWifi : 2000)) + "원/대 · VAT 별도)",
-        "설치비 인터넷 기본 " + fmt(num(skyInstall.base)) + "원 + 인터넷 추가 " + fmt(num(skyInstall.inet)) + "원/회선 + TV " + fmt(num(skyInstall.tv)) + "원/대 (1회성 · VAT 포함)",
-        "KT 회선 기반 · Sky All 안드로이드 TV 기준"
-      ]
+      notes: skyNotes
     });
 
     /* ---- LG헬로비전 (케이블 · 3년·4년 동일 단가 · 6실당 1회선) ---- */
@@ -19488,6 +19707,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var hlL = Math.ceil(n / hlPer);
     var hlInet = num(hlCfg.inet);
     var hlSupply = hlInet * hlL + num(hlCfg.tv) * n;
+    var hlNotes = [
+        "3년·4년 동일 단가 · 설치비 무료",
+        "설치 가능 권역 확인 필요 (전국 설치 불가)",
+        "유료 기가AP 선택 시 +" + fmt(num(hlCfg.giAp != null ? hlCfg.giAp : 2000)) + "원/대 (VAT 별도)"
+      ];
+    if (MULTI.speed !== "1G") hlNotes.push("LG헬로비전은 1G 기준 상품 · " + MULTI.speed + "는 별도 확인");
+    if (Number(t) !== 3) hlNotes.push("LG헬로비전은 3년·4년 동일 단가 · 5년은 별도 확인");
     res.push({
       key: "hello",
       name: "LG헬로비전",
@@ -19496,14 +19722,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       install: num(hlCfg.install),
       lines: hlL,
       parts: "인터넷 1G " + hlL + "회선 (6실당 1회선) · 케이블TV " + n + "대 · 무상 AP",
-      notes: [
-        "3년·4년 동일 단가 · 설치비 무료",
-        "설치 가능 권역 확인 필요 (전국 설치 불가)",
-        "유료 기가AP 선택 시 +" + fmt(num(hlCfg.giAp != null ? hlCfg.giAp : 2000)) + "원/대 (VAT 별도)"
-      ]
+      notes: hlNotes
     });
 
     res.forEach(function (r) { r.perRoom = Math.round(r.monthly / n); r.perRoomExcl = Math.round(r.supply / n); });
+    /* 2026-12-28 · 조건(속도·약정)이 요금표와 다른 통신사는 condOk=false → 별도 확인 · 순위 제외 */
+    res.forEach(function (r) { var cc = multiCondCheck(r); r.condOk = cc.ok; r.condNote = cc.note || ""; });
     return res;
   }
 
@@ -19526,7 +19750,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     MULTI.skStb = opts.skStb || "";
     MULTI.contract = "new";
     var out = calcMultiFull().map(function (r) {
-      return { key: r.key, name: r.name, supply: r.supply, monthly: r.monthly, install: r.install, perRoom: r.perRoom, perRoomExcl: r.perRoomExcl, blocked: !!r.blocked, check: !!r.check, parts: r.parts, notes: r.notes };
+      return { key: r.key, name: r.name, supply: r.supply, monthly: r.monthly, install: r.install, perRoom: r.perRoom, perRoomExcl: r.perRoomExcl, blocked: !!r.blocked, check: !!r.check, condOk: r.condOk !== false, condNote: r.condNote || "", parts: r.parts, notes: r.notes };
     });
     MULTI.type = prev.type; MULTI.n = prev.n; MULTI.speed = prev.speed; MULTI.term = prev.term;
     MULTI.grade = prev.grade; MULTI.skStb = prev.skStb; MULTI.contract = prev.contract;
@@ -19554,20 +19778,27 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         var dOpen = !!MULTI_DETAIL[r.key];
         var inst = (r.install === 0) ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)";
         var xScratch = multiScratchHtml(r.key, r);
+        var condFail = (r.condOk === false);
         var xInfo = '<div class="x-top"><b>' + esc(r.name) + "</b>" +
             (r.key === "hello" ? '<em class="x-flag">권역 확인 필요</em>' : "") + "</div>" +
-          '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
-          '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>" +
-          '<p class="res-sum">' +
-            '<span class="rs-item"><em>설치비</em><b>' + esc(inst) + "</b></span>" +
-            '<span class="rs-item"><em>사은품·지원금</em><b>상담 확인</b></span>' +
-          "</p>";
-        return '<article class="xcard' + (xScratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-extra="' + r.key + '">' +
+          (condFail
+            ? '<p class="x-price x-condfail"><b>별도 확인</b><span>' + esc(r.condNote || "조건이 달라 상담 시 안내합니다") + "</span></p>"
+            : '<p class="x-price"><b>' + fmt(r.monthly) + '</b><span>원 / 월 · VAT 포함</span></p>' +
+              '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>" +
+              '<p class="res-sum">' +
+                '<span class="rs-item"><em>설치비</em><b>' + esc(inst) + "</b></span>" +
+                '<span class="rs-item"><em>사은품·지원금</em><b>상담 확인</b></span>' +
+              "</p>") +
+          '<p class="res-cond">' + (condFail
+            ? '<span class="rc-chip warn">조건 다름</span>'
+            : '<span class="rc-chip">' + esc(MULTI.speed) + '</span><span class="rc-chip">' + esc(MULTI.term) + '년 약정</span>') + "</p>";
+        return '<article class="xcard' + (condFail ? " is-condfail" : "") + (xScratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-extra="' + r.key + '">' +
           (xScratch ? '<div class="res-main"><div class="res-info">' + xInfo + '</div>' + xScratch + '</div>' : xInfo) +
-          '<div class="res-actions">' + (xScratch ? "" : quoteCtaHtml("card", r.key)) + '<a class="x-call" href="tel:18338859">1833-8859 상담</a>' + resDetailToggleHtml(r.key, "xDetail-" + r.key, dOpen) + "</div>" +
+          '<div class="res-actions">' + (xScratch ? "" : quoteCtaHtml("card", r.key, (condFail && !canPrintQuote()) ? "별도 확인 상담 예약" : "")) + '<a class="x-call" href="tel:18338859">1833-8859 상담</a>' + resDetailToggleHtml(r.key, "xDetail-" + r.key, dOpen) + "</div>" +
           '<div class="res-detail" id="xDetail-' + esc(r.key) + '"' + (dOpen ? "" : " hidden") + ">" +
             '<p class="res-sub">객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원</p>" +
-            '<dl class="x-rows"><div><dt>회선 구성</dt><dd>' + esc(r.parts) + "</dd></div>" +
+            '<dl class="x-rows"><div><dt>속도·약정</dt><dd>' + (condFail ? ("별도 확인 · " + esc(r.condNote || "")) : (esc(MULTI.speed) + " · " + esc(MULTI.term) + "년 약정")) + "</dd></div>" +
+              "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
               "<div><dt>설치비</dt><dd>" + (r.install === 0 ? "무료" : "1회성 " + won(r.install) + " (VAT 포함)") + "</dd></div>" +
               (dcsInfo().on ? '<div><dt>교환기(DCS)</dt><dd>일시불 ' + fmt(dcsInfo().supply) + '원 (VAT 별도) · VAT 포함 ' + fmt(dcsInfo().vat) + '원</dd></div>' : "") + "</dl>" +
             '<p class="x-note">' + esc(r.notes.join(" · ")) + "</p>" +
@@ -19864,7 +20095,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       return '<button type="button" class="res-quote-btn" data-quote-btn="' + esc(kind) + '" data-quote-key="' + esc(key || "") + '">' + esc(label || "견적서 파일 출력(인쇄)") + "</button>";
     }
     return '<button type="button" class="res-quote-btn res-quote-consult" data-quote-cta="' + esc(kind) + '" data-quote-key="' + esc(key || "") + '">' +
-      '<svg class="ic" aria-hidden="true" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px"><use href="#i-calendar"/></svg>이 견적으로 상담 예약</button>';
+      '<svg class="ic" aria-hidden="true" style="width:13px;height:13px;margin-right:3px;vertical-align:-2px"><use href="#i-calendar"/></svg>' + esc(label || "이 견적으로 상담 예약") + '</button>';
   }
 
   function renewCardHtml(r) {
@@ -19964,6 +20195,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
   function multiResSummaryHtml(r) {
     if (r.blocked) return "";
+    if (r.condOk === false) return "";
     /* 2026-12-19 · 사은품·지원금 상세 버튼
        · 고객: 버튼 없이 '상담 시 개별 안내'
        · 협력점(sales): 바로 아래 [🔒 협력점용 지원금 참고] 패널로 일원화 — 버튼·줄 자체를 뺍니다 (중복·혼동 제거)
@@ -20002,6 +20234,46 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         if (card && card.nodeType === 1) card.classList.toggle("is-open", open);
       });
     });
+  }
+
+  /* ============================================================
+     2026-12-28 · 3사 비교 요약표 — 월 요금 · 약정개월 총액(월 요금 × 개월 + 설치비)
+     · 조건이 다른 통신사(별도 확인)는 총액 정렬·비교에서 빼고 따로 표시합니다.
+     · 지원금은 가입 조건 확인 후 상담 시 안내합니다.
+     ============================================================ */
+  function multiTotalMonths() { return (Number(MULTI.term) === 5 ? 5 : 3) * 12; }
+  function multiTotalOf(r) { return Math.round(num(r.monthly) * multiTotalMonths() + num(r.install)); }
+  function multiCondLineText() {
+    return TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · TV " + (GRADE_LABEL[MULTI.grade] || "포함") + " · " + MULTI.term + "년 약정";
+  }
+  function renderMultiSummary(resAll) {
+    var host = $("multiSummary");
+    if (!host) return;
+    if (MULTI.contract === "renew") { host.hidden = true; host.innerHTML = ""; return; }
+    var all3 = (resAll || []).filter(function (r) { return r && (r.key === "lg" || r.key === "kt" || r.key === "sk"); });
+    var shown = (MULTI_CARRIER === "all") ? all3 : all3.filter(function (r) { return r.key === MULTI_CARRIER; });
+    if (!shown.length) { host.hidden = true; host.innerHTML = ""; return; }
+    var months = multiTotalMonths();
+    /* 조건이 맞는 통신사만 총액 오름차순으로 비교 · 조건이 다른 상품(별도 확인)은 아래 줄로 분리 */
+    var okRows = shown.filter(function (r) { return r.condOk !== false && !r.blocked; });
+    var chkRows = shown.filter(function (r) { return r.condOk === false || r.blocked; });
+    var sorted = okRows.slice().sort(function (a, b) { return multiTotalOf(a) - multiTotalOf(b); });
+    var title = (MULTI_CARRIER === "all") ? "우리 건물 3사 비교" : (shown[0].name + " 요금");
+    var rowsHtml = sorted.map(function (r) {
+      return '<tr data-ms="' + esc(r.key) + '"><th scope="row">' + esc(r.name) + '</th><td>' + fmt(r.monthly) + '원</td><td>' + fmt(multiTotalOf(r)) + '원</td></tr>';
+    }).join("");
+    var chkHtml = chkRows.map(function (r) {
+      return '<tr class="ms-check" data-ms="' + esc(r.key) + '"><th scope="row">' + esc(r.name) + '</th><td colspan="2"><b>별도 확인</b>' +
+        esc(r.blocked ? "원룸 20실↑ 가입 불가 (숙박·고시원은 가능)" : (r.condNote || "조건이 달라 상담 시 안내합니다")) + '</td></tr>';
+    }).join("");
+    host.innerHTML = '<div class="ms-head"><b>' + esc(title) + '</b><span>' + esc(multiCondLineText()) + '</span></div>' +
+      '<table class="ms-table" aria-label="통신사별 월 요금과 ' + months + '개월 총액 비교">' +
+        '<thead><tr><th scope="col">통신사</th><th scope="col">월 요금 (VAT 포함)</th><th scope="col">' + months + '개월 총액</th></tr></thead>' +
+        '<tbody>' + rowsHtml + chkHtml + '</tbody>' +
+      '</table>' +
+      '<p class="ms-note">부가세 포함 · 총액 = 월 요금 × ' + months + ' + 설치비</p>' +
+      '<p class="ms-note ms-support">지원금은 가입 조건 확인 후 상담 시 안내합니다.</p>';
+    host.hidden = false;
   }
 
   /* ============================================================
@@ -20056,8 +20328,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   function scratchCondText() {
     return Math.max(1, Math.round(num(MULTI.n))) + "실 · " + multiSpeedNorm(MULTI.speed) + " 기준";
   }
+  /* 2026-12-28 · 고객 화면 복권 스크래치 연출 숨김 — 본사·관리자 내부 기능·데이터(scratchMaskWon·본사 토글 등)는 그대로 둡니다 */
+  var CUSTOMER_SCRATCH_ON = false;
   function multiScratchHtml(key, r) {
-    if (MODE !== "customer" || !r || r.blocked) return "";
+    if (!CUSTOMER_SCRATCH_ON || MODE !== "customer" || !r || r.blocked || r.condOk === false) return "";
     var masked = scratchMaskWon(customerSupportAmount(key, r));
     var rooms = Math.max(1, Math.round(num(MULTI.n)));
     return '<div class="res-scratch" data-rs-card="' + esc(key) + '">' +
@@ -20279,25 +20553,33 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var bKey = brandKeyOfName(r.name);
       var dOpen = !!MULTI_DETAIL[r.key];
       /* 2026-12-19 · 고객 모드: 지원금 스크래치 복권을 카드 오른쪽(모바일은 요금·상품명 아래)에 두고,
-         카드 아래 큰 에메랄드 상담 줄은 뺍니다(상세 요금 내역 보기만). 협력점·파트너·본사는 기존 그대로. */
+         카드 아래 큰 에메랄드 상담 줄은 뺍니다(상세 요금 내역 보기만). 협력점·파트너·본사는 기존 그대로.
+         2026-12-28 · 고객 복권 연출은 숨김(CUSTOMER_SCRATCH_ON=false) · 조건이 다른 상품은 '별도 확인' 카드로 분리 */
       var scratch = multiScratchHtml(r.key, r);
+      var condFail = (r.condOk === false);
+      var condLine = '<p class="res-cond">' + (condFail
+          ? '<span class="rc-chip warn">조건 다름</span><span class="rc-chip">' + esc(r.condNote || "별도 확인") + '</span>'
+          : '<span class="rc-chip">' + esc(MULTI.speed) + '</span><span class="rc-chip">' + esc(MULTI.term) + '년 약정</span><span class="rc-chip">VAT 포함 월 요금</span>') + '</p>';
       var infoHtml = '<div class="res-top"><h3 class="res-name' + (bKey ? " has-brand" : "") + '">' +
           (bKey ? brandSvg(bKey, { kind: "mark", h: 17 }) : "") + esc(r.name) + "</h3>" +
-          (r.key === "lg" ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
-          (r.key === "lg" ? '<span class="res-tier wide">' + esc(lgPlanLabel()) + '</span>' : "") +
+          (r.key === "lg" && !condFail ? '<span class="res-badge lg-flag">주력 추천 · 설치비 무상</span>' : "") +
+          (r.key === "lg" && !condFail ? '<span class="res-tier wide">' + esc(lgPlanLabel()) + '</span>' : "") +
           (r.blocked ? '<span class="res-badge off">원룸 20실↑ 가입 불가</span>' : (r.check ? '<span class="res-badge off">19실 접수 확인</span>' : "")) +
         "</div>" +
-        '<p class="res-price"><b>' + (r.blocked ? "가입 불가" : fmt(r.monthly)) + '</b><span>' + (r.blocked ? "숙박·고시원은 가능" : "원 / 월 · VAT 포함") + '</span></p>' +
-        (r.blocked ? "" : '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>") +
-        '<p class="res-prod">' + multiProductLineHtml(r) + "</p>";
-      return '<article class="res-card' + (r.blocked ? " blocked" : "") + (scratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-carrier="' + r.key + '">' +
+        (condFail
+          ? '<p class="res-price res-condfail"><b>별도 확인</b><span>' + esc(r.condNote || "조건이 달라 상담 시 안내합니다") + '</span></p>'
+          : '<p class="res-price"><b>' + (r.blocked ? "가입 불가" : fmt(r.monthly)) + '</b><span>' + (r.blocked ? "숙박·고시원은 가능" : "원 / 월 · VAT 포함") + '</span></p>' +
+            (r.blocked ? "" : '<p class="res-vat-dual res-vat-one"><span>월 합계 (VAT 별도) <b>' + won(r.supply) + "</b></span></p>")) +
+        '<p class="res-prod">' + multiProductLineHtml(r) + "</p>" + condLine;
+      return '<article class="res-card' + (r.blocked ? " blocked" : "") + (condFail ? " is-condfail" : "") + (scratch ? " has-scratch" : "") + (dOpen ? " is-open" : "") + '" data-carrier="' + r.key + '" data-cond="' + (condFail ? "check" : "ok") + '">' +
         (scratch ? '<div class="res-main"><div class="res-info">' + infoHtml + '</div>' + scratch + '</div>' : infoHtml) +
-        multiResSummaryHtml(r) +
-        '<div class="res-actions">' + (scratch ? "" : quoteCtaHtml("card", r.key)) + resDetailToggleHtml(r.key, "resDetail-" + r.key, dOpen) + "</div>" +
+        (condFail ? "" : multiResSummaryHtml(r)) +
+        '<div class="res-actions">' + (scratch ? "" : quoteCtaHtml("card", r.key, (condFail && !canPrintQuote()) ? "별도 확인 상담 예약" : "")) + resDetailToggleHtml(r.key, "resDetail-" + r.key, dOpen) + "</div>" +
         '<div class="res-detail" id="resDetail-' + esc(r.key) + '"' + (dOpen ? "" : " hidden") + ">" +
           '<p class="res-sub">객실당 VAT 별도 ' + fmt(r.perRoomExcl) + '원 · VAT 포함 ' + fmt(r.perRoom) + "원 · " + MULTI.n + "실 기준</p>" +
           carrierSpecHtml(r.key) +
           '<dl class="res-rows">' +
+            "<div><dt>속도·약정</dt><dd>" + (condFail ? ("별도 확인 · " + esc(r.condNote || "")) : (esc(MULTI.speed) + " · " + esc(MULTI.term) + "년 약정")) + "</dd></div>" +
             "<div><dt>회선 구성</dt><dd>" + esc(r.parts) + "</dd></div>" +
             "<div><dt>TV 상품명</dt><dd>" + esc(tvTierLabel(r.key)) + "</dd></div>" +
             "<div><dt>셋탑</dt><dd>" + esc(stbText(r.key, r)) + "</dd></div>" +
@@ -20321,6 +20603,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (staff) wireSalesPanels();
     wireSupportButtons();
     renderMultiExtra(resAll);
+    renderMultiSummary(resAll);   /* 2026-12-28 · 3사 비교 요약표 (월 요금 · 약정개월 총액 · 별도 확인) */
     wireCardQuotes();   /* xcard(#resListExtra) 렌더 뒤에 연결 — sky·hello [견적서] 버튼도 동작 */
     wireDetailToggles();
     initMultiScratch();
@@ -20465,8 +20748,10 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       "인터넷: " + MULTI.speed + " / 약정: " + MULTI.term + "년 / TV: " + GRADE_LABEL[MULTI.grade]
     ];
     res.forEach(function (r) {
+      if (r.condOk === false) { lines.push("- " + r.name + " 별도 확인 (" + (r.condNote || "상담 확인") + ")"); return; }
       lines.push("- " + r.name + " 월 합계 (VAT 별도) " + won(r.supply) + " · 월 합계 (VAT 포함) " + won(r.monthly) + " · 객실당 VAT 별도 " + won(r.perRoomExcl) + " / VAT 포함 " + won(r.perRoom) +
-        (r.install === 0 ? " · 설치비 무상" : " · 설치비 " + won(r.install) + " (VAT 포함)"));
+        (r.install === 0 ? " · 설치비 무상" : " · 설치비 " + won(r.install) + " (VAT 포함)") +
+        " · " + multiTotalMonths() + "개월 총액(VAT 포함) " + won(multiTotalOf(r)));
       /* LG 기업 다회선은 회선·TV·L2 대수까지 같이 적어야 현장에서 포트 설계를 확인할 수 있습니다 */
       if (r.lgBiz && r.parts) lines.push("  구성: " + r.parts);
     });
@@ -20475,6 +20760,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     if (dcs.on) {
       lines.push("교환기(DCS) 녹취 구축비: " + fmt(dcs.supply) + "원 (VAT 별도) / " + fmt(dcs.vat) + "원 (VAT 포함 · 일시불) · " + dcs.tier + " · 월 요금 별도");
     }
+    lines.push("총액 = 월 요금 × " + multiTotalMonths() + " + 설치비 (부가세 포함) · 지원금은 가입 조건 확인 후 상담 시 안내합니다.");
     lines.push("대표번호: " + CONFIG.company.phone);
     return lines.join("\n");
   }
@@ -22255,11 +22541,12 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       ["세대(객실) 수", MULTI.n + "실"],
       ["회선 구성", r.parts],
       ["인터넷 속도", key === "lg" ? (r.lgBiz ? "500M (기업 다회선 기준)" : MULTI.speed)
-        : (key === "kt" ? "500M (KT 기준)"
+        : (key === "kt" ? (MULTI.speed === "1G" ? "별도 확인 (KT 1G는 상담 시 확인 · 요금표는 500M 기준)" : "500M (KT 기준)")
         : (key === "sky" ? "500M (KT스카이라이프 기준)"
         : (key === "hello" ? "1G (LG헬로비전 기준)"
-        : (key === "sk" && MULTI.speed === "1G" ? "1G (500M 기준 견적)" : MULTI.speed))))],
-      ["약정 기간", key === "lg" ? (r.lgBiz ? "3년" : MULTI.term + "년") : "3년 (36개월)"],
+        : (key === "sk" && MULTI.speed === "1G" ? "1G (500M과 같은 단가 기준)" : MULTI.speed))))],
+      ["약정 기간", key === "lg" ? (r.lgBiz ? "3년" : MULTI.term + "년")
+        : (Number(MULTI.term) === 5 ? "별도 확인 (3년 기준 요금 · 5년 상담 확인)" : "3년 (36개월)")],
       ["TV 상품명", tvTierLabel(key)],
       ["셋탑박스", qpStbLabel(key)]
     ];
@@ -24420,6 +24707,15 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       for (var rli = 0; rli < allLead.length; rli++) if (allLead[rli].key === LEAD_CARRIER) { r = allLead[rli]; break; }
     }
     r = r || calcMulti()[0];
+    /* 2026-12-28 · 조건(속도·약정)이 요금표와 다른 통신사는 금액 대신 '별도 확인 상담'으로 */
+    if (r && r.condOk === false) {
+      return {
+        key: r.key, name: r.name, monthly: 0, supply: 0, install: null, rooms: MULTI.n,
+        term: MULTI.term, grade: MULTI.grade, lgBiz: r.lgBiz === true, condCheck: true, condNote: r.condNote || "",
+        detail: TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · " + MULTI.term + "년 약정 · 별도 확인",
+        tvLines: MULTI.n
+      };
+    }
     return {
       key: r.key, name: r.name, monthly: r.monthly, supply: r.supply, install: r.install, rooms: MULTI.n,
       term: MULTI.term, grade: MULTI.grade, lgBiz: r.lgBiz === true,
@@ -39271,6 +39567,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     list.forEach(function (r) {
       if (!r || ["lg", "kt", "sk"].indexOf(r.key) < 0) return;
       if (r.blocked) return;
+      if (r.condOk === false) return;   /* 2026-12-28 · 조건이 다른 통신사는 최저 비교에서 제외 */
       if (!best || r.monthly < best.monthly) best = r;
     });
     return best;
@@ -39832,7 +40129,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var rooms = Math.round(num(MULTI.n)) || 12;
     var list = [];
     try { list = calcMultiFor({ type: MULTI.type, n: rooms, speed: MULTI.speed, grade: MULTI.grade, term: MULTI.term, skStb: MULTI.skStb }); } catch (e) { list = []; }
-    var picked = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0 && !r.blocked; });
+    var picked = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0 && !r.blocked && r.condOk !== false; });
     /* 2026-12-19 · 리포트 추천은 가장 싼 통신사가 아니라 주력(LG U+) 기준 */
     var chosen = null;
     picked.forEach(function (r) { if (r.key === "lg") chosen = r; });
@@ -39899,13 +40196,21 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     try { list = calcMultiFor({ type: type, n: rooms, speed: speed, grade: grade, term: term, skStb: (payload.sb === 0 ? "" : "uhd4") }); } catch (e) { list = []; }
     var rows = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0; });
     if (!rows.length) return { html: "", best: null, worst: null, rooms: rooms };
-    var sorted = rows.slice().sort(function (a, b) { return a.monthly - b.monthly; });
+    /* 2026-12-28 · 조건이 다른 통신사(별도 확인)는 최저·최고 비교와 추천 정렬에서 제외 */
+    var ranked = rows.filter(function (r) { return r.condOk !== false; });
+    var sorted = ranked.slice().sort(function (a, b) { return a.monthly - b.monthly; });
     var best = sorted[0], worst = sorted[sorted.length - 1];
     var chosen = null;
-    rows.forEach(function (r) { if (r.key === payload.c) chosen = r; });
-    if (!chosen) chosen = best;
+    ranked.forEach(function (r) { if (r.key === payload.c) chosen = r; });
+    if (!chosen) chosen = best || rows[0];
     var html = rows.map(function (r) {
-      var on = r.key === chosen.key;
+      if (r.condOk === false) {
+        return '<li class="rp-row is-check" data-rp="' + r.key + '">' +
+          '<span class="rp-name">' + esc(REPORT_LABEL[r.key] || r.name) + "</span>" +
+          '<span class="rp-price"><b>별도 확인</b><small>' + esc(r.condNote || "조건 상담") + "</small></span>" +
+          '<span class="rp-inst">상담 확인</span></li>';
+      }
+      var on = !!chosen && r.key === chosen.key;
       /* 2026-12-19 · 리포트에서도 가장 싼 상품 강조 배지 제거 — 선택한 추천 통신사만 표시 */
       var tag = on ? '<em>추천</em>' : "";
       return '<li class="rp-row' + (on ? " is-pick" : "") + '" data-rp="' + r.key + '">' +
@@ -40433,6 +40738,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   }
 
   function aiPriceLine(r) {
+    if (r && r.condOk === false) return r.name + " — 이 조건은 별도 확인 (" + (r.condNote || "상담 확인") + ")";
     var tag = "";
     if (r.key === "lg") tag = r.lgBiz ? " · 기업 다회선(보증보험 필수)" : " · 홈 다회선(원룸 전용)";
     return r.name + " 월 합계 (VAT 별도) " + won(r.supply) + " · 월 합계 (VAT 포함) " + won(r.monthly) + " (객실당 VAT 포함 " + won(r.perRoom) + ")" + tag;
@@ -40453,13 +40759,16 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     for (var oi = 0; oi < ordered.length; oi++) lines.push("· " + aiPriceLine(ordered[oi]));
     if (focusCarrier) {
       for (var j = 0; j < q.res.length; j++) {
-        if (q.res[j].key === focusCarrier) lines.push("문의하신 " + q.res[j].name + "는 월 합계 (VAT 별도) " + won(q.res[j].supply) + " · 월 합계 (VAT 포함) " + won(q.res[j].monthly) + "입니다.");
+        if (q.res[j].key === focusCarrier) {
+          if (q.res[j].condOk === false) lines.push("문의하신 " + q.res[j].name + "는 이 조건에서 별도 확인 (" + q.res[j].condNote + ")입니다.");
+          else lines.push("문의하신 " + q.res[j].name + "는 월 합계 (VAT 별도) " + won(q.res[j].supply) + " · 월 합계 (VAT 포함) " + won(q.res[j].monthly) + "입니다.");
+        }
       }
     }
     lines.push("추천은 설치비 무상인 LG U+예요.");
     var inst = [];
     for (var k = 0; k < q.res.length; k++) {
-      if (q.res[k].install > 0) inst.push(q.res[k].name + " " + won(q.res[k].install));
+      if (q.res[k].condOk !== false && q.res[k].install > 0) inst.push(q.res[k].name + " " + won(q.res[k].install));
     }
     lines.push("설치비는 LG U+ 무상(공사비 포함)" + (inst.length ? ", " + inst.join(", ") : "") + "입니다.");
     if (q.type !== "rent") {
@@ -42781,8 +43090,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
         (endY - 1).toFixed(1) + '">' + esc(nm) + "</text>" +
         '<text class="pref-endprice" x="' + (x1 + 9).toFixed(1) + '" y="' + (endY + 11).toFixed(1) + '">' +
         fmt(r.monthly) + "원/월</text>" +
-        '<text class="pref-endsup" x="' + (x1 + 9).toFixed(1) + '" y="' + (endY + 21).toFixed(1) + '">지원금 ' +
-        (PREF_SUPPORT_RANK[v.key] || 3) + "위</text></g>";
+        '<text class="pref-endsup" x="' + (x1 + 9).toFixed(1) + '" y="' + (endY + 21).toFixed(1) + '">' +
+        esc("시장 흐름 " + prefMarketScore(v.key) + "점") + "</text></g>";
     });
 
     defs += '<linearGradient id="prefFadeX" x1="0" y1="0" x2="1" y2="0">' +
@@ -42816,7 +43125,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var topCol = PREF_COLORS[top.key] || PREF_COLORS.sk;
     var topLevel = levelAt(top.key, N);
     var topY = padT + plotH * (1 - topLevel);
-    var badgeTx = "★ 종합 1위";
+    var badgeTx = "★ 선호도 1위";
     var bw = Math.min(112, Math.max(72, badgeTx.length * (narrow ? 8.4 : 9.2) + 16));
     var badge = '<g class="pref-badge">' +
       '<rect class="pref-badge-bg" x="' + (x1 - bw).toFixed(1) + '" y="' + (topY - 28).toFixed(1) + '" width="' + bw.toFixed(1) +
@@ -42828,9 +43137,9 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     svg.setAttribute("height", H);
     svg.style.height = H + "px";
     svg.innerHTML = '<title id="prefSvgTitle">실시간 고객 설치 선호도 곡선 — ' +
-      rows.map(function (v, i) {
-        return (v.compRank || i + 1) + "위 " + ((byKey[v.key] || {}).name || v.key) +
-          " (지원금 " + (PREF_SUPPORT_RANK[v.key] || 3) + "위 · 시장 흐름 " + prefMarketScore(v.key) + "점)";
+      rows.map(function (v) {
+        var rr = byKey[v.key] || {};
+        return (rr.name || v.key) + " (월 " + fmt(num(rr.monthly)) + "원 · 시장 흐름 " + prefMarketScore(v.key) + "점)";
       }).join(", ") +
       " · 오늘의 시장 흐름: " + esc((PREF_MARKET && PREF_MARKET.summary) || PREF_MARKET_DEFAULT.summary) +
       " (" + esc((PREF_MARKET && PREF_MARKET.updatedAt) || PREF_MARKET_DEFAULT.updatedAt) + " 기준)" +
@@ -42868,7 +43177,7 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
     var byKey = {};
     list.forEach(function (r) { if (r) byKey[r.key] = r; });
     var rows = (cat.vendors || []).slice().filter(function (v) {
-      return !!(v && byKey[v.key] && !byKey[v.key].blocked);
+      return !!(v && byKey[v.key] && !byKey[v.key].blocked && byKey[v.key].condOk !== false);
     });
     if (!rows.length) { host.innerHTML = ""; return 0; }
 
@@ -42896,13 +43205,13 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
       var statLine = (totalScore >= 1)
         ? "조회 " + (c ? c.views : 0) + " · 접수 " + (c ? c.received : 0) + " · 개통 " + (c ? c.opened : 0)
         : "조회 0 · 접수 0 · 개통 0 · 집계 대기";
-      var priceLbl = "월 합계 VAT 별도 " + fmt(r.supply) + "원, VAT 포함 " + fmt(r.monthly) + "원, " + r.name + " 종합 " + rank + "위 · 지원금 " + sr + "위 조건으로 계산기 열기";
+      var priceLbl = "월 합계 VAT 별도 " + fmt(r.supply) + "원, VAT 포함 " + fmt(r.monthly) + "원, " + r.name + " 선호도 " + rank + "위 조건으로 계산기 열기";
       return '<div class="pref-col" data-pref="' + esc(v.key) + '" data-rank="' + rank + '" data-sup="' + sr + '">' +
         '<button type="button" class="pref-col-main" data-ra-calc="' + esc(v.key) + '" aria-label="' + esc(priceLbl) + '">' +
           '<span class="pref-row">' +
-            '<span class="pref-rank">' + esc(rank === 1 ? "★ 종합 1위" : rank + "위") + "</span>" +
+            '<span class="pref-rank">' + esc(rank === 1 ? "★ 선호도 1위" : rank + "위") + "</span>" +
             '<span class="pref-name"><i class="brand-slot" data-brand-mark="' + esc(v.key) + '" data-brand-h="12" data-brand-mono></i>' + esc(r.name) + "</span>" +
-            '<span class="pref-sup">지원금 ' + sr + "위</span>" +
+            '<span class="pref-sup">시장 흐름 ' + prefMarketScore(v.key) + "점</span>" +
           "</span>" +
           '<span class="pref-row2"><span class="pref-price"><b>' + fmt(r.monthly) + "</b>원<span>/월 · VAT 포함</span></span></span>" +
           '<span class="pref-vatdual">월 합계 (VAT 별도) <b>' + won(r.supply) + "</b> · 월 합계 (VAT 포함) <b>" + won(r.monthly) + "</b></span>" +
