@@ -11730,7 +11730,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   var HSDB = {
     url: "https://zgbbatltjekyzrghsbwi.supabase.co",
     key: "sb_publishable_0yYwBBj933Pzwr4L7pMfRQ_w1rL5d6i",
-    token: "", role: "", name: "", org: "", refId: "", master: false, scope: "", phone: "", commission: {}, tier: "auto",
+    token: "", role: "", name: "", org: "", refId: "", master: false, scope: "", phone: "", commission: {}, tier: "auto", code: "",
     tokenKey: "hansung.db.session.v1",
     lastError: "",
     checked: false
@@ -11759,8 +11759,10 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       HSDB.name = String(o.n || ""); HSDB.org = String(o.og || ""); HSDB.refId = String(o.i || ""); HSDB.master = !!o.m;
       HSDB.scope = String(o.s || "");
       HSDB.pstaff = !!o.pa;
-      HSDB.agencyRef = String(o.pa || "");
+      /* 2026-12-28: 협력점(partner)도 소속 상부점 id(ar)를 세션에 함께 보관합니다 (pa 는 파트너 직원 전용 표시) */
+      HSDB.agencyRef = String(o.pa || o.ar || "");
       HSDB.agencyName = String(o.an || "");
+      HSDB.code = String(o.cd || "");
       HSDB.phone = String(o.ph || "");
       HSDB.tabs = (o.pf && o.pf instanceof Array) ? o.pf : [];
       HSDB.commission = (o.cm && typeof o.cm === "object" && !(o.cm instanceof Array)) ? o.cm : {};
@@ -11769,9 +11771,11 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return HSDB;
   }
 
-  function hsdbStoreSession(res) {
+  function hsdbStoreSession(res, loginCode) {
     if (!res || !res.ok) return HSDB;
     HSDB.token = String(res.token || ""); HSDB.role = String(res.role || "");
+    /* 2026-12-28: 협력점 서버 로그인 — 매장 코드·소속 상부점을 세션에 기억해 AGENT 코드 귀속이 끊기지 않게 */
+    HSDB.code = (res.role === "partner" && !res.master) ? digits(String(loginCode || res.code || HSDB.code || "")) : "";
     HSDB.name = String(res.name || ""); HSDB.org = String(res.org || ""); HSDB.refId = String(res.ref_id || ""); HSDB.master = !!res.master;
     HSDB.scope = String(res.scope || (res.role === "admin_settle" ? "settle" : ""));
     HSDB.pstaff = !!(res.partner_staff || res.role === "pstaff");
@@ -11788,10 +11792,13 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     try {
       window.sessionStorage.setItem(HSDB.tokenKey, JSON.stringify({
         t: HSDB.token, r: HSDB.role, n: HSDB.name, og: HSDB.org, i: HSDB.refId, m: HSDB.master, s: HSDB.scope,
-        pa: HSDB.pstaff ? HSDB.agencyRef : "", an: HSDB.agencyName, pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone,
+        pa: HSDB.pstaff ? HSDB.agencyRef : "", ar: HSDB.pstaff ? "" : HSDB.agencyRef, an: HSDB.agencyName,
+        pf: HSDB.tabs, at: stampNow(), ph: HSDB.phone, cd: HSDB.code,
         cm: HSDB.commission, ti: HSDB.tier
       }));
     } catch (e) {}
+    /* 2026-12-28: 서버 로그인 협력점도 매장 정보(ACTIVE_REP)를 세션에서 채워 화이트라벨·매장코드가 동작하게 */
+    try { if (HSDB.role === "partner") syncActiveRepFromSession(); } catch (eRepSync) {}
     /* 협력점 계정이면 그 업체 단가로 이 기기 명부를 맞추고 계산기를 다시 그립니다 */
     try { if (HSDB.role === "partner") refreshRepFeeViews(); } catch (eRC) {}
     /* 세션이 늦게 도착해도(마스터 로그인) 상단 역할 바 이름이 바로 맞춰지게 */
@@ -11804,7 +11811,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   }
 
   function hsdbClearSession() {
-    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.org = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = ""; HSDB.commission = {}; HSDB.tier = "auto";
+    HSDB.token = ""; HSDB.role = ""; HSDB.name = ""; HSDB.org = ""; HSDB.refId = ""; HSDB.master = false; HSDB.scope = ""; HSDB.phone = ""; HSDB.commission = {}; HSDB.tier = "auto"; HSDB.code = ""; HSDB.agencyRef = ""; HSDB.agencyName = ""; HSDB.pstaff = false; HSDB.tabs = [];
     try { window.sessionStorage.removeItem(HSDB.tokenKey); } catch (e) {}
     try { if (typeof presenceStop === "function") presenceStop(false); } catch (ePS) {}
     return HSDB;
@@ -11936,7 +11943,15 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       quote_summary: String(lead.quoteSummary || "").slice(0, 500),
       channel: String(lead.channel || "").slice(0, 40),
       agent_name: String(lead.agentName || "").slice(0, 60),
-      agent_org: String(lead.agentOrg || "").slice(0, 80)
+      agent_org: String(lead.agentOrg || "").slice(0, 80),
+      /* 2026-12-28 TOP1: 매장코드·상부점·수수료 내역을 서버 leads 에 함께 저장 (다른 기기 검산用) */
+      agent_code: String(lead.agentCode || "").replace(/\D/g, "").slice(0, 12),
+      partner_ref: String(lead.partnerRef || "").slice(0, 60),
+      agency_ref: String(lead.agencyRef || "").slice(0, 60),
+      base_fee: Math.max(0, Math.round(num(lead.baseFee) || 0)),
+      customer_fee: Math.max(0, Math.round(num(lead.customerFee) || 0)),
+      construction_fee: Math.max(0, Math.round(num(lead.constructionFee) || 0)),
+      fee: Math.max(0, Math.round(num(lead.fee) || 0))
     };
   }
 
@@ -11979,6 +11994,8 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         id: String(row.site_id || row.id || ""),
         dbId: String(row.id || ""),
         partnerRef: String(row.partner_ref || ""),
+        agencyRef: String(row.agency_ref || ""),
+        syncState: "synced",
         at: hsdbFormatKst(row.created_at),
         /* 정확한 도착 시각(ms) — 알림 배지의 '새 접수' 판정용. at은 사람이 읽는 KST 분 단위 표기 */
         atMs: (row.created_at ? Date.parse(String(row.created_at)) : NaN) || Date.now(),
@@ -11986,7 +12003,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         leadType: row.lead_type || "consult",
         agentName: row.agent_name || "",
         agentOrg: row.agent_org || "",
-        agentCode: "",
+        agentCode: String(row.agent_code || ""),
         agentId: "",
         customerName: row.customer_name || "",
         customerPhone: row.customer_phone || "",
@@ -12004,9 +12021,11 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         monthly: Number(row.monthly || 0),
         install: row.install === null || row.install === undefined ? null : Number(row.install),
         rooms: Number(row.rooms || 1),
-        fee: 0, baseFee: 0, hqDeduct: 0, hqRate: 0,
+        fee: Number(row.fee || 0), baseFee: Number(row.base_fee || 0), hqDeduct: 0, hqRate: 0,
         handling: "direct", handlingLabel: LEAD_HANDLING_LABEL.direct,
-        construction: "none", constructionFee: 0, customerFee: 0, netFee: 0,
+        construction: Number(row.construction_fee || 0) > 0 ? "requested" : "none",
+        constructionFee: Number(row.construction_fee || 0), customerFee: Number(row.customer_fee || 0),
+        netFee: Number(row.fee || 0),
         contract: row.contract || "new",
         contractYears: Number(row.contract_years || 3),
         contractTermYears: Number(row.contract_years || 3),
@@ -12082,14 +12101,17 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     hsdbRenderState();
   }
 
-  /* 단계키 매핑: 화면 7단계 ↔ DB stage (s7 개통완료는 stage='center' + activated_on/status='opened'로 동기화) */
+  /* 단계키 매핑: 화면 7단계 ↔ DB stage (2026-12-28: ⑦ 개통완료 = 'activated' 로 구분 — 예전에는 ⑥⑦이 같이 'center' 였음) */
   function hsdbStageFromLocal(key) {
-    var map = { s1: "docs", s2: "approval", s3: "approved", s4: "install", s5: "installed", s6: "center", s7: "center" };
+    var map = { s1: "docs", s2: "approval", s3: "approved", s4: "install", s5: "installed", s6: "center", s7: "activated" };
     return map[key] || "docs";
   }
 
   function hsdbLeadOrderRow(lead) {
     var cur = progressCurrentStage(lead);
+    /* 2026-12-28: 담당 하부점 id(partner_ref)·상부점 id(agency_ref) — 예전에는 매장 숫자코드를 넣어 매칭이 안 됐음 */
+    var pr = String(lead.partnerRef || (HSDB.role === "partner" && HSDB.refId && HSDB.refId !== "master" ? HSDB.refId : "") || "");
+    var ar = String(lead.agencyRef || (HSDB.role === "partner" ? HSDB.agencyRef : (HSDB.role === "agency" && HSDB.refId !== "master" ? HSDB.refId : "")) || "");
     return {
       id: lead.orderDbId || null,
       lead_ref: lead.id,
@@ -12103,7 +12125,10 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       stage: hsdbStageFromLocal(cur && cur.key),
       contract_years: leadContractYears(lead),
       activated_on: leadInstalledAtOf(lead) || null,
-      partner_ref: lead.agentCode || "",
+      partner_ref: pr,
+      agency_ref: ar,
+      /* 7단계 각각의 실제 done/at/by 를 그대로 보존 (당길 때 지어내지 않도록) */
+      progress: (lead.progressStages && typeof lead.progressStages === "object") ? lead.progressStages : {},
       memo: String(lead.memo || "").slice(0, 1000)
     };
   }
@@ -12160,6 +12185,14 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
             hit.cancelledRole = row.cancelled_role || "";
             hit.cancelledAt = row.cancelled_at ? hsdbFormatKst(row.cancelled_at) : "";
           }
+          if (row.partner_ref !== undefined && row.partner_ref !== null) hit.partnerRef = String(row.partner_ref || "");
+          if (row.agency_ref !== undefined && row.agency_ref !== null) hit.agencyRef = String(row.agency_ref || "");
+          if (row.agent_code !== undefined && row.agent_code !== null) hit.agentCode = String(row.agent_code || "");
+          if (row.base_fee != null) hit.baseFee = Number(row.base_fee || 0);
+          if (row.fee != null) { hit.fee = Number(row.fee || 0); hit.netFee = hit.fee; }
+          if (row.customer_fee != null) hit.customerFee = Number(row.customer_fee || 0);
+          if (row.construction_fee != null) hit.constructionFee = Number(row.construction_fee || 0);
+          hit.syncState = "synced";
           hsdbApplySettleSync(hit, row.settle_sync);
           merged++;
         } else {
@@ -12369,7 +12402,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         if (o.activated_on) l.installedAt = String(o.activated_on);
         if (o.contract_years) { l.contractYears = Number(o.contract_years); l.contractTermYears = Number(o.contract_years); l.term = Number(o.contract_years); }
         if (o.expires_on) l.expiresOn = String(o.expires_on);
-        if (o.stage) hsdbApplyStage(l, o.stage);
+        if (o.stage) hsdbApplyStage(l, o.stage, o.stage_at, o.progress);
         touched++;
       });
       if (touched) {
@@ -12382,16 +12415,32 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return true;
   }
 
-  function hsdbApplyStage(lead, stage) {
-    var map = { docs: "s1", approval: "s2", approved: "s3", install: "s4", installed: "s5", center: "s6" };
+  function hsdbApplyStage(lead, stage, stageAt, progress) {
+    var map = { docs: "s1", approval: "s2", approved: "s3", install: "s4", installed: "s5", center: "s6", activated: "s7" };
     var order = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"];
     var key = map[String(stage || "")];
     if (!key) return false;
     var idx = order.indexOf(key);
-    if (key === "s6" && (lead.status === "opened" || lead.status === "settled" || lead.installedAt)) idx = 6;
     var p = leadProgress(lead);
+    /* 2026-12-28: 서버에 저장된 7단계 실제 상태(done/at/by)가 있으면 그대로 반영 — 지어낸 시각/담당 금지 */
+    if (progress && typeof progress === "object" && !(progress instanceof Array) && Object.keys(progress).length) {
+      order.forEach(function (k) {
+        var e = progress[k];
+        if (!e || typeof e !== "object") return;
+        if (e.done) p[k] = { done: true, at: String(e.at || ""), by: String(e.by || "") };
+        else if (p[k] && p[k].done) p[k] = { done: false, at: "", by: String(e.by || "") };
+      });
+      return true;
+    }
+    /* 예전 진행행(progress 없음): 단계 순서만 반영하고, 시각은 서버 stage_at 의 실제 저장 시각만 씁니다 (담당은 모르면 비움) */
+    var sa = (stageAt && typeof stageAt === "object" && !(stageAt instanceof Array)) ? stageAt : {};
+    var atOfKey = function (k) {
+      for (var sk in map) { if (map[sk] === k && sa[sk]) return hsdbFormatKst(sa[sk]); }
+      return "";
+    };
     for (var i = 0; i <= idx; i++) {
-      if (!p[order[i]] || !p[order[i]].done) p[order[i]] = { done: true, at: stampNow(), by: "서버" };
+      var kk = order[i];
+      if (!p[kk] || !p[kk].done) p[kk] = { done: true, at: atOfKey(kk), by: "" };
     }
     return true;
   }
@@ -12405,7 +12454,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var done = 0, fail = 0;
     todo.forEach(function (lead) {
       hsdbSubmitLead(lead).then(function (res) {
-        if (res && res.ok) { lead.dbId = res.id; done++; }
+        if (res && res.ok) { lead.dbId = res.id; lead.syncState = "synced"; done++; }
         else { fail++; }
         if (done + fail === todo.length) {
           persistLeads();
@@ -16516,7 +16565,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     /* 2026-12-21 보안: 계정이 바뀌므로 이전 계정의 로컬 캐시를 지운 뒤 현재 계정 서버 데이터만 새로 받습니다 */
     try { clearAccountDataCache(); } catch (eCC0) {}
     try { if (typeof closeApplyModal === "function") closeApplyModal({ internal: true }); } catch (eCA) {}
-    hsdbStoreSession(res);
+    hsdbStoreSession(res, code);
     /* 서버가 master로 확인해 준 경우에만 이 탭에 화면 전환(마스터) 권한을 엽니다.
        코드를 소스에서 알아보지 않으므로, 여기서 받은 확인이 유일한 근거입니다.
        (기기 localStorage에는 아무 지문도 남기지 않습니다 — 2026.12.18 오프라인 입장 제거) */
@@ -16561,7 +16610,12 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       setAdminScope("master");
       setMode("admin");
     } else {
-      setActiveRep(null);
+      /* 2026-12-28 TOP1: 서버 로그인 협력점(하부점)도 매장 정보(코드·이름·소속·화이트라벨)를 채웁니다 */
+      if (res.master || String(res.ref_id || "") === "master") {
+        try { setActiveRep(null); } catch (eM) {}
+      } else {
+        try { syncActiveRepFromSession(); } catch (eRep) { if (typeof setActiveRep === "function") setActiveRep(null); }
+      }
       setMode("sales");
     }
     toast((res.name || "관계자") + " 계정으로 입장했습니다");
@@ -16620,7 +16674,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     if (!c) return;
     var role = staffByCode(c) ? "admin" : (partnerByCode(c) || pinMatches("sales", c) ? "partner" : "agency");
     if (hsdbLoginDup(role, name, c)) return;
-    hsdbLogin(role, name, c).then(function (res) { if (res && res.ok) { hsdbStoreSession(res); hsdbRenderState(); } });
+    hsdbLogin(role, name, c).then(function (res) { if (res && res.ok) { hsdbStoreSession(res, c); hsdbRenderState(); } });
   }
 
   /* 코드로 들어오면 서버 세션도 함께 열어 본사 보드가 DB를 바로 읽게 합니다.
@@ -16642,7 +16696,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
     hsdbLogin(r, who, code || "").then(function (res) {
       if (res && res.ok) {
-        hsdbStoreSession(res);
+        hsdbStoreSession(res, code);
         hsdbRenderState();
         if (MODE === "admin") { try { localStorage.setItem("hs_is_admin_device", "1"); } catch (eAdm) {} hsdbPullLeads(true); updateAdminNewBadge(); try { if (typeof syncMarketReportFromDb === "function") syncMarketReportFromDb(); } catch (eM) {} try { hsdbPullPartners(true); } catch (ePP) {} }
         else if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
@@ -16658,7 +16712,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var r = role === "admin" ? "admin" : (role === "agency" ? "agency" : "partner");
     hsdbLogin(r, name || "", code).then(function (res) {
       if (res && res.ok) {
-        hsdbStoreSession(res);
+        hsdbStoreSession(res, code);
         hsdbRenderState();
         /* 세션이 열린 뒤 협력점 화면이면 본인 접수·진행상황을 자동으로 당겨옵니다 */
         if (MODE === "sales") { try { hsdbPullLeads(true); } catch (eP) {} }
@@ -26037,6 +26091,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
           (l.leadType === "consult" ? '<span class="lead-type">고객상담</span>' + leadChannelBadge(l) : "") +
           '<span class="lead-group ' + leadGroupOf(l) + '">' + LEAD_GROUP_LABEL[leadGroupOf(l)] + '</span>' +
           '<span class="lead-badge ' + esc(l.status) + '">' + statusLabel(l.status) + "</span>" +
+          (l.syncState === "failed" ? '<span class="lead-badge" style="background:#FEF2F2;color:#B42318;border:1px solid #FCA5A5">⚠️ 임시저장</span>' : l.syncState === "sending" ? '<span class="lead-badge" style="background:#F1F5F9;color:#475569">⏳ 서버 저장중</span>' : l.syncState === "synced" ? '<span class="lead-badge" style="background:#DCFCE7;color:#166534">☁️ 서버저장</span>' : "") +
           '<span class="when">' + esc(l.at) + "</span></div>" +
         hsStageFlowHtml(l) +
         '<p class="lead-meta">' + (l.contract === "renew" ? '<b class="lead-renew">재약정</b> · ' : "") + leadHandlingBadge(l) + (leadConstructionBadge(l) ? " " + leadConstructionBadge(l) : "") + " · " + leadReferrerLine(l) +
@@ -26045,12 +26100,14 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
           "<br>기준 수수료 <span class=\"lead-fee\">" + won(leadBase(l)) + "</span>" + leadDeductLine(l) + " · 고객 지원금 <span class=\"lead-fee\">" + won(leadCustomerFee(l)) + "</span>" +
           leadPayoutLine(l) +
           leadCancelledLine(l) +
+          (l.syncState === "failed" ? "<br><span class=\"lead-sync-fail\" style=\"color:#B42318;font-weight:800\">⚠️ 서버 전송 실패 — 이 기기에만 임시저장됨" + (l.syncError ? " (" + esc(l.syncError) + ")" : "") + " · [🔄 다시 전송]을 눌러 주세요</span>" : "") +
           (l.memo ? "<br>메모: " + esc(l.memo) : "") +
         "</p>" +
         staffFlowHtml +
         '<div class="lead-admin" style="margin-top:8px">' +
           '<button type="button" class="lb-status" data-lead-docs="' + esc(l.id) + '">📎 가입서류 확인·업로드' + (l.docCount ? " (" + l.docCount + ")" : "") + "</button>" +
           (isSettledRow ? "" : '<button type="button" class="lb-status" data-lead-bill-req="' + esc(l.id) + '" aria-pressed="' + (l.partnerBillReq ? "true" : "false") + '">' + reqBtnLabel + "</button>") +
+          (l.syncState === "failed" ? '<button type="button" class="lb-status lead-resend" data-lead-resend="' + esc(l.id) + '" style="border-color:#F04438;color:#B42318;font-weight:900">🔄 서버로 다시 전송</button>' : "") +
           (leadCanCancel(l) ? '<button type="button" class="lb-status lead-cancel-btn" data-lead-cancel="' + esc(l.id) + '">🚫 접수 취소</button>' : "") +
         "</div>" +
         adminHtml +
@@ -26070,6 +26127,11 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     Array.prototype.forEach.call(box.querySelectorAll("[data-lead-cancel]"), function (b) {
       b.addEventListener("click", function () {
         openLeadCancelDialog(b.getAttribute("data-lead-cancel"));
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-lead-resend]"), function (b) {
+      b.addEventListener("click", function () {
+        resendLeadToServer(b.getAttribute("data-lead-resend"));
       });
     });
 
@@ -27667,6 +27729,9 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       agentOrg: org,
       agentCode: ACTIVE_REP ? String(ACTIVE_REP.code) : "",
       agentId: ACTIVE_REP ? ACTIVE_REP.id : "",
+      /* 2026-12-28 TOP1: 서버 로그인 세션 기준 담당 하부점·상부점 id (서버가 다시 검증해 박음) */
+      partnerRef: (HSDB && HSDB.role === "partner" && !HSDB.master && HSDB.refId !== "master") ? String(HSDB.refId || "") : "",
+      agencyRef: (HSDB && HSDB.role === "partner") ? String(HSDB.agencyRef || "") : ((HSDB && HSDB.role === "agency" && !HSDB.master) ? String(HSDB.refId || "") : ""),
       customerName: customer,
       customerPhone: phone,
       address: addr,
@@ -27703,17 +27768,23 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       productGroup: (q.kind === "soho" || q.lgBiz) ? "biz" : "multi",
       status: "pending"
     };
+    /* 2026-12-28 TOP1: 서버 세션이 있으면 먼저 서버(hs_lead_submit)로 제출하고,
+       성공한 뒤에만 서류를 올립니다. 실패하면 이 기기에만 임시저장으로 남기고 [다시 전송] 안내 */
+    var hasSess = !!(hsdbOn() && hsdbHasSession());
+    lead.syncState = hasSess ? "sending" : "local";
+    lead.syncError = "";
     LEADS.unshift(lead);
-    if (typeof LEAD_PENDING_DOCS !== "undefined" && LEAD_PENDING_DOCS.length) {
-      lead.docCount = LEAD_PENDING_DOCS.length;
-      if (typeof uploadLeadDocsBatch === "function") uploadLeadDocsBatch(lead.id, LEAD_PENDING_DOCS.slice());
+    var pendingDocs = (typeof LEAD_PENDING_DOCS !== "undefined" && LEAD_PENDING_DOCS.length) ? LEAD_PENDING_DOCS.slice() : [];
+    if (pendingDocs.length) {
+      LEAD_RETRY_DOCS[lead.id] = pendingDocs;
+      lead.pendingDocCount = pendingDocs.length;
+      lead.docCount = 0;   /* 서버 저장 성공 전에는 서버 서류 건수로 세지 않음 */
     }
     persistLeads();
     LEAD_FILTER = "all";
     LEAD_GROUP_FILTER = "all";
     renderStaff();
     renderSettledTicker();
-    toast("접수 저장 완료 · 정산 현황에 반영했습니다");
     sendNetlify(lead);
     hsIngest("lead", {
       at: lead.at,
@@ -27727,6 +27798,68 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       channel: lead.handlingLabel || ""
     });
     resetLeadCustomer();
+    if (hasSess) submitLeadToServer(lead, pendingDocs);
+    else toast("접수 저장 완료 · 정산 현황에 반영했습니다");
+  }
+
+  /* 2026-12-28 TOP1 — 접수 1건을 서버로 제출하고, 성공했을 때만 서류를 올립니다.
+     전송 실패는 lead.syncState='failed' 로 남겨 목록에 '임시저장·다시 전송'으로 보입니다. */
+  var LEAD_RETRY_DOCS = {};
+  function submitLeadToServer(lead, docs) {
+    if (!lead || !hsdbOn() || !hsdbHasSession()) return false;
+    lead.syncState = "sending";
+    lead.syncError = "";
+    persistLeads();
+    try { renderStaff(); } catch (e0) {}
+    try { if (MODE === "admin") renderAdminLeads(); } catch (e0b) {}
+    hsdbSubmitLead(lead).then(function (res) {
+      if (!res || !res.ok) {
+        lead.syncState = "failed";
+        lead.syncError = String((res && res.error) || "network");
+        persistLeads();
+        try { renderStaff(); } catch (e1) {}
+        try { if (MODE === "admin") renderAdminLeads(); } catch (e1b) {}
+        toast("⚠️ 서버 저장 실패 · " + (lead.syncError === "network" ? "연결을 확인하세요" : lead.syncError) + " — 이 기기에만 임시저장됐습니다. 목록의 [🔄 다시 전송]을 눌러 주세요");
+        return;
+      }
+      lead.dbId = res.id;
+      lead.syncState = "synced";
+      lead.syncError = "";
+      lead.syncedAt = stampNow();
+      persistLeads();
+      try { renderStaff(); } catch (e2) {}
+      try { if (MODE === "admin") renderAdminLeads(); } catch (e2b) {}
+      var list = (docs && docs.length) ? docs : (LEAD_RETRY_DOCS[lead.id] || []);
+      if (list.length && typeof uploadLeadDocsBatch === "function") {
+        uploadLeadDocsBatch(lead.id, list, function (okCnt) {
+          delete LEAD_RETRY_DOCS[lead.id];
+          lead.docCount = Number(okCnt || 0);
+          lead.docSyncFailed = okCnt < list.length;
+          lead.pendingDocCount = Math.max(0, list.length - Number(okCnt || 0));
+          if (lead.docSyncFailed) lead.docSyncError = "서류 " + (list.length - okCnt) + "건 서버 저장 실패";
+          else lead.docSyncError = "";
+          persistLeads();
+          try { renderStaff(); } catch (e3) {}
+          try { if (MODE === "admin") renderAdminLeads(); } catch (e3b) {}
+          toast(lead.docSyncFailed
+            ? ("접수는 서버에 저장됐지만 서류 " + (list.length - okCnt) + "건은 실패했습니다 · 접수의 [📎 가입서류]에서 다시 올려 주세요")
+            : ("접수 완료 · 서버 저장 + 서류 " + okCnt + "건까지 올렸습니다"));
+        });
+      } else {
+        toast("접수 저장 완료 · 서버에 저장했습니다");
+      }
+      try { hsdbPullDocCounts(); } catch (e4) {}
+    });
+    return true;
+  }
+
+  function resendLeadToServer(id) {
+    var l = findLeadById(id);
+    if (!l) return false;
+    if (l.dbId) { l.syncState = "synced"; persistLeads(); try { renderStaff(); } catch (e) {} return true; }
+    if (!hsdbOn() || !hsdbHasSession()) { toast("서버 로그인 후 다시 전송할 수 있습니다"); return false; }
+    toast("🔄 서버로 다시 전송하는 중…");
+    return submitLeadToServer(l, LEAD_RETRY_DOCS[l.id] || []);
   }
 
   function renderStaff() {
@@ -28083,8 +28216,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   function restoreActiveRep() {
     var id = null;
     try { id = window.sessionStorage.getItem(REP_KEY); } catch (e) { id = null; }
-    if (!id) return;
-    var p = partnerById(id);
+    var p = id ? partnerById(id) : null;
     if (p) {
       ACTIVE_REP = {
         id: p.id, name: p.name, org: p.org, code: p.code, phone: p.phone || "",
@@ -28094,7 +28226,30 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       };
       LEAD_TAX = taxModeOf(p.taxType);
       syncTaxChips();
+      return;
     }
+    /* 2026-12-28 TOP1: 이 기기에 명부가 없어도 서버 로그인 세션(partner)이 있으면 매장 정보를 되살립니다 */
+    try { syncActiveRepFromSession(); } catch (eRS) {}
+  }
+
+  /* 2026-12-28 TOP1 — 서버(hs_login) 로그인 협력점의 매장 정보를 ACTIVE_REP 로 복원
+     · 로컬 명부(본사 기기)의 협력점은 그정보를 그대로 둡니다
+     · 마스터(공용) 코드는 매장 정보를 만들지 않습니다 */
+  function syncActiveRepFromSession() {
+    if (typeof HSDB === "undefined" || !HSDB) return false;
+    if (HSDB.role !== "partner" || HSDB.master) return false;
+    var rid = String(HSDB.refId || "");
+    if (!rid || rid === "master") return false;
+    if (ACTIVE_REP && String(ACTIVE_REP.id) === rid) {
+      if (HSDB.code) ACTIVE_REP.code = digits(String(HSDB.code));
+      return true;
+    }
+    if (ACTIVE_REP && ACTIVE_REP.id && typeof partnerById === "function" && partnerById(ACTIVE_REP.id)) return false;
+    setActiveRep({
+      id: rid, name: String(HSDB.name || ""), org: String(HSDB.org || ""),
+      code: digits(String(HSDB.code || "")), phone: String(HSDB.phone || ""), status: "active"
+    });
+    return true;
   }
 
   function repIsBlocked() { return !!(ACTIVE_REP && ACTIVE_REP.status !== "active"); }
@@ -34172,14 +34327,16 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   function agencyLeads() {
     if (partnerStaffOn()) {
       var ref = String(PSTAFF.agencyRef || "");
-      return LEADS.filter(function (l) { return ref && String(l.partnerRef || "") === ref; });
+      /* 2026-12-28: 상부점 직원도 자기 소속 상부점(agency_ref) 아래 하부점 접수까지 봅니다 */
+      return LEADS.filter(function (l) { return ref && (String(l.partnerRef || "") === ref || String(l.agencyRef || "") === ref); });
     }
     var id = String(ACTIVE_AGENCY || "");
     if (HSDB.master) return LEADS.slice();
     if (!id) return [];
     var sref = String(HSDB.refId || "");
+    /* 2026-12-28: 내 접수(partnerRef=내 ref) + 내 산하 하부점 접수(agencyRef=내 상부점 id) — 남의 매장 건은 들어오지 않음 */
     return LEADS.filter(function (l) {
-      return String(l.upstreamId || "") === id || (sref && String(l.partnerRef || "") === sref);
+      return String(l.upstreamId || "") === id || String(l.agencyRef || "") === id || (sref && String(l.partnerRef || "") === sref);
     });
   }
 
