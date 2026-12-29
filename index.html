@@ -3318,8 +3318,6 @@ body{font-variant-numeric:tabular-nums}
 }
 .f-legal-btn:hover{border-color:var(--brand);color:var(--brand)}
 .f-legal-btn:active{transform:translateY(1px)}
-/* 2026-12-23 · 메인 푸터 [전용 로그인] 숨김 — 전용 로그인은 /wholesale/ 과 /partner 주소로만 안내한다 */
-#footerLoginBtn{display:none !important}
 /* 2026-12-24 · 고객 메인 '협력점 모집' 섹션(#partnerJoin) 비노출 — 도매·협력점 입구는 /wholesale/ 로 완전 분리 */
 #partnerJoin{display:none !important}
 .f-legal-btn.f-legal-login{
@@ -10945,7 +10943,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       <div class="f-legal-nav">
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('privacy')">개인정보처리방침</button>
         <button type="button" class="f-legal-btn" onclick="window.openLegalModal('terms')">이용약관</button>
-        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog" hidden><span>전용 로그인</span></button>
+        <button type="button" class="f-legal-btn f-legal-login" id="footerLoginBtn" aria-haspopup="dialog"><span>전용 로그인</span></button>
       </div>
     </div>
   </div>
@@ -14172,7 +14170,9 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     if ($("pinModal")) $("pinModal").hidden = true;
     document.body.classList.remove("modal-open");
     if (opts && opts.internal) return;
-    if (MODE === "customer" && (PIN_TARGET === "partner" || privateEntryUrl("partner"))) {
+    /* 2026-12-29 · 메인 푸터 [전용 로그인] 버튼으로 연 창은 그냥 닫기만 합니다(강제 이동 없음).
+       /partner·/sales 전용 입구(?role=partner·?mode=sales)로 들어온 경우에만 /wholesale/ 로 보냅니다. */
+    if (MODE === "customer" && privateEntryUrl("partner")) {
       try { window.location.replace("/wholesale/"); } catch (e0) {}
     }
   }
