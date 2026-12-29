@@ -32161,7 +32161,12 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-pstaff-reject");
         var hit = null; rows.forEach(function (s) { if (String(s.id) === String(id)) hit = s; });
-        if (typeof window.confirm === "function" && !window.confirm((hit ? hit.name : "직원") + " 직원 등록을 삭제할까요? 이 코드로는 입장할 수 없습니다.")) return;
+        /* 2026-12-29 · 미니앱(confirm 항상 아니오) 호환 — confirm() 대신 2단계 버튼(삭제 → 정말 삭제?) */
+        if (b.getAttribute("data-armed") !== "1") {
+          b.setAttribute("data-armed", "1");
+          b.textContent = "정말 삭제?";
+          return;
+        }
         hsdbCall("hs_pstaff_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
           if (!res || !res.ok) {
             var e = (res && res.error) || "";
@@ -34875,7 +34880,12 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         var hit = null;
         PSTAFF_LIST.forEach(function (s) { if (String(s.id) === String(id)) hit = s; });
         var who = hit ? hit.name : "이 직원";
-        if (typeof window.confirm === "function" && !window.confirm(who + " 직원 계정을 삭제할까요? 이 코드로는 더 이상 로그인할 수 없습니다.")) return;
+        /* 2026-12-29 · 미니앱(confirm 항상 아니오) 호환 — confirm() 대신 2단계 버튼(삭제 → 정말 삭제?) */
+        if (b.getAttribute("data-armed") !== "1") {
+          b.setAttribute("data-armed", "1");
+          b.textContent = "정말 삭제?";
+          return;
+        }
         hsdbCall("hs_pstaff_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
           if (!res || !res.ok) { pstaffMsg(pstaffErrText(res), true); return; }
           pstaffMsg(who + " 직원 계정을 삭제했습니다");
