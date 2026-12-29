@@ -9112,8 +9112,6 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
                 <span id="multiExtraToggleOn" hidden>－ 스카이라이프 · 헬로비전 접기</span>
               </button>
             </div>
-            <!-- 2026-12-28 · 비교 요약표 (월 요금 · 약정개월 총액 · 별도 확인 · 지원금 안내) -->
-            <div id="multiSummary" class="multi-summary" aria-live="polite"></div>
             <p class="lg-lead-line" id="lgLeadLine"><b>주력 추천은 LG U+</b> — 설치비 무상(공사비 포함)에 지원금 조건이 가장 유리해 원룸·다회선에서 가장 많이 선택합니다. KT는 기업·안정성, SK는 보조 옵션으로 함께 비교합니다.</p>
             <p class="calc-note">
               약정 중 해지 시 위약금·할인 반환금이 청구됩니다. 3년 약정 기준 · 항목 <b>VAT 별도</b> · 합계 <b>VAT 별도·포함</b> · 설치비 1회성(VAT 포함).
@@ -20292,44 +20290,12 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   }
 
   /* ============================================================
-     2026-12-28 · 3사 비교 요약표 — 월 요금 · 약정개월 총액(월 요금 × 개월 + 설치비)
-     · 조건이 다른 통신사(별도 확인)는 총액 정렬·비교에서 빼고 따로 표시합니다.
-     · 지원금은 가입 조건 확인 후 상담 시 안내합니다.
+     2026-12-28 · 3사 비교 — 약정개월 총액(월 요금 × 개월 + 설치비) 계산 도우미
+     · 2026-12-29 · 비교 요약표 카드(#multiSummary: 월 요금·36개월 총액) 삭제.
+       · 위 월 요금 카드와 겹쳐 사용자 요청으로 카드·렌더링을 제거하고, 총액 계산 함수만 남깁니다(견적 복사문 등에서 사용).
      ============================================================ */
   function multiTotalMonths() { return (Number(MULTI.term) === 5 ? 5 : 3) * 12; }
   function multiTotalOf(r) { return Math.round(num(r.monthly) * multiTotalMonths() + num(r.install)); }
-  function multiCondLineText() {
-    return TYPE_LABEL[MULTI.type] + " " + MULTI.n + "실 · " + MULTI.speed + " · TV " + (GRADE_LABEL[MULTI.grade] || "포함") + " · " + MULTI.term + "년 약정";
-  }
-  function renderMultiSummary(resAll) {
-    var host = $("multiSummary");
-    if (!host) return;
-    if (MULTI.contract === "renew") { host.hidden = true; host.innerHTML = ""; return; }
-    var all3 = (resAll || []).filter(function (r) { return r && (r.key === "lg" || r.key === "kt" || r.key === "sk"); });
-    var shown = (MULTI_CARRIER === "all") ? all3 : all3.filter(function (r) { return r.key === MULTI_CARRIER; });
-    if (!shown.length) { host.hidden = true; host.innerHTML = ""; return; }
-    var months = multiTotalMonths();
-    /* 조건이 맞는 통신사만 총액 오름차순으로 비교 · 조건이 다른 상품(별도 확인)은 아래 줄로 분리 */
-    var okRows = shown.filter(function (r) { return r.condOk !== false && !r.blocked; });
-    var chkRows = shown.filter(function (r) { return r.condOk === false || r.blocked; });
-    var sorted = okRows.slice().sort(function (a, b) { return multiTotalOf(a) - multiTotalOf(b); });
-    var title = (MULTI_CARRIER === "all") ? "우리 건물 3사 비교" : (shown[0].name + " 요금");
-    var rowsHtml = sorted.map(function (r) {
-      return '<tr data-ms="' + esc(r.key) + '"><th scope="row">' + esc(r.name) + '</th><td>' + fmt(r.monthly) + '원</td><td>' + fmt(multiTotalOf(r)) + '원</td></tr>';
-    }).join("");
-    var chkHtml = chkRows.map(function (r) {
-      return '<tr class="ms-check" data-ms="' + esc(r.key) + '"><th scope="row">' + esc(r.name) + '</th><td colspan="2"><b>별도 확인</b>' +
-        esc(r.blocked ? "원룸 20실↑ 가입 불가 (숙박·고시원은 가능)" : (r.condNote || "조건이 달라 상담 시 안내합니다")) + '</td></tr>';
-    }).join("");
-    host.innerHTML = '<div class="ms-head"><b>' + esc(title) + '</b><span>' + esc(multiCondLineText()) + '</span></div>' +
-      '<table class="ms-table" aria-label="통신사별 월 요금과 ' + months + '개월 총액 비교">' +
-        '<thead><tr><th scope="col">통신사</th><th scope="col">월 요금 (VAT 포함)</th><th scope="col">' + months + '개월 총액</th></tr></thead>' +
-        '<tbody>' + rowsHtml + chkHtml + '</tbody>' +
-      '</table>' +
-      '<p class="ms-note">부가세 포함 · 총액 = 월 요금 × ' + months + ' + 설치비</p>' +
-      '<p class="ms-note ms-support">지원금은 가입 조건 확인 후 상담 시 안내합니다.</p>';
-    host.hidden = false;
-  }
 
   /* ============================================================
      2026-12-19 · 고객 모드 전용 — 다회선 비교 카드 '지원금 스크래치 복권'
@@ -20658,7 +20624,6 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     if (staff) wireSalesPanels();
     wireSupportButtons();
     renderMultiExtra(resAll);
-    renderMultiSummary(resAll);   /* 2026-12-28 · 3사 비교 요약표 (월 요금 · 약정개월 총액 · 별도 확인) */
     wireCardQuotes();   /* xcard(#resListExtra) 렌더 뒤에 연결 — sky·hello [견적서] 버튼도 동작 */
     wireDetailToggles();
     initMultiScratch();
