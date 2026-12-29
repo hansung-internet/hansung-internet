@@ -8751,7 +8751,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
           <p class="fee-desc">정산만 보는 직원, 정책·단가만 올리는 직원처럼 <b>업무별로 코드를 나눠 줄 수 있습니다</b>.</p>
           <details class="hs-more">
             <summary>직원은 어떻게 들어오나요</summary>
-            <div>직원은 자기 이름과 코드로 관계자 로그인하면 <b>허용한 칸만</b> 열립니다. 이름과 코드는 직접 알려 주세요. 코드는 본사에도 보이지 않고 해시로만 저장됩니다.</div>
+            <div>직원은 자기 이름과 코드로 관계자 로그인하면 <b>허용한 칸만</b> 열립니다. 이름과 코드는 직접 알려 주세요. 코드는 본사에도 보이지 않고 해시로만 저장됩니다. 등록한 직원은 <b>본사 승인 후</b> 입장할 수 있습니다.</div>
           </details>
         </div>
         <span class="fee-badge" id="partnerStaffBadge">0명</span>
@@ -10361,6 +10361,10 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
           <div class="lead-filter" id="partnerFilter" role="group" aria-label="협력점 상태 필터"></div>
         </div>
         <div class="partner-list" id="partnerList"></div>
+        <div id="pstaffPendingWrap" hidden>
+          <p class="admin-note" id="pstaffPendingNote"></p>
+          <div class="partner-list" id="pstaffPendingList"></div>
+        </div>
         <p class="admin-note" id="partnerListNote">승인대기 → 활동중 순서로 보입니다. 가입 신청은 <b>[협력점(하부) 승인]</b> 또는 <b>[파트너(상부) 승인]</b>을 골라 바로 승인하고, 카드에서 정지·개별 단가·서류를 처리하세요.</p>
         <p class="admin-note" id="partnerFeeGuide">🎯 협력점 카드의 <b>[개별 단가 설정]</b>에서 업체마다 통신사별 단가(다회선 <b>실당</b> · 소호·기업 <b>건당</b>, 부가세 별도)를 따로 정할 수 있습니다. 비워 둔 칸은 <b>기본 수수료</b>가 그대로 적용되고, 그 협력점이 자기 접속코드로 들어오면 ① 내 적용 수수료 단가 카드 ② 지원금 참고(다회선 수수료 줄·안내 문구) ③ ② 계약 접수 ④ ③ 진행·정산이 <b>그 업체 단가</b>로 자동 계산됩니다.</p>
 
@@ -12594,6 +12598,15 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       (res.rows || []).forEach(function (row) {
         if (row && row.id && (!row.kind || row.kind === "partner")) seenIds[String(row.id)] = 1;
       });
+      /* 2026-12-29 · 파트너(상부)가 등록한 직원(kind=staff, agency_ref 있음)은 본사 승인 대기(pending)로 올라옵니다. */
+      var psp = [], agn = {};
+      (res.rows || []).forEach(function (row) {
+        if (!row) return;
+        if (row.kind === "agency") agn[String(row.id || "")] = String(row.name || "파트너");
+        if (row.kind === "staff" && row.agency_ref && row.status === "pending") psp.push(row);
+      });
+      PSTAFF_PENDING_ADMIN = psp;
+      PSTAFF_PENDING_AGNAME = agn;
       try { mergeServerAgencies(res.rows || []); } catch (eAg) {}
       (res.rows || []).forEach(function (row) {
         if (!row) return;
@@ -12653,6 +12666,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       }
       if (added && !silent) hsdbSetMsg("서버 가입 신청 " + added + "건을 승인 대기 목록에 불러왔습니다");
       if (added) toast("🔔 새 협력점 가입 신청 " + added + "건을 승인 대기 목록에 불러왔습니다");
+      try { renderPstaffPendingAdmin(); } catch (ePsp) {}
       return true;
     });
     return true;
@@ -32036,6 +32050,74 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return hit;
   }
 
+  /* 2026-12-29 · 본사 [협력점 관리] — 파트너(상부)가 등록한 직원의 본사 승인(pending→active) 카드 */
+  function renderPstaffPendingAdmin() {
+    var wrap = $("pstaffPendingWrap");
+    if (!wrap) return;
+    var list = $("pstaffPendingList");
+    var rows = PSTAFF_PENDING_ADMIN || [];
+    if (!rows.length) { wrap.hidden = true; if (list) list.innerHTML = ""; return; }
+    wrap.hidden = false;
+    if ($("pstaffPendingNote")) {
+      $("pstaffPendingNote").innerHTML = "⏳ <b>파트너 직원 승인 대기 " + rows.length + "명</b> — 파트너(상부)가 등록한 직원은 <b>본사 승인 후</b>에만 입장할 수 있습니다. 이름·코드로 본인 확인 후 승인하세요.";
+    }
+    if (!list) return;
+    var permLabel = function (k) { try { return partnerStaffPermLabel(k); } catch (e) { return k; } };
+    var canDelete = (HSDB.role === "admin");
+    list.innerHTML = rows.map(function (s) {
+      var ag = PSTAFF_PENDING_AGNAME[String(s.agency_ref || "")] || "파트너";
+      var tabs = (s.tabs || []).map(permLabel).join(" · ") || "권한 없음";
+      var id = esc(s.id);
+      return '<div class="partner-card" data-pstaff-pending-card="' + id + '">' +
+        '<div class="partner-top"><b>' + esc(s.name || "") + '</b>' +
+          '<span class="p-status pending">승인대기</span>' +
+          '<span class="when">' + esc(ag) + '</span></div>' +
+        '<p class="partner-memo">파트너: ' + esc(ag) + ' · 직무: ' + esc(s.role_label || "직원") + ' · 코드 ···' + esc(s.code_hint || "") + '</p>' +
+        '<p class="partner-memo">허용 업무: ' + esc(tabs) + '</p>' +
+        '<div class="partner-actions">' +
+          '<button type="button" class="primary" data-pstaff-approve="' + id + '">직원 승인(활성)</button>' +
+          (canDelete ? '<button type="button" class="danger" data-pstaff-reject="' + id + '">삭제</button>' : '') +
+        '</div></div>';
+    }).join("");
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pstaff-approve]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-pstaff-approve");
+        var hit = null; rows.forEach(function (s) { if (String(s.id) === String(id)) hit = s; });
+        b.disabled = true;
+        hsdbCall("hs_pstaff_approve", { p_token: HSDB.token, p_id: id }).then(function (res) {
+          b.disabled = false;
+          if (!res || !res.ok) {
+            var e = (res && res.error) || "";
+            var m = e === "code_duplicate" ? "이미 사용 중인 접속코드입니다. 다른 번호로 바꾼 뒤 승인해 주세요."
+              : e === "not_found" ? "직원 계정을 찾지 못했습니다. 새로고침 후 다시 시도해 주세요."
+              : (e === "forbidden" || e === "insufficient_privilege") ? "이 계정에는 직원 승인 권한이 없습니다."
+              : (res && res.message) || ("승인하지 못했습니다 · " + (e || "서버 응답 없음"));
+            try { toast(m); } catch (e1) {}
+            return;
+          }
+          try { toast((hit ? hit.name : "직원") + " 님을 승인했습니다 · 이제 코드로 입장할 수 있습니다"); } catch (e2) {}
+          try { hsdbPullPartners(true); } catch (e3) {}
+        }).catch(function () { b.disabled = false; try { toast("서버에 연결하지 못해 승인하지 못했습니다."); } catch (e4) {} });
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll("[data-pstaff-reject]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-pstaff-reject");
+        var hit = null; rows.forEach(function (s) { if (String(s.id) === String(id)) hit = s; });
+        if (typeof window.confirm === "function" && !window.confirm((hit ? hit.name : "직원") + " 직원 등록을 삭제할까요? 이 코드로는 입장할 수 없습니다.")) return;
+        hsdbCall("hs_pstaff_remove", { p_token: HSDB.token, p_id: id }).then(function (res) {
+          if (!res || !res.ok) {
+            var e = (res && res.error) || "";
+            try { toast(e === "not_found" ? "이미 삭제된 직원입니다." : "삭제하지 못했습니다 · " + (e || "서버 응답 없음")); } catch (e1) {}
+            return;
+          }
+          try { toast((hit ? hit.name : "직원") + " 직원 등록을 삭제했습니다"); } catch (e2) {}
+          try { hsdbPullPartners(true); } catch (e3) {}
+        }).catch(function () {});
+      });
+    });
+  }
+
   function partnerCardHtml(p) {
     var acts = "";
     var id = esc(p.id);
@@ -32088,6 +32170,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   function renderPartners() {
     renderPolicySend();
     try { renderAdminSummaryBar(); } catch (e0) {}
+    try { renderPstaffPendingAdmin(); } catch (ePsp0) {}
     var fbox = $("partnerFilter");
     if (fbox) {
       var fh = "";
@@ -34510,6 +34593,8 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   var PSTAFF_KEY = "hansung.quote.pstaff.v1";
   var PSTAFF = null;
   var PSTAFF_LIST = [];
+  var PSTAFF_PENDING_ADMIN = [];
+  var PSTAFF_PENDING_AGNAME = {};
   var PSTAFF_TARGET = "";
   var PSTAFF_LOAD_AT = 0, PSTAFF_LOAD_KEY = "";
   var PSTAFF_PERMS = [
@@ -34693,6 +34778,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       return '<div class="staff-item" data-pstaff-item="' + esc(s.id) + '">' +
         '<div class="staff-item-top"><b>' + esc(s.name || "") + "</b>" +
           '<span class="staff-tag">' + esc(s.role_label || "직원") + "</span>" +
+          (s.status === "pending" ? '<span class="p-status pending">본사 승인 대기</span>' : "") +
           '<span class="staff-code">코드 ···' + esc(s.code_hint || "") + "</span>" +
           '<button type="button" class="up-btn del" data-pstaff-del="' + esc(s.id) + '">삭제</button></div>' +
         '<p class="staff-note">허용: ' + esc(tabs) + "</p></div>";
@@ -34736,7 +34822,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       name: name, role_label: String(role || "").trim(), code: code, tabs: tabs, agency_ref: agency || null
     } }).then(function (res) {
       if (!res || !res.ok) { pstaffMsg(pstaffErrText(res), true); return; }
-      pstaffMsg(name + " 직원을 등록했습니다" + ((res.code || code) ? " · 접속코드 " + (res.code || code) + " (직원에게 이 번호를 알려 주세요)" : ""));
+      pstaffMsg(name + " 직원을 등록했습니다" + ((res.code || code) ? " · 접속코드 " + (res.code || code) + " (직원에게 이 번호를 알려 주세요)" : "") + " · 본사 승인 후 사용할 수 있습니다");
       ["pstaffName", "pstaffRole", "pstaffCode"].forEach(function (id) { if ($(id)) $(id).value = ""; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-pstaff-perm]"), function (cb) { cb.checked = false; });
       loadPartnerStaff(true);
