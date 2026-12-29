@@ -12531,7 +12531,9 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: row }).then(function (r2) {
           done++;
           if (r2 && r2.ok) { ok++; if (r2.id) { u.dbId = String(r2.id); } }
-          else lastErr = (r2 && (r2.error || r2.message)) || "";
+          else lastErr = (r2 && (r2.error === "code_duplicate" || r2.error === "code_taken" || r2.error === "code_reserved"))
+            ? "이미 사용 중인 접속코드입니다. 다른 번호를 입력해 주세요."
+            : ((r2 && (r2.message || r2.error)) || "");
           if (done === UPSTREAMS.length) {
             AGENCY_SYNC_LOCK = false;
             try { persistUpstreams(); } catch (eP) {}
