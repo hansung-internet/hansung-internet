@@ -4972,7 +4972,7 @@ body.is-work-mode #workHead{display:block}
 .work-head-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .work-role{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.02em;color:#15181F;background:var(--accent)}
 .work-role i{width:6px;height:6px;border-radius:50%;background:#15181F}
-.work-head h1{margin:10px 0 0;font-family:var(--font-display);font-size:clamp(21px,3.4vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
+.work-head h1,.work-head h2{margin:10px 0 0;font-family:var(--font-display);font-size:clamp(21px,3.4vw,28px);font-weight:800;letter-spacing:-.03em;color:#fff}
 .work-head p{margin:7px 0 0;font-size:12.4px;line-height:1.7;color:#A9B8CF;max-width:680px}
 .work-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 @media (min-width:720px){.work-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -5687,7 +5687,7 @@ body[data-mode="sales"].work-sales #workHead #salesMyFeeCard{display:block;margi
 
 /* A4 인쇄용 법적 문서 */
 .legal-sheet{background:#fff;color:#111;padding:26px 30px;font-family:"Pretendard","Malgun Gothic",sans-serif;font-size:11.2pt;line-height:1.72}
-.legal-sheet h1{margin:0 0 4px;font-size:19pt;letter-spacing:.32em;text-align:center;font-weight:800}
+.legal-sheet h1,.legal-sheet .ls-title{margin:0 0 4px;font-size:19pt;letter-spacing:.32em;text-align:center;font-weight:800}
 .legal-sheet h2{margin:16px 0 6px;font-size:11.6pt;font-weight:800;border-bottom:1px solid #ddd;padding-bottom:3px}
 .legal-sheet .ls-sub{text-align:center;font-size:9.6pt;color:#555;letter-spacing:.1em;margin-bottom:14px}
 .legal-sheet table{width:100%;border-collapse:collapse;margin:6px 0;font-size:9.6pt}
@@ -8438,6 +8438,20 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
   #promo .promo-frame{max-width:100%;padding:7px;border-radius:18px}
   #promo .promo-sound,#promo .promo-cta{min-height:44px;padding:10px 14px;font-size:13px}
 }
+
+/* ===== 2026-12-29 · 전국 공통 핵심 가이드 3편 (고객 화면 전용 · 작업 모드에서는 main > section 규칙으로 숨김) ===== */
+.core-guides-sec{padding:18px 0 2px}
+.core-guides-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 2px}
+.core-guides-head b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.core-guides-head a{font-size:12px;font-weight:700;color:var(--brand);white-space:nowrap}
+.core-guides{display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:0;list-style:none}
+@media (min-width:760px){.core-guides{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.core-guides a{display:flex;flex-direction:column;gap:3px;min-width:0;padding:13px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-decoration:none;transition:border-color .16s ease,transform .16s ease}
+.core-guides a:hover{border-color:rgba(255,90,44,.5);transform:translateY(-2px)}
+.core-guides .cg-k{font-family:var(--font-num);font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--brand)}
+.core-guides .cg-t{font-size:13.8px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.45;word-break:keep-all}
+.core-guides .cg-d{font-size:11.6px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+.core-guides .cg-go{margin-top:2px;font-size:11.6px;font-weight:800;color:var(--brand)}
 </style></head>
 <body id="top">
 <div id="reportPage" hidden></div>
@@ -8605,7 +8619,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         <span class="work-role"><i aria-hidden="true"></i><span id="workRoleLabel">협력점</span></span>
         <span class="live-chip"><i aria-hidden="true"></i>업무 전용 화면</span>
       </div>
-      <h1 id="workTitle">협력점 대시보드</h1>
+      <h2 id="workTitle">협력점 대시보드</h2>
       <p id="workDesc">접수·정산·증빙과 견적 계산을 한 화면에서 처리합니다.</p>
       <div class="work-kpis" id="workKpis"></div>
       <!-- 2026-12-19 · 협력점 계급(등급) 배지 카드 — 협력점 화면(sales) 전용, renderSalesTierCard()가 채움 -->
@@ -10486,6 +10500,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         <details style="margin-top:6px">
           <summary style="cursor:pointer;font-weight:700;color:var(--ink-2)">최근 누적 글 요약 보기</summary>
           <ul id="adminSeoRecentList" style="margin:6px 0 0 16px;padding:0;color:var(--ink-2)">
+            <li>[12/29 기술 SEO 수리 + 전국 공통 핵심 3편 · h1 1개 정리·tips.html 정적 링크 68개·단체 vs 개별가입 3년 총비용·10·16·20·30실 3사 요금표·견적 5가지 기준] 원룸 단체인터넷 vs 세대별 개별가입 3년 총비용 비교 · 원룸 다회선 인터넷·TV 10·16·20·30실 월 요금과 3년 총액 · 견적 비교 전 꼭 맞춰야 할 5가지 기준</li>
             <li>[12/29 10:05 · 건물 매매·폐업 시 다회선 인터넷 승계 vs 장비 반환·명의변경·울산 원룸·모텔] 건물 매매·폐업 시 다회선 인터넷 승계와 장비 반환 기준 (울산 원룸·모텔)</li>
             <li>[12/28 17:50 · 사무실 랜공사·기업 인터넷 가입·오피스넷 3사 비교·인테리어 랜선 매립·구미 사무실 랜공사] 사무실 랜공사·기업 인터넷 가입·오피스넷 3사 비교 — 인테리어 랜선 매립과 사무실 인터넷 설치 기준 (구미 사무실 랜공사 사례 · 상가 인터넷 · 구미국가산업단지 1~5단지 · 인터넷 견적왕)</li>
             <li>[12/28 10:05 · 고시원 인터넷·기숙사 와이파이 끊김 해결·호실별 AP 구성법·다회선 인터넷 설계·대구] 고시원 인터넷·기숙사 와이파이 끊김 해결 — 호실별 AP 구성법과 다회선 인터넷 설계 (대구 고시원 인터넷 사례 · 고시원 와이파이 끊김 · 원룸 인터넷 단체가입 · 건물주 인터넷 · 인터넷 견적왕)</li>
@@ -10597,6 +10612,18 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       <a href="./wonroom/"><span class="hs-tx"><b>원룸·다회선</b><small>원룸·모텔 단체인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
       <a href="./soho/"><span class="hs-tx"><b>매장·병원·소호</b><small>매장·상가·병원 인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
       <a href="./office/"><span class="hs-tx"><b>기업·랜공사</b><small>사무실·공장 오피스넷·구내 랜공사</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== 2026-12-29 · 전국 공통 핵심 가이드 3편 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
+<section class="core-guides-sec" aria-label="전국 공통 핵심 가이드">
+  <div class="wrap">
+    <div class="core-guides-head"><b>전국 공통 핵심 가이드</b><a href="./tips.html">전체 칼럼 보기 →</a></div>
+    <nav class="core-guides" aria-label="전국 공통 핵심 글 3편">
+      <a href="tips/2026-12-29-wonroom-group-vs-individual-internet-3year-cost.html"><span class="cg-k">GUIDE 01</span><span class="cg-t">원룸 단체인터넷 vs 세대별 개별가입, 3년 총비용·관리 부담 비교</span><span class="cg-d">10·16·20·30실 실측 요금과 개별가입 비교, 건물 규모별 추천</span><span class="cg-go">읽어보기 →</span></a>
+      <a href="tips/2026-12-29-multiline-internet-tv-cost-10-16-20-30-rooms.html"><span class="cg-k">GUIDE 02</span><span class="cg-t">원룸 다회선 인터넷·TV 10·16·20·30실 월 요금과 3년 총액 비교</span><span class="cg-d">3사 월 요금·호실당 환산·설치비·36개월 총액 한눈에</span><span class="cg-go">읽어보기 →</span></a>
+      <a href="tips/2026-12-29-wonroom-group-internet-quote-checklist.html"><span class="cg-k">GUIDE 03</span><span class="cg-t">원룸 단체인터넷 견적 비교 전 꼭 맞춰야 할 5가지 기준</span><span class="cg-d">회선 수·VAT·약정·공사비·사은품 조건 셀프 점검표</span><span class="cg-go">읽어보기 →</span></a>
     </nav>
   </div>
 </section>
@@ -15042,7 +15069,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var roomEx = (n.tenants[0] && n.tenants[0].room) ? n.tenants[0].room : "101호";
     var tag = ' class="np-sheet" data-theme="' + esc(c.theme) + '"';
     return '<div' + tag + ">" +
-      '<h1 class="np-title">[ 통신사 교체 설치 안내 ]</h1>' +
+      '<h2 class="np-title">[ 통신사 교체 설치 안내 ]</h2>' +
       '<p class="np-greet">안녕하십니까, <b class="np-brand">' + esc(c.name) + "</b> 인터넷 설치팀 입니다.</p>" +
       '<p class="np-addr">' + esc(addr) + "</p>" +
       '<p class="np-lead">인터넷 약정이 종료되어 <b class="np-brand">' + esc(c.name) + '</b>로 <u>신규 설치</u> 안내 드립니다.</p>' +
@@ -40368,7 +40395,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
           '<span class="rp-brand">견적왕 · 한성정보통신</span>' +
           '<a class="rp-site" href="/">전체 사이트 보기</a>' +
         "</header>" +
-        '<h1 class="rp-title">🏢 ' + esc(building) + " 전용<br>인터넷·TV 절감 리포트</h1>" +
+        '<h2 class="rp-title">🏢 ' + esc(building) + " 전용<br>인터넷·TV 절감 리포트</h2>" +
         '<p class="rp-sub">' + info.rooms + "실 · " + esc(data.s || "500M") + " · " + (Number(data.t) === 5 ? "5" : "3") + "년 약정 기준 · 항목 VAT 별도 · 합계 VAT 별도/포함</p>" +
         (function () {
           var pick = info.chosen;
@@ -45712,7 +45739,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         esc(v.label) + "</td><td class=\"ls-right\">" + fmt(k.principal) + "</td><td class=\"ls-right\">" + fmt(k.loss + k.penalty) + "</td></tr>";
     }).join("");
     return '<div class="legal-sheet">' +
-      "<h1>내 용 증 명 서</h1>" +
+      "<div class='ls-title'>내 용 증 명 서</div>" +
       '<p class="ls-sub">CONTENT CERTIFIED MAIL · ' + esc(draft.claimDate || todayYmd()) + "</p>" +
       "<h2>수신인</h2>" +
       '<p class="ls-party">성명 <b>' + esc(draft.name || "(이름 미입력)") + "</b>" + (draft.birth ? " (생년월일 " + esc(draft.birth) + ")" : "") +
@@ -46203,7 +46230,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var co = civilCompany();
     var due = civilDueDate(draft);
     return '<div class="legal-sheet">' +
-      '<h1 style="letter-spacing:.14em">지급명령 신청 · 청구원인</h1>' +
+      '<div class="ls-title" style="letter-spacing:.14em">지급명령 신청 · 청구원인</div>' +
       '<p class="ls-sub">대법원 전자소송 ecfs.scourt.go.kr</p>' +
       "<h2>채권자</h2><p class=\"ls-party\"><b>" + esc(co.name) + "</b> 대표 " + esc(draft.ceo || co.ceo) +
         " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address || "") + " · " + esc(co.phone) + "</p>" +
@@ -47973,7 +48000,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     if (!p) { toast("협력점을 찾지 못했습니다"); return false; }
     var co = civilCompany();
     var html = '<div class="legal-sheet">' +
-      "<h1 style=\"font-size:15pt;letter-spacing:.06em\">견적왕 업무위탁(협력점) 계약서</h1>" +
+      "<div class='ls-title' style=\"font-size:15pt;letter-spacing:.06em\">견적왕 업무위탁(협력점) 계약서</div>" +
       '<p class="ls-sub">' + esc(contractVersionLabel()) + "</p>" +
       '<p class="ls-party">위탁인(갑) <b>' + esc(co.name) + " (서비스명: 견적왕)</b> 대표 " + esc(co.ceo) + " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address) + "<br>" +
         "수탁인(을) <b>" + esc(p.name) + "</b> · 생년월일 " + esc(p.birth || "-") + " · 연락처 " + esc(p.phone || "-") +
@@ -48191,7 +48218,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       else body += "<p style=\"margin:0 0 4px\">" + esc(line.replace(/^  /, "")) + "</p>";
     });
     return '<div class="legal-sheet">' +
-      '<h1 style="font-size:15pt;letter-spacing:.06em">견적왕 업무위탁(협력점) 계약서</h1>' +
+      '<div class="ls-title" style="font-size:15pt;letter-spacing:.06em">견적왕 업무위탁(협력점) 계약서</div>' +
       '<p class="ls-sub">' + esc(snap.contractVersion) + " · 체결일 " + esc(snap.contractDateKor) + "</p>" +
       '<table><tbody>' +
         '<tr><th>위탁인(갑)</th><td><b>' + esc(co.name) + " (서비스명: 견적왕)</b> 대표 " + esc(co.ceo) + " · 사업자등록번호 " + esc(co.bizNo) + " · " + esc(co.address) + " · " + esc(co.phone) + "</td></tr>" +
