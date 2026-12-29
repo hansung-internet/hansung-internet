@@ -12608,6 +12608,23 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       });
       PSTAFF_PENDING_ADMIN = psp;
       PSTAFF_PENDING_AGNAME = agn;
+      /* 2026-12-29 · 서버 sales_partners(kind='staff', agency_ref 없음) 행을 이 기기 본사 직원 명부(STAFF)의 dbId 와 맞춥니다.
+         (마스터가 본사 직원을 완전 삭제할 때 서버 계정 id 로 hs_member_delete 를 부를 수 있게) */
+      try {
+        if (typeof STAFF !== "undefined" && STAFF && STAFF.length) {
+          var srvStaffByLocal = {};
+          (res.rows || []).forEach(function (row) {
+            if (row && row.kind === "staff" && !String(row.agency_ref || "") && String(row.site_id || "").indexOf("st:") === 0) {
+              srvStaffByLocal[String(row.site_id).slice(3)] = String(row.id || "");
+            }
+          });
+          var staffDbChanged = false;
+          STAFF.forEach(function (st) {
+            if (st && srvStaffByLocal[st.id] && String(st.dbId || "") !== srvStaffByLocal[st.id]) { st.dbId = srvStaffByLocal[st.id]; staffDbChanged = true; }
+          });
+          if (staffDbChanged) { try { persistStaff(); } catch (eStDb) {} }
+        }
+      } catch (eSrvStaff) {}
       try { mergeServerAgencies(res.rows || []); } catch (eAg) {}
       (res.rows || []).forEach(function (row) {
         if (!row) return;
@@ -28178,17 +28195,56 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return true;
   }
 
+  /* 2026-12-29 · 회원(상부점·하부점·본사 직원) 완전 삭제는 서버가 마스터로 확인한 본사 계정만 — public.hs_member_delete
+     · HSDB.role === 'admin' && HSDB.master === true (대표 마스터코드 세션) 만 true. 정산(admin_settle)·본사 직원(staff)·상부점(agency)·하부점(partner)은 false */
+  function canMemberHardDelete() {
+    try { return !!(hsdbOn() && hsdbHasSession() && HSDB.token && HSDB.role === "admin" && HSDB.master === true); } catch (e) { return false; }
+  }
+
+  function memberDeleteErrText(res) {
+    var e = String((res && (res.error || res.message)) || "");
+    var m = {
+      forbidden: "마스터코드 전용 권한입니다.",
+      insufficient_privilege: "마스터코드 전용 권한입니다.",
+      session_expired: "로그인이 만료되었습니다. 다시 로그인해 주세요.",
+      unauthorized: "로그인이 필요합니다.",
+      not_found: "이미 삭제된 회원입니다. 새로고침 후 확인해 주세요.",
+      network: "서버에 연결하지 못했습니다.",
+      offline: "서버에 연결하지 못했습니다."
+    };
+    return m[e] || (e || "서버 응답 없음");
+  }
+
   function removePartner(id) {
-    for (var i = 0; i < PARTNERS.length; i++) {
-      if (PARTNERS[i].id === id) { PARTNERS.splice(i, 1); break; }
+    var p = partnerById(id);
+    if (!p) return;
+    if (!canMemberHardDelete()) { toast("완전 삭제는 마스터코드 전용 권한입니다."); return; }
+    var dropPartnerLocal = function (msg) {
+      for (var i = 0; i < PARTNERS.length; i++) {
+        if (PARTNERS[i].id === id) { PARTNERS.splice(i, 1); break; }
+      }
+      if (ACTIVE_REP && ACTIVE_REP.id === id) setActiveRep(null);
+      persistPartners();
+      renderPartners();
+      renderRepSelect();
+      renderRepSelf();
+      updateAdminBadge();
+      toast(msg);
+    };
+    /* 서버(sales_partners)에 올라간 하부점이면 서버에서 완전히 삭제된 뒤에만 이 기기 목록에서도 지웁니다 */
+    if (!p.dbId || !hsdbOn() || !hsdbHasSession()) {
+      dropPartnerLocal("협력점 명단에서 삭제했습니다 · 서버 계정 없는 이 기기 항목");
+      return;
     }
-    if (ACTIVE_REP && ACTIVE_REP.id === id) setActiveRep(null);
-    persistPartners();
-    renderPartners();
-    renderRepSelect();
-    renderRepSelf();
-    updateAdminBadge();
-    toast("협력점 명단에서 삭제했습니다");
+    hsdbCall("hs_member_delete", { p_token: HSDB.token, p_id: String(p.dbId) }).then(function (res) {
+      if (!res || !res.ok) {
+        toast("삭제하지 못했습니다 · " + memberDeleteErrText(res));
+        return;
+      }
+      dropPartnerLocal("서버에서 완전히 삭제했습니다" + (res.detached_partners ? " · 연결된 하부점 " + res.detached_partners + "곳 분리" : ""));
+    }).catch(function () {
+      toast("서버에 연결하지 못해 삭제하지 못했습니다.");
+    });
   }
 
   function setActiveRep(partner) {
@@ -32064,7 +32120,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     }
     if (!list) return;
     var permLabel = function (k) { try { return partnerStaffPermLabel(k); } catch (e) { return k; } };
-    var canDelete = (HSDB.role === "admin");
+    var canDelete = canMemberHardDelete();
     list.innerHTML = rows.map(function (s) {
       var ag = PSTAFF_PENDING_AGNAME[String(s.agency_ref || "")] || "파트너";
       var tabs = (s.tabs || []).map(permLabel).join(" · ") || "권한 없음";
@@ -32132,7 +32188,8 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       acts += '<button type="button" class="primary" data-p-act="restore" data-p-id="' + id + '">복구(승인)</button>';
     }
     if (p.status !== "banned") acts += '<button type="button" class="danger" data-p-act="ban" data-p-id="' + id + '">추방(차단)</button>';
-    acts += '<button type="button" class="danger" data-p-act="delete" data-p-id="' + id + '">삭제</button>';
+    /* 2026-12-29 · 완전 삭제는 마스터코드 전용 — 마스터가 아니면 버튼 자체를 보이지 않습니다 */
+    if (canMemberHardDelete()) acts += '<button type="button" class="danger" data-p-act="delete" data-p-id="' + id + '">삭제</button>';
 
     return '<div class="partner-card" data-partner="' + id + '">' +
       '<div class="partner-top"><b>' + esc(p.name) + '</b>' +
@@ -32455,23 +32512,41 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return { ok: true, msg: u.name + " 새 상부점 코드 " + code + "로 재부여했습니다", code: code };
   }
 
-  function removeUpstream(id) {
+  function removeUpstream(id, opts) {
     var u = upstreamById(id);
     if (!u) return { ok: false, msg: "파트너를 찾지 못했습니다." };
-    UPSTREAMS = UPSTREAMS.filter(function (x) { return x.id !== u.id; });
-    LEADS.forEach(function (l) { if (String(l.upstreamId || "") === u.id) l.upstreamId = ""; });
-    persistUpstreams();
-    persistLeads();
-    if (TAXINFO.upstream) delete TAXINFO.upstream[u.id];
-    persistTaxInfo();
-    renderUpstream();
-    renderAdminLeads();
-    /* 2026-12-21 · 서버에 있는 파트너 계정을 삭제하면 서버에서도 사용중지(paused)해 다시 목록에 살아나지 않게 합니다. */
-    if (u.dbId && hsdbOn() && hsdbHasSession() && HSDB.role === "admin") {
-      hsdbCall("hs_partner_upsert", { p_token: HSDB.token, p_row: { id: String(u.dbId), kind: "agency", status: "paused" } })
-        .then(function (r) { if (r && r.ok) { try { toast("파트너 " + u.name + " 서버 계정도 사용중지했습니다"); } catch (eT) {} } })
-        .catch(function () {});
+    /* 2026-12-29 · 상부점 완전 삭제는 마스터코드 전용 — 서버(hs_member_delete)가 삭제를 확인한 뒤에만 이 기기 목록에서 지웁니다 */
+    if (!canMemberHardDelete()) return { ok: false, msg: "완전 삭제는 마스터코드 전용 권한입니다." };
+    if (!(opts && opts.armed) && typeof window.confirm === "function") {
+      if (!window.confirm("상부점 " + u.name + "을(를) 완전히 삭제할까요? 소속 직원 계정도 함께 삭제되며, 기존 접수 내역은 보존됩니다.")) return { ok: false, msg: "삭제를 취소했습니다." };
     }
+    var dropUpstreamLocal = function () {
+      UPSTREAMS = UPSTREAMS.filter(function (x) { return x.id !== u.id; });
+      LEADS.forEach(function (l) { if (String(l.upstreamId || "") === u.id) { l.upstreamId = ""; l.upstreamName = ""; } });
+      persistUpstreams();
+      persistLeads();
+      if (TAXINFO.upstream) delete TAXINFO.upstream[u.id];
+      persistTaxInfo();
+      renderUpstream();
+      renderAdminLeads();
+    };
+    if (u.dbId && hsdbOn() && hsdbHasSession()) {
+      hsdbCall("hs_member_delete", { p_token: HSDB.token, p_id: String(u.dbId) }).then(function (res) {
+        if (!res || !res.ok) {
+          try { toast("삭제하지 못했습니다 · " + memberDeleteErrText(res)); } catch (eT0) {}
+          return;
+        }
+        dropUpstreamLocal();
+        var extra = "";
+        if (res.pstaff_deleted) extra += " · 소속 직원 " + res.pstaff_deleted + "명 함께 삭제";
+        if (res.detached_partners) extra += " · 연결된 하부점 " + res.detached_partners + "곳 분리";
+        try { toast("상부점 " + u.name + "을(를) 서버에서 완전히 삭제했습니다" + extra); } catch (eT1) {}
+      }).catch(function () {
+        try { toast("서버에 연결하지 못해 삭제하지 못했습니다."); } catch (eT2) {}
+      });
+      return { ok: true, msg: "" };
+    }
+    dropUpstreamLocal();
     return { ok: true, msg: "파트너 " + u.name + "을(를) 삭제했습니다. 접수의 파트너 지정도 해제됩니다." };
   }
 
@@ -33391,7 +33466,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
               '<button type="button" class="up-btn" data-up-regen="' + esc(u.id) + '">코드 재부여</button>' +
               '<button type="button" class="up-btn" data-inv-open="upstream" data-inv-id="' + esc(u.id) + '">🧾 거래명세표</button>' +
               '<button type="button" class="up-btn' + (issued ? " pay" : "") + '" data-inv-issue="upstream" data-inv-id="' + esc(u.id) + '">' + (issued ? "발행완료 취소" : "발행완료") + "</button>" +
-              '<button type="button" class="up-btn del" data-up-del="' + esc(u.id) + '">삭제</button>' +
+              (canMemberHardDelete() ? '<button type="button" class="up-btn del" data-up-del="' + esc(u.id) + '">삭제</button>' : '') +
             "</div>" +
           "</div>" +
         "</div>";
@@ -33426,8 +33501,18 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     });
     Array.prototype.forEach.call(pane.querySelectorAll("[data-up-del]"), function (b) {
       b.addEventListener("click", function () {
-        var res = removeUpstream(b.getAttribute("data-up-del"));
-        toast(res.msg);
+        var upId = b.getAttribute("data-up-del");
+        var u = upstreamById(upId);
+        if (!canMemberHardDelete()) { toast("완전 삭제는 마스터코드 전용 권한입니다."); return; }
+        /* 2026-12-29 · 실수 삭제 방지 2단계 — 첫 클릭은 무장만, 한 번 더 눌러야 완전 삭제 */
+        if (b.getAttribute("data-armed") !== "1") {
+          b.setAttribute("data-armed", "1");
+          b.textContent = "정말 삭제?";
+          toast("한 번 더 누르면 상부점 " + (u ? u.name : "") + "을(를) 완전히 삭제합니다 · 소속 직원 계정도 함께 삭제되며 기존 접수 내역은 보존됩니다");
+          return;
+        }
+        var res = removeUpstream(upId, { armed: true });
+        if (res && res.msg) toast(res.msg);
       });
     });
     Array.prototype.forEach.call(pane.querySelectorAll("[data-inv-open]"), function (b) {
@@ -37551,6 +37636,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       STAFF_PERM_KEYS.forEach(function (k) { perms[k] = !!(s.perms && s.perms[k]); });
       return {
         id: String(s.id || ("st" + String(Date.now()).slice(-6) + String(Math.floor(Math.random() * 900) + 100))),
+        dbId: String(s.dbId || ""),
         name: String(s.name || "").trim(),
         role: String(s.role || "").trim() || "직원",
         code: digits(String(s.code || "")),
@@ -37641,13 +37727,53 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     return { ok: true, msg: s.name + " " + s.role + " 권한을 저장했습니다" };
   }
 
-  function removeStaff(id) {    var s = staffById(id);
+  function removeStaff(id) {
+    var s = staffById(id);
     if (!s) return { ok: false, msg: "직원을 찾지 못했습니다." };
-    STAFF = STAFF.filter(function (x) { return x.id !== s.id; });
-    persistStaff();
-    if (STAFF_SESSION && STAFF_SESSION.id === s.id) clearStaffSession();
-    renderStaffAdmin();
-    return { ok: true, msg: s.name + " 계정을 삭제했습니다" };
+    /* 2026-12-29 · 본사 직원 완전 삭제도 마스터코드 전용 — 서버(sales_partners kind='staff', agency_ref 없음)에 올라간 행이 있으면 함께 삭제 */
+    if (!canMemberHardDelete()) return { ok: false, msg: "완전 삭제는 마스터코드 전용 권한입니다." };
+    var dropStaffLocal = function (msg) {
+      STAFF = STAFF.filter(function (x) { return x.id !== s.id; });
+      persistStaff();
+      if (STAFF_SESSION && STAFF_SESSION.id === s.id) clearStaffSession();
+      renderStaffAdmin();
+      return { ok: true, msg: msg };
+    };
+    if (!hsdbOn() || !hsdbHasSession()) return dropStaffLocal(s.name + " 계정을 이 기기에서 삭제했습니다");
+    var hardDeleteStaff = function (pid) {
+      hsdbCall("hs_member_delete", { p_token: HSDB.token, p_id: String(pid) }).then(function (res) {
+        if (!res || !res.ok) {
+          try { toast("삭제하지 못했습니다 · " + memberDeleteErrText(res)); } catch (eS1) {}
+          return;
+        }
+        var r = dropStaffLocal(s.name + " 계정을 서버에서 완전히 삭제했습니다");
+        try { toast(r.msg); } catch (eS2) {}
+      }).catch(function () { try { toast("서버에 연결하지 못해 삭제하지 못했습니다."); } catch (eS3) {} });
+    };
+    if (s.dbId) { hardDeleteStaff(s.dbId); return { ok: true, msg: "" }; }
+    /* 이 기기 직원 id(site_id 'st:'+id)로 서버에 올라간 행이 있으면 찾아서 함께 완전 삭제 */
+    hsdbCall("hs_partners_list", { p_token: HSDB.token, p_kind: "staff" }).then(function (res) {
+      if (!res || !res.ok) {
+        var r0 = dropStaffLocal(s.name + " 계정을 이 기기에서 삭제했습니다 · 서버 계정은 확인하지 못했습니다");
+        try { toast(r0.msg); } catch (eS4) {}
+        return;
+      }
+      var hit = null;
+      (res.rows || []).forEach(function (row) {
+        if (!row || row.kind !== "staff" || String(row.agency_ref || "")) return;
+        if (String(row.site_id || "") === "st:" + s.id) hit = row;
+      });
+      if (hit && hit.id) {
+        hardDeleteStaff(hit.id);
+      } else {
+        var r1 = dropStaffLocal(s.name + " 계정을 삭제했습니다");
+        try { toast(r1.msg); } catch (eS5) {}
+      }
+    }).catch(function () {
+      var r2 = dropStaffLocal(s.name + " 계정을 이 기기에서 삭제했습니다");
+      try { toast(r2.msg); } catch (eS6) {}
+    });
+    return { ok: true, msg: "" };
   }
 
   /* 직원·관리자 접속코드 재부여 — 마스터·협력점·파트너 코드와 겹치지 않게 */
@@ -37935,7 +38061,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         '<div class="staff-actions">' +
           '<button type="button" class="up-btn" data-staff-save="' + esc(s.id) + '">권한 저장</button>' +
           '<button type="button" class="up-btn" data-staff-toggle="' + esc(s.id) + '">' + (s.active === false ? "사용 재개" : "사용 중지") + "</button>" +
-          '<button type="button" class="up-btn del" data-staff-del="' + esc(s.id) + '">삭제</button>' +
+          (canMemberHardDelete() ? '<button type="button" class="up-btn del" data-staff-del="' + esc(s.id) + '">삭제</button>' : '') +
         "</div></div>";
     }).join("");
     wireStaffAdmin();
@@ -37977,8 +38103,15 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       });
       Array.prototype.forEach.call(list.querySelectorAll("[data-staff-del]"), function (b) {
         b.addEventListener("click", function () {
+          if (!canMemberHardDelete()) { toast("완전 삭제는 마스터코드 전용 권한입니다."); return; }
+          /* 2026-12-29 · 실수 삭제 방지 2단계 — 첫 클릭은 무장만, 한 번 더 눌러야 삭제 */
+          if (b.getAttribute("data-armed") !== "1") {
+            b.setAttribute("data-armed", "1");
+            b.textContent = "정말 삭제?";
+            return;
+          }
           var res = removeStaff(b.getAttribute("data-staff-del"));
-          toast(res.msg);
+          if (res && res.msg) toast(res.msg);
         });
       });
     }
