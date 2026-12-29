@@ -225,9 +225,7 @@
   --brand-strong:#E5461A;
   --brand-soft:#FFF1EA;
   --accent:#FF5A2C;
-  /* 2026-12-28 · 흰 글씨 주 버튼 배경 — #FF5A2C(3.11:1) → #C43D16(5.22:1), 장식·로고 오렌지 톤은 --brand 유지 */
-  --brand-btn:#C43D16;
-  --brand-btn-hover:#A8320F;
+  /* 2026-12-29 · 흰 글씨 주 버튼도 원조(12/28 오전)의 쨍한 오렌지 --brand 그대로 사용 (칙칙한 벽돌색 #C43D16 제거) */
   --accent-deep:#D9410F;
   --navy:#0B1220;
   --radius:20px;
@@ -330,8 +328,8 @@ body:not(.master-on) .master-bar{display:none !important}
 }
 .btn:active{transform:translateY(1px)}
 .btn[hidden]{display:none}
-.btn-primary{background:var(--brand-btn);color:#fff;box-shadow:0 12px 26px -14px rgba(196,61,22,.85)}
-.btn-primary:hover{background:var(--brand-btn-hover)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 12px 26px -14px rgba(255,90,44,.85)}
+.btn-primary:hover{background:var(--brand-strong)}
 .btn-light{background:#fff;color:#15181F;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
 .btn-light:hover{background:#F1F5F9}
 .btn-ghost{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#EAF0FA}
@@ -728,8 +726,8 @@ body:not(.master-on) .master-bar{display:none !important}
 }
 .seg button:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--surface-line));color:var(--ink-2)}
 .seg button[aria-pressed="true"]{
-  background:var(--brand-btn);border-color:var(--brand-btn);color:#fff;
-  box-shadow:0 10px 22px -14px rgba(196,61,22,.95);
+  background:var(--brand);border-color:var(--brand);color:#fff;
+  box-shadow:0 10px 22px -14px rgba(255,90,44,.95);
 }
 .scale-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .scale-value{
@@ -760,7 +758,7 @@ body:not(.master-on) .master-bar{display:none !important}
   transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s,transform .06s;
 }
 .scale-step:hover:not(:disabled){color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--surface-line))}
-.scale-step:active:not(:disabled){background:var(--brand-btn);border-color:var(--brand-btn);color:#fff;transform:scale(.93);box-shadow:0 8px 18px -12px rgba(196,61,22,.9)}
+.scale-step:active:not(:disabled){background:var(--brand);border-color:var(--brand);color:#fff;transform:scale(.93);box-shadow:0 8px 18px -12px rgba(255,90,44,.9)}
 .scale-step:disabled{opacity:.3;cursor:not-allowed}
 .scale-step svg{display:block;width:20px;height:20px}
 .scale-step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -841,7 +839,7 @@ input[type="range"]::-moz-range-thumb{
   padding:4px 9px;border-radius:999px;
   background:rgba(255,90,44,.22);border:1px solid rgba(255,90,44,.45);
 }
-.res-card.best .res-badge{color:#fff;background:linear-gradient(180deg,#CE4520,#C43D16);border:0}
+.res-card.best .res-badge{color:#fff;background:linear-gradient(180deg,#FF7A4D,#EE4413);border:0}
 .res-price{display:flex;align-items:baseline;gap:5px;margin-top:5px}
 .res-price b{
   font-family:var(--font-num);font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;
@@ -1231,10 +1229,10 @@ input[type="range"]::-moz-range-thumb{
   .np-sheet{max-width:none;width:100%;font-size:10.2pt;padding:.2cm .2cm}
 }
 .btn-solid{
-  background:var(--brand-btn);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;min-height:48px;
-  box-shadow:0 14px 28px -18px rgba(196,61,22,.95);
+  background:var(--brand);color:#fff;font-size:15px;font-weight:700;padding:14px 18px;border-radius:13px;min-height:48px;
+  box-shadow:0 14px 28px -18px rgba(255,90,44,.95);
 }
-.btn-solid:hover{background:var(--brand-btn-hover)}
+.btn-solid:hover{background:var(--brand-strong)}
 .btn-solid .ic{color:#fff;stroke-width:2}
 .btn-outline{
   background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
@@ -3084,8 +3082,8 @@ body{font-variant-numeric:tabular-nums}
 
 /* buttons */
 .btn{border-radius:15px;font-weight:800}
-.btn-primary{background:linear-gradient(180deg,#CE4520,#C43D16);border-color:rgba(168,50,15,.5);box-shadow:0 14px 28px -16px rgba(168,50,15,.9),inset 0 1px 0 rgba(255,255,255,.26)}
-.btn-primary:hover{background:linear-gradient(180deg,#D24B24,#A8320F)}
+.btn-primary{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:rgba(214,62,14,.5);box-shadow:0 14px 28px -16px rgba(240,74,29,.9),inset 0 1px 0 rgba(255,255,255,.32)}
+.btn-primary:hover{background:linear-gradient(180deg,#FF8158,#E5461A)}
 .btn-outline{background:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .btn-outline:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line));background:var(--brand-soft)}
 
@@ -3101,7 +3099,7 @@ body{font-variant-numeric:tabular-nums}
   box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px -14px rgba(15,23,42,.10),0 60px 120px -90px rgba(15,23,42,.28)}
 .calc-tabs{background:#F1F5F9;border-color:#E2E8F0}
 .calc-tabs button[aria-selected="true"]{box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 22px -16px rgba(15,23,42,.45)}
-.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#CE4520,#C43D16);border-color:#A8320F;box-shadow:0 12px 24px -15px rgba(168,50,15,.95),inset 0 1px 0 rgba(255,255,255,.26)}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FF7043,#F04A1D);border-color:#E5461A;box-shadow:0 12px 24px -15px rgba(240,74,29,.95),inset 0 1px 0 rgba(255,255,255,.3)}
 .seats{background:linear-gradient(180deg,#F8FAFC,#F1F5F9)}
 .num-field,.presets button,.qty-row,.opt,.scale-step{background:#F8FAFC;border-color:#E2E8F0}
 .opt[aria-pressed="true"]{background:var(--brand-soft);box-shadow:inset 0 0 0 1px rgba(255,90,44,.25),0 6px 16px -14px rgba(240,74,29,.7)}
@@ -3116,7 +3114,7 @@ body{font-variant-numeric:tabular-nums}
 .res-name::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c,#94A3B8);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#94A3B8) 16%,transparent)}
 .res-name.has-brand{display:inline-flex;align-items:center;gap:8px}
 .res-name.has-brand::before,.res-card[data-carrier] .res-name.has-brand::before{content:none;display:none}
-.res-badge{background:linear-gradient(180deg,#CE4520,#C43D16);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(168,50,15,.55);font-weight:800;letter-spacing:.02em}
+.res-badge{background:linear-gradient(180deg,#FF6B3D,#EE4A1A);color:#fff;border:0;box-shadow:0 6px 14px -8px rgba(238,74,26,.55);font-weight:800;letter-spacing:.02em}
 .res-price b{font-size:30px;letter-spacing:-.035em}
 
 /* 추가 비교 후보 — KT스카이라이프 · LG헬로비전 */
@@ -3207,7 +3205,7 @@ body{font-variant-numeric:tabular-nums}
   background:linear-gradient(180deg,rgba(255,90,44,.045) 0%,#FFFFFF 36%);
   box-shadow:0 0 0 4px rgba(255,90,44,.055),0 22px 48px -24px rgba(255,90,44,.34),0 12px 32px -18px rgba(15,23,42,.12)}
 .res-card.best::before{display:none}
-.res-card.best .res-badge{background:linear-gradient(180deg,#CE4520,#C43D16);border:0;color:#fff;box-shadow:0 8px 18px -10px rgba(168,50,15,.7)}
+.res-card.best .res-badge{background:linear-gradient(180deg,#FF7A4D,#EE4413);border:0;color:#fff;box-shadow:0 8px 18px -10px rgba(238,68,19,.7)}
 .res-card.best .res-name{color:var(--ink)}
 .res-card.best .res-name::before{background:var(--c,var(--brand));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--brand)) 16%,transparent)}
 .res-card.best .res-price b{color:var(--ink)}
@@ -6431,7 +6429,7 @@ body.report-mode > *:not(#reportPage){display:none !important}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-sparks,.hero-sheen,.h1-flow-clip{display:none}
-  .hero-sparks i,.hero-sheen,.h1-flow,.eyebrow.rank::after,.topbar-call::after,.aiw-btn::after{animation:none !important}
+  .hero-sparks i,.hero-sheen,.h1-flow,.eyebrow.rank::after,.hero .eyebrow::after,.hero-cta .hero-compare-btn::after,.hero-cta .hero-call-btn::after,.topbar-call::after,.aiw-btn::after{animation:none !important}
 }
 
 
@@ -6503,7 +6501,7 @@ body.master-on #modeBar{display:none !important}
   /* 큰 면적을 매 프레임 다시 칠하던 무한 루프 */
   .hero::after,.hero-aurora,.hero-art::before,.glass-deck{animation:none!important}
   .hero-sheen,.h1-flow-clip{display:none!important}
-  .eyebrow.rank::after,.topbar-call::after,.aiw-btn::after{animation:none!important;display:none!important}
+  .eyebrow.rank::after,.hero .eyebrow::after,.topbar-call::after,.aiw-btn::after{animation:none!important;display:none!important}
   /* box-shadow를 매 프레임 다시 칠하던 점멸 — 멈춰도 같은 점 모양입니다 */
   .visit-pill .vdot,.gd-live i,.lt-dot,.gd-spark,.gd-badge{animation:none!important}
   .pref-glow{animation:none!important}
@@ -7684,8 +7682,8 @@ body > footer{contain-intrinsic-size:auto 610px}
    ============================================================ */
 .anim-off::before,.anim-off::after,
 .anim-off .hero-sparks i,.anim-off .h1-stars i,.anim-off .h1-flow,.anim-off h1 em,
-.anim-off .eyebrow.rank::after,.anim-off .topbar-call::after,.anim-off .aiw-btn::after,
-.anim-off .visit-pill::after,.anim-off .hero-cta .btn-light::after,.anim-off .hero-cta .btn-ghost::after,.anim-off .res-card.best .res-badge::after,.anim-off .res-quote-btn.res-quote-consult::after,.anim-off .res-scratch .rs-cta::after,
+.anim-off .eyebrow.rank::after,.anim-off .hero .eyebrow::after,.anim-off .topbar-call::after,.anim-off .aiw-btn::after,
+.anim-off .visit-pill::after,.anim-off .hero-cta .btn-light::after,.anim-off .hero-cta .btn-ghost::after,.anim-off .hero-cta .hero-compare-btn::after,.anim-off .hero-cta .hero-call-btn::after,.anim-off .res-card.best .res-badge::after,.anim-off .res-quote-btn.res-quote-consult::after,.anim-off .res-scratch .rs-cta::after,
 .anim-off .lt-track,.anim-off .lt-dot,
 .anim-off .pref-line,.anim-off .pref-area,.anim-off .pref-line-glow,.anim-off .pref-dot,
 .anim-off .pref-halo,.anim-off .pref-spark,.anim-off .pref-shimmer,.anim-off .pref-glow,.anim-off .pref-live i,
@@ -7712,8 +7710,8 @@ body > footer{contain-intrinsic-size:auto 610px}
   .h1-stars i{animation:none!important;will-change:auto!important;filter:none!important;opacity:.7!important;transform:translate3d(-50%,-50%,0) rotate(0deg) scale(.9)!important}
   .h1-stars i:nth-child(2n){opacity:.5!important}
   /* 버튼·배지의 대각선 광택 스윕 (정지 시 원래 위치가 바깥이라 화면 차이 없음) */
-  .hero-cta .btn-light::after,.hero-cta .btn-ghost::after,.visit-pill::after,.res-card.best .res-badge::after{animation:none!important}
-  .eyebrow.rank::after,.topbar-call::after,.aiw-btn::after{animation:none!important;display:none!important}
+  .hero-cta .btn-light::after,.hero-cta .btn-ghost::after,.hero-cta .hero-compare-btn::after,.hero-cta .hero-call-btn::after,.visit-pill::after,.res-card.best .res-badge::after{animation:none!important}
+  .eyebrow.rank::after,.hero .eyebrow::after,.topbar-call::after,.aiw-btn::after{animation:none!important;display:none!important}
   /* 등장 페이드·슬라이드 트랜지션: 스크롤로 화면에 들어올 때마다 프레임마다 스타일을 다시 계산하므로
      모바일에서는 내용을 바로 보여 주고 전환만 생략합니다(정지 화면은 완성 상태와 동일) */
   .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
@@ -8365,16 +8363,24 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
 
 /* ============================================================
    2026-12-28 · GPT 고객 화면 개선안 TOP5 반영 (히어로 → 요금 계산기 → 비교 요약 → 안내)
-   · 흰 글씨 주 버튼 #C43D16 · 주 버튼 최소 높이 48px · 모바일 좌우 20px
+   · (12/29 복원: 주 버튼 색은 원조 오렌지 그라디언트로 되돌림) · 주 버튼 최소 높이 48px · 모바일 좌우 20px
    ============================================================ */
-.hero-compare-btn{min-height:56px;font-size:16.5px;letter-spacing:-.02em;background:linear-gradient(135deg,#C43D16 0%,#A8320F 100%) !important;border:1px solid rgba(255,178,146,.42) !important;color:#fff !important;box-shadow:0 16px 34px -16px rgba(120,34,10,.85),inset 0 1px 0 rgba(255,255,255,.22) !important;text-shadow:none}
-.hero-compare-btn:hover{background:linear-gradient(135deg,#D24B24 0%,#B53711 100%) !important}
-.hero-compare-btn .ic{color:#fff;stroke-width:2.2}
+/* 2026-12-29 · 원조(12/28 오전 f8031d6) 색감·퀄리티 복원 — 쨍한 코랄·오렌지 그라디언트 + 광택/글로우/유리 테두리 (크기·배치는 12/28 그대로) */
+.hero-cta .hero-compare-btn{position:relative;overflow:hidden;min-height:56px;font-size:16.5px;letter-spacing:-.02em;background:linear-gradient(135deg,#FF6B3D 0%,#FF4D1A 100%) !important;border:1px solid rgba(255,196,168,.55) !important;color:#fff !important;text-shadow:0 1px 0 rgba(150,38,6,.35);box-shadow:0 14px 34px -8px rgba(255,90,44,.55),inset 0 1px 0 rgba(255,255,255,.32),0 0 0 1px rgba(255,120,70,.18) !important}
+.hero-cta .hero-compare-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 52%)}
+.hero-cta .hero-compare-btn::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:30%;pointer-events:none;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.16) 58%,transparent 100%);transform:translateX(-190%) skewX(-16deg);animation:shimmerSweep 6.4s ease-in-out infinite}
+.hero-cta .hero-compare-btn:hover{background:linear-gradient(135deg,#FF7F53 0%,#FF5A24 100%) !important;transform:translateY(-2px);box-shadow:0 20px 44px -10px rgba(255,90,44,.65),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,140,90,.28) !important}
+.hero-cta .hero-compare-btn .ic{color:#fff !important;stroke-width:2.2}
 .hero-cta-note{display:flex;align-items:center;gap:6px;margin:0;font-size:12.8px;font-weight:600;color:#BAC6D9;line-height:1.5}
 .hero-cta-note .ic{width:14px;height:14px;color:#FFB29A;stroke-width:2.8}
-.hero-call-btn{justify-self:center;width:auto !important;min-height:48px;padding:12px 22px !important;font-size:14.5px;font-weight:800;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.24);color:#EAF0FA;box-shadow:none}
-.hero-call-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
-.hero-call-btn .ic{width:16px;height:16px}
+.hero-cta .hero-call-btn{position:relative;overflow:hidden;justify-self:center;width:auto !important;min-height:48px;padding:12px 22px !important;font-size:14.5px;font-weight:800;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.24);color:#EEF3FC;box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 12px 28px -24px rgba(2,6,23,.95);text-shadow:none}
+.hero-cta .hero-call-btn::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:26%;pointer-events:none;opacity:.4;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.16) 58%,transparent 100%);transform:translateX(-190%) skewX(-16deg);animation:shimmerSweep 6.4s ease-in-out 1.6s infinite}
+.hero-cta .hero-call-btn:hover{background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.08));border-color:rgba(255,255,255,.38);transform:translateY(-1px)}
+.hero-cta .hero-call-btn .ic{width:16px;height:16px}
+/* 원조 히어로 아이브로우 골드 테두리·금빛 아이콘 (.eyebrow.rank 색감을 현재 문구에 그대로) */
+.hero .eyebrow{gap:7px;color:#FFE8BE;border-color:rgba(255,196,80,.34);background:linear-gradient(180deg, rgba(255,196,80,.18), rgba(255,150,60,.05));box-shadow:0 12px 28px -20px rgba(2,6,23,.95),inset 0 1px 0 rgba(255,220,150,.26),0 0 0 1px rgba(255,196,80,.08);position:relative;overflow:hidden;isolation:isolate}
+.hero .eyebrow .ic{width:14px;height:14px;color:#FFC53D;stroke-width:2}
+.hero .eyebrow::after{content:"";position:absolute;top:-70%;bottom:-70%;left:0;width:34%;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,238,196,.8) 50%,rgba(255,255,255,0));transform:translate3d(-170%,0,0) skewX(-18deg);will-change:transform;animation:badgeSheen 7.6s ease-in-out infinite}
 .hero-cta .hero-cta-main{grid-template-columns:minmax(0,1fr)}
 .hero-cta .hero-compare-btn{width:100%}
 /* 신뢰 스트립은 계산기 아래에서 겹침 없이 이어지도록 */
