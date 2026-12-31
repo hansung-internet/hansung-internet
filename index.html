@@ -2152,6 +2152,9 @@ body.work-agency #partnerBoardExit{display:none !important}
 .pin-err{min-height:15px;margin-top:5px;font-size:11px;font-weight:700;color:#D14343}
 .modal-card .btn{width:100%;margin-top:4px}
 .modal-foot{margin-top:9px;text-align:center;font-size:10.2px;line-height:1.6;color:var(--muted)}
+.pin-signup-row{margin:10px 0 0;text-align:center;font-size:11px;line-height:1.5;color:var(--muted)}
+.pin-signup-btn{margin-left:5px;padding:6px 14px;min-height:34px;border:1px solid var(--brand);border-radius:999px;background:rgba(255,90,44,.07);color:var(--brand);font-family:inherit;font-size:11.4px;font-weight:800;cursor:pointer}
+.pin-signup-btn:hover,.pin-signup-btn:focus-visible{background:var(--brand);color:#fff}
 .modal.shake .modal-card{animation:pinShake .32s ease}
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
 
@@ -11110,6 +11113,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         <button type="submit" class="btn btn-solid" id="pinSubmit">입장하기</button>
       </form>
       <p class="modal-foot">견적왕에서 승인하면 <b>접속코드</b>가 발급됩니다. 승인된 본인 접속코드만 입장할 수 있습니다.</p>
+      <p class="pin-signup-row">아직 등록 전이신가요? <button type="button" class="pin-signup-btn" id="pinGoApply">회원가입 신청</button></p>
     </div>
 
     <div class="gate-view" id="gateAgency" hidden>
@@ -36310,6 +36314,13 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     Array.prototype.forEach.call(document.querySelectorAll("[data-pin-close]"), function (b) {
       b.addEventListener("click", closePin);
     });
+    if ($("pinGoApply")) {
+      $("pinGoApply").addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        closePin({ internal: true });
+        openApplyModal();
+      });
+    }
     if ($("pinForm")) {
       try { wireNameRule($("pinName"), $("pinNameHint")); } catch (eNR) {}
       $("pinForm").addEventListener("submit", function (e) {
