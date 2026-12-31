@@ -7160,7 +7160,7 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-close:hover{background:rgba(255,255,255,.16)}
 .mn-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 
-.mn-links{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.mn-links{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 30px;display:flex;flex-direction:column;gap:6px}
 .mn-links a{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:56px;padding:9px 10px 9px 14px;border-radius:13px;
@@ -7173,6 +7173,16 @@ body.is-work-mode .mn-backdrop,body.is-work-mode .mn-sheet{display:none !importa
 .mn-t{font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
 .mn-d{font-size:12px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mn-arrow{flex:0 0 auto;width:18px;height:18px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 2027-01-01 · 메뉴 드로어 안 서비스 안내 · 핵심 가이드 묶음 */
+.mn-group{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+.mn-group-h{display:flex;align-items:center;gap:7px;margin:2px 4px 2px;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--muted)}
+.mn-group-h::before{content:"";flex:0 0 auto;width:3px;height:12px;border-radius:2px;background:var(--brand)}
+.mn-links a.mn-guide{align-items:flex-start;min-height:0;padding:12px 10px 12px 14px}
+.mn-links a.mn-guide .mn-arrow{margin-top:2px}
+.mn-k{font-family:var(--font-num);font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--brand)}
+.mn-links a.mn-guide .mn-t{font-size:14.4px;line-height:1.42;word-break:keep-all}
+.mn-links a.mn-guide .mn-d{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45;word-break:keep-all}
+.mn-links a.mn-more .mn-t{font-size:15px;color:var(--brand-strong)}
 
 .mn-foot{flex:0 0 auto;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
 .mn-call{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:linear-gradient(135deg,#FF7A4D,#E5461A);color:#fff;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:-.02em;box-shadow:0 12px 24px -14px rgba(229,70,26,.9)}
@@ -8639,6 +8649,20 @@ body.easy-mode .brand-word img{height:22px}
     <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./faq.html"><span class="mn-tx"><span class="mn-t">자주 묻는 질문</span><span class="mn-d">설치 지역 · 통신사 · 요금 · 서류</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <!-- 2027-01-01 · 메인에서 빼 달라는 요청으로 서비스 안내 허브 3종 + 전국 공통 핵심 가이드를 메뉴 안으로 이동 (기존 URL 그대로 유지) -->
+    <div class="mn-group" role="group" aria-label="서비스 안내">
+      <p class="mn-group-h">서비스 안내</p>
+      <a href="./wonroom/"><span class="mn-tx"><span class="mn-t">원룸·다회선</span><span class="mn-d">원룸·모텔 단체인터넷 3사 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a href="./soho/"><span class="mn-tx"><span class="mn-t">매장·병원·소호</span><span class="mn-d">매장·상가·병원 인터넷 3사 비교</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a href="./office/"><span class="mn-tx"><span class="mn-t">기업·랜공사</span><span class="mn-d">사무실·공장 오피스넷·구내 랜공사</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+    <div class="mn-group" role="group" aria-label="전국 공통 핵심 가이드">
+      <p class="mn-group-h">전국 공통 핵심 가이드</p>
+      <a class="mn-guide" href="tips/2026-12-29-wonroom-group-vs-individual-internet-3year-cost.html"><span class="mn-tx"><span class="mn-k">GUIDE 01</span><span class="mn-t">원룸 단체인터넷 vs 세대별 개별가입, 3년 총비용·관리 부담 비교</span><span class="mn-d">10·16·20·30실 실측 요금과 개별가입 비교, 건물 규모별 추천</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="mn-guide" href="tips/2026-12-29-multiline-internet-tv-cost-10-16-20-30-rooms.html"><span class="mn-tx"><span class="mn-k">GUIDE 02</span><span class="mn-t">원룸 다회선 인터넷·TV 10·16·20·30실 월 요금과 3년 총액 비교</span><span class="mn-d">3사 월 요금·호실당 환산·설치비·36개월 총액 한눈에</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="mn-guide" href="tips/2026-12-29-wonroom-group-internet-quote-checklist.html"><span class="mn-tx"><span class="mn-k">GUIDE 03</span><span class="mn-t">원룸 단체인터넷 견적 비교 전 꼭 맞춰야 할 5가지 기준</span><span class="mn-d">회선 수·VAT·약정·공사비·사은품 조건 셀프 점검표</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <a class="mn-guide mn-more" href="./tips.html"><span class="mn-tx"><span class="mn-t">전체 칼럼 보기 →</span><span class="mn-d">현장 실전 통신 가이드 전체</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
   </nav>
   <div class="mn-foot">
     <a class="mn-call" href="tel:1833-8859"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>1833-8859 전화 상담</span></a>
@@ -9053,9 +9077,9 @@ body.easy-mode .brand-word img{height:22px}
             <div class="q-block">
               <div class="q-label"><span>세대(객실) 수</span><span class="hint">6~200실 · 1실씩 조절</span></div>
               <div class="scale-head">
-                <p class="scale-value"><span id="scaleValue">12</span><span class="unit">실</span></p>
+                <p class="scale-value"><span id="scaleValue">16</span><span class="unit">실</span></p>
                 <label class="num-field">
-                  <input type="number" id="scaleNum" min="6" max="200" step="1" value="12" inputmode="numeric" aria-label="세대 수 직접 입력">
+                  <input type="number" id="scaleNum" min="6" max="200" step="1" value="16" inputmode="numeric" aria-label="세대 수 직접 입력">
                   <span>실</span>
                 </label>
               </div>
@@ -9064,11 +9088,11 @@ body.easy-mode .brand-word img{height:22px}
                    (슬라이더 value는 실수가 아니라 0~1000 위치값 — scalePos()/scaleNFromPos()가 변환) -->
               <div class="scale-slider-wrap">
                 <button type="button" class="scale-step" id="scaleMinus" aria-label="1실 줄이기" aria-controls="scale" title="1실 줄이기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
-                <input type="range" id="scale" min="0" max="1000" step="1" value="62" aria-label="세대 수 조절" aria-valuetext="12실">
+                <input type="range" id="scale" min="0" max="1000" step="1" value="104" aria-label="세대 수 조절" aria-valuetext="16실">
                 <button type="button" class="scale-step" id="scalePlus" aria-label="1실 늘리기" aria-controls="scale" title="1실 늘리기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5.5 12h13M12 5.5v13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button>
               </div>
               <div class="presets" id="presets" role="group" aria-label="세대 수 빠른 선택"></div>
-              <p class="seat-cap"><span id="seatMode">1칸 = 1실</span><b id="seatCount">12실</b></p>
+              <p class="seat-cap"><span id="seatMode">1칸 = 1실</span><b id="seatCount">16실</b></p>
               <div class="seats" id="seats" aria-hidden="true"></div>
             </div>
 
@@ -10655,28 +10679,7 @@ body.easy-mode .brand-word img{height:22px}
   </div>
 </section>
 
-<!-- ===== 2026-12-26 · 분야별 대표 안내 허브 3곳 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
-<section class="hub-strip-sec" aria-label="분야별 대표 안내">
-  <div class="wrap">
-    <nav class="hub-strip" aria-label="분야별 안내 허브">
-      <a href="./wonroom/"><span class="hs-tx"><b>원룸·다회선</b><small>원룸·모텔 단체인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-      <a href="./soho/"><span class="hs-tx"><b>매장·병원·소호</b><small>매장·상가·병원 인터넷 3사 비교</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-      <a href="./office/"><span class="hs-tx"><b>기업·랜공사</b><small>사무실·공장 오피스넷·구내 랜공사</small></span><span class="hs-arr" aria-hidden="true">→</span></a>
-    </nav>
-  </div>
-</section>
-
-<!-- ===== 2026-12-29 · 전국 공통 핵심 가이드 3편 (고객 화면 전용 · 작업 모드에서는 숨김) ===== -->
-<section class="core-guides-sec" aria-label="전국 공통 핵심 가이드">
-  <div class="wrap">
-    <div class="core-guides-head"><b>전국 공통 핵심 가이드</b><a href="./tips.html">전체 칼럼 보기 →</a></div>
-    <nav class="core-guides" aria-label="전국 공통 핵심 글 3편">
-      <a href="tips/2026-12-29-wonroom-group-vs-individual-internet-3year-cost.html"><span class="cg-k">GUIDE 01</span><span class="cg-t">원룸 단체인터넷 vs 세대별 개별가입, 3년 총비용·관리 부담 비교</span><span class="cg-d">10·16·20·30실 실측 요금과 개별가입 비교, 건물 규모별 추천</span><span class="cg-go">읽어보기 →</span></a>
-      <a href="tips/2026-12-29-multiline-internet-tv-cost-10-16-20-30-rooms.html"><span class="cg-k">GUIDE 02</span><span class="cg-t">원룸 다회선 인터넷·TV 10·16·20·30실 월 요금과 3년 총액 비교</span><span class="cg-d">3사 월 요금·호실당 환산·설치비·36개월 총액 한눈에</span><span class="cg-go">읽어보기 →</span></a>
-      <a href="tips/2026-12-29-wonroom-group-internet-quote-checklist.html"><span class="cg-k">GUIDE 03</span><span class="cg-t">원룸 단체인터넷 견적 비교 전 꼭 맞춰야 할 5가지 기준</span><span class="cg-d">회선 수·VAT·약정·공사비·사은품 조건 셀프 점검표</span><span class="cg-go">읽어보기 →</span></a>
-    </nav>
-  </div>
-</section>
+<!-- 2027-01-01 · 분야별 대표 안내 허브 3곳 + 전국 공통 핵심 가이드 3편은 메인에서 빼고 ≡ 메뉴 드로어(#mobileNav .mn-group) 안으로 이동했습니다. (기존 URL 그대로 · SEO 내부 링크는 드로어 안에 유지) -->
 
 <!-- ===== 2026-12-28 · 14초 홍보 영상 — 요금 비교표 아래로 이동 ===== -->
 <section class="promo-sec" id="promo" aria-label="고래딜 14초 홍보 영상">
@@ -18614,10 +18617,10 @@ body.easy-mode .brand-word img{height:22px}
 
   /* ============================================================
      2026-12-14 · [🔄 조건 초기화] — 고객·협력점·본사 모두 같은 버튼
-     · 다회선 : 전체 비교 · 원룸·빌라 · 12실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
+     · 다회선 : 전체 비교 · 원룸·빌라 · 16실 · 500M · 3년 · 실속형 · CCTV 0대 · 신규가입
      · 소호   : LG U+ 소호 · 500M 1회선 · TV·전화·결제안심·추가접속·팩스 0
      ============================================================ */
-  var MULTI_DEFAULT = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
+  var MULTI_DEFAULT = { type: "rent", n: 16, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
 
   function resetMultiConditions(silent) {
     Object.keys(MULTI_DEFAULT).forEach(function (k) { MULTI[k] = MULTI_DEFAULT[k]; });
@@ -18742,9 +18745,9 @@ body.easy-mode .brand-word img{height:22px}
       };
     }
 
-    var key = "all", n = 12, speed = "500M", term = 3, typeLabel = "";
+    var key = "all", n = 16, speed = "500M", term = 3, typeLabel = "";
     try { key = String(MULTI_CARRIER || "lg"); } catch (eM0) { key = "lg"; }
-    try { n = num(MULTI.n) || 12; } catch (eM1) { n = 12; }
+    try { n = num(MULTI.n) || 16; } catch (eM1) { n = 16; }
     try { speed = String(MULTI.speed || "500M"); } catch (eM2) { speed = "500M"; }
     try { term = (Number(MULTI.term) === 5) ? 5 : 3; } catch (eM3) { term = 3; }
     try { typeLabel = TYPE_LABEL[MULTI.type] || ""; } catch (eM4) { typeLabel = ""; }
@@ -19433,7 +19436,7 @@ body.easy-mode .brand-word img{height:22px}
      좌석 그림은 100칸을 그대로 두고, 100실을 넘으면 1칸이 2실을 뜻하도록 표시합니다. */
   var MIN_N = 6, MAX_N = 200, CELLS = 100;
 
-  var MULTI = { type: "rent", n: 12, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
+  var MULTI = { type: "rent", n: 16, speed: "500M", term: 3, grade: "value", skStb: "uhd4", contract: "new", bizInet: 0, bizL2: 0, dcs: false };
   /* 2026-12-19 · 다회선·기업 다회선 100M 선택 삭제 — 어떤 경로(저장값·AI·공유 링크)로 들어와도 500M·1G만 씁니다 */
   function multiSpeedNorm(v) { return (String(v) === "1G") ? "1G" : "500M"; }
   function lgGuaranteeInfo() {
@@ -19912,7 +19915,7 @@ body.easy-mode .brand-word img{height:22px}
     opts = opts || {};
     var prev = { type: MULTI.type, n: MULTI.n, speed: MULTI.speed, term: MULTI.term, grade: MULTI.grade, skStb: MULTI.skStb, contract: MULTI.contract };
     MULTI.type = opts.type || "rent";
-    MULTI.n = clampN(opts.n || 12);
+    MULTI.n = clampN(opts.n || 16);
     MULTI.speed = multiSpeedNorm(opts.speed);
     MULTI.term = Number(opts.term) === 5 ? 5 : 3;
     MULTI.grade = opts.grade || "value";
@@ -40592,7 +40595,7 @@ body.easy-mode .brand-word img{height:22px}
   }
 
   function reportBuildPayload() {
-    var rooms = Math.round(num(MULTI.n)) || 12;
+    var rooms = Math.round(num(MULTI.n)) || 16;
     var list = [];
     try { list = calcMultiFor({ type: MULTI.type, n: rooms, speed: MULTI.speed, grade: MULTI.grade, term: MULTI.term, skStb: MULTI.skStb }); } catch (e) { list = []; }
     var picked = list.filter(function (r) { return r && REPORT_KEYS.indexOf(r.key) >= 0 && !r.blocked && r.condOk !== false; });
@@ -40653,7 +40656,7 @@ body.easy-mode .brand-word img{height:22px}
   }
 
   function reportRowsHtml(payload) {
-    var rooms = Math.round(num(payload.n)) || 12;
+    var rooms = Math.round(num(payload.n)) || 16;
     var speed = payload.s || "500M";
     var grade = payload.g || "value";
     var term = Number(payload.t) === 5 ? 5 : 3;
@@ -44482,7 +44485,7 @@ body.easy-mode .brand-word img{height:22px}
     if (guard) return guard;
     var ctx = roleCtx("staff");
     var carrier = aiCarrierKeyOf(t) || ctx.carrier || "lg";
-    var rooms = aiRoomsIn(t) || ctx.rooms || (MULTI.n || 12);
+    var rooms = aiRoomsIn(t) || ctx.rooms || (MULTI.n || 16);
     var speed = aiSpeedIn(t) || ctx.speed || "500M";
     var term = aiTermIn(t) || ctx.term || 3;
     ctx.carrier = carrier; ctx.rooms = rooms; ctx.speed = speed; ctx.term = term;
