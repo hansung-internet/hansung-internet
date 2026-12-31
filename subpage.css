@@ -52,7 +52,7 @@ ul,ol{padding:0;list-style:none}
   width:38px;height:38px;border-radius:11px;flex:0 0 auto;overflow:visible;
   background:transparent;border:0;display:grid;place-items:center;
 }
-/* 견적왕 마크 (2안 · 블랙×골드 다이아몬드 왕관) */
+/* 고래딜 마크 — C안 캘리그라피·금박 고래 로고 */
 .gw-mark{display:block;width:100%;height:100%;overflow:visible}
 .gw-mark .gw-g{fill:#C99A3E}
 .gw-mark .gw-k{fill:currentColor}
@@ -401,4 +401,19 @@ main.wrap > .card details p{padding:0 0 14px 18px;font-size:14px;line-height:1.8
   main.wrap table.tbl thead th{white-space:normal}
   .lead{font-size:14.4px}
   .cta-box{padding:22px 17px}
+}
+
+/* ============================================================
+   2026-12-31 · 고래딜 브랜드 로고 이미지 (C안 캘리그라피 · 금박)
+   ============================================================ */
+img.gw-mark{object-fit:contain;padding:0}
+.brand img{background:transparent;border:0;padding:0;border-radius:0}
+.sp-brand-mark .gw-mark{padding:0}
+.brand-word{display:block;line-height:0;flex:0 0 auto}
+.brand-word img{display:block;width:auto;height:24px;padding:0;border:0;background:transparent;border-radius:0}
+.brand .brand-word img{height:24px}
+.sp-brand-txt .brand-word img{height:27px}
+@media (max-width:400px){
+  .brand .brand-word img{height:22px}
+  .sp-brand-txt .brand-word img{height:24px}
 }

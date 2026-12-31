@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 사업자 전용 비공개 안내 페이지: 검색엔진 색인 차단 (배포 시에도 sitemap·메인에 링크하지 않음) -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai">
-<title>견적왕 도매·협력점 전용 센터 — 한성정보통신</title>
-<meta name="description" content="견적왕(한성정보통신) 도매·협력점 전용 안내 페이지. 전국 전 통신사 다회선·소호·기업 인터넷을 한 화면에서 접수·개통·정산·화이트라벨 견적서까지. 사업자 확인 후 1:1 상담.">
+<title>고래딜 도매·협력점 전용 센터 — 한성정보통신</title>
+<meta name="description" content="고래딜(한성정보통신) 도매·협력점 전용 안내 페이지. 전국 전 통신사 다회선·소호·기업 인터넷을 한 화면에서 접수·개통·정산·화이트라벨 견적서까지. 사업자 확인 후 1:1 상담.">
 <meta name="theme-color" content="#070B14">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../favicon.png">
 <style>
 /* ============================================================
-   견적왕 / 도매·협력점 전용 센터 (/wholesale) — 샘플 시안
+   고래딜 / 도매·협력점 전용 센터 (/wholesale) — 샘플 시안
    2026-12-23 · 외부 CDN·스크립트 의존 없음 (정적 HTML + 내장 CSS)
    톤: 오로라 네이비(#070B14) × 주황(#FF5A2C) × 골드/크림
    라이브 배포판: 웹폰트 파일 없이 시스템 폰트 스택으로 렌더링
@@ -46,7 +46,9 @@ button{font:inherit}
 .hd{position:sticky;top:0;z-index:60;background:rgba(7,11,20,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hd-in{max-width:var(--wrap);margin:0 auto;height:72px;padding:0 28px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
-.brand img{height:37px;width:auto}
+.brand .brand-symbol{height:37px;width:auto;display:block}
+.brand-word{display:block;line-height:0;min-width:0}
+.brand-txt .brand-word img{height:22px;width:auto;display:block}
 .brand-txt{display:flex;flex-direction:column;line-height:1.15}
 .brand-txt b{font-size:22px;font-weight:800;letter-spacing:-.045em;color:var(--cream)}
 .brand-txt small{font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-top:2px}
@@ -238,6 +240,7 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
 .ft-in{max-width:var(--wrap);margin:0 auto;padding:30px 28px 42px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .ft-brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:var(--cream);letter-spacing:-.02em}
 .ft-brand img{height:24px;width:auto}
+.ft-brand .ft-word{height:15px;width:auto}
 .ft-brand span{font-weight:600;color:var(--muted);font-size:12.5px}
 .ft-links{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .ft-links a:hover{color:var(--gold-2)}
@@ -267,7 +270,8 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
 @media (max-width:680px){
   .hd-in{height:62px;padding:0 16px;gap:9px}
   .brand{gap:7px}
-  .brand img{height:30px}
+  .brand .brand-symbol{height:30px}
+  .brand-txt .brand-word img{height:17px}
   .brand-txt b{font-size:18px}
   .brand-txt small{display:none}
   .hd-badge{display:inline-flex;font-size:10px;padding:5px 8px;gap:5px}
@@ -347,9 +351,9 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
 
 <header class="hd">
   <div class="hd-in">
-    <a class="brand" href="https://18338859.co.kr/" aria-label="견적왕 메인">
-      <img src="../hansung-logo.png" alt="견적왕 로고" width="39" height="45">
-      <span class="brand-txt"><b>견적왕</b><small>다회선·기업용 인터넷 도매</small></span>
+    <a class="brand" href="https://18338859.co.kr/" aria-label="고래딜 메인">
+      <img class="brand-symbol" src="../assets/goraedeal-symbol-dark.png" alt="" width="367" height="266">
+      <span class="brand-txt"><b class="brand-word"><img src="../assets/goraedeal-wordmark-dark.png" alt="고래딜" width="470" height="215"></b><small>다회선·기업용 인터넷 도매</small></span>
     </a>
     <span class="hd-badge"><i aria-hidden="true"></i><span class="bd-full">도매·협력점 전용 센터</span><span class="bd-short">도매 전용 센터</span></span>
     <a class="hd-login" href="https://18338859.co.kr/partner">
@@ -403,8 +407,8 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
         </span>
         <div class="mock-win">
           <div class="mock-bar">
-            <img src="../hansung-logo.png" alt="">
-            <span class="mock-title">견적왕 도매 콘솔</span>
+            <img src="../assets/goraedeal-symbol-dark.png" alt="" width="367" height="266">
+            <span class="mock-title">고래딜 도매 콘솔</span>
             <span class="mock-tag">화면 예시</span>
           </div>
           <div class="mock-tabs">
@@ -586,7 +590,7 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
     </div>
     <div class="trust">
       <div class="trust-side">
-        <span class="trust-emblem" aria-hidden="true"><img src="../hansung-logo.png" alt="" width="43" height="50"></span>
+        <span class="trust-emblem" aria-hidden="true"><img src="../assets/goraedeal-symbol-dark.png" alt="" width="367" height="266"></span>
         <b>사업자 전용 · 비공개 운영</b>
         <span>업체별 단가와 고객 정보는 업체별 전용 코드로 격리되어 관리됩니다.</span>
       </div>
@@ -640,8 +644,8 @@ h2{margin-top:14px;font-size:clamp(26px,3.15vw,38px);line-height:1.26;letter-spa
 <footer class="ft">
   <div class="ft-in">
     <div class="ft-brand">
-      <img src="../hansung-logo.png" alt="" width="26" height="30">
-      견적왕 <span>한성정보통신</span>
+      <img src="../assets/goraedeal-symbol-dark.png" alt="" width="367" height="266">
+      <img class="ft-word" src="../assets/goraedeal-wordmark-dark.png" alt="고래딜" width="470" height="215"> <span>한성정보통신</span>
     </div>
     <nav class="ft-links" aria-label="바로가기">
       <a href="https://18338859.co.kr/partner">전용 로그인</a>
