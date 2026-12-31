@@ -8178,7 +8178,8 @@ html.is-scrolling .res-scratch .rs-cta::after{animation-play-state:paused!import
   .hero .eyebrow.rank{padding:5px 10px 5px 9px;font-size:10.2px;gap:5px}
   /* 2026-12-29 · 히어로 비율 교정 — 제목 35px(390 기준)로 버튼보다 제목이 앞서게, 칩은 2×2 정렬 */
   .hero .eyebrow{padding:6px 12px 6px 10px;font-size:10.8px;gap:6px}
-  .hero h1{margin-top:14px;font-size:clamp(24px,min(calc(12px + 5.9vw),calc(11.1vw - 4px)),56px);line-height:1.24}
+  /* 2027-01-01 · 제목이 '원룸·호텔·기업 / 통신 비교의 새로운 기준'(둘째 줄 10자)으로 길어져 좌우 20px 안에 들어오도록 상한 한 줄 추가 */
+  .hero h1{margin-top:14px;font-size:clamp(24px,min(calc(12px + 5.9vw),calc(11.1vw - 4px),calc(9.55vw - 3.9px)),56px);line-height:1.24}
   .h1-stars i:nth-child(3){top:-.26em}
   .h1-stars i:nth-child(5),.h1-stars i:nth-child(6),.h1-stars i:nth-child(7){top:calc(100% + 3px)}
   .hero-sub{margin-top:12px;font-size:13.4px;line-height:1.58}
@@ -8440,9 +8441,31 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
 .save-share[open]>summary::after{transform:rotate(180deg)}
 .save-share .ss-body{display:grid;gap:8px;padding:10px 11px 12px;border-top:1px solid var(--surface-line)}
 .save-share .ss-body .btn{min-height:48px}
-/* 가입 전 안내 묶음 머리 */
-.before-join-head{padding:56px 0 10px}
-@media (max-width:480px){ .before-join-head{padding:40px 0 6px} }
+/* 가입 전 안내 묶음 머리 (2027-01-01 · 빈 여백 제거 + 바로가기 칩 + 한 묶음으로 촘촘하게)
+   ※ .section.tight(2클래스)가 padding을 덮어쓰던 문제를 ID 우선순위로 고정 */
+#beforeJoin.section.before-join-head{padding:56px 0 0}
+.before-join-head .sec-head{margin-bottom:0}
+.bj-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:0;max-width:560px;list-style:none}
+.bj-jumps a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-decoration:none;font-size:12.8px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--ink);white-space:nowrap;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.bj-jumps a:hover{border-color:rgba(255,90,44,.5);transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(255,90,44,.45)}
+.bj-jumps a:active{transform:translateY(0)}
+.bj-jumps .bj-ar{flex:0 0 auto;color:var(--brand);font-size:11.5px;font-weight:900;line-height:1}
+#process{padding-top:18px}
+#docguide{padding-top:6px}
+#faq{padding-top:6px}
+@media (min-width:900px){
+  #beforeJoin.section.before-join-head{padding:68px 0 0}
+  #process{padding-top:26px}
+  .bj-jumps a{min-height:50px;font-size:13.6px}
+}
+@media (max-width:700px){
+  #beforeJoin.section.before-join-head{padding:34px 0 0}
+  #process{padding-top:14px}
+  #docguide{padding-top:4px}
+  #faq{padding-top:4px}
+  .bj-jumps{gap:6px;margin-top:14px}
+  .bj-jumps a{min-height:44px;padding:9px 4px;border-radius:12px;font-size:12.2px;gap:5px}
+}
 /* 주 버튼(흰 글씨) 최소 높이 48px */
 .consult-actions .btn,.calc-actions .btn{min-height:48px}
 .res-actions .res-quote-btn.res-quote-consult{min-height:48px}
@@ -8646,7 +8669,7 @@ body.easy-mode .brand-word img{height:22px}
     <!-- 2026-12-19 · 3D 상품 담기 전용 화면 열기 (고객 화면 전용) -->
     <a href="#isoShop" id="mnIsoLink" class="mn-iso" role="button" aria-controls="isoShop"><span class="mn-tx"><span class="mn-t">3D 상품 담기</span><span class="mn-d">배치도 점을 눌러 필요한 상품만 담기</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./network-cabling.html"><span class="mn-tx"><span class="mn-t">구내 랜공사</span><span class="mn-d">UTP 배선 · 단자함 · AP · PoE</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a href="./tips.html"><span class="mn-tx"><span class="mn-t">칼럼</span><span class="mn-d">현장 실전 통신 가이드 전체 보기</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="#process"><span class="mn-tx"><span class="mn-t">진행 절차</span><span class="mn-d">상담부터 개통까지</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <a href="./faq.html"><span class="mn-tx"><span class="mn-t">자주 묻는 질문</span><span class="mn-d">설치 지역 · 통신사 · 요금 · 서류</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
     <!-- 2027-01-01 · 메인에서 빼 달라는 요청으로 서비스 안내 허브 3종 + 전국 공통 핵심 가이드를 메뉴 안으로 이동 (기존 URL 그대로 유지) -->
@@ -8661,7 +8684,7 @@ body.easy-mode .brand-word img{height:22px}
       <a class="mn-guide" href="tips/2026-12-29-wonroom-group-vs-individual-internet-3year-cost.html"><span class="mn-tx"><span class="mn-k">GUIDE 01</span><span class="mn-t">원룸 단체인터넷 vs 세대별 개별가입, 3년 총비용·관리 부담 비교</span><span class="mn-d">10·16·20·30실 실측 요금과 개별가입 비교, 건물 규모별 추천</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
       <a class="mn-guide" href="tips/2026-12-29-multiline-internet-tv-cost-10-16-20-30-rooms.html"><span class="mn-tx"><span class="mn-k">GUIDE 02</span><span class="mn-t">원룸 다회선 인터넷·TV 10·16·20·30실 월 요금과 3년 총액 비교</span><span class="mn-d">3사 월 요금·호실당 환산·설치비·36개월 총액 한눈에</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
       <a class="mn-guide" href="tips/2026-12-29-wonroom-group-internet-quote-checklist.html"><span class="mn-tx"><span class="mn-k">GUIDE 03</span><span class="mn-t">원룸 단체인터넷 견적 비교 전 꼭 맞춰야 할 5가지 기준</span><span class="mn-d">회선 수·VAT·약정·공사비·사은품 조건 셀프 점검표</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-      <a class="mn-guide mn-more" href="./tips.html"><span class="mn-tx"><span class="mn-t">전체 칼럼 보기 →</span><span class="mn-d">현장 실전 통신 가이드 전체</span></span><svg class="mn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <!-- 2027-01-01 · '전체 칼럼 보기'(tips.html)는 위 첫 '칼럼' 메뉴와 중복이라 제거 — 칼럼은 메뉴에 하나만 -->
     </div>
   </nav>
   <div class="mn-foot">
@@ -8864,8 +8887,8 @@ body.easy-mode .brand-word img{height:22px}
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg>전 통신사 요금 비교 · 원룸·사업장 인터넷</p>
-      <h1><span class="h1-l1">원룸·사업장</span><br><em>인터넷·TV 요금 비교<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
-      <p class="hero-sub">한성정보통신이 운영하는 고래딜에서 월 요금을 쉽고 투명하게 비교하세요.</p>
+      <h1><span class="h1-l1">원룸·호텔·기업</span><br><em>통신 비교의 새로운 기준<span class="h1-flow-clip" aria-hidden="true"><span class="h1-flow"></span></span></em><span class="h1-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1>
+      <p class="hero-sub">전화 돌리며 비교하던 시간, 고래딜에서 끝내세요.</p>
       <div class="hero-cta" data-consult-actions data-primary-class="btn hero-call-btn" data-secondary-class="btn hero-call-btn">
         <div class="hero-cta-main">
           <a class="btn btn-solid hero-compare-btn" href="#quote" id="heroCompareBtn" aria-label="우리 건물 요금 비교하기 — 요금 계산기로 바로 이동">
@@ -10818,6 +10841,11 @@ body.easy-mode .brand-word img{height:22px}
       <h2 class="sec-title">가입 전에 확인하세요</h2>
       <p class="sec-desc">진행 절차 · 필수 구비서류 · 자주 묻는 질문을 한곳에 모았습니다.</p>
     </div>
+    <nav class="bj-jumps" aria-label="가입 전 안내 바로가기">
+      <a href="#process"><span>진행 절차</span><span class="bj-ar" aria-hidden="true">↓</span></a>
+      <a href="#docguide"><span>필수 구비서류</span><span class="bj-ar" aria-hidden="true">↓</span></a>
+      <a href="#faq"><span>자주 묻는 질문</span><span class="bj-ar" aria-hidden="true">↓</span></a>
+    </nav>
   </div>
 </section>
 
@@ -38926,7 +38954,7 @@ body.easy-mode .brand-word img{height:22px}
     m.hidden = false;
   };
 
-  var BUILD_VERSION = "2027-01-01T06:17:00+09:00";
+  var BUILD_VERSION = "2027-01-01T06:45:00+09:00";
   var VERSION_PENDING = "";
   var VERSION_LAST_CHECK = 0;
   var VERSION_CHECKING = false;
@@ -39336,7 +39364,8 @@ body.easy-mode .brand-word img{height:22px}
     var soho = num((CONFIG.sales.soho || {}).commission);
     var kt = num((CONFIG.sales.kt || {}).commission);
     var sk = num((CONFIG.sales.sk || {}).commission);
-    return '<details class="admin-group" id="salesTierCard" open><summary>LG U+ 하부(협력점) 기본 수수료 표 — 보는 즉시 확인</summary>' +
+    /* 2027-01-01 · 협력점 등급 카드(#salesTierCard)와 id가 겹쳐 본사 [단가표] 접이식 카드가 #salesTierCard{display:none} 규칙에 숨어 버리던 문제 수정 — 전용 id 사용 */
+    return '<details class="admin-group" id="salesLgTierAdminCard" open><summary>LG U+ 하부(협력점) 기본 수수료 표 — 보는 즉시 확인</summary>' +
       '<div style="padding:0 12px 12px">' +
         '<div class="tier-table" role="table" aria-label="LG U+ 다회선 기본 수수료 표">' +
           '<div class="tier-row head" role="row"><span>약정</span><span>실속형</span><span>기본형</span><span>프리미엄</span></div>' +
@@ -48017,6 +48046,13 @@ body.easy-mode .brand-word img{height:22px}
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-docguide-close]"), function (b) {
       b.addEventListener("click", closeDocGuide);
+    });
+    /* 2027-01-01 · 가입 전 안내 '필수 구비서류' 바로가기 칩을 누르면 접힌 서류 카드를 펼친 뒤 이동합니다 */
+    Array.prototype.forEach.call(document.querySelectorAll(".bj-jumps a[href='#docguide']"), function (a) {
+      a.addEventListener("click", function () {
+        var d = document.querySelector("#docguide .fold-card");
+        if (d && !d.open) d.open = true;
+      });
     });
     if ($("docGuideModal")) renderDocGuide();
   }
