@@ -2155,6 +2155,12 @@ body.work-agency #partnerBoardExit{display:none !important}
 .pin-signup-row{margin:10px 0 0;text-align:center;font-size:11px;line-height:1.5;color:var(--muted)}
 .pin-signup-btn{margin-left:5px;padding:6px 14px;min-height:34px;border:1px solid var(--brand);border-radius:999px;background:rgba(255,90,44,.07);color:var(--brand);font-family:inherit;font-size:11.4px;font-weight:800;cursor:pointer}
 .pin-signup-btn:hover,.pin-signup-btn:focus-visible{background:var(--brand);color:#fff}
+.apply-more{margin-top:10px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+.apply-more>summary{padding:10px 2px;font-size:11.2px;font-weight:800;line-height:1.45;color:var(--ink-2);cursor:pointer;list-style:none}
+.apply-more>summary::-webkit-details-marker{display:none}
+.apply-more>summary::before{content:"▸ ";color:var(--brand);font-weight:900}
+.apply-more[open]>summary::before{content:"▾ "}
+.apply-more[open]>summary{border-bottom:1px dashed var(--line);margin-bottom:2px}
 .modal.shake .modal-card{animation:pinShake .32s ease}
 @keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
 
@@ -11131,21 +11137,22 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
 <!-- ===== 2026-12-21 · 협력점 회원가입 신청 모달 (#applyModal) — 메인 사이트 [협력점 회원가입 신청]·?join=1 로만 열립니다.
      · 탭 없이 신규 가입 신청서 하나만 — 상단 문구 「견적왕 협력점 가입 / 협력점 회원가입 신청」
      · 정산 방식은 가로 2칸, 세금계산서를 고를 때만 사업자 항목이 펼쳐집니다.
-     · 개인정보 동의 → 자필 전자서명 → 가입 신청 제출 순서로 정리했습니다. ===== -->
+     · 개인정보 동의 → 자필 전자서명 → 가입 신청 제출 순서로 정리했습니다.
+     · 2026-12-31 · 1단계 간편 가입 — 필수 5칸(이름·휴대폰·소속/업종·활동지역·희망코드) + 기본 동의만으로 신청.
+       생년월일·정산계좌·증빙서류·계약서·자필서명은 details(#applyMore) 안에 두고 첫 정산 전 등록(선택). ===== -->
 <div class="modal" id="applyModal" hidden>
   <div class="modal-back" data-apply-close></div>
   <div class="modal-card wide" id="applyCard" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
     <button type="button" class="modal-x" data-apply-close aria-label="닫기">×</button>
     <p class="modal-kicker" id="applyKicker">견적왕 협력점 가입</p>
     <h2 id="applyTitle">협력점 회원가입 신청</h2>
-    <p class="modal-desc" id="applyDesc">가입 신청서를 작성하면 본사 확인 후 접속코드를 안내드립니다.</p>
+    <p class="modal-desc" id="applyDesc">기본 정보 5칸만 먼저 신청하세요. 정산 계좌·신분증·계약서는 첫 정산 전에 등록하면 됩니다.</p>
     <form id="applyForm" novalidate>
-            <p class="signup-sec">1. 기본 신상정보</p>
+            <p class="signup-sec">1. 기본 정보 — 5칸만 입력하면 신청 끝</p>
             <div class="signup-grid">
               <label class="lead-field"><span>이름 (실명) *</span><input type="text" id="applyName" autocomplete="name" placeholder="김OO (띄어쓰기 없이)"></label>
               <p class="signup-hint" id="applyNameHint" hidden></p>
               <label class="lead-field"><span>휴대폰 번호 *</span><input type="tel" id="applyPhone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-              <label class="lead-field"><span>생년월일 *</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
               <label class="lead-field"><span>소속 / 업종 *</span><input type="text" id="applyOrg" list="orgSuggest" autocomplete="organization" placeholder="통신영업 · 프리랜서 · 법인/대리점">
                 <span class="org-chips" id="applyOrgChips" role="group" aria-label="소속·업종 빠른 선택">
                   <button type="button" class="chip" data-org="통신영업" aria-pressed="false">통신영업</button>
@@ -11158,6 +11165,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
                 </span>
               </label>
               <label class="lead-field wide"><span>주요 활동지역 *</span><input type="text" id="applyArea" placeholder="예: 서울 강남 · 경기 수원 · 부산 해운대"></label>
+              <label class="lead-field wide"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상 · 승인 후 이 코드로 입장합니다"></label>
               <label class="lead-field wide"><span>추천인 (소개한 협력점 이름·코드 · 선택)</span><input type="text" id="applyReferrer" placeholder="예: 김OO 2001"></label>
             </div>
             <datalist id="orgSuggest">
@@ -11171,14 +11179,23 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
               <option value="유선방송·케이블"></option>
             </datalist>
 
-            <p class="signup-sec">2. 정산 계좌 · 세금계산서</p>
+            <label class="gate-agree">
+              <input type="checkbox" id="applyAgree">
+              <span><b>개인정보 수집·이용 · 정산 규정에 동의합니다 (필수)</b>
+              ① 이름·연락처 등 가입 신청 정보와 첫 정산 전에 등록하는 생년월일·정산계좌·증빙서류 사진은 협력점 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
+              ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b> (업무위탁 계약서 제4조·제5조에 동일하게 정하고 있습니다.)</span>
+            </label>
+
+            <details class="apply-more" id="applyMore">
+            <summary>정산 정보 · 서류 · 계약서는 첫 정산 전 등록 (선택 · 지금 미리 입력해도 돼요)</summary>
+            <p class="signup-sec">2. 생년월일 · 정산 계좌 · 세금계산서 (선택)</p>
             <div class="signup-grid">
-              <label class="lead-field"><span>은행명 *</span><input type="text" id="applyBank" placeholder="예: 국민은행"></label>
-              <label class="lead-field"><span>계좌번호 *</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
-              <label class="lead-field"><span>예금주 *</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
-              <label class="lead-field"><span>희망 접속코드 * (4~8자리)</span><input type="text" id="applyCode" inputmode="numeric" maxlength="8" placeholder="숫자 4자리 이상"></label>
+              <label class="lead-field"><span>생년월일 (선택)</span><input type="text" id="applyBirth" inputmode="numeric" maxlength="10" placeholder="2000-01-01 / 000101 / 20000101"></label>
+              <label class="lead-field"><span>은행명</span><input type="text" id="applyBank" placeholder="예: 국민은행"></label>
+              <label class="lead-field"><span>계좌번호</span><input type="text" id="applyAccount" inputmode="numeric" placeholder="숫자 8~16자리"></label>
+              <label class="lead-field"><span>예금주</span><input type="text" id="applyHolder" placeholder="실명과 동일"></label>
             </div>
-            <div class="lead-field wide" style="margin-top:8px"><span>정산 방식 *</span>
+            <div class="lead-field wide" style="margin-top:8px"><span>정산 방식</span>
               <div class="chips tax-chips" id="applyTaxChips" role="group" aria-label="정산 방식">
                 <button type="button" class="chip" data-apply-tax="withholding_33" aria-pressed="true"><b>3.3% 원천징수</b><small>개인·프리랜서</small></button>
                 <button type="button" class="chip" data-apply-tax="tax_invoice" aria-pressed="false"><b>세금계산서 발행</b><small>+10% 부가세 · 사업자</small></button>
@@ -11193,11 +11210,11 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
             </div>
             <p class="bizdoc-note" id="applyBizNote" hidden>세금계산서 발행(+10% 부가세)으로 정산하면 공급가에 부가세 10%를 더해 발행합니다. 사업자등록증 사본과 홈택스 수신 이메일이 있으면 관리자 승인 후 바로 발행할 수 있습니다.</p>
 
-            <p class="signup-sec">3. 증빙 서류 사진</p>
+            <p class="signup-sec">3. 증빙 서류 사진 (선택 · 첫 정산 전까지)</p>
             <p class="signup-hint">휴대폰 카메라로 촬영하거나 앨범에서 선택하세요. 사진은 자동으로 줄여서 이 브라우저에만 저장되며, <b>촬영 시각과 위치(허용한 경우)가 사진 오른쪽 아래에 자동 기록</b>됩니다. 관리자 승인·정산 확인에만 사용합니다.</p>
             <div class="doc-grid" id="docGrid">
             <div class="doc-field">
-              <div class="doc-head"><b>신분증 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-idCardBadge">미첨부</span></div>
+              <div class="doc-head"><b>신분증 사본 <span class="req" style="color:var(--muted)">첫 정산 전 제출</span></b><span class="doc-badge miss" id="doc-idCardBadge">미첨부</span></div>
               <p class="doc-note">정산·본인확인·법적 증빙용 · 주민등록번호 뒷자리는 가린 사진을 올려 주세요.</p>
               <div class="doc-actions">
                 <label class="doc-btn" for="doc-idCard">사진 촬영 / 앨범 선택</label>
@@ -11207,7 +11224,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
               <img decoding="async" class="doc-thumb" id="doc-idCardThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="신분증 사본 미리보기" hidden>
             </div>
             <div class="doc-field">
-              <div class="doc-head"><b>정산 통장 사본 <span class="req">필수</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
+              <div class="doc-head"><b>정산 통장 사본 <span class="req" style="color:var(--muted)">첫 정산 전 제출</span></b><span class="doc-badge miss" id="doc-bankbookBadge">미첨부</span></div>
               <p class="doc-note">정산금 입금 계좌 확인용 · 은행명·예금주·계좌번호가 보이게 촬영하세요.</p>
               <div class="doc-actions">
                 <label class="doc-btn" for="doc-bankbook">사진 촬영 / 앨범 선택</label>
@@ -11240,27 +11257,22 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
             </div>
             <label class="gate-agree">
               <input type="checkbox" id="applyContractAgree">
-              <span><b>위 업무위탁(협력점) 계약서 전문을 확인하고 아래 ①~④ 중요 조항에 모두 동의합니다 (필수)</b>
+              <span><b>위 업무위탁(협력점) 계약서 전문을 확인하고 아래 ①~④ 중요 조항에 모두 동의합니다 (선택 · 지금 체결할 때 필수)</b>
               ① <strong>개통 후 실사용 1년(365일, 이용정지 기간 제외) 이내 해지·직권해지·장기정지·요금제 하향 시 지급 수수료 100% 환수</strong>를 확인했습니다.<br>
               ② <strong>명의도용·허위·유령개통 및 사은품 임의 착복 적발 시 사기·횡령·업무방해 형사고소, 100% 환수 + 실손해 전액 + 약정 위약벌 2배 및 미지급 시 지급명령·강제집행 책임</strong>을 확인했고, <strong>고객 사은품(지원금)은 각 해당 통신사가 고객 본인 계좌로 직접 입금하며 협력점은 위탁 정산 수수료만 받는다</strong>는 점을 확인했습니다.<br>
               ③ 분쟁 시 <strong>대전지방법원 천안지원</strong>을 제1심 전속적 합의관할 법원으로 정하는 데 동의합니다.<br>
               ④ <strong>사기·부정이력·본사 블랙리스트 대조 및 예금주 실명 일치 자동 검증</strong>에 동의합니다.</span>
             </label>
-            <label class="gate-agree">
-              <input type="checkbox" id="applyAgree">
-              <span><b>개인정보 수집·이용 · 정산 규정에 동의합니다 (필수)</b>
-              ① 이름·연락처·생년월일·정산계좌·증빙서류 사진은 협력점 승인, 정산금 지급, 분쟁 발생 시 법적 확인 목적으로만 수집·이용하며, 승인 거절·추방·정산 종료 시 지체 없이 파기합니다.<br>
-              ② <b>오영업 및 고객 해지 시 개통일로부터 1년 이내 수수료 환수 규정에 동의합니다.</b> (업무위탁 계약서 제4조·제5조에 동일하게 정하고 있습니다.)</span>
-            </label>
             <div class="sign-block">
-              <div class="sign-head"><b>자필 전자서명 (필수)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
+              <div class="sign-head"><b>자필 전자서명 (선택 · 계약서 체결용)</b><span>마우스나 손가락으로 아래 칸에 직접 서명해 주세요. 서명하면 계약서가 완성되어 보관됩니다.</span></div>
               <canvas id="signPad" width="600" height="200" aria-label="자필 서명 입력란"></canvas>
               <div class="sign-acts">
                 <button type="button" class="btn btn-outline btn-sm" id="signClear">지우기</button>
-                <span class="sign-msg" id="signMsg">서명란에 직접 서명해 주세요(필수).</span>
+                <span class="sign-msg" id="signMsg">서명란에 직접 서명해 주세요.</span>
               </div>
               <div class="sign-preview" id="signPreview" hidden></div>
             </div>
+            </details>
             <p class="pin-err" id="applyMsg" role="alert"></p>
             <div class="signup-contract-done" id="signupContractDone" hidden>
               <b>서명한 위탁계약서가 보관되었습니다.</b>
@@ -28988,6 +29000,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       if ($(id)) $(id).value = "";
     });
     if ($("applyAgree")) $("applyAgree").checked = false;
+    if ($("applyMore")) $("applyMore").open = false;
     SIGNUP_TAX = "withholding_33";
     syncSignupTaxChips();
     try { syncApplyOrgChips(); } catch (eOrg) {}
@@ -29078,7 +29091,14 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var msg = $("applyMsg");
     function fail(text, field) {
       if (msg) { msg.textContent = text; msg.setAttribute("data-tone", "warn"); }
-      if (field && $(field)) { try { $(field).focus(); } catch (e) {} }
+      if (field && $(field)) {
+        try {
+          /* 접힌 '첫 정산 전 등록' 칸에서 검사에 걸리면 펼쳐서 그 칸으로 안내 */
+          var more = $("applyMore");
+          if (more && more.contains($(field))) more.open = true;
+          $(field).focus();
+        } catch (e) {}
+      }
       return { ok: false, msg: text };
     }
     var name = signupValue("applyName").trim();
@@ -29109,20 +29129,23 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var bizRuleMsg = bizName ? nameRuleBlocked(bizName) : "";
     if (bizRuleMsg) return fail(bizRuleMsg.replace("한성정보통신", "OO상회"), "applyBizName");
     if (!phone) return fail("휴대폰 번호를 정확히 입력하세요. 예: 010-1234-5678", "applyPhone");
-    if (!birth) return fail("생년월일을 YYYY-MM-DD · YYYYMMDD · 주민번호 앞 6자리(YYMMDD) 중 하나로 입력하세요.", "applyBirth");
+    /* 2026-12-31 · 1단계 간편 가입: 생년월일·정산계좌·서류·계약서·서명은 '첫 정산 전 등록(선택)' 항목.
+       비워 두면 막지 않고, 미리 입력한 경우에만 형식을 확인합니다. */
+    if (signupValue("applyBirth").trim() && !birth) return fail("생년월일을 YYYY-MM-DD · YYYYMMDD · 주민번호 앞 6자리(YYMMDD) 중 하나로 입력하세요.", "applyBirth");
     if (findBannedPartner(phone, name, birth)) {
       return fail("추방된 계정은 로그인 및 재가입이 불가합니다. 본사(1833-8859)로 문의하세요.", "applyName");
     }
     if (!org) return fail("소속/업종을 입력하세요. 예: 통신영업, 프리랜서, 법인·대리점", "applyOrg");
     if (!area) return fail("주요 활동지역을 입력하세요. 예: 충남 천안, 서울 강남", "applyArea");
-    if (!bank) return fail("정산 받을 은행명을 입력하세요.", "applyBank");
-    if (account.length < 8 || account.length > 16) return fail("계좌번호를 숫자 8~16자리로 입력하세요.", "applyAccount");
-    if (holder.length < 2) return fail("예금주 실명을 입력하세요.", "applyHolder");
+    if (bank || account || holder) {
+      if (!bank) return fail("정산 받을 은행명을 입력하세요.", "applyBank");
+      if (account.length < 8 || account.length > 16) return fail("계좌번호를 숫자 8~16자리로 입력하세요.", "applyAccount");
+      if (holder.length < 2) return fail("예금주 실명을 입력하세요.", "applyHolder");
+    }
     if (code.length < 4 || code.length > 8) return fail("희망 접속코드는 숫자 4~8자리로 입력하세요.", "applyCode");
     /* 2026-12-21 · 중복 코드 안내 — 어떤 업체가 쓰는지 노출하지 않고 '이미 사용 중인 코드' 여부만 알립니다 */
     if (codeTaken(code)) return fail("이미 사용 중인 접속코드입니다. 다른 번호를 입력해 주세요.", "applyCode");
-    if (!docIsAttached(SIGNUP_DOCS, "idCard")) return fail("신분증 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-idCard");
-    if (!docIsAttached(SIGNUP_DOCS, "bankbook")) return fail("정산 통장 사본 사진을 첨부해야 신청할 수 있습니다.", "doc-bankbook");
+    /* 증빙 서류 사진도 첫 정산 전 등록(선택) — 세금계산서 발행을 고른 경우에만 사업자등록증을 요구합니다. */
     var bizish = SIGNUP_TAX === "tax_invoice";
     if (bizish && !docIsAttached(SIGNUP_DOCS, "bizReg")) {
       return fail("사업자(세금계산서 발행·사업자번호 입력)로 등록하려면 사업자등록증 사본을 첨부해야 합니다.", "doc-bizReg");
@@ -29132,8 +29155,9 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     } else if (hometaxEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(hometaxEmail)) {
       return fail("홈택스 이메일 형식을 확인하세요.", "applyHometaxEmail");
     }
-    if (!contractAgreed) return fail("업무위탁(협력점) 계약서 전문과 중요 조항(1년 100% 환수 · 이상영업 제재 · 천안지원 관할 · 사기/블랙리스트 자동 검증)에 동의해야 신청할 수 있습니다.", "applyContractAgree");
-    if (!signatureDataUrl) return fail("자필 전자서명이 필요합니다. 서명란에 직접 서명해 주세요.", "signPad");
+    /* 계약서 동의·자필서명은 지금 체결할 때(둘 중 하나라도 입력했을 때)만 둘 다 갖추게 합니다. 비워 두면 1단계 신청은 그대로 진행됩니다. */
+    if ((contractAgreed || signatureDataUrl) && !contractAgreed) return fail("업무위탁(협력점) 계약서 전문과 중요 조항(1년 100% 환수 · 이상영업 제재 · 천안지원 관할 · 사기/블랙리스트 자동 검증)에 동의해야 체결할 수 있습니다.", "applyContractAgree");
+    if ((contractAgreed || signatureDataUrl) && !signatureDataUrl) return fail("자필 전자서명이 필요합니다. 서명란에 직접 서명해 주세요.", "signPad");
     var dupHit = null;
     DOC_KINDS.forEach(function (def) {
       if (dupHit) return;
@@ -29147,12 +29171,12 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
 
     var referrer = signupValue("applyReferrer").trim();
     var docs = {
-      idCard: clone(SIGNUP_DOCS.idCard),
-      bankbook: clone(SIGNUP_DOCS.bankbook),
+      idCard: docIsAttached(SIGNUP_DOCS, "idCard") ? clone(SIGNUP_DOCS.idCard) : null,
+      bankbook: docIsAttached(SIGNUP_DOCS, "bankbook") ? clone(SIGNUP_DOCS.bankbook) : null,
       bizReg: docIsAttached(SIGNUP_DOCS, "bizReg") ? clone(SIGNUP_DOCS.bizReg) : null,
       autoTransferCard: docIsAttached(SIGNUP_DOCS, "autoTransferCard") ? clone(SIGNUP_DOCS.autoTransferCard) : null
     };
-    var signedAt = kstStampWithSeconds();
+    var signedAt = signatureDataUrl ? kstStampWithSeconds() : "";
     /* 이 브라우저에 신청을 남기기 전에 서버에 추방 이력을 먼저 확인합니다.
        이 기기 기록(localStorage)을 지우거나 새 폰으로 들어와도 서버가 최종 판정합니다. */
     function commitSignup() {
@@ -29163,8 +29187,9 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       bizNo: bizNo, bizName: bizName, hometaxEmail: hometaxEmail,
       docs: docs, agreedAt: stampNow(),
       signatureDataUrl: signatureDataUrl, signedAt: signedAt,
-      contractVersion: CONTRACT_VERSION, contractDate: contractDateYmd(), contractDateKor: contractDateKor(),
-      contractAgreedAt: stampNow(), confirmA: confirmA, confirmB: confirmB, confirmC: confirmC, confirmD: confirmD,
+      /* 2026-12-31 · 1단계 간편 가입 — 계약서에 동의·서명한 경우에만 체결일·동의일을 남깁니다 */
+      contractVersion: contractAgreed ? CONTRACT_VERSION : "", contractDate: contractAgreed ? contractDateYmd() : "", contractDateKor: contractAgreed ? contractDateKor() : "",
+      contractAgreedAt: contractAgreed ? stampNow() : "", confirmA: confirmA, confirmB: confirmB, confirmC: confirmC, confirmD: confirmD,
       userAgent: userAgentText()
     });
     if (!res.ok) {
@@ -29175,13 +29200,13 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
     var snap = null;
     try {
       var savedPartner = res.partner || partnerById(res.id) || PARTNERS[0];
-      if (savedPartner) {
+      if (savedPartner && signatureDataUrl) {
         savedPartner.integrityHash = contractIntegrityHash(savedPartner);
         snap = savePartnerContractSnapshot(savedPartner, signedAt);
       }
     } catch (eSnap) {}
-    /* 구글 시트에도 계약서 메타·자필서명을 함께 보냅니다 */
-    try {
+    /* 구글 시트에도 계약서 메타·자필서명을 함께 보냅니다 (계약서에 서명한 경우만) */
+    if (signatureDataUrl) try {
       hsIngest("partner", {
         at: stampNow(),
         name: name,
@@ -29207,7 +29232,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         site_id: savedPartnerId ? ("pt:" + savedPartnerId) : "", name: name, org: org, phone: phone,
         code: digits((res.partner || {}).code || ""), birth: String($("applyBirth") ? $("applyBirth").value : ""),
         area: area, bank: bank, holder: holder,
-        agreedAt: stampNow(), signedAt: signedAt, contractVersion: CONTRACT_VERSION
+        agreedAt: stampNow(), signedAt: signedAt, contractVersion: contractAgreed ? CONTRACT_VERSION : ""
       } }).then(function (dbRes) {
         if (dbRes && dbRes.ok && dbRes.id && res.partner) { res.partner.dbId = dbRes.id; try { persistPartners(); } catch (eP) {} return; }
         /* 서버가 추방으로 거절하면 이 브라우저에 방금 남긴 신청도 즉시 지웁니다(추방자가 재가입 흔적을 남기지 못하게). */
@@ -29247,8 +29272,13 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
         }
       }).catch(function () {});
     } catch (eDbSignup) {}
-    res.msg = "회원가입 신청이 완료되었습니다. 서명한 위탁계약서가 보관되었고, 관리자 승인 후 발급/설정한 코드로 협력점 모드에 입장할 수 있습니다.";
-    if ($("signupContractDone")) $("signupContractDone").hidden = false;
+    if (signatureDataUrl) {
+      res.msg = "회원가입 신청이 완료되었습니다. 서명한 위탁계약서가 보관되었고, 관리자 승인 후 발급/설정한 코드로 협력점 모드에 입장할 수 있습니다.";
+      if ($("signupContractDone")) $("signupContractDone").hidden = false;
+    } else {
+      res.msg = "회원가입 신청이 완료되었습니다. 관리자 승인 후 발급/설정한 코드로 입장할 수 있고, 정산 계좌·증빙서류·위탁계약서는 첫 정산 전에 등록해 주세요.";
+      if ($("signupContractDone")) $("signupContractDone").hidden = true;
+    }
     try { clearSignature(); } catch (eSig) {}
     ["applyContractAgree", "applyAgree"].forEach(function (id) { if ($(id)) $(id).checked = false; });
     resetSignupForm(false);
@@ -48169,7 +48199,7 @@ body[data-mode="customer"] #saveShareBox{display:none !important}
       }
     }
     var msg = $("signMsg");
-    if (msg) msg.textContent = SIGN_STATE.dataUrl ? "서명이 저장되었습니다." : "서명란에 직접 서명해 주세요(필수).";
+    if (msg) msg.textContent = SIGN_STATE.dataUrl ? "서명이 저장되었습니다." : "서명란에 직접 서명해 주세요.";
     return SIGN_STATE.dataUrl;
   }
   function clearSignature() {
